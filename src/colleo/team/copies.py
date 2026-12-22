@@ -55,31 +55,49 @@ async def git(folder: Path, *args: str, check=True) -> str:
     return out.decode(errors="replace").strip()
 
 
+def _too_wide(folder: Path) -> bool:
+    """The home folder, one above it, or one that holds everything."""
+    home = Path.home().resolve()
+    return (
+        folder == home
+        or folder in home.parents
+        or (folder.parent == home and folder.name in ("Desktop", "Documents", "Downloads", "Library"))
+    )
+
+
+async def _root(folder: Path) -> Path | None:
+    """The top of the git project `folder` belongs to. A repository further up
+    counts only when it keeps files of this folder: a home folder under git
+    (dotfiles) or a checkout that ignores the folder is not its project."""
+    top = await git(folder, "rev-parse", "--show-toplevel", check=False)
+    if not top:
+        return None
+    top = Path(top).resolve()
+    if top == folder.resolve():
+        return top
+    if _too_wide(top) or not await git(folder, "ls-files", "--", ".", check=False):
+        return None
+    return top
+
+
 async def project_root(folder: str | Path) -> Path:
     folder = Path(folder).expanduser()
     if not folder.is_dir():
         raise CopyError(f"there is no folder {folder}")
-    try:
-        return Path(await git(folder, "rev-parse", "--show-toplevel"))
-    except CopyError:
-        raise CopyError(f"{folder.name} is not a git project yet, so colleagues cannot work on a copy of it") from None
+    if (root := await _root(folder)) is None:
+        raise CopyError(f"{folder.name} is not a git project yet, so colleagues cannot work on a copy of it")
+    return root
 
 
 async def begin(folder: str | Path) -> Path:
     """Start the version history of a folder that has none, or no commit in it
     yet, so there is something to copy."""
-    folder, home = Path(folder).expanduser().resolve(), Path.home().resolve()
+    folder = Path(folder).expanduser().resolve()
     if not folder.is_dir():
         raise CopyError(f"there is no folder {folder}")
-    if (
-        folder == home
-        or folder in home.parents
-        or (folder.parent == home and folder.name in ("Desktop", "Documents", "Downloads", "Library"))
-    ):
+    if _too_wide(folder):
         raise CopyError(f"{folder.name or 'This'} holds more than one project; make a folder for this one")
-    try:
-        root = Path(await git(folder, "rev-parse", "--show-toplevel"))
-    except CopyError:
+    if (root := await _root(folder)) is None:
         await git(folder, "init", "--quiet")
         root = folder
     if not await git(root, "rev-parse", "-q", "--verify", "HEAD", check=False):
@@ -109,7 +127,7 @@ LITTER = "\n__pycache__/\n*.pyc\n.pytest_cache/\n.DS_Store\nnode_modules/\n.venv
 
 async def make_copy(project: Path, dest: Path, branch: str) -> str:
     """Clone the project's last commit into `dest`; returns that commit."""
-    if not await git(project, "rev-parse", "-q", "--verify", "HEAD", check=False):
+    if await _root(project) is None or not await git(project, "rev-parse", "-q", "--verify", "HEAD", check=False):
         await begin(project)
     base = await git(project, "rev-parse", "--verify", "HEAD", check=False)
     if not re.fullmatch(r"[0-9a-f]{40,64}", base):

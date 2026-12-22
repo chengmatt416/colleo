@@ -162,6 +162,37 @@ def test_a_folder_that_cannot_be_copied_says_why(place):
     asyncio.run(go())
 
 
+def test_a_repository_further_up_is_not_the_project(place, monkeypatch):
+    """A home folder under git (dotfiles), or a checkout that ignores the
+    folder, is never copied, nor given a commit, in place of the project."""
+
+    async def go():
+        home = (place / "home").resolve()
+        shop = home / "work" / "shop"
+        shop.mkdir(parents=True)
+        (home / "private.txt").write_text("private")
+        (shop / "a.txt").write_text("a")
+        subprocess.run(["git", "init", "-q"], cwd=home, check=True)
+        with pytest.raises(copies.CopyError, match="not a git project"):
+            await copies.project_root(shop)
+        assert await copies.begin(shop) == shop
+        assert not await copies.git(home, "rev-parse", "-q", "--verify", "HEAD", check=False)
+        # Kept by the home folder's own repository: still not the whole home folder.
+        kept = home / "work" / "kept"
+        kept.mkdir()
+        (kept / "b.txt").write_text("b")
+        await copies.git(home, "add", "work/kept/b.txt")
+        monkeypatch.setattr(copies.Path, "home", lambda: home)
+        assert await copies.begin(kept) == kept
+        # A part of an ordinary project stays a part of it.
+        (shop / "part").mkdir()
+        (shop / "part" / "c.txt").write_text("c")
+        await copies.git(shop, "add", "-A")
+        assert await copies.begin(shop / "part") == shop
+
+    asyncio.run(go())
+
+
 @pytest.mark.parametrize("history", ["none", "no commit"])
 def test_a_project_without_a_commit_gets_one_by_itself(place, history):
     async def go():

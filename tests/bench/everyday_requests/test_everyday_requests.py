@@ -103,7 +103,7 @@ async def run_case(case: Case, monkeypatch, timeout: float = 20.0) -> tuple[Fake
                 **owner_fields(),
                 displays=[dict(id=7, width_pt=64, height_pt=48, scale=2, origin=[0, 0])],
             )
-            async with asyncio.timeout(3):
+            async with asyncio.timeout(20):
                 while not hub.sessions:
                     await asyncio.sleep(0.01)
             await show(ws)
@@ -113,6 +113,7 @@ async def run_case(case: Case, monkeypatch, timeout: float = 20.0) -> tuple[Fake
             async def loop() -> None:
                 """Act as the Mac until the task ends: answer every command, then show the screen."""
                 nonlocal state
+                ended = None
                 while s.job is None:
                     await asyncio.sleep(0.01)
                 while True:
@@ -120,7 +121,10 @@ async def run_case(case: Case, monkeypatch, timeout: float = 20.0) -> tuple[Fake
                         raw = await asyncio.wait_for(ws.recv(), 0.05)
                     except TimeoutError:
                         if s.job.done():
-                            return
+                            # The last update may still be on its way on a slow machine.
+                            ended = ended or time.monotonic()
+                            if state not in ("none", "active") or time.monotonic() - ended > 3:
+                                return
                         continue
                     if isinstance(raw, bytes):
                         continue

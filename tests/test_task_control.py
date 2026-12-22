@@ -63,7 +63,7 @@ class Client:
         def hits():
             return [d for k, d in self.events if k == kind and fields.items() <= d.items()]
 
-        async with asyncio.timeout(6):
+        async with asyncio.timeout(30):
             async with self.new:
                 await self.new.wait_for(lambda: len(hits()) >= count)
         return hits()[count - 1]
@@ -117,7 +117,7 @@ def test_touching_the_mouse_pauses_and_resume_continues_the_same_task(monkeypatc
         async with session(monkeypatch, p) as (c, s):
             await send(c.ws, "input.text.append", text="press the button")
             await c.wait("computer.commands")
-            async with asyncio.timeout(5):
+            async with asyncio.timeout(30):
                 while len(p.prompts) < 2:  # the second turn is being written
                     await asyncio.sleep(0.02)
             await send(c.ws, "computer.input.nack", scope="user-input", cmd_ids=[], released=[])

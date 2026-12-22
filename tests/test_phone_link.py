@@ -8,6 +8,7 @@ import functools
 import io
 import json
 import struct
+import sys
 
 from pathlib import Path
 
@@ -18,6 +19,8 @@ from PIL import Image
 from colleo.phone import link
 from colleo.types import Frame
 from test_team_server import DRAFT, Brain, World, connected, until
+
+pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="phones and colleagues need macOS")
 
 STATE = {"url": "https://phone.test", "client_id": "mac", "client_secret": "s3cret", "name": "colleo-1"}
 
