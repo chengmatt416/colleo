@@ -1,0 +1,70 @@
+{
+  "policy_version": "1.0.0",
+  "trusted_apps": [],
+  "lockdown_policies": [],
+  "vault_tier2_allowlist": [],
+  "safety_gate_rules": {
+    "risk_threshold": 0.6,
+    "hard_deny_patterns": [
+      "rm -rf",
+      "sudo ",
+      "security delete-",
+      "csrutil",
+      "diskutil erase",
+      "curl .*\\|.*sh"
+    ],
+    "always_confirm_classes": [
+      "send_message",
+      "delete_file",
+      "payment_submit",
+      "account_security",
+      "app_quit",
+      "vault_tier2_entry",
+      "temporary_lockdown"
+    ],
+    "disallowed_plan_verbs": [
+      "navigate",
+      "open_url",
+      "submit_form",
+      "delete",
+      "shell",
+      "exec",
+      "switch_window",
+      "fill_secret",
+      "branch",
+      "eval"
+    ],
+    "tier2_field_keywords": [
+      "card number",
+      "credit card",
+      "cvv",
+      "cvc",
+      "security code",
+      "otp",
+      "one-time code",
+      "2fa",
+      "national id",
+      "ssn",
+      "recovery code",
+      "seed phrase"
+    ]
+  },
+  "default_excluded_categories": [
+    "unsigned",
+    "adhoc_signed",
+    "terminal",
+    "shell",
+    "script_interpreter",
+    "ide_runner",
+    "password_manager",
+    "system_security"
+  ],
+  "blocked_origins": [
+    "file://",
+    "data:",
+    "javascript:",
+    "about:",
+    "chrome://",
+    "safari-extension://"
+  ]
+}

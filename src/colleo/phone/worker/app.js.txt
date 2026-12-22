@@ -1,0 +1,1499 @@
+"use strict";
+// Colleo on the phone. The server keeps small documents from the Mac; this
+// shows them and sends back what the user wants. No framework, no build step.
+
+const $ = (s) => document.querySelector(s);
+const docs = {};
+const at = { team: null, view: null };
+let ws, mac = false, me = null, live = false, wait = 1000, pushKey = "", pushOn = false, every = true;
+const replies = new Map(), pending = [], drafts = {};
+// Inside the Mac app, on an iPad used as a second screen (Sidecar): the same app without the server.
+const LOCAL = location.protocol === "colleo:";
+const post = (m) => (LOCAL ? webkit.messageHandlers.colleo.postMessage(m) : ws.send(JSON.stringify(m)));
+const linked = () => (LOCAL ? live : ws?.readyState === 1);
+const desk = matchMedia("(min-width: 760px)");
+const seen = JSON.parse(localStorage.seen || "{}");
+
+// ---------------------------------------------------------------- building the page
+function h(tag, props, ...kids) {
+  const [name, ...cls] = tag.split(".");
+  const e = document.createElement(name || "div");
+  if (cls.length) e.className = cls.join(" ");
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k in e && k !== "list") e[k] = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  e.append(...kids.flat(3).filter((x) => x != null && x !== false));
+  return e;
+}
+const PATHS = {
+  hand: "M6 3l12.5 9.5-5.8.8 3.3 6.6-2.7 1.3-3.2-6.7L6 18.5z", keys: "M3 6h18v12H3zM7 10h.01M10.3 10h.01M13.7 10h.01M17 10h.01M8 14h8", pad: "M4 5h16v14H4zM4 15h16M12 15v4",
+  touch: "M9.5 12V5.5a1.8 1.8 0 0 1 3.6 0V11l4.8 1.2c1.2.3 1.9 1.4 1.6 2.6L18.3 20h-7.2L6 14.6c-1-1.2.6-2.8 1.9-1.9l1.6 1.2",
+  back: "M15 5l-7 7 7 7", down: "M6 9l6 6 6-6", send: "M12 19V5M5.5 11.5L12 5l6.5 6.5", plus: "M12 5v14M5 12h14",
+  mic: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21", check: "M5 12.5l4.5 4.5L19 7.5",
+  plan: "M5 6h.01M5 12h.01M5 18h.01M9.5 6H20M9.5 12H20M9.5 18H20", chat: "M4 5h16v11H10l-5 4v-4H4z", board: "M4 4h7v9H4zM15 4h5v5h-5zM4 17h7v3H4zM15 13h5v7h-5z",
+  set: "M4 7h9M19 7h1M16 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM4 17h1M11 17h9M8 14.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z", next: "M9 5l7 7-7 7",
+  mac: "M4 5h16v11H4zM9 20h6M12 16v4", bell: "M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4", eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z",
+  draw: "M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM14 6.5l3.5 3.5", photo: "M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9h.01", note: "M5 4h14v10l-5 6H5zM14 20v-6h5", undo: "M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3",
+};
+function svg(name) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", PATHS[name]); s.append(p);
+  return s;
+}
+const icon = (name, label, onclick, cls = "") => h(`button.icon${cls}`, { type: "button", "aria-label": label, onclick }, svg(name));
+function toast(text) {
+  const t = $("#toast");
+  t.textContent = text; t.classList.add("on");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("on"), 4200);
+}
+
+// ---------------------------------------------------------------- what is known
+const team = () => docs.team || { colleagues: [], projects: [], desks: [] };
+const person = (id) => team().colleagues.find((c) => c.id === id);
+const nameOf = (id) => (id === "you" ? "You" : person(id)?.name || "Colleo");
+const listed = (id = at.team) => team().projects.find((p) => p.id === id);
+const project = (id = at.team) => docs[`project:${id}`];
+const posts = (id = at.team) => docs[`chat:${id}`] || [];
+const pins = (id = at.team) => docs[`board:${id}`] || [];
+const members = () => (listed()?.members || []).map(person).filter(Boolean);
+const COLORS = ["coral", "blue", "green", "violet", "amber", "teal", "pink", "slate"];
+function orb(id, size = 36, mood = "") {
+  const c = person(id)?.color, o = h(`span.orb.${COLORS.includes(c) ? c : "slate"}`, { "aria-hidden": "true" });
+  if (mood) o.classList.add(mood);
+  o.style.setProperty("--s", `${size}px`);
+  return o;
+}
+const moodOf = (d) => (d?.state === "stuck" || project()?.asks.some((a) => a.who === d?.id) ? "stuck" : d?.state === "working" ? "busy" : "");
+const doing = (d) => ({ meeting: "In a meeting", paused: "Paused", stuck: d.doing || "Stuck", working: d.doing || "Working" })[d.state] || "Free";
+const clock = (t) => new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+function day(t) {
+  const d = new Date(t * 1000), now = new Date(), days = Math.round((new Date(now).setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
+  return days === 0 ? "Today" : days === 1 ? "Yesterday" : d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
+}
+function see(key, last) {
+  if (last != null && seen[key] !== last) { seen[key] = last; localStorage.seen = JSON.stringify(seen); }
+}
+const fresh = (key, list) => (key in seen ? list.filter((x) => x.id > seen[key] && x.who !== "you").length : 0);
+
+// Everything that waits for the user, whatever the project.
+function asks() {
+  const out = (docs.mac?.asks || []).map((a) => ({ ...a, cmd: { action: "answer", id: a.id, kind: a.kind }, from: "Your Mac" }));
+  for (const p of team().projects) for (const a of project(p.id)?.asks || []) out.push({ ...a, cmd: { action: "decide", id: a.id }, project: p.id, from: `${nameOf(a.who)}, ${p.title}` });
+  return out;
+}
+
+// ---------------------------------------------------------------- talking to the Mac
+const hex16 = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+function act(cmd) {
+  const id = hex16();
+  return new Promise((done) => {
+    if (!linked()) return done({ error: "No connection. Try again in a moment." });
+    const timer = setTimeout(() => { replies.delete(id); done({ error: "Your Mac did not answer." }); }, cmd.action === "walkie" || cmd.action === "ask" ? 90_000 : 25_000);
+    replies.set(id, (r) => { clearTimeout(timer); replies.delete(id); done(r); });
+    post({ t: "do", id, cmd });
+  }).then((r) => {
+    if (r.error) toast(r.error);
+    if (r.later) toast("Your Mac is offline. It gets this when it is back.");
+    return r;
+  });
+}
+async function upload(blob, type) {
+  const file = `${hex16()}.${type}`;
+  if (LOCAL) {
+    const data = new Uint8Array(await blob.arrayBuffer()); let text = "";
+    for (let i = 0; i < data.length; i += 32768) text += String.fromCharCode(...data.subarray(i, i + 32768));
+    post({ t: "file", name: file, data: btoa(text) });
+    return file;
+  }
+  const r = await fetch(`/file/${file}`, { method: "PUT", body: blob }).catch(() => null);
+  if (!r?.ok) { toast((await r?.json().catch(() => null))?.error || "The file could not be sent."); return null; }
+  return file;
+}
+
+async function connect() {
+  if (LOCAL) { me = { name: "iPad" }; live = true; window.fromMac = heard; return post({ t: "open" }); }
+  let r;
+  try { r = await fetch("/api/me", { redirect: "manual" }); } catch { return again(); }
+  if (r.type === "opaqueredirect") return location.reload(); // Access wants a new sign-in
+  if (r.status === 401) return pairing();
+  if (!r.ok) return again();
+  me = await r.json();
+  ws = new WebSocket(`${location.origin.replace(/^http/, "ws")}/api/socket`);
+  ws.onopen = () => { wait = 1000; live = true; looking(); };
+  ws.binaryType = "arraybuffer";
+  ws.onmessage = (e) => (typeof e.data !== "string" ? picture(e.data) : e.data !== "pong" && heard(JSON.parse(e.data)));
+  ws.onclose = () => { live = false; hands?.end(true); for (const f of [...replies.values()]) f({ error: "The connection was lost." }); draw(); again(); };
+}
+function again() {
+  clearTimeout(again.timer);
+  again.timer = setTimeout(connect, wait);
+  wait = Math.min(wait * 2, 30_000);
+  if (docs.team) draw();
+}
+const looking = () => ws?.readyState === 1 && ws.send(JSON.stringify({ t: "looking", on: document.visibilityState === "visible" }));
+setInterval(() => ws?.readyState === 1 && ws.send("ping"), 30_000);
+document.addEventListener("visibilitychange", () => {
+  looking();
+  if (document.visibilityState === "visible" && me && ws?.readyState !== 1 && ws?.readyState !== 0) { clearTimeout(again.timer); wait = 1000; connect(); }
+});
+
+function heard(m) {
+  if (m.t === "hello") {
+    for (const k of Object.keys(docs)) delete docs[k];
+    Object.assign(docs, m.docs);
+    for (const k of Object.keys(docs)) if (k.startsWith("project:")) happened(k.slice(8), docs[k]);
+    mac = m.mac; pushKey = m.key; pushOn = m.push; every = m.every;
+    go(location.hash.slice(1), true);
+  } else if (m.t === "put") {
+    docs[m.key] = m.value;
+    if (m.key.startsWith("project:")) happened(m.key.slice(8), m.value);
+    if (go.next && listed(go.next)) { const id = go.next; go.next = null; return go(`${id}/plan`); }
+  }
+  else if (m.t === "drop") delete docs[m.key];
+  else if (m.t === "mac") mac = m.on;
+  else if (m.t === "frame") return pictures.get(`${m.who}/${m.n}`)?.({ ...m, blob: m.jpeg && new Blob([Uint8Array.from(atob(m.jpeg), (c) => c.charCodeAt(0))], { type: "image/jpeg" }) });
+  else if (m.t === "reply") return replies.get(m.id)?.(m);
+  else if (m.t === "voice") return speak(m);
+  else if (m.t === "hands") { if (hands && !m.on) { hands.end(true); toast(m.why || "The Mac ended it."); } return; }
+  draw();
+}
+
+// ---------------------------------------------------------------- motion
+// Every screen is drawn anew. What is on both the old and the new one (a face,
+// a title, a window, a step's dot) carries the same data-m name and travels
+// from where it was; the rest fades. Springs, so that a finger can take over
+// at any moment. With Sidecar nothing answers to the hand: a Pencil on a
+// second screen is a mouse, and pages that swing under it get in its way.
+const FEELS = {
+  calm: { z: 1, r: 0.34, hop: 8, lean: 0, gap: 8 },
+  lively: { z: 0.8, r: 0.4, hop: 34, lean: 0.00016, gap: 18 },
+  showy: { z: 0.64, r: 0.48, hop: 62, lean: 0.0003, gap: 28 },
+};
+const FEEL_NAMES = { calm: "Calm", lively: "Lively", showy: "Showy" };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const feelName = () => (LOCAL ? "calm" : FEEL_NAMES[localStorage.feel] ? localStorage.feel : "showy");
+const feel = () => FEELS[feelName()];
+const moves = () => !reduced.matches && !document.hidden;
+const plays = () => moves() && !LOCAL;
+const buzz = (p) => plays() && navigator.vibrate?.(p);
+const EASE = "cubic-bezier(.22, 1, .36, 1)";
+const bodies = new Map(), slides = new Set();
+const veiled = new Set();
+let ticking = 0, last = 0, trip = null;
+
+const picked = (e) => (e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0);
+/** Where something is now: the middle and the width; for words the left edge and the size of the letters. */
+function spot(e, size, shape) {
+  const r = e.getBoundingClientRect(), y = r.top + r.height / 2;
+  if (size) return { x: r.left, y, s: size };
+  let w = r.width;
+  if (e.dataset.k === "win") { const k = shape || picked(e); if (k && r.height) w = Math.min(w, r.height * k); }
+  return { x: r.left + r.width / 2, y, s: w };
+}
+const lettering = (e) => (e.dataset.k === "text" ? parseFloat(getComputedStyle(e).fontSize) : 0);
+const homeOf = (e) => e.closest("[data-f]")?.dataset.f;
+/** Everything that can travel and is on the screen, by name. */
+function spots() {
+  const over = $("#over").querySelector(".decide, .stage"), out = new Map();
+  for (const e of (over || $("#app")).querySelectorAll("[data-m]")) {
+    const r = e.getBoundingClientRect(), k = e.dataset.m;
+    if (r.width && r.bottom > 0 && r.top < innerHeight && (!out.has(k) || e.dataset.k2)) out.set(k, e);
+  }
+  return out;
+}
+function copy(e, old) {
+  const from = e.dataset.k === "win" && !picked(e) && old ? old : e;
+  let c;
+  if (e.dataset.k === "win") {
+    const k = picked(from); if (!k) return null;
+    c = document.createElement("canvas"); c.width = Math.min(1200, from.naturalWidth); c.height = Math.round(c.width / k);
+    try { c.getContext("2d").drawImage(from, 0, 0, c.width, c.height); } catch { return null; }
+    c.style.width = "600px"; return { c, base: 600, w: 600, h: 600 / k, shape: k };
+  }
+  c = e.cloneNode(true); c.removeAttribute("data-m");
+  c.style.setProperty("--s", e.style.getPropertyValue("--s")); // the page's policy may drop copied styles
+  c.style.opacity = "";
+  if (e.dataset.k === "face") { c.style.setProperty("--s", "88px"); return { c, base: 88, w: 88, h: 88, shape: 0 }; } // sharp at any size
+  for (const x of c.querySelectorAll?.("[data-m]") || []) x.removeAttribute("data-m");
+  if (e.dataset.k === "text") {
+    const s = getComputedStyle(e);
+    for (const p of ["fontSize", "fontWeight", "letterSpacing", "color", "lineHeight"]) c.style[p] = s[p];
+    c.style.maxWidth = `${e.offsetWidth}px`;
+  }
+  return { c, base: lettering(e) || e.offsetWidth, w: e.offsetWidth, h: e.offsetHeight, shape: 0 };
+}
+/** Lets `e` travel from where it (or its older self) was. */
+function fly(key, e, from, old, wait = 0) {
+  let b = bodies.get(key);
+  const made = copy(e, old) || (b && { c: b.c, base: b.base, w: b.w, h: b.h, shape: b.shape });
+  if (!made) return null;
+  if (b) { if (b.c !== made.c) b.c.remove(); if (b.el && b.el !== e) b.el.style.opacity = ""; } else b = { d: { x: 0, y: 0, s: 0 }, hops: [], look: [0, 0] };
+  Object.assign(b, made, { key, el: e, kind: e.dataset.k, size: lettering(e), home: homeOf(e), n: Number(e.dataset.n), v: { x: from.x, y: from.y, s: from.s }, from: { x: from.x, y: from.y, s: from.s }, goal: null, until: 0, at: performance.now() + wait });
+  b.c.classList.add("fly", b.kind); b.c.setAttribute("aria-hidden", "true"); b.c.style.opacity = "1";
+  e.style.opacity = "0"; $("#fly").append(b.c); bodies.set(key, b); paint(b); run();
+  return b;
+}
+function land(b) {
+  if (b.until) b.c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).finished.then(() => b.c.remove(), () => b.c.remove()); else b.c.remove();
+  if (b.el) b.el.style.opacity = ""; bodies.delete(b.key);
+  if (b.kind === "dot" && ![...bodies.values()].some((x) => x.kind === "dot")) { $("#app").classList.remove("unfold"); $("#line").replaceChildren(); }
+}
+const settle = () => { for (const b of [...bodies.values()]) land(b); for (const s of [...slides]) { s.v = s.to; s.d = 0; slid(s); } };
+const face = (id) => spots().get(`face:${id}`);
+/** A small jump where it stands. */
+function hop(key, wait = 0, k = 1) {
+  if (!plays()) return;
+  const e = spots().get(key); let b = bodies.get(key);
+  if (!b && e) b = fly(key, e, spot(e, lettering(e)));
+  b?.hops.push({ at: performance.now() + wait, h: feel().hop * k * Math.min(1, b.v.s / 44) });
+}
+function paint(b, now = performance.now()) {
+  const f = feel(), k = b.v.s / b.base; let { x, y } = b.v, sx = k, sy = k, turn = "";
+  b.hops = b.hops.filter((h) => now < h.at + 740);
+  for (const h of b.hops) {
+    const t = (now - h.at) / 500;
+    if (t > 0 && t < 1) y -= Math.sin(Math.PI * t) * h.h;
+    else if (t >= 1 && f.lean) { const q = Math.sin(Math.PI * (t - 1) * 2.1) * 0.15; if (q > 0) { sx *= 1 + q; sy *= 1 - q; } }
+  }
+  if (b.kind === "face") {
+    const m = Math.hypot(b.d.x, b.d.y), a = Math.min(m * f.lean, 0.26), u = m > 60 ? [b.d.x / m, b.d.y / m] : b.goal ? [0, 0.9] : [0, 0];
+    b.look = b.look.map((v, i) => v + (u[i] - v) * 0.2);
+    b.c.style.setProperty("--ex", `${b.look[0] * b.base * 0.11}px`); b.c.style.setProperty("--ey", `${b.look[1] * b.base * 0.08}px`);
+    if (a > 0.01 && !trip?.held) { const t = Math.atan2(b.d.y, b.d.x); turn = ` rotate(${t}rad) scale(${1 + a}, ${1 - a * 0.7}) rotate(${-t}rad)`; }
+    if (b.goal && b.kind === "face") { const l = 1 + (talk.level || 0) * 0.16; sx *= l; sy *= l; }
+  }
+  b.c.style.transform = `translate(${x - (b.size ? 0 : b.w / 2)}px, ${y - b.h / 2}px)${turn} scale(${sx}, ${sy})`;
+}
+function slid(s) {
+  s.el.style.translate = `0 ${s.v}px`;
+  if (!s.held && Math.abs(s.v - s.to) < 0.6 && Math.abs(s.d) < 12) { slides.delete(s); s.el.style.translate = s.to ? `0 ${s.to}px` : ""; s.then?.(); }
+}
+/** Moves a sheet up or down; a second call takes over from where it is, with its speed. */
+function slide(el, to, { from, v = 0, then, z = 1, r = 0.34 } = {}) {
+  let s = [...slides].find((x) => x.el === el);
+  if (!s) slides.add((s = { el, v: from ?? (parseFloat((el.style.translate || "0 0").split(" ")[1]) || 0), d: 0 }));
+  if (from != null) s.v = from;
+  Object.assign(s, { to, then, z, r, held: false, d: v || s.d }); slid(s); run();
+  return s;
+}
+function run() { if (!ticking) { last = performance.now(); ticking = requestAnimationFrame(tick); } }
+function tick(now) {
+  const dt = Math.min(0.05, Math.max(0, now - last) / 1000), f = feel(), n = Math.max(1, Math.ceil(dt / 0.004)), done = [];
+  last = now; ticking = 0;
+  const spring = (o, k, to, z, r) => { const w = (2 * Math.PI) / r, h = dt / n; for (let i = 0; i < n; i++) { o.d[k] += (w * w * (to - o.v[k]) - 2 * z * w * o.d[k]) * h; o.v[k] += o.d[k] * h; } };
+  for (const b of bodies.values()) b.to = b.goal ? b.goal() : b.el?.isConnected ? spot(b.el, b.size, b.shape) : null;
+  for (const b of bodies.values()) {
+    if (!b.to || (b.until && now > b.until)) { done.push(b); continue; }
+    if (trip?.held) for (const k of ["x", "y", "s"]) b.v[k] = b.from[k] + (b.to[k] - b.from[k]) * trip.p;
+    else if (now >= b.at) {
+      const z = b.kind === "face" ? f.z : Math.max(f.z, 0.86);
+      for (const k of ["x", "y", "s"]) spring(b, k, b.to[k], z, f.r);
+      if (!b.goal && !b.hops.length && Math.abs(b.v.x - b.to.x) < 0.5 && Math.abs(b.v.y - b.to.y) < 0.5 && Math.abs(b.v.s - b.to.s) < 0.5 && Math.hypot(b.d.x, b.d.y) < 8) { done.push(b); continue; }
+    }
+    paint(b, now);
+  }
+  thread();
+  for (const b of done) land(b);
+  for (const s of [...slides]) if (!s.held) { const o = { v: { y: s.v }, d: { y: s.d } }; spring(o, "y", s.to, s.z, s.r); s.v = o.v.y; s.d = o.d.y; slid(s); }
+  if (bodies.size || slides.size) run();
+}
+/** The line between the steps while they unfold from the list into the plan. */
+function thread() {
+  const dots = [...bodies.values()].filter((b) => b.kind === "dot").sort((a, b) => a.n - b.n), box = $("#line");
+  while (box.childElementCount > Math.max(0, dots.length - 1)) box.lastChild.remove();
+  for (let i = 0; i + 1 < dots.length; i++) {
+    const l = box.children[i] || box.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "line")), a = dots[i], b = dots[i + 1];
+    l.setAttribute("x1", a.v.x); l.setAttribute("y1", a.v.y); l.setAttribute("x2", b.v.x); l.setAttribute("y2", b.v.y);
+    l.setAttribute("class", a.c.classList.contains("done") ? "done" : ""); l.style.strokeWidth = `${1 + Math.max(0, a.v.s - 9) * 0.27}px`;
+  }
+}
+
+/** What is left of a page once the travellers are out: the parts that fade. */
+function parts(root, gone, out = []) {
+  for (const e of root.children) {
+    if (gone.includes(e)) continue;
+    if (gone.some((x) => e.contains(x))) { if (e.matches(".ask, .tile, .pin")) out.push([e, true]); parts(e, gone, out); }
+    else out.push([e, false]);
+  }
+  return out;
+}
+function appear(root, gone, dx, dy, begin = 0) {
+  const f = feel(), list = parts(root, gone).filter(([e]) => { const r = e.getBoundingClientRect(); return r.height && r.top < innerHeight && r.bottom > 0; });
+  // A long page arrives in its larger parts, not in one block.
+  const all = list.flatMap(([e, shell]) => (!shell && e.matches(".scroll, .center, .pins, .center > div") ? [...e.children].filter((x) => x.getBoundingClientRect().top < innerHeight).map((x) => [x, false]) : [[e, shell]]));
+  return all.map(([e, shell], i) => e.animate(shell ? [{ backgroundColor: "transparent", boxShadow: "none" }, {}] : LOCAL || !moves() ? [{ opacity: begin }, {}] : [{ opacity: begin, translate: `${dx}px ${dy}px` }, { opacity: 1, translate: "0 0" }],
+    { duration: LOCAL || !moves() ? 130 : 300, delay: plays() ? Math.min(i, 9) * f.gap : 0, easing: EASE, fill: "backwards" }));
+}
+/** The old page, for a moment, without what travels. It cannot be touched. */
+function ghost(nodes, box, dx, v = 0) {
+  const g = h(".ghost", { inert: true, "aria-hidden": "true" }), tops = nodes.flatMap((n) => [n, ...n.querySelectorAll(".scroll")]).map((n) => [n, n.was || 0]);
+  g.append(...nodes); if (box) Object.assign(g.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+  $("#ghosts").append(g);
+  for (const [n, y] of tops) if (y) n.scrollTop = y;
+  for (const x of g.querySelectorAll("video")) x.pause();
+  const a = g.animate(dx ? [{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: `${dx}px 0` }] : [{ opacity: 1 }, { opacity: 0 }], { duration: plays() ? 170 : 110, easing: "ease-out", fill: "forwards" });
+  a.finished.then(() => g.remove(), () => g.remove());
+  return a;
+}
+/** Runs `change` and lets everything that is there before and after travel. `how`: "page", "news" or "over". */
+function carry(change, how, { dir = 0, begin = 0, old = null, toss = null } = {}) {
+  if (!moves() || (LOCAL && how !== "news")) { settle(); change(); return { gone: [], anims: [] }; }
+  const news = how === "news", before = new Map(), flips = new Map();
+  for (const [k, e] of spots()) before.set(k, { ...spot(e, lettering(e)), el: e, home: homeOf(e), shape: picked(e) });
+  for (const [k, b] of bodies) before.set(k, { ...b.v, el: b.el, home: b.home, flying: true });
+  if (news) for (const e of $("#app").querySelectorAll("[data-f]")) { const r = e.getBoundingClientRect(); if (r.height) flips.set(e.dataset.f, r); }
+  change();
+  for (const e of veiled) e.style.opacity = "";
+  veiled.clear();
+  const after = spots(), gone = [], f = feel();
+  let i = 0;
+  for (const [k, e] of after) {
+    const b = before.get(k); if (!b) continue;
+    if (news && !b.flying && (b.home === homeOf(e) || e.dataset.k === "text")) continue;
+    const to = spot(e, lettering(e));
+    if (!b.flying && Math.abs(b.x - to.x) < 1 && Math.abs(b.y - to.y) < 1 && Math.abs(b.s - to.s) < 1) continue;
+    const went = fly(k, e, b, b.el, begin || b.flying || e.dataset.k === "win" ? 0 : i++ * f.gap * 0.6);
+    if (!went) continue;
+    if (toss) { went.d.x += toss.x; went.d.y += toss.y; }
+    if (b.el && b.el !== e) { b.el.style.opacity = "0"; veiled.add(b.el); }
+    if (went.kind === "dot") $("#app").classList.add("unfold");
+    if (news && went.kind === "face" && !b.flying) went.hops.push({ at: performance.now() + 30, h: f.hop * 0.8 });
+    gone.push(e, ...(b.el ? [b.el] : []));
+  }
+  for (const [k, b] of [...bodies]) if (!after.has(k) && !b.until) land(b);
+  if (news && flips.size) for (const e of $("#app").querySelectorAll("[data-f]")) {
+    const was = flips.get(e.dataset.f), r = e.getBoundingClientRect();
+    if (!r.height || r.top > innerHeight || r.bottom < 0) continue;
+    if (!was) { if (!gone.some((x) => e.contains(x))) e.animate([{ opacity: 0, translate: `0 ${e.matches(".me") ? 46 : 12}px`, scale: e.matches(".me, .pin") ? 0.92 : 1 }, {}], { duration: LOCAL ? 200 : 380, easing: f.z < 0.9 ? "cubic-bezier(.3, 1.35, .5, 1)" : EASE }); }
+    else if (Math.abs(was.left - r.left) > 1 || Math.abs(was.top - r.top) > 1) e.animate([{ translate: `${was.left - r.left}px ${was.top - r.top}px` }, { translate: "0 0" }], { duration: 380, easing: EASE });
+  }
+  const anims = [];
+  if (old) anims.push(ghost([old.node], old.box, -dir * 26));
+  return { gone, anims };
+}
+
+/** A sheet, a question or a drawing goes on top; what was there leaves. */
+function cover(how, ...kids) {
+  const { gone } = carry(() => { leave(); $("#over").replaceChildren(...kids); }, "over"), main = kids.at(-1);
+  if (reduced.matches || document.hidden) return;
+  if (how === "stage" || LOCAL || (how === "sheet" && desk.matches)) { main.animate([{ opacity: 0 }, {}], { duration: 160, easing: "ease-out" }); if (how === "stage" && plays() && !gone.length) main.querySelector("img")?.animate([{ scale: 0.92 }, {}], { duration: 320, easing: EASE }); }
+  else { if (how === "rise") main.animate([{ opacity: 0 }, {}], { duration: 160 }); slide(main, 0, { from: how === "sheet" ? main.offsetHeight : 90, z: Math.max(feel().z, 0.86) }); }
+  if (kids.length > 1) kids[0].animate([{ opacity: 0 }, {}], { duration: 200 });
+}
+function leave(v = 0) {
+  const old = [...$("#over").children]; if (!old.length || !moves()) return;
+  const flat = LOCAL || (desk.matches && old.at(-1).matches(".sheet")) || old.at(-1).matches(".stage"), main = old.at(-1), y = flat ? 0 : slideOf(main) + innerHeight - main.getBoundingClientRect().top;
+  const g = h(".ghost.full", { inert: true, "aria-hidden": "true" }, old); $("#ghosts").append(g);
+  const end = () => g.remove();
+  if (flat) return g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, fill: "forwards" }).finished.then(end, end);
+  if (old.length > 1) old[0].animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" });
+  slide(main, y + 40, { from: slideOf(main), v, then: end });
+}
+const slideOf = (el) => parseFloat((el.style.translate || "0 0").split(" ")[1]) || 0;
+/** Pull something down to put it away. The finger holds it; letting go hands over its speed. */
+function pull(el, area, done, image) {
+  let g = null;
+  area.addEventListener("pointerdown", (e) => {
+    if (image && e.target !== image) return;
+    if (!g && plays() && !e.button && e.isPrimary && !(el.matches(".sheet") && desk.matches) && !document.documentElement.classList.contains("zoomed")) g = { id: e.pointerId, x: e.clientX, y: e.clientY, h: [] };
+  });
+  area.addEventListener("pointermove", (e) => {
+    if (g?.id !== e.pointerId) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.on) {
+      if (Math.hypot(dx, dy) < 10) return;
+      if (dy < Math.abs(dx)) return (g = null);
+      g.on = true; g.y = e.clientY - (image ? 0 : slideOf(el)); area.setPointerCapture(g.id); draw.hold++;
+      for (const s of [...slides]) if (s.el === el) slides.delete(s);
+      return;
+    }
+    const y = e.clientY - g.y, to = y > 0 ? y : -(-y * 120 * 0.55) / (120 + 0.55 * -y);
+    if (image) { const p = Math.max(0, Math.min(1, to / 420)); image.style.transform = `translate(${dx * 0.8}px, ${to}px) scale(${1 - p * 0.35})`; el.style.setProperty("--a", 1 - p * 0.9); }
+    else el.style.translate = `0 ${to}px`;
+    g.h.push([e.timeStamp, dx, to]); if (g.h.length > 5) g.h.shift();
+  });
+  const up = (e) => {
+    if (g?.id !== e.pointerId) return;
+    const s = g; g = null; if (!s.on) return;
+    letGo();
+    const a = s.h[0], b = s.h.at(-1), t = b && e.timeStamp - b[0] < 90 ? (b[0] - a[0]) / 1000 : 0, vx = t ? (b[1] - a[1]) / t : 0, vy = t ? (b[2] - a[2]) / t : 0, y = b?.[2] || 0;
+    addEventListener("click", stopIt, { capture: true, once: true }); setTimeout(() => removeEventListener("click", stopIt, true), 60);
+    if (e.type === "pointerup" && y + vy * 0.12 > Math.min(190, el.offsetHeight * 0.35)) done({ x: vx, y: vy });
+    else if (image) { const from = image.style.transform; image.style.transform = ""; el.style.removeProperty("--a"); image.animate([{ transform: from }, { transform: "none" }], { duration: 340, easing: EASE }); }
+    else slide(el, 0, { from: y, v: vy, z: 0.86 });
+  };
+  for (const t of ["pointerup", "pointercancel"]) area.addEventListener(t, up);
+}
+const stopIt = (e) => { e.stopPropagation(); e.preventDefault(); };
+/** News waits while a finger is on the screen or a page is on its way. */
+function letGo() { draw.hold = Math.max(0, draw.hold - 1); if (!draw.hold && draw.due) { const m = draw.due === "moved"; draw.due = null; draw(m); } }
+
+/** Back from the left edge: the page is under the finger all the way, and may be left halfway. */
+function edge() {
+  const strip = $("#edge"); let g = null;
+  strip.addEventListener("touchstart", (e) => { if (plays()) e.preventDefault(); }, { passive: false });
+  strip.addEventListener("pointerdown", (e) => { if (plays() && !g && !e.button && at.view && !desk.matches && listed(localStorage.team) && !$("#over").firstChild) { g = { id: e.pointerId, x: e.clientX, h: [], view: at.view }; strip.setPointerCapture(e.pointerId); } });
+  strip.addEventListener("pointermove", (e) => {
+    if (g?.id !== e.pointerId) return;
+    const x = e.clientX - g.x;
+    if (!g.on) {
+      if (x < 8) return;
+      g.on = true; g.x = e.clientX; at.view = null; if (at.team === "mac") { g.team = "mac"; at.team = localStorage.team; }
+      draw(true); trip = { ...(draw.last || { anims: [] }), held: true, p: 0 }; draw.hold++;
+      for (const a of trip.anims) a.pause();
+      return;
+    }
+    const p = Math.max(0, Math.min(1, x / (innerWidth * 0.82))); trip.p = p; g.h.push([e.timeStamp, p]); if (g.h.length > 5) g.h.shift();
+    for (const a of trip.anims) { const t = a.effect.getComputedTiming(); a.currentTime = Math.min(p * 1.05, 0.99) * t.endTime; }
+    run();
+  });
+  const up = (e) => {
+    if (g?.id !== e.pointerId) return;
+    const s = g; g = null; if (!s.on) return;
+    const a = s.h[0], b = s.h.at(-1), v = b && e.timeStamp - b[0] < 90 && b[0] > a[0] ? ((b[1] - a[1]) / (b[0] - a[0])) * 1000 : 0, p = trip.p, on = e.type === "pointerup" && p + v * 0.16 > 0.45, t = trip;
+    for (const x of bodies.values()) if (x.to) for (const k of ["x", "y", "s"]) x.d[k] = (x.to[k] - x.from[k]) * v;
+    trip = null; draw.hold--;
+    if (on) {
+      for (const x of t.anims) x.play();
+      draw.calm = performance.now() + 320;
+      if (history.state?.in) { edge.url = `#${at.team}`; history.back(); } else history.replaceState(null, "", `#${at.team}`);
+      if (draw.due) { draw.due = null; setTimeout(draw, 330); }
+    } else { for (const x of t.anims) x.cancel(); at.view = s.view; if (s.team) at.team = s.team; draw.due = null; draw.begin = Math.max(0, 1 - p * 2); draw(true); }
+    run();
+  };
+  for (const n of ["pointerup", "pointercancel"]) strip.addEventListener(n, up);
+}
+
+/** While you talk the team comes to listen, and moves with your voice. */
+const talk = { level: 0 };
+function gather(on) {
+  const b = $(".side .talk"), team = members();
+  $("#app").classList.toggle("listening", on && plays());
+  if (!on) { talk.stop?.(); talk.stop = null; talk.level = 0; for (const x of bodies.values()) { if (x.goal && !x.until) { x.goal = null; x.hops.push({ at: performance.now() + 60, h: feel().hop * 0.4 }); } } return; }
+  if (!plays() || !b) return;
+  team.forEach((c, i) => {
+    const e = $("#app").querySelector(`.side [data-m="face:${c.id}"], .side [data-side="side:face:${c.id}"]`); if (!e) return;
+    const key = e.dataset.m || e.dataset.side, x = bodies.get(key) || fly(key, e, spot(e), null, i * feel().gap); if (!x) return;
+    x.goal = () => { const r = b.getBoundingClientRect(), step = Math.min(98, (r.width - 10) / team.length), mid = i - (team.length - 1) / 2; return { x: r.left + r.width / 2 + mid * step, y: r.top - 92 + Math.min(40, mid * mid * 14), s: Math.min(72, step * 0.82) }; };
+  });
+}
+/** How loud it is, 0 to 1. The sound goes nowhere. */
+function hear(mic) {
+  if (!plays()) return;
+  let ctx; try { ctx = new AudioContext(); } catch { return; }
+  const a = ctx.createAnalyser(), data = new Float32Array((a.fftSize = 512)); ctx.createMediaStreamSource(mic).connect(a);
+  const id = setInterval(() => { a.getFloatTimeDomainData(data); const l = Math.min(1, Math.sqrt(data.reduce((t, x) => t + x * x, 0) / data.length) * 7); talk.level += (l - talk.level) * 0.45; $(".talk.on")?.style.setProperty("--lv", talk.level.toFixed(2)); }, 40);
+  talk.stop = () => { clearInterval(id); ctx.close().catch(() => {}); };
+}
+/** The answer flies to whoever asked. */
+function hand(button, text, who) {
+  if (!plays() || !who) return;
+  const r = button.getBoundingClientRect(), c = h("span.chip-fly", { "aria-hidden": "true" }, text); $("#fly").append(c);
+  const end = () => { const e = bodies.get(`face:${who}`)?.v || (face(who) && spot(face(who))); return e || { x: r.left + 40, y: r.top - 80 }; }, to = end();
+  c.animate([{ transform: `translate(${r.left + 12}px, ${r.top + r.height / 2 - 22}px) scale(1)`, opacity: 1 }, { opacity: 1, offset: 0.75 }, { transform: `translate(${to.x - 8}px, ${to.y - 22}px) scale(.2)`, opacity: 0 }], { duration: 380, easing: "cubic-bezier(.5, 0, .3, 1)", fill: "forwards" })
+    .finished.then(() => { c.remove(); face(who)?.classList.remove("stuck"); hop(`face:${who}`, 0, 0.6); buzz(10); }, () => c.remove());
+}
+/** What changed in a project's plan since the last picture of it. */
+const news = { done: {}, state: {} };
+function happened(id, s) {
+  const now = performance.now(), was = news.done[id], done = (s.steps || []).filter((x) => x.status === "done").map((x) => x.id);
+  if (was) for (const x of done) if (!was.has(x)) news[`${id}/${x}`] = now;
+  if (news.state[id] && news.state[id] !== "ready" && s.state === "ready") {
+    news[`${id}!`] = now;
+    if (id === at.team) { buzz([10, 60, 10, 60, 20]); setTimeout(() => (s.members || listed(id)?.members || []).forEach((m, i) => { hop(`face:${m}`, i * 90, 1.1); hop(`face:${m}`, 720 + i * 90, 0.55); }), 420); }
+  }
+  news.done[id] = new Set(done); news.state[id] = s.state;
+}
+/** Marks something that just happened, so that a redraw does not start it again. */
+function mark1(e, key, ms = 900) {
+  const t = performance.now() - (news[key] ?? -1e9);
+  if (t < ms && moves()) { e.classList.add("fresh"); e.style.setProperty("--since", `${-Math.round(t)}ms`); }
+  return e;
+}
+/** What gives a thing its name on every page. Beside the list on a wide screen only the page itself travels. */
+const tag = (e, k, m, n) => { e.dataset.k = k; e.dataset.m = m; if (n != null) e.dataset.n = n; return e; };
+const listTag = (e, k, m, n) => { tag(e, k, m, n); if (desk.matches) { delete e.dataset.m; e.dataset.side = `side:${m}`; } return e; };
+const sits = (e, f) => { e.dataset.f = f; return e; };
+
+/** A drawing that was just sent waits in the middle until the board shows it, then goes to its place. */
+const own = { files: new Map(), next: null };
+function sentPicture(id, canvas, url) {
+  own.next = { id, url, after: Math.max(0, ...pins(id).map((p) => p.id)) };
+  if (!plays()) return;
+  const r = $(".draw canvas").getBoundingClientRect(), k = canvas.width / canvas.height, c = document.createElement("canvas"), w = Math.min(r.width, r.height * k);
+  c.width = Math.min(1200, canvas.width); c.height = Math.round(c.width / k); c.getContext("2d").drawImage(canvas, 0, 0, c.width, c.height); c.style.width = "600px"; c.className = "fly win";
+  $("#fly").append(c);
+  bodies.set("pic:sent", { key: "pic:sent", kind: "win", c, base: 600, w: 600, h: 600 / k, shape: k, d: { x: 0, y: 0, s: 0 }, hops: [], look: [0, 0], at: 0, v: { x: r.left + r.width / 2, y: r.top + r.height / 2, s: w }, from: { x: 0, y: 0, s: w }, until: performance.now() + 2600, goal: () => ({ x: innerWidth / 2, y: innerHeight * 0.44, s: Math.min(260, innerWidth * 0.5) }) });
+  run();
+}
+/** The Mac gives the file its own name. */
+function arrived() {
+  const n = own.next, p = n && pins(n.id).find((x) => x.id > n.after && x.who === "you" && x.file); if (!p) return;
+  own.files.set(p.file, n.url); own.next = null;
+  const b = bodies.get("pic:sent"); if (b) { bodies.delete("pic:sent"); b.key = `pic:${p.file}`; bodies.set(b.key, b); }
+}
+
+
+// ---------------------------------------------------------------- where the user is: #team/view
+function go(hash, replace) {
+  let [t, v] = String(hash || "").split("/");
+  if (t !== "mac" && !listed(t)) { t = listed(localStorage.team) ? localStorage.team : team().projects[0]?.id || "mac"; v = null; }
+  if (t !== "mac") localStorage.team = t;
+  at.team = t; at.view = v || (t === "mac" ? "mac" : null);
+  const url = `#${t}${v ? `/${v}` : ""}`;
+  if (replace) history.replaceState(null, "", url);
+  else if (url !== location.hash) history.pushState({ in: true }, "", url);
+  draw(true);
+}
+const open = (v) => go(`${at.team}/${v}`);
+const back = () => (history.state?.in ? history.back() : go(at.team === "mac" ? localStorage.team : at.team, true));
+addEventListener("popstate", (e) => {
+  if (edge.url) { history.replaceState(null, "", edge.url); edge.url = null; return; } // the finger already went there
+  if (!me) return;
+  draw.plain = !!e.hasUAVisualTransition; // the system showed its own way back
+  go(location.hash.slice(1), true);
+});
+
+// ---------------------------------------------------------------- drawing
+function draw(moved) {
+  const now = performance.now();
+  if (draw.hold) return void (draw.due = moved === true || draw.due === "moved" ? "moved" : "news");
+  if (moved !== true && now < draw.calm) { clearTimeout(draw.timer); draw.timer = setTimeout(draw, draw.calm - now + 20); return; }
+  if (!docs.team && !docs.mac) return $("#app").replaceChildren(h(".empty", {}, h("b", {}, live ? "Waiting for your Mac" : "Connecting…"), live ? "Open Colleo on your Mac. What it is doing appears here." : ""));
+  const root = $("#app");
+  if (desk.matches && !at.view) at.view = "plan";
+  // Typing must not be interrupted by news.
+  const field = document.activeElement?.closest?.("#app .write textarea"), pos = field && [field.selectionStart, field.selectionEnd];
+  const key = `${at.team}/${at.view}`, old = $(".main .scroll"), side = $(".side .scroll")?.scrollTop;
+  const end = !old || root.dataset.key !== key || old.scrollHeight - old.scrollTop - old.clientHeight < 80, was = old?.scrollTop;
+  const change = () => {
+    root.classList.toggle("in", !!at.view);
+    root.dataset.key = key;
+    root.replaceChildren(list(), channel());
+    if (side) $(".side .scroll").scrollTop = side;
+    const now = $(".main .scroll"), chatty = ["chat", "mac"].includes(at.view) || !!person(at.view);
+    if (now) now.scrollTop = chatty && end ? now.scrollHeight : moved ? 0 : was || 0;
+    if (field && !moved) { const f = $("#app .write textarea"); if (f) { f.focus({ preventScroll: true }); f.setSelectionRange(...pos); } }
+  };
+  const from = root.dataset.key, page = from !== undefined && from !== key, begin = draw.begin || 0, dir = desk.matches ? 0 : (at.view ? 1 : 0) - (from?.endsWith("/null") ? 0 : 1);
+  arrived();
+  if (draw.plain) { settle(); change(); }
+  else {
+    const node = page && (desk.matches || root.classList.contains("in") ? $("#app .main") : $("#app .side"));
+    if (node) {
+      for (const n of [node, ...node.querySelectorAll(".scroll")]) n.was = n.scrollTop;
+      for (const i of node.querySelectorAll("img.live")) { const c = i.cloneNode(); i.after(c); i.style.display = "none"; setTimeout(() => (i.style.display = "")); }
+    }
+    const r = carry(change, page ? "page" : "news", { dir, begin, old: node && { node, box: node.getBoundingClientRect() } });
+    if (page && !document.hidden) { r.anims.push(...appear(at.view || desk.matches ? $("#app .main") : $("#app .side"), r.gone, dir * 28, dir ? 0 : 10, begin)); draw.calm = now + 320; }
+    draw.last = r;
+  }
+  draw.plain = false; draw.begin = 0;
+  stage.fresh?.();
+  navigator.setAppBadge?.(asks().length)?.catch?.(() => {});
+  decide();
+}
+draw.hold = draw.calm = 0;
+
+function dot(x, n, size, busy) {
+  const e = h(`u.dot${x.status === "done" ? ".done" : busy ? ".now" : ""}`, {}, svg("check"));
+  e.style.setProperty("--s", `${size}px`);
+  return [e, "dot", `dot:${at.team}/${x.id}`, n];
+}
+/** The plan as a small track of dots. */
+function mini(s) {
+  return h("span.mini", { role: "img", "aria-label": `${s.steps.filter((x) => x.status === "done").length} of ${s.steps.length} steps done` }, s.steps.map((x, i) => [i ? h(`s${s.steps[i - 1].status === "done" ? ".done" : ""}`) : null, listTag(...dot(x, i, 11, s.colleagues.some((c) => c.step === x.id)))]));
+}
+
+function list() {
+  const p = listed(), s = project(), d = new Map((s?.colleagues || []).map((c) => [c.id, c]));
+  const row = (view, sign, title, line, n) => sits(h("button.row", { type: "button", onclick: () => (view === "mac" ? go("mac") : open(view)), "aria-current": at.view === view ? "page" : null },
+    typeof sign === "string" ? h("span.sign", {}, svg(sign)) : sign, h("span.what", {}, listTag(h("b", {}, title), "text", `title:${view}`), typeof line === "string" ? h("i", {}, line) : line), n ? h("em", { "aria-label": `${n} new` }, String(n)) : null), `row:${view}`);
+  const chat = posts(p?.id), last = chat.at(-1), board = pins(p?.id);
+  return h("section.side", { "aria-label": "Channels" },
+    h("header.bar", {},
+      h(".grow", {}, h("button.team", { type: "button", onclick: teams, "aria-haspopup": "dialog" }, h("span", {}, p?.title || "Colleo"), svg("down"))),
+      icon("set", "Settings", () => open("settings"))),
+    !live || !mac ? h("p.off", {}, live ? "Your Mac is offline. You see how things were." : "No connection. Trying again…") : null,
+    h(".scroll", {},
+      asks().map((a) => askCard(a, 0, listTag)),
+      !pushOn && !LOCAL && "PushManager" in window ? h(".ask", {}, h("p", {}, "Know when your team needs you"), h("small", {}, "Questions and results reach you when Colleo is closed."), h(".options", {}, h("button.go", { type: "button", onclick: () => allowPush(true) }, "Turn on notifications"))) : null,
+      p ? [
+        row("plan", "plan", "Plan", p.state === "ready" ? "Every step is done" : s?.steps.length && s.steps.length <= 10 ? mini(s) : s ? `${s.steps.filter((x) => x.status === "done").length} of ${s.steps.length} steps done` : { new: "Waits for its first task", merged: "Finished", stopped: "Stopped" }[p.state] || ""),
+        row("chat", "chat", "Chat", last ? `${nameOf(last.who)}: ${last.text}` : "Nothing yet", fresh(`chat:${p.id}`, chat)),
+        row("board", "board", "Board", board.length ? `${board[0].title}` : "Pictures, links and notes", fresh(`board:${p.id}`, board)),
+      ] : null,
+      row("mac", "mac", "Your Mac", docs.mac?.task && docs.mac.busy ? docs.mac.task : "Ask for anything, like in the search bar"),
+      p ? [h("h2.people", {}, "Colleagues"), members().map((c) => row(c.id, listTag(orb(c.id, 36, moodOf(d.get(c.id))), "face", `face:${c.id}`), c.name, d.has(c.id) ? doing(d.get(c.id)) : c.role || "Free"))] : null),
+    p ? h(".write", {}, talkButton("Hold to talk to the team", (file) => act({ action: "walkie", file, project: p.id }))) : null);
+}
+
+function askCard(a, _, mark = tag) {
+  const answer = (cmd, e) => { const b = e.currentTarget.closest(".ask"); b.inert = true; hand(e.currentTarget, cmd.text, a.who); act({ ...a.cmd, ...cmd }).then((r) => { if (r.error) b.inert = false; }); };
+  const say = () => ask(a.prompt, "Your answer", "Send", (text) => act({ ...a.cmd, text }));
+  const whole = () => { if ($("#over").firstChild) return; later.delete(a.id); decide(true); };
+  return sits(h(".ask", {},
+    h("button.top", { type: "button", onclick: whole }, a.who ? mark(orb(a.who, 40, "stuck"), "face", `face:${a.who}`) : null, h("div", {}, h("small", {}, a.from), h("p", {}, a.prompt))),
+    h(".options", {},
+      a.options.map((o, i) => h(`button.go.wide${i ? ".quiet" : ""}`, { type: "button", onclick: (e) => answer({ choice: i, text: o }, e) }, o)),
+      a.free === false ? null : h(a.options.length ? "button.text" : "button.go", { type: "button", onclick: say }, a.options.length ? "Something else…" : "Answer"))), `ask:${a.id}`);
+}
+
+function channel() {
+  const v = at.view, p = listed(), main = (title, line, ...rest) => h("section.main", { "aria-label": title }, h("header.bar", {}, icon("back", "Back", back, ".back"), h(".grow", {}, desk.matches ? h("strong", {}, title) : tag(h("strong", {}, title), "text", `title:${v}`), line ? h("small", {}, line) : null), rest[0]), ...rest.slice(1));
+  if (v === "settings") return main("Settings", mac ? "" : "Your Mac is offline", null, h(".scroll", {}, settings()));
+  if (v === "mac") {
+    const m = docs.mac || { log: [], asks: [] };
+    return main("Your Mac", m.busy ? m.label : mac ? "Ready" : "Offline",
+      h("span.pair", {}, m.busy ? h("button.text", { type: "button", onclick: () => act({ action: "halt" }) }, "Stop") : null, icon("eye", "See the screen", () => watch("mac"))),
+      h(".scroll", {}, m.log.length ? talkList(m.log) : h(".empty", {}, h("b", {}, "What should your Mac do?"), "Write it as you would in the search bar."), planCard(m.plan), (m.asks || []).map((a) => askCard({ ...a, who: null, cmd: { action: "answer", id: a.id, kind: a.kind }, from: "Your Mac" }))),
+      composer("mac", "Ask your Mac", (text) => act({ action: "ask", text }), (file) => act({ action: "ask", file })));
+  }
+  if (!p || !v) return h("section.main");
+  const s = project();
+  if (v === "plan") return main(desk.matches ? p.title : "Plan", desk.matches ? (s ? `${s.steps.filter((x) => x.status === "done").length} of ${s.steps.length} steps done` : "") : p.title, desk.matches ? icon("draw", "Draw", () => sketch(p.id)) : null,
+    h(".scroll", {}, h(".center", {}, h("div", {}, plan(p, s)), beside(p))), composer("plan", s?.steps.length ? "Add to the plan" : "What should they do?", (text) => act({ action: "work", project: p.id, text }).then((r) => { if (r.ok) toast("Your Mac makes a plan. You are asked before anyone starts."); return r; })));
+  if (v === "board") {
+    see(`board:${p.id}`, pins()[0]?.id ?? 0);
+    return main("Board", p.title, icon("draw", "Draw", () => sketch(p.id)), h(".scroll", {}, pins().length ? h(".pins", {}, pins().map(pin)) : h(".empty", {}, h("b", {}, "Nothing on the board yet"), "Pictures, links and notes from you and your colleagues.")),
+      composer("board", "Write a note or paste a link", (text) => act({ action: "board.add", project: p.id, ...(/^https?:\/\/\S+$/i.test(text) ? { link: text } : { text }) }), null, p.id));
+  }
+  const c = person(v), all = posts();
+  if (c) {
+    const mine = all.filter((x) => x.who === c.id || (x.who === "you" && x.text.toLowerCase().includes(`@${c.name.toLowerCase()}`)));
+    const d = s?.colleagues.find((x) => x.id === c.id);
+    return main(c.name, d ? doing(d) : c.role, atWork(c.id) ? icon("eye", `Watch ${c.name}`, () => watch(c.id)) : null, h(".scroll", {}, talkList(mine)),
+      composer(c.id, `Tell ${c.name}`, (text) => act({ action: "say", project: p.id, text: `@${c.name} ${text}` })));
+  }
+  see(`chat:${p.id}`, all.at(-1)?.id ?? 0);
+  return main("Chat", p.title, null, h(".scroll", {}, all.length ? talkList(all) : h(".empty", {}, h("b", {}, "Say hello"), "Your colleagues write here while they work.")),
+    composer("chat", "Message, @ for someone", (text) => act({ action: "say", project: p.id, text }), null, p.id));
+}
+
+function words(text) {
+  const names = [...team().colleagues.map((c) => c.name), "everyone", "You"].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return text.split(new RegExp(`(@(?:${names.join("|")}))`, "i")).map((t, i) => (i % 2 ? h("mark", {}, t) : t));
+}
+function media(file, title) {
+  const kind = file.split(".")[1], src = own.files.get(file) || `/file/${file}`;
+  if (/^(mp4|mov|m4v)$/.test(kind)) return h("video", { src: `/file/${file}`, controls: true, playsInline: true, preload: "metadata", "aria-label": title });
+  if (/^(png|jpe?g|gif|webp|heic)$/.test(kind)) return h("button.pic", { type: "button", "aria-label": `Open ${title}`, onclick: () => view(src, title, file) }, tag(h("img", { src, alt: "", loading: own.files.has(file) ? "eager" : "lazy" }), "win", `pic:${file}`));
+  return null;
+}
+function talkList(items) {
+  let when = "", by = "";
+  return items.map((x) => {
+    const d = x.at ? day(x.at) : "", head = d && d !== when ? h("p.day", {}, (when = d)) : null, on = x.kind === "board" && pins().find((p) => p.file && x.text.endsWith(p.title));
+    const picture = on ? media(on.file, on.title) : null;
+    if (x.who === "you") { by = ""; return [head, sits(h(".post.me", {}, h(".say", {}, words(x.text), picture)), `post:${x.id ?? x.at}`)]; }
+    by = x.who;
+    const o = tag(orb(x.who, 36), "face", `face:${x.who}`); o.dataset.k2 = "last"; // everyone stands at the last thing they said
+    return [head, sits(h(".post", {}, o, h(".say", {}, h(".by", {}, h("b", {}, nameOf(x.who)), x.at ? clock(x.at) : ""), x.kind === "error" ? h("span.bad", {}, "Problem: ") : null, words(x.text), picture)), `post:${x.id ?? x.at}`)];
+  });
+}
+function pin(x) {
+  const mine = x.who === "you" && x.kind === "text";
+  return sits(h(`div.pin${mine ? ".mine" : ""}`, {}, x.file ? media(x.file, x.title) : null, mine ? null : h("b", {}, x.title), x.text && (mine || x.text !== x.title) ? h("p", {}, words(x.text)) : null,
+    x.slides?.length ? h("p", {}, x.slides.map((s) => s.title).filter(Boolean).join("\n")) : null,
+    /^https?:\/\//i.test(x.link || "") ? h("a", { href: x.link, target: "_blank", rel: "noopener noreferrer" }, new URL(x.link).hostname) : null,
+    x.file?.endsWith(".pdf") ? h("a", { href: `/file/${x.file}`, target: "_blank" }, "Open the PDF") : null, h("small", {}, mine || !person(x.who) ? null : tag(orb(x.who, 20), "face", `face:${x.who}`), mine ? null : `${nameOf(x.who)}, ${day(x.at).toLowerCase()} ${clock(x.at)}`, h("button.take", { type: "button", "aria-label": `Take ${x.title || "this note"} off the board`, onclick: () => ask("Take this off the board?", null, "Take it off", () => act({ action: "board.remove", project: at.team, id: x.id })) }, "Remove"))), `pin:${x.id}`);
+}
+function planCard(w) {
+  if (!w || w.state !== "review") return null;
+  return h(".ask", {}, h("small", {}, "The plan"), h("p", {}, w.title), h("ol", {}, w.steps.map((s) => h("li", {}, s.title + (s.who ? ` (${nameOf(s.who)})` : "")))),
+    h(".options", {}, h("button.go.wide", { type: "button", onclick: () => act({ action: "plan", go: true, rev: w.rev }) }, "Start"), h("button.go.wide.quiet", { type: "button", onclick: () => act({ action: "plan", go: false, rev: w.rev }) }, "Do not do it")));
+}
+function plan(p, s) {
+  if (!s) return h(".empty", {}, h("b", {}, { new: "No plan yet", merged: "Finished" }[p.state] || "Stopped"), "Write below what should be done.");
+  const done = s.steps.filter((x) => x.status === "done").length, open = asks().filter((a) => a.project === p.id), small = [];
+  return [
+    h(".track", { role: "progressbar", "aria-valuenow": done, "aria-valuemax": s.steps.length, "aria-label": `${done} of ${s.steps.length} steps done` }, (() => { const b = h("div"); b.style.width = `${(p.progress || 0) * 100}%`; return b; })()),
+    planCard(docs.mac?.plan),
+    s.state === "ready" ? h(".ask", {}, h(".crew", {}, members().map((c) => tag(orb(c.id, 40), "face", `face:${c.id}`))), h("p", {}, "Every step is done"), h("small", {}, s.changes ? `${s.changes.files} files changed. Your folder is unchanged until you merge.` : "Your folder is unchanged until you merge."), h(".options", {}, h("button.go.wide", { type: "button", onclick: () => ask("Merge the finished work into your folder?", null, "Merge", () => act({ action: "merge", project: p.id })) }, "Merge into my folder"))) : null,
+    open.map((a) => askCard(a)),
+    mark1(h(".steps", {}, s.steps.map((x, i) => {
+      const d = s.colleagues.find((c) => c.step === x.id), ok = x.status === "done";
+      const e = h(`div.step${ok ? ".done" : d ? ".now" : ""}`, {}, h("span.mark", {}, tag(...dot(x, i, 20, d)), d && !ok ? tag(orb(d.id, 44, moodOf(d)), "face", `face:${d.id}`) : null),
+        h(".what", {}, h("b", {}, x.title), h("p", {}, d && !ok ? `${nameOf(d.id)}: ${doing(d)}` : nameOf(x.who)), d && !ok && x.details.length ? h("ul", {}, x.details.map((t) => h(`li${t.done ? ".ok" : ""}`, {}, t.text))) : null,
+          d && !ok && !desk.matches && atWork(d.id) && small.push(d.id) <= 2 ? tile(person(d.id)) : null));
+      e.style.setProperty("--i", i);
+      return sits(mark1(e, `${p.id}/${x.id}`), `step:${x.id}`);
+    })), `${p.id}!`, 2800),
+    (s.problems || []).filter((x) => x.open).map((x) => h(".post", {}, orb(x.who, 36, "stuck"), h(".say", {}, h("span.bad", {}, "Problem: "), x.text, h("div", {}, h("button.take", { type: "button", onclick: () => act({ action: "problem.close", project: p.id, id: x.id }) }, "Mark as solved"))))),
+    ["running", "paused"].includes(s.state) ? h(".acts", {}, h("button.go.quiet", { type: "button", onclick: () => act({ action: s.state === "paused" ? "resume" : "pause", project: p.id }) }, s.state === "paused" ? "Resume" : "Pause"), h("button.text", { type: "button", onclick: () => ask("Stop the project? Finished steps stay.", null, "Stop", () => act({ action: "stop", project: p.id })) }, "Stop")) : null,
+  ];
+}
+
+// ---------------------------------------------------------------- writing
+function composer(key, hint, send, voice, files) {
+  const id = `${at.team}/${key}`;
+  const names = h(".names", { hidden: true });
+  const field = h("textarea", { rows: 1, placeholder: hint, "aria-label": hint, enterkeyhint: "send", value: drafts[id] || "" });
+  const button = icon("send", "Send", () => submit(), ".send");
+  const size = () => { field.style.height = "auto"; field.style.height = `${Math.min(144, field.scrollHeight)}px`; };
+  const change = () => {
+    drafts[id] = field.value; size(); button.disabled = !field.value.trim();
+    const typed = field.value.slice(0, field.selectionStart).match(/(?:^|\s)@([^\s@]*)$/), found = typed && files ? [...members(), { id: null, name: "everyone" }].filter((c) => c.name.toLowerCase().startsWith(typed[1].toLowerCase())) : [];
+    names.hidden = !found.length;
+    names.replaceChildren(...found.map((c) => h("button", { type: "button", onpointerdown: (e) => e.preventDefault(), onclick: () => {
+      const end = field.selectionStart, from = end - typed[1].length;
+      field.setRangeText(`${c.name} `, from, end, "end"); change(); field.focus();
+    } }, c.id ? orb(c.id, 32) : null, c.name)));
+  };
+  const submit = () => {
+    const text = field.value.trim();
+    if (!text) return;
+    field.value = ""; change();
+    send(text).then((r) => { if (r.error && !drafts[id]) { drafts[id] = text; draw(); } });
+  };
+  field.addEventListener("input", change);
+  field.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
+  requestAnimationFrame(change);
+  const mic = voice && !LOCAL && h("button.icon", { type: "button", "aria-label": "Hold to talk" }, svg("mic"));
+  if (mic) hold(mic, voice);
+  return h(".write", {}, names, h(".field", {}, files ? icon("plus", "Draw, photo or note", () => more(files)) : h("span"), field, mic, button));
+}
+function more(id) {
+  const pick = h("input", { type: "file", accept: "image/*,video/mp4,video/quicktime,application/pdf", hidden: true, onchange: async () => {
+    const f = pick.files[0]; close();
+    if (!f) return;
+    toast("Sending…");
+    const kind = { "image/jpeg": "jpg", "image/png": "png", "image/gif": "gif", "image/webp": "webp", "image/heic": "heic", "video/mp4": "mp4", "video/quicktime": "mov", "application/pdf": "pdf" }[f.type];
+    if (!kind) return toast("The board shows pictures, videos and PDF files.");
+    const file = await upload(f, kind);
+    if (file && (await act({ action: "board.add", project: id, file, title: "Photo from the phone" })).ok) toast("It is on the board and in the chat.");
+  } });
+  const row = (sign, title, line, onclick) => h("button.row", { type: "button", onclick }, h("span.sign", {}, svg(sign)), h("span.what", {}, h("b", {}, title), h("i", {}, line)));
+  sheet(h("h1", {}, "Show the team"), row("draw", "Quick drawing", "With your finger or Pencil", () => { close(); sketch(id); }),
+    row("note", "Quick note", "A sticky note on the board", () => { close(); ask("A note for the board", "Write it", "Put it up", (text) => act({ action: "board.add", project: id, text })); }),
+    row("photo", "Photo or file", "Picture, video or PDF", () => pick.click()), pick);
+}
+
+// ---------------------------------------------------------------- sheets
+function sheet(...kids) {
+  const from = document.activeElement;
+  const s = h(".sheet", { role: "dialog", "aria-modal": "true", tabIndex: -1, onkeydown: (e) => e.key === "Escape" && close() }, h(".head", {}, h("i.grab"), kids[0]), ...kids.slice(1));
+  cover("sheet", h(".shade", { onclick: () => close() }), s); pull(s, s.firstChild, (v) => close(v));
+  $("#app").inert = true; close.from = from;
+  s.focus({ preventScroll: true });
+  return s;
+}
+function close(v) {
+  stage.fresh = null;
+  carry(() => { leave(v?.y); $("#over").replaceChildren(); }, "over", { toss: v }); $("#app").inert = false; deciding = null; close.stop?.(); close.stop = null;
+  close.from?.focus?.({ preventScroll: true });
+}
+function ask(title, hint, verb, done) {
+  const field = hint && h("textarea", { rows: 3, placeholder: hint, "aria-label": title });
+  const go = async () => { const text = field?.value.trim(); if (field && !text) return field.focus(); close(); await done(text); };
+  sheet(h("h1", {}, title), field ? h(".write", {}, h(".field", {}, field)) : null, h("button.go.wide", { type: "button", onclick: go }, verb), h("button.text.go.quiet.wide", { type: "button", onclick: close, hidden: !!field }, "Cancel"));
+  field?.focus();
+}
+function teams() {
+  sheet(h("h1", {}, "Projects"), team().projects.map((p) => h("button.row", { type: "button", onclick: () => { close(); go(p.id); } }, h("span.what", {}, h("b", {}, p.title),
+    h("i", {}, project(p.id)?.asks.length ? "Needs you" : { running: `${Math.round(p.progress * 100)}% done`, paused: "Paused", ready: "Ready for you", merged: "Finished", stopped: "Stopped", new: "Waits for its first task" }[p.state])), p.members.slice(0, 4).map((c) => orb(c, 26)))),
+    h("button.row", { type: "button", onclick: () => projectForm() }, h("span.sign", {}, svg("plus")), h("span.what", {}, h("b", {}, "New project"))),
+    listed() ? h("button.row", { type: "button", onclick: () => projectForm(listed()) }, h("span.sign", {}, svg("set")), h("span.what", {}, h("b", {}, `Change ${listed().title}`))) : null);
+}
+
+// ---------------------------------------------------------------- projects, colleagues and settings
+const offline = () => !mac && (toast("Your Mac is offline. Try again when it is back."), true);
+/** Buttons to choose from: `many` of them, or one. */
+function choice(label, options, picked, many) {
+  const on = new Set(picked), group = h(".chips", { role: "group", "aria-label": label });
+  const show = () => group.replaceChildren(...options.map((o) => h("button.chip", { type: "button", "aria-pressed": String(on.has(o.value)), onclick: () => {
+    if (many) on.has(o.value) ? on.delete(o.value) : on.add(o.value); else { on.clear(); on.add(o.value); }
+    show();
+  } }, o.sign, o.title)));
+  show();
+  return { node: h(".part", {}, h("h2", {}, label), group), get value() { return [...on]; } };
+}
+function entry(label, value, hint, rows) {
+  const f = h(rows ? "textarea" : "input", { value: value || "", placeholder: hint, "aria-label": label, maxLength: rows ? 4000 : 90, ...(rows ? { rows } : { enterkeyhint: "done" }) });
+  return { node: h("label.part", {}, h("h2", {}, label), f), field: f, get value() { return f.value.trim(); } };
+}
+function form(title, verb, parts, send, extra) {
+  const why = h("p.error", { role: "alert" }), button = h("button.go.wide", { type: "button", onclick: async () => {
+    button.disabled = true; why.textContent = "";
+    const r = await send();
+    if (r?.error) { why.textContent = r.error; button.disabled = false; } else { close(); draw(); }
+  } }, verb);
+  sheet(h("h1", {}, title), parts.map((p) => p?.node), why, button, extra);
+}
+function projectForm(p) {
+  if (offline()) return;
+  if (!team().colleagues.length) return colleagueForm(null, () => projectForm(p));
+  const name = entry("Name", p?.title, "Website, thesis, trip…");
+  const who = choice("Who works on it", team().colleagues.map((c) => ({ value: c.id, title: c.name, sign: orb(c.id, 26) })), p ? p.members : team().colleagues.map((c) => c.id), true);
+  if (p) return form(`Change ${p.title}`, "Save", [name, who], () => (who.value.length ? act({ action: "project.save", project: p.id, title: name.value, members: who.value.join(",") }) : { error: "Choose at least one colleague." }),
+    h("button.text.wide.bad", { type: "button", onclick: () => ask(`Remove ${p.title}? Your own folder stays as it is.`, null, "Remove", () => act({ action: "project.remove", project: p.id }).then((r) => { if (r.ok) go("", true); })) }, "Remove project"));
+  const work = entry("First task", "", "What should they do? You can also say it later.", 3);
+  const where = team().projects.length ? choice("Where the files go", [{ value: "", title: "A new folder" }, ...team().projects.map((x) => ({ value: x.id, title: `Same as ${x.title}` }))], [""]) : null;
+  form("New project", "Create", [name, who, work, where], async () => {
+    if (!name.value) { name.field.focus(); return { error: "Give the project a name." }; }
+    if (!who.value.length) return { error: "Choose at least one colleague." };
+    const r = await act({ action: "project.new", title: name.value, members: who.value.join(","), text: work.value, where: where?.value[0] || "" });
+    if (r.project) { if (listed(r.project)) go(`${r.project}/plan`); else go.next = r.project; }
+    return r;
+  });
+}
+const ENGINES = [{ value: "claude", title: "Claude Code" }, { value: "agy", title: "AGY" }, { value: "codex", title: "Codex" }];
+function colleagueForm(c, then) {
+  if (offline()) return;
+  const name = entry("Name", c?.name, "One word, such as Mia"), role = entry("Good at", c?.role, "Design, research, testing…");
+  const engine = choice("Works with", ENGINES, [c?.engine || "claude"]);
+  const spare = COLORS.find((x) => !team().colleagues.some((y) => y.color === x)) || "coral";
+  const color = choice("Colour", COLORS.map((x) => ({ value: x, title: h("span.sr", {}, x), sign: h(`span.orb.${x}`, { "aria-hidden": "true" }) })), [c?.color || spare]);
+  const rule = choice("Use the whole screen", [{ value: "ask", title: "Asks you first" }, { value: "never", title: "Never" }, ...(c?.screen === "allow" ? [{ value: "allow", title: "Without asking" }] : [])], [c?.screen || "ask"]);
+  form(c ? c.name : "New colleague", c ? "Save" : "Add", [name, role, engine, color, rule], async () => {
+    if (!name.value) { name.field.focus(); return { error: "Give your colleague a name." }; }
+    const r = await act({ action: "colleague.save", id: c?.id || "", name: name.value, role: role.value, engine: engine.value[0], color: color.value[0], screen: rule.value[0] });
+    if (r.ok && then) setTimeout(then, 600);
+    return r;
+  }, c ? h("button.text.wide.bad", { type: "button", onclick: () => ask(`Remove ${c.name} from your team?`, null, "Remove", () => act({ action: "colleague.remove", id: c.id })) }, "Remove colleague") : null);
+}
+function settings() {
+  const items = docs.settings || [], groups = [...new Set(items.map((x) => x.group))];
+  const put = async (x, value) => { if (offline()) return; const old = x.value; x.value = value; draw(); const r = await act({ action: "settings.set", key: x.key, value }); if (r.error) { x.value = old; draw(); } };
+  const row = (title, line, end, onclick, more) => h("button.row", { type: "button", onclick, ...more }, h("span.what", {}, h("b", {}, title), line ? h("i", {}, line) : null), end);
+  const pick = (x) => sheet(h("h1", {}, x.title), x.options.map((o) => row(o.title, null, o.value === x.value ? h("span.sign", {}, svg("check")) : null, () => { close(); if (o.value !== x.value) put(x, o.value); }, { "aria-pressed": String(o.value === x.value) })));
+  const card = (title, ...rows) => [h("h2", {}, title), h(".card", {}, rows)];
+  return h(".set", {},
+    items.length ? null : h("p.hint", {}, "Your Mac's settings appear here once Colleo is open there."),
+    groups.map((g) => card(g, items.filter((x) => x.group === g).map((x) => (x.kind === "switch"
+      ? row(x.title, x.note, h("span.switch", {}), () => put(x, !x.value), { role: "switch", "aria-checked": String(x.value) })
+      : row(x.title, null, h("span.now", {}, x.options.find((o) => o.value === x.value)?.title || x.value, svg("next")), () => pick(x)))))),
+    card("Colleagues", team().colleagues.map((c) => h("button.row", { type: "button", onclick: () => colleagueForm(c) }, orb(c.id, 34), h("span.what", {}, h("b", {}, c.name), h("i", {}, c.role || ENGINES.find((e) => e.value === c.engine)?.title)), h("span.now", {}, svg("next")))),
+      team().colleagues.length < 8 ? h("button.row", { type: "button", onclick: () => colleagueForm() }, h("span.sign", {}, svg("plus")), h("span.what", {}, h("b", {}, "Add a colleague"))) : null),
+    LOCAL ? null : card("This device", row("Notifications", null, h("span.now", {}, !pushOn ? "Off" : every ? "Everything important" : "Only when needed", svg("next")), notifications),
+      row("Animations", reduced.matches ? "Reduce Motion is on, so only fades are shown" : null, h("span.now", {}, FEEL_NAMES[feelName()], svg("next")), animations)),
+    h("p.hint", {}, "Letting Colleo use your real mouse, turning off its questions, keys and macOS permissions are only on your Mac."));
+}
+function animations() {
+  const say = { calm: "Small and quick", lively: "A little bounce", showy: "Jumps, stretch and more bounce" };
+  sheet(h("h1", {}, "Animations"), Object.entries(FEEL_NAMES).map(([k, t]) => h("button.row", { type: "button", "aria-pressed": String(k === feelName()), onclick: () => { localStorage.feel = k; close(); draw(); } }, h("span.what", {}, h("b", {}, t), h("i", {}, say[k])), k === feelName() ? h("span.sign", {}, svg("check")) : null)));
+}
+function notifications() {
+  const option = (title, line, on, onclick) => h("button.row", { type: "button", onclick, "aria-pressed": String(on) }, h("span.what", {}, h("b", {}, title), h("i", {}, line)), on ? h("span.sign", {}, svg("check")) : null);
+  sheet(h("h1", {}, "Notifications"), "PushManager" in window ? [
+    option("Everything important", "Questions, results and progress", pushOn && every, () => { close(); allowPush(true); }),
+    option("Only when I am needed", "Questions and permissions", pushOn && !every, () => { close(); allowPush(false); }),
+    option("Off", "You see it when you open Colleo", !pushOn, async () => { close(); await fetch("/api/push", { method: "POST", body: JSON.stringify({ sub: null }) }); pushOn = false; draw(); }),
+  ] : h("p", {}, "On iPhone and iPad, add Colleo to your Home Screen and open it there. Then notifications work."), h("p", {}, `This is “${me?.name}” on your Mac. You can remove it there in Settings, Phone & iPad.`));
+}
+async function allowPush(all) {
+  try {
+    if ((await Notification.requestPermission()) !== "granted") return toast("Notifications are blocked for Colleo in your phone's settings.");
+    const reg = await navigator.serviceWorker.ready;
+    const key = Uint8Array.from(atob(pushKey.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }));
+    const r = await fetch("/api/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sub, every: all }) });
+    if (!r.ok) throw new Error((await r.json()).error);
+    pushOn = true; every = all; draw(); toast(all ? "You hear about everything important." : "You hear from Colleo when you are needed.");
+  } catch (e) { toast(`Notifications could not be turned on. ${e.message || ""}`); }
+}
+
+// ---------------------------------------------------------------- full-screen decisions
+const later = new Set();
+let deciding = null;
+function decide(asked) {
+  const open = asks();
+  if (deciding && !open.some((a) => a.id === deciding)) { deciding = null; close(); }
+  const a = open.find((x) => !later.has(x.id)), field = asked ? null : document.activeElement;
+  if (!a || deciding || $("#over").firstChild || field?.value) return; // never over a drawing or half a sentence
+  deciding = a.id;
+  const over = (v) => { later.add(a.id); deciding = null; close(v?.y ? v : null); };
+  const answer = (cmd, b) => { box.inert = true; if (b) hand(b, cmd.text, a.who); act({ ...a.cmd, ...cmd }).then((r) => { if (r.error) { over(); draw(); } }); };
+  const box = h(".decide", { role: "alertdialog", "aria-modal": "true", "aria-label": a.prompt, tabIndex: -1,
+    onkeydown: (e) => { const n = Number(e.key) - 1; if (e.key === "Escape") over(); else if (a.options[n]) answer({ choice: n, text: a.options[n] }, box.querySelectorAll(".answers button")[n]); } },
+    h("header.bar", {}, h(".grow"), h("button.text", { type: "button", onclick: over }, "Later")),
+    h(".question", {}, a.who ? tag(orb(a.who, 76, "stuck"), "face", `face:${a.who}`) : null, h("small", {}, a.from), h("h1", {}, a.prompt)),
+    h(".answers", {}, a.options.map((o, i) => h("button", { type: "button", onclick: (e) => answer({ choice: i, text: o }, e.currentTarget) }, h("kbd", {}, String(i + 1)), h("span", {}, o))),
+      a.free === false ? null : h("button.other", { type: "button", onclick: () => { over(); ask(a.prompt, "Your answer", "Send", (text) => act({ ...a.cmd, text })); } }, a.options.length ? "Something else…" : "Write an answer")));
+  // A tap meant for what was there a moment ago must not decide anything.
+  box.inert = true; setTimeout(() => { box.inert = false; box.focus({ preventScroll: true }); }, 500);
+  cover("rise", box); $("#app").inert = true;
+  const fits = box.scrollHeight <= box.clientHeight + 1; box.classList.toggle("fits", fits);
+  pull(box, fits ? box : box.firstChild, over); // pulled down: later
+}
+
+// ---------------------------------------------------------------- live windows
+const pictures = new Map(), cams = new Map();
+let slow = false;
+const atWork = (id) => (team().desks || []).includes(id);
+function picture(data) {
+  const n = new DataView(data).getUint16(0), head = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 2, n)));
+  pictures.get(`${head.who}/${head.n}`)?.({ ...head, blob: data.byteLength > n + 2 && new Blob([new Uint8Array(data, n + 2)], { type: "image/jpeg" }) });
+}
+/** An <img> that stays live while it is on screen. One request, one picture: the connection sets the pace. */
+function camera(who, big) {
+  const key = `${who}${big ? "+" : ""}`;
+  let c = cams.get(key);
+  if (!c) cams.set(key, (c = { who, big, n: 0, edge: big ? 1600 : 960, img: tag(h("img.live", { alt: who === "mac" ? "Your Mac's screen" : `${nameOf(who)}'s window` }), "win", `win:${who}`), note: h("small.note") }));
+  c.img.style.opacity = "";
+  requestAnimationFrame(() => film(c));
+  return c;
+}
+async function film(c) {
+  if (c.on) return;
+  c.on = true; c.n = 0; c.note.textContent = c.img.src ? "" : "Getting the picture…";
+  let bad = 0;
+  const showing = () => c.img.isConnected && (c.big || !$("#over").firstChild);
+  while (showing() && linked()) {
+    if (c.fast) { await new Promise((f) => setTimeout(f, 300)); continue; }
+    if (document.visibilityState !== "visible" || (slow && !c.big && [...cams.values()].find((x) => x.on && !x.big) !== c)) {
+      if (slow) c.note.textContent = "Paused, the connection is slow. Tap to watch.";
+      await new Promise((f) => setTimeout(f, 1000)); continue;
+    }
+    const n = c.n++, began = performance.now();
+    const r = await new Promise((done) => {
+      const t = setTimeout(() => done({ late: true }), 9000);
+      pictures.set(`${c.who}/${n}`, (x) => { clearTimeout(t); done(x); });
+      post({ t: "frame", who: c.who, n, edge: c.edge });
+    });
+    pictures.delete(`${c.who}/${n}`);
+    if (r.error) { c.note.textContent = r.error; await new Promise((f) => setTimeout(f, 3000)); c.n = 0; continue; }
+    const took = performance.now() - began - (r.waited || 0);
+    if (r.blob) {
+      const old = c.img.src;
+      c.blob = r.blob; c.img.src = URL.createObjectURL(r.blob); c.note.textContent = "";
+      await c.img.decode().catch(() => {});
+      if (old) URL.revokeObjectURL(old);
+      if (took < 350 && c.edge < (c.big ? 1600 : 960)) c.edge *= 2;
+    }
+    if (r.late || took > 1200) {
+      bad = c.edge > 480 ? 0 : bad + 1; c.edge = Math.max(480, c.edge / 2); if (bad > 2) slow = true;
+    } else { bad = 0; if (took < 400) slow = false; }
+    await new Promise((f) => setTimeout(f, Math.max(0, 200 - took)));
+  }
+  c.on = false;
+}
+function tile(c) {
+  const cam = camera(c.id);
+  return h("button.tile", { type: "button", "aria-label": `Watch ${c.name}`, onclick: () => watch(c.id) }, cam.img, h("span", {}, desk.matches ? orb(c.id, 26, "busy") : null, h("b", {}, desk.matches ? c.name : "Watch"), cam.note));
+}
+/** The control center beside the plan on a large screen: windows at work, then the newest pins. */
+function beside(p) {
+  if (!desk.matches) return null;
+  const busy = members().filter((c) => atWork(c.id)).slice(0, 4), board = pins().slice(0, 4);
+  if (!busy.length && !board.length) return null;
+  return h("aside", {}, busy.length ? h(`div.wall${busy.length > 1 ? ".more" : ""}`, {}, busy.map(tile)) : null,
+    board.length ? [h("button.more", { type: "button", onclick: () => open("board") }, "Board"), h(".pins", {}, board.map(pin))] : null);
+}
+function stage(title, picture, note, mark, foot) {
+  const shut = (v) => { stage.fresh = null; close(v?.y ? v : null); draw(); };
+  picture.style.transform = picture.style.opacity = "";
+  const box = h(".stage", { role: "dialog", "aria-modal": "true", "aria-label": title, tabIndex: -1, onkeydown: (e) => e.key === "Escape" && shut() },
+    h("header.bar", {}, icon("back", "Back", shut), h(".grow", {}, h("strong", {}, title), note), h("button.go", { type: "button", onclick: mark }, svg("draw"), "Draw on it")), picture, foot);
+  cover("stage", box); pull(box, box, shut, picture);
+  $("#app").inert = true; $(".stage").focus({ preventScroll: true });
+}
+/** Under a live picture: what is happening, a question if there is one, and a line to say what to do next. */
+function under(who) {
+  const m = who === "mac", say = m ? composer("mac", "Ask your Mac", (text) => act({ action: "ask", text }), (file) => act({ action: "ask", file }))
+    : composer(who, `Tell ${nameOf(who)}`, (text) => act({ action: "say", project: at.team, text: `@${nameOf(who)} ${text}` }));
+  const news = h(".news", { "aria-live": "polite" });
+  let was;
+  const fresh = () => {
+    const a = asks().find((x) => (m ? x.from === "Your Mac" : x.who === who)), box = docs.mac || {};
+    const last = m ? (box.log || []).at(-1) : posts().filter((x) => x.who === who).at(-1);
+    const line = m ? (box.busy ? box.label : last && `${last.who === "you" ? "You: " : ""}${last.text}`) : last?.text;
+    const now = JSON.stringify([a, line, box.busy]);
+    if (now === was) return;
+    was = now;
+    news.replaceChildren(...[a ? askCard({ ...a, who: null }) : line || (m && box.busy) ? h(".line", {}, h("span", {}, line || ""), m && box.busy ? h("button.go.quiet", { type: "button", onclick: () => act({ action: "halt" }) }, "Stop") : null) : null].filter(Boolean));
+  };
+  fresh(); stage.fresh = fresh;
+  return h("footer.under", {}, news, say);
+}
+const board = () => (at.team !== "mac" ? at.team : listed(localStorage.team)?.id);
+function view(src, title, file) { stage(title, tag(h("img", { src, alt: title }), "win", `pic:${file}`), null, () => sketch(board(), src, title)); }
+function watch(who) {
+  const c = camera(who, true), near = cams.get(who), title = who === "mac" ? "Your Mac's screen" : `${nameOf(who)} at work`;
+  if (!c.img.src && near?.blob) c.img.src = URL.createObjectURL(near.blob); // what the small window showed, until the large one is here
+  const mark = () => (c.blob ? sketch(board(), URL.createObjectURL(c.blob), title) : toast("There is no picture yet."));
+  stage(title, c.img, c.note, mark, under(who));
+  if (who !== "mac" || LOCAL) return;
+  $(".stage .bar .go").replaceWith(h("button.go.steer", { type: "button", onclick: control }, svg("hand"), "Control"), icon("draw", "Draw on it", mark));
+}
+
+// ---------------------------------------------------------------- the Mac's mouse and keyboard
+// Places are fractions of the picture. A pinch only enlarges the picture here.
+const SEED = "\u200b"; // so that Backspace in an empty field still says something
+const CODES = { Minus: "-", Equal: "=", BracketLeft: "[", BracketRight: "]", Backslash: "\\", Semicolon: ";", Quote: "'", Comma: ",", Period: ".", Slash: "/", Backquote: "`", Space: "space", Enter: "return", Backspace: "delete", Delete: "forwarddelete",
+  Tab: "tab", Escape: "escape", ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", Home: "home", End: "end", PageUp: "pageup", PageDown: "pagedown", ShiftLeft: "shift", ShiftRight: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option", MetaLeft: "cmd", MetaRight: "cmd" };
+const codeKey = (c) => CODES[c] || c.match(/^(?:Key|Digit)(.)$/)?.[1].toLowerCase() || c.match(/^F\d+$/)?.[0].toLowerCase();
+const MODS = { shift: ["\u21e7", "Shift"], control: ["\u2303", "Control"], option: ["\u2325", "Option"], cmd: ["\u2318", "Command"] };
+const NAMED = { escape: ["esc", "Escape"], tab: ["tab", "Tab"], left: ["\u2190", "Left"], right: ["\u2192", "Right"], up: ["\u2191", "Up"], down: ["\u2193", "Down"], delete: ["\u232b", "Delete"], return: ["\u23ce", "Return"], space: ["", "Space"] };
+const KEYS = [
+  ["escape", ..."123456789".split("").map((n) => `f${n}`), "f10", "f11", "f12"],
+  [..."`1234567890-=", ["delete", 1.5]],
+  [["tab", 1.5], ..."qwertyuiop[]\\"],
+  [["caps", 1.75], ..."asdfghjkl;'", ["return", 1.75]],
+  [["shift", 2.25], ..."zxcvbnm,./", ["shift", 2.25]],
+  [["control", 1.25], ["option", 1.25], ["cmd", 1.5], ["space", 4.6], ["cmd", 1.5], "left", "up", "down", "right"],
+];
+const SHIFTED = Object.fromEntries([..."`1234567890-=[]\\;',./"].map((k, i) => [k, '~!@#$%^&*()_+{}|:"<>?'[i]]));
+const letters = (t) => (window.Intl?.Segmenter ? [...new Intl.Segmenter().segment(t)].map((x) => x.segment) : [...t]);
+let hands = null;
+const kept = (key, other) => localStorage[key] || other;
+async function control() {
+  if (hands || control.busy || offline()) return;
+  control.busy = true;
+  const r = await act({ action: "control.start" });
+  control.busy = false;
+  if (!r.ok) return;
+  const c = cams.get("mac+");
+  if (c?.img.isConnected && !document.hidden) takeHands(c); else act({ action: "control.stop" });
+}
+function takeHands(c) {
+  const box = $(".stage"), foot = $(".under"), img = c.img;
+  let mode = kept("handsPointer", "touch"), board = kept("handsKeys", "phone"), typing = kept("handsTyping", "live"), open = false;
+
+  // ---- what goes to the Mac, in order; movements of one moment become one
+  const out = [];
+  let due = 0;
+  const flush = () => { clearTimeout(due); due = 0; while (out.length) { const e = out.splice(0, 100); if (linked()) post({ t: "hands", e }); } };
+  const n5 = (v) => Math.round(Math.max(0, Math.min(1, v)) * 1e5) / 1e5;
+  const put = (e) => {
+    const was = out.at(-1), kind = e[0];
+    if (kind === "m" && was?.[0] === "m") out.pop();
+    if (kind === "s" && was?.[0] === "s") { was[3] += e[3]; was[4] += e[4]; } else out.push(e);
+    if (kind === "m" || kind === "s") due ||= setTimeout(flush, 33); else flush();
+  };
+
+  // ---- the picture: enlarged and moved here only
+  const arrow = h("i.arrow", { hidden: true }, svg("hand")), glass = h(".glass", { role: "application", "aria-label": "Your Mac's screen, under your control" }, arrow);
+  let z = 1, px = 0, py = 0, W = 1, H = 1, fw = 1, fh = 1;
+  const cur = { x: 0.5, y: 0.5 };
+  const lay = () => {
+    W = glass.clientWidth || 1; H = glass.clientHeight || 1;
+    const shape = picked(img) || 1.6;
+    fw = Math.min(W, H * shape); fh = fw / shape;
+    const keep = (p, size, room) => (size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, p)));
+    px = keep(px, fw * z, W); py = keep(py, fh * z, H);
+    img.style.width = `${fw}px`; img.style.height = `${fh}px`; img.style.transform = `translate(${px}px, ${py}px) scale(${z})`;
+    arrow.style.transform = `translate(${px + cur.x * fw * z}px, ${py + cur.y * fh * z}px)`;
+  };
+  const zoom = (x, y, to) => { to = Math.max(1, Math.min(8, to)); px = x - ((x - px) * to) / z; py = y - ((y - py) * to) / z; z = to; };
+  const place = (p) => { const r = glass.getBoundingClientRect(); return { x: n5((p.x - r.left - px) / (fw * z)), y: n5((p.y - r.top - py) / (fh * z)) }; };
+  /** Keep the pointer in the enlarged part. */
+  const follow = () => {
+    const x = px + cur.x * fw * z, y = py + cur.y * fh * z, m = Math.min(56, W / 4, H / 4);
+    px += x < m ? m - x : x > W - m ? W - m - x : 0; py += y < m ? m - y : y > H - m ? H - m - y : 0;
+    lay();
+  };
+  const to = (p) => { cur.x = p.x; cur.y = p.y; };
+  const ring = (big) => {
+    if (reduced.matches) return;
+    const r = h("i.ring"); r.style.left = `${px + cur.x * fw * z}px`; r.style.top = `${py + cur.y * fh * z}px`; glass.append(r);
+    r.animate([{ transform: "scale(.4)", opacity: 0.9 }, { transform: `scale(${big ? 1.5 : 1})`, opacity: 0 }], { duration: big ? 420 : 260, easing: "ease-out" }).finished.finally(() => r.remove());
+  };
+
+  // ---- keys
+  const mods = new Map(); // name -> held (a finger is on it), once (for the next key), lock
+  const paintMods = () => box.querySelectorAll("[data-mod]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mod === "caps" ? mods.get("shift") === "lock" : mods.has(b.dataset.mod)));
+  const setMod = (m, how) => { if (how && !mods.has(m)) put(["k", m, 1]); if (!how && mods.has(m)) put(["k", m, 0]); how ? mods.set(m, how) : mods.delete(m); paintMods(); };
+  let used = false;
+  const spent = () => { used = true; for (const [m, how] of [...mods]) if (how === "once") setMod(m); };
+  const key = (k) => { put(["k", k, 1]); put(["k", k, 0]); spent(); };
+  const click = (b, n) => { put(["d", b, cur.x, cur.y, n]); put(["u", b, cur.x, cur.y, n]); ring(b); spent(); };
+  function keycap(k, wide = 1) {
+    const mod = k === "caps" || MODS[k], [label, name] = MODS[k] || NAMED[k] || (k === "caps" ? ["caps", "Caps lock"] : [k.toUpperCase(), k]);
+    const b = h("button.key", { type: "button", "aria-label": name }, SHIFTED[k] ? h("small", {}, SHIFTED[k]) : null, label);
+    b.style.flexGrow = wide;
+    if (mod) { b.dataset.mod = k; b.setAttribute("aria-pressed", "false"); }
+    if (label.length > 1) b.classList.add("word");
+    let timer = 0, down = 0;
+    const stop = () => { clearTimeout(timer); timer = 0; b.classList.remove("down"); };
+    b.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); if (e.button) return;
+      b.setPointerCapture(e.pointerId); b.classList.add("down"); down = e.timeStamp;
+      if (k === "caps") return setMod("shift", mods.get("shift") === "lock" ? null : "lock");
+      if (mod) { if (mods.has(k)) { setMod(k); down = 0; } else { used = false; setMod(k, "held"); } return; }
+      put(["k", k, 1]);
+      const again = () => { put(["k", k, 1]); timer = setTimeout(again, 60); };
+      timer = setTimeout(again, 420);
+    });
+    const up = (e) => {
+      if (!b.classList.contains("down")) return;
+      stop();
+      if (k === "caps") return;
+      if (mod) { if (down) setMod(k, used || e.timeStamp - down > 420 || e.type !== "pointerup" ? null : "once"); return; }
+      put(["k", k, 0]); spent();
+    };
+    for (const t of ["pointerup", "pointercancel"]) b.addEventListener(t, up);
+    b.addEventListener("click", (e) => { if (e.detail) return; mod ? setMod(k === "caps" ? "shift" : k, mods.has(k === "caps" ? "shift" : k) ? null : k === "caps" ? "lock" : "once") : key(k); }); // a screen reader's tap
+    return b;
+  }
+
+  // ---- the phone's own keyboard: straight through, or a field first
+  const field = h("textarea", { rows: 1, spellcheck: false });
+  let was = SEED, draft = "", composing = false;
+  const reseed = () => { field.value = was = SEED; field.setSelectionRange(1, 1); };
+  const size = () => { field.style.height = "auto"; field.style.height = `${Math.min(110, field.scrollHeight)}px`; send.disabled = !field.value.trim(); };
+  const hint = () => { deck.querySelector(".ghosttext").hidden = composing || !!field.value.replaceAll(SEED, ""); };
+  const typed = () => {
+    hint();
+    if (typing === "field") { draft = field.value; return size(); }
+    if (composing) return;
+    const a = letters(was), b = letters(field.value);
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    const more = b.slice(i).join("").replaceAll(SEED, "");
+    for (let k = a.length - i; k > 0; k--) put(["k", "delete", 1]), put(["k", "delete", 0]);
+    if (more.length === 1 && ["cmd", "control", "option"].some((m) => mods.has(m))) { key(more === " " ? "space" : more.toLowerCase()); return reseed(); }
+    if (more) put(["t", more]);
+    if (more || a.length > i) spent();
+    was = field.value;
+    if (!was.startsWith(SEED) || was.length > 400) reseed();
+  };
+  const submit = () => {
+    if (!field.value) return key("return"); // nothing left to send: Return itself
+    for (let t = letters(field.value); t.length; ) put(["t", t.splice(0, 500).join("")]);
+    field.value = draft = ""; size(); hint(); spent();
+  };
+  field.addEventListener("compositionstart", () => { composing = true; hint(); });
+  field.addEventListener("compositionend", () => { composing = false; typed(); });
+  field.addEventListener("input", typed);
+  field.addEventListener("focus", () => { open = true; paint(); });
+  field.addEventListener("blur", () => { if (board === "phone") { open = false; paint(); } });
+  const send = icon("send", "Send", submit, ".send");
+  const stay = (b) => { b.addEventListener("pointerdown", (e) => e.preventDefault()); b.addEventListener("mousedown", (e) => e.preventDefault()); return b; }; // the keyboard stays open
+  stay(send);
+
+  // ---- the switches
+  const pair = (label, now, pick, ...two) => h(".seg", { role: "group", "aria-label": label }, two.map(([value, name, look]) => stay(h("button", { type: "button", "aria-label": name, "aria-pressed": String(now() === value), onclick: () => { pick(value); paint(); }, "data-v": value }, look ? svg(look) : name))));
+  const pointers = pair("Pointer", () => mode, (v) => { mode = localStorage.handsPointer = v; lay(); }, ["touch", "Touch", "touch"], ["pad", "Trackpad", "pad"]);
+  const boards = pair("Keyboard", () => board, (v) => { board = localStorage.handsKeys = v; open = true; paint(); if (v === "phone") field.focus(); else field.blur(); }, ["phone", "Phone keys"], ["mac", "Computer keys"]);
+  const typings = pair("Typing", () => typing, (v) => {
+    if (v === typing) return;
+    typing = localStorage.handsTyping = v; composing = false;
+    if (v === "live") reseed(); else field.value = draft;
+    size();
+  }, ["live", "Live"], ["field", "Field"]);
+  const shut = stay(icon("down", "Close the keyboard", () => { open = false; field.blur(); paint(); }));
+  const some = h(".caps", {}, ["escape", "tab", "control", "option", "cmd", "shift", "left", "up", "down", "right"].map((k) => keycap(k)));
+  const all = h(".macboard", {}, KEYS.map((r) => h(".caps", {}, r.map((k) => (Array.isArray(k) ? keycap(...k) : keycap(k))))));
+  const show = h("button.field.show", { type: "button", onclick: () => { open = !open; paint(); } }, svg("keys"), "Type on your Mac");
+  const deck = h("footer.deck", {}, h(".switches", {}, boards, typings, h("span.gap"), shut), some, h(".line1", {}, pointers, h(".field", {}, h("span.ghosttext", { "aria-hidden": "true" }, "Type on your Mac"), field, send), show), all);
+  function paint() {
+    const phone = board === "phone";
+    for (const [g, v] of [[pointers, mode], [boards, board], [typings, typing]]) for (const b of g.children) b.setAttribute("aria-pressed", String(b.dataset.v === v));
+    deck.querySelector(".switches").hidden = !open; typings.hidden = !phone; some.hidden = !open || !phone; all.hidden = !open || phone;
+    field.parentNode.hidden = !phone; show.hidden = phone; send.hidden = typing === "live";
+    field.setAttribute("aria-label", typing === "live" ? "Typing goes straight to your Mac" : "Write first, then send it to your Mac");
+    field.setAttribute("enterkeyhint", typing === "live" ? "enter" : "send"); field.setAttribute("autocapitalize", typing === "live" ? "off" : "sentences"); field.setAttribute("autocorrect", typing === "live" ? "off" : "on");
+    hint(); arrow.hidden = mode !== "pad";
+    paintMods();
+  }
+
+  // ---- fingers, a pencil, a mouse
+  const fingers = new Map();
+  let g = null, tapped = { t: 0, n: 0 }, glide = 0, pen = null;
+  const PT = 1440; // about what a picture's width is in points
+  const scroll = (dx, dy) => put(["s", cur.x, cur.y, (dx / (fw * z)) * PT, (dy / (fw * z)) * PT]);
+  const count = (e, b) => { const near = e.timeStamp - tapped.t < 380 && Math.hypot(e.clientX - tapped.x, e.clientY - tapped.y) < 26 && tapped.b === b; tapped = { t: e.timeStamp, x: e.clientX, y: e.clientY, b, n: near ? tapped.n + 1 : 1, at: near ? tapped.at : { ...cur } }; return Math.min(3, tapped.n); };
+  const both = () => { const [a, b] = [...fingers.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) }; };
+  const grab = () => { g.kind = "drag"; put(["d", 0, cur.x, cur.y, 1]); };
+  const drop = () => { put(["u", 0, cur.x, cur.y, 1]); spent(); };
+  glass.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); cancelAnimationFrame(glide);
+    if (document.activeElement !== field) glass.focus({ preventScroll: true });
+    glass.setPointerCapture(e.pointerId);
+    const p = { x: e.clientX, y: e.clientY };
+    if (e.pointerType === "mouse" || e.pointerType === "pen") {
+      if (pen) return;
+      to(place(p)); pen = { id: e.pointerId, b: e.button === 2 ? 1 : e.button === 1 ? 2 : 0, n: 1 }; pen.n = count(e, pen.b);
+      return put(["d", pen.b, cur.x, cur.y, pen.n]);
+    }
+    if (pen) return; // the hand that holds the pencil
+    fingers.set(e.pointerId, p);
+    if (fingers.size === 1) {
+      g = { kind: "", x: p.x, y: p.y, t: e.timeStamp, start: place(p), h: [], again: mode === "pad" && e.timeStamp - tapped.t < 300 };
+      g.hold = setTimeout(() => { if (!g || g.kind) return; g.kind = "held"; if (mode === "touch") to(g.start); ring(1); buzz(12); }, 450);
+    } else if (fingers.size === 2 && g && g.kind !== "drag") { clearTimeout(g.hold); g.kind = "two"; g.sub = ""; g.first = g.last = both(); }
+  });
+  glass.addEventListener("pointermove", (e) => {
+    const p = { x: e.clientX, y: e.clientY };
+    if (e.pointerType === "mouse" || pen?.id === e.pointerId) { if (pen && pen.id !== e.pointerId) return; to(place(p)); lay(); return put(["m", cur.x, cur.y]); }
+    const old = fingers.get(e.pointerId);
+    if (!old || !g) return;
+    fingers.set(e.pointerId, p);
+    const dx = p.x - old.x, dy = p.y - old.y;
+    if (g.kind === "two") {
+      if (fingers.size < 2) return;
+      const now = both(), far = Math.hypot(now.x - g.first.x, now.y - g.first.y), wide = Math.abs(now.d - g.first.d);
+      if (!g.sub) { if (mode === "pad" ? wide > 24 : wide > 10 || far > 8) g.sub = "zoom"; else if (mode === "pad" && far > 10) g.sub = "scroll"; else return; g.last = now; return; }
+      if (g.sub === "scroll") scroll((now.x - g.last.x) * 1.6, (now.y - g.last.y) * 1.6);
+      else { const r = glass.getBoundingClientRect(); zoom(g.last.x - r.left, g.last.y - r.top, (z * now.d) / Math.max(1, g.last.d)); px += now.x - g.last.x; py += now.y - g.last.y; lay(); }
+      g.last = now; return;
+    }
+    if (!g.kind || g.kind === "held") {
+      if (Math.hypot(p.x - g.x, p.y - g.y) < 8) { fingers.set(e.pointerId, old); return; }
+      clearTimeout(g.hold);
+      if (mode === "touch") to(g.start);
+      if (g.kind === "held" || g.again) grab(); else g.kind = mode === "touch" ? "scroll" : "move";
+    }
+    if (g.kind === "scroll") { scroll(dx, dy); g.h.push([e.timeStamp, p.x, p.y]); if (g.h.length > 5) g.h.shift(); return; }
+    if (mode === "touch") to(place(p));
+    else { // slow is exact, fast goes far
+      const pace = Math.hypot(dx, dy) / Math.max(1, e.timeStamp - (g.was || e.timeStamp - 16)), k = 0.7 + Math.min(1.9, pace * 1.3); g.was = e.timeStamp;
+      to({ x: n5(cur.x + (dx * k) / (fw * z)), y: n5(cur.y + (dy * k) / (fh * z)) }); follow();
+    }
+    put(["m", cur.x, cur.y]);
+  });
+  const lifted = (e) => {
+    const fine = e.type === "pointerup";
+    if (pen?.id === e.pointerId) { put(["u", pen.b, cur.x, cur.y, pen.n]); pen = null; return spent(); }
+    if (!fingers.delete(e.pointerId) || !g || fingers.size) return;
+    const s = g; g = null; clearTimeout(s.hold);
+    if (s.kind === "drag") return drop();
+    if (!fine) return;
+    if (s.kind === "two") { if (!s.sub && e.timeStamp - s.t < 400) { if (mode === "touch") to(place(s.first)); click(1, 1); } return; }
+    if (s.kind === "held") return click(1, 1);
+    if (!s.kind) { if (mode === "touch") to(s.start); const n = count(e, 0); if (n > 1) to(tapped.at); return click(0, n); } // twice at one place, however the finger wobbles
+    if (s.kind === "scroll" && s.h.length > 1) {
+      const a = s.h[0], b = s.h.at(-1), t = b[0] - a[0];
+      if (t < 8 || e.timeStamp - b[0] > 60) return;
+      let vx = (b[1] - a[1]) / t, vy = (b[2] - a[2]) / t, last = performance.now();
+      const on = (now) => { const d = Math.min(34, now - last); last = now; scroll(vx * d, vy * d); const k = Math.exp(-d / 320); vx *= k; vy *= k; if (hands && Math.hypot(vx, vy) > 0.03) glide = requestAnimationFrame(on); };
+      glide = requestAnimationFrame(on);
+    }
+  };
+  for (const t of ["pointerup", "pointercancel"]) glass.addEventListener(t, lifted);
+  glass.addEventListener("contextmenu", (e) => e.preventDefault());
+  glass.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const r = glass.getBoundingClientRect(), k = e.deltaMode ? 18 : 1;
+    if (e.ctrlKey) { zoom(e.clientX - r.left, e.clientY - r.top, z * Math.exp(-e.deltaY * k * 0.01)); return lay(); }
+    to(place({ x: e.clientX, y: e.clientY })); put(["s", cur.x, cur.y, -e.deltaX * k, -e.deltaY * k]);
+  }, { passive: false });
+
+  // ---- a keyboard that is attached to the iPad
+  const pressed = new Set();
+  const keyed = (e) => {
+    if (e.target.closest?.(".under") || e.isComposing || e.keyCode === 229) return;
+    const k = codeKey(e.code || ""), down = e.type === "keydown";
+    if (e.target === field) {
+      if (!down) return;
+      e.stopPropagation();
+      if (e.key === "Enter") { e.preventDefault(); if (typing === "field") return submit(); key("return"); return reseed(); }
+      if (typing === "field" || !k) return;
+      const chord = [e.metaKey && "cmd", e.ctrlKey && "control"].filter(Boolean);
+      if (chord.length && !(k in MODS)) { e.preventDefault(); if (e.altKey) chord.push("option"); if (e.shiftKey) chord.push("shift"); for (const m of chord) put(["k", m, 1]); key(k); for (const m of chord.reverse()) put(["k", m, 0]); reseed(); }
+      else if (["tab", "escape", "left", "right", "up", "down"].includes(k)) { e.preventDefault(); key(k); reseed(); }
+      return;
+    }
+    if (!k || (e.target.closest?.("button") && (k === "return" || k === "space" || k === "tab"))) return;
+    e.preventDefault(); e.stopPropagation();
+    if (down) pressed.add(k); else if (!pressed.delete(k)) return;
+    put(["k", k, down ? 1 : 0]); if (!down && !(k in MODS)) spent();
+  };
+  for (const t of ["keydown", "keyup"]) document.addEventListener(t, keyed, true);
+
+  // ---- the prompt, folded into one orb
+  const ball = h("button.askorb", { type: "button", "aria-label": "Ask your Mac", "aria-expanded": "false", onclick: () => {
+    const on = box.classList.toggle("asking"); ball.setAttribute("aria-expanded", String(on)); open = false; paint();
+    if (on) foot.querySelector("textarea").focus(); lay();
+  } }, svg("chat"), svg("down"));
+  const view = h(".view", {}, glass, ball), done = h("button.go.done", { type: "button", onclick: () => end() }, "Done");
+  glass.tabIndex = -1;
+  img.replaceWith(view); glass.prepend(img); foot.after(deck); box.querySelector(".bar").append(done); box.classList.add("hands");
+  const watcher = new ResizeObserver(lay); watcher.observe(glass); img.addEventListener("load", lay);
+  const beat = setInterval(() => {
+    if (!glass.isConnected) return end();
+    if (linked()) post({ t: "hands", e: [] });
+    ball.classList.toggle("needs", asks().some((a) => a.from === "Your Mac"));
+  }, 2000);
+  const hide = () => document.hidden && end();
+  document.addEventListener("visibilitychange", hide);
+  /** `gone`: the Mac or the connection ended it already. */
+  function end(gone) {
+    if (hands?.end !== end) return;
+    cancelAnimationFrame(glide); clearTimeout(g?.hold); clearInterval(beat); watcher.disconnect(); img.removeEventListener("load", lay);
+    document.removeEventListener("visibilitychange", hide); for (const t of ["keydown", "keyup"]) document.removeEventListener(t, keyed, true);
+    out.length = 0; clearTimeout(due); hands = null; c.fast = false; if (close.stop === end) close.stop = null;
+    if (!gone) act({ action: "control.stop" });
+    img.style.width = img.style.height = img.style.transform = "";
+    if (!box.isConnected) return;
+    view.replaceWith(img); deck.remove(); done.remove(); box.classList.remove("hands", "asking");
+  }
+  hands = { end }; close.stop = () => end();
+  if (typing === "live") reseed();
+  paint(); lay(); size(); c.fast = true; flow(c); flow(c);
+}
+/** While the Mac is under control: two requests under way, so a picture leaves as soon as there is one. */
+async function flow(c) {
+  while (c.fast && c.img.isConnected && linked()) {
+    const n = c.n++, began = performance.now();
+    const r = await new Promise((done) => {
+      const t = setTimeout(() => done({ late: true }), 6000);
+      pictures.set(`${c.who}/${n}`, (x) => { clearTimeout(t); done(x); });
+      post({ t: "frame", who: c.who, n, edge: c.edge });
+    });
+    pictures.delete(`${c.who}/${n}`);
+    if (r.error) { c.note.textContent = r.error; await new Promise((f) => setTimeout(f, 1500)); continue; }
+    const took = performance.now() - began - (r.waited || 0);
+    if (r.blob && n > (c.shown ?? -1)) {
+      c.shown = n; const old = c.img.src;
+      c.blob = r.blob; c.img.src = URL.createObjectURL(r.blob); c.note.textContent = "";
+      await c.img.decode().catch(() => {});
+      if (old) URL.revokeObjectURL(old);
+    }
+    if (r.late || took > 700) c.edge = Math.max(480, c.edge / 2); else if (took < 250 && c.edge < 1280) c.edge = Math.min(1600, c.edge * 2);
+    await new Promise((f) => setTimeout(f, Math.max(0, 40 - took)));
+  }
+}
+
+// ---------------------------------------------------------------- drawing, on paper or on a picture
+async function sketch(id, source, title) {
+  if (!id) return toast("Make a project first, so that the team can see it.");
+  let pic = null;
+  if (source) { pic = new Image(); pic.src = source; try { await pic.decode(); } catch { return toast("This picture cannot be drawn on."); } }
+  const c = h("canvas", { "aria-label": "Drawing area" }), g = c.getContext("2d"), done = document.createElement("canvas"), strokes = [];
+  let color = pic ? "#e0334f" : "#15161b", line = null, pen = false, size = pic && [pic.naturalWidth, pic.naturalHeight], at = { k: 1, x: 0, y: 0 }, due = 0;
+  const ink = (g, s) => {
+    const p = s.points; g.lineCap = g.lineJoin = "round"; g.strokeStyle = g.fillStyle = s.color;
+    if (p.length < 3) { g.beginPath(); g.arc(p[0][0], p[0][1], 2.6 * s.w, 0, 7); return g.fill(); }
+    for (let i = 1; i < p.length - 1; i++) {
+      const a = [(p[i - 1][0] + p[i][0]) / 2, (p[i - 1][1] + p[i][1]) / 2], b = [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2];
+      g.lineWidth = (1.4 + p[i][2] * 6.5) * s.w; g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(p[i][0], p[i][1], ...b); g.stroke();
+    }
+  };
+  const base = (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, ...size); if (pic) g.drawImage(pic, 0, 0); };
+  const place = (g) => { const d = devicePixelRatio || 1; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(d * at.k, 0, 0, d * at.k, d * at.x, d * at.y); };
+  const settle = () => { // finished strokes are drawn once and kept
+    const d = devicePixelRatio || 1, w = c.clientWidth, t = c.clientHeight;
+    if (!w || !t) return;
+    size ||= [w, t];
+    c.width = done.width = Math.round(w * d); c.height = done.height = Math.round(t * d);
+    const k = Math.min(w / size[0], t / size[1]); at = { k, x: (w - size[0] * k) / 2, y: (t - size[1] * k) / 2 };
+    const q = done.getContext("2d"); place(q); base(q); for (const s of strokes) if (s !== line) ink(q, s);
+    send.disabled = !strokes.length; paint();
+  };
+  const paint = () => { due = 0; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.drawImage(done, 0, 0); if (line) { place2(g); ink(g, line); } };
+  const place2 = (g) => { const d = devicePixelRatio || 1; g.setTransform(d * at.k, 0, 0, d * at.k, d * at.x, d * at.y); };
+  const spot = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left - at.x) / at.k, (e.clientY - r.top - at.y) / at.k, window.penForce ?? (e.pointerType === "pen" ? e.pressure : 0.45)]; };
+  c.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "pen") pen = true;
+    if (line || (pen && e.pointerType === "touch")) return; // the hand that rests beside the Pencil
+    e.preventDefault(); c.setPointerCapture(e.pointerId); document.activeElement?.blur?.();
+    line = { id: e.pointerId, color, w: 1 / at.k, points: [spot(e)] }; strokes.push(line); paint();
+  });
+  c.addEventListener("pointermove", (e) => { if (line?.id === e.pointerId) { line.points.push(...(e.getCoalescedEvents?.() || [e]).map(spot)); due ||= requestAnimationFrame(paint); } });
+  for (const t of ["pointerup", "pointercancel"]) c.addEventListener(t, (e) => { if (line?.id === e.pointerId) { const q = done.getContext("2d"); place2(q); ink(q, line); line = null; send.disabled = false; paint(); } });
+  const pens = [["p1", "#15161b", "Black"], ["p2", "#e0334f", "Red"], ["p3", "#2f74f0", "Blue"], ["p4", "#1f9d63", "Green"]].map(([k, v, n]) => h(`button.pen.${k}`, { type: "button", "aria-label": n, "aria-pressed": String(v === color), onclick: (e) => { color = v; pens.forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget))); } }));
+  const words = h("input", { placeholder: "Say something, @ for someone", "aria-label": "A few words about it", enterkeyhint: "done", onkeydown: (e) => e.key === "Enter" && words.blur() });
+  const send = h("button.go", { type: "button", disabled: true, onclick: async () => {
+    send.disabled = true;
+    const out = document.createElement("canvas"), k = pic ? Math.min(1, 2400 / Math.max(...size)) : 2;
+    out.width = Math.round(size[0] * k); out.height = Math.round(size[1] * k);
+    const q = out.getContext("2d"); q.scale(k, k); base(q); for (const s of strokes) ink(q, s);
+    const blob = await new Promise((f) => out.toBlob(f, pic ? "image/jpeg" : "image/png", 0.88)), file = blob && (await upload(blob, pic ? "jpg" : "png"));
+    if (file && (await act({ action: "board.add", project: id, file, title: pic ? `Notes on ${title}` : "Sketch", text: words.value.trim() })).ok) { sentPicture(id, out, URL.createObjectURL(blob)); arrived(); close(); draw(); toast("It is on the board and in the chat."); } else send.disabled = false;
+  } }, "Send");
+  cover("rise", h(`div.draw${pic ? ".onpic" : ""}`, { role: "dialog", "aria-modal": "true", "aria-label": pic ? "Draw on the picture" : "Quick drawing" },
+    h("header.bar", {}, h("button.text", { type: "button", onclick: () => { close(); draw(); } }, "Cancel"), h("span.pair", {}, icon("undo", "Undo", () => { strokes.pop(); settle(); }), send)), c, h(".pens", {}, h("span.pair", {}, pens), words)));
+  $("#app").inert = true;
+  const watchSize = new ResizeObserver(settle); watchSize.observe(c); close.stop = () => watchSize.disconnect();
+}
+
+// ---------------------------------------------------------------- walkie-talkie
+function talkButton(text, done) {
+  const label = h("span", {}, text), b = h("button.talk", { type: "button" }, svg("mic"), label);
+  hold(b, done, (on, mic) => { label.textContent = on ? "Listening… let go to send" : text; gather(on); if (on && mic) hear(mic); });
+  return b;
+}
+function hold(b, done, show) {
+  if (LOCAL) { // the Mac's own microphone and walkie-talkie
+    const say = (on) => (e) => { e.preventDefault(); if (b.classList.contains("on") === on) return; b.classList.toggle("on", on); if (on) draw.hold++; show?.(on); if (!on) letGo(); post({ t: "talk", on }); };
+    b.addEventListener("pointerdown", (e) => { b.setPointerCapture(e.pointerId); say(true)(e); });
+    for (const t of ["pointerup", "pointercancel"]) b.addEventListener(t, say(false));
+    return;
+  }
+  let rec = null, held = false, since = 0;
+  const start = async (e) => {
+    e.preventDefault();
+    if (held) return;
+    held = true; since = Date.now(); draw.hold++; // news must not replace the button under the finger if (e.pointerId != null) b.setPointerCapture(e.pointerId);
+    speechSynthesis?.resume?.();
+    let mic;
+    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }); } catch { if (held) { held = false; letGo(); } return toast("Allow the microphone for Colleo in your phone's settings."); }
+    if (!held) { mic.getTracks().forEach((t) => t.stop()); return toast("Hold the button while you speak."); }
+    const parts = []; rec = new MediaRecorder(mic);
+    rec.ondataavailable = (x) => parts.push(x.data);
+    rec.onstop = async () => {
+      mic.getTracks().forEach((t) => t.stop());
+      if (Date.now() - since < 500) return toast("Hold the button while you speak.");
+      try {
+        const file = await upload(await pcm(new Blob(parts, { type: rec.mimeType })), "pcm");
+        if (file) { toast("Sent"); await done(file); }
+      } catch { toast("That recording could not be read. Try again."); }
+    };
+    rec.start(); b.classList.add("on"); show?.(true, mic); buzz(12);
+  };
+  const stop = () => { if (!held) return; held = false; b.classList.remove("on"); show?.(false); if (rec?.state === "recording") rec.stop(); letGo(); };
+  b.addEventListener("pointerdown", start);
+  for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(t, stop);
+  b.addEventListener("keydown", (e) => (e.key === " " || e.key === "Enter") && !e.repeat && start(e));
+  b.addEventListener("keyup", stop);
+  b.addEventListener("contextmenu", (e) => e.preventDefault());
+}
+async function pcm(blob) { // 24 kHz, 16 bit, mono: what the Mac's speech to text takes
+  const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext, raw = await blob.arrayBuffer();
+  const sound = await new Ctx(1, 1, 24000).decodeAudioData(raw), ctx = new Ctx(1, Math.max(1, Math.ceil(sound.duration * 24000)), 24000), src = ctx.createBufferSource();
+  src.buffer = sound; src.connect(ctx.destination); src.start();
+  const x = (await ctx.startRendering()).getChannelData(0), out = new DataView(new ArrayBuffer(x.length * 2));
+  for (let i = 0; i < x.length; i++) out.setInt16(i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true);
+  return new Blob([out.buffer]);
+}
+function speak(m) {
+  toast(`${nameOf(m.who)}: ${m.text}`); hop(`face:${m.who}`);
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(m.text), i = team().colleagues.findIndex((c) => c.id === m.who);
+  u.pitch = [1.15, 0.85, 1.3, 0.95, 1.05][Math.max(0, i) % 5];
+  speechSynthesis.speak(u);
+}
+
+// ---------------------------------------------------------------- pairing
+function pairing(browser) {
+  me = null;
+  const ios = /iP(hone|ad|od)/.test(navigator.platform) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const home = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (ios && !home && !browser) {
+    return $("#app").replaceChildren(h(".start", {}, h("h1", {}, "Put Colleo on your Home Screen"), h("ol", {}, h("li", {}, "Tap the ", h("b", {}, "Share"), " button in Safari."), h("li", {}, "Choose ", h("b", {}, "Add to Home Screen"), "."), h("li", {}, "Open ", h("b", {}, "Colleo"), " there and enter the code from your Mac.")),
+      h("p", {}, "Only there can it send you notifications."), h("button.text", { type: "button", onclick: () => pairing(true) }, "Use it in the browser instead")));
+  }
+  const kind = ios ? (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) > 700 ? "iPad" : "iPhone") : /Android/.test(navigator.userAgent) ? "Android phone" : "Browser";
+  const long = self.colleoLink?.letters; // Colleo's own server: the code is also the seal, so it is longer
+  const tidy = (v) => (long ? (v.toUpperCase().replace(/[^A-Z2-7]/g, "").slice(0, long).match(/.{1,4}/g) || []).join(" ") : v.replace(/\D/g, ""));
+  const field = h("input", { ...(long ? { autocapitalize: "characters", autocomplete: "off", spellcheck: false, className: "long", placeholder: "ABCD EFGH JKLM" } : { inputMode: "numeric", autocomplete: "one-time-code", maxLength: 6, placeholder: "000000" }), "aria-label": "Code from your Mac",
+    oninput: () => { field.value = tidy(field.value); if (field.value.length === (long ? long + 2 : 6)) send(); } });
+  const why = h("p.error", { role: "alert" });
+  const send = async () => {
+    field.disabled = true; why.textContent = "";
+    const r = await fetch("/api/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: field.value, name: kind }) }).catch(() => null);
+    if (r?.ok) { history.replaceState(null, "", location.pathname); $("#app").replaceChildren(h(".empty", {}, h("b", {}, "Connecting…"))); return connect(); }
+    why.textContent = (await r?.json().catch(() => null))?.error || "No connection. Try again.";
+    field.disabled = false; field.value = ""; field.focus();
+  };
+  $("#app").replaceChildren(h(".start", {}, h("h1", {}, "Connect to your Mac"), h("p", {}, "On your Mac, open Colleo, then Settings, Phone & iPad. Enter the code you see there."), field, why));
+  const code = location.hash.match(long ? /^#code=([A-Z2-7]{12})$/ : /^#code=(\d{6})$/)?.[1];
+  if (code) { field.value = tidy(code); send(); } else field.focus();
+}
+
+// The keyboard covers a full-screen picture on iPhone and iPad: keep to the part that is visible.
+const visible = () => { const v = window.visualViewport, s = document.documentElement.style; if (v) { s.setProperty("--vh", `${v.height}px`); s.setProperty("--vt", `${v.offsetTop}px`); document.documentElement.classList.toggle("zoomed", v.scale > 1.05); } };
+visualViewport?.addEventListener("resize", visible); visualViewport?.addEventListener("scroll", visible); visible();
+
+if (!LOCAL) navigator.serviceWorker?.register("/sw.js", self.colleoLink?.register).catch(() => {});
+navigator.serviceWorker?.addEventListener("message", (e) => e.data?.open && go(e.data.open));
+desk.addEventListener("change", () => { settle(); if (me) draw(); });
+document.addEventListener("visibilitychange", () => document.hidden && settle());
+document.documentElement.classList.toggle("quiet", LOCAL);
+edge();
+draw();
+connect();

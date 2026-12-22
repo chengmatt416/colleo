@@ -1,0 +1,172 @@
+"""The lock and the copies, tried with real commands and real git."""
+
+import asyncio
+import os
+import socket
+import subprocess
+import sys
+
+import pytest
+
+from colleo.team import copies, lock
+
+pytestmark = pytest.mark.skipif(sys.platform != "darwin", reason="macOS sandbox")
+
+
+@pytest.fixture
+def place(tmp_path):
+    for d in ("home/.claude/hooks", "home/.ssh", "home/.colleo", "home/Documents", "copy", "tmp"):
+        (tmp_path / d).mkdir(parents=True)
+    (tmp_path / "home/.ssh/id").write_text("private")
+    (tmp_path / "home/.claude/settings.json").write_text("{}")
+    return tmp_path
+
+
+def sh(place, command, sock=None):
+    argv = lock.locked(["/bin/sh", "-c", command], place / "copy", place / "tmp", sock, home=place / "home")
+    return subprocess.run(argv, cwd=place / "copy", env=lock.child_env(place / "tmp"), capture_output=True, text=True, timeout=30)
+
+
+def test_it_writes_in_its_copy_and_nowhere_else(place):
+    assert sh(place, "echo hi > a.txt && mkdir d && mv a.txt d/ && echo t > $TMPDIR/t").returncode == 0
+    (place / "mine.txt").write_text("mine")
+    for command in (
+        "touch ../outside.txt",
+        "echo x > ../mine.txt",
+        "rm ../mine.txt",
+        "mv ../mine.txt .",
+        "ln -s .. up && touch up/outside.txt",
+        "ln ../mine.txt hard && echo x > hard",
+        "touch ../home/Documents/x",
+        "echo x > ../home/.claude/settings.json",
+        "mv ../home/.claude ../home/.claude2",
+        "touch ../home/.claude/hooks/x",
+        "/usr/bin/python3 -c \"open('../outside.txt','w')\"",
+        "nohup sh -c 'touch ../outside.txt'",
+    ):
+        r = sh(place, command)
+        assert r.returncode != 0, command
+    assert (place / "mine.txt").read_text() == "mine" and not (place / "outside.txt").exists()
+    assert (place / "home/.claude/settings.json").read_text() == "{}"
+    assert sh(place, "touch ../home/.claude/session").returncode == 0  # its own state
+
+
+def test_it_reads_no_secrets_and_steers_no_app(place):
+    assert "private" not in sh(place, "cat ../home/.ssh/id").stdout
+    assert sh(place, "osascript -e 'return 1'").returncode != 0
+    sh(place, "cp /usr/bin/osascript ./o")
+    r = sh(place, "./o -e 'tell application \"Finder\" to get name of startup disk'")
+    assert r.returncode != 0
+    assert sh(place, "/usr/bin/open -g -a Calculator").returncode != 0
+
+
+def test_only_the_given_channel_is_open(place):
+    # Unix socket paths are short; a relative bind keeps them so.
+    here = os.getcwd()
+    os.chdir(place / "home/.colleo")
+    try:
+        socks = []
+        for name in ("control-1.sock", "team.sock"):
+            s = socket.socket(socket.AF_UNIX)
+            s.bind(name)
+            s.listen()
+            socks.append(s)
+    finally:
+        os.chdir(here)
+    code = "import os,socket,sys; os.chdir('../home'); socket.socket(socket.AF_UNIX).connect('.colleo/'+sys.argv[1])"
+    allowed = place / "home/.colleo/team.sock"
+    try:
+        assert sh(place, f'/usr/bin/python3 -c "{code}" team.sock', allowed).returncode == 0
+        assert sh(place, f'/usr/bin/python3 -c "{code}" control-1.sock', allowed).returncode != 0
+        assert sh(place, f'/usr/bin/python3 -c "{code}" team.sock').returncode != 0
+    finally:
+        for s in socks:
+            s.close()
+
+
+def test_the_environment_has_no_keys():
+    env = lock.child_env("/t", env={"PATH": "/bin", "OPENAI_API_KEY": "x", "GH_TOKEN": "x", "SSH_AUTH_SOCK": "x", "LANG": "C"})
+    assert env["PATH"] == "/bin" and env["LANG"] == "C" and "x" not in env.values()
+
+
+def make_project(path):
+    path.mkdir()
+    run = lambda *a: subprocess.run(["git", "-c", "user.name=U", "-c", "user.email=u@x.invalid", *a], cwd=path, check=True, capture_output=True)
+    run("init", "-q")
+    (path / "a.txt").write_text("one\n")
+    run("add", ".")
+    run("commit", "-qm", "first")
+    return run
+
+
+def test_work_comes_back_only_by_merging(place):
+    project, copy = place / "site", place / "copy/site"
+    commit = make_project(project)
+    commit("config", "user.name", "U")
+    commit("config", "user.email", "u@x.invalid")
+
+    async def go():
+        root = await copies.project_root(project)
+        await copies.make_copy(root, copy, copies.branch_name("Mia Ö", "p1"))
+        assert await copies.git(copy, "remote") == ""
+        r = sh(place, "cd site && echo two >> a.txt && echo b > b.txt && git add . && git commit -qm work")
+        assert r.returncode == 0, r.stderr
+        assert sh(place, f"cd site && git push {project} HEAD:refs/heads/sneaky").returncode != 0
+        found = await copies.changes(root, copy, "colleo/mia-p1")
+        assert (found.files, found.added, found.names) == (2, 2, ("a.txt", "b.txt"))
+        assert (project / "a.txt").read_text() == "one\n"
+        sh(place, "cd site && echo late > late.txt && git add . && git commit -qm late")
+        await copies.merge(root, found.commit, "Merge Mia's work")
+        assert (project / "a.txt").read_text() == "one\ntwo\n" and not (project / "late.txt").exists()
+
+    asyncio.run(go())
+
+
+def test_a_conflict_or_unsaved_work_leaves_the_project_alone(place):
+    project, copy = place / "site", place / "copy/site"
+    commit = make_project(project)
+    commit("config", "user.name", "U")
+    commit("config", "user.email", "u@x.invalid")
+
+    async def go():
+        root = await copies.project_root(project)
+        await copies.make_copy(root, copy, "colleo/mia-p1")
+        sh(place, "cd site && echo theirs > a.txt && git commit -qam work")
+        found = await copies.changes(root, copy, "colleo/mia-p1")
+        (project / "a.txt").write_text("unsaved\n")
+        assert await copies.uncommitted(root) == 1
+        with pytest.raises(copies.CopyError):
+            await copies.merge(root, found.commit, "m")
+        assert (project / "a.txt").read_text() == "unsaved\n"
+        commit("commit", "-qam", "mine")
+        with pytest.raises(copies.CopyError, match="a.txt"):
+            await copies.merge(root, found.commit, "m")
+        assert (project / "a.txt").read_text() == "unsaved\n" and await copies.uncommitted(root) == 0
+
+    asyncio.run(go())
+
+
+def test_a_folder_that_cannot_be_copied_says_why(place):
+    async def go():
+        with pytest.raises(copies.CopyError, match="not a git project"):
+            await copies.project_root(place / "tmp")
+        with pytest.raises(copies.CopyError, match="no folder"):
+            await copies.project_root(place / "nope")
+
+    asyncio.run(go())
+
+
+@pytest.mark.parametrize("history", ["none", "no commit"])
+def test_a_project_without_a_commit_gets_one_by_itself(place, history):
+    async def go():
+        shop = place / "shop"
+        shop.mkdir()
+        (shop / "a.txt").write_text("a\n")
+        (shop / ".env").write_text("KEY=1")
+        if history == "no commit":
+            subprocess.run(["git", "init", "-q"], cwd=shop, check=True)
+        await copies.make_copy(shop, place / "mia", "colleo/mia-p1")
+        assert (place / "mia" / "a.txt").exists() and not (place / "mia" / ".env").exists()
+        assert (shop / ".env").exists()
+
+    asyncio.run(go())

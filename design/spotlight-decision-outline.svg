@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="654" height="62" viewBox="0 0 654 62" fill="none">
+  <g id="Cursor Decision">
+    <path id="Pill Outline" d="M391.0000 30.5000 L391.0000 30.5000 C391.0000 31.6400 391.0000 35.6300 388.8650 41.0024 C386.1818 48.3745 380.3745 54.1818 373.0024 56.8650 C366.2504 59.0000 359.9780 59.0000 347.4330 59.0000 L50.5670 59.0000 C38.0220 59.0000 31.7496 59.0000 24.9976 56.8650 C17.6255 54.1818 11.8182 48.3745 9.1350 41.0024 C7.0000 35.6300 7.0000 31.6400 7.0000 30.5000 L7.0000 30.5000 C7.0000 29.3600 7.0000 25.3700 9.1350 19.9976 C11.8182 12.6255 17.6255 6.8182 24.9976 4.1350 C31.7496 2.0000 38.0220 2.0000 50.5670 2.0000 L347.4330 2.0000 C359.9780 2.0000 366.2504 2.0000 373.0024 4.1350 C380.3745 6.8182 386.1818 12.6255 388.8650 19.9976 C391.0000 25.3700 391.0000 29.3600 391.0000 30.5000 Z" stroke="#000000" stroke-width="1" fill="none"/>
+    <g id="Cursor Icon">
+      <path d="M31.50 21.00 L31.50 37.50 L35.60 33.80 L38.40 39.80 L41.00 38.60 L38.30 32.70 L43.70 32.30 Z" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <circle id="Decision 1 Outline" cx="428" cy="30" r="27" stroke="#000000" stroke-width="1" fill="none"/>
+    <g id="Decision 1 Icon" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M425.00 24.70 L428.60 21.50 V38.50"/>
+      <line x1="424.40" y1="38.50" x2="432.40" y2="38.50"/>
+    </g>
+    <circle id="Decision 2 Outline" cx="492" cy="30" r="27" stroke="#000000" stroke-width="1" fill="none"/>
+    <g id="Decision 2 Icon" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M487.20 25.10 C487.20 22.60 489.40 21.50 492.00 21.50 C494.80 21.50 496.90 23.20 496.90 25.70 C496.90 28.40 494.50 30.60 487.20 38.50 H497.00"/>
+    </g>
+    <circle id="Decision 3 Outline" cx="556" cy="30" r="27" stroke="#000000" stroke-width="1" fill="none"/>
+    <g id="Decision 3 Icon" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M551.40 24.60 C551.80 22.50 553.70 21.50 556.10 21.50 C558.80 21.50 560.70 23.10 560.70 25.50 C560.70 27.90 558.90 29.70 555.20 29.70 C559.10 29.70 561.10 31.60 561.10 34.30 C561.10 37.00 558.90 38.50 556.00 38.50 C553.30 38.50 551.40 37.20 551.10 35.20"/>
+    </g>
+    <circle id="Decision 4 Outline" cx="620" cy="30" r="27" stroke="#000000" stroke-width="1" fill="none"/>
+    <g id="Decision 4 Icon" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M622.60 38.50 V21.50 L614.80 33.00 H625.40"/>
+    </g>
+  </g>
+</svg>

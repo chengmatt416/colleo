@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Colleo on the phone: motion study</title>
+<style>
+:root{--bg:#f5f5f8;--card:#fff;--ink:#15161b;--soft:#5f616b;--line:#d9dade;--press:#e7e7ec;--red:#c72c48;--ok:#1d7a50}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#c9d3d8;color:#15161b;font:16px/1.4 -apple-system,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:center;padding:16px}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}button:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+#fit{position:relative;flex:none}#ph{position:absolute;left:0;top:0;width:390px;height:790px;border-radius:46px;overflow:hidden;background:var(--bg);color:var(--ink);transform-origin:0 0;box-shadow:0 0 0 9px #101116,0 30px 60px #22334455;touch-action:none;user-select:none;-webkit-user-select:none;isolation:isolate}
+.a{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity}
+#night,#veil{position:absolute;inset:0;opacity:0;pointer-events:none}#night{background:#101116}#veil{background:var(--bg);z-index:6}
+svg.l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}line{stroke-width:4;stroke-linecap:round}
+.big{font-size:23px;font-weight:700;letter-spacing:-.4px;white-space:nowrap}.rt{font-size:17px;font-weight:600;white-space:nowrap}.rl{font-size:14.5px;color:var(--soft);white-space:nowrap;width:276px;overflow:hidden;text-overflow:ellipsis}
+.sg{width:24px;height:24px;color:var(--soft)}.sg svg,.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.hit{width:370px;height:56px;border-radius:16px}.hit:active{background:var(--press)}.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:22px;z-index:2}
+.dot{width:20px;height:20px;margin:-10px 0 0 -10px;transform-origin:50% 50%;z-index:2}.dot i{position:absolute;inset:0;border-radius:50%;background:var(--bg);border:3px solid #a9abb4}.dot.on i{background:var(--ink);border-color:var(--ink)}
+.dot svg{position:absolute;inset:0;width:20px;height:20px}.dot path{fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s .08s cubic-bezier(.23,1,.32,1)}.dot.done path{stroke-dashoffset:0}
+.step{font-size:19px;font-weight:600;white-space:nowrap}.step.done{font-weight:400;color:var(--soft)}
+.orb{width:76px;height:76px;margin:-38px 0 0 -38px;transform-origin:50% 50%;pointer-events:none;z-index:9}.orb .b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 38% 24% at 50% 17%,#ffffffc0,#fff0),radial-gradient(circle at 50% 38%,#ffffff60,#fff0 55%),radial-gradient(circle at 50% 38%,#0000 55%,#0003 95%),var(--c)}
+.eyes{position:absolute;inset:0}.eyes i{position:absolute;top:30px;width:7px;height:15px;border-radius:5px;background:#17181d;transition:height .16s,top .16s;animation:bl 4.6s infinite}.eyes i:first-child{left:26px}.eyes i:last-child{right:26px}.stuck .eyes i{height:6px;top:39px;width:11px;margin:0 -2px;animation:none}.mini{position:absolute;left:-32px;top:18px;transform:scale(.47)}@keyframes bl{0%,96%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
+.card{width:358px;height:176px;background:var(--card);border-radius:24px}.q{width:276px;font-size:17px;font-weight:600;line-height:1.3}.q small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.sheet{width:390px;height:790px;background:var(--bg);z-index:7}.Q{width:342px;font-size:31px;font-weight:700;letter-spacing:-.6px;line-height:1.16;z-index:8}.Q small{display:block;font:400 16px/1.6 -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--soft)}
+.ans{width:342px;height:72px;border-radius:24px;background:var(--card);font-size:19px;font-weight:600;padding:0 20px;z-index:8}.ans.f{background:var(--ink);color:var(--bg)}.later{font-weight:500;color:var(--soft);z-index:8;padding:10px}.grab{width:40px;height:5px;border-radius:3px;background:#b9bbc4;z-index:8}
+.pill{width:326px;height:46px;border-radius:24px;background:var(--press);font-weight:600;text-align:center}.pill.f{background:var(--ink);color:var(--bg)}.pill:active,.ans:active{filter:brightness(1.1)}
+.talk{width:358px;height:58px;border-radius:30px;background:var(--ink);color:var(--bg);font-weight:600;text-align:center;z-index:9;transform-origin:50% 50%;transition:background .2s}.talk.on{background:var(--red);color:#fff}.halo{width:358px;height:58px;border-radius:30px;background:var(--red);transform-origin:50% 50%;pointer-events:none;z-index:8}
+.field{width:366px;height:52px;border-radius:26px;background:var(--card);color:var(--soft);padding:14px 18px;box-shadow:0 2px 14px #00000014;z-index:4}
+.w{width:390px;height:244px;background:#fff;color:#15161b;border-radius:10px;overflow:hidden;z-index:8;cursor:pointer;box-shadow:0 8px 24px #0003}.w .bar{height:26px;background:#eceef1;display:flex;gap:6px;align-items:center;padding:0 12px;font-size:11px;color:#5a606c}.w .bar i{width:9px;height:9px;border-radius:50%;background:#c5c9cf}.w .in{padding:16px 60px}.w p{height:30px;border:2px solid #d5d9df;border-radius:7px;margin:0 0 11px;padding:3px 10px;font-size:13px}.w b{display:inline-block;background:#3767f0;color:#fff;font-size:13px;border-radius:7px;padding:6px 16px}
+.cap{color:#f4f4f7;font-size:19px;font-weight:600;width:300px;z-index:8}.cap small{display:block;font-size:15px;font-weight:400;color:#a9abb6}.lt{color:#f4f4f7;font-weight:600;z-index:8}
+.say{font-size:16px;line-height:1.35;width:280px}.say b{font-size:15px}.say small{color:var(--soft);margin-left:5px;font-size:13.5px}.me{width:auto;max-width:280px;background:var(--ink);color:var(--bg);padding:10px 15px;border-radius:20px 20px 6px 20px}
+.pin{width:170px;background:var(--card);border-radius:12px;padding:12px;box-shadow:0 3px 12px #0000001f;transform-origin:50% 50%;z-index:3;font-size:14.5px;line-height:1.3}.pin small{display:block;color:var(--soft);margin:9px 0 0 28px;font-size:13px}.pin .pic{height:96px;border-radius:7px;background:#e4e9f5;margin-bottom:9px;display:grid;place-items:center}.pin .pic s{display:block;width:44px;height:9px;border-radius:3px;background:#c9d2e8;margin:5px}.pin .pic s:last-child{background:#3767f0}
+.note{background:#fceb96;color:#2b2410;border-radius:3px;font:20px/1.3 "Bradley Hand","Segoe Print",cursive}.pin.ink{background:#fff;color:#15161b}.pin.ink svg{width:146px;height:90px;fill:none;stroke:#e0334f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.chip{background:var(--ink);color:var(--bg);font-weight:600;border-radius:24px;padding:11px 20px;white-space:nowrap;z-index:12;pointer-events:none}
+.dark .field{background:#26272e;color:#a9abb6}
+#side{width:340px;display:grid;gap:18px}#side h1{font-size:22px;margin:0;letter-spacing:-.3px}#side p{margin:0}#tip{min-height:92px;font-size:17px}
+#side div{display:flex;flex-wrap:wrap;gap:8px}#side button{background:#ffffffd0;border-radius:99px;padding:9px 16px;font-size:15px;font-weight:500}#side button.on{background:#15161b;color:#fff}#side button:active{transform:scale(.97)}
+</style></head><body>
+<div id="fit"><div id="ph"><div id="night"></div><svg class="l"></svg><div id="veil"></div></div></div>
+<div id="side"><h1>Colleo on the phone</h1><p id="tip" aria-live="polite"></p>
+<div><button id="e1">Ines needs you</button><button id="e2">A step is finished</button><button id="e3">Send a drawing</button></div>
+<div id="feel"><button data-f="today">Today</button><button data-f="calm">Calm</button><button data-f="lively">Lively</button><button data-f="showy">Showy</button></div>
+<div><button id="slow" aria-pressed="false">Slow motion</button><button id="again">Start over</button></div></div>
+<script>
+const $=s=>document.querySelector(s),W=$('#ph'),L=$('svg.l'),NS='http://www.w3.org/2000/svg',K=['x','y','s','o','r']
+const FEEL={today:{},calm:{z:1,r:.36,hop:8,st:0,gap:.01},lively:{z:.8,r:.4,hop:36,st:.00016,gap:.022},showy:{z:.64,r:.5,hop:66,st:.0003,gap:.038}}
+let feel=matchMedia('(prefers-reduced-motion:reduce)').matches?'today':'showy',slow=1,now=0,scale=1,S,A,all=[],finger=null,fly=[]
+const F=()=>FEEL[feel],P={mia:{n:'Mia',c:'#ff7246'},theo:{n:'Theo',c:'#5e9bff'},ines:{n:'Ines',c:'#2fb981'}}
+const IC={plan:'<path d="M6 5v14M6 5h0M12 5h7M12 12h7M12 19h7"/>',chat:'<path d="M4 6h16v10H10l-4 4v-4H4z"/>',board:'<path d="M5 4h6v9H5zM14 4h5v6h-5zM14 13h5v7h-5zM5 16h6v4H5z"/>',mac:'<path d="M4 5h16v11H4zM9 20h6"/>'}
+const act=(html,cls,tag='div',press)=>{const el=document.createElement(tag);el.className='a '+cls;el.innerHTML=html;if(press)el.onclick=()=>{if(!moved)press(el)};W.append(el);const a={el,v:{x:0,y:0,s:1,o:0,r:0},d:{x:0,y:0,s:0,o:0,r:0},t:null,hops:[]};all.push(a);return a}
+const STEPS=['Design the contact form','Save each message on the server','Connect the form','Test on phone and computer','Write a short guide']
+const SAID=[['mia','The form is ready to look at.','9:12'],['you','Great. Use the darker blue, please.'],['theo','Messages are saved now, for ninety days.','9:30'],['mia','Darker blue it is. I am connecting it to the server.','9:41'],['ines','I need a decision about the phone number.','9:44']]
+const ROWS=[['plan','Plan',''],['chat','Chat','Ines: I need a decision about the phone…'],['board','Board','The form on a phone'],['mac','Your Mac','Ask for anything, like in the search bar']]
+function build(){for(const a of all)a.el.remove();all=[];L.innerHTML='';fly=[]
+ S={view:'home',ask:true,talk:false,at:{mia:2,ines:3},done:[1,1,0,0,0],says:{mia:'Connecting the form to the server',theo:'Free',ines:'Waits for your answer'},cheer:0};A={row:{},orb:{},line:{},pin:[]}
+ A.title=act('Contact form for the website','big');A.head=act('Colleagues','rl')
+ A.card=act('','card');A.q=act('<small>Ines asks</small>Should the phone number be required?','q')
+ A.cq=act('','hit','button',()=>go('ask'));A.cq.el.setAttribute('aria-label','Open the question');A.cq.el.style.height='90px'
+ A.p1=act('Yes, always','pill f','button',e=>answer(e,'Yes, always'));A.p2=act('No, optional','pill','button',e=>answer(e,'No, optional'))
+ for(const[k,t,l]of ROWS){const r=A.row[k]={hit:act('','hit','button',()=>k==='mac'?tip('This one opens like the others. The demo has Plan, Chat and Board.'):go(k)),sign:act('<svg viewBox="0 0 24 24">'+IC[k]+'</svg>','sg'),title:act(t,'rt'),line:act(l,'rl')};r.hit.el.setAttribute('aria-label',t);r.title.el.style.pointerEvents=r.sign.el.style.pointerEvents=r.line.el.style.pointerEvents='none'}
+ A.back=act('<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>','ic','button',()=>go('home'));A.back.el.setAttribute('aria-label','Back')
+ const ln=c=>{const l=document.createElementNS(NS,'line');l.style.stroke=`var(--${c})`;L.append(l);return l}
+ A.steps=STEPS.map(t=>({base:ln('line'),fill:ln('ink'),glow:ln('ok'),k:0}));A.steps.forEach((s,i)=>{s.dot=act('<i></i><svg viewBox="0 0 20 20"><path d="M5.5 10.4l3.1 3.1L14.6 7"/></svg>','dot');s.label=act(STEPS[i],'step')});A.end=act('','')
+ A.win=act('<div class="bar"><i></i><i></i><i></i>&nbsp;Browser</div><div class="in"><p>Anna Berger</p><p>anna@example.com</p><p>I have a question</p><b>Send</b></div>','w','button',()=>go(S.view==='live'?'plan':'live'));A.win.el.setAttribute('aria-label','Mia\'s window')
+ A.lt=act('Mia at work','lt');A.cap=act('Connecting the form<small>Live. Step 3 of 5</small>','cap')
+ for(const c of Object.keys(P)){A.line[c]={n:act(P[c].n,'rt'),l:act('','rl')};}
+ A.posts=SAID.map(([w,t,h])=>act(w==='you'?t:`<b>${P[w].n}</b><small>${h}</small><br>${t}`,w==='you'?'say me':'say'));SAID.forEach(([w],i)=>{if(P[w]&&SAID.map(p=>p[0]).lastIndexOf(w)!==i)A.posts[i].el.insertAdjacentHTML('beforeend',`<div class="orb mini" style="--c:${P[w].c}"><div class="b"></div><div class="eyes"><i></i><i></i></div></div>`)})
+ addPin('mia','<div class="pic"><div><s></s><s></s><s></s></div></div><b>The form on a phone</b><small>Mia</small>','',178);addPin('theo','<b>How long messages may be kept</b><br>Ninety days is common.<small>Theo</small>','',126);addPin('you','Friendly and short. No exclamation marks.','note',116);addPin('ines','<b>Both screens fit</b><br>Checked on two phones.<small>Ines</small>','',108)
+ A.field=act('','field');A.sheet=act('','sheet');A.grab=act('','grab');A.Q=act('<small>Ines asks</small>Should the phone number be required?','Q');A.a1=act('Yes, always','ans f','button',e=>answer(e,'Yes, always'));A.a2=act('No, optional','ans','button',e=>answer(e,'No, optional'));A.later=act('Later','later','button',()=>go('home'))
+ A.halo=act('','halo');A.talk=act('Hold to talk to the team','talk','button');talker(A.talk.el);A.words=act('“Mia, make the button a bit larger”','Q');A.words.el.style.zIndex=10
+ for(const c in P){const o=A.orb[c]=act('<div class="b"></div><div class="eyes"><i></i><i></i></div>','orb');o.el.style.setProperty('--c',P[c].c);o.eyes=o.el.querySelector('.eyes');o.e={x:0,y:0}}
+ place(0);tip('Tap <b>Plan</b>. Then drag back from the left edge, slowly, and change your mind halfway.')}
+function addPin(who,html,cls,h,top){const a=act(html,'pin '+cls);a.h=h;a.who=who;A.pin[top?'unshift':'push'](a);return a}
+/* Where everything is on a screen. A finger can hold the page anywhere between two of these. */
+function layout(v){const T=new Map(),f=F(),g=f.gap||0,put=(a,x,y,s=1,o=1,r=0,d=0)=>T.set(a,{x,y,s,o,r,d}),home=v==='home',plan=v==='plan',chat=v==='chat',board=v==='board',live=v==='live',ask=v==='ask',base=home||ask,all5=S.done.every(Boolean),talk=S.talk&&home
+ const dim=talk?.12:1,who=i=>Object.keys(S.at).find(k=>S.at[k]===i);let y=108
+ put(A.title,base?20:-110,54,1,+base*dim)
+ const asking=S.ask&&base;put(A.card,16,y,1,asking?dim:0);put(A.q,82,y+16,1,asking?dim:0);put(A.cq,16,y,1,asking?.01:0);put(A.p1,32,y+82,1,asking?dim:0);put(A.p2,32,y+82+46+-0,1,0)
+ if(asking){T.get(A.p1).s=.49;put(A.p1,32,y+104,1,dim);put(A.p2,199,y+104,1,dim)}
+ A.p1.el.style.width=A.p2.el.style.width='159px';if(asking)y+=188
+ ROWS.forEach(([k],i)=>{const r=A.row[k],me=v===k,ry=y+i*58,off=base?0:-90,d=g*i;put(r.hit,10,ry,1,base?1:0);put(r.sign,26+off,ry+16,1,+base*dim,0,d);me?put(r.title,60,56,1,1):put(r.title,66+off,k==='mac'||k!=='plan'?ry+7:ry+7,1,+base*dim,0,d);put(r.line,66+off,ry+30,1,k==='plan'?0:+base*dim,0,d)})
+ const hy=y+58*4+8;put(A.head,26,hy,1,+base*dim)
+ put(A.back,base?-34:8,44,1,+!(base||live))
+ /* The plan: a short track in its row, the whole path on its page. */
+ const ty=y+40;let py=150;A.steps.forEach((s,i)=>{const w=who(i),d=g*i;if(plan){s.py=py;put(s.dot,42,py+(w?22:14),w?.6:1,1,0,d);put(s.label,82,py+(w?0:2),w?1:.9,1,0,d);py+=w?(w==='mia'?196:84):50}else{const o=base?dim:0;put(s.dot,75+i*24+(base?0:-90),ty,.5,o);put(s.label,(base?82:-20)+i*20,ty+40,.8,0)}})
+ plan?put(A.end,42,py-34,1,0):put(A.end,75+4*24+(base?0:-90),ty,1,0)
+ const m=S.at.mia,ws=m!=null&&A.steps[m];live?put(A.win,0,232,1,1):plan&&ws?put(A.win,82,ws.py+56,.5,1,0,.05):put(A.win,40,plan?300:base?hy+60:300,.06,0)
+ put(A.lt,24,58,1,+live);put(A.cap,96,500,1,+live,0,.05)
+ const order=Object.keys(P).filter(c=>!(asking&&c==='ines'));Object.keys(P).forEach((c,i)=>{const o=A.orb[c],n=A.line[c],j=order.indexOf(c),ry=hy+28+j*52,w=S.at[c],d=g*i,idx=S.at[c];n.l.el.textContent=S.says[c];n.l.el.style.color=S.ask&&c==='ines'?'var(--red)':''
+  if(plan&&idx!=null){put(n.n,82,A.steps[idx].py+27,.85,0);put(n.l,82,A.steps[idx].py+27,1,1,0,d+.04)}else{put(n.n,(base?70:-20),j<0?hy:ry+4,1,base&&j>=0?dim:0,0,d);put(n.l,(base?70:-20),j<0?hy:ry+26,1,base&&j>=0?dim:0,0,d)}
+  if(talk)return put(o,195+(i-1)*98,540+Math.abs(i-1)*26,.95,1,0,g*i)
+  if(ask)return c==='ines'?put(o,64,250,1,1):put(o,44,ry+24,.47,0)
+  if(home)return j<0?put(o,50,140,.53,1,0,d):put(o,44,ry+24,.47,1,0,d)
+  if(plan)return idx!=null?put(o,42,A.steps[idx].py+22,.58,1,0,d):all5?put(o,358-i*40,78,.5,1,0,d):put(o,-50,300,.5,0)
+  if(chat){const n=SAID.map(p=>p[0]).lastIndexOf(c);return put(o,34,PY[n]+18,.47,1,0,g*n)}
+  if(board){const k=A.pin.findIndex(p=>p.who===c),q=slots()[k];return put(o,q.x+23,q.y+A.pin[k].h-19,.29,1,0,g*k)}
+  if(live)return c==='mia'?put(o,54,524,.75,1):put(o,-60,600,.5,0)})
+ SAID.forEach(([w],i)=>{const a=A.posts[i];w==='you'?put(a,chat?374-(a.w||(a.w=a.el.offsetWidth)):420,PY[i],1,+chat,0,chat?g*i:0):put(a,chat?66:120,PY[i],1,+chat,0,chat?g*i:0)})
+ const sl=slots();A.pin.forEach((a,i)=>put(a,sl[i].x+(board?0:80),sl[i].y,board?1:.94,+board,[-1.2,1,-1,1.4,-1][i%5]*(f.z<.8?1.6:1),board?g*i:0))
+ A.field.el.textContent={plan:'Add to the plan',chat:'Message, @ for someone',board:'Write a note or paste a link',live:'Tell Mia'}[v]||A.field.el.textContent;put(A.field,12,base?800:714,1,+!base)
+ put(A.sheet,0,ask?0:S.ask&&home?60:0,1,+ask);put(A.grab,175,ask?14:60,1,+ask);put(A.Q,24,ask?306:140,ask?1:.62,+ask);put(A.a1,24,ask?560:700,1,+ask,0,ask?g*2:0);put(A.a2,24,ask?642:740,1,+ask,0,ask?g*3:0);put(A.later,316,ask?40:80,1,+ask)
+ put(A.talk,16,base?712:810,talk?1.03:1,ask?0:+base);put(A.halo,16,712,1,talk?.25:0);put(A.words,24,talk?180:230,.86,+talk,0,.12)
+ T.night=+live;return T}
+const PY=[118,208,276,356,460]
+function slots(){const h=[118,118];return A.pin.map(a=>{const c=h[0]<=h[1]?0:1,s={x:18+c*184,y:h[c]};h[c]+=a.h+18;return s})}
+function aim(a,t,delay){if(!a.t||feel==='today'){a.t=t;a.wait=null;Object.assign(a.v,{x:t.x,y:t.y,s:t.s,o:t.o,r:t.r});for(const k of K)a.d[k]=0;return}if(delay&&t.d)a.wait={at:now+t.d,t};else{a.t=t;a.wait=null}}
+function hits(T){for(const[a,t]of T)if(a.el.tagName==='BUTTON'){a.el.style.pointerEvents=t.o>0&&(!S.talk||a===A.talk)?'':'none';a.el.tabIndex=t.o>0?0:-1}}
+let night=0,nightTo=0
+function place(delay=1){const T=layout(S.view);for(const[a,t]of T)aim(a,t,delay);hits(T);nightTo=T.night;W.classList.toggle('dark',S.view==='live');for(const[i,s]of A.steps.entries()){const w=Object.values(S.at).includes(i);s.dot.el.classList.toggle('done',!!S.done[i]);s.dot.el.classList.toggle('on',!!S.done[i]||w);s.label.el.classList.toggle('done',!!S.done[i])}A.orb.ines.el.classList.toggle('stuck',S.ask)}
+const TIPS={home:'Everything folds back into the list. The path becomes the small track in the Plan row again.',plan:'The small track in the list unfolds into the whole plan, and your colleagues walk to their steps. Tap Mia’s window, or drag back from the left edge.',chat:'Everyone goes to the last thing they said. Reading and typing stay still.',board:'Colleagues stand on what they posted. Try <b>Send a drawing</b>.',live:'The small window itself became the big one. Pull it down with your finger to put it back.',ask:'A question takes the whole screen, with the person who asks. Answer, or pull it down for later.'}
+const tip=t=>$('#tip').innerHTML=t
+function go(v){if(v==='live'&&S.at.mia==null)return;S.view=v;S.talk=false;place();tip(TIPS[v])}
+const hop=(a,d=0,k=1)=>feel!=='today'&&a.hops.push({at:now+d,h:F().hop*k})
+function send(text,x,y,to,after){const c=act(text,'chip');Object.assign(c.v,{x,y,s:1,o:1});c.t={...c.v};if(feel==='today'){c.el.remove();all.splice(all.indexOf(c),1);return after()}fly.push({c,to,end:now+.42,after})}
+function answer(e,t){if(!S.ask)return;const r=e.getBoundingClientRect(),w=W.getBoundingClientRect();S.ask=false;S.says.ines='Testing with your answer';send(t,(r.left-w.left)/scale+20,(r.top-w.top)/scale,A.orb.ines,()=>{hop(A.orb.ines,0,.7);navigator.vibrate?.(10)});if(S.view==='ask')S.view='home';place();tip('Your answer flies to Ines. Her eyes open and she goes back to work.')}
+/* The finger drives the page. Letting go hands its speed to the springs. */
+let moved=false
+W.addEventListener('pointerdown',e=>{const r=W.getBoundingClientRect(),x=(e.clientX-r.left)/scale,y=(e.clientY-r.top)/scale;moved=false;const v=S.view,m=['plan','chat','board'].includes(v)&&x<64?'x':v==='ask'||v==='live'?'y':0;if(m)finger={m,x,y,h:[],id:e.pointerId,to:v==='live'?'plan':'home'}})
+W.addEventListener('pointermove',e=>{if(!finger||e.pointerId!==finger.id)return;const g=finger,r=W.getBoundingClientRect(),x=(e.clientX-r.left)/scale-g.x,y=(e.clientY-r.top)/scale-g.y,q=g.m==='x'?x:y
+ if(!g.on){if(Math.abs(q)<9)return;g.on=true;moved=true;W.setPointerCapture(e.pointerId);g.A=layout(S.view);g.B=layout(g.to);g.off=q}
+ let p=(q-g.off)/(g.m==='x'?330:430);p=p<0?p*.15:Math.min(p,1.05);g.p=p;g.dx=x;g.h.push([e.timeStamp,p]);if(g.h.length>5)g.h.shift()})
+const up=()=>{const g=finger;finger=null;if(!g?.on)return;const a=g.h[0],b=g.h.at(-1),sp=b&&b[0]>a[0]&&performance.now()-b[0]<80?(b[1]-a[1])/(b[0]-a[0])*1000:0,over=g.p+sp*.22>.5
+ for(const[a,t]of g.A){const u=g.B.get(a);for(const k of K)a.d[k]=(u[k]-t[k])*sp}
+ if(over){S.view=g.to;tip(TIPS[g.to])}else tip('You changed your mind, and it simply goes back. Nothing had to finish first.');place(0);setTimeout(()=>moved=false,60)}
+W.addEventListener('pointerup',up);W.addEventListener('pointercancel',up)
+function talker(b){let t=0;const on=e=>{if(S.view!=='home'||S.talk)return;e.preventDefault();if(e.pointerId!=null)b.setPointerCapture(e.pointerId);t=performance.now();S.talk=true;b.textContent='Listening… let go to send';b.classList.add('on');navigator.vibrate?.(12);place();tip('Everyone comes to listen and moves with your voice. Let go to send.')},off=()=>{if(!S.talk)return;S.talk=false;b.textContent='Hold to talk to the team';b.classList.remove('on')
+ if(performance.now()-t<500){place();return tip('Hold the button while you speak.')}place();send('Make the button a bit larger',60,640,A.orb.mia,()=>{S.says.mia='Making the button larger';hop(A.orb.mia);place(0)});tip('You said Mia’s name, so your words go to Mia. The others return to their work.')}
+ b.onpointerdown=on;b.onpointerup=b.onpointercancel=off;b.onkeydown=e=>(e.key===' '||e.key==='Enter')&&!e.repeat&&on(e);b.onkeyup=off;b.oncontextmenu=e=>e.preventDefault()}
+$('#e1').onclick=()=>{S.ask=true;S.says.ines='Waits for your answer';if(S.at.ines==null&&!S.done[3])S.at.ines=3;hop(A.orb.ines);go('ask')}
+$('#e2').onclick=()=>{if(S.done.every(Boolean))return tip('Everything is finished. Press Start over to see it again.');if(S.view!=='plan'&&S.view!=='home')S.view='plan'
+ if(!S.done[2]){S.done[2]=1;S.at.mia=4;S.says.mia='Writing the guide';hop(A.orb.mia,0,1.1);tip('The tick draws itself, the line fills, and Mia walks on to the next step.')}
+ else if(!S.done[3]){if(S.ask)return tip('Ines still waits for your answer. Give it first.');S.done[3]=1;delete S.at.ines;S.says.ines='Free';hop(A.orb.ines);tip('Ines is done.')}
+ else{S.done[4]=1;delete S.at.mia;S.says.mia='Free';S.cheer=now+.1;Object.values(A.orb).forEach((o,i)=>{hop(o,.3+i*.1);hop(o,1+i*.1,.55)});navigator.vibrate?.([10,60,10,60,20]);tip('Finished: the whole path turns green and the team celebrates. This is the rare moment, so it may be big.')}place(0)}
+$('#e3').onclick=()=>{if(A.pin.length>4){A.pin.shift().el.remove()}if(S.view!=='board')go('board');const a=addPin('you','<svg viewBox="0 0 146 90"><path d="M20 60C30 10 60 12 66 42S96 84 126 26M112 24l15-1 1 15"/></svg><b>My drawing</b>','ink',134,true);a.t={x:110,y:330,s:2.1,o:1,r:0};Object.assign(a.v,a.t);place(0);a.t={...a.t};const t=layout('board').get(a);if(feel!=='today'){a.t={x:110,y:330,s:2.1,o:1,r:0};a.wait={at:now+.35,t}}tip('Your drawing shrinks from the full screen into its place, and the other cards make room.')}
+/* Drawing */
+const step=(a,dt)=>{if(!a.t)return;if(a.wait&&now>=a.wait.at){a.t=a.wait.t;a.wait=null}const f=F(),soft=a.eyes?f.z:Math.max(f.z||1,.8);for(const k of K){const z=k==='o'?1:soft,w=2*Math.PI/(k==='o'?.2:f.r||.4);a.d[k]+=(w*w*(a.t[k]-a.v[k])-2*z*w*a.d[k])*dt;a.v[k]+=a.d[k]*dt}}
+function draw(dt){const g=finger?.on&&finger,lv=S.talk?.5+.5*Math.sin(now*9)*Math.sin(now*3.7):0
+ if(g){for(const[a,t]of g.A){const u=g.B.get(a);for(const k of K)a.v[k]=t[k]+(u[k]-t[k])*g.p;if(u.o>t.o)a.v.o=Math.max(0,(g.p-.42)*2)*u.o;else if(t.o>u.o)a.v.o=Math.max(u.o,t.o*(1-g.p*2.4));a.v.o=Math.max(0,Math.min(1,a.v.o));a.t=t;a.wait=null}
+  if(g.m==='y'&&S.view==='live')A.win.v.x+=g.dx*.5;night=g.A.night+(g.B.night-g.A.night)*Math.max(0,Math.min(1,g.p))}else night+=(nightTo-night)*(feel==='today'?1:1-Math.exp(-dt*11))
+ $('#night').style.opacity=night
+ for(const f of fly){f.c.t={x:f.to.v.x-16,y:f.to.v.y-8,s:.2,o:now>f.end-.1?0:1,r:0};if(now>f.end){f.c.el.remove();all.splice(all.indexOf(f.c),1);f.after()}}fly=fly.filter(f=>now<=f.end)
+ for(const a of all){const v=a.v,face=a.eyes;let y=v.y,sx=v.s,sy=v.s,ex='';a.hops=a.hops.filter(h=>now<h.at+.72);for(const h of a.hops){const k=(now-h.at)/.5;if(k>0&&k<1)y-=Math.sin(Math.PI*k)*h.h;else if(k>=1&&F().st){const q=Math.sin(Math.PI*(now-h.at-.5)/.22)*.16;if(q>0){sx*=1+q;sy*=1-q}}}
+  if(face){if(S.talk){const b=1+lv*.09*(F().st?1:.3);sx*=b;sy*=b}const m=Math.hypot(a.d.x,a.d.y),k=Math.min(m*(F().st||0),.26);if(k>.01&&!g){const t=Math.atan2(a.d.y,a.d.x);ex=`rotate(${t}rad) scale(${1+k},${1-k*.7}) rotate(${-t}rad)`}let ex_=0,ey=0;if(m>60&&!g){ex_=a.d.x/m*8;ey=a.d.y/m*6}else if(S.talk){ey=7;ex_=(195-v.x)*.05}const u=Math.min(1,dt*12);a.e.x+=(ex_-a.e.x)*u;a.e.y+=(ey-a.e.y)*u;a.eyes.style.transform=`translate(${a.e.x}px,${a.e.y}px)`}
+  if(a===A.halo&&S.talk){sx*=1+lv*.06;sy*=1+lv*.7}
+  a.el.style.transform=`translate(${v.x}px,${y}px) ${ex} rotate(${v.r}deg) scale(${sx},${sy})`;const o=Math.max(0,Math.min(1,v.o));a.el.style.opacity=a===A.cq?1:o;a.el.style.visibility=o<.008?'hidden':''}
+ A.steps.forEach((s,i)=>{const a=s.dot.v,b=(A.steps[i+1]?.dot||A.end).v,t=S.done[i]?1:0;s.k=feel==='today'?t:s.k+(t-s.k)*(1-Math.exp(-dt*7));const gl=S.cheer?Math.max(0,Math.min(1,(now-S.cheer)*5-i)):0
+  for(const[l,k]of[[s.base,1],[s.fill,s.k],[s.glow,gl]]){l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',a.x+(b.x-a.x)*k);l.setAttribute('y2',a.y+(b.y-a.y)*k);l.style.strokeWidth=1.5+2.5*Math.min(1,a.s);l.style.opacity=k>.01?Math.max(0,Math.min(1,a.o)):0}})}
+let prev=performance.now();window.cost=[]
+function tick(t){const dt=Math.min(.05,(t-prev)/1000)*slow,q=performance.now();prev=t;const n=Math.max(1,Math.ceil(dt/.004));for(let i=0;i<n;i++){now+=dt/n;if(!finger?.on)for(const a of all)step(a,dt/n);else for(const f of fly)step(f.c,dt/n)}draw(dt);cost.push(performance.now()-q);if(cost.length>600)cost.shift();requestAnimationFrame(tick)}
+function size(){scale=Math.min(1.1,(innerWidth-36)/408,Math.max(.6,(innerHeight-50)/808));W.style.transform=`scale(${scale})`;$('#fit').style.width=390*scale+'px';$('#fit').style.height=790*scale+'px'}
+function marks(){document.querySelectorAll('#feel button').forEach(b=>{b.classList.toggle('on',b.dataset.f===feel);b.setAttribute('aria-pressed',b.dataset.f===feel)})}
+document.querySelectorAll('#feel button').forEach(b=>b.onclick=()=>{feel=b.dataset.f;marks();place(0);tip({today:'How the phone app behaves now: each screen simply replaces the last one.',calm:'Small and quick, without bounce.',lively:'A little bounce and small jumps.',showy:'Your choice on the Mac: big jumps, faces that stretch, more bounce.'}[feel])})
+$('#slow').onclick=e=>{slow=slow===1?.2:1;e.target.classList.toggle('on',slow!==1);e.target.setAttribute('aria-pressed',slow!==1)};$('#again').onclick=build
+addEventListener('resize',size);size();build();marks();requestAnimationFrame(tick)
+</script></body></html>

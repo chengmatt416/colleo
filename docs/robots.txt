@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://colleo.ideastone.tech/sitemap.xml

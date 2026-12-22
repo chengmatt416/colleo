@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://colleo.ideastone.tech/schemas/security_policy.schema.json",
+  "title": "Colleo Integrity-Protected Security Policy (macOS v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_version",
+    "trusted_apps",
+    "lockdown_policies",
+    "vault_tier2_allowlist",
+    "safety_gate_rules",
+    "default_excluded_categories",
+    "blocked_origins"
+  ],
+  "properties": {
+    "policy_version": { "type": "string", "const": "1.0.0" },
+    "trusted_apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bundle_id",
+          "team_id",
+          "designated_requirement",
+          "allow_bg_automation",
+          "allow_vault_entry"
+        ],
+        "properties": {
+          "bundle_id": { "type": "string", "minLength": 1 },
+          "team_id": { "type": "string", "minLength": 1 },
+          "designated_requirement": { "type": "string", "minLength": 1 },
+          "cdhash": { "type": ["string", "null"] },
+          "allow_bg_automation": { "type": "boolean" },
+          "allow_vault_entry": { "type": "boolean" },
+          "exclusive_per_app": { "type": "boolean" }
+        }
+      }
+    },
+    "lockdown_policies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_app", "action_class", "max_duration_ms"],
+        "properties": {
+          "target_app": { "type": "string", "minLength": 1 },
+          "action_class": { "type": "string", "minLength": 1 },
+          "max_duration_ms": { "type": "integer", "minimum": 500 }
+        }
+      }
+    },
+    "vault_tier2_allowlist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["secret_handle", "trusted_app", "origin", "field_locator"],
+        "properties": {
+          "secret_handle": { "type": "string", "minLength": 1 },
+          "trusted_app": { "type": "string", "minLength": 1 },
+          "origin": { "type": "string", "minLength": 1 },
+          "field_locator": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "safety_gate_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_threshold",
+        "hard_deny_patterns",
+        "always_confirm_classes",
+        "disallowed_plan_verbs",
+        "tier2_field_keywords"
+      ],
+      "properties": {
+        "risk_threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "hard_deny_patterns": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "always_confirm_classes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "disallowed_plan_verbs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "tier2_field_keywords": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "default_excluded_categories": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "blocked_origins": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

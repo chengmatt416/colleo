@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="654" height="62" viewBox="0 0 654 62" fill="none">
+  <g id="Voice Confirm">
+    <path id="Pill Outline" d="M519.0000 30.5000 L519.0000 30.5000 C519.0000 31.6400 519.0000 35.6300 516.8650 41.0024 C514.1818 48.3745 508.3745 54.1818 501.0024 56.8650 C494.2504 59.0000 487.9780 59.0000 475.4330 59.0000 L50.5670 59.0000 C38.0220 59.0000 31.7496 59.0000 24.9976 56.8650 C17.6255 54.1818 11.8182 48.3745 9.1350 41.0024 C7.0000 35.6300 7.0000 31.6400 7.0000 30.5000 L7.0000 30.5000 C7.0000 29.3600 7.0000 25.3700 9.1350 19.9976 C11.8182 12.6255 17.6255 6.8182 24.9976 4.1350 C31.7496 2.0000 38.0220 2.0000 50.5670 2.0000 L475.4330 2.0000 C487.9780 2.0000 494.2504 2.0000 501.0024 4.1350 C508.3745 6.8182 514.1818 12.6255 516.8650 19.9976 C519.0000 25.3700 519.0000 29.3600 519.0000 30.5000 Z" stroke="#000000" stroke-width="1" fill="none"/>
+    <g id="Mic Icon" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="33.90" y="21.50" width="7.2" height="11.6" rx="3.6"/>
+      <path d="M30.90 29.30 C30.90 33.50 33.90 36.10 37.50 36.10 C41.10 36.10 44.10 33.50 44.10 29.30"/>
+      <line x1="37.50" y1="36.10" x2="37.50" y2="39.50"/>
+      <line x1="33.90" y1="39.50" x2="41.10" y2="39.50"/>
+    </g>
+    <g id="Voice Waveform">
+      <rect x="68.70" y="28.50" width="2.60" height="4.00" rx="1.30" fill="#000000"/>
+      <rect x="76.70" y="27.93" width="2.60" height="5.15" rx="1.30" fill="#000000"/>
+      <rect x="84.70" y="27.75" width="2.60" height="5.51" rx="1.30" fill="#000000"/>
+      <rect x="92.70" y="26.34" width="2.60" height="8.32" rx="1.30" fill="#000000"/>
+      <rect x="100.70" y="25.36" width="2.60" height="10.27" rx="1.30" fill="#000000"/>
+      <rect x="108.70" y="25.98" width="2.60" height="9.04" rx="1.30" fill="#000000"/>
+      <rect x="116.70" y="24.12" width="2.60" height="12.75" rx="1.30" fill="#000000"/>
+      <rect x="124.70" y="24.76" width="2.60" height="11.49" rx="1.30" fill="#000000"/>
+      <rect x="132.70" y="26.00" width="2.60" height="9.00" rx="1.30" fill="#000000"/>
+      <rect x="140.70" y="23.72" width="2.60" height="13.55" rx="1.30" fill="#000000"/>
+      <rect x="148.70" y="23.30" width="2.60" height="14.40" rx="1.30" fill="#000000"/>
+      <rect x="156.70" y="23.62" width="2.60" height="13.75" rx="1.30" fill="#000000"/>
+      <rect x="164.70" y="19.10" width="2.60" height="22.79" rx="1.30" fill="#000000"/>
+      <rect x="172.70" y="21.00" width="2.60" height="19.00" rx="1.30" fill="#000000"/>
+      <rect x="180.70" y="23.22" width="2.60" height="14.57" rx="1.30" fill="#000000"/>
+      <rect x="188.70" y="21.69" width="2.60" height="17.61" rx="1.30" fill="#000000"/>
+      <rect x="196.70" y="24.72" width="2.60" height="11.56" rx="1.30" fill="#000000"/>
+      <rect x="204.70" y="25.71" width="2.60" height="9.57" rx="1.30" fill="#000000"/>
+      <rect x="212.70" y="23.62" width="2.60" height="13.77" rx="1.30" fill="#000000"/>
+      <rect x="220.70" y="24.13" width="2.60" height="12.73" rx="1.30" fill="#000000"/>
+      <rect x="228.70" y="23.39" width="2.60" height="14.21" rx="1.30" fill="#000000"/>
+      <rect x="236.70" y="20.20" width="2.60" height="20.61" rx="1.30" fill="#000000"/>
+      <rect x="244.70" y="23.41" width="2.60" height="14.18" rx="1.30" fill="#000000"/>
+      <rect x="252.70" y="23.95" width="2.60" height="13.11" rx="1.30" fill="#000000"/>
+      <rect x="260.70" y="22.58" width="2.60" height="15.85" rx="1.30" fill="#000000"/>
+      <rect x="268.70" y="24.44" width="2.60" height="12.12" rx="1.30" fill="#000000"/>
+      <rect x="276.70" y="22.68" width="2.60" height="15.64" rx="1.30" fill="#000000"/>
+      <rect x="284.70" y="18.51" width="2.60" height="23.98" rx="1.30" fill="#000000"/>
+      <rect x="292.70" y="21.29" width="2.60" height="18.42" rx="1.30" fill="#000000"/>
+      <rect x="300.70" y="18.86" width="2.60" height="23.27" rx="1.30" fill="#000000"/>
+      <rect x="308.70" y="16.74" width="2.60" height="27.53" rx="1.30" fill="#000000"/>
+      <rect x="316.70" y="22.40" width="2.60" height="16.19" rx="1.30" fill="#000000"/>
+      <rect x="324.70" y="21.95" width="2.60" height="17.10" rx="1.30" fill="#000000"/>
+      <rect x="332.70" y="22.50" width="2.60" height="15.99" rx="1.30" fill="#000000"/>
+      <rect x="340.70" y="25.42" width="2.60" height="10.16" rx="1.30" fill="#000000"/>
+      <rect x="348.70" y="23.63" width="2.60" height="13.73" rx="1.30" fill="#000000"/>
+      <rect x="356.70" y="21.72" width="2.60" height="17.56" rx="1.30" fill="#000000"/>
+      <rect x="364.70" y="23.53" width="2.60" height="13.94" rx="1.30" fill="#000000"/>
+      <rect x="372.70" y="20.39" width="2.60" height="20.23" rx="1.30" fill="#000000"/>
+      <rect x="380.70" y="20.95" width="2.60" height="19.10" rx="1.30" fill="#000000"/>
+      <rect x="388.70" y="24.79" width="2.60" height="11.42" rx="1.30" fill="#000000"/>
+      <rect x="396.70" y="23.92" width="2.60" height="13.16" rx="1.30" fill="#000000"/>
+      <rect x="404.70" y="24.66" width="2.60" height="11.69" rx="1.30" fill="#000000"/>
+      <rect x="412.70" y="25.89" width="2.60" height="9.23" rx="1.30" fill="#000000"/>
+      <rect x="420.70" y="23.73" width="2.60" height="13.55" rx="1.30" fill="#000000"/>
+      <rect x="428.70" y="24.10" width="2.60" height="12.81" rx="1.30" fill="#000000"/>
+      <rect x="436.70" y="25.74" width="2.60" height="9.53" rx="1.30" fill="#000000"/>
+      <rect x="444.70" y="24.84" width="2.60" height="11.31" rx="1.30" fill="#000000"/>
+      <rect x="452.70" y="26.39" width="2.60" height="8.21" rx="1.30" fill="#000000"/>
+      <rect x="460.70" y="27.55" width="2.60" height="5.90" rx="1.30" fill="#000000"/>
+      <rect x="468.70" y="27.62" width="2.60" height="5.76" rx="1.30" fill="#000000"/>
+      <rect x="476.70" y="28.14" width="2.60" height="4.71" rx="1.30" fill="#000000"/>
+      <rect x="484.70" y="28.50" width="2.60" height="4.00" rx="1.30" fill="#000000"/>
+    </g>
+    <circle id="Cancel Button Outline" cx="556" cy="30" r="27" stroke="#000000" stroke-width="1" fill="none"/>
+    <g id="Cancel Icon" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <line x1="549.0" y1="23.0" x2="563.0" y2="37.0"/>
+      <line x1="563.0" y1="23.0" x2="549.0" y2="37.0"/>
+    </g>
+    <circle id="Confirm Button Outline" cx="620" cy="30" r="27" stroke="#000000" stroke-width="1" fill="none"/>
+    <g id="Confirm Icon" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M611.8 30.6 L617.3 36.2 L628.6 24.0"/>
+    </g>
+  </g>
+</svg>

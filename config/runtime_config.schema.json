@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://colleo.ideastone.tech/schemas/runtime_config.schema.json",
+  "title": "Colleo Runtime Configuration (macOS v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "concurrency",
+    "settle_and_timing",
+    "plan_limits",
+    "lockdown",
+    "pip_ui",
+    "mcp",
+    "app_classifications",
+    "fast_path_grammar"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "concurrency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_concurrent_surfaces",
+        "boss_preemption_mode",
+        "lease_wait_timeout_ms",
+        "paused_lease_ttl_ms",
+        "default_lease_ttl_ms"
+      ],
+      "properties": {
+        "max_concurrent_surfaces": { "type": "integer", "minimum": 1 },
+        "boss_preemption_mode": { "type": "string", "enum": ["queue", "preempt_lowest_priority_mcp"] },
+        "lease_wait_timeout_ms": { "type": "integer", "minimum": 0 },
+        "paused_lease_ttl_ms": { "type": "integer", "minimum": 1000 },
+        "default_lease_ttl_ms": { "type": "integer", "minimum": 1000 }
+      }
+    },
+    "settle_and_timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settle_quiet_window_ms",
+        "settle_max_wait_ms",
+        "settle_poll_interval_ms",
+        "action_timeout_ms",
+        "frame_diff_threshold",
+        "optimistic_feedback_target_ms"
+      ],
+      "properties": {
+        "settle_quiet_window_ms": { "type": "integer", "minimum": 10 },
+        "settle_max_wait_ms": { "type": "integer", "minimum": 50 },
+        "settle_poll_interval_ms": { "type": "integer", "minimum": 5 },
+        "action_timeout_ms": { "type": "integer", "minimum": 100 },
+        "frame_diff_threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "optimistic_feedback_target_ms": { "type": "integer", "minimum": 10 }
+      }
+    },
+    "plan_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan_tick_interval_ms",
+        "max_strokes_per_plan",
+        "max_points_per_stroke",
+        "max_clicks_per_burst",
+        "max_loop_iterations",
+        "max_no_progress",
+        "max_plan_duration_ms",
+        "max_bounds_drift_px",
+        "max_inter_click_delay_ms"
+      ],
+      "properties": {
+        "plan_tick_interval_ms": { "type": "integer", "minimum": 1 },
+        "max_strokes_per_plan": { "type": "integer", "minimum": 1 },
+        "max_points_per_stroke": { "type": "integer", "minimum": 2 },
+        "max_clicks_per_burst": { "type": "integer", "minimum": 1 },
+        "max_loop_iterations": { "type": "integer", "minimum": 1 },
+        "max_no_progress": { "type": "integer", "minimum": 1 },
+        "max_plan_duration_ms": { "type": "integer", "minimum": 100 },
+        "max_bounds_drift_px": { "type": "number", "minimum": 0.0 },
+        "max_inter_click_delay_ms": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "lockdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_lockdown_duration_ms",
+        "policy_countdown_ms",
+        "emergency_abort_chord",
+        "abort_chord_window_ms",
+        "restore_cursor_on_exit",
+        "system_security_agents"
+      ],
+      "properties": {
+        "max_lockdown_duration_ms": { "type": "integer", "minimum": 500 },
+        "policy_countdown_ms": { "type": "integer", "minimum": 0 },
+        "emergency_abort_chord": { "type": "string", "minLength": 1 },
+        "abort_chord_window_ms": { "type": "integer", "minimum": 100 },
+        "restore_cursor_on_exit": { "type": "boolean" },
+        "system_security_agents": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "pip_ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overlay_refresh_hz",
+        "show_ghost_cursor",
+        "show_diff_highlights",
+        "diff_highlight_duration_ms",
+        "default_pip_size",
+        "multi_surface_layout",
+        "auto_collapse_when_idle"
+      ],
+      "properties": {
+        "overlay_refresh_hz": { "type": "integer", "minimum": 15, "maximum": 240 },
+        "show_ghost_cursor": { "type": "boolean" },
+        "show_diff_highlights": { "type": "boolean" },
+        "diff_highlight_duration_ms": { "type": "integer", "minimum": 50 },
+        "default_pip_size": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 180 },
+            "height": { "type": "integer", "minimum": 120 }
+          }
+        },
+        "multi_surface_layout": { "type": "string", "enum": ["stack", "grid", "drawer"] },
+        "auto_collapse_when_idle": { "type": "boolean" }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "staff_server_transport",
+        "low_level_server_transport",
+        "allowed_clients",
+        "rate_limits"
+      ],
+      "properties": {
+        "staff_server_transport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "host", "port", "auth_scope"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["stdio", "unix", "http"] },
+            "host": { "type": "string", "minLength": 1 },
+            "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+            "auth_scope": { "type": "string", "minLength": 1 }
+          }
+        },
+        "low_level_server_transport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "host", "port", "auth_scope"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["stdio", "unix", "http"] },
+            "host": { "type": "string", "minLength": 1 },
+            "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+            "auth_scope": { "type": "string", "minLength": 1 }
+          }
+        },
+        "allowed_clients": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "rate_limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["staff_requests_per_min", "low_level_requests_per_min"],
+          "properties": {
+            "staff_requests_per_min": { "type": "integer", "minimum": 1 },
+            "low_level_requests_per_min": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "app_classifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "browser_bundle_ids",
+        "default_excluded_app_categories",
+        "excluded_bundle_ids",
+        "exclusive_per_app_bundle_ids",
+        "known_canvas_apps"
+      ],
+      "properties": {
+        "browser_bundle_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "default_excluded_app_categories": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "excluded_bundle_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "exclusive_per_app_bundle_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "known_canvas_apps": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "fast_path_grammar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "patterns"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "pattern", "action"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "pattern": { "type": "string", "minLength": 1 },
+              "action": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

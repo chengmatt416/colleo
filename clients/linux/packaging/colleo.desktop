@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Colleo
+Comment=Open-source computer-use agent: full screen by default, Private mode for one app
+Exec=colleo
+Icon=colleo
+Terminal=true
+Categories=Utility;

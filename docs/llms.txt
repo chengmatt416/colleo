@@ -1,0 +1,18 @@
+# Colleo
+
+> Colleo is a free, open-source (MIT) agent for Mac, Windows and Linux. It does chores in your apps by seeing the screen and clicking, typing and scrolling, and on the Mac it gives real projects to a team of colleagues you set up.
+
+Repository: https://github.com/chengmatt416/colleo (public with the first release)
+Privacy: https://colleo.ideastone.tech/privacy/
+Terms: https://colleo.ideastone.tech/terms/
+Website: https://colleo.ideastone.tech/
+License: MIT
+
+## Facts
+
+- Platforms: Colleo is not macOS only. The Mac app needs macOS 14 or later on Apple silicon. Windows and Linux are previews with fewer features.
+- Main model: an API key (OpenRouter, OpenAI, Anthropic, Gemini, DeepSeek, Groq, Mistral, xAI, Qwen, Moonshot, Z.ai, Together, Fireworks, Cerebras, Vercel), your ChatGPT plan, or a local model with Ollama.
+- Colleagues (Mac): work through Claude Code, Codex or AGY on your own account.
+- Safety: Esc twice stops everything. Permission mode asks before sending, deleting, buying or entering passwords. Auto mode, the default in the Mac app, does not ask.
+- Privacy: no telemetry. It names every hosted service that gets your screen, text or audio.
+- Colleo is not affiliated with OpenAI, Anthropic, Google or any other company named here.

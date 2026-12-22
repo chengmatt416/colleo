@@ -1,0 +1,49 @@
+{
+ "ok": [
+  {
+   "line": "react 30s when object 220 300 60 40 press up; stop when still 1500 100 100 600 300",
+   "canonical": "react 30s when object 220 300 60 40 press up every 120; stop when still 1500 100 100 600 300"
+  },
+  {
+   "line": "react 10 when arrives 180 300 200 220 60 press space every 300",
+   "canonical": "react 10s when arrives 180 300 200 220 60 from right press space every 300"
+  },
+  {
+   "line": "react 20s when arrives 150ms 300, 200, 220, 60 from left hold down 200; when clear 10 10 40 40 press ArrowUp every 60",
+   "canonical": "react 20s when arrives 150 300 200 220 60 from left hold down 200 every 120; when clear 10 10 40 40 press up every 60"
+  },
+  {
+   "line": "react 60s when #F8E71C below gap #73BF2E 100 0 300 500 press space every 180; stop when still 800 100 0 300 500",
+   "canonical": "react 60s when #f8e71c below gap #73bf2e 100 0 300 500 press space every 180; stop when still 800 100 0 300 500"
+  },
+  {
+   "line": "react 60s when #f8e71c above 240 100 0 300 500 click 200 250",
+   "canonical": "react 60s when #f8e71c above 240 100 0 300 500 click 200 250 every 120"
+  },
+  {
+   "line": "react 45s when color #00FF00 40 40 400 400 steer #00FF00 to #FF0000 step 20 every 30",
+   "canonical": "react 45s when color #00ff00 40 40 400 400 steer #00ff00 to #ff0000 step 20 every 30"
+  },
+  {
+   "line": "react 5s when colour #112233 0 0 10 10 then click it",
+   "canonical": "react 5s when color #112233 0 0 10 10 click it every 120"
+  }
+ ],
+ "bad": [
+  "react 0s when object 1 1 9 9 press up",
+  "react 61s when object 1 1 9 9 press up",
+  "react 5s",
+  "react 5s stop when still 500 1 1 9 9",
+  "react 5s when object 1 1 9 press up",
+  "react 5s when object 1 1 9 9 press enter",
+  "react 5s when object 1 1 9 9 press up now",
+  "react 5s object 1 1 9 9 press up",
+  "react 5s when still 50 1 1 9 9 press up",
+  "react 5s when color red 1 1 9 9 press up",
+  "react 5s when object 1 1 9 9 steer #000000 #ffffff step 9",
+  "react 5s when arrives 100 1 1 9 9 from behind press up",
+  "react 5s when object 1 1 9 9 press up; when object 1 1 9 9 press up; when object 1 1 9 9 press up; when object 1 1 9 9 press up; when object 1 1 9 9 press up; when object 1 1 9 9 press up; when object 1 1 9 9 press up; when object 1 1 9 9 press up; when object 1 1 9 9 press up",
+  "react 5s when object 1 1 9 9 press up every 5",
+  "react 5s when object 0 0 3000 3000 press up"
+ ]
+}

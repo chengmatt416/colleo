@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colleagues: screens to discuss</title>
+<style>
+:root{--ink:#15171c;--ink2:#5a606c;--ink3:#858b97;--line:rgba(21,23,28,.10);--soft:rgba(21,23,28,.05);--surface:#fff;
+--glass:linear-gradient(180deg,rgba(255,255,255,.93),rgba(244,245,248,.84));--rim:rgba(255,255,255,.95);--edge:rgba(21,23,28,.13);
+--page:#e9ebef;--wall:linear-gradient(160deg,#a9bbd3,#c9d1dd 45%,#dcc8bb);--red:#c42a4c;--ok:#157f55;--shadow:0 18px 44px rgba(20,28,45,.20),0 4px 10px rgba(20,28,45,.10)}
+.dark{--ink:#f3f4f7;--ink2:#b0b5c0;--ink3:#8b919d;--line:rgba(255,255,255,.11);--soft:rgba(255,255,255,.07);--surface:#1d1f26;
+--glass:linear-gradient(180deg,rgba(74,77,87,.92),rgba(38,40,48,.90));--rim:rgba(255,255,255,.26);--edge:rgba(255,255,255,.12);
+--page:#121419;--wall:linear-gradient(160deg,#2c3850,#3a4254 45%,#54423e);--red:#ff7d96;--ok:#4fd39a;--shadow:0 18px 44px rgba(0,0,0,.48),0 4px 10px rgba(0,0,0,.3)}
+*{box-sizing:border-box;margin:0}body{background:var(--page);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:1240px;margin:0 auto;padding:56px 0 90px}
+header{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px}
+h1{font-size:34px;letter-spacing:-.02em}header p{color:var(--ink2);max-width:62ch;margin-top:6px}
+section{margin-bottom:64px}h2{font-size:21px;letter-spacing:-.01em}.about{color:var(--ink2);max-width:78ch;margin:4px 0 16px}
+.scene{position:relative;border-radius:22px;background:var(--wall);overflow:hidden}
+.glass{background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--rim),var(--shadow);backdrop-filter:blur(26px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.main{background:var(--ink);color:var(--surface);font-weight:600;font-size:14px;border-radius:99px;padding:9px 20px;white-space:nowrap}
+/* orbs */
+.orb{--c:#ff6233;--s:34px;width:var(--s);height:var(--s);border-radius:50%;flex:none;position:relative;display:inline-block;vertical-align:middle;
+background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.95),rgba(255,255,255,.12) 34%,transparent 52%),radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 62%,white),var(--c) 72%,color-mix(in srgb,var(--c) 74%,black));
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),0 3px 9px color-mix(in srgb,var(--c) 32%,transparent)}
+.orb:before,.orb:after{content:"";position:absolute;top:42%;width:9%;height:19%;border-radius:9px;background:#17181d;animation:blink 5s infinite}
+.orb:before{left:35%}.orb:after{right:35%}
+.orb.think:before,.orb.think:after{top:33%;animation:none}.orb.stuck:before,.orb.stuck:after{height:7%;width:14%;top:50%;animation:none}
+.mia{--c:#ff7246}.theo{--c:#5e9bff}.ines{--c:#2fb981}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+/* spotlight */
+.pill{height:57px;border-radius:99px;display:flex;align-items:center;padding:0 22px;font-size:16px;gap:14px}
+.menu{width:640px;display:grid;gap:10px}.opt{display:grid;grid-template-columns:54px 1fr;gap:10px;text-align:left;width:100%}
+.num{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:300}
+.opt:hover .num,.opt.on .num{background:var(--ink);color:var(--surface)}.opt.on .pill{font-weight:500}.pill .k{margin-left:auto;color:var(--ink2)}
+/* page */
+.pagecard{border-radius:24px;overflow:hidden}.pad{padding:24px 28px}
+.t{font-size:23px;font-weight:700;letter-spacing:-.015em}.sub{color:var(--ink2);font-size:14px;margin-top:4px}
+details{border-radius:8px;padding:0 8px;margin:0 -8px}details:hover{background:var(--soft)}
+summary{list-style:none;display:flex;align-items:center;gap:10px;height:40px;cursor:pointer;font-weight:500}
+summary::-webkit-details-marker{display:none}summary .tri{font-size:9px;color:var(--ink2);width:12px;transition:transform .15s}details[open] .tri{transform:rotate(90deg)}
+summary .who{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:400;font-size:13.5px;color:var(--ink2)}
+details ul{padding:0 0 10px 40px;color:var(--ink2);font-size:14px}.foot{border-top:1px solid var(--line);padding:12px 14px 12px 28px;display:flex;align-items:center;gap:12px;color:var(--ink3)}
+.foot .main{margin-left:auto}
+/* note */
+.note{width:272px;padding:22px 18px 18px;background:linear-gradient(#ffee90,#fbe075);color:#33290d;font-family:"Bradley Hand","HanziPen TC","Segoe Print",cursive;font-weight:700;font-size:16.5px;line-height:1.28;
+border-radius:2px 2px 16px 2px;transform:rotate(1deg);box-shadow:1px 7px 16px rgba(0,0,0,.24);position:absolute}
+.note:before{content:"";position:absolute;inset:0 0 auto;height:10px;background:rgba(0,0,0,.05)}.note h3{font-size:19px;display:flex;justify-content:space-between}
+.note p{display:grid;grid-template-columns:18px 1fr;gap:7px;margin-top:9px}.note .orb{--s:17px;margin-top:2px}.note .r{color:#a32018}.bar{height:7px;border:1.4px solid #33290d;border-radius:5px 7px 4px 6px;margin-top:8px}.bar i{display:block;height:100%;width:45%;background:#33290d;opacity:.75}
+/* island */
+.mbar{position:absolute;inset:0 0 auto;height:34px;background:rgba(255,255,255,.28);display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:13px;font-weight:500;color:var(--ink)}
+.dark .mbar{background:rgba(0,0,0,.26)}
+.isl{background:#000;color:#fff;margin:0 auto;border-radius:0 0 18px 18px;position:relative;font-size:13.5px}
+.isl .lens{position:absolute;left:50%;top:13px;width:7px;height:7px;border-radius:50%;background:#15203a;margin-left:-3px}
+.isl .cmp{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}.isl .orb{--s:20px}.faces .orb{margin-right:-5px;box-shadow:0 0 0 2px #000}
+.ring{width:20px;height:20px;border-radius:50%;background:conic-gradient(#fff 45%,#3a3d45 0);display:inline-block;vertical-align:middle;-webkit-mask:radial-gradient(circle,transparent 6.5px,#000 7px);mask:radial-gradient(circle,transparent 6.5px,#000 7px)}
+.isl .body{padding:8px 20px 18px}.isl .body h3{font-size:17px;letter-spacing:-.01em;display:flex;justify-content:space-between}.isl small{color:#a9afbb;font-size:13px}
+.track{display:grid;grid-template-columns:2fr 3fr 2fr 1fr;gap:5px;margin:13px 0 12px}.track i{height:6px;border-radius:9px;background:#33363e;overflow:hidden}.track i b{display:block;height:100%;background:#fff;border-radius:9px}
+.isl .go{background:#fff;color:#000;font-weight:600;border-radius:99px;padding:8px 18px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:22px}.isc{height:236px;position:relative}.isc .tag{position:absolute;left:22px;bottom:16px;font-size:14px;color:var(--ink);max-width:46ch}.isc .tag b{display:block}
+/* pip */
+.pip{width:292px;border-radius:18px;overflow:hidden;position:absolute}.pip .cap{display:flex;gap:10px;align-items:center;padding:9px 12px;font-size:13px}.pip .cap b{display:block;font-size:13.5px}.pip .cap span{color:var(--ink2)}
+.shot{height:158px;margin:0 7px 7px;border-radius:12px;overflow:hidden;background:#fbfbfc;color:#23262d;font-size:10px;padding:12px;position:relative}
+.ptr{position:absolute;width:15px;height:15px;border-radius:50% 50% 50% 0;transform:rotate(90deg);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.ln{height:7px;border-radius:4px;background:#e1e4ea;margin-bottom:7px}
+/* toast */
+.toast{position:absolute;border-radius:20px;width:360px;padding:13px 16px;display:flex;gap:12px;font-size:14px}.toast b{display:block}
+/* dash */
+.dash{margin:30px;border-radius:20px;display:grid;grid-template-columns:1fr 384px;height:790px;overflow:hidden}
+.dash .left{padding:20px 40px 30px;overflow:auto}.top{display:flex;align-items:center;gap:10px;height:40px;margin-bottom:22px;font-size:14px}.top .main{margin-left:auto}
+.switch{font-weight:600;display:flex;gap:7px;align-items:center}
+.label{font-size:14px;font-weight:600;margin:26px 0 6px}
+.need{display:flex;align-items:center;gap:13px;background:var(--soft);border-radius:14px;padding:13px 14px;margin-top:20px}.need .main{margin-left:auto}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.team>div{display:flex;gap:11px;font-size:13.5px;color:var(--ink2)}.team b{color:var(--ink);display:block;font-size:14.5px}
+.chat{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}.chat h3{font-size:15px;padding:22px 22px 10px}.msgs{padding:4px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:17px}
+.msg{display:grid;grid-template-columns:30px 1fr;gap:11px;font-size:14px}.msg .orb{--s:30px}.msg b{font-size:13.5px}.msg time{font-size:12px;color:var(--ink3);margin-left:6px}.msg .at{font-weight:600;color:var(--ink);background:var(--soft);border-radius:5px;padding:0 4px}
+.me{align-self:end;background:var(--ink);color:var(--surface);border-radius:17px 17px 5px 17px;padding:8px 14px;font-size:14px;max-width:82%}
+.compose{margin:14px;border-radius:99px;height:44px;border:1px solid var(--edge);background:var(--soft);display:flex;align-items:center;padding:0 18px;color:var(--ink3);font-size:14px}
+.tick{color:var(--ok)}.bad{color:var(--red)}
+/* meeting */
+.meet{height:640px;display:grid;grid-template-columns:1fr 316px;margin:30px;border-radius:24px;overflow:hidden}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:20px 40px 96px}
+.seats{display:flex;align-items:end;gap:58px}.seat{text-align:center;font-size:14px;color:var(--ink2)}.seat b{display:block;color:var(--ink);font-size:15.5px;margin-top:14px}
+.talk{animation:talk 1.1s infinite ease-in-out}@keyframes talk{0%,100%{transform:scale(1)}35%{transform:scale(1.045)}60%{transform:scale(.99)}}
+.cap2{margin-top:40px;font-size:21px;line-height:1.4;text-align:center;max-width:30ch;letter-spacing:-.01em;text-wrap:balance}
+.ctl{position:absolute;bottom:22px;display:flex;gap:12px;align-items:center}.mic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center}
+.side{border-left:1px solid var(--line);padding:26px 24px;font-size:14px}.side h3{font-size:15px;margin-bottom:10px}.side p{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:8px 0}.side .orb{--s:20px}
+/* walkie */
+.walk{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:56px 40px}.wk h3{font-size:14px;font-weight:600;margin-bottom:12px}
+.wave{display:flex;gap:3px;align-items:center;margin-left:auto}.wave i{width:3px;border-radius:3px;background:var(--ink);animation:w 1s infinite ease-in-out alternate}@keyframes w{to{transform:scaleY(.4)}}
+/* setup */
+.setup{display:grid;grid-template-columns:270px 1fr;gap:0;width:860px;margin:44px auto;border-radius:24px;overflow:hidden}
+.setup nav{border-right:1px solid var(--line);padding:20px 12px}.setup nav button{display:flex;gap:11px;align-items:center;width:100%;padding:9px 11px;border-radius:12px;text-align:left}.setup nav button.on{background:var(--soft)}.setup nav small{display:block;color:var(--ink2);font-size:12.5px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}.row:last-child{border:0}.row span{color:var(--ink2)}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:99px;padding:3px}.seg button{padding:5px 14px;border-radius:99px;font-size:13.5px}.seg .on{background:var(--ink);color:var(--surface);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<header><div><h1>Colleagues, screen by screen</h1><p>Mockups for discussion. Nothing here is built yet. The people, project and messages are examples.</p></div>
+<button class="main" onclick="document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'Show light':'Show dark'">Show dark</button></header>
+
+<section id="s1"><h2>1. Handing over real work</h2><p class="about">You ask in the same bar as always. A chore starts at once, as today. Project work opens this page, with a colleague beside each step. Click a face to swap the person.</p>
+<div class="scene" style="padding:38px 0 46px;display:grid;justify-items:center;gap:22px">
+<div class="pill glass" style="width:640px">Add card payments to the booking site</div>
+<div class="pagecard glass" style="width:640px"><div class="pad"><div class="t">Card payments for the booking site</div><div class="sub">Guests pay when they book. Refunds stay manual for now. Folder: booking-site</div>
+<div style="margin-top:14px">
+<details open><summary><i class="tri">▶</i>Connect the payment service<span class="who">Theo <i class="orb theo" style="--s:26px"></i></span></summary><ul><li>Create and confirm a payment on the server</li><li>Record the result with the booking</li></ul></details>
+<details><summary><i class="tri">▶</i>Build the payment page<span class="who">Mia <i class="orb mia" style="--s:26px"></i></span></summary><ul><li>Card form, errors and receipt</li></ul></details>
+<details><summary><i class="tri">▶</i>Try every path in a real browser<span class="who">Ines <i class="orb ines" style="--s:26px"></i></span></summary><ul><li>Paid, declined and cancelled</li></ul></details>
+<details><summary><i class="tri">▶</i>Merge after you have looked<span class="who">You</span></summary><ul><li>Nothing reaches your project before this</li></ul></details>
+</div></div><div class="foot">Ask for a change…<button class="main">Start</button></div></div></div></section>
+
+<section id="s2"><h2>2. While they work</h2><p class="about">Code is written out of sight. A colleague who needs an app gets a live PiP window with their name, and several can be open. The handwritten note lists every step and its details. The island at the notch shows the project as a whole. Notifications say what happened and what to do next.</p>
+<div class="scene" style="height:700px"><div class="mbar"><span>Safari &nbsp; File &nbsp; Edit</span><span>Tue 11:12</span></div>
+<div class="isl" style="width:330px"><i class="lens"></i><div class="cmp"><span class="faces"><i class="orb mia"></i><i class="orb theo"></i><i class="orb ines"></i></span><span>45% <i class="ring"></i></span></div></div>
+<div class="toast glass" style="left:28px;top:56px"><i class="orb theo"></i><div><b>Theo finished the payment service</b><span style="color:var(--ink2)">12 tests pass. Nothing for you to do yet, Mia takes over.</span></div></div>
+<div class="note" style="right:26px;top:52px"><h3><span>Card payments</span><span>1 of 4</span></h3>
+<p><i class="orb theo"></i><s>Connect the payment service</s></p><p><i class="orb mia"></i><u>Build the payment page</u></p><p style="margin:3px 0 0 18px;font-size:15px"><span>✓</span><s>Card form</s></p><p style="margin:3px 0 0 18px;font-size:15px"><span>–</span><span>Receipt</span></p>
+<p><i class="orb ines"></i><u>Try every path in a browser</u></p><p style="margin:3px 0 0 18px;font-size:15px"><span>✓</span><s>Paid</s></p><p style="margin:3px 0 0 18px;font-size:15px"><span>–</span><span>Declined</span></p><p><span>□</span><span>Merge after you have looked</span></p></div>
+<div class="pip glass" style="right:28px;bottom:26px"><div class="cap"><i class="orb ines"></i><div><b>Ines</b><span>Trying a declined card in Safari</span></div></div><div class="shot"><b style="font-size:13px">Pay for your booking</b><div class="ln" style="width:55%;margin-top:9px"></div><div style="border:1px solid #d5d9e0;border-radius:6px;padding:7px;margin:8px 0">4000 0000 0000 0002</div><div style="color:#b3203f">Your card was declined. Try another card.</div><div style="background:#23262d;color:#fff;border-radius:6px;padding:7px;text-align:center;margin-top:10px;width:110px">Pay 120 euros</div><i class="ptr" style="background:#2fb981;left:98px;bottom:9px"></i></div></div>
+<div class="pip glass" style="right:340px;bottom:26px"><div class="cap"><i class="orb mia think"></i><div><b>Mia</b><span>Checking spacing in Figma</span></div></div><div class="shot" style="background:#eceef2"><div style="background:#fff;border-radius:8px;width:120px;height:132px;padding:12px;margin:0 auto;box-shadow:0 2px 8px rgba(0,0,0,.1)"><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="height:19px;background:#23262d;margin-top:22px"></div></div><i class="ptr" style="background:#ff7246;right:72px;top:66px"></i></div></div>
+</div></section>
+
+<section id="s3"><h2>3. The island</h2><p class="about">Black, grown out of the notch, and always there while a project runs. On a screen without a notch it is a small black pill in the same place. It answers one question: how is the whole project going?</p>
+<div class="grid4">
+<div class="scene isc"><div class="mbar"></div><div class="isl" style="width:330px"><i class="lens"></i><div class="cmp"><span class="faces"><i class="orb mia"></i><i class="orb theo"></i><i class="orb ines"></i></span><span>45% <i class="ring"></i></span></div></div><div class="tag"><b>Resting</b>Who is working, and how far the project is.</div></div>
+<div class="scene isc"><div class="mbar"></div><div class="isl" style="width:430px"><i class="lens"></i><div class="cmp"><span><i class="orb theo"></i></span><span>62%</span></div><div class="body" style="padding-top:4px">Theo finished the payment service<br><small>Next: Mia connects the card form</small></div></div><div class="tag"><b>Something happened</b>Opens for four seconds, then shrinks back.</div></div>
+<div class="scene isc"><div class="mbar"></div><div class="isl" style="width:470px"><i class="lens"></i><div class="cmp"><span><i class="orb mia stuck"></i></span><span style="color:#ffb340">Needs you</span></div><div class="body" style="padding-top:6px;display:flex;justify-content:space-between;align-items:center"><span>Which currency should come first?<br><small>Mia waits for your answer</small></span><button class="go">Answer</button></div></div><div class="tag"><b>It needs you</b>Stays open until you answer or put it aside.</div></div>
+<div class="scene isc" style="height:auto;min-height:290px"><div class="mbar"></div><div class="isl" style="width:500px;border-radius:0 0 30px 30px"><i class="lens"></i><div class="cmp"><span class="faces"><i class="orb mia"></i><i class="orb theo"></i><i class="orb ines"></i></span><span>45%</span></div><div class="body"><h3>Card payments <small style="font-weight:400">about 40 minutes left</small></h3><div class="track"><i><b style="width:100%"></b></i><i><b style="width:55%"></b></i><i><b style="width:40%"></b></i><i></i></div><div style="display:flex;justify-content:space-between;align-items:center"><small>1 step done, 2 under way, 1 problem</small><button class="go">Dashboard</button></div></div></div><div class="tag"><b>Point at it</b>One bar for each step. Click for the dashboard.</div></div>
+</div></section>
+
+<section id="s4"><h2>4. Asking for the whole screen</h2><p class="about">Some work needs the front window and your real pointer. The colleague asks first, in the same large choice menu. "Always" becomes a rule you can remove in Settings.</p>
+<div class="scene" style="padding:44px 0 50px;display:grid;place-items:center"><div class="menu"><div class="pill glass"><i class="orb ines"></i><span style="font-size:15px;line-height:1.3">Ines wants to use your screen for about 2 minutes, to drag files into the upload box</span></div>
+<button class="opt on"><span class="num glass">1</span><span class="pill glass">Allow this time<span class="k">↩</span></span></button><button class="opt"><span class="num glass">2</span><span class="pill glass">Always allow Ines in this project</span></button><button class="opt"><span class="num glass">3</span><span class="pill glass">Later, when I am away from the Mac</span></button><button class="opt"><span class="num glass">4</span><span class="pill glass">No, find another way</span></button></div></div></section>
+
+<section id="s5"><h2>5. The dashboard</h2><p class="about">A calm page for one project: first what needs you, then who is doing what, the plan and any problems. The team chat stays beside it. You can write there, and mention anyone.</p>
+<div class="scene"><div class="dash glass"><div class="left"><div class="top"><button class="switch">Booking site <span style="font-size:10px">▼</span></button><button class="main">Start a meeting</button></div>
+<div class="t" style="font-size:30px">Card payments</div><div class="sub">One of four steps is done. Mia expects to finish the page today.</div>
+<div class="need"><i class="orb mia stuck"></i><div><b>Mia needs a decision</b><div class="sub" style="margin:0">Which currency should the page show first?</div></div><button class="main">Answer</button></div>
+<div class="label">Team</div><div class="team"><div><i class="orb mia"></i><span><b>Mia</b>Building the card form. 6 files changed.</span></div><div><i class="orb theo"></i><span><b>Theo</b>Free. Reviewing Mia's code.</span></div><div><i class="orb ines"></i><span><b>Ines</b>Testing in Safari, 3 of 5 paths.</span></div></div>
+<div class="label">Plan</div>
+<details><summary><span class="tick">✓</span>Connect the payment service<span class="who">Theo <i class="orb theo" style="--s:24px"></i></span></summary><ul><li>12 tests pass</li></ul></details>
+<details open><summary><i class="tri">▶</i>Build the payment page<span class="who">Mia <i class="orb mia" style="--s:24px"></i></span></summary><ul><li><span class="tick">✓</span> Card form</li><li>Receipt</li></ul></details>
+<details><summary><i class="tri">▶</i>Try every path in a real browser<span class="who">Ines <i class="orb ines" style="--s:24px"></i></span></summary><ul><li>Paid, declined and cancelled</li></ul></details>
+<details><summary><i class="tri">▶</i>Merge after you have looked<span class="who">You</span></summary><ul><li>Opens the changes</li></ul></details>
+<div class="label">Problems</div><details><summary><span class="bad">●</span>The total is wrong when a night is removed<span class="who">Found by Ines, Theo is on it</span></summary><ul><li>Expected 240, shown 360</li></ul></details>
+</div><div class="chat"><h3>Team chat</h3><div class="msgs">
+<div class="msg"><i class="orb theo"></i><div><b>Theo</b><time>10:42</time><br>The payment service is ready. <span class="at">@Mia</span> send the booking number and I return the result.</div></div>
+<div class="msg"><i class="orb mia"></i><div><b>Mia</b><time>10:44</time><br>Got it. Using it in the card form now.</div></div>
+<div class="msg"><i class="orb ines"></i><div><b>Ines</b><time>11:05</time><br><span class="bad">Problem:</span> the total stays at 360 after I remove a night. <span class="at">@Theo</span> it looks like the server keeps the old price.</div></div>
+<div class="msg"><i class="orb theo"></i><div><b>Theo</b><time>11:06</time><br>You are right, I will fix it and tell you when to try again.</div></div>
+<div class="me">@Mia please keep the button dark, like the rest of the site.</div>
+<div class="msg"><i class="orb mia"></i><div><b>Mia</b><time>11:12</time><br>Done. <span class="at">@You</span> which currency should be first?</div></div>
+</div><div class="compose">Message the team, or @someone…</div></div></div></div></section>
+
+<section id="s6"><h2>6. A meeting</h2><p class="about">Talk as in a normal call. The person who speaks grows and has captions. Everyone pauses their work while they attend. Decisions are written down as you go, and you confirm them at the end.</p>
+<div class="scene"><div class="meet glass"><div class="stage"><div class="seats"><div class="seat"><i class="orb theo" style="--s:92px"></i><b>Theo</b>Work paused</div><div class="seat"><i class="orb mia talk" style="--s:176px"></i><b>Mia</b>Speaking</div><div class="seat"><i class="orb ines think" style="--s:92px"></i><b>Ines</b>Wants to add something</div></div>
+<div class="cap2">The page is almost ready. I would show euros first, because most guests book from Germany.</div>
+<div class="ctl"><button class="mic glass" aria-label="Mute"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="main" style="height:54px;padding:0 28px">End meeting</button></div></div>
+<div class="side"><h3>Decided so far</h3><p><i class="orb mia"></i><span>Show euros first, dollars second</span></p><p><i class="orb theo"></i><span>Fix the total before the page goes out</span></p><h3 style="margin-top:26px">Still open</h3><p><i class="orb ines"></i><span>Do we test on phones this week?</span></p></div></div></div></section>
+
+<section id="s7"><h2>7. Walkie-talkie</h2><p class="about">Hold the key, say a name and a sentence or two, let go. The bar shows who hears you. The answer comes by voice and as text, then disappears.</p>
+<div class="scene walk"><div class="wk"><h3>While you hold the key</h3><div class="pill glass"><i class="orb mia"></i><span>Mia, use the blue version instead</span><span class="wave"><i style="height:10px"></i><i style="height:22px;animation-delay:.2s"></i><i style="height:15px;animation-delay:.4s"></i><i style="height:26px;animation-delay:.1s"></i><i style="height:12px;animation-delay:.3s"></i></span></div></div>
+<div class="wk"><h3>A moment after</h3><div class="pill glass"><i class="orb mia talk"></i><span>Okay, switching to blue. Two minutes.</span></div></div></div></section>
+
+<section id="s8"><h2>8. Setting up a colleague</h2><p class="about">One short page for each person. Pick the engine from the tools signed in on this Mac.</p>
+<div class="scene"><div class="setup glass"><nav><button class="on"><i class="orb mia"></i><span>Mia<small>Design and front end</small></span></button><button><i class="orb theo"></i><span>Theo<small>Server and data</small></span></button><button><i class="orb ines"></i><span>Ines<small>Testing</small></span></button><button style="color:var(--ink2);padding-left:20px">＋&nbsp;&nbsp;Add a colleague</button></nav>
+<div class="pad"><div style="display:flex;gap:18px;align-items:center;margin-bottom:14px"><i class="orb mia" style="--s:70px"></i><div><div class="t">Mia</div><div class="sub">Design and front end. Careful with details, short answers.</div></div></div>
+<div class="row">Works with<div class="seg"><button class="on">Claude Code</button><button>AGY</button><button>Codex</button></div></div><div class="row">Voice<span>Warm, a little fast</span></div><div class="row">May take the whole screen<span>Asks every time</span></div><div class="row">Remembers<span>2 projects</span></div></div></div></div></section>
+</main></body></html>

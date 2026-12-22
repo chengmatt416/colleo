@@ -1,0 +1,8 @@
+{
+  "about": "Models that passed the Colleo benchmark. colleo models marks them 'tested with Colleo'. Add an id only after it passes the benchmark.",
+  "updated": "2026-12-15",
+  "models": {
+    "openrouter": [],
+    "vercel": []
+  }
+}

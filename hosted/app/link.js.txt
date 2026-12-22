@@ -1,0 +1,197 @@
+// The seal between this phone and the Mac, for Colleo's own server. The app
+// talks as it does to a server of the user's own; everything that leaves here
+// is in a box only the Mac can open, and the other way round. The same boxes
+// are made and opened on the Mac in src/colleo/phone/hosted.py.
+//
+// A box is base64url(12 random bytes + AES-256-GCM), bound to what it is for.
+(() => {
+  const enc = new TextEncoder(), dec = new TextDecoder(), PART = 1 << 20, OVER = 28, FRESH = 5 * 60_000;
+  const real = self.fetch.bind(self), Socket = self.WebSocket;
+  const b64 = (b) => { const u = new Uint8Array(b); let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+  const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  const join = (...parts) => { const out = new Uint8Array(parts.reduce((n, p) => n + p.byteLength, 0)); let at = 0; for (const p of parts) { out.set(new Uint8Array(p), at); at += p.byteLength; } return out; };
+
+  // ---- what this device keeps: its id and keys, readable by this app only and not exportable
+  const db = (mode, run) => new Promise((done, fail) => {
+    const o = indexedDB.open("colleo", 1);
+    o.onupgradeneeded = () => o.result.createObjectStore("link");
+    o.onerror = () => fail(o.error);
+    o.onsuccess = () => { const t = o.result.transaction("link", mode), r = run(t.objectStore("link")); t.oncomplete = () => { o.result.close(); done(r.result); }; t.onerror = () => { o.result.close(); fail(t.error); }; };
+  });
+  const load = () => db("readonly", (s) => s.get("me"));
+  const save = (me) => db("readwrite", (s) => s.put(me, "me"));
+  const forget = () => db("readwrite", (s) => s.delete("me"));
+
+  // ---- boxes
+  const aes = (raw) => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+  async function shut(key, what, bytes) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    return join(iv, await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: enc.encode(what) }, key, bytes));
+  }
+  const open = async (key, what, box) => new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: box.subarray(0, 12), additionalData: enc.encode(what) }, key, box.subarray(12)));
+  const seal = async (key, what, value) => b64(await shut(key, what, enc.encode(JSON.stringify(value))));
+  const unseal = async (key, what, box) => JSON.parse(dec.decode(await open(key, what, unb64(box))));
+  /** With the newest key that fits: files stay sealed with the key of their day. */
+  async function any(keys, what, box) {
+    for (const k of keys) try { return await open(k, what, box); } catch { /* an older one, perhaps */ }
+    throw new Error("sealed with another key");
+  }
+  const nameOf = async (me, kind, name) => hex(await crypto.subtle.sign("HMAC", me.names, enc.encode(`${kind}|${name}`))).slice(0, 32);
+  async function take(me, box) {
+    const k = await unseal(me.key, `keys|${me.id}`, box);
+    me.keys = await Promise.all(k.keys.map((x) => aes(unb64(x))));
+    me.names = await crypto.subtle.importKey("raw", unb64(k.names), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    await save(me);
+    return me;
+  }
+
+  // ---- pairing: the code from the Mac proves both ends to each other; the server never learns it
+  async function agree(code, macPub) {
+    const pair = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveBits"]);
+    const pub = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey)), theirs = unb64(macPub), both = join(theirs, pub);
+    const shared = await crypto.subtle.deriveBits({ name: "ECDH", public: await crypto.subtle.importKey("raw", theirs, { name: "ECDH", namedCurve: "P-256" }, false, []) }, pair.privateKey, 256);
+    const slow = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: both, iterations: 600_000 }, await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveBits"]), 256);
+    const root = await crypto.subtle.importKey("raw", join(shared, slow), "HKDF", false, ["deriveBits"]);
+    const from = (info) => crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt: both, info: enc.encode(info) }, root, 256);
+    return { pub, key: await aes(await from("colleo device")), proof: await crypto.subtle.importKey("raw", await from("colleo proof"), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]) };
+  }
+  const clean = (code) => String(code).toUpperCase().replace(/[^A-Z2-7]/g, "");
+  async function pair(code, name) {
+    const r = await real("/api/pair");
+    if (r.status === 403) return signin(await r.json());
+    if (!r.ok) return r;
+    const a = await agree(clean(code), (await r.json()).pub), sealed = await seal(a.key, "name", name);
+    const sent = await real("/api/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pub: b64(a.pub), proof: b64(await crypto.subtle.sign("HMAC", a.proof, enc.encode(`phone|${sealed}`))), name: sealed }) });
+    if (!sent.ok) return sent;
+    const d = await sent.json();
+    if (!(await crypto.subtle.verify("HMAC", a.proof, unb64(d.proof), enc.encode(`mac|${d.id}|${d.keys}`)))) return json({ error: "This server is not connected to your Mac. Do not use it, and update Colleo on your Mac." }, 400);
+    await take({ id: d.id, key: a.key, name }, d.keys);
+    return json({});
+  }
+
+  // ---- what goes to the Mac
+  const LATER = new Set(["say", "board.add"]); // may wait for a Mac that is offline
+  const post = async (me, m) => ({ t: "up", id: m.id, later: m.t === "do" && LATER.has(m.cmd?.action), live: m.t !== "do", box: await seal(me.key, `up|${me.id}`, { ...m, at: Date.now() }) });
+
+  // ---- files, in parts, so that a long video opens at once
+  const what = (name, i, n) => `file|${name}|${i}|${n}`;
+  async function shutFile(me, name, blob) {
+    const n = Math.max(1, Math.ceil(blob.size / PART)), out = [];
+    for (let i = 0; i < n; i++) out.push(await shut(me.keys[0], what(name, i, n), await blob.slice(i * PART, (i + 1) * PART).arrayBuffer()));
+    return new Blob(out);
+  }
+  const TYPES = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", heic: "image/heic", mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", pdf: "application/pdf" };
+  async function file(request, name) {
+    const me = await load();
+    if (!me) return new Response(null, { status: 401 });
+    const sealed = await nameOf(me, "file", name), url = `/api/file/${sealed}`, who = { "x-colleo-device": me.id };
+    const type = { "Content-Type": TYPES[name.split(".").pop()] || "application/octet-stream", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
+    const part = async (i) => {
+      const r = await real(url, { headers: { ...who, Range: `bytes=${i * (PART + OVER)}-${(i + 1) * (PART + OVER) - 1}` } });
+      if (r.status !== 206) return { status: r.status };
+      const total = Number(r.headers.get("Content-Range").split("/")[1]), n = Math.ceil(total / (PART + OVER));
+      return { n, size: total - n * OVER, bytes: await any(me.keys, what(name, i, n), new Uint8Array(await r.arrayBuffer())) };
+    };
+    const asked = request.headers.get("Range")?.match(/^bytes=(\d+)-(\d*)$/), from = asked ? Number(asked[1]) : 0;
+    const first = await part(Math.floor(from / PART));
+    if (!first.bytes) return new Response(null, { status: first.status || 502 });
+    if (asked) { // a player asks again for what follows
+      const bytes = first.bytes.subarray(from % PART, asked[2] ? from % PART + Number(asked[2]) - from + 1 : undefined);
+      return new Response(bytes, { status: 206, headers: { ...type, "Accept-Ranges": "bytes", "Content-Length": bytes.length, "Content-Range": `bytes ${from}-${from + bytes.length - 1}/${first.size}` } });
+    }
+    let i = 0;
+    return new Response(new ReadableStream({ async pull(c) {
+      const p = i ? await part(i) : first;
+      if (!p.bytes) return c.error(new Error("the file ended early"));
+      c.enqueue(p.bytes);
+      if (++i >= first.n) c.close();
+    } }), { headers: { ...type, "Accept-Ranges": "bytes", "Content-Length": first.size } });
+  }
+
+  const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { "Content-Type": "application/json" } });
+  const device = async () => ({ "Content-Type": "application/json", "x-colleo-device": (await load())?.id || "" });
+  self.colleoLink = { load, seal, unseal, post, file, device, real, forget, push: (me, box) => any(me.keys, "push", unb64(box)).then((b) => JSON.parse(dec.decode(b))) };
+  if (!self.document) return; // the rest is for the page, not for the service worker
+
+  // ---------------------------------------------------------------- the page
+  Object.assign(self.colleoLink, { letters: 12, register: { scope: "/app" } });
+  const phone = /iP(hone|ad|od)/.test(navigator.platform) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const home = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  let asking = false;
+  function signin(d) {
+    if (!d.signin) return json(d, 403);
+    if (phone && !home && !asking) { asking = true; return json({}, 401); } // first: put it on the Home Screen, and sign in there
+    if (location.hash.startsWith("#code=")) sessionStorage.code = location.hash;
+    location.href = "/account?next=/app";
+    return new Promise(() => {});
+  }
+  if (sessionStorage.code) { history.replaceState(null, "", location.pathname + sessionStorage.code); delete sessionStorage.code; }
+
+  self.fetch = async (to, init = {}) => {
+    if (typeof to !== "string") return real(to, init);
+    if (to === "/api/pair") { const d = JSON.parse(init.body); return pair(d.code, d.name); }
+    if (to === "/api/me") {
+      const me = await load(), r = await real(to, { headers: await device() });
+      if (r.status === 403) return signin(await r.json());
+      if (r.status === 401 && me) await forget();
+      if (!r.ok) return r;
+      // Pictures and videos are opened by the service worker, so it has to be there first.
+      if (navigator.serviceWorker && !navigator.serviceWorker.controller) await Promise.race([new Promise((ok) => navigator.serviceWorker.addEventListener("controllerchange", ok, { once: true })), new Promise((ok) => setTimeout(ok, 4000))]);
+      return json({ name: me.name });
+    }
+    if (to === "/api/push") return real(to, { ...init, headers: await device() });
+    if (to.startsWith("/file/") && init.method === "PUT") {
+      const me = await load(), name = to.slice(6);
+      return real(`/api/file/${await nameOf(me, "file", name)}`, { method: "PUT", headers: { "x-colleo-device": me.id }, body: await shutFile(me, name, init.body) });
+    }
+    return real(to, init);
+  };
+  // A PDF opens in a page of its own, which only the service worker can fill inside /app.
+  document.addEventListener("click", (e) => { const a = e.target.closest?.('a[href^="/file/"]'); if (a) a.href = `/app${a.getAttribute("href")}`; }, true);
+
+  self.WebSocket = class {
+    constructor(url) {
+      this.docs = {}; this.known = new Map(); this.inOrder = this.outOrder = Promise.resolve(); this.last = null;
+      this.starting = load().then((me) => {
+        this.me = me;
+        this.ws = new Socket(`${url}?device=${me.id}`);
+        this.ws.binaryType = "arraybuffer";
+        this.ws.onopen = () => this.onopen?.();
+        this.ws.onclose = (e) => { this.over = true; this.onclose?.(e); };
+        this.ws.onmessage = (e) => { this.inOrder = this.inOrder.then(() => this.came(e.data)).catch((err) => console.warn("A message could not be opened.", err)); };
+      }).catch(() => { this.over = true; this.onclose?.(); });
+    }
+    get readyState() { return this.over ? 3 : this.ws?.readyState ?? 0; }
+    close() { this.ws?.close(); }
+    give(m) { this.onmessage?.({ data: JSON.stringify(m) }); }
+    send(text) {
+      if (text === "ping") return this.ws.send(text);
+      const m = JSON.parse(text);
+      if (m.t === "looking") return this.ws.send(text);
+      if (m.t === "frame") this.last = m;
+      this.outOrder = this.outOrder.then(async () => { const box = JSON.stringify(await post(this.me, m)); if (this.ws.readyState === 1) this.ws.send(box); });
+    }
+    async doc(key, box) { // {key, value}: the server knows neither
+      const d = JSON.parse(dec.decode(await any(this.me.keys, `doc|${key}`, unb64(box))));
+      this.known.set(key, d.key);
+      return d;
+    }
+    async came(data) {
+      if (data === "pong") return this.onmessage?.({ data });
+      if (typeof data !== "string") {
+        const raw = await open(this.me.key, `live|${this.me.id}`, new Uint8Array(data)), at = new DataView(raw.buffer, raw.byteOffset).getFloat64(0);
+        return Math.abs(Date.now() - at) < FRESH && this.onmessage?.({ data: raw.slice(8).buffer });
+      }
+      const m = JSON.parse(data);
+      if (m.t === "keys") await take(this.me, m.box);
+      else if (m.t === "docs") for (const [k, box] of Object.entries(m.docs)) try { const d = await this.doc(k, box); this.docs[d.key] = d.value; } catch { /* sealed before the last change of keys; the Mac sends it again */ }
+      else if (m.t === "hello") this.give({ ...m, docs: this.docs });
+      else if (m.t === "put") { const d = await this.doc(m.key, m.box); this.give({ t: "put", key: d.key, value: d.value }); }
+      else if (m.t === "drop") { if (this.known.has(m.key)) this.give({ t: "drop", key: this.known.get(m.key) }); }
+      else if (m.t === "to") { const d = await unseal(this.me.key, `to|${this.me.id}`, m.box); if (Math.abs(Date.now() - d.at) < FRESH) this.give(d); }
+      else if (m.t === "limit") { const why = "This month's live screen time is used up. It starts again next month."; if (this.last) this.give({ t: "frame", who: this.last.who, n: this.last.n, error: why }); this.give({ t: "hands", on: false, why }); }
+      else if (m.t === "mac" || m.t === "reply") this.give(m);
+    }
+  };
+})();

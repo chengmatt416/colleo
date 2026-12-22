@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "concurrency": {
+    "max_concurrent_surfaces": 3,
+    "boss_preemption_mode": "queue",
+    "lease_wait_timeout_ms": 5000,
+    "paused_lease_ttl_ms": 300000,
+    "default_lease_ttl_ms": 600000
+  },
+  "settle_and_timing": {
+    "settle_quiet_window_ms": 90,
+    "settle_max_wait_ms": 1500,
+    "settle_poll_interval_ms": 20,
+    "action_timeout_ms": 5000,
+    "frame_diff_threshold": 0.008,
+    "optimistic_feedback_target_ms": 80
+  },
+  "plan_limits": {
+    "plan_tick_interval_ms": 12,
+    "max_strokes_per_plan": 24,
+    "max_points_per_stroke": 256,
+    "max_clicks_per_burst": 20,
+    "max_loop_iterations": 40,
+    "max_no_progress": 3,
+    "max_plan_duration_ms": 15000,
+    "max_bounds_drift_px": 4.0,
+    "max_inter_click_delay_ms": 2000
+  },
+  "lockdown": {
+    "max_lockdown_duration_ms": 15000,
+    "policy_countdown_ms": 2500,
+    "emergency_abort_chord": "double_escape",
+    "abort_chord_window_ms": 800,
+    "restore_cursor_on_exit": true,
+    "system_security_agents": [
+      "com.apple.SecurityAgent",
+      "com.apple.CoreServicesUIAgent",
+      "com.apple.UserNotificationCenter",
+      "com.apple.systempreferences",
+      "com.apple.localauthentication.uiagent"
+    ]
+  },
+  "pip_ui": {
+    "overlay_refresh_hz": 60,
+    "show_ghost_cursor": true,
+    "show_diff_highlights": true,
+    "diff_highlight_duration_ms": 650,
+    "default_pip_size": {
+      "width": 256,
+      "height": 148
+    },
+    "multi_surface_layout": "drawer",
+    "auto_collapse_when_idle": true
+  },
+  "mcp": {
+    "staff_server_transport": {
+      "kind": "http",
+      "host": "127.0.0.1",
+      "port": 8781,
+      "auth_scope": "colleo.staff"
+    },
+    "low_level_server_transport": {
+      "kind": "http",
+      "host": "127.0.0.1",
+      "port": 8782,
+      "auth_scope": "colleo.control"
+    },
+    "allowed_clients": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "local-boss"
+    ],
+    "rate_limits": {
+      "staff_requests_per_min": 120,
+      "low_level_requests_per_min": 600
+    }
+  },
+  "app_classifications": {
+    "browser_bundle_ids": [
+      "com.apple.Safari",
+      "com.google.Chrome",
+      "company.thebrowser.Browser",
+      "org.mozilla.firefox",
+      "com.microsoft.edgemac",
+      "com.brave.Browser",
+      "com.operasoftware.Opera",
+      "com.kagi.kagimacOS"
+    ],
+    "default_excluded_app_categories": [
+      "terminal",
+      "shell",
+      "script_interpreter",
+      "password_manager",
+      "system_security"
+    ],
+    "excluded_bundle_ids": [
+      "com.apple.Terminal",
+      "com.googlecode.iterm2",
+      "dev.warp.Warp-Stable",
+      "net.kovidgoyal.kitty",
+      "com.mitchellh.ghostty",
+      "co.zeit.hyper",
+      "com.apple.keychainaccess",
+      "com.1password.1password",
+      "com.bitwarden.desktop",
+      "com.apple.SecurityAgent",
+      "com.apple.systempreferences"
+    ],
+    "exclusive_per_app_bundle_ids": [
+      "com.apple.mail",
+      "com.apple.finder",
+      "com.tinyspeck.slackmacgap",
+      "com.figma.Desktop"
+    ],
+    "known_canvas_apps": [
+      "com.figma.Desktop",
+      "com.bohemiancoding.sketch3",
+      "com.adobe.Photoshop",
+      "com.excalidraw.desktop",
+      "com.apple.Preview"
+    ]
+  },
+  "fast_path_grammar": {
+    "enabled": true,
+    "patterns": [
+      { "name": "pause", "pattern": "^(pause|hold|wait)$", "action": "pause_surface" },
+      { "name": "resume", "pattern": "^(resume|continue|go)$", "action": "resume_surface" },
+      { "name": "stop", "pattern": "^(stop|abort|cancel)$", "action": "abort_surface" },
+      { "name": "scroll_down", "pattern": "^scroll down(?: (\\d+))?$", "action": "scroll_down" },
+      { "name": "scroll_up", "pattern": "^scroll up(?: (\\d+))?$", "action": "scroll_up" },
+      { "name": "focus_app", "pattern": "^(?:focus|switch to) (.+)$", "action": "focus_target" }
+    ]
+  }
+}

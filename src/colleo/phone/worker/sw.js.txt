@@ -1,0 +1,44 @@
+// Notifications, and the app's shell while there is no connection.
+const SHELL = ["/", "/app.css", "/app.js"];
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+
+self.addEventListener("fetch", (e) => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || u.origin !== location.origin || !SHELL.includes(u.pathname)) return;
+  e.respondWith((async () => {
+    try {
+      const r = await fetch(e.request);
+      // Never keep a sign-in page in place of the app.
+      if (r.ok && !r.redirected && r.type === "basic") (await caches.open("shell")).put(u.pathname, r.clone());
+      return r;
+    } catch (err) {
+      const kept = await caches.match(u.pathname);
+      if (kept) return kept;
+      throw err;
+    }
+  })());
+});
+
+self.addEventListener("push", (e) => {
+  const m = e.data?.json() ?? { title: "Colleo", body: "" };
+  const two = m.ask?.options?.length === 2 ? m.ask.options.map((o, i) => ({ action: String(i), title: o })) : [];
+  e.waitUntil(self.registration.showNotification(m.title, { body: m.body, tag: m.tag, renotify: !!m.tag, icon: "/public/icon.png", badge: "/public/icon.png", data: m, actions: two }));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  const m = e.notification.data ?? {};
+  e.notification.close();
+  e.waitUntil((async () => {
+    if (e.action !== "" && m.ask) {
+      const cmd = { ...m.ask.cmd, choice: Number(e.action), text: m.ask.options[Number(e.action)] };
+      const r = await fetch("/api/do", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: crypto.randomUUID(), cmd }) }).catch(() => null);
+      if (r?.ok) return;
+      await self.registration.showNotification("Your answer did not arrive", { body: "Open Colleo and answer there.", data: m, icon: "/public/icon.png" });
+      return;
+    }
+    const open = (await self.clients.matchAll({ type: "window" }))[0];
+    if (open) { await open.focus(); open.postMessage({ open: m.open }); }
+    else await self.clients.openWindow(m.open ? `/#${m.open}` : "/");
+  })());
+});
