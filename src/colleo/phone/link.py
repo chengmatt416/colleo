@@ -40,6 +40,7 @@ from . import cloudflare, hosted
 CODE_MINUTES = 10
 RECENT = 20  # projects whose chat and board the phone gets
 LOG_LINES = 60
+AI_LOOK_S = 300  # how often the number of the included AI is asked for
 UPLOAD_MAX = 95 << 20
 PULL_MAX = 25 << 20
 KINDS = {"jpg", "jpeg", "png", "gif", "webp", "heic", "mp4", "mov", "m4v", "pdf"}
@@ -94,6 +95,7 @@ class Phone:
         self.hands = ""  # the device that has the mouse and keyboard now
         self.touches: asyncio.Queue = asyncio.Queue()
         self.playing: asyncio.Task | None = None
+        self.allowance: asyncio.Task | None = None  # keeps the included AI's number fresh
         self.answer: asyncio.Future | None = None
         self.seal: hosted.Keys | None = None  # only with Colleo's server
         self.local = False  # the Sidecar control center is open
@@ -139,6 +141,7 @@ class Phone:
             "token_page": cloudflare.TOKEN_PAGE,
             "outdated": self.now == ON and not self.hosted and self.state.get("version") != cloudflare.version(),
             "hosted": self.hosted,
+            **({"ai": self.ai} if self.ai else {}),
             **{
                 k: v
                 for k, v in (
@@ -261,10 +264,15 @@ class Phone:
             self.link = self.number = self.step = ""
             if not ok or self.account.state.get("server") is not True:
                 self.now = OFF
+                if ok:
+                    await self.account.look()
+                    self.start()
                 self.problem = (
-                    "This account has no server plan. You can add one on your account page."
-                    if ok
-                    else "Nobody signed in. Try again."
+                    "Nobody signed in. Try again."
+                    if not ok
+                    else "You are signed in. Choose Colleo AI under Model & Voice. For your phone you also need the server plan."
+                    if self.ai
+                    else "This account has no server plan. You can add one on your account page."
                 )
                 await self.publish()
                 await self.publish()
@@ -320,7 +328,25 @@ class Phone:
         self.path.unlink(missing_ok=True)
 
     # ------------------------------------------------------------ the line
+    @property
+    def ai(self) -> dict | None:
+        """The included AI: how much of this week's part is left, in percent, and when more comes."""
+        d = self.account.state.get("purse")
+        if not self.account.token or not self.account.state.get("ai") or not isinstance(d, dict):
+            return None
+        return {"left": int(d.get("left") or 0), "next": (d.get("next") or 0) / 1000}
+
+    async def _count(self) -> None:
+        while self.account.token:
+            before = self.ai
+            await self.account.look()
+            if self.ai != before:
+                await self.publish()
+            await asyncio.sleep(AI_LOOK_S if self.ai else 3600)
+
     def start(self) -> None:
+        if self.account.token and (self.allowance is None or self.allowance.done()):
+            self.allowance = asyncio.create_task(self._count())
         if self.now == ON and (self.line is None or self.line.done()):
             self.line = asyncio.create_task(self._run())
 
@@ -332,7 +358,7 @@ class Phone:
         self.line, self.ws, self.online = None, None, False
 
     async def close(self) -> None:
-        for t in (self.setting, self.redraw):
+        for t in (self.setting, self.redraw, self.allowance):
             if t:
                 t.cancel()
         await self.stop()

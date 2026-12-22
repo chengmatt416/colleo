@@ -250,7 +250,19 @@ final class TeamModel: ObservableObject {
         s.events.teamVoice = { [weak self] v in self?.say(v) }
         s.events.teamDesk = { [weak self] d in self?.desk(d) }
         s.events.teamMemory = { [weak self] m in self?.facts = m.facts }
-        s.events.teamPhone = { [weak self] p in self?.phone = p }
+        s.events.teamPhone = { [weak self] p in
+            guard let self else { return }
+            if let ai = p.ai, ColleoAI.warn(before: self.phone?.ai?.left, now: ai.left) {
+                self.banner("Included AI", ColleoAI.summary(left: ai.left, next: ai.next) { $0.formatted(.dateTime.day().month()) }
+                    + (ai.left <= 0 ? " Until then, choose your ChatGPT plan or your own key in Settings." : ""))
+            }
+            // Without a connection nothing is known about the account: keep what was.
+            if p.ai != nil || p.state != "on" || p.hosted != true {
+                ColleoAI.ready = p.ai != nil
+                UserDefaults.standard.set(p.ai != nil, forKey: ColleoAI.setting)
+            }
+            self.phone = p
+        }
         s.events.phoneLocal = { [weak self] m in self?.toPage?(m) }
         s.events.hands = { [weak self, weak s] name in MainActor.assumeIsolated { self?.handsPill.show(name) { s?.stopHands() } } }
         s.events.setting = { [weak self] v in self?.state.applyFromPhone(v) }
@@ -374,14 +386,19 @@ final class TeamModel: ObservableObject {
     }
 
     private func notify(_ n: TeamNews) {
+        banner(n.kind == "ask" ? "Your team needs you" : n.kind == "error" ? "A problem in your project" : "Your team", n.text,
+               sound: n.kind == "ask" || n.kind == "ready")
+    }
+
+    private func banner(_ title: String, _ text: String, sound: Bool = false) {
         guard Bundle.main.bundleIdentifier != nil, Bundle.main.bundlePath.hasSuffix(".app") else { return }
         let center = UNUserNotificationCenter.current()
         center.requestAuthorization(options: [.alert, .sound]) { ok, _ in
             guard ok else { return }
             let c = UNMutableNotificationContent()
-            c.title = n.kind == "ask" ? "Your team needs you" : n.kind == "error" ? "A problem in your project" : "Your team"
-            c.body = n.text
-            if n.kind == "ask" || n.kind == "ready" { c.sound = .default }
+            c.title = title
+            c.body = text
+            if sound { c.sound = .default }
             center.add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil))
         }
     }

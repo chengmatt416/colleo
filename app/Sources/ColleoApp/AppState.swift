@@ -567,6 +567,7 @@ final class AppState: ObservableObject {
         brainURL = d.string(forKey: "brainURL") ?? Colleo.defaultBrainURL
         // The Antigravity plan counts only while its risky switch is on.
         AntigravityPlan.planner = d.bool(forKey: AntigravityPlan.plannerSetting)
+        ColleoAI.ready = d.bool(forKey: ColleoAI.setting)
         if let saved = d.string(forKey: "provider"), saved != AntigravityPlan.providerName || AntigravityPlan.planner {
             provider = saved
             model = d.string(forKey: "model") ?? BrainLaunch.provider(named: saved).defaultModel

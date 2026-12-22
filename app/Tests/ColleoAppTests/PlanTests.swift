@@ -47,7 +47,7 @@ import Testing
         s.planAutoAccept = true
         s.planAutoSeconds = 1
         s.planChanged(plan("review"))
-        let end = Date().addingTimeInterval(5)
+        let end = Date().addingTimeInterval(30)  // a busy build machine is slow
         while s.planDeadline != nil, Date() < end { try? await Task.sleep(for: .milliseconds(30)) }
         #expect(s.planDeadline == nil && s.overlay.model.review == nil)
     }

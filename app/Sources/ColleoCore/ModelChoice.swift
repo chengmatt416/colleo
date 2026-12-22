@@ -29,6 +29,7 @@ public enum ModelChoice {
     public static func needsRealModel(provider name: String, keySaved: (String) -> Bool) -> Bool {
         let p = BrainLaunch.provider(named: name)
         if p.scripted { return true }
+        if p.name == ColleoAI.providerName { return !ColleoAI.ready }
         if let account = p.keyAccount { return !keySaved(account) }
         return false
     }
@@ -41,17 +42,21 @@ public enum ModelChoice {
                              keySaved: (String) -> Bool) -> Offer? {
         guard needsRealModel(provider: name, keySaved: keySaved) else { return nil }
         let p = BrainLaunch.provider(named: name)
-        let why = p.scripted ? demoNotice : "\(p.name) needs a key before it can work."
+        let why = p.scripted ? demoNotice : p.name == ColleoAI.providerName ? "Your account has no included AI now."
+            : "\(p.name) needs a key before it can work."
         if chatgpt.usable {
             return Offer(provider: ChatGPTPlan.providerName, title: "Use my ChatGPT plan",
                          note: why + " You are signed in to ChatGPT in the Codex CLI, so Colleo can use that plan with no API key.")
+        }
+        if ColleoAI.ready {
+            return Offer(provider: ColleoAI.providerName, title: "Use Colleo AI", note: why + " It is included in your Colleo plan.")
         }
         if let ready = BrainLaunch.providers.first(where: { q in q.keyAccount.map(keySaved) ?? false }) {
             return Offer(provider: ready.name, title: "Use \(ready.name)",
                          note: why + " Your \(ready.name) key is already saved.")
         }
         return Offer(provider: nil, title: "Pick a real model",
-                     note: why + (p.scripted ? "" : " Paste it in Settings > Models, or pick another model."))
+                     note: why + (p.scripted ? "" : p.name == ColleoAI.providerName ? " Pick another model in Settings > Models." : " Paste it in Settings > Models, or pick another model."))
     }
 
     /// Saving a key while the Demo model is selected selects that key's
@@ -111,7 +116,9 @@ public enum ModelChoice {
                 return (p.name, preselectedModel(provider: p.name, picks: picks))
             }
         }
+        // The user's own plan before the included AI, which is limited.
         if chatgpt.usable { return (ChatGPTPlan.providerName, BrainLaunch.provider(named: ChatGPTPlan.providerName).defaultModel) }
+        if ColleoAI.ready { return (ColleoAI.providerName, ColleoAI.defaultModel) }
         for p in keyed where !measured.contains(p.vendor) {
             let model = preselectedModel(provider: p.name, picks: picks)
             if let account = p.keyAccount, keySaved(account), !picks.unsafe(model) { return (p.name, model) }

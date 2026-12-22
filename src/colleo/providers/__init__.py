@@ -40,6 +40,7 @@ VENDORS: dict[str, str] = {
     "together": "openai_compatible",
     "fireworks": "openai_compatible",
     "cerebras": "openai_compatible",
+    "colleo": "openai_compatible",
     "chatgpt": "chatgpt",
     "codex": "chatgpt",
     "antigravity": "antigravity",

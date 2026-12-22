@@ -509,6 +509,20 @@ async def story(t, api, tmp):
         )
         r = await api.post("/ai/v1/chat/completions", json={**ask, "stream": True}, headers=mac)
         ok("and streams", "[DONE]" in r.text)
+        # The same as the app does it: the provider with this Mac's sign-in as its key.
+        from colleo.config import Config
+        from colleo.providers import Message, get_provider
+
+        cfg = Config(data_dir=str(ph.account.path.parent))
+        cfg.base_urls = {**cfg.base_urls, "colleo": BASE + "/ai/v1"}
+
+        async def say(room=20):
+            model = get_provider("colleo:z-ai/glm-5.3-flash", cfg)
+            return "".join([x async for x in model.stream([Message("user", "hi")], max_tokens=room)])
+
+        ok("Colleo AI answers in the app", await say() == "hi")
+        await ph.account.look()
+        ok("the app knows how much is left", 0 < ph.ai["left"] <= 100 and ph.ai["next"] > time.time(), ph.ai)
         ok(
             "a file address is refused",
             (
@@ -538,6 +552,14 @@ async def story(t, api, tmp):
         real = total + n * 0.004
         ok(f"this week's part stops at $1.875 (real ${real:.3f})", 1.80 < real <= 1.875, (n, real))
         ok("and says when more comes", "More comes on" in next(r.text for r in rs if r.status_code == 402))
+        try:
+            for _ in range(12):  # what the parallel ones held and did not use is free again
+                said = await say(16000)
+        except Exception as exc:
+            said = str(exc)
+        ok("the app says it in words", "used up" in said and "ChatGPT plan" in said, said)
+        await ph.account.look()
+        ok("and shows that nothing is left", ph.ai["left"] == 0, ph.ai)
 
         # ---- payment messages
         async def tell(body, id="m1", key=b"k" * 32, at=None):

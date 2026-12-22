@@ -48,7 +48,9 @@ public enum BrainLaunch {
     /// What the app offers as its main model: an API key, a ChatGPT plan, or a
     /// model on this Mac. Google allows an Antigravity plan only through its own
     /// tools, so that one is for colleagues (and for development).
-    public static var providers: [Provider] { everyProvider.filter { $0.name != AntigravityPlan.providerName || AntigravityPlan.planner } }
+    public static var providers: [Provider] { everyProvider.filter {
+        ($0.name != AntigravityPlan.providerName || AntigravityPlan.planner) && ($0.name != ColleoAI.providerName || ColleoAI.ready)
+    } }
 
     static let everyProvider: [Provider] = [
         Provider(name: "OpenRouter", vendor: "openrouter", keyAccount: "OPENROUTER_API_KEY",
@@ -81,6 +83,8 @@ public enum BrainLaunch {
                  defaultModel: "", keyHint: "cloud.cerebras.ai"),
         Provider(name: "Vercel", vendor: "vercel", keyAccount: "AI_GATEWAY_API_KEY",
                  defaultModel: "", keyHint: "vercel.com/ai-gateway"),
+        Provider(name: ColleoAI.providerName, vendor: "colleo", keyAccount: nil,
+                 defaultModel: ColleoAI.defaultModel, keyHint: "Included in your Colleo plan, no API key"),
         Provider(name: "Local", vendor: "ollama", keyAccount: nil,
                  defaultModel: "qwen3-vl:4b-instruct", keyHint: "Runs on this Mac with Ollama, no key needed"),
         Provider(name: AntigravityPlan.providerName, vendor: "antigravity", keyAccount: nil,
@@ -305,7 +309,9 @@ public enum BrainLaunch {
     }
 
     public static func provider(named name: String) -> Provider {
-        providers.first { $0.name.lowercased() == name.lowercased() } ?? providers[0]
+        // A plan that ended stays what it is: never another provider with the user's own key.
+        if name == ColleoAI.providerName, let ours = everyProvider.first(where: { $0.name == name }) { return ours }
+        return providers.first { $0.name.lowercased() == name.lowercased() } ?? providers[0]
     }
 
     /// What to run once before the Local model works: the exact `ollama pull`

@@ -24,6 +24,7 @@ extension AppState {
             if p.name == provider { return true }
             guard !p.scripted, p.name != "Local", p.name != AntigravityPlan.providerName else { return false }
             let ready = p.name == ChatGPTPlan.providerName ? chatgptSignIn.usable
+                : p.name == ColleoAI.providerName ? ColleoAI.ready
                 : p.keyAccount.map(keyIsSaved) ?? false
             guard ready else { return false }
             return consent.covers(Disclosure.recipients(provider: p.name, model: ModelChoice.preselectedModel(provider: p.name), liveProvider: nil,

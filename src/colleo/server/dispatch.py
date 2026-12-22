@@ -283,7 +283,9 @@ class MissingKey(ValueError):
         """`platform`: the client's, from session.create (the Mac app sends none)."""
         self.vendor, self.env = vendor, env
         name = VENDOR_NAMES.get(vendor, vendor)
-        if os.environ.get("COLLEO_APP_KEYS") is not None:
+        if vendor == "colleo":
+            super().__init__("Colleo AI is signed out. Sign in in Settings > Phone & iPad, or pick another model.")
+        elif os.environ.get("COLLEO_APP_KEYS") is not None:
             # Colleo.app started this brain (cli.APP_KEYS_ENV) and strips
             # inherited keys from it: a variable would never reach it.
             super().__init__(f"No key for {name}. Paste it in Settings > Models.")

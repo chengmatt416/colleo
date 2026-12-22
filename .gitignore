@@ -16,3 +16,6 @@ dist/
 .pytest_cache/
 *.sqlite
 e2e_artifacts/
+# Wrangler keeps the name of the Cloudflare account here.
+.wrangler/
+.dev.vars*

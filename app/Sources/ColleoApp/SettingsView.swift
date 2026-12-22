@@ -401,7 +401,7 @@ struct SettingsView: View {
     // MARK: - Model & Voice
 
     /// A plan needs no key; a provider with an API does.
-    var onPlan: Bool { [AntigravityPlan.providerName, ChatGPTPlan.providerName].contains(state.provider) }
+    var onPlan: Bool { [AntigravityPlan.providerName, ChatGPTPlan.providerName, ColleoAI.providerName].contains(state.provider) }
 
     var modelVoicePane: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -444,7 +444,12 @@ struct SettingsView: View {
                         if onPlan {
                             SettingsDivider()
                             Group {
-                                if state.provider == ChatGPTPlan.providerName { ChatGPTPlanRow(state: state) } else { AntigravityPlanRow(state: state) }
+                                if state.provider == ColleoAI.providerName {
+                                    let ai = state.team.phone?.ai
+                                    Text(ai.map { ColleoAI.summary(left: $0.left, next: $0.next) { $0.formatted(.dateTime.day().month()) } } ?? "Included in your Colleo plan.")
+                                        .font(.system(size: 12.5)).foregroundStyle((ai?.left ?? 100) <= 20 ? OB.ink : OB.ink2)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                } else if state.provider == ChatGPTPlan.providerName { ChatGPTPlanRow(state: state) } else { AntigravityPlanRow(state: state) }
                             }
                             .padding(14)
                         }

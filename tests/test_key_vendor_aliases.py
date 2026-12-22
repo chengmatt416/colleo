@@ -20,7 +20,7 @@ from colleo.server.dispatch import MissingKey
 # STT vendors make_stt accepts (audio/stt.py). groq has no default key env:
 # its endpoint and key both come from config (base_urls, key_envs).
 STT_VENDORS = {"openai", "groq", "openai-compatible", "deepseek", "gemini", "whisper-local", "fake"}
-CONFIGURED_ONLY = {"groq"}
+CONFIGURED_ONLY = {"groq", "colleo"}  # colleo: this Mac's sign-in, see test_colleo_ai.py
 
 
 @pytest.mark.parametrize("vendor", sorted(set(VENDORS) | set(DECIDERS) | set(LIVE_VENDORS) | STT_VENDORS))

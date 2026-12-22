@@ -68,6 +68,8 @@ DEFAULT_BASE_URLS: dict[str, str] = {
     "together": "https://api.together.xyz/v1",
     "fireworks": "https://api.fireworks.ai/inference/v1",
     "cerebras": "https://api.cerebras.ai/v1",
+    # The AI included with a Colleo plan. Its key is this Mac's sign-in (phone/hosted.py), see api_key.
+    "colleo": "https://colleo.ideastone.tech/ai/v1",
     "ollama": "http://localhost:11434/v1",
     "lmstudio": "http://localhost:1234/v1",
     "vllm": "http://localhost:8000/v1",
@@ -341,6 +343,10 @@ class Config:
 
     # ---- secrets (never stored, read from env at call time) ----
     def api_key(self, vendor: str) -> str | None:
+        if vendor == "colleo":
+            from .phone.hosted import Account
+
+            return Account(Path(self.data_dir).expanduser()).token or None
         for name in self.key_envs.get(vendor, []):
             value = os.environ.get(name)
             if value:

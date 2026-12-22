@@ -260,6 +260,10 @@ public struct TeamPhone: Codable, Equatable, Sendable {
         public var id: String
         public var name: String
     }
+    public struct AI: Codable, Equatable, Sendable {
+        public var left: Int  // percent of this week's part
+        public var next: Double  // when more comes, 0: with the next payment
+    }
     public var state: String  // off | working | needs | on
     public var online: Bool
     public var screen: Bool
@@ -277,6 +281,8 @@ public struct TeamPhone: Codable, Equatable, Sendable {
     public var server: String?
     /// Colleo's own server, and the number to compare while signing in there.
     public var hosted: Bool?
+    /// The AI included with the account.
+    public var ai: AI?
     public var number: String?
     public var code: String?
     public var code_until: Double?

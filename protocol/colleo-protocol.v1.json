@@ -814,6 +814,8 @@
         "token_page": {"type": "string"}, "step": {"type": "string"}, "problem": {"type": "string"}, "link": {"type": "string"},
         "needs": {"enum": ["token", "account", "email", "retry"]},
         "hosted": {"type": "boolean", "description": "Uses Colleo's own server."},
+        "ai": {"type": "object", "description": "The AI included with the account: percent of this week's part that is left, and when more comes (0: with the next payment).",
+               "required": ["left", "next"], "additionalProperties": false, "properties": {"left": {"type": "integer", "minimum": 0, "maximum": 100}, "next": {"type": "number"}}},
         "number": {"type": "string", "description": "To compare with the browser while signing in there."},
         "options": {"type": "array", "items": {"type": "object", "required": ["id", "name"], "additionalProperties": false, "properties": {"id": {"type": "string"}, "name": {"type": "string"}}}},
         "url": {"type": "string"}, "email": {"type": "string"}, "server": {"type": "string"},
