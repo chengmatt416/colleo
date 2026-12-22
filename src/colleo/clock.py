@@ -28,14 +28,17 @@ class SessionClock:
     """Seconds since session start on the monotonic clock."""
 
     def __init__(self) -> None:
-        self.t0_mono = time.monotonic()
+        # Before Python 3.13 time.monotonic() on Windows moves in steps of
+        # about 16 ms: a frame right after a stop could carry the same time.
+        self.t0_mono = time.perf_counter()
         self.t0_wall = time.time()
 
     def now(self) -> float:
-        return time.monotonic() - self.t0_mono
+        return time.perf_counter() - self.t0_mono
 
     def from_mono(self, mono: float) -> float:
-        return mono - self.t0_mono
+        """A time.monotonic() reading as session time; the two clocks may start elsewhere."""
+        return self.now() - (time.monotonic() - mono)
 
     def wall(self, t: float) -> float:
         return self.t0_wall + t
