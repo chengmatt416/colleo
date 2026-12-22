@@ -17,6 +17,7 @@ def run_async(f):
     @functools.wraps(f)
     def sync(*a, **k):
         asyncio.run(asyncio.wait_for(f(*a, **k), 30))
+
     return sync
 
 
@@ -24,7 +25,15 @@ class Account:
     """Just enough of Cloudflare's API, and of the server it then runs."""
 
     def __init__(self, **odd):
-        self.odd, self.calls, self.scripts, self.open, self.apps, self.org, self.sub = odd, [], {}, False, {}, None, None
+        self.odd, self.calls, self.scripts, self.open, self.apps, self.org, self.sub = (
+            odd,
+            [],
+            {},
+            False,
+            {},
+            None,
+            None,
+        )
         self.accounts = [{"id": "a1", "name": f"{OWNER}'s Account"}]
         self.buckets, self.idps, self.tokens = [], [], []
 
@@ -37,7 +46,7 @@ class Account:
         assert q.headers["authorization"] == "Bearer good" or self.fail(9109, "Invalid access token", 403)
         if path in self.odd:
             return self.fail(*self.odd[path])
-        ok = lambda result: httpx.Response(200, json={"success": True, "result": result})
+        ok = lambda result: httpx.Response(200, json={"success": True, "result": result})  # noqa: E731
         match q.method, path:
             case "GET", "/accounts":
                 return ok(self.accounts)
@@ -84,12 +93,24 @@ class Account:
         assert self.open
         if q.headers.get("cf-access-client-secret") == "s3cret":
             return httpx.Response(404, json={"error": "There is nothing here."})
-        return httpx.Response(200, text="hello") if self.odd.get("open") else httpx.Response(302, headers={"location": "https://calm-owl.cloudflareaccess.com"})
+        return (
+            httpx.Response(200, text="hello")
+            if self.odd.get("open")
+            else httpx.Response(302, headers={"location": "https://calm-owl.cloudflareaccess.com"})
+        )
 
 
 async def run(cloud, state=None, token="good", **kw):
     state, saves = {} if state is None else state, []
-    await cf.deploy(token, state, lambda: saves.append(dict(state)), lambda t: None, transport=httpx.MockTransport(cloud), wait=0, **kw)
+    await cf.deploy(
+        token,
+        state,
+        lambda: saves.append(dict(state)),
+        lambda t: None,
+        transport=httpx.MockTransport(cloud),
+        wait=0,
+        **kw,
+    )
     return state
 
 
@@ -127,9 +148,13 @@ async def test_a_setup_that_broke_off_goes_on():
     assert a.open and a.buckets == [s["name"]]
 
 
-@pytest.mark.parametrize("odd,needs,word", [
-    ({"/r2/buckets": (10042, "enable R2")}, "retry", "R2"), ({"open": True}, "retry", "sign-in did not protect"),
-])
+@pytest.mark.parametrize(
+    "odd,needs,word",
+    [
+        ({"/r2/buckets": (10042, "enable R2")}, "retry", "R2"),
+        ({"open": True}, "retry", "sign-in did not protect"),
+    ],
+)
 @run_async
 async def test_what_is_wrong_is_said_and_nothing_stays_open(odd, needs, word):
     a, s = Account(**odd), {}
@@ -152,7 +177,10 @@ async def test_it_asks_for_what_it_cannot_know():
     with pytest.raises(cf.SetupError):
         await run(a, s, account="a1")
     await run(a, s, email="Me@Example.com")  # the account is remembered
-    assert a.apps["app0"]["policies"][0]["include"] == [{"email": {"email": "me@example.com"}}, MEMBERS] and s["account"] == "a1"
+    assert (
+        a.apps["app0"]["policies"][0]["include"] == [{"email": {"email": "me@example.com"}}, MEMBERS]
+        and s["account"] == "a1"
+    )
 
 
 @run_async

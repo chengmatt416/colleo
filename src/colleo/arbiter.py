@@ -255,7 +255,10 @@ class SurfaceArbiter:
 
         now = self.clock()
         if self.active_count() >= self.max_surfaces:
-            if priority == Priority.BOSS_PIP and self.config.concurrency["boss_preemption_mode"] == "preempt_lowest_priority_mcp":
+            if (
+                priority == Priority.BOSS_PIP
+                and self.config.concurrency["boss_preemption_mode"] == "preempt_lowest_priority_mcp"
+            ):
                 victim = self._lowest_priority_mcp()
                 if victim is not None:
                     self.pause_surface(victim.surface_id, reason="Preempted by Boss PiP session")
@@ -403,7 +406,9 @@ class SurfaceArbiter:
         rec.transition(SurfaceState.RUNNING_BG)
         return {"surface_id": surface_id, "state": rec.state.value}
 
-    def complete_surface(self, surface_id: str, summary: str, artifacts: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    def complete_surface(
+        self, surface_id: str, summary: str, artifacts: list[dict[str, Any]] | None = None
+    ) -> dict[str, Any]:
         rec = self.get_surface(surface_id)
         self.lockdown_mutex.release(surface_id)
         rec.result = {"summary": summary, "completed_at": self.clock()}

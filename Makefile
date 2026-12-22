@@ -271,11 +271,14 @@ ci-secrets: tools-gitleaks
 # Known vulnerabilities: every exact Python pin (pyproject.toml, all platforms
 # and extras), the DMG's hashed brain lock, the CI tools' lock; then RustSec
 # advisories, licenses and sources (crates.io only) with cargo-deny.
+# GHSA-rr9w-vmjp-9cg9 (Pillow 13.0.0, no fixed version yet, 22 Dec 2026): a crash in
+# ImageMath, which Colleo never uses. Remove it when Pillow has a fix.
+AUDIT_OK := --ignore-vuln GHSA-rr9w-vmjp-9cg9 --ignore-vuln CVE-2026-137940
 ci-deps: tools-python tools-cargo-deny
 	$(TPY)/python scripts/ci/gate.py pins --out .scratch/ci/pins.txt
-	$(TPY)/pip-audit --strict --progress-spinner off --no-deps --disable-pip -r .scratch/ci/pins.txt
+	$(TPY)/pip-audit --strict --progress-spinner off --no-deps --disable-pip $(AUDIT_OK) -r .scratch/ci/pins.txt
 	@if [ -f scripts/brain-lock.txt ]; then \
-		$(TPY)/pip-audit --strict --progress-spinner off --require-hashes --disable-pip -r scripts/brain-lock.txt; fi
+		$(TPY)/pip-audit --strict --progress-spinner off --require-hashes --disable-pip $(AUDIT_OK) -r scripts/brain-lock.txt; fi
 	$(TPY)/pip-audit --strict --progress-spinner off --require-hashes --disable-pip -r scripts/ci/requirements-tools.txt
 	PATH="$(TOOLCHAIN_BIN):$$PATH" $(TOOLS_BIN)/cargo-deny --manifest-path $(CLIENTS) --locked check
 

@@ -71,7 +71,7 @@ class Project:
         """0..1: finished steps, and the ticked details of the others."""
         if not self.steps:
             return 0.0
-        part = lambda s: 1.0 if s.status == DONE else 0.9 * s.ticked / len(s.details) if s.details else 0.0
+        part = lambda s: 1.0 if s.status == DONE else 0.9 * s.ticked / len(s.details) if s.details else 0.0  # noqa: E731
         return sum(map(part, self.steps)) / len(self.steps)
 
 
@@ -115,13 +115,17 @@ class TeamStore:
         self.db = sqlite3.connect(self.path, timeout=5)
         with self.db:
             self.db.execute("CREATE TABLE IF NOT EXISTS colleagues(id TEXT PRIMARY KEY, data TEXT NOT NULL)")
-            self.db.execute("CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, created REAL, data TEXT NOT NULL)")
+            self.db.execute(
+                "CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, created REAL, data TEXT NOT NULL)"
+            )
             self.db.execute(
                 "CREATE TABLE IF NOT EXISTS posts(id INTEGER PRIMARY KEY, project TEXT NOT NULL, who TEXT NOT NULL, "
                 "kind TEXT NOT NULL, text TEXT NOT NULL, mentions TEXT NOT NULL, at REAL NOT NULL)"
             )
             self.db.execute("CREATE INDEX IF NOT EXISTS posts_project ON posts(project, id)")
-            self.db.execute("CREATE TABLE IF NOT EXISTS pins(id INTEGER PRIMARY KEY, project TEXT NOT NULL, at REAL NOT NULL, data TEXT NOT NULL)")
+            self.db.execute(
+                "CREATE TABLE IF NOT EXISTS pins(id INTEGER PRIMARY KEY, project TEXT NOT NULL, at REAL NOT NULL, data TEXT NOT NULL)"
+            )
             self.db.execute("CREATE INDEX IF NOT EXISTS pins_project ON pins(project, id)")
 
     def close(self):
@@ -139,18 +143,29 @@ class TeamStore:
         old = known.get(value.get("id"))
         if old is None and len(known) >= MAX_COLLEAGUES:
             raise TeamError(f"a team has at most {MAX_COLLEAGUES} colleagues")
-        text = lambda k, n: " ".join(str(value.get(k, getattr(old, k, "")) or "").split())[:n]
+        text = lambda k, n: " ".join(str(value.get(k, getattr(old, k, "")) or "").split())[:n]  # noqa: E731
         name = text("name", 20)
         if not _NAME.fullmatch(name) or name.casefold() in RESERVED:
             raise TeamError("a name is one word, such as Mia")
         if any(c.name.casefold() == name.casefold() and c is not old for c in known.values()):
             raise TeamError(f"there is already a colleague called {name}")
-        c = Colleague(old.id if old else uuid.uuid4().hex[:8], name, text("role", 200), text("engine", 10) or "claude",
-                      text("model", 80), text("color", 10) or COLORS[len(known) % len(COLORS)], text("voice", 200), text("screen", 10) or "ask")
+        c = Colleague(
+            old.id if old else uuid.uuid4().hex[:8],
+            name,
+            text("role", 200),
+            text("engine", 10) or "claude",
+            text("model", 80),
+            text("color", 10) or COLORS[len(known) % len(COLORS)],
+            text("voice", 200),
+            text("screen", 10) or "ask",
+        )
         if c.engine not in ENGINES or c.color not in COLORS or c.screen not in SCREEN:
             raise TeamError("unknown engine, colour or screen setting")
         with self.db:
-            self.db.execute("INSERT INTO colleagues VALUES(?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data", (c.id, json.dumps(asdict(c))))
+            self.db.execute(
+                "INSERT INTO colleagues VALUES(?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data",
+                (c.id, json.dumps(asdict(c))),
+            )
         return c
 
     def remove_colleague(self, key) -> None:
@@ -199,7 +214,9 @@ class TeamStore:
 
     def pins(self, project: str, limit=100) -> list[Pin]:
         """The newest first."""
-        rows = self.db.execute("SELECT id, project, at, data FROM pins WHERE project=? ORDER BY id DESC LIMIT ?", (project, limit))
+        rows = self.db.execute(
+            "SELECT id, project, at, data FROM pins WHERE project=? ORDER BY id DESC LIMIT ?", (project, limit)
+        )
         return [self._pin(*r) for r in rows]
 
     def unpin(self, project: str, key: int) -> Pin | None:
@@ -221,7 +238,8 @@ class TeamStore:
 
     def posts(self, project: str, limit=200) -> list[Post]:
         rows = self.db.execute(
-            "SELECT id, project, who, kind, text, mentions, at FROM posts WHERE project=? ORDER BY id DESC LIMIT ?", (project, limit)
+            "SELECT id, project, who, kind, text, mentions, at FROM posts WHERE project=? ORDER BY id DESC LIMIT ?",
+            (project, limit),
         ).fetchall()
         return [Post(*r[:5], tuple(json.loads(r[5])), r[6]) for r in reversed(rows)]
 
@@ -232,7 +250,15 @@ def mentioned(text: str, team: list[Colleague]) -> list[str]:
     found = []
     for word in re.findall(r"@([\w'-]+)", text):
         word = word.casefold()
-        ids = [c.id for c in team] if word in ("everyone", "all", "team") else ["you"] if word in ("you", "user") else [names[word]] if word in names else []
+        ids = (
+            [c.id for c in team]
+            if word in ("everyone", "all", "team")
+            else ["you"]
+            if word in ("you", "user")
+            else [names[word]]
+            if word in names
+            else []
+        )
         found += [i for i in ids if i not in found]
     return found
 

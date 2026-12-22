@@ -129,13 +129,31 @@ class Phone:
     def payload(self) -> dict:
         code = self.code if self.code_until > time.time() else None
         return {
-            "state": self.now, "online": self.online, "screen": bool(self.state.get("screen")), "control": bool(self.state.get("control")),
-            "devices": [{k: d[k] for k in ("id", "name", "online", "push")} | {"seen": d["seen"] / 1000} for d in self.devices],
+            "state": self.now,
+            "online": self.online,
+            "screen": bool(self.state.get("screen")),
+            "control": bool(self.state.get("control")),
+            "devices": [
+                {k: d[k] for k in ("id", "name", "online", "push")} | {"seen": d["seen"] / 1000} for d in self.devices
+            ],
             "token_page": cloudflare.TOKEN_PAGE,
             "outdated": self.now == ON and not self.hosted and self.state.get("version") != cloudflare.version(),
             "hosted": self.hosted,
-            **{k: v for k, v in (("step", self.step), ("number", self.number), ("problem", self.problem), ("needs", self.needs), ("link", self.link), ("options", self.options),
-                                 ("url", self.state.get("url")), ("email", self.state.get("email")), ("server", self.state.get("name"))) if v},
+            **{
+                k: v
+                for k, v in (
+                    ("step", self.step),
+                    ("number", self.number),
+                    ("problem", self.problem),
+                    ("needs", self.needs),
+                    ("link", self.link),
+                    ("options", self.options),
+                    ("url", self.state.get("url")),
+                    ("email", self.state.get("email")),
+                    ("server", self.state.get("name")),
+                )
+                if v
+            },
             **({"code": code, "code_until": self.code_until} if code else {}),
         }
 
@@ -147,7 +165,9 @@ class Phone:
         match action:
             case "phone.setup":
                 if self.setting is None or self.setting.done():
-                    self.setting = asyncio.create_task(self.setup(str(d.get("secret") or ""), str(d.get("email") or ""), str(d.get("account") or "")))
+                    self.setting = asyncio.create_task(
+                        self.setup(str(d.get("secret") or ""), str(d.get("email") or ""), str(d.get("account") or ""))
+                    )
             case "phone.hosted":  # sign in at Colleo's server
                 if self.setting is None or self.setting.done():
                     self.setting = asyncio.create_task(self.join())
@@ -198,13 +218,25 @@ class Phone:
             self.spawn(self.publish())
 
         try:
-            await cloudflare.deploy(self.token, self.state, self.save, say, email=email, account=account, transport=self.transport)
+            await cloudflare.deploy(
+                self.token, self.state, self.save, say, email=email, account=account, transport=self.transport
+            )
         except cloudflare.SetupError as exc:
-            self.now, self.problem, self.needs, self.link, self.options = NEEDS, str(exc), exc.needs or "retry", exc.link, exc.options
+            self.now, self.problem, self.needs, self.link, self.options = (
+                NEEDS,
+                str(exc),
+                exc.needs or "retry",
+                exc.link,
+                exc.options,
+            )
             if exc.needs == "token":
                 self.token = ""
         except Exception as exc:
-            self.now, self.problem, self.needs = NEEDS, f"The setup stopped: {type(exc).__name__}. Press Try again.", "retry"
+            self.now, self.problem, self.needs = (
+                NEEDS,
+                f"The setup stopped: {type(exc).__name__}. Press Try again.",
+                "retry",
+            )
         else:
             self.now, self.token = ON, ""
             self.start()
@@ -229,11 +261,21 @@ class Phone:
             self.link = self.number = self.step = ""
             if not ok or self.account.state.get("server") is not True:
                 self.now = OFF
-                self.problem = "This account has no server plan. You can add one on your account page." if ok else "Nobody signed in. Try again."
+                self.problem = (
+                    "This account has no server plan. You can add one on your account page."
+                    if ok
+                    else "Nobody signed in. Try again."
+                )
                 await self.publish()
                 await self.publish()
                 return
-        self.state = {"url": self.account.url, "hosted": True, "email": self.account.state.get("email"), "screen": False, "control": False}
+        self.state = {
+            "url": self.account.url,
+            "hosted": True,
+            "email": self.account.state.get("email"),
+            "screen": False,
+            "control": False,
+        }
         self.save()
         self.now = ON
         self.start()
@@ -251,10 +293,15 @@ class Phone:
 
     async def new_code(self) -> None:
         if not self.online:
-            self.problem = "This Mac has no connection to your phone server. Check the internet connection and try again."
+            self.problem = (
+                "This Mac has no connection to your phone server. Check the internet connection and try again."
+            )
             return
         self.problem = ""
-        self.code, self.code_until = hosted.new_code() if self.hosted else f"{secrets.randbelow(10**6):06d}", time.time() + CODE_MINUTES * 60
+        self.code, self.code_until = (
+            hosted.new_code() if self.hosted else f"{secrets.randbelow(10**6):06d}",
+            time.time() + CODE_MINUTES * 60,
+        )
         await self.send({"t": "code", "code": self.code, "minutes": CODE_MINUTES})
 
     async def off(self) -> None:
@@ -325,8 +372,14 @@ class Phone:
                 await asyncio.sleep(900)
                 continue
             try:
-                async with self.connect(self.door.replace("http", "ws", 1) + "/socket", additional_headers=self.mine,
-                                        user_agent_header=cloudflare.AGENT, max_size=2 << 20, ping_interval=25, ping_timeout=20) as ws:
+                async with self.connect(
+                    self.door.replace("http", "ws", 1) + "/socket",
+                    additional_headers=self.mine,
+                    user_agent_header=cloudflare.AGENT,
+                    max_size=2 << 20,
+                    ping_interval=25,
+                    ping_timeout=20,
+                ) as ws:
                     self.seal = hosted.Keys(self.state, self.save) if self.hosted else None
                     ws = hosted.Line(ws, self.seal, self._anew) if self.hosted else ws
                     self.ws, self.sent = ws, {}
@@ -339,12 +392,18 @@ class Phone:
             except InvalidStatus as exc:
                 code = exc.response.status_code
                 if self.hosted:
-                    self.problem = {401: "Another Mac uses this account now, or you signed out. Turn the phone app off here and sign in again.",
-                                    402: "Your server plan has ended. Renew it on your account page to connect your phones again."}.get(code, "")
+                    self.problem = {
+                        401: "Another Mac uses this account now, or you signed out. Turn the phone app off here and sign in again.",
+                        402: "Your server plan has ended. Renew it on your account page to connect your phones again.",
+                    }.get(code, "")
                     pause = max(pause, 30) if code in (401, 402) else pause
                     await self.publish()
                 else:
-                    self.problem = "Cloudflare does not let this Mac in any more. Set the phone up again." if code in (401, 403) else ""
+                    self.problem = (
+                        "Cloudflare does not let this Mac in any more. Set the phone up again."
+                        if code in (401, 403)
+                        else ""
+                    )
             except (OSError, ConnectionClosed, TimeoutError, ValueError):
                 pass
             except asyncio.CancelledError:
@@ -368,7 +427,9 @@ class Phone:
         match m.get("t"):
             case "hello":
                 self.online, self.problem = True, ""
-                self.stored = hosted.Stored(m.get("files") or [], self.seal.hidden) if self.hosted else set(m.get("files") or [])
+                self.stored = (
+                    hosted.Stored(m.get("files") or [], self.seal.hidden) if self.hosted else set(m.get("files") or [])
+                )
                 self.failed.clear()
                 self.devices = m.get("devices") or []
                 self.dirty.set()
@@ -455,7 +516,16 @@ class Phone:
                 self.local, self.local_sent = True, {}
                 docs = self.docs()
                 self.local_sent = {k: json.dumps(v, ensure_ascii=False, sort_keys=True) for k, v in docs.items()}
-                await self.to_local({"t": "hello", "id": LOCAL, "mac": True, "docs": docs, "files": self.places, "inbox": str(self.inbox)})
+                await self.to_local(
+                    {
+                        "t": "hello",
+                        "id": LOCAL,
+                        "mac": True,
+                        "docs": docs,
+                        "files": self.places,
+                        "inbox": str(self.inbox),
+                    }
+                )
             case "close":
                 self.local = False
                 self.looks = {k: v for k, v in self.looks.items() if k[0] != LOCAL}
@@ -500,7 +570,10 @@ class Phone:
                 if self.sent.get(key) != text:
                     await self.send({"t": "put", "key": key, "value": value})
                     self.sent[key] = text
-            keys, files = sorted(docs), sorted({x["file"] for k, v in docs.items() if k.startswith("board:") for x in v if x.get("file")})
+            keys, files = (
+                sorted(docs),
+                sorted({x["file"] for k, v in docs.items() if k.startswith("board:") for x in v if x.get("file")}),
+            )
             if self.sent.get("") != (now := json.dumps([keys, files])):
                 await self.send({"t": "only", "keys": keys, "files": files})
                 self.sent[""] = now
@@ -518,12 +591,37 @@ class Phone:
         projects = [hub.offices[p.id].project if p.id in hub.offices else p for p in hub.store.projects(100)]
         out = {
             "team": {
-                "colleagues": [{"id": c.id, "name": c.name, "role": c.role, "color": c.color, "engine": c.engine, "screen": c.screen} for c in hub.store.colleagues()],
-                "projects": [{"id": p.id, "title": p.title, "state": p.state, "progress": round(p.progress(), 3), "members": p.members or everyone} for p in projects],
+                "colleagues": [
+                    {
+                        "id": c.id,
+                        "name": c.name,
+                        "role": c.role,
+                        "color": c.color,
+                        "engine": c.engine,
+                        "screen": c.screen,
+                    }
+                    for c in hub.store.colleagues()
+                ],
+                "projects": [
+                    {
+                        "id": p.id,
+                        "title": p.title,
+                        "state": p.state,
+                        "progress": round(p.progress(), 3),
+                        "members": p.members or everyone,
+                    }
+                    for p in projects
+                ],
                 "desks": sorted(hub.desks),
             },
-            "mac": {"busy": bool(s and s.turn_busy()), "label": self.label, "task": next(reversed(self.tasks.values()), ""), "log": list(self.log),
-                    "asks": list(self.asks.values()), "plan": self.plan},
+            "mac": {
+                "busy": bool(s and s.turn_busy()),
+                "label": self.label,
+                "task": next(reversed(self.tasks.values()), ""),
+                "log": list(self.log),
+                "asks": list(self.asks.values()),
+                "plan": self.plan,
+            },
         }
         if self.settings:
             out["settings"] = json.loads(tidy(json.dumps(self.settings, ensure_ascii=False)))
@@ -535,10 +633,22 @@ class Phone:
                     d.pop(k)
                 d["changes"] = changes and {k: changes[k] for k in ("files", "added", "removed")}
                 out[f"project:{p.id}"] = json.loads(tidy(json.dumps(d, ensure_ascii=False)))
-            out[f"chat:{p.id}"] = [{"id": m.id, "who": m.who, "kind": m.kind, "text": tidy(m.text)[:4000], "at": m.at} for m in hub.store.posts(p.id, 100)]
+            out[f"chat:{p.id}"] = [
+                {"id": m.id, "who": m.who, "kind": m.kind, "text": tidy(m.text)[:4000], "at": m.at}
+                for m in hub.store.posts(p.id, 100)
+            ]
             out[f"board:{p.id}"] = [
-                {"id": x.id, "who": x.who, "kind": x.kind, "title": tidy(x.title), "text": tidy(x.text)[:3000], "link": x.link, "at": x.at,
-                 "slides": [{"title": tidy(q.get("title") or "")} for q in x.slides], **self._picture(x, missing)}
+                {
+                    "id": x.id,
+                    "who": x.who,
+                    "kind": x.kind,
+                    "title": tidy(x.title),
+                    "text": tidy(x.text)[:3000],
+                    "link": x.link,
+                    "at": x.at,
+                    "slides": [{"title": tidy(q.get("title") or "")} for q in x.slides],
+                    **self._picture(x, missing),
+                }
                 for x in hub.store.pins(p.id, 60)
             ]
         return out
@@ -566,8 +676,15 @@ class Phone:
     async def upload(self, name: str, *, path: str = "", data: bytes = b"") -> None:
         if path:
             data = await asyncio.to_thread(Path(path).read_bytes)
-        async with httpx.AsyncClient(timeout=300, transport=self.transport, headers={"User-Agent": cloudflare.AGENT, **self.mine}) as http:
-            r = await http.put(f"{self.door}/file/{self.seal.hidden('file', name) if self.hosted else name}", content=await asyncio.to_thread(hosted.shut_file, self.seal.content[0], name, data) if self.hosted else data)
+        async with httpx.AsyncClient(
+            timeout=300, transport=self.transport, headers={"User-Agent": cloudflare.AGENT, **self.mine}
+        ) as http:
+            r = await http.put(
+                f"{self.door}/file/{self.seal.hidden('file', name) if self.hosted else name}",
+                content=await asyncio.to_thread(hosted.shut_file, self.seal.content[0], name, data)
+                if self.hosted
+                else data,
+            )
             r.raise_for_status()
         self.stored.add(name)
 
@@ -586,7 +703,9 @@ class Phone:
             return data
         out = bytearray()
         async with (
-            httpx.AsyncClient(timeout=120, transport=self.transport, headers={"User-Agent": cloudflare.AGENT, **self.mine}) as http,
+            httpx.AsyncClient(
+                timeout=120, transport=self.transport, headers={"User-Agent": cloudflare.AGENT, **self.mine}
+            ) as http,
             http.stream("GET", f"{self.door}/file/{self.seal.hidden('file', name) if self.hosted else name}") as r,
         ):
             if r.status_code != 200:
@@ -616,7 +735,12 @@ class Phone:
                 ask = (d["confirm_id"], "confirm", d["summary"], ["Allow", "Don't allow"])
             case "takeover.request":
                 # The real pointer is given away at the Mac only; the app holds to that too.
-                self.notify("Your Mac asks", f"It wants to use your mouse and keyboard. Answer on your Mac. {d['reason']}", "mac", tag=d["takeover_id"])
+                self.notify(
+                    "Your Mac asks",
+                    f"It wants to use your mouse and keyboard. Answer on your Mac. {d['reason']}",
+                    "mac",
+                    tag=d["takeover_id"],
+                )
             case "decision.request":
                 ask = (d["decision_id"], "decision", d["prompt"], d["options"])
             case "clarify.request":
@@ -629,15 +753,30 @@ class Phone:
             case "error":
                 self._line("colleo", d.get("message") or "")
             case "plan.updated":
-                self.plan = json.loads(tidy(json.dumps(d, ensure_ascii=False))) if d["state"] not in ("done", "stopped") else None
+                self.plan = (
+                    json.loads(tidy(json.dumps(d, ensure_ascii=False)))
+                    if d["state"] not in ("done", "stopped")
+                    else None
+                )
             case "task.updated" if d.get("origin") == "user":
                 self._task(d)
             case "team.news" if d["kind"] != "ask":
                 o = self.hub.offices.get(d["project"])
-                self.notify(self.hub_name(d["who"]) + (f", {o.project.title}" if o else ""), d["text"], f"{d['project']}/chat", tag=f"news-{d['project']}-{d['who']}")
+                self.notify(
+                    self.hub_name(d["who"]) + (f", {o.project.title}" if o else ""),
+                    d["text"],
+                    f"{d['project']}/chat",
+                    tag=f"news-{d['project']}-{d['who']}",
+                )
         if ask:
             key, how, prompt, options = ask
-            self.asks[key] = {"id": key, "kind": how, "prompt": tidy(prompt), "options": [tidy(o) for o in options], "free": how == "clarify"}
+            self.asks[key] = {
+                "id": key,
+                "kind": how,
+                "prompt": tidy(prompt),
+                "options": [tidy(o) for o in options],
+                "free": how == "clarify",
+            }
         if kind not in ("team.phone", "computer.safety.started", "computer.safety.finished", "computer.commands"):
             self.changed()
 
@@ -653,7 +792,9 @@ class Phone:
         key = d["task_id"]
         if key not in self.tasks:
             self.tasks[key] = tidy(d["title"])[:200]
-            if d["state"] not in ("done", "stopped") and not any(x["who"] == "you" and x["text"] == self.tasks[key] for x in list(self.log)[-3:]):
+            if d["state"] not in ("done", "stopped") and not any(
+                x["who"] == "you" and x["text"] == self.tasks[key] for x in list(self.log)[-3:]
+            ):
                 self._line("you", d["title"])
         elif d["state"] == "done" and d["task_id"] not in self.told:
             self.told.add(key)
@@ -664,20 +805,42 @@ class Phone:
         body = tidy(body)
         if self.now != ON:
             return
-        self.spawn(self.send({"t": "notify", "title": tidy(title)[:80], "body": body[:300], "open": open, "tag": tag, "urgent": ask is not None,
-                              **({"ask": ask} if ask else {})}))
+        self.spawn(
+            self.send(
+                {
+                    "t": "notify",
+                    "title": tidy(title)[:80],
+                    "body": body[:300],
+                    "open": open,
+                    "tag": tag,
+                    "urgent": ask is not None,
+                    **({"ask": ask} if ask else {}),
+                }
+            )
+        )
 
     async def notify_asks(self) -> None:
         for a in list(self.asks.values()):
             if a["id"] not in self.told:
                 self.told.add(a["id"])
-                self.notify("Your Mac asks", a["prompt"], "mac", a["id"], {"options": a["options"], "cmd": {"action": "answer", "id": a["id"], "kind": a["kind"]}})
+                self.notify(
+                    "Your Mac asks",
+                    a["prompt"],
+                    "mac",
+                    a["id"],
+                    {"options": a["options"], "cmd": {"action": "answer", "id": a["id"], "kind": a["kind"]}},
+                )
         for o in self.hub.offices.values():
             for a in list(o.asks.values()):
                 if a.id not in self.told:
                     self.told.add(a.id)
-                    self.notify(f"{self.hub_name(a.who)} asks", a.prompt, f"{o.project.id}/plan", a.id,
-                                {"options": [tidy(x) for x in a.options], "cmd": {"action": "decide", "id": a.id}})
+                    self.notify(
+                        f"{self.hub_name(a.who)} asks",
+                        a.prompt,
+                        f"{o.project.id}/plan",
+                        a.id,
+                        {"options": [tidy(x) for x in a.options], "cmd": {"action": "decide", "id": a.id}},
+                    )
 
     # ------------------------------------------------------------ what a phone may ask for
     async def _do(self, m: dict) -> None:
@@ -707,7 +870,19 @@ class Phone:
         action, text, project = d.get("action"), str(d.get("text") or "").strip()[:4000], str(d.get("project") or "")
         if project and hub.store.project(project) is None:
             raise Refused("That project is gone.")
-        needs = {"say", "work", "board.add", "board.remove", "pause", "resume", "stop", "merge", "project.save", "project.remove", "problem.close"}
+        needs = {
+            "say",
+            "work",
+            "board.add",
+            "board.remove",
+            "pause",
+            "resume",
+            "stop",
+            "merge",
+            "project.save",
+            "project.remove",
+            "problem.close",
+        }
         members = [x for x in str(d.get("members") or "").split(",") if x]
         if action in needs and not project:
             raise Refused("Choose a project first.")
@@ -732,7 +907,9 @@ class Phone:
             case "project.new":
                 return {"project": await self._new_project(d, text, members)}
             case "project.save":
-                await hub.command({"action": action, "project": project, "text": str(d.get("title") or ""), "to": members})
+                await hub.command(
+                    {"action": action, "project": project, "text": str(d.get("title") or ""), "to": members}
+                )
             case "project.remove" | "board.remove" | "problem.close":
                 await hub.command({"action": action, "project": project, "id": d.get("id")})
             case "colleague.save":
@@ -740,7 +917,9 @@ class Phone:
                 if d.get("id") and old is None:
                     raise Refused("That colleague is gone.")
                 if d.get("screen") == "allow" and (old is None or old.screen != "allow"):
-                    raise Refused("Letting a colleague use the whole screen without asking is only possible on your Mac.")
+                    raise Refused(
+                        "Letting a colleague use the whole screen without asking is only possible on your Mac."
+                    )
                 keep = ("id", "name", "role", "engine", "color", "screen")
                 await hub.command({"action": action, "colleague": {k: d[k] for k in keep if d.get(k)}})
             case "colleague.remove":
@@ -752,11 +931,21 @@ class Phone:
             case "plan":
                 if s.work is None or s.work.state != "review" or s.work.rev != d.get("rev"):
                     raise Refused("The plan has changed. Look at it again.")
-                await s.plan_reply({"plan_id": s.work.id, "action": "start" if d.get("go") is True else "cancel", "rev": s.work.rev})
+                await s.plan_reply(
+                    {"plan_id": s.work.id, "action": "start" if d.get("go") is True else "cancel", "rev": s.work.rev}
+                )
             case "walkie":
                 words = await self._words(d)
                 await hub.view_quietly(project) if project else None
-                self.spawn(hub.walkie(words, hub.offices.get(project), lambda who, reply: self.send({"t": "voice", "to": device, "who": who, "text": tidy(reply)[:1000]})))
+                self.spawn(
+                    hub.walkie(
+                        words,
+                        hub.offices.get(project),
+                        lambda who, reply: self.send(
+                            {"t": "voice", "to": device, "who": who, "text": tidy(reply)[:1000]}
+                        ),
+                    )
+                )
             case "ask":
                 words = await self._words(d) if d.get("file") else text
                 if not words:
@@ -818,13 +1007,21 @@ class Phone:
         try:
             words = clean_transcript(await self.hub.session.transcribe(pcm, apple=True)).strip()
         except Exception:
-            raise Refused("Your Mac could not turn that into text. Type it, or set up speech in Colleo's settings.") from None
+            raise Refused(
+                "Your Mac could not turn that into text. Type it, or set up speech in Colleo's settings."
+            ) from None
         if not words:
             raise Refused("Nothing was heard. Hold the button while you speak.")
         return words
 
     async def _pin(self, d, text, project, device) -> None:
-        add = {"action": "board.add", "project": project, "text": text, "title": str(d.get("title") or ""), "link": str(d.get("link") or "")}
+        add = {
+            "action": "board.add",
+            "project": project,
+            "text": text,
+            "title": str(d.get("title") or ""),
+            "link": str(d.get("link") or ""),
+        }
         if not d.get("file"):
             return await self.hub.command(add)
         data = await self.fetch(d["file"], device == LOCAL)
@@ -885,7 +1082,16 @@ class Phone:
             jpeg, error, waited = b"", str(exc), 0
         head = json.dumps({"who": who, "n": n, "waited": waited, **({"error": error} if error else {})}).encode()
         if device == LOCAL:
-            return await self.to_local({"t": "frame", "who": who, "n": n, "waited": waited, "error": error, "jpeg": base64.b64encode(jpeg).decode()})
+            return await self.to_local(
+                {
+                    "t": "frame",
+                    "who": who,
+                    "n": n,
+                    "waited": waited,
+                    "error": error,
+                    "jpeg": base64.b64encode(jpeg).decode(),
+                }
+            )
         if self.ws is not None:
             with suppress(ConnectionClosed):
                 await self.ws.send(device.encode()[:8].ljust(8) + struct.pack(">H", len(head)) + head + jpeg)
@@ -893,8 +1099,18 @@ class Phone:
 
 def _well_formed(events) -> list:
     """Short lists that begin with a word, of words and plain numbers. The app looks at the rest."""
-    fine = lambda x: isinstance(x, str) or (isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x))  # noqa: E731
-    return [e for e in events[:HANDS_MAX] if isinstance(e, list) and 2 <= len(e) <= 5 and isinstance(e[0], str) and all(map(fine, e))] if isinstance(events, list) else []
+    fine = lambda x: (  # noqa: E731
+        isinstance(x, str) or (isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x))
+    )  # noqa: E731
+    return (
+        [
+            e
+            for e in events[:HANDS_MAX]
+            if isinstance(e, list) and 2 <= len(e) <= 5 and isinstance(e[0], str) and all(map(fine, e))
+        ]
+        if isinstance(events, list)
+        else []
+    )
 
 
 def _smaller(jpeg: bytes, edge: int) -> bytes:

@@ -83,10 +83,19 @@ def slides(value, picture) -> list[dict]:
     for s in value if isinstance(value, list) else []:
         if not isinstance(s, dict):
             continue
-        text = lambda k, n: str(s.get(k) or "").strip()[:n]
-        points = [str(p).strip()[:220] for p in s.get("points") or [] if str(p).strip()][:7] if isinstance(s.get("points"), list) else []
-        one = {"title": text("title", 120), "points": points, "text": text("text", 700), "say": text("say", 900),
-               "image": picture(s["image"]) if s.get("image") else ""}
+        text = lambda k, n: str(s.get(k) or "").strip()[:n]  # noqa: B023, E731
+        points = (
+            [str(p).strip()[:220] for p in s.get("points") or [] if str(p).strip()][:7]
+            if isinstance(s.get("points"), list)
+            else []
+        )
+        one = {
+            "title": text("title", 120),
+            "points": points,
+            "text": text("text", 700),
+            "say": text("say", 900),
+            "image": picture(s["image"]) if s.get("image") else "",
+        }
         if one["title"] or points or one["text"] or one["image"]:
             out.append(one)
     if not out:

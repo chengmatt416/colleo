@@ -131,5 +131,5 @@ def test_asking_while_acting_feeds_answer_and_skips_speculative_followup():
     asyncio.run(run())
     assert sink.ran == ["note", "clarify"]
     assert brain._asked_turn is True
-    assert any('Weekly sync notes' in line for line in brain.feedback)
+    assert any("Weekly sync notes" in line for line in brain.feedback)
     assert any("skipped: waiting for user answer" in line for line in brain.confirmed)

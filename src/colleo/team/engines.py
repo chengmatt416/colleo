@@ -64,7 +64,10 @@ def _short(text, n=140) -> str:
 
 def _is_limit(text: str) -> bool:
     text = text.lower()
-    return any(w in text for w in ("usage limit", "rate limit", "limit reached", "quota", "resource_exhausted", "hit your limit"))
+    return any(
+        w in text
+        for w in ("usage limit", "rate limit", "limit reached", "quota", "resource_exhausted", "hit your limit")
+    )
 
 
 def _file(path) -> str:
@@ -198,9 +201,19 @@ class ClaudeCode(Engine):
             m = await self.recv()
             self.session = m.get("session_id") or self.session
             if m.get("type") == "control_request":  # nothing is granted here: the lock is the rule
-                await self.send({"type": "control_response", "response": {
-                    "subtype": "success", "request_id": m.get("request_id"),
-                    "response": {"behavior": "deny", "message": "Use the outside_action tool; Colleo asks the user."}}})
+                await self.send(
+                    {
+                        "type": "control_response",
+                        "response": {
+                            "subtype": "success",
+                            "request_id": m.get("request_id"),
+                            "response": {
+                                "behavior": "deny",
+                                "message": "Use the outside_action tool; Colleo asks the user.",
+                            },
+                        },
+                    }
+                )
             elif m.get("type") == "assistant" and not m.get("parent_tool_use_id"):
                 for part in (m.get("message") or {}).get("content") or []:
                     if part.get("type") == "text" and part.get("text", "").strip():
@@ -229,7 +242,9 @@ class ClaudeCode(Engine):
         return ""
 
     async def interrupt(self):
-        await self.send({"type": "control_request", "request_id": os.urandom(8).hex(), "request": {"subtype": "interrupt"}})
+        await self.send(
+            {"type": "control_request", "request_id": os.urandom(8).hex(), "request": {"subtype": "interrupt"}}
+        )
 
 
 class _Rpc(Engine):
@@ -274,9 +289,13 @@ class Codex(_Rpc):
 
     async def hello(self):
         self._turn = ""
-        await self.call("initialize", {
-            "clientInfo": {"name": "colleo", "title": "Colleo", "version": "1"},
-            "capabilities": {"experimentalApi": True}})
+        await self.call(
+            "initialize",
+            {
+                "clientInfo": {"name": "colleo", "title": "Colleo", "version": "1"},
+                "capabilities": {"experimentalApi": True},
+            },
+        )
         await self.send({"method": "initialized"})
         models = (await self.call("model/list", {})).get("data") or []
         known = [m.get("id") for m in models]
@@ -287,9 +306,15 @@ class Codex(_Rpc):
         for name in cfg.get("mcp_servers") or {}:
             servers[name] = {"enabled": False}
         servers["colleo"] = {**self.s.tools, "enabled": True, "default_tools_approval_mode": "approve"}
-        params = {"cwd": str(self.s.cwd), "model": model, "developerInstructions": self.s.system,
-                  # The lock around the whole process replaces Codex's own sandbox, which cannot run inside it.
-                  "sandbox": "danger-full-access", "approvalPolicy": "never", "config": {"mcp_servers": servers}}
+        params = {
+            "cwd": str(self.s.cwd),
+            "model": model,
+            "developerInstructions": self.s.system,
+            # The lock around the whole process replaces Codex's own sandbox, which cannot run inside it.
+            "sandbox": "danger-full-access",
+            "approvalPolicy": "never",
+            "config": {"mcp_servers": servers},
+        }
         if self.session:
             r = await self.call("thread/resume", {**params, "threadId": self.session})
         else:
@@ -351,12 +376,20 @@ class Agy(_Rpc):
         return [self.s.exe, "acp", "--disable-telemetry"]
 
     async def hello(self):
-        await self.call("initialize", {"protocolVersion": 1, "clientCapabilities": {
-            "fs": {"readTextFile": False, "writeTextFile": False}, "terminal": False}})
+        await self.call(
+            "initialize",
+            {
+                "protocolVersion": 1,
+                "clientCapabilities": {"fs": {"readTextFile": False, "writeTextFile": False}, "terminal": False},
+            },
+        )
         env = [{"name": k, "value": v} for k, v in (self.s.tools.get("env") or {}).items()]
         tools = {"name": "colleo", "command": self.s.tools["command"], "args": self.s.tools["args"], "env": env}
-        params = {"cwd": str(self.s.cwd), "mcpServers": [tools],
-                  "_meta": {"antigravity": {"systemPrompt": {"append": self.s.system}}}}
+        params = {
+            "cwd": str(self.s.cwd),
+            "mcpServers": [tools],
+            "_meta": {"antigravity": {"systemPrompt": {"append": self.s.system}}},
+        }
         if self.session:
             await self.call("session/load", {**params, "sessionId": self.session})
         else:

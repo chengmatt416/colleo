@@ -2141,7 +2141,11 @@ class SafetyGate:
                 backend = f"{backend} (decider returned {problem})"
             # The app's on-device model reads names well, so a named target or
             # typed text is its call; what it cannot see keeps the floor below.
-            named = getattr(self.decider, "reads_names", False) and (what or cmd.verb in TEXT_VERBS) and not is_focus_key(cmd)
+            named = (
+                getattr(self.decider, "reads_names", False)
+                and (what or cmd.verb in TEXT_VERBS)
+                and not is_focus_key(cmd)
+            )
             if score is None or named or not getattr(self.decider, "text_only", False):
                 ms = (time.perf_counter() - t0) * 1000
                 return score, ms, backend
@@ -2203,7 +2207,13 @@ class SafetyGate:
         if v is not None and v.action == "deny":
             return v
         # In a notes or writing app a line break is just a new line.
-        note = v is not None and v.reason == MULTILINE and self.platform == "macos" and app in DOCUMENT_APPS and not self.held_keys(held)
+        note = (
+            v is not None
+            and v.reason == MULTILINE
+            and self.platform == "macos"
+            and app in DOCUMENT_APPS
+            and not self.held_keys(held)
+        )
         if note:
             v = None
         if v is None and self.needs_risk_check(cmd, held):
@@ -2254,7 +2264,11 @@ class SafetyGate:
         # only quit and close shortcuts ask; deny rules still hold.
         if v.action == "allow":
             again = self.rule_check(cmd)
-            if again is not None and again.action != "allow" and not (v.note and again.reason == MULTILINE and not self.held_keys()):
+            if (
+                again is not None
+                and again.action != "allow"
+                and not (v.note and again.reason == MULTILINE and not self.held_keys())
+            ):
                 v = Verdict(again.action, again.reason, v.risk, v.decision_ms, v.backend)
         line = self.line_check(cmd)
         if line is not None and v.action != "deny" and (line.action == "deny" or v.action == "allow"):

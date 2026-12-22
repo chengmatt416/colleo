@@ -122,9 +122,16 @@ def _reported_name(name: str) -> str:
 
 
 WRITING_APPS = {
-    "notes": "com.apple.notes", "備忘錄": "com.apple.notes", "备忘录": "com.apple.notes", "textedit": "com.apple.textedit",
-    "文字編輯": "com.apple.textedit", "文本编辑": "com.apple.textedit", "pages": "com.apple.iwork.pages",
-    "microsoft word": "com.microsoft.word", "obsidian": "md.obsidian", "bear": "net.shinyfrog.bear",
+    "notes": "com.apple.notes",
+    "備忘錄": "com.apple.notes",
+    "备忘录": "com.apple.notes",
+    "textedit": "com.apple.textedit",
+    "文字編輯": "com.apple.textedit",
+    "文本编辑": "com.apple.textedit",
+    "pages": "com.apple.iwork.pages",
+    "microsoft word": "com.microsoft.word",
+    "obsidian": "md.obsidian",
+    "bear": "net.shinyfrog.bear",
 }
 MAX_REFUSALS = 2  # "no" answers a task goes on after; the next one ends it
 ANSWER_S = 120  # how long a question to the user stays open; no answer means no
@@ -161,7 +168,9 @@ class WireGate(SafetyGate):
         # until a click or an app switch. Lines are assessed in their order.
         if cmd.verb == "open":
             self.writes_in = WRITING_APPS.get(str(cmd.args.get("text") or "").strip().casefold())
-        elif cmd.verb in ("click", "double", "drag", "el_press", "el_focus") or {"cmd", "tab"} <= set(cmd.args.get("keys") or ()):
+        elif cmd.verb in ("click", "double", "drag", "el_press", "el_focus") or {"cmd", "tab"} <= set(
+            cmd.args.get("keys") or ()
+        ):
             self.writes_in = None
         if app is None and self.s.mode == "background" and self.s.platform in (None, "macos"):
             app = self.writes_in
@@ -447,10 +456,7 @@ class WireSink(Executor):
                 fresh is not None
                 and fresh.seq != use_frame.seq
                 and (fresh.width, fresh.height) == (frame.width, frame.height)
-                and (
-                    fresh.meta.get("display") is None
-                    or fresh.meta.get("display") == frame.meta.get("display")
-                )
+                and (fresh.meta.get("display") is None or fresh.meta.get("display") == frame.meta.get("display"))
                 and s.frame_hold(fresh) is None
                 and (self.target_moves or not stale(cmd, frame, fresh, s.clock.now()))
                 and not self.stopping()
@@ -757,7 +763,11 @@ class SessionBrain(Brain):
                 self.feedback.append(
                     f"{cmd.raw} did not run ({error.split(':')[0]}): {hint} Fix this yourself and continue toward the goal."
                 )
-            elif not error and self._denied.endswith("(not confirmed)") and (self.open_ended or self._refusals < MAX_REFUSALS):
+            elif (
+                not error
+                and self._denied.endswith("(not confirmed)")
+                and (self.open_ended or self._refusals < MAX_REFUSALS)
+            ):
                 self._refusals += 1
                 self.feedback.append(
                     f"The user did not allow `{cmd.raw[:300]}`. Do not do it, also not in another way. "
@@ -772,8 +782,12 @@ class SessionBrain(Brain):
                     )
             else:
                 reason = f"command failed ({error.split(':')[0]})" if error else refusal(self._denied)
-                self.print(f"  STOPPING on {cmd.raw}: {reason} (error={error!r}, verdict={timing.extra.get('verdict')!r})")
-                self._log("killswitch_command_failed", command=cmd.verb, verdict=timing.extra.get("verdict"))  # no words: instant commands are logged without them
+                self.print(
+                    f"  STOPPING on {cmd.raw}: {reason} (error={error!r}, verdict={timing.extra.get('verdict')!r})"
+                )
+                self._log(
+                    "killswitch_command_failed", command=cmd.verb, verdict=timing.extra.get("verdict")
+                )  # no words: instant commands are logged without them
                 self.killswitch.trigger(reason)
         elif cmd.verb == "note":
             await s.publish_tasks()

@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import os
 import stat
 import sys
 from pathlib import Path
@@ -57,7 +56,7 @@ class FakeACPTransport(chatgpt.Transport):
             "gemini-4-hydrogen-medium",
             "gemini-4-hydrogen-low",
         ]
-        self.chunks = chunks if chunks is not None else ['click 250 200\n', 'done "clicked"']
+        self.chunks = chunks if chunks is not None else ["click 250 200\n", 'done "clicked"']
         self.fail_models = fail_models or {}
         self.emit_tool_call = emit_tool_call
         self.ask_permission = ask_permission
@@ -372,7 +371,7 @@ def test_stream_fails_closed_on_tool_call_or_permission_request(tmp_path):
             "auto",
             workdir=str(tmp_path / "wd"),
             argv=["/fake/agy", "acp"],
-            transport_factory=lambda argv, cwd: fake,
+            transport_factory=lambda argv, cwd: fake,  # noqa: B023
             quota_cache=None,
         )
         with pytest.raises(ProviderError, match="does not allow"):
@@ -418,4 +417,7 @@ def test_first_model_and_doctor_support_antigravity(tmp_path):
     assert "signed in with Antigravity; selected" in line
     assert fix is None
     lines = accounts.summary({"codex": accounts.MISSING, "claude": accounts.MISSING, "antigravity": accounts.SIGNED_IN})
-    assert lines[2] == "Antigravity (agy): signed in; use colleagues only (the main model needs an API key or a ChatGPT plan)"
+    assert (
+        lines[2]
+        == "Antigravity (agy): signed in; use colleagues only (the main model needs an API key or a ChatGPT plan)"
+    )

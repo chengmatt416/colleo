@@ -24,7 +24,9 @@ def place(tmp_path):
 
 def sh(place, command, sock=None):
     argv = lock.locked(["/bin/sh", "-c", command], place / "copy", place / "tmp", sock, home=place / "home")
-    return subprocess.run(argv, cwd=place / "copy", env=lock.child_env(place / "tmp"), capture_output=True, text=True, timeout=30)
+    return subprocess.run(
+        argv, cwd=place / "copy", env=lock.child_env(place / "tmp"), capture_output=True, text=True, timeout=30
+    )
 
 
 def test_it_writes_in_its_copy_and_nowhere_else(place):
@@ -85,13 +87,17 @@ def test_only_the_given_channel_is_open(place):
 
 
 def test_the_environment_has_no_keys():
-    env = lock.child_env("/t", env={"PATH": "/bin", "OPENAI_API_KEY": "x", "GH_TOKEN": "x", "SSH_AUTH_SOCK": "x", "LANG": "C"})
+    env = lock.child_env(
+        "/t", env={"PATH": "/bin", "OPENAI_API_KEY": "x", "GH_TOKEN": "x", "SSH_AUTH_SOCK": "x", "LANG": "C"}
+    )
     assert env["PATH"] == "/bin" and env["LANG"] == "C" and "x" not in env.values()
 
 
 def make_project(path):
     path.mkdir()
-    run = lambda *a: subprocess.run(["git", "-c", "user.name=U", "-c", "user.email=u@x.invalid", *a], cwd=path, check=True, capture_output=True)
+    run = lambda *a: subprocess.run(  # noqa: E731
+        ["git", "-c", "user.name=U", "-c", "user.email=u@x.invalid", *a], cwd=path, check=True, capture_output=True
+    )
     run("init", "-q")
     (path / "a.txt").write_text("one\n")
     run("add", ".")

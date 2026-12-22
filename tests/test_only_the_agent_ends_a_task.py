@@ -66,7 +66,9 @@ def test_the_app_has_no_limit_unless_the_user_sets_one():
     assert Config().turns_for("drive") == 0 and Config(max_turns=7).turns_for("drive") == 7
 
 
-@pytest.mark.parametrize("mode, error", [("drive", "no_target_app"), ("background", "target_changed"), ("background", "new")])
+@pytest.mark.parametrize(
+    "mode, error", [("drive", "no_target_app"), ("background", "target_changed"), ("background", "new")]
+)
 def test_a_failed_line_goes_back_to_the_agent(monkeypatch, mode, error):
     as_brain_host(monkeypatch, "macos")
     seen = []

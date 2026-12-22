@@ -23,12 +23,12 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
-use fancy_regex::Regex;
 use colleo_gate::deny::{normalize_for_deny_v1, prose_start, windows_asks, windows_deny_v1};
 use colleo_gate::keys::reported_name;
 use colleo_gate::pattern::{Flags, translate};
 use colleo_gate::pyclass;
 use colleo_gate::{Action, Command, Platform, Rules, Verdict, deny_text, normalize_for_deny, windows_deny_text};
+use fancy_regex::Regex;
 use serde_json::{Value, json};
 
 /// `tests/pending_rust.json`: rule cases (by input) and texts where Python

@@ -24,7 +24,21 @@ class AppJudge:
             raise ValueError("the on-device model only judges risk")
         step, _, task = text.partition("\nTask: ")
         key = uuid.uuid4().hex
-        kind = await self.s.request(key, "judge.request", WAIT_S, judge_id=key, step=step.removeprefix("Proposed action: ")[:1500], task=task.split("\nRecent:")[0][:500])
+        kind = await self.s.request(
+            key,
+            "judge.request",
+            WAIT_S,
+            judge_id=key,
+            step=step.removeprefix("Proposed action: ")[:1500],
+            task=task.split("\nRecent:")[0][:500],
+        )
         if kind not in KINDS:
             raise TimeoutError("no answer from the model on this Mac")  # the word rules decide
-        return [Answer("risk", "score", score=0.0 if kind == "ordinary" else float((questions[0].levels or 5) - 1), backend=self.name)]
+        return [
+            Answer(
+                "risk",
+                "score",
+                score=0.0 if kind == "ordinary" else float((questions[0].levels or 5) - 1),
+                backend=self.name,
+            )
+        ]

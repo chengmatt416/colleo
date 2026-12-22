@@ -60,7 +60,11 @@ class Others(http.server.BaseHTTPRequestHandler):
             q = parse_qs(text)
             who, nonce = q["code"][0].split("~")
             assert q["code_verifier"] and q["client_secret"] == ["gs"]
-            return self.answer({"id_token": f"x.{part({'iss': 'https://accounts.google.com', 'aud': 'gid', 'sub': who, 'nonce': nonce, 'exp': time.time() + 60, 'email': f'p{who}@example.com', 'email_verified': True, 'name': 'Ada Test'})}.x"})
+            return self.answer(
+                {
+                    "id_token": f"x.{part({'iss': 'https://accounts.google.com', 'aud': 'gid', 'sub': who, 'nonce': nonce, 'exp': time.time() + 60, 'email': f'p{who}@example.com', 'email_verified': True, 'name': 'Ada Test'})}.x"
+                }
+            )
         d = json.loads(text)
         if self.path == "/v1/checkouts/":
             SEEN["wants"] = (d["external_customer_id"], d["products"][0])
@@ -69,7 +73,10 @@ class Others(http.server.BaseHTTPRequestHandler):
             SEEN["ai"].append(d)
             usage = {"prompt_tokens": 10, "completion_tokens": 5, "cost": SEEN["cost"]}
             if d["stream"]:
-                return self.answer(f'data: {{"choices":[{{"delta":{{"content":"hi"}}}}]}}\n\ndata: {json.dumps({"choices": [], "usage": usage})}\n\ndata: [DONE]\n\n'.encode(), kind="text/event-stream")
+                return self.answer(
+                    f'data: {{"choices":[{{"delta":{{"content":"hi"}}}}]}}\n\ndata: {json.dumps({"choices": [], "usage": usage})}\n\ndata: [DONE]\n\n'.encode(),
+                    kind="text/event-stream",
+                )
             return self.answer({"choices": [{"message": {"role": "assistant", "content": "hi"}}], "usage": usage})
         self.answer({}, 404)
 
@@ -78,7 +85,19 @@ class Others(http.server.BaseHTTPRequestHandler):
         if m and m[1] in SEEN["plans"]:
             now = time.time()
             at = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))  # noqa: E731
-            return self.answer({"active_subscriptions": [{"id": f"s-{p}", "product_id": p, "current_period_start": at(now - 60), "current_period_end": at(now + 30 * 86400)} for p in SEEN["plans"][m[1]]]})
+            return self.answer(
+                {
+                    "active_subscriptions": [
+                        {
+                            "id": f"s-{p}",
+                            "product_id": p,
+                            "current_period_start": at(now - 60),
+                            "current_period_end": at(now + 30 * 86400),
+                        }
+                        for p in SEEN["plans"][m[1]]
+                    ]
+                }
+            )
         self.answer({}, 404)
 
     def do_DELETE(self):
@@ -101,7 +120,7 @@ def totp(key, step=0):
     k = base64.b32decode(key + "=" * (-len(key) % 8))
     h = hmac.digest(k, (int(time.time() // 30) + step).to_bytes(8, "big"), "sha1")
     o = h[19] & 15
-    return f"{(int.from_bytes(h[o:o + 4], 'big') & 0x7FFFFFFF) % 10**6:06d}"
+    return f"{(int.from_bytes(h[o : o + 4], 'big') & 0x7FFFFFFF) % 10**6:06d}"
 
 
 def configure(tmp):
@@ -112,14 +131,50 @@ def configure(tmp):
     o = f"http://localhost:{FAKE}"
     c["d1_databases"][0]["database_id"] = "test"
     c["ratelimits"][0]["simple"]["limit"] = 1000
-    c["vars"] = {"APP_URL": BASE, "POLAR_API": o, "POLAR_SERVER": "ps", "POLAR_AI": "pa", "POLAR_BOTH": "pb", "GOOGLE_TOKEN": o + "/token", "OPENROUTER": o + "/ai",
-                 "SEAL_KEY": base64.urlsafe_b64encode(b"s" * 32).decode().rstrip("="), "GOOGLE_CLIENT_ID": "gid", "GOOGLE_CLIENT_SECRET": "gs",
-                 "POLAR_TOKEN": "pt", "POLAR_WEBHOOK_SECRET": HOOK, "OPENROUTER_KEY": "ok"}
+    c["vars"] = {
+        "APP_URL": BASE,
+        "POLAR_API": o,
+        "POLAR_SERVER": "ps",
+        "POLAR_AI": "pa",
+        "POLAR_BOTH": "pb",
+        "GOOGLE_TOKEN": o + "/token",
+        "OPENROUTER": o + "/ai",
+        "SEAL_KEY": base64.urlsafe_b64encode(b"s" * 32).decode().rstrip("="),
+        "GOOGLE_CLIENT_ID": "gid",
+        "GOOGLE_CLIENT_SECRET": "gs",
+        "POLAR_TOKEN": "pt",
+        "POLAR_WEBHOOK_SECRET": HOOK,
+        "OPENROUTER_KEY": "ok",
+    }
     f = ROOT / "hosted/wrangler.test.json"
     f.write_text(json.dumps(c))
     run = ["wrangler", "-c", str(f)]
-    subprocess.run(["wrangler", "d1", "execute", "colleo", "--local", "--persist-to", tmp, "-c", str(f), "--file", str(ROOT / "hosted/schema.sql")], cwd=ROOT / "hosted", check=True, capture_output=True)
-    return subprocess.Popen([run[0], "dev", "-c", str(f), "--port", str(PORT), "--persist-to", tmp], cwd=ROOT / "hosted", stdout=open(f"{tmp}/dev.log", "w"), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+    subprocess.run(
+        [
+            "wrangler",
+            "d1",
+            "execute",
+            "colleo",
+            "--local",
+            "--persist-to",
+            tmp,
+            "-c",
+            str(f),
+            "--file",
+            str(ROOT / "hosted/schema.sql"),
+        ],
+        cwd=ROOT / "hosted",
+        check=True,
+        capture_output=True,
+    )
+    return subprocess.Popen(
+        [run[0], "dev", "-c", str(f), "--port", str(PORT), "--persist-to", tmp],
+        cwd=ROOT / "hosted",
+        stdout=open(f"{tmp}/dev.log", "w"),
+        stderr=subprocess.STDOUT,
+        stdin=subprocess.DEVNULL,
+        start_new_session=True,
+    )
 
 
 async def soon(f, seconds=8):
@@ -167,7 +222,12 @@ class Tab:
             who, plan = SEEN["wants"]
             SEEN["plans"].setdefault(who, []).append(plan)
             to = f"{BASE}/account?paid=1"
-        await self.c("Fetch.fulfillRequest", requestId=p["requestId"], responseCode=302, responseHeaders=[{"name": "Location", "value": to}])
+        await self.c(
+            "Fetch.fulfillRequest",
+            requestId=p["requestId"],
+            responseCode=302,
+            responseHeaders=[{"name": "Location", "value": to}],
+        )
 
     async def js(self, e):
         r = await self.c("Runtime.evaluate", expression=e, awaitPromise=True, returnByValue=True)
@@ -181,31 +241,55 @@ class Tab:
         return bool(await soon(lambda: self.js(f"document.body?.innerText.includes({json.dumps(text)})"), seconds))
 
     async def click(self, text):
-        await self.js(f"[...document.querySelectorAll('button,a')].find(b => b.innerText.trim() === {json.dumps(text)})?.click()")
+        await self.js(
+            f"[...document.querySelectorAll('button,a')].find(b => b.innerText.trim() === {json.dumps(text)})?.click()"
+        )
         await asyncio.sleep(0.5)
 
     async def fill(self, value):
-        await self.js(f"(()=>{{const i=document.querySelector('input'); i.focus(); i.value={json.dumps(value)}; i.dispatchEvent(new Event('input',{{bubbles:true}}))}})()")
+        await self.js(
+            f"(()=>{{const i=document.querySelector('input'); i.focus(); i.value={json.dumps(value)}; i.dispatchEvent(new Event('input',{{bubbles:true}}))}})()"
+        )
 
     async def shot(self, name):
         if len(sys.argv) > 1:
             Path(sys.argv[1]).mkdir(exist_ok=True)
-            (Path(sys.argv[1]) / f"{name}.png").write_bytes(base64.b64decode((await self.c("Page.captureScreenshot", captureBeyondViewport=True))["data"]))
+            (Path(sys.argv[1]) / f"{name}.png").write_bytes(
+                base64.b64decode((await self.c("Page.captureScreenshot", captureBeyondViewport=True))["data"])
+            )
 
 
 async def story(t, api, tmp):
     # ---- nobody gets in
     for p in ("/api/me", "/api/pair", f"/api/file/{'a' * 32}"):
         ok(f"{p} needs a sign-in", (await api.get(p)).status_code == 403)
-    ok("a Mac needs its token", (await api.get("/api/mac/me")).status_code == 401 and (await api.get("/ai/usage", headers={"Authorization": "Bearer " + "a" * 43})).status_code == 401)
-    ok("another site cannot post", (await api.post("/account/pay?plan=server", headers={"Origin": "https://evil.example"})).status_code == 403)
-    ok("a sign-in from elsewhere is refused", (await api.get("/auth/google/callback?state=a&code=b")).status_code == 400)
+    ok(
+        "a Mac needs its token",
+        (await api.get("/api/mac/me")).status_code == 401
+        and (await api.get("/ai/usage", headers={"Authorization": "Bearer " + "a" * 43})).status_code == 401,
+    )
+    ok(
+        "another site cannot post",
+        (await api.post("/account/pay?plan=server", headers={"Origin": "https://evil.example"})).status_code == 403,
+    )
+    ok(
+        "a sign-in from elsewhere is refused",
+        (await api.get("/auth/google/callback?state=a&code=b")).status_code == 400,
+    )
 
     # ---- an account
     await t.go("/account")
     await t.click("Continue with Google")
-    ok("the second step comes before anything else", await t.has("Protect your account"), await t.js("document.body.innerText"))
-    ok("Google is asked with state, nonce and PKCE", all(t.asked.get(k) for k in ("state", "nonce", "code_challenge")) and t.asked["scope"] == ["openid email profile"])
+    ok(
+        "the second step comes before anything else",
+        await t.has("Protect your account"),
+        await t.js("document.body.innerText"),
+    )
+    ok(
+        "Google is asked with state, nonce and PKCE",
+        all(t.asked.get(k) for k in ("state", "nonce", "code_challenge"))
+        and t.asked["scope"] == ["openid email profile"],
+    )
     await t.shot("1-protect")
     await t.go("/account")
     ok("it cannot be skipped", await t.has("Protect your account"))
@@ -247,21 +331,30 @@ async def story(t, api, tmp):
         except Exception:
             broke.append(traceback.format_exc()[-600:])
             raise
+
     monkey.setattr(hosted.Line, "_came", heard)
     async with connected(w):
         project = (await w.hub.new_project("Shop window", str(w.site), [w.mia.id, w.theo.id])).project.id
         w.hub.offices[project].say("colleo", "SECRET-WORDS in the chat")
         picture = folder / "p.png"
         from PIL import Image
+
         Image.effect_noise((1400, 1100), 90).save(picture)
         await ph.command("phone.hosted", {})
         await soon(lambda: ph.link)
-        ok("the Mac shows a number", re.fullmatch(r"\d\d", ph.number) is not None and ph.payload()["number"] == ph.number)
+        ok(
+            "the Mac shows a number",
+            re.fullmatch(r"\d\d", ph.number) is not None and ph.payload()["number"] == ph.number,
+        )
         await t.go(ph.link)
         ok("the browser shows the same one", await t.js("document.querySelector('.number').textContent") == ph.number)
         await t.shot("5-mac")
         await t.click("Yes, connect it")
-        ok("the Mac is online and has a code", await soon(lambda: ph.online and ph.code, 20), (ph.now, ph.problem, ph.online))
+        ok(
+            "the Mac is online and has a code",
+            await soon(lambda: ph.online and ph.code, 20),
+            (ph.now, ph.problem, ph.online),
+        )
         code = ph.code
         ok("the code is long", re.fullmatch(r"[A-Z2-7]{12}", code or "") is not None)
 
@@ -273,7 +366,11 @@ async def story(t, api, tmp):
         ok("and nobody is paired", not ph.state["paired"])
         await t.shot("6-code")
         await t.fill(code.lower())
-        ok("the right code connects, and the project is there", await t.has("Shop window", 20), await t.js("document.body.innerText"))
+        ok(
+            "the right code connects, and the project is there",
+            await t.has("Shop window", 20),
+            await t.js("document.body.innerText"),
+        )
         await asyncio.sleep(1)
         await t.shot("7-phone")
         ok("the Mac knows the phone by name", ph.devices and ph.devices[0]["name"] == "Browser", ph.devices)
@@ -283,37 +380,96 @@ async def story(t, api, tmp):
 
         # ---- both ways
         r = await t.js(f"act({{action:'say',project:'{project}',text:'HELLO-FROM-PHONE'}})")
-        ok("a message reaches the Mac", bool(r and r.get("ok")) and any("HELLO-FROM-PHONE" in m.text for m in w.hub.store.posts(project, 50)), r)
-        ok("and comes back into the chat", await soon(lambda: t.js(f"JSON.stringify(docs['chat:{project}']||'').includes('HELLO-FROM-PHONE')")))
+        ok(
+            "a message reaches the Mac",
+            bool(r and r.get("ok")) and any("HELLO-FROM-PHONE" in m.text for m in w.hub.store.posts(project, 50)),
+            r,
+        )
+        ok(
+            "and comes back into the chat",
+            await soon(lambda: t.js(f"JSON.stringify(docs['chat:{project}']||'').includes('HELLO-FROM-PHONE')")),
+        )
 
         # ---- files
         w.hub.board_add(w.hub.offices[project], "Picture", "Picture", "", str(picture))
         ph.changed()
         name = await soon(lambda: t.js(f"(docs['board:{project}']||[]).find(x=>x.file)?.file"), 20)
-        size = await t.js(f"fetch('/file/{name}').then(r=>r.arrayBuffer()).then(b=>crypto.subtle.digest('SHA-256',b)).then(d=>[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join(''))")
-        ok(f"a picture of {picture.stat().st_size >> 10} KB is the same on the phone", size == hashlib.sha256(picture.read_bytes()).hexdigest(), (name, size))
-        ok("and it is shown", await soon(lambda: t.js(f"(async()=>{{const i=new Image(); i.src='/file/{name}'; await i.decode(); return i.naturalWidth}})()")) == 1400)
-        got = await t.js(f"fetch('/file/{name}',{{headers:{{Range:'bytes=1048570-1048585'}}}}).then(async r=>[r.status,r.headers.get('content-range'),[...new Uint8Array(await r.arrayBuffer())]])")
-        ok("a player can ask for a part", got and got[0] == 206 and bytes(got[2]) == picture.read_bytes()[1048570:1048570 + len(got[2])] and len(got[2]) > 0, got)
+        size = await t.js(
+            f"fetch('/file/{name}').then(r=>r.arrayBuffer()).then(b=>crypto.subtle.digest('SHA-256',b)).then(d=>[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join(''))"
+        )
+        ok(
+            f"a picture of {picture.stat().st_size >> 10} KB is the same on the phone",
+            size == hashlib.sha256(picture.read_bytes()).hexdigest(),
+            (name, size),
+        )
+        ok(
+            "and it is shown",
+            await soon(
+                lambda: t.js(
+                    f"(async()=>{{const i=new Image(); i.src='/file/{name}'; await i.decode(); return i.naturalWidth}})()"
+                )
+            )
+            == 1400,
+        )
+        got = await t.js(
+            f"fetch('/file/{name}',{{headers:{{Range:'bytes=1048570-1048585'}}}}).then(async r=>[r.status,r.headers.get('content-range'),[...new Uint8Array(await r.arrayBuffer())]])"
+        )
+        ok(
+            "a player can ask for a part",
+            got
+            and got[0] == 206
+            and bytes(got[2]) == picture.read_bytes()[1048570 : 1048570 + len(got[2])]
+            and len(got[2]) > 0,
+            got,
+        )
         sent = await t.js("upload(new Blob([new Uint8Array(3000000).fill(7)]),'png')")
         ok("a picture from the phone arrives whole", sent and await ph.fetch(sent) == b"\x07" * 3000000, sent)
 
         # ---- what the server has
         await asyncio.sleep(0.5)
-        stored = b"".join(f.read_bytes() for f in Path(tmp).rglob("*") if f.is_file() and "mac" not in f.relative_to(tmp).parts)
+        stored = b"".join(
+            f.read_bytes() for f in Path(tmp).rglob("*") if f.is_file() and "mac" not in f.relative_to(tmp).parts
+        )
         # Long enough that random bytes do not spell them by chance.
-        found = [x[:20] for x in (b"SECRET-WORDS", b"HELLO-FROM-PHONE", b"Shop window", b"page and design", picture.read_bytes()[2000:2040], code.encode()) if x in stored]
+        found = [
+            x[:20]
+            for x in (
+                b"SECRET-WORDS",
+                b"HELLO-FROM-PHONE",
+                b"Shop window",
+                b"page and design",
+                picture.read_bytes()[2000:2040],
+                code.encode(),
+            )
+            if x in stored
+        ]
         ok(f"the server has nothing readable ({len(stored) >> 10} KB searched)", not found, found)
         ok("and it does have the boxes", stored.count(ph.seal.hidden("doc", "team").encode()) > 0)
 
         # ---- a false server cannot make commands up or repeat them
         did = len(w.hub.store.posts(project, 100))
         line = ph.ws
-        box = hosted.seal(ph.seal.device(phone_id), f"up|{phone_id}", {"t": "do", "id": "x1", "at": time.time() * 1000, "cmd": {"action": "say"}})
-        ok("a real one is let through once", (line._up({"device": phone_id, "box": box}) or {}).get("t") == "do" and line._up({"device": phone_id, "box": box}) is None)
-        old = hosted.seal(ph.seal.device(phone_id), f"up|{phone_id}", {"t": "do", "id": "x2", "at": (time.time() - 900) * 1000, "cmd": {"action": "ask"}})
+        box = hosted.seal(
+            ph.seal.device(phone_id),
+            f"up|{phone_id}",
+            {"t": "do", "id": "x1", "at": time.time() * 1000, "cmd": {"action": "say"}},
+        )
+        ok(
+            "a real one is let through once",
+            (line._up({"device": phone_id, "box": box}) or {}).get("t") == "do"
+            and line._up({"device": phone_id, "box": box}) is None,
+        )
+        old = hosted.seal(
+            ph.seal.device(phone_id),
+            f"up|{phone_id}",
+            {"t": "do", "id": "x2", "at": (time.time() - 900) * 1000, "cmd": {"action": "ask"}},
+        )
         ok("an old one is not", line._up({"device": phone_id, "box": old}) is None)
-        ok("nor one under another name, or changed", line._up({"device": "deadbeef", "box": box}) is None and line._up({"device": phone_id, "box": box[:-4] + "AAAA"}) is None)
+        ok(
+            "nor one under another name, or changed",
+            line._up({"device": "deadbeef", "box": box}) is None
+            and line._up({"device": phone_id, "box": box[:-4] + "AAAA"}) is None,
+        )
         ok("nothing was done", len(w.hub.store.posts(project, 100)) == did)
 
         # ---- the Mac away
@@ -325,11 +481,18 @@ async def story(t, api, tmp):
         r = await t.js("act({action:'ask',text:'x'})")
         ok("a command does not", "offline" in str(r and r.get("error")), r)
         ph.start()
-        ok("it arrives when the Mac is back", await soon(lambda: any("WAITED-FOR-YOU" in m.text for m in w.hub.store.posts(project, 50))))
+        ok(
+            "it arrives when the Mac is back",
+            await soon(lambda: any("WAITED-FOR-YOU" in m.text for m in w.hub.store.posts(project, 50))),
+        )
 
         # ---- the app is the published one
         ph.account.url = BASE
-        ok("the served app is the published one", await hosted.genuine(ph.account) == "", await hosted.genuine(ph.account))
+        ok(
+            "the served app is the published one",
+            await hosted.genuine(ph.account) == "",
+            await hosted.genuine(ph.account),
+        )
 
         # ---- the included AI
         mac = {"Authorization": f"Bearer {ph.account.token}"}
@@ -337,10 +500,33 @@ async def story(t, api, tmp):
         r = await api.post("/ai/v1/chat/completions", json=ask, headers=mac)
         ok("the AI answers", r.status_code == 200 and r.json()["choices"][0]["message"]["content"] == "hi", r.text)
         up = SEEN["ai"][-1]
-        ok("with our model, private hosts and a price limit", up["model"] == "z-ai/glm-5.3-flash" and up["provider"]["zdr"] is True and up["provider"]["max_price"] == {"prompt": 0.15, "completion": 0.5}, up)
+        ok(
+            "with our model, private hosts and a price limit",
+            up["model"] == "z-ai/glm-5.3-flash"
+            and up["provider"]["zdr"] is True
+            and up["provider"]["max_price"] == {"prompt": 0.15, "completion": 0.5},
+            up,
+        )
         r = await api.post("/ai/v1/chat/completions", json={**ask, "stream": True}, headers=mac)
         ok("and streams", "[DONE]" in r.text)
-        ok("a file address is refused", (await api.post("/ai/v1/chat/completions", json={"messages": [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": "https://x.example/a.png"}}]}]}, headers=mac)).status_code == 400)
+        ok(
+            "a file address is refused",
+            (
+                await api.post(
+                    "/ai/v1/chat/completions",
+                    json={
+                        "messages": [
+                            {
+                                "role": "user",
+                                "content": [{"type": "image_url", "image_url": {"url": "https://x.example/a.png"}}],
+                            }
+                        ]
+                    },
+                    headers=mac,
+                )
+            ).status_code
+            == 400,
+        )
         SEEN["cost"] = 0.004
         big = {**ask, "max_tokens": 16000}
         n, total = 0, sum(0.0001 for _ in SEEN["ai"])
@@ -357,15 +543,31 @@ async def story(t, api, tmp):
         async def tell(body, id="m1", key=b"k" * 32, at=None):
             at = str(int(at or time.time()))
             sig = base64.b64encode(hmac.digest(key, f"{id}.{at}.{body}".encode(), "sha256")).decode()
-            return (await api.post("/polar/webhook", content=body, headers={"webhook-id": id, "webhook-timestamp": at, "webhook-signature": f"v1,{sig}"})).status_code
+            return (
+                await api.post(
+                    "/polar/webhook",
+                    content=body,
+                    headers={"webhook-id": id, "webhook-timestamp": at, "webhook-signature": f"v1,{sig}"},
+                )
+            ).status_code
+
         body = json.dumps({"type": "customer.state_changed", "data": {"external_id": who}})
-        ok("a false payment message is refused", await tell(body, key=b"z" * 32) == 403 and await tell(body, at=time.time() - 900) == 403)
+        ok(
+            "a false payment message is refused",
+            await tell(body, key=b"z" * 32) == 403 and await tell(body, at=time.time() - 900) == 403,
+        )
         SEEN["plans"][who] = ["ps"]
         ok("a real one is taken, also twice", await tell(body) == 202 and await tell(body) == 202)
-        ok("the AI plan ended with it", (await api.post("/ai/v1/chat/completions", json=ask, headers=mac)).status_code == 402)
+        ok(
+            "the AI plan ended with it",
+            (await api.post("/ai/v1/chat/completions", json=ask, headers=mac)).status_code == 402,
+        )
         SEEN["plans"][who] = []
         await tell(body, id="m2")
-        ok("an ended server plan has days of grace", (await api.get("/api/mac/me", headers=mac)).json()["server"] == "on")
+        ok(
+            "an ended server plan has days of grace",
+            (await api.get("/api/mac/me", headers=mac)).json()["server"] == "on",
+        )
 
         # ---- a second sign-in needs a new code, and a spare one works once
         await t.go("/account")
@@ -383,7 +585,12 @@ async def story(t, api, tmp):
         # ---- removing a phone, then the account
         before = ph.state["keys"][0]
         await ph.command("phone.remove", {"id": phone_id})
-        ok("a removed phone is gone, and the key is new", await soon(lambda: not ph.devices) is not None and ph.state["keys"][0] != before and phone_id not in ph.state["paired"])
+        ok(
+            "a removed phone is gone, and the key is new",
+            await soon(lambda: not ph.devices) is not None
+            and ph.state["keys"][0] != before
+            and phone_id not in ph.state["paired"],
+        )
         await t.go("/app")
         ok("it has to pair again", await t.has("Connect to your Mac"))
         SEEN["plans"][who] = ["ps"]
@@ -394,22 +601,47 @@ async def story(t, api, tmp):
         ok("the account can be deleted", await t.has("Your account is deleted"), await t.js("document.body.innerText"))
         ok("its payment ended first", "/v1/subscriptions/s-ps" in SEEN["ended"], SEEN["ended"])
         ok("and the Mac is signed out", (await api.get("/api/mac/me", headers=mac)).status_code == 401)
-        ok("its files are gone", b"" == b"".join(f.read_bytes()[:1] for f in Path(tmp).rglob("*") if "blobs" in f.parts and f.is_file()), [str(f) for f in Path(tmp).rglob("*") if "blobs" in f.parts][:5])
+        ok(
+            "its files are gone",
+            b"" == b"".join(f.read_bytes()[:1] for f in Path(tmp).rglob("*") if "blobs" in f.parts and f.is_file()),
+            [str(f) for f in Path(tmp).rglob("*") if "blobs" in f.parts][:5],
+        )
         await ph.stop()
     monkey.undo()
 
 
 async def main():
-    threading.Thread(target=http.server.ThreadingHTTPServer(("127.0.0.1", FAKE), Others).serve_forever, daemon=True).start()
-    exe = sorted(glob.glob(os.path.expanduser("~/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell")))[-1]
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+    threading.Thread(
+        target=http.server.ThreadingHTTPServer(("127.0.0.1", FAKE), Others).serve_forever, daemon=True
+    ).start()
+    exe = sorted(
+        glob.glob(
+            os.path.expanduser("~/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell")
+        )
+    )[-1]
+    with (
+        tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp,
+        tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile,
+    ):
         dev = configure(tmp)
-        chrome = subprocess.Popen([exe, "--remote-debugging-port=0", f"--user-data-dir={profile}", "--no-first-run", "--hide-scrollbars", "about:blank"], stderr=subprocess.PIPE, text=True)
+        chrome = subprocess.Popen(
+            [
+                exe,
+                "--remote-debugging-port=0",
+                f"--user-data-dir={profile}",
+                "--no-first-run",
+                "--hide-scrollbars",
+                "about:blank",
+            ],
+            stderr=subprocess.PIPE,
+            text=True,
+        )
         try:
             while "ws://" not in (row := chrome.stderr.readline()):
                 pass
             tools = "http://" + row.split("ws://")[1].split("/")[0]
             async with httpx.AsyncClient(base_url=BASE, timeout=30) as api:
+
                 async def up():
                     if "ERROR" in Path(tmp, "dev.log").read_text():
                         return "broken"
@@ -417,6 +649,7 @@ async def main():
                         return (await api.get("/app")).status_code == 200
                     except httpx.HTTPError:
                         return False
+
                 if await soon(up, 40) is not True:
                     print(Path(tmp, "dev.log").read_text()[-3000:])
                     raise SystemExit(1)
@@ -426,8 +659,16 @@ async def main():
                     ear = asyncio.create_task(t.listen())
                     await t.c("Page.enable")
                     await t.c("Runtime.enable")
-                    await t.c("Emulation.setDeviceMetricsOverride", width=430, height=900, deviceScaleFactor=1, mobile=True)
-                    await t.c("Fetch.enable", patterns=[{"urlPattern": "https://accounts.google.com/*"}, {"urlPattern": "https://polar.sh/*"}])
+                    await t.c(
+                        "Emulation.setDeviceMetricsOverride", width=430, height=900, deviceScaleFactor=1, mobile=True
+                    )
+                    await t.c(
+                        "Fetch.enable",
+                        patterns=[
+                            {"urlPattern": "https://accounts.google.com/*"},
+                            {"urlPattern": "https://polar.sh/*"},
+                        ],
+                    )
                     try:
                         await asyncio.wait_for(story(t, api, tmp), 150)
                     finally:

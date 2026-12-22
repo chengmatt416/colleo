@@ -51,7 +51,6 @@ class AdaptiveSettleDetector:
             token, diff = read_change_token()
             if token != last_token or diff >= threshold:
                 last_token = token
-                last_diff = diff
                 last_change_t = now
                 changes += 1
             if (now - last_change_t) >= quiet_s:
@@ -127,11 +126,15 @@ async def speculative_safety_check(
         if re.search(pattern, action_text, re.IGNORECASE):
             return SafetyCheckResult("deny", 1.0, f"Matched hard-deny rule: {pattern}", fast_path=True)
     if action_class in rules["always_confirm_classes"]:
-        return SafetyCheckResult("confirm", 0.95, f"Action class {action_class} requires Boss confirmation.", fast_path=True)
+        return SafetyCheckResult(
+            "confirm", 0.95, f"Action class {action_class} requires Boss confirmation.", fast_path=True
+        )
     if async_risk_scorer is None:
         return SafetyCheckResult("allow", 0.0, "Passed deterministic policy checks.", fast_path=True)
     risk = float(await async_risk_scorer(action_text))
     threshold = float(rules["risk_threshold"])
     if risk >= threshold:
-        return SafetyCheckResult("confirm", risk, f"Risk score {risk:.2f} >= threshold {threshold:.2f}.", fast_path=False)
+        return SafetyCheckResult(
+            "confirm", risk, f"Risk score {risk:.2f} >= threshold {threshold:.2f}.", fast_path=False
+        )
     return SafetyCheckResult("allow", risk, f"Risk score {risk:.2f} < threshold {threshold:.2f}.", fast_path=False)

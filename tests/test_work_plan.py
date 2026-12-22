@@ -32,8 +32,14 @@ class Model(FakeProvider):
 
     async def stream(self, messages, **kw):
         text = "\n".join(m.content for m in messages)
-        kind = next((k for k, p in (("ask", wp.ASK), ("draft", wp.DRAFT), ("fix", wp.FIX), ("amend", wp.AMEND))
-                     if messages[0].content == p), "turn")
+        kind = next(
+            (
+                k
+                for k, p in (("ask", wp.ASK), ("draft", wp.DRAFT), ("fix", wp.FIX), ("amend", wp.AMEND))
+                if messages[0].content == p
+            ),
+            "turn",
+        )
         self.seen[kind].append(text)
         if kind == "turn":
             reply = self.turns.pop(0) if self.turns else 'done "ok"\n'
@@ -106,9 +112,17 @@ def test_rework_never_touches_what_ran_and_never_loses_a_step():
     w = planned("a", "b", "c", "d")
     w.finish(w.steps[0], wp.DONE, "fine")
     w.steps[1].status = wp.ACTIVE
-    w.rework({"remaining": [{"id": "s1", "title": "hacked"}, {"title": "new"}, {"id": "s4"}, "s99"], "remove": ["s2"]}, "added")
+    w.rework(
+        {"remaining": [{"id": "s1", "title": "hacked"}, {"title": "new"}, {"id": "s4"}, "s99"], "remove": ["s2"]},
+        "added",
+    )
     assert [(s.title, s.status) for s in w.steps] == [
-        ("a", "done"), ("b", "active"), ("new", "pending"), ("d", "pending"), ("c", "pending")]
+        ("a", "done"),
+        ("b", "active"),
+        ("new", "pending"),
+        ("d", "pending"),
+        ("c", "pending"),
+    ]
     assert w.steps[2].origin == "added"
 
 
@@ -134,8 +148,13 @@ def test_a_retry_fits_in_a_full_plan():
 # ------------------------------------------------------------ session
 def test_questions_then_a_reviewed_plan_that_runs_step_by_step(live):
     m = Model(
-        ask={"simple": False, "questions": [{"question": "Which budget?", "options": ["Low", "High"]},
-                                            {"question": "Which language?", "options": ["English", "French"]}]},
+        ask={
+            "simple": False,
+            "questions": [
+                {"question": "Which budget?", "options": ["Low", "High"]},
+                {"question": "Which language?", "options": ["English", "French"]},
+            ],
+        },
         turns=["task done 1\nclick 4 6\n", 'done "facts: A, B"\n', 'done "report saved"\n'],
     )
 
@@ -154,8 +173,13 @@ def test_questions_then_a_reviewed_plan_that_runs_step_by_step(live):
             assert plans(c)[-1]["state"] == "done"
             assert "Which budget?\nAnswer: High" in m.seen["draft"][0]
             assert "German please" in m.seen["draft"][0]
-            assert any(x["steps"] and x["steps"][0]["status"] == "active" and x["steps"][0]["details"][0]["done"]
-                       and not x["steps"][0]["details"][1]["done"] for x in plans(c))
+            assert any(
+                x["steps"]
+                and x["steps"][0]["status"] == "active"
+                and x["steps"][0]["details"][0]["done"]
+                and not x["steps"][0]["details"][1]["done"]
+                for x in plans(c)
+            )
             assert "facts: A, B" in m.seen["turn"][-1]  # the next step knows the result
             assert len(s.tasks.list()) == 1 and s.work is None
 
@@ -181,8 +205,11 @@ def test_the_decider_judges_a_middling_request(live, choice, asked):
 
     async def run():
         async with live(m, d) as (c, _):
-            await send(c.ws, "input.text.append",
-                       text="find the invoice from the hotel in my mail and save it to the desktop folder")
+            await send(
+                c.ws,
+                "input.text.append",
+                text="find the invoice from the hotel in my mail and save it to the desktop folder",
+            )
             if asked:
                 await approve(c)
             await c.wait("task.updated", state="done")
@@ -196,7 +223,11 @@ def test_the_model_may_say_it_is_simple_and_the_plan_leaves_the_screen(live):
 
     async def run():
         async with live(m) as (c, _):
-            await send(c.ws, "input.text.append", text="research laptops, then compare them, then write a report about all of it")
+            await send(
+                c.ws,
+                "input.text.append",
+                text="research laptops, then compare them, then write a report about all of it",
+            )
             await c.wait("task.updated", state="done")
             assert plans(c)[-1]["state"] == "stopped" and not plans(c)[-1]["steps"]
 
@@ -222,8 +253,14 @@ def test_review_edit_revise_in_words_then_go_ahead(live):
         async with live(m) as (c, _):
             await begin(c)
             p = await c.wait("plan.updated", state="review")
-            await send(c.ws, "plan.reply", plan_id=p["plan_id"], action="edit", rev=p["rev"],
-                       steps=[{"id": "s3", "title": "c"}, {"id": "s1", "title": "a2"}])
+            await send(
+                c.ws,
+                "plan.reply",
+                plan_id=p["plan_id"],
+                action="edit",
+                rev=p["rev"],
+                steps=[{"id": "s3", "title": "c"}, {"id": "s1", "title": "a2"}],
+            )
             p2 = await c.wait("plan.updated", 2, state="review")
             assert [x["title"] for x in p2["steps"]] == ["c", "a2"]
             await send(c.ws, "plan.reply", plan_id=p["plan_id"], action="start", rev=p["rev"])  # the older version
@@ -261,7 +298,14 @@ def test_cancel_in_review_runs_nothing(live, how):
 
 
 def test_a_failed_step_gets_new_steps_and_the_work_finishes(live, monkeypatch):
-    m = Model(fix=[{"note": "Use the other menu", "remaining": [{"title": "Collect another way", "details": ["x"]}, {"id": "s2"}]}])
+    m = Model(
+        fix=[
+            {
+                "note": "Use the other menu",
+                "remaining": [{"title": "Collect another way", "details": ["x"]}, {"id": "s2"}],
+            }
+        ]
+    )
     results = iter(["max_turns", "done", "done"])
     monkeypatch.setattr("colleo.server.work.WorkControl._run_step", runner(results))
 
@@ -272,7 +316,10 @@ def test_a_failed_step_gets_new_steps_and_the_work_finishes(live, monkeypatch):
             await c.wait("task.updated", state="done")
             last = plans(c)[-1]
             assert [(x["title"], x["status"], x["origin"]) for x in last["steps"]] == [
-                ("Collect", "failed", "plan"), ("Collect another way", "done", "fix"), ("Write", "done", "plan")]
+                ("Collect", "failed", "plan"),
+                ("Collect another way", "done", "fix"),
+                ("Write", "done", "plan"),
+            ]
             assert last["note"] == "Use the other menu"
 
     asyncio.run(run())
@@ -288,7 +335,9 @@ def runner(results):
 
     async def step(self, step):
         status = next(results)
-        return RunResult(status, summary=f"{step.title} result", error=None if status == "done" else "button gone"), Ran()
+        return RunResult(
+            status, summary=f"{step.title} result", error=None if status == "done" else "button gone"
+        ), Ran()
 
     return step
 
@@ -305,7 +354,9 @@ def test_three_repairs_then_the_user_decides(live, monkeypatch, pick, end):
             await approve(c)
             q = await c.wait("decision.request")
             assert len(m.seen["fix"]) == 3 and "button gone" in q["prompt"]
-            await send(c.ws, "decision.reply", decision_id=q["decision_id"], choice=q["options"].index(pick) + 1, label=pick)
+            await send(
+                c.ws, "decision.reply", decision_id=q["decision_id"], choice=q["options"].index(pick) + 1, label=pick
+            )
             await c.wait("task.updated", state=end)
 
     asyncio.run(run())
@@ -365,7 +416,10 @@ def test_a_follow_up_while_working_changes_the_plan_and_nothing_stops(live):
             gate.set()
             await c.wait("task.updated", state="done")
             assert [(x["title"], x["status"], x["origin"]) for x in plans(c)[-1]["steps"]] == [
-                ("Collect", "done", "plan"), ("Write", "done", "plan"), ("Email it", "done", "added")]
+                ("Collect", "done", "plan"),
+                ("Write", "done", "plan"),
+                ("Email it", "done", "added"),
+            ]
 
     asyncio.run(run())
 
@@ -452,8 +506,13 @@ def test_the_gate_hears_the_users_words_and_not_only_the_step(live):
 def test_bad_replies_are_refused(live):
     async def run():
         async with live(Model()) as (c, s):
-            for bad in ({"action": "run"}, {"action": "edit"}, {"action": "revise", "text": " "},
-                        {"action": "start", "rev": True}, {"action": "edit", "steps": "x"}):
+            for bad in (
+                {"action": "run"},
+                {"action": "edit"},
+                {"action": "revise", "text": " "},
+                {"action": "start", "rev": True},
+                {"action": "edit", "steps": "x"},
+            ):
                 with pytest.raises(ValueError):
                     await s.plan_reply({"plan_id": "p", **bad})
             await s.plan_reply({"plan_id": "old", "action": "start"})  # a plan that is over: nothing

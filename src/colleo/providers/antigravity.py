@@ -218,7 +218,7 @@ def parse_usage_json(raw: str) -> QuotaSnapshot | None:
         return None
     if not isinstance(obj, dict):
         return None
-    groups = (((obj.get("command") or {}).get("data") or {}).get("groups"))
+    groups = ((obj.get("command") or {}).get("data") or {}).get("groups")
     if not isinstance(groups, list):
         return None
     gw = g5 = cw = c5 = None
@@ -419,7 +419,12 @@ _CHAINS: dict[str, dict[str, tuple[str, ...]]] = {
         "fast": ("gemini-4-hydrogen-low", "gemini-helium-low"),
         "standard": ("gemini-helium-low", "gemini-4-hydrogen-medium", "gemini-4-carbon-low"),
         "deep": ("gemini-4-carbon-low", "gemini-4-neon-low", "gemini-helium-medium", "gemini-4-hydrogen-high"),
-        "deep_recovery": ("gemini-4-neon-medium", "gemini-4-carbon-high", "gemini-helium-high", "gemini-4-hydrogen-high"),
+        "deep_recovery": (
+            "gemini-4-neon-medium",
+            "gemini-4-carbon-high",
+            "gemini-helium-high",
+            "gemini-4-hydrogen-high",
+        ),
     },
     "critical": {
         "fast": ("gemini-4-hydrogen-low", "gemini-helium-low"),
@@ -1059,11 +1064,7 @@ class AntigravityProvider:
                 raise ProviderError(f"the Antigravity turn took longer than {self.turn_timeout_s:.0f} s") from exc
             except ProviderError as exc:
                 last_exc = exc
-                can_fallback = (
-                    not emitted
-                    and idx + 1 < len(candidates)
-                    and RATE_LIMIT_RE.search(str(exc)) is not None
-                )
+                can_fallback = not emitted and idx + 1 < len(candidates) and RATE_LIMIT_RE.search(str(exc)) is not None
                 if not can_fallback:
                     raise
             finally:

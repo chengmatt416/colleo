@@ -30,6 +30,7 @@ DECIDE_TIMEOUT_S = 2.5
 ECHO_WINDOW_S = 20.0
 ECHO_OVERLAP = 0.8
 
+
 def _starts(words: str, unspaced: str) -> re.Pattern:
     """Starts with one of these: whole words, or (Chinese, Japanese, Korean) any prefix."""
     return re.compile(rf"^(?:(?:{words})\b|(?:{unspaced}))", re.I)

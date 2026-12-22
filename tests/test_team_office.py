@@ -39,7 +39,7 @@ class Script:
 def world(tmp_path):
     site = tmp_path / "site"
     site.mkdir()
-    git = lambda *a: subprocess.run(["git", *a], cwd=site, check=True, capture_output=True, text=True).stdout
+    git = lambda *a: subprocess.run(["git", *a], cwd=site, check=True, capture_output=True, text=True).stdout  # noqa: E731
     git("init", "-q")
     git("config", "user.name", "U")
     git("config", "user.email", "u@x.invalid")
@@ -63,9 +63,12 @@ def world(tmp_path):
 
     def build():
         return of.Office(
-            store, tmp_path / "copies",
+            store,
+            tmp_path / "copies",
             lambda who, copy, tmp, system, session: Script(who, copy, w.fns[who.name], w.log),
-            changed=lambda: None, news=lambda *n: w.news.append(n), outside=outside,
+            changed=lambda: None,
+            news=lambda *n: w.news.append(n),
+            outside=outside,
         )
 
     w.build = build
@@ -101,7 +104,9 @@ def test_steps_run_in_order_and_reach_the_project_only_by_merging(world):
     async def go():
         o = w.build()
         w.fns = {"Theo": writes(o, "server.txt", done="the endpoint is /pay"), "Mia": writes(o, "page.txt")}
-        await o.open(w.project(TeamStep("s1", "Server", w.theo.id, ["a", "b"]), TeamStep("s2", "Page", w.mia.id, after=["s1"])))
+        await o.open(
+            w.project(TeamStep("s1", "Server", w.theo.id, ["a", "b"]), TeamStep("s2", "Page", w.mia.id, after=["s1"]))
+        )
         with pytest.raises(TeamError):
             await o.open(w.project())
         await o.running
@@ -129,7 +134,9 @@ def test_two_colleagues_work_at_once_and_conflicts_go_back(world):
 
         async def clash(e, text):
             if "conflicts" in text:
-                subprocess.run(["git", "merge", "-X", "ours", "--no-edit", "team"], cwd=e.copy, check=True, capture_output=True)
+                subprocess.run(
+                    ["git", "merge", "-X", "ours", "--no-edit", "team"], cwd=e.copy, check=True, capture_output=True
+                )
             else:
                 await both.wait()  # both are working at this moment
                 (e.copy / "a.txt").write_text(e.who.name)
@@ -365,7 +372,9 @@ def test_a_decision_for_someone_free_becomes_a_step_and_opens_a_finished_project
         o = w.build()
 
         async def mia(e, text):
-            (e.copy / ("french.txt" if "add French" in text.split("Your step now")[-1] else "page.txt")).write_text("x\n")
+            (e.copy / ("french.txt" if "add French" in text.split("Your step now")[-1] else "page.txt")).write_text(
+                "x\n"
+            )
             await o.tool(e.who.id, "step_done", {"text": "ok"})
 
         w.fns = {"Theo": writes(o, "tests.txt"), "Mia": mia}

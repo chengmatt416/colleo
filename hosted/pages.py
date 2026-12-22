@@ -8,10 +8,19 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 WORKER = HERE.parent / "src/colleo/phone/worker"
-page = (WORKER / "app.html").read_text().replace('<script src="/app.js">', '<script src="/link.js"></script>\n<script src="/app.js">')
+page = (
+    (WORKER / "app.html")
+    .read_text()
+    .replace('<script src="/app.js">', '<script src="/link.js"></script>\n<script src="/app.js">')
+)
 assert "/link.js" in page
-now = {"/app": page.encode(), "/app.js": (WORKER / "app.js.txt").read_bytes(), "/link.js": (HERE / "app/link.js.txt").read_bytes(),
-       "/sw.js": (HERE / "app/sw.js.txt").read_bytes(), "/app.css": (WORKER / "app.css").read_bytes()}
+now = {
+    "/app": page.encode(),
+    "/app.js": (WORKER / "app.js.txt").read_bytes(),
+    "/link.js": (HERE / "app/link.js.txt").read_bytes(),
+    "/sw.js": (HERE / "app/sw.js.txt").read_bytes(),
+    "/app.css": (WORKER / "app.css").read_bytes(),
+}
 public = HERE / "pages.json"
 listed = json.loads(public.read_text()) if public.exists() else {}
 for path, body in now.items():

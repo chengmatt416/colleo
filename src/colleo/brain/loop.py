@@ -830,9 +830,9 @@ class Brain:
     def refuses_draw(self, cmd: Command, timing: ActionTiming, assessment: asyncio.Task | None) -> bool:
         """Check a draw line once (capability and limits). True: refused here,
         with feedback for the model; the run goes on (a drawing is not an action)."""
-        path = (
-            cmd.verb == "drag" and strokes.is_stroke(cmd.args) and not self.cfg.strokes
-        ) or (cmd.verb == "react" and not self.cfg.react)
+        path = (cmd.verb == "drag" and strokes.is_stroke(cmd.args) and not self.cfg.strokes) or (
+            cmd.verb == "react" and not self.cfg.react
+        )
         if cmd.verb not in draw.ALL_DRAW_VERBS and not path:
             return False
         timing.extra["draw_checked"] = True
@@ -911,7 +911,9 @@ class Brain:
     def _draw_refusal(self, cmd: Command) -> str | None:
         """Why a draw line may not go out (capability, limits), or None."""
         if cmd.verb == "drag":
-            return "this client only drags in a straight line: use drag X1 Y1 X2 Y2, or hold mouse, move and release mouse"
+            return (
+                "this client only drags in a straight line: use drag X1 Y1 X2 Y2, or hold mouse, move and release mouse"
+            )
         if not self.cfg.draw and not draw.is_legacy(cmd):
             return (
                 "this client cannot draw that; use say, point, or plain circle, arrow and highlight "
@@ -1602,7 +1604,9 @@ class Brain:
             else:
                 self.feedback.append("User dismissed the decision prompt without choosing an option.")
         if res.played:
-            self.feedback.append(f"Your react line {res.played}. Look at the screen: adjust the boxes and times, or go on.")
+            self.feedback.append(
+                f"Your react line {res.played}. Look at the screen: adjust the boxes and times, or go on."
+            )
         if cmd.verb == "takeover" and res.error is None:
             self._asked_turn = True
             if note := TAKEOVER_NOTES.get(res.takeover):
@@ -2369,7 +2373,9 @@ class Brain:
                         if self.cfg.takeover and self.cfg.background
                         else "Check the points, or try another way."
                     )
-                    self.feedback.append(f"No visible screen change after {cmd.as_written}: nothing was drawn or moved. {hint}")
+                    self.feedback.append(
+                        f"No visible screen change after {cmd.as_written}: nothing was drawn or moved. {hint}"
+                    )
             self._last_mutating_cmd = None
         return no_change
 
@@ -2660,7 +2666,12 @@ class Brain:
                     turn -= 1  # the same turn again
                     continue
                 wait = blip_delay(exc) if self._model_failed else None
-                if wait is not None and blips < (BLIP_TRIES if self.open_ended else 1) and self._turn_commands == 0 and not self.killswitch.stopped:
+                if (
+                    wait is not None
+                    and blips < (BLIP_TRIES if self.open_ended else 1)
+                    and self._turn_commands == 0
+                    and not self.killswitch.stopped
+                ):
                     # A model blip (busy, a 5xx, a timeout, a dropped stream)
                     # before any line of this turn went to the dispatcher:
                     # nothing ran, so planning the turn once more is safe.

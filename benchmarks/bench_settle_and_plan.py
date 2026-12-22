@@ -15,8 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from colleo.policy_store import load_runtime_config
-from colleo.settle import AdaptiveSettleDetector
+from colleo.policy_store import load_runtime_config  # noqa: E402
+from colleo.settle import AdaptiveSettleDetector  # noqa: E402
 
 
 async def run_benchmark() -> dict[str, float]:
@@ -35,9 +35,9 @@ async def run_benchmark() -> dict[str, float]:
         state = {"tok": 0}
 
         def read_tok():
-            if (time.monotonic() - t0) < 0.025:
-                state["tok"] += 1
-            return state["tok"], 0.0
+            if (time.monotonic() - t0) < 0.025:  # noqa: B023
+                state["tok"] += 1  # noqa: B023
+            return state["tok"], 0.0  # noqa: B023
 
         out = await detector.wait_until_settled(read_change_token=read_tok)
         adaptive_times.append(out.elapsed_ms)

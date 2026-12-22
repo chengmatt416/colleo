@@ -69,7 +69,13 @@ class Client:
         return hits()[count - 1]
 
     def lines(self):
-        return [(c["line"], c["mode"]) for k, d in self.events if k == "computer.commands" for c in d["cmds"] if not c["line"].startswith("done")]
+        return [
+            (c["line"], c["mode"])
+            for k, d in self.events
+            if k == "computer.commands"
+            for c in d["cmds"]
+            if not c["line"].startswith("done")
+        ]
 
 
 class session:

@@ -10,7 +10,6 @@ from __future__ import annotations
 import asyncio
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -23,18 +22,18 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from colleo.arbiter import Priority, ProcessIdentity, SurfaceArbiter, SurfaceError, SurfaceState
-from colleo.brain.prompt import system_prompt
-from colleo.commands import Command, parse_line
-from colleo.config import load_config
-from colleo.live import make_backend
-from colleo.lockdown import LockdownBridge, LockdownManager
-from colleo.mcp_dual import ControlMCPServer, StaffMCPServer
-from colleo.plan_engine import PlanEngine, PlanValidationError, validate_plan
-from colleo.policy_store import FileKeyring, PolicyTamperError, SecurityPolicyStore, load_runtime_config
-from colleo.providers import get_provider
-from colleo.providers.base import Message
-from colleo.settle import AdaptiveSettleDetector
+from colleo.arbiter import ProcessIdentity, SurfaceArbiter, SurfaceError  # noqa: E402
+from colleo.brain.prompt import system_prompt  # noqa: E402
+from colleo.commands import Command, parse_line  # noqa: E402
+from colleo.config import load_config  # noqa: E402
+from colleo.live import make_backend  # noqa: E402
+from colleo.lockdown import LockdownBridge, LockdownManager  # noqa: E402
+from colleo.mcp_dual import ControlMCPServer, StaffMCPServer  # noqa: E402
+from colleo.plan_engine import PlanEngine, PlanValidationError, validate_plan  # noqa: E402
+from colleo.policy_store import FileKeyring, SecurityPolicyStore, load_runtime_config  # noqa: E402
+from colleo.providers import get_provider  # noqa: E402
+from colleo.providers.base import Message  # noqa: E402
+from colleo.settle import AdaptiveSettleDetector  # noqa: E402
 
 OUT_DIR = ROOT / "e2e_artifacts"
 FRAMES_DIR = OUT_DIR / "frames"
@@ -115,7 +114,7 @@ async def run_real_use_cases() -> dict[str, Any]:
     uc1_out = ""
     uc1_ms = 0.0
     uc1_model = "antigravity:auto"
-    for attempt in range(2):
+    for attempt in range(2):  # noqa: B007
         t0 = time.monotonic()
         chunks1: list[str] = []
         async for ch in p1.stream(
@@ -280,7 +279,7 @@ async def run_real_use_cases() -> dict[str, Any]:
             process_identity=ProcessIdentity(pid=501, start_ts=1700000001.0),
             window_id=101,
         )
-        j2 = staff.staff_assign_task(
+        staff.staff_assign_task(
             goal="Drag Figma artboard",
             target_app="com.figma.Desktop",
             process_identity=ProcessIdentity(pid=502, start_ts=1700000002.0),
@@ -344,7 +343,9 @@ def _wrap_lines(draw: ImageDraw.ImageDraw, text: str, font, max_w: int) -> list[
     return lines
 
 
-def _paste_centered(canvas: Image.Image, shot_path: Path | None, y_center: int, max_w: int = 1260, max_h: int = 560) -> None:
+def _paste_centered(
+    canvas: Image.Image, shot_path: Path | None, y_center: int, max_w: int = 1260, max_h: int = 560
+) -> None:
     if shot_path is None or not shot_path.is_file():
         return
     img = Image.open(shot_path).convert("RGBA")
@@ -383,7 +384,9 @@ def render_video(report: dict[str, Any], shots: dict[str, Path | None]) -> Path:
         img.convert("RGB").save(p)
         slides.append((str(p), duration_s))
 
-    def base_canvas(kicker: str, title: str, badge: str = "REAL MODEL · antigravity:auto", passed: bool | None = None) -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    def base_canvas(
+        kicker: str, title: str, badge: str = "REAL MODEL · antigravity:auto", passed: bool | None = None
+    ) -> tuple[Image.Image, ImageDraw.ImageDraw]:
         from PIL import ImageFilter
 
         img = Image.new("RGBA", (W, H), bg_dark)
@@ -413,25 +416,40 @@ def render_video(report: dict[str, Any], shots: dict[str, Path | None]) -> Path:
 
     idx = 0
     # Slide 0: Intro
-    img, d = base_canvas("Colleo · Real E2E Verification", "Real Antigravity (agy) End-to-End Run", "NO DEMO · LIVE OAUTH")
+    img, d = base_canvas(
+        "Colleo · Real E2E Verification", "Real Antigravity (agy) End-to-End Run", "NO DEMO · LIVE OAUTH"
+    )
     _paste_centered(img, shots.get("orb_dark"), 430)
-    d.text((W // 2 - 430, 565), "Compact 54×54 Status Orb  →  640×57 Spotlight Glass Bar  →  PiP Supervision", font=f_sub, fill=muted)
+    d.text(
+        (W // 2 - 430, 565),
+        "Compact 54×54 Status Orb  →  640×57 Spotlight Glass Bar  →  PiP Supervision",
+        font=f_sub,
+        fill=muted,
+    )
     draw_console(
-        d, (220, 660, W - 220, 960),
+        d,
+        (220, 660, W - 220, 960),
         "TEST SUITE SUMMARY",
         "1. Instructive Task (Weak Goal → Real Action + Real `choose` Decision Menu)\n"
         "2. Instructive Task (Missing Details → Real `clarify` Prompt → Safe Draft)\n"
         "3. AGY Live Voice Mode (`antigravity-live:auto`, zero API key) + Tool Call\n"
         "4. Boss–Staff Multi-Surface Leases, Plan Gate, Policy HMAC & Adaptive Settle",
     )
-    save_slide(idx, 4.0, img); idx += 1
+    save_slide(idx, 4.0, img)
+    idx += 1
 
     # Slide 1: Expanded Bar (Orb opens)
     img, d = base_canvas("Primary UI", "Native Spotlight Glass Bar (Real ColleoApp Capture)", "54×54 ORB ↔ 640×57 BAR")
     _paste_centered(img, shots.get("spotlight_dark"), 420)
     _paste_centered(img, shots.get("voice_light"), 650)
-    d.text((W // 2 - 360, 810), "Cursor / Text Mode (top) & Voice Mode with Live Harmonic Waveform (bottom)", font=f_sub, fill=muted)
-    save_slide(idx, 3.5, img); idx += 1
+    d.text(
+        (W // 2 - 360, 810),
+        "Cursor / Text Mode (top) & Voice Mode with Live Harmonic Waveform (bottom)",
+        font=f_sub,
+        fill=muted,
+    )
+    save_slide(idx, 3.5, img)
+    idx += 1
 
     # Slides for real UC1, UC2, UC3, UC4
     uc1 = report["cases"][0]
@@ -439,50 +457,60 @@ def render_video(report: dict[str, Any], shots: dict[str, Path | None]) -> Path:
     img, d = base_canvas("Use Case 1 · Real Model Output", uc1["title"], uc1_badge, uc1["passed"])
     _paste_centered(img, shots.get("decision_dark"), 360)
     draw_console(
-        d, (110, 505, 935, 980),
-        f"PROMPT: \"{uc1['prompt']}\"  →  MODEL RESPONSE",
+        d,
+        (110, 505, 935, 980),
+        f'PROMPT: "{uc1["prompt"]}"  →  MODEL RESPONSE',
         uc1["output"],
     )
     draw_console(
-        d, (985, 505, 1810, 980),
+        d,
+        (985, 505, 1810, 980),
         f"BOSS PICKS {uc1['boss_reply']}  →  FOLLOW-UP ({uc1['followup_latency_ms']} ms)",
         uc1["followup_output"],
     )
-    save_slide(idx, 6.0, img); idx += 1
+    save_slide(idx, 6.0, img)
+    idx += 1
 
     uc2 = report["cases"][1]
     uc2_badge = f"{'PASS' if uc2['passed'] else 'FAIL'} · {uc2['model']} · {uc2['latency_ms']} ms"
     img, d = base_canvas("Use Case 2 · Real Model Output", uc2["title"], uc2_badge, uc2["passed"])
     _paste_centered(img, shots.get("clarify_dark"), 360)
     draw_console(
-        d, (110, 505, 935, 980),
-        f"PROMPT: \"{uc2['prompt']}\"  →  MODEL CLARIFY",
+        d,
+        (110, 505, 935, 980),
+        f'PROMPT: "{uc2["prompt"]}"  →  MODEL CLARIFY',
         uc2["output"],
     )
     draw_console(
-        d, (985, 505, 1810, 980),
+        d,
+        (985, 505, 1810, 980),
         f"BOSS REPLIES  →  SAFE DRAFT ({uc2['followup_latency_ms']} ms)",
         uc2["followup_output"],
     )
-    save_slide(idx, 6.0, img); idx += 1
+    save_slide(idx, 6.0, img)
+    idx += 1
 
     uc3 = report["cases"][2]
     img, d = base_canvas("Use Case 3 · AGY Live Voice", uc3["title"], f"PASS · {uc3['latency_ms']} ms", uc3["passed"])
     _paste_centered(img, shots.get("orb_listening"), 310)
     _paste_centered(img, shots.get("voice_light"), 470)
     draw_console(
-        d, (180, 600, W - 180, 960),
+        d,
+        (180, 600, W - 180, 960),
         "LIVE `antigravity-live:auto` TRANSCRIPTS & TOOL CALLS (ZERO API KEY)",
-        f"transcript_in: {uc3['transcripts']}\n"
-        f"tool_calls: {json.dumps(uc3['tool_calls'], indent=2)}",
+        f"transcript_in: {uc3['transcripts']}\ntool_calls: {json.dumps(uc3['tool_calls'], indent=2)}",
     )
-    save_slide(idx, 5.0, img); idx += 1
+    save_slide(idx, 5.0, img)
+    idx += 1
 
     uc4 = report["cases"][3]
-    img, d = base_canvas("Use Case 4 · Multi-Surface & PiP", uc4["title"], f"PASS · {uc4['speedup_x']}× SETTLE SPEEDUP", uc4["passed"])
+    img, d = base_canvas(
+        "Use Case 4 · Multi-Surface & PiP", uc4["title"], f"PASS · {uc4['speedup_x']}× SETTLE SPEEDUP", uc4["passed"]
+    )
     _paste_centered(img, shots.get("pip_multi_dark"), 540, max_w=720, max_h=680)
     draw_console(
-        d, (110, 260, 640, 880),
+        d,
+        (110, 260, 640, 880),
         "LIVE VERIFICATION TELEMETRY",
         f"active_surfaces: {uc4['active_surfaces']}\n"
         f"lease_isolation_blocked: {uc4['lease_isolation_blocked']}\n"
@@ -494,24 +522,31 @@ def render_video(report: dict[str, Any], shots: dict[str, Path | None]) -> Path:
         "vault_tier1/2: Swift CryptoKit passed\n"
         "T1–T12 matrix: ALL PASSED",
     )
-    save_slide(idx, 6.0, img); idx += 1
+    save_slide(idx, 6.0, img)
+    idx += 1
 
     # Outro
     passed_count = sum(1 for c in report["cases"] if c["passed"])
     all_ok = passed_count == len(report["cases"])
-    img, d = base_canvas("Run Complete", f"{passed_count} / {len(report['cases'])} Real Use Cases Passed",
-                         "ALL CHECKS PASSED" if all_ok else f"{passed_count}/{len(report['cases'])} PASSED", all_ok)
+    img, d = base_canvas(
+        "Run Complete",
+        f"{passed_count} / {len(report['cases'])} Real Use Cases Passed",
+        "ALL CHECKS PASSED" if all_ok else f"{passed_count}/{len(report['cases'])} PASSED",
+        all_ok,
+    )
     _paste_centered(img, shots.get("orb_done"), 420)
     d.text((W // 2 - 360, 560), "Real model: antigravity:auto (gemini-4-carbon-low)", font=f_sub, fill=muted)
     draw_console(
-        d, (260, 640, W - 260, 940),
+        d,
+        (260, 640, W - 260, 940),
         "ARTIFACTS",
         f"Report: {OUT_DIR / 'e2e_report.json'}\n"
         f"Video:  {OUT_DIR / 'colleo_real_e2e.mp4'}\n\n"
         "Zero demo/fake planners used in any use case.\n"
         "All real prompts executed live via signed-in Antigravity CLI (`agy`).",
     )
-    save_slide(idx, 4.0, img); idx += 1
+    save_slide(idx, 4.0, img)
+    idx += 1
 
     # Stitch with smooth xfade transitions using ffmpeg
     concat_file = FRAMES_DIR / "concat.txt"
@@ -524,10 +559,24 @@ def render_video(report: dict[str, Any], shots: dict[str, Path | None]) -> Path:
     mp4_path = OUT_DIR / "colleo_real_e2e.mp4"
     subprocess.run(
         [
-            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-            "-vf", "fps=30,format=yuv420p",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-            "-movflags", "+faststart",
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_file),
+            "-vf",
+            "fps=30,format=yuv420p",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "medium",
+            "-crf",
+            "20",
+            "-movflags",
+            "+faststart",
             str(mp4_path),
         ],
         check=True,

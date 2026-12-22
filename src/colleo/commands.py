@@ -431,7 +431,9 @@ def parse_line(
         parts = [_unquote(item).strip() for item in items]
         parts = [p for p in parts if p]
         if len(parts) < 3 or len(parts) > 5:
-            return bad('choose needs a quoted question and 2-4 quoted options: choose "Question?" "Option 1" "Option 2"')
+            return bad(
+                'choose needs a quoted question and 2-4 quoted options: choose "Question?" "Option 1" "Option 2"'
+            )
         prompt, options = parts[0], parts[1:]
         return Command("choose", {"prompt": prompt, "options": options}, raw, index)
 

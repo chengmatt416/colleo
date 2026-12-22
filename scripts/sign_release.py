@@ -42,11 +42,22 @@ def new_key() -> None:
     key = Ed25519PrivateKey.generate()
     secret = base64.b64encode(key.private_bytes_raw()).decode()
     # Through standard input, so the secret is never in a process list.
-    subprocess.run(["security", "-i"], input=f'add-generic-password -a colleo -s "Colleo update key" -w {secret}\n', text=True, check=True, capture_output=True)
+    subprocess.run(
+        ["security", "-i"],
+        input=f'add-generic-password -a colleo -s "Colleo update key" -w {secret}\n',
+        text=True,
+        check=True,
+        capture_output=True,
+    )
     if private_key() is None:
         raise SystemExit("The keychain did not keep the key.")
     public = base64.b64encode(key.public_key().public_bytes_raw()).decode()
-    update.KEYS_FILE.write_text(json.dumps({"schema": 1, "keys": [{"id": datetime.date.today().strftime("%Y-%m"), "ed25519": public}]}, indent=2) + "\n")
+    update.KEYS_FILE.write_text(
+        json.dumps(
+            {"schema": 1, "keys": [{"id": datetime.date.today().strftime("%Y-%m"), "ed25519": public}]}, indent=2
+        )
+        + "\n"
+    )
     print("made; the public half is in", update.KEYS_FILE.relative_to(ROOT))
 
 
@@ -59,11 +70,24 @@ def release() -> None:
     digest, today = hashlib.sha256(data).hexdigest(), datetime.date.today().isoformat()
     team = subprocess.run(["codesign", "-dv", str(dmg)], capture_output=True, text=True).stderr
     team = next((x.split("=", 1)[1] for x in team.splitlines() if x.startswith("TeamIdentifier=")), "not set")
-    manifest = json.dumps({
-        "schema": 1, "version": version, "tag": f"v{version}", "published": today,
-        "notes_url": f"https://github.com/{update.FEED_REPO}/releases/tag/v{version}",
-        "assets": {"macos-arm64": {"name": "Colleo-macOS.dmg", "sha256": digest, "size": len(data), "team_id": None if team == "not set" else team}},
-    }, indent=2).encode()
+    manifest = json.dumps(
+        {
+            "schema": 1,
+            "version": version,
+            "tag": f"v{version}",
+            "published": today,
+            "notes_url": f"https://github.com/{update.FEED_REPO}/releases/tag/v{version}",
+            "assets": {
+                "macos-arm64": {
+                    "name": "Colleo-macOS.dmg",
+                    "sha256": digest,
+                    "size": len(data),
+                    "team_id": None if team == "not set" else team,
+                }
+            },
+        },
+        indent=2,
+    ).encode()
     signature = base64.b64encode(key.sign(manifest)) + b"\n"
     update.verify_signature(manifest, signature, update.load_keys())  # what installed copies will do
     update.parse_manifest(manifest)
@@ -75,7 +99,9 @@ def release() -> None:
         (out / "SHA256SUMS").write_text(f"{digest}  {name}\n")
     (ROOT / "dist/release" / update.MANIFEST_NAME).write_bytes(manifest)
     (ROOT / "dist/release" / update.SIGNATURE_NAME).write_bytes(signature)
-    (ROOT / "dist/download/latest.json").write_text(json.dumps({"version": version, "size": len(data), "sha256": digest, "published": today}))
+    (ROOT / "dist/download/latest.json").write_text(
+        json.dumps({"version": version, "size": len(data), "sha256": digest, "published": today})
+    )
     print(f"v{version}, {len(data) / 1e6:.0f} MB, {digest}")
 
 

@@ -45,7 +45,9 @@ def current():
             {
                 "line": c.raw,
                 "count": len(path),
-                "samples": [[round(p.x, 4), round(p.y, 4), None if p.pressure is None else round(p.pressure, 4)] for p in keep],
+                "samples": [
+                    [round(p.x, 4), round(p.y, 4), None if p.pressure is None else round(p.pressure, 4)] for p in keep
+                ],
             }
         )
     return out

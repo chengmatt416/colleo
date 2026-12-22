@@ -60,7 +60,7 @@ def profile(copy: Path, tmp: Path, socket: Path | None = None, home: Path | None
     home = Path(os.path.realpath(home or Path.home()))
     copy, tmp = Path(os.path.realpath(copy)), Path(os.path.realpath(tmp))
     rx = re.escape(str(home)).replace('"', '\\"')
-    subs = lambda paths: " ".join(f"(subpath {_q(p)})" for p in paths)
+    subs = lambda paths: " ".join(f"(subpath {_q(p)})" for p in paths)  # noqa: E731
     lines = [
         "(version 1)",
         "(allow default)",
@@ -98,7 +98,10 @@ def child_env(tmp: Path, extra: dict[str, str] | None = None, env: dict[str, str
     drop = re.compile(r"KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|^SSH_|^COLLEO|^CLAUDE|^ANTHROPIC|^OPENAI|^GIT_", re.I)
     out = {k: v for k, v in env.items() if not drop.search(k)}
     # Every push goes to an address that does not exist; merging is Colleo's.
-    pairs = [(f"url.colleo-no-push:.pushInsteadOf", scheme) for scheme in ("https://", "http://", "ssh://", "git@", "git://", "/", "file://")]
+    pairs = [
+        ("url.colleo-no-push:.pushInsteadOf", scheme)
+        for scheme in ("https://", "http://", "ssh://", "git@", "git://", "/", "file://")
+    ]
     pairs += [("credential.helper", ""), ("commit.gpgsign", "false")]
     out["GIT_CONFIG_COUNT"] = str(len(pairs))
     for i, (key, value) in enumerate(pairs):

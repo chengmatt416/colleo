@@ -110,9 +110,7 @@ def report(status: dict | None, app: Path | None, now: float | None = None) -> t
             "turn on Colleo, or type your request instead."
         )
     if talk:
-        fixes.append(
-            f"Colleo.app's talk shortcut does not work: {talk} Pick another in Colleo > Settings > Shortcuts."
-        )
+        fixes.append(f"Colleo.app's talk shortcut does not work: {talk} Pick another in Colleo > Settings > Shortcuts.")
     return lines, fixes
 
 

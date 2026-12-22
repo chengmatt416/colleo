@@ -189,10 +189,13 @@ class PlanEngine:
 
         limits = self.config.plan_limits
         tick_s = int(limits["plan_tick_interval_ms"]) / 1000.0
-        max_duration_s = min(
-            int(plan.get("max_duration_ms", limits["max_plan_duration_ms"])),
-            int(limits["max_plan_duration_ms"]),
-        ) / 1000.0
+        max_duration_s = (
+            min(
+                int(plan.get("max_duration_ms", limits["max_plan_duration_ms"])),
+                int(limits["max_plan_duration_ms"]),
+            )
+            / 1000.0
+        )
         started = time.monotonic()
 
         initial_state = get_window_state()

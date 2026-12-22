@@ -261,7 +261,11 @@ class WorkControl:
             w.folder, w.project = place
             await copies.begin(w.folder)  # says why when it cannot be used
             await self._state("drafting", "Thinking")
-        known = f"\nIt is work on the code in the folder {Path(w.folder).name}, already chosen; colleagues who can read it do it." if team else ""
+        known = (
+            f"\nIt is work on the code in the folder {Path(w.folder).name}, already chosen; colleagues who can read it do it."
+            if team
+            else ""
+        )
         found = await self.think(wp.ASK, f"Task: {w.request}{known}", see=not team)
         if found.get("simple") is True and not force:
             return False
@@ -382,7 +386,11 @@ class WorkControl:
 
     def _step_hint(self, step):
         w = self.work
-        ran = [f"- {s.title}: {s.status}" + (f", {s.note}" if s.note else "") for s in w.steps if s.status in (wp.DONE, wp.FAILED, wp.SKIPPED)]
+        ran = [
+            f"- {s.title}: {s.status}" + (f", {s.note}" if s.note else "")
+            for s in w.steps
+            if s.status in (wp.DONE, wp.FAILED, wp.SKIPPED)
+        ]
         later = [f"- {s.title}" for s in w.pending]
         parts = [f"The task above is one step of a larger plan. The user's whole request:\n{w.words()}"]
         if ran:
@@ -432,7 +440,9 @@ class WorkControl:
                 return result, b
             answer = await self._ask_text(result.summary[:200] or "What should I do here?", STUCK_S)
             await self.label("Thinking")
-            extra.append(f"You asked: {result.summary!r}. The user answered: {answer or 'nothing; choose a safe way'!r}.")
+            extra.append(
+                f"You asked: {result.summary!r}. The user answered: {answer or 'nothing; choose a safe way'!r}."
+            )
         return result, b
 
     def _step_line(self, step, op, arg):

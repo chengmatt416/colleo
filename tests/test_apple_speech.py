@@ -56,7 +56,7 @@ def test_a_phone_recording_uses_apple_when_the_chosen_speech_cannot_work():
     assert text == "open safari" and len(asked) == 1
 
     async def talk_key(s):
-        with pytest.raises(Exception):
+        with pytest.raises(Exception):  # noqa: B017
             await s.transcribe(TONE)  # the app has its own copy and falls back itself
 
     assert asyncio.run(with_app("off", talk_key))[1] == []
@@ -69,7 +69,7 @@ def test_the_chosen_speech_comes_first_for_a_phone():
 
 def test_no_answer_or_no_app_is_an_error_and_a_long_recording_is_not_sent():
     async def fails(s):
-        with pytest.raises(Exception):
+        with pytest.raises(Exception):  # noqa: B017
             await s.transcribe(TONE)
 
     assert len(asyncio.run(with_app("apple", fails, answer=None))[1]) == 1

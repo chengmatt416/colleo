@@ -26,6 +26,7 @@ def run_async(f):
     @functools.wraps(f)
     def sync(*a, **k):
         asyncio.run(asyncio.wait_for(f(*a, **k), 30))
+
     return sync
 
 
@@ -123,14 +124,27 @@ async def test_a_phone_writes_draws_and_is_told_what_failed(world):
         await until(lambda: w.server.docs.get(f"board:{key}", [{}])[0].get("file"))
         assert w.server.files[w.server.docs[f"board:{key}"][0]["file"]] == w.server.files[drawing]
         assert {"t": "forget", "file": drawing} in w.server.out
-        for bad in ({"action": "memory.clear"}, {"action": "phone.setup"},
-                    {"action": "phone.off"}, {"action": "say", "project": "nope", "text": "x"}, {"action": "board.add", "project": key, "file": "/etc/passwd"},
-                    {"action": "board.add", "project": key, "file": "../../../../etc/passwd.png"}):
+        for bad in (
+            {"action": "memory.clear"},
+            {"action": "phone.setup"},
+            {"action": "phone.off"},
+            {"action": "say", "project": "nope", "text": "x"},
+            {"action": "board.add", "project": key, "file": "/etc/passwd"},
+            {"action": "board.add", "project": key, "file": "../../../../etc/passwd.png"},
+        ):
             r = await w.server.do(json.dumps(bad), **bad)
             assert r["ok"] is False and r["error"], bad
         # The same request twice, after a broken connection, counts once.
         n = len(w.hub.store.posts(key))
-        w.server.up.put_nowait({"t": "do", "id": "a", "device": "d1", "seq": 5, "cmd": {"action": "say", "project": key, "text": "@Mia hello"}})
+        w.server.up.put_nowait(
+            {
+                "t": "do",
+                "id": "a",
+                "device": "d1",
+                "seq": 5,
+                "cmd": {"action": "say", "project": key, "text": "@Mia hello"},
+            }
+        )
         await until(lambda: {"t": "got", "seq": 5} in w.server.out)
         await asyncio.sleep(0.05)
         assert len(w.hub.store.posts(key)) == n
@@ -149,20 +163,37 @@ async def test_a_question_is_answered_from_the_phone_and_its_card_closes(world):
             await emit(kind, **d)
 
         s.emit = spy
-        ask = asyncio.create_task(s.request("k1", "confirm.request", 5, confirm_id="k1", cmd_id=None, summary="Send the email", countdown_s=5))
+        ask = asyncio.create_task(
+            s.request("k1", "confirm.request", 5, confirm_id="k1", cmd_id=None, summary="Send the email", countdown_s=5)
+        )
         await until(lambda: any(m["t"] == "notify" for m in w.server.out))
         note = next(m for m in w.server.out if m["t"] == "notify")
-        assert note["urgent"] and note["ask"]["options"] == ["Allow", "Don't allow"] and note["body"] == "Send the email"
+        assert (
+            note["urgent"] and note["ask"]["options"] == ["Allow", "Don't allow"] and note["body"] == "Send the email"
+        )
         assert (await w.server.do("n", action="answer", id="k1", choice=7))["ok"] is False
         assert not ask.done()
         assert (await w.server.do("y", action="answer", id="k1", choice=0))["ok"]
         assert await ask is True and ("request.closed", {"id": "k1"}) in events
         assert "already" in (await w.server.do("z", action="answer", id="k1", choice=0))["error"]
-        no = asyncio.create_task(s.request("k2", "confirm.request", 5, confirm_id="k2", cmd_id=None, summary="Delete", countdown_s=5))
+        no = asyncio.create_task(
+            s.request("k2", "confirm.request", 5, confirm_id="k2", cmd_id=None, summary="Delete", countdown_s=5)
+        )
         await until(lambda: "k2" in w.hub.phone.asks)
         await w.server.do("d", action="answer", id="k2", choice=1)
         assert await no is False
-        pick = asyncio.create_task(s.request("k3", "decision.request", 5, decision_id="k3", cmd_id=None, prompt="Which?", options=["Red", "Blue"], countdown_s=5))
+        pick = asyncio.create_task(
+            s.request(
+                "k3",
+                "decision.request",
+                5,
+                decision_id="k3",
+                cmd_id=None,
+                prompt="Which?",
+                options=["Red", "Blue"],
+                countdown_s=5,
+            )
+        )
         await until(lambda: "k3" in w.hub.phone.asks)
         await w.server.do("p", action="answer", id="k3", choice=1)
         assert await pick == (2, "Blue")
@@ -235,14 +266,18 @@ async def test_the_ipad_app_on_the_mac_needs_no_server(world):
         drawing = f"{'c' * 32}.jpg"
         w.hub.phone.inbox.mkdir(parents=True, exist_ok=True)
         (w.hub.phone.inbox / drawing).write_bytes(picture(1).jpeg)
-        await tell(t="do", id="p", cmd={"action": "board.add", "project": key, "file": drawing, "title": "Sketch", "text": "@Mia look"})
+        await tell(
+            t="do",
+            id="p",
+            cmd={"action": "board.add", "project": key, "file": drawing, "title": "Sketch", "text": "@Mia look"},
+        )
         await until(lambda: any(m["t"] == "reply" and m["id"] == "p" for m in seen))
         assert next(m for m in seen if m["t"] == "reply")["ok"] and not (w.hub.phone.inbox / drawing).exists()
         await until(lambda: any(m.get("key") == f"board:{key}" and m["value"] for m in seen))
         assert all(link.Path(f).is_file() for m in seen for f in (m.get("files") or {}).values())
         for bad in ("../../etc/passwd", f"{'c' * 32}/x.jpg", drawing):
             await tell(t="do", id=bad, cmd={"action": "board.add", "project": key, "file": bad})
-            await until(lambda: any(m.get("id") == bad for m in seen))
+            await until(lambda: any(m.get("id") == bad for m in seen))  # noqa: B023
             assert next(m for m in seen if m.get("id") == bad).get("error")
         s.ring.push(picture(10_001))
         await tell(t="frame", who="mac", n=0, edge=960)
@@ -293,7 +328,13 @@ async def test_a_code_and_turning_it_off(world):
         assert "s3cret" not in json.dumps(p.payload())
         p.save()
         assert p.path.stat().st_mode & 0o777 == 0o600
-        w.server.up.put_nowait({"t": "devices", "paired": "d1", "devices": [{"id": "d1", "name": "iPhone", "email": "x", "seen": 1000, "push": False, "online": True}]})
+        w.server.up.put_nowait(
+            {
+                "t": "devices",
+                "paired": "d1",
+                "devices": [{"id": "d1", "name": "iPhone", "email": "x", "seen": 1000, "push": False, "online": True}],
+            }
+        )
         await until(lambda: p.devices)
         assert "code" not in p.payload() and p.payload()["devices"][0]["name"] == "iPhone"
         await w.hub.command({"action": "phone.off"})
@@ -313,7 +354,9 @@ async def test_a_phone_makes_changes_and_removes_projects_and_colleagues(world, 
         for n, name in (("3", "Trip"), ("4", "Trip 2")):
             r = await do(n, action="project.new", title="../Trip", members=f"{w.mia.id},{w.theo.id}")
             p = w.hub.store.project(r["project"])
-            assert Path(p.folder).parent == (tmp_path / "home" / "Colleo").resolve() and Path(p.folder).name.endswith(name)
+            assert Path(p.folder).parent == (tmp_path / "home" / "Colleo").resolve() and Path(p.folder).name.endswith(
+                name
+            )
         r = await do("5", action="project.new", title="More", members=w.mia.id, where=key)
         assert w.hub.store.project(r["project"]).folder == w.hub.store.project(key).folder
         await until(lambda: any(p["id"] == r["project"] for p in w.server.docs["team"]["projects"]))
@@ -321,9 +364,13 @@ async def test_a_phone_makes_changes_and_removes_projects_and_colleagues(world, 
         assert (await do("6", action="project.save", project=r["project"], title="Better", members=w.theo.id))["ok"]
         p = w.hub.store.project(r["project"])
         assert (p.title, p.members) == ("Better", [w.theo.id])
-        assert (await do("7", action="project.remove", project=r["project"]))["ok"] and w.hub.store.project(r["project"]) is None
+        assert (await do("7", action="project.remove", project=r["project"]))["ok"] and w.hub.store.project(
+            r["project"]
+        ) is None
         assert w.site.is_dir()
-        assert (await do("8", action="colleague.save", name="Ada", role="Tests", engine="codex", color="teal", screen="ask"))["ok"]
+        assert (
+            await do("8", action="colleague.save", name="Ada", role="Tests", engine="codex", color="teal", screen="ask")
+        )["ok"]
         ada = next(c for c in w.hub.store.colleagues() if c.name == "Ada")
         assert "Mac" in (await do("9", action="colleague.save", id=ada.id, name="Ada", screen="allow"))["error"]
         assert (await do("10", action="colleague.save", id=ada.id, name="Ada", role="Writing"))["ok"]
@@ -341,7 +388,15 @@ async def test_a_phone_changes_only_the_settings_the_app_lists(world):
         assert "Mac" in (await w.server.do("0", action="settings.set", key="voiceOn", value=True))["error"]
         w.hub.phone.settings = [
             {"key": "voiceOn", "group": "Voice", "title": "Speak", "kind": "switch", "value": False},
-            {"key": "mode", "group": "Work", "title": "Mode", "kind": "pick", "value": "background", "restarts": True, "options": [{"value": "background", "title": "B"}, {"value": "guide", "title": "G"}]},
+            {
+                "key": "mode",
+                "group": "Work",
+                "title": "Mode",
+                "kind": "pick",
+                "value": "background",
+                "restarts": True,
+                "options": [{"value": "background", "title": "B"}, {"value": "guide", "title": "G"}],
+            },
         ]
         w.hub.phone.changed()
         await until(lambda: w.server.docs.get("settings"))
@@ -354,7 +409,12 @@ async def test_a_phone_changes_only_the_settings_the_app_lists(world):
             await emit(kind, **d)
 
         s.emit = spy
-        for n, key, value in (("1", "driveConsent", True), ("2", "confirmRisky", False), ("3", "voiceOn", "yes"), ("4", "mode", "drive")):
+        for n, key, value in (
+            ("1", "driveConsent", True),
+            ("2", "confirmRisky", False),
+            ("3", "voiceOn", "yes"),
+            ("4", "mode", "drive"),
+        ):
             assert not (await w.server.do(n, action="settings.set", key=key, value=value))["ok"], key
         assert sent == []
         assert (await w.server.do("5", action="settings.set", key="voiceOn", value=True))["ok"]
@@ -380,9 +440,14 @@ async def test_a_phone_takes_the_mouse_only_when_the_mac_allows_it(world, monkey
             await emit(kind, **d)
 
         s.emit = app
-        devices = [{"id": k, "name": n, "email": "x", "seen": 0, "push": False, "online": True} for k, n in (("d1", "iPhone"), ("d2", "iPad"))]
+        devices = [
+            {"id": k, "name": n, "email": "x", "seen": 0, "push": False, "online": True}
+            for k, n in (("d1", "iPhone"), ("d2", "iPad"))
+        ]
         w.server.up.put_nowait({"t": "devices", "devices": devices})
-        touch = lambda device="d1", e=(("m", 0.5, 0.5),): w.server.up.put_nowait({"t": "hands", "device": device, "e": [list(x) for x in e]})  # noqa: E731
+        touch = lambda device="d1", e=(("m", 0.5, 0.5),): w.server.up.put_nowait(  # noqa: E731
+            {"t": "hands", "device": device, "e": [list(x) for x in e]}
+        )  # noqa: E731
         ended = lambda: [m for m in w.server.out if m["t"] == "hands"]  # noqa: E731
 
         # Off, and off again without the screen: nothing reaches the app.
@@ -407,7 +472,9 @@ async def test_a_phone_takes_the_mouse_only_when_the_mac_allows_it(world, monkey
             touch(e=[("m", i / 100, 0)])
         touch(e=[("t", "hi"), ("m",), (1, 2), ("m", True, 0), ("k", "a", float("nan"))])
         await until(lambda: len(seen) == 32)
-        assert [d["events"][0][1] for d in seen[1:31]] == [i / 100 for i in range(30)] and seen[31] == {"events": [["t", "hi"]]}
+        assert [d["events"][0][1] for d in seen[1:31]] == [i / 100 for i in range(30)] and seen[31] == {
+            "events": [["t", "hi"]]
+        }
         w.server.up.put_nowait({"t": "do", "id": "5", "device": "d2", "cmd": {"action": "control.start"}})
         await until(lambda: w.server.replies("5"))
         assert "Another device" in w.server.replies("5")[0]["error"]

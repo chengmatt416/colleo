@@ -62,7 +62,7 @@ step "Release plan: $MODE ($WHY)"
 # ---------------------------------------------------------------- app
 step "Colleo.app (release build)"
 # Never a local identity in a DMG for other Macs: ad hoc, or COLLEO_SIGN_ID.
-COLLEO_CONFIG=release COLLEO_SIGNING=adhoc COLLEO_LOCAL_SIGN=0 "$ROOT/app/scripts/bundle.sh"
+COLLEO_FOR_OTHERS=1 COLLEO_CONFIG=release COLLEO_SIGNING=adhoc COLLEO_LOCAL_SIGN=0 "$ROOT/app/scripts/bundle.sh"
 mkdir -p "$WORK" "$DIST"
 STAGE="$WORK/stage"
 rm -rf "$STAGE"

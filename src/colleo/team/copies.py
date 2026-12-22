@@ -31,8 +31,16 @@ class Changes:
 
 async def git(folder: Path, *args: str, check=True) -> str:
     p = await asyncio.create_subprocess_exec(
-        "/usr/bin/git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", *args,
-        cwd=folder, stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.fsmonitor=false",
+        *args,
+        cwd=folder,
+        stdin=asyncio.subprocess.DEVNULL,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
     )
     try:
         async with asyncio.timeout(GIT_S):
@@ -63,7 +71,11 @@ async def begin(folder: str | Path) -> Path:
     folder, home = Path(folder).expanduser().resolve(), Path.home().resolve()
     if not folder.is_dir():
         raise CopyError(f"there is no folder {folder}")
-    if folder == home or folder in home.parents or (folder.parent == home and folder.name in ("Desktop", "Documents", "Downloads", "Library")):
+    if (
+        folder == home
+        or folder in home.parents
+        or (folder.parent == home and folder.name in ("Desktop", "Documents", "Downloads", "Library"))
+    ):
         raise CopyError(f"{folder.name or 'This'} holds more than one project; make a folder for this one")
     try:
         root = Path(await git(folder, "rev-parse", "--show-toplevel"))
@@ -76,7 +88,11 @@ async def begin(folder: str | Path) -> Path:
         exclude.parent.mkdir(parents=True, exist_ok=True)
         with exclude.open("a", encoding="utf-8") as f:
             f.write(LITTER + ".env\n.env.*\n")
-        me = [] if await git(root, "config", "user.email", check=False) else ["-c", "user.name=Colleo", "-c", "user.email=colleo@localhost.invalid"]
+        me = (
+            []
+            if await git(root, "config", "user.email", check=False)
+            else ["-c", "user.name=Colleo", "-c", "user.email=colleo@localhost.invalid"]
+        )
         await git(root, "add", "-A")
         await git(root, *me, "commit", "--quiet", "--allow-empty", "-m", "Start")
     return root
@@ -117,7 +133,9 @@ async def uncommitted(project: Path) -> int:
 
 
 async def _bring(project: Path, copy: Path, branch: str) -> str:
-    await git(project, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", str(copy), f"+HEAD:refs/heads/{branch}")
+    await git(
+        project, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", str(copy), f"+HEAD:refs/heads/{branch}"
+    )
     return await git(project, "rev-parse", f"refs/heads/{branch}")
 
 
@@ -126,7 +144,7 @@ async def changes(project: Path, copy: Path, branch: str) -> Changes:
     user's files changes."""
     commit = await _bring(project, copy, branch)
     rows = [r.split("\t", 2) for r in (await git(project, "diff", "--numstat", f"HEAD...{commit}")).splitlines()]
-    n = lambda s: int(s) if s.isdigit() else 0
+    n = lambda s: int(s) if s.isdigit() else 0  # noqa: E731
     return Changes(len(rows), sum(n(r[0]) for r in rows), sum(n(r[1]) for r in rows), tuple(r[2] for r in rows), commit)
 
 
@@ -139,7 +157,9 @@ async def patch(project: Path, commit: str, to: Path) -> str:
 async def merge(project: Path, commit: str, message: str) -> str:
     """Merge exactly the commit the user was shown. Leaves the project as it
     was when it does not fit."""
-    if await git(project, "ls-files", "--unmerged") or await git(project, "rev-parse", "-q", "--verify", "MERGE_HEAD", check=False):
+    if await git(project, "ls-files", "--unmerged") or await git(
+        project, "rev-parse", "-q", "--verify", "MERGE_HEAD", check=False
+    ):
         raise CopyError(f"{project.name} is in the middle of another merge; finish that first")
     try:
         await git(project, "merge", "--no-ff", "--no-edit", "-m", message, commit)

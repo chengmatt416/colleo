@@ -96,7 +96,9 @@ def test_a_declined_line_shows_its_target_but_never_reaches_the_client(monkeypat
     )
     assert not acted
     # The brain withdraws the preview, so the overlay goes back.
-    assert [e["data"]["summary"] for e in seen if e["type"] == "confirm.request"].count("click 4 6") == 1, "a refused step is not asked about twice"
+    assert [e["data"]["summary"] for e in seen if e["type"] == "confirm.request"].count("click 4 6") == 1, (
+        "a refused step is not asked about twice"
+    )
     assert withdrawn(seen)[0] == seen[kinds.index("computer.safety.started")]["data"]["cmd_id"]
 
 
@@ -245,7 +247,7 @@ def test_the_model_on_the_mac_decides_and_the_word_rules_stand_in(monkeypatch):
     s = S()
     gate = SafetyGate(AppJudge(s), live=True, platform="macos")
     line = parse_line('type "please send the report"')
-    judge = lambda c, **kw: asyncio.run(gate.assess(c, None, "Task: write a note\nRecent: ", **kw)).action
+    judge = lambda c, **kw: asyncio.run(gate.assess(c, None, "Task: write a note\nRecent: ", **kw)).action  # noqa: E731
     assert judge(line) == "allow" and s.asked["task"] == "write a note" and "send the report" in s.asked["step"]
     s.answer = "sends"
     assert judge(line) == "confirm"
@@ -272,7 +274,11 @@ def test_the_brain_asks_the_model_in_the_app(monkeypatch):
                     seen.append(e["type"])
                     if e["type"] == "judge.request":
                         assert e["data"]["step"].startswith("type") and e["data"]["task"] == "write a note"
-                        await ws.send(json.dumps({"type": "judge.reply", "data": {"judge_id": e["data"]["judge_id"], "kind": kind}}))
+                        await ws.send(
+                            json.dumps(
+                                {"type": "judge.reply", "data": {"judge_id": e["data"]["judge_id"], "kind": kind}}
+                            )
+                        )
                     elif e["type"] == "confirm.request":
                         await send(ws, "confirm.reply", confirm_id=e["data"]["confirm_id"], approved=True)
                     elif e["type"] == "computer.commands":

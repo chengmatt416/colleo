@@ -777,9 +777,7 @@ def antigravity_plan_check(cfg: Config, find=None, status=None) -> tuple[str, st
         "signed-out": "not signed in",
         "unknown": "sign-in state unknown",
     }[state]
-    line = f"Antigravity CLI at {agy}, {words}" + (
-        "; selected" if selected else "; colleagues can work with it"
-    )
+    line = f"Antigravity CLI at {agy}, {words}" + ("; selected" if selected else "; colleagues can work with it")
     fix = None
     if selected and state in ("signed-out", "unknown"):
         fix = f"The Antigravity plan is selected but the Antigravity CLI is {words}. {antigravity.SIGN_IN_HINT}"

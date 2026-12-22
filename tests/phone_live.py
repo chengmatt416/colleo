@@ -71,9 +71,13 @@ async def main():
             assert all(x in jar for x in ("HttpOnly", "Secure", "SameSite=Strict"))
             cookie = jar.split(";")[0]
             assert (await m.get("devices"))["devices"][0]["name"] == "Test phone"
-            assert (await http.post("/api/pair", json={"code": "123456"}, headers=origin)).status_code == 400  # once only
+            assert (
+                await http.post("/api/pair", json={"code": "123456"}, headers=origin)
+            ).status_code == 400  # once only
             assert (await http.get("/api/me", headers={"Cookie": cookie})).status_code == 200
-            assert (await http.get("/api/me", headers={"Cookie": cookie, "x-as": "else@example.com"})).status_code == 401
+            assert (
+                await http.get("/api/me", headers={"Cookie": cookie, "x-as": "else@example.com"})
+            ).status_code == 401
             await m.put(t="code", code="111111", minutes=10)
             await asyncio.sleep(0.1)
             for _ in range(5):
@@ -83,7 +87,9 @@ async def main():
             print("pairing ok")
 
             try:
-                async with connect(f"{WS}/api/socket", origin="https://evil.example", additional_headers={"Cookie": cookie}):
+                async with connect(
+                    f"{WS}/api/socket", origin="https://evil.example", additional_headers={"Cookie": cookie}
+                ):
                     raise AssertionError("another site got in")
             except InvalidStatus as e:
                 assert e.response.status_code == 403
@@ -100,16 +106,27 @@ async def main():
                 assert (await p.get("reply"))["ok"]
                 # Files, with ranges
                 name = f"{'c' * 32}.mp4"
-                assert (await http.put(f"/file/{name}", content=b"0123456789", headers={"Cookie": cookie, **origin})).status_code == 200
+                assert (
+                    await http.put(f"/file/{name}", content=b"0123456789", headers={"Cookie": cookie, **origin})
+                ).status_code == 200
                 r = await http.get(f"/file/{name}", headers={"Cookie": cookie, "Range": "bytes=2-5"})
-                assert (r.status_code, r.content, r.headers["content-range"]) == (206, b"2345", "bytes 2-5/10"), (r.status_code, r.headers)
+                assert (r.status_code, r.content, r.headers["content-range"]) == (206, b"2345", "bytes 2-5/10"), (
+                    r.status_code,
+                    r.headers,
+                )
                 assert (await http.get(f"/mac/file/{name}", headers=MAC)).content == b"0123456789"
-                assert (await http.put("/file/x.html", content=b"1", headers={"Cookie": cookie, **origin})).status_code == 404
+                assert (
+                    await http.put("/file/x.html", content=b"1", headers={"Cookie": cookie, **origin})
+                ).status_code == 404
                 await m.put(t="forget", file=name)
                 await asyncio.sleep(0.2)
                 assert (await http.get(f"/file/{name}", headers={"Cookie": cookie})).status_code == 404
                 # Subscriptions go to push services only
-                r = await http.post("/api/push", json={"sub": {"endpoint": "https://evil.example/x", "keys": {"p256dh": "", "auth": ""}}}, headers={"Cookie": cookie, **origin})
+                r = await http.post(
+                    "/api/push",
+                    json={"sub": {"endpoint": "https://evil.example/x", "keys": {"p256dh": "", "auth": ""}}},
+                    headers={"Cookie": cookie, **origin},
+                )
                 assert r.status_code == 500
                 # The Mac leaves
                 await raw.close()

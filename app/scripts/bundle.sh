@@ -124,7 +124,7 @@ make_app() {
     # Embed the local Python brain manifest inside the bundle so full app-data
     # wipes (`rm -rf ~/Library/Application Support/Colleo`) never break brain discovery.
     local_root="$(cd .. && pwd)"
-    if [ -x "$local_root/.venv/bin/python" ]; then
+    if [ "${COLLEO_FOR_OTHERS:-0}" != 1 ] && [ -x "$local_root/.venv/bin/python" ]; then  # never in a DMG: it names this Mac's folders
       printf '{\n  "python": "%s/.venv/bin/python",\n  "root": "%s"\n}\n' "$local_root" "$local_root" \
         > "$app/Contents/Resources/brain.json"
     fi

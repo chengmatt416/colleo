@@ -119,7 +119,9 @@ class LockdownManager:
                     self.arbiter.lockdown_mutex.release(surface_id)
                     rec.pending_consent_reason = None
                     rec.transition(SurfaceState.RUNNING_BG)
-                    return LockdownOutcome(ok=False, aborted_reason="CANCELLED_DURING_COUNTDOWN", used_policy_authorization=True)
+                    return LockdownOutcome(
+                        ok=False, aborted_reason="CANCELLED_DURING_COUNTDOWN", used_policy_authorization=True
+                    )
                 await asyncio.sleep(0.01)
         else:
             approved = bool(request_consent and request_consent(rec.lease.app_bundle_id, reason, cap_ms))
@@ -141,7 +143,9 @@ class LockdownManager:
 
             if is_abort_pressed and is_abort_pressed():
                 abort_reason = "EMERGENCY_ABORT_CHORD"
-            elif self.bridge.is_secure_input_active() or self._is_system_security_agent(self.bridge.active_frontmost_bundle()):
+            elif self.bridge.is_secure_input_active() or self._is_system_security_agent(
+                self.bridge.active_frontmost_bundle()
+            ):
                 abort_reason = "SYSTEM_SECURITY_DIALOG_DETECTED"
             elif execute_op is not None:
                 op_result = execute_op()

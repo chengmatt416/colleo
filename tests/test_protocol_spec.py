@@ -317,7 +317,9 @@ def swift_source() -> str:
     for rel in ("app/Sources/ColleoCore/Protocol.swift", "clients/macos/Sources/ColleoCore/Protocol.swift"):
         if (ROOT / rel).is_file():
             team = (ROOT / rel).with_name("Team.swift")
-            return (ROOT / rel).read_text(encoding="utf-8") + (team.read_text(encoding="utf-8") if team.is_file() else "")
+            return (ROOT / rel).read_text(encoding="utf-8") + (
+                team.read_text(encoding="utf-8") if team.is_file() else ""
+            )
     pytest.skip("Swift client not in this checkout")
 
 

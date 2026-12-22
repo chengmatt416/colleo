@@ -18,7 +18,6 @@ from colleo.decide.local import risky
 from test_gate_round3 import DELETE, FIELD, REPORT, SEARCH, el, lag, run
 
 
-
 # ------------------------------------------------ N1: a typed Tab drops the planned focus
 @pytest.mark.parametrize(
     "script, asked_line",

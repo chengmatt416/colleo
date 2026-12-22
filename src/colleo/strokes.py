@@ -114,9 +114,7 @@ def expand(shape: str, n: list[float]) -> list[Point]:
         return [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in angles]
     if shape == "circle":
         cx, cy, rx, ry = n
-        return [
-            (cx + rx * math.cos(2 * math.pi * i / 24), cy + ry * math.sin(2 * math.pi * i / 24)) for i in range(24)
-        ]
+        return [(cx + rx * math.cos(2 * math.pi * i / 24), cy + ry * math.sin(2 * math.pi * i / 24)) for i in range(24)]
     p = [(n[i], n[i + 1]) for i in range(0, len(n), 2)]
     out = []
     for i in range(17):

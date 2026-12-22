@@ -537,7 +537,13 @@ class Session(TaskControl, WorkControl, TeamControl):
         )
         await self.emit("computer.label.updated", label=self.status)
         who = data.get("colleague")
-        if who is not None and not (self.owner and self.team_hub and self.target_app and self.mode == "background" and self.team_hub.store.colleague(who)):
+        if who is not None and not (
+            self.owner
+            and self.team_hub
+            and self.target_app
+            and self.mode == "background"
+            and self.team_hub.store.colleague(who)
+        ):
             raise ValueError("invalid colleague session")
         self.colleague = who
         if who is not None:
@@ -1215,7 +1221,11 @@ class Session(TaskControl, WorkControl, TeamControl):
         # Only the user's own request counts as their words, never the screen,
         # a colleague's job or a task a model wrote.
         words = self.work.words() if self.work is not None else t.title if t and t.id in self.user_tasks else ""
-        told = bool(re.search(r"\b(?:remember|keep in mind|from now on|always|never)\b|記住|记住|記得|记得|以後|以后", words, re.I))
+        told = bool(
+            re.search(
+                r"\b(?:remember|keep in mind|from now on|always|never)\b|記住|记住|記得|记得|以後|以后", words, re.I
+            )
+        )
         try:
             fact = hub.memory.remember(a["path"], a["value"], evidence=a["quote"], words=words, told=told)
         except MemoryRefused as exc:
@@ -1540,13 +1550,7 @@ class Session(TaskControl, WorkControl, TeamControl):
                 why = (
                     failed[0].extra.get("error")
                     if failed and failed[0].extra.get("error")
-                    else (
-                        "guide_mode"
-                        if failed and b.cfg.guide
-                        else refusal(b._denied)
-                        if failed
-                        else "stopped"
-                    )
+                    else ("guide_mode" if failed and b.cfg.guide else refusal(b._denied) if failed else "stopped")
                 )
                 why = self.INSTANT_ERRORS.get(why.split(":")[0], why)
                 await self.emit("error", code="instant", message=f"“{t.title[:80]}” did not run: {why}"[:300])

@@ -63,7 +63,7 @@ class VoiceUnavailable(ValueError):
 
 
 def source_of(spec: str) -> str | None:
-    """"mac" or "provider" for a live spec this pipeline serves, else None."""
+    """ "mac" or "provider" for a live spec this pipeline serves, else None."""
     vendor, rest = split_spec(spec)
     if vendor == "voice":
         return "provider" if rest == "provider" else "mac"

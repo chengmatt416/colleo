@@ -77,7 +77,10 @@ def agree(private: ec.EllipticCurvePrivateKey, phone_pub: bytes, code: str) -> t
     shared = private.exchange(ec.ECDH(), ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), phone_pub))
     both = mine + phone_pub
     root = shared + hashlib.pbkdf2_hmac("sha256", code.encode(), both, 600_000)
-    a, b = (HKDF(algorithm=hashes.SHA256(), length=32, salt=both, info=i).derive(root) for i in (b"colleo device", b"colleo proof"))
+    a, b = (
+        HKDF(algorithm=hashes.SHA256(), length=32, salt=both, info=i).derive(root)
+        for i in (b"colleo device", b"colleo proof")
+    )
     return a, b
 
 
@@ -90,7 +93,9 @@ def unshut_file(keys: list[bytes], name: str, data: bytes) -> bytes:
     n = max(1, -(-len(data) // (PART + OVER)))
     for key in keys:
         with suppress(InvalidTag):
-            return b"".join(unshut(key, f"file|{name}|{i}|{n}", data[i * (PART + OVER) : (i + 1) * (PART + OVER)]) for i in range(n))
+            return b"".join(
+                unshut(key, f"file|{name}|{i}|{n}", data[i * (PART + OVER) : (i + 1) * (PART + OVER)]) for i in range(n)
+            )
     raise ValueError("the file was changed on its way")
 
 
@@ -157,24 +162,42 @@ class Line:
         if isinstance(message, bytes):  # a live picture: 8 letters for the phone, then the picture
             id = message[:8].decode().strip()
             if key := k.device(id):
-                await self.ws.send(message[:8] + shut(key, f"live|{id}", struct.pack(">d", time.time() * 1000) + message[8:]))
+                await self.ws.send(
+                    message[:8] + shut(key, f"live|{id}", struct.pack(">d", time.time() * 1000) + message[8:])
+                )
             return
         m = json.loads(message)
         match m["t"]:
             case "put":
                 name = k.hidden("doc", m["key"])
-                await self._send({"t": "put", "key": name, "box": seal(k.content[0], f"doc|{name}", {"key": m["key"], "value": m["value"]})})
+                await self._send(
+                    {
+                        "t": "put",
+                        "key": name,
+                        "box": seal(k.content[0], f"doc|{name}", {"key": m["key"], "value": m["value"]}),
+                    }
+                )
             case "only":
-                await self._send({"t": "only", "keys": [k.hidden("doc", x) for x in m["keys"]], "files": [k.hidden("file", x) for x in m["files"]]})
+                await self._send(
+                    {
+                        "t": "only",
+                        "keys": [k.hidden("doc", x) for x in m["keys"]],
+                        "files": [k.hidden("file", x) for x in m["files"]],
+                    }
+                )
             case "forget":
                 await self._send({"t": "forget", "file": k.hidden("file", m["file"])})
             case "notify":
                 box = {x: v for x, v in m.items() if x not in ("t", "urgent")}
-                await self._send({"t": "notify", "urgent": m.get("urgent") is True, "box": seal(k.content[0], "push", box)})
+                await self._send(
+                    {"t": "notify", "urgent": m.get("urgent") is True, "box": seal(k.content[0], "push", box)}
+                )
             case "code":
                 self.code, self.tries, self.until = m["code"], 0, time.time() + m["minutes"] * 60
                 self.private = ec.generate_private_key(ec.SECP256R1())
-                pub = self.private.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+                pub = self.private.public_key().public_bytes(
+                    serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint
+                )
                 await self._send({"t": "code", "pub": b64(pub), "minutes": m["minutes"]})
             case "remove":
                 await self._send(m)
@@ -191,7 +214,9 @@ class Line:
             case _:  # reply, voice, hands: for one phone
                 id = m.get("to")
                 if key := k.device(str(id)):
-                    await self._send({"t": "to", "to": id, "box": seal(key, f"to|{id}", {**m, "at": time.time() * 1000})})
+                    await self._send(
+                        {"t": "to", "to": id, "box": seal(key, f"to|{id}", {**m, "at": time.time() * 1000})}
+                    )
 
     def __aiter__(self):
         return self
@@ -212,7 +237,9 @@ class Line:
         match m.get("t"):
             case "hello" | "devices":
                 known = k.state["paired"]
-                m["devices"] = [{**d, "name": known[d["id"]]["name"]} for d in m.get("devices") or [] if d.get("id") in known]
+                m["devices"] = [
+                    {**d, "name": known[d["id"]]["name"]} for d in m.get("devices") or [] if d.get("id") in known
+                ]
                 return m
             case "pair":
                 return await self._pair(m)
@@ -244,7 +271,14 @@ class Line:
         k.state["paired"][id] = {"key": b64(key), "name": name}
         k.save()
         ring = k.ring(id, key)
-        await self._send({**answer, "ok": True, "keys": ring, "proof": b64(hmac.digest(proof, f"mac|{id}|{ring}".encode(), "sha256"))})
+        await self._send(
+            {
+                **answer,
+                "ok": True,
+                "keys": ring,
+                "proof": b64(hmac.digest(proof, f"mac|{id}|{ring}".encode(), "sha256")),
+            }
+        )
         return None
 
     def _up(self, m: dict) -> dict | None:
@@ -268,7 +302,11 @@ class Line:
                 return gone
             k.state["seen"] = [*k.state["seen"][-999:], mark]
             k.save()
-        return {**{x: v for x, v in d.items() if x != "at"}, "device": id, **({"seq": m["seq"]} if m.get("seq") is not None else {})}
+        return {
+            **{x: v for x, v in d.items() if x != "at"},
+            "device": id,
+            **({"seq": m["seq"]} if m.get("seq") is not None else {}),
+        }
 
 
 # ------------------------------------------------------------ the account
@@ -276,7 +314,11 @@ class Account:
     """This Mac's sign-in at Colleo's server, for the phone and for the included AI."""
 
     def __init__(self, folder: Path, url: str = "", transport=None):
-        self.path, self.url, self.transport = folder / "account.json", url or os.environ.get("COLLEO_SERVER") or URL, transport
+        self.path, self.url, self.transport = (
+            folder / "account.json",
+            url or os.environ.get("COLLEO_SERVER") or URL,
+            transport,
+        )
         try:
             self.state = json.loads(self.path.read_text())
         except (OSError, ValueError):
@@ -357,7 +399,7 @@ def fingerprint(path: str, body: bytes) -> str:
 
 
 async def genuine(account: Account) -> str:
-    """"" when every file of the phone app is one we published, "unknown" when
+    """ "" when every file of the phone app is one we published, "unknown" when
     that cannot be found out now, or the name of the file that differs."""
     try:
         async with account.http() as http:

@@ -94,7 +94,9 @@ class Office:
         return [d.who for d in self.desks.values()]
 
     def name(self, key) -> str:
-        return {"you": "the user", "colleo": "Colleo"}.get(key) or (self.desks[key].who.name if key in self.desks else "someone")
+        return {"you": "the user", "colleo": "Colleo"}.get(key) or (
+            self.desks[key].who.name if key in self.desks else "someone"
+        )
 
     def save(self):
         self.store.save_project(self.project)
@@ -103,9 +105,21 @@ class Office:
     # ------------------------------------------------------------ start and end
     def look(self, project: Project) -> None:
         """Show a project and talk about it; nobody starts to work."""
-        self.project, self.asks, self.loose, self.shown, self.patch, self.later, self.owed = project, {}, 0, None, "", [], set()
+        self.project, self.asks, self.loose, self.shown, self.patch, self.later, self.owed = (
+            project,
+            {},
+            0,
+            None,
+            "",
+            [],
+            set(),
+        )
         at_work = {s.who for s in project.steps if s.status != DONE}
-        self.desks = {c.id: Desk(c) for c in self.store.colleagues() if not project.members or c.id in project.members or c.id in at_work}
+        self.desks = {
+            c.id: Desk(c)
+            for c in self.store.colleagues()
+            if not project.members or c.id in project.members or c.id in at_work
+        }
 
     async def open(self, project: Project) -> None:
         """Take up a project, new or from before a restart."""
@@ -218,7 +232,9 @@ class Office:
                 break
             if not any(d.step for d in self.desks.values()):
                 p.state = "stopped"  # steps that wait for each other
-                self.say("colleo", "The remaining steps wait for each other, so I stopped. Please change the plan.", "error")
+                self.say(
+                    "colleo", "The remaining steps wait for each other, so I stopped. Please change the plan.", "error"
+                )
                 self.save()
                 return
             self.save()
@@ -233,7 +249,9 @@ class Office:
         p = self.project
         self.shown = await copies.changes(Path(p.folder), self.place("team"), f"colleo/team-{p.id}")
         with suppress(OSError, copies.CopyError):  # only for reading
-            self.patch = await copies.patch(Path(p.folder), self.shown.commit, self.place("team").with_name("changes.diff"))
+            self.patch = await copies.patch(
+                Path(p.folder), self.shown.commit, self.place("team").with_name("changes.diff")
+            )
 
     def add_work(self, who: str, text: str) -> None:
         """Something the user decided while the work goes on. Whoever is busy
@@ -297,7 +315,12 @@ class Office:
                     d.state, d.doing = STUCK, last.text[:140]
                     self.changed()
                     if last.limit or failures >= TRIES:
-                        ask = self.ask(d.who.id, f"{d.who.name} cannot go on: {last.text[:160]}", ["Try again", "Stop the project"], "question")
+                        ask = self.ask(
+                            d.who.id,
+                            f"{d.who.name} cannot go on: {last.text[:160]}",
+                            ["Try again", "Stop the project"],
+                            "question",
+                        )
                         d.waiting.add(ask.id)
                         message, failures = await self._next(d), 0
                         continue
@@ -317,7 +340,13 @@ class Office:
                     nudges += 1
                     message = "You ended your turn without saying how the step stands. Go on, or call step_done when it is finished and checked, or ask_user when you cannot go on."
                 else:
-                    ask = self.ask(d.who.id, f"{d.who.name} stopped without finishing “{step.title}”. How should it go on?", ["Go on", "Count it as finished"], "question", step=step.id)
+                    ask = self.ask(
+                        d.who.id,
+                        f"{d.who.name} stopped without finishing “{step.title}”. How should it go on?",
+                        ["Go on", "Count it as finished"],
+                        "question",
+                        step=step.id,
+                    )
                     d.waiting.add(ask.id)
                     d.state = STUCK
                     self.changed()
@@ -369,7 +398,9 @@ class Office:
             d.engine = None
         if d.engine is None:
             d.kind = kind
-            d.engine = self.make_engine(d.who, copy, tmp, self._system(d.who), self.project.sessions.get(self._seat_key(d), ""))
+            d.engine = self.make_engine(
+                d.who, copy, tmp, self._system(d.who), self.project.sessions.get(self._seat_key(d), "")
+            )
 
     @staticmethod
     def _seat_key(d: Desk) -> str:
@@ -475,7 +506,10 @@ class Office:
             async with d.floor:
                 pass
             try:
-                last = await self._turn(d, f"{text}\nAnswer briefly in one or two sentences; what you write is posted in the team chat. Reply with just “-” when no answer is needed.")
+                last = await self._turn(
+                    d,
+                    f"{text}\nAnswer briefly in one or two sentences; what you write is posted in the team chat. Reply with just “-” when no answer is needed.",
+                )
             except (EngineError, copies.CopyError, OSError) as exc:
                 last = Finished(False, str(exc))
             if last is not None and not d.interrupted:
@@ -505,7 +539,9 @@ class Office:
         if self.loose > CHAT_LIMIT:
             if not any(a.kind == "chat" for a in self.asks.values()):
                 self.ask(who, f"The team keeps discussing: {post.text[:160]} What do you decide?", [], "chat")
-            return "Posted. The discussion is long without a result, so the user decides now; go on with something else."
+            return (
+                "Posted. The discussion is long without a result, so the user decides now; go on with something else."
+            )
         for m in wanted:
             self.tell(m, f"{self.name(who)} wrote in the team chat: {post.text}")
         return "Posted. They will answer in the chat."
@@ -619,16 +655,35 @@ class Office:
                 return "The user does not allow you to take the screen. Find another way."
             if name == "use_app" or (kind == "screen" and d.who.screen == "allow"):
                 # Every risky line in an app still asks by itself, as in any task.
-                ask = Ask(uuid.uuid4().hex[:12], who, text, [], kind, {"what": text, "tool": name, "app": str(a.get("app") or "")[:80]})
+                ask = Ask(
+                    uuid.uuid4().hex[:12],
+                    who,
+                    text,
+                    [],
+                    kind,
+                    {"what": text, "tool": name, "app": str(a.get("app") or "")[:80]},
+                )
                 d.waiting.add(ask.id)
                 self._spawn(self._outside(d, ask))
                 return "Started. The result arrives as a message; go on with other work or end your turn."
             if kind == "screen":
-                ask = self.ask(who, f"{d.who.name} wants to use your screen: {why or text}",
-                               ["Allow this time", f"Always allow {d.who.name}", LATER, "No, find another way"], kind, what=text, tool=name)
+                ask = self.ask(
+                    who,
+                    f"{d.who.name} wants to use your screen: {why or text}",
+                    ["Allow this time", f"Always allow {d.who.name}", LATER, "No, find another way"],
+                    kind,
+                    what=text,
+                    tool=name,
+                )
             else:
-                ask = self.ask(who, f"{d.who.name} wants to run outside the copy: {text}" + (f" ({why})" if why else ""),
-                               ["Allow once", "No, find another way"], kind, what=text, tool=name)
+                ask = self.ask(
+                    who,
+                    f"{d.who.name} wants to run outside the copy: {text}" + (f" ({why})" if why else ""),
+                    ["Allow once", "No, find another way"],
+                    kind,
+                    what=text,
+                    tool=name,
+                )
             return self._wait(d, ask)
         return "There is no such tool."
 
@@ -672,7 +727,10 @@ class Office:
             if d.turn.locked() and d.engine is not None and not d.interrupted:
                 d.interrupted = True
                 await self._interrupt(d)
-            last = await self._turn(d, f"{text}\nAnswer aloud: one to three short spoken sentences, no lists, no code, no tools unless you must look something up.")
+            last = await self._turn(
+                d,
+                f"{text}\nAnswer aloud: one to three short spoken sentences, no lists, no code, no tools unless you must look something up.",
+            )
             if last is None:
                 raise EngineError("the user paused the work")
             if d.step is None and d.state == BUSY:
@@ -685,7 +743,11 @@ class Office:
         p = self.project
         if p is None or p.state != "ready" or self.shown is None:
             raise TeamError("there is nothing finished to merge")
-        commit = await copies.merge(Path(p.folder), self.shown.commit, f"{p.title}\n\nBy {', '.join(self.name(w) for w in dict.fromkeys(s.who for s in p.steps))}, with Colleo")
+        commit = await copies.merge(
+            Path(p.folder),
+            self.shown.commit,
+            f"{p.title}\n\nBy {', '.join(self.name(w) for w in dict.fromkeys(s.who for s in p.steps))}, with Colleo",
+        )
         p.state = "merged"
         self.say("colleo", f"Merged into {Path(p.folder).name}.", "done")
         self.save()
@@ -699,12 +761,40 @@ class Office:
         if p is None:
             return None
         return {
-            "project_id": p.id, "title": p.title, "summary": p.summary, "folder": Path(p.folder).name, "state": p.state,
-            "progress": round(p.progress(), 3), "at": time.time(),
-            "colleagues": [{"id": d.who.id, "state": d.state, "doing": d.doing, "step": d.step.id if d.step else None} for d in self.desks.values()],
-            "steps": [{"id": s.id, "title": s.title, "who": s.who, "status": s.status, "note": s.note,
-                       "details": [{"text": t, "done": i < s.ticked} for i, t in enumerate(s.details)]} for s in p.steps],
+            "project_id": p.id,
+            "title": p.title,
+            "summary": p.summary,
+            "folder": Path(p.folder).name,
+            "state": p.state,
+            "progress": round(p.progress(), 3),
+            "at": time.time(),
+            "colleagues": [
+                {"id": d.who.id, "state": d.state, "doing": d.doing, "step": d.step.id if d.step else None}
+                for d in self.desks.values()
+            ],
+            "steps": [
+                {
+                    "id": s.id,
+                    "title": s.title,
+                    "who": s.who,
+                    "status": s.status,
+                    "note": s.note,
+                    "details": [{"text": t, "done": i < s.ticked} for i, t in enumerate(s.details)],
+                }
+                for s in p.steps
+            ],
             "problems": p.problems[-20:],
-            "asks": [{"id": a.id, "who": a.who, "prompt": a.prompt, "options": a.options, "kind": a.kind} for a in self.asks.values()],
-            "changes": None if self.shown is None else {"files": self.shown.files, "added": self.shown.added, "removed": self.shown.removed, "names": list(self.shown.names[:50]), **({"patch": self.patch} if self.patch else {})},
+            "asks": [
+                {"id": a.id, "who": a.who, "prompt": a.prompt, "options": a.options, "kind": a.kind}
+                for a in self.asks.values()
+            ],
+            "changes": None
+            if self.shown is None
+            else {
+                "files": self.shown.files,
+                "added": self.shown.added,
+                "removed": self.shown.removed,
+                "names": list(self.shown.names[:50]),
+                **({"patch": self.patch} if self.patch else {}),
+            },
         }

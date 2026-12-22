@@ -628,13 +628,10 @@ def load_config(
         raise ConfigError("runs_dir cannot be blank (check --runs-dir, COLLEO_RUNS_DIR or the config file)")
     # A zero-length deque silently drops every frame. A turn needs at least one.
     if not 1 <= cfg.ring_size <= sys.maxsize:
-        raise ConfigError(
-            f"ring_size must be between 1 and {sys.maxsize} (check COLLEO_RING_SIZE or the config file)"
-        )
+        raise ConfigError(f"ring_size must be between 1 and {sys.maxsize} (check COLLEO_RING_SIZE or the config file)")
     if cfg.max_turns < 0:
         raise ConfigError(
-            "max_turns must be 0 (the mode's default) or more "
-            "(check --max-turns, COLLEO_MAX_TURNS or the config file)"
+            "max_turns must be 0 (the mode's default) or more (check --max-turns, COLLEO_MAX_TURNS or the config file)"
         )
     if not 0 <= cfg.max_seconds < float("inf"):
         raise ConfigError("max_seconds must be 0 (no limit) or more (check COLLEO_MAX_SECONDS or the config file)")

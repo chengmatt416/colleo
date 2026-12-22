@@ -160,7 +160,11 @@ class WorkPlan:
         if not title:
             return None
         raw = value.get("details")
-        details = [line(d.get("text") if isinstance(d, dict) else d, DETAIL_CHARS) for d in raw] if isinstance(raw, list) else []
+        details = (
+            [line(d.get("text") if isinstance(d, dict) else d, DETAIL_CHARS) for d in raw]
+            if isinstance(raw, list)
+            else []
+        )
         self._ids += 1
         key = f"s{self._ids}"
         return Step(
@@ -207,7 +211,9 @@ class WorkPlan:
             if key in known:
                 if key in waiting and key not in removed and waiting[key] not in order:
                     kept = waiting[key]
-                    if isinstance(item, dict) and (fresh := self.step({**item, "title": item.get("title") or kept.title})):
+                    if isinstance(item, dict) and (
+                        fresh := self.step({**item, "title": item.get("title") or kept.title})
+                    ):
                         kept.title = fresh.title
                         kept.details = fresh.details or kept.details
                         kept.done_when = fresh.done_when or kept.done_when
@@ -334,7 +340,7 @@ ASK = (
     _ROLE + "\nBefore planning, find what is missing. Ask only what changes the plan and cannot be seen on screen "
     "or safely assumed: scope, sources, format, where the result goes, what must not be touched. At most "
     f"{MAX_QUESTIONS} questions, most important first, none when the request is clear. Each has 2-3 concrete "
-    'options of at most 60 characters, the best guess first; the user can always answer in their own words.\n'
+    "options of at most 60 characters, the best guess first; the user can always answer in their own words.\n"
     '{"simple": true} when this is a quick chore of a few actions that needs no plan. Otherwise\n'
     '{"simple": false, "questions": [{"question": "short question", "options": ["A", "B"]}]}'
 )

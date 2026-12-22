@@ -395,7 +395,9 @@ def test_sdk_tools():
             assert (await c.call_tool("colleo_set_mode", {"mode": "drive"})).isError
             q = dict(name="ok", kind="predicate", instructions="Ready?")
             assert "probability" in (await c.call_tool("colleo_decide", {"questions": [q]})).content[0].text
-            assert "would ask user" in (await c.call_tool("colleo_act", {"lines": ['type "sudo test"']})).content[0].text
+            assert (
+                "would ask user" in (await c.call_tool("colleo_act", {"lines": ['type "sudo test"']})).content[0].text
+            )
             assert (await c.call_tool("colleo_act", {"lines": ["click 500 500"]})).isError
             result = await c.call_tool("colleo_run_task", {"text": "hello"})
             key = json.loads(result.content[0].text)["task_id"]

@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import shutil
-import tempfile
 import time
 from pathlib import Path
 
@@ -19,7 +17,6 @@ from colleo.policy_store import (
     ConfigValidationError,
     FileKeyring,
     PolicyTamperError,
-    RuntimeConfig,
     SecurityPolicyStore,
     load_runtime_config,
 )
@@ -162,12 +159,18 @@ def test_t4_and_t5_lockdown_abort_and_security_dialog_auto_abort(tmp_path: Path)
     b4 = _MockLockdownBridge()
     lm4 = LockdownManager(arbiter, cfg, policy, b4)
     s4 = arbiter.acquire_surface(
-        owner_kind="boss_pip", owner_id="b", priority=Priority.BOSS_PIP,
-        app_bundle_id="com.figma.Desktop", process_identity=_pid(30), window_id=1,
+        owner_kind="boss_pip",
+        owner_id="b",
+        priority=Priority.BOSS_PIP,
+        app_bundle_id="com.figma.Desktop",
+        process_identity=_pid(30),
+        window_id=1,
     )["surface_id"]
     out4 = asyncio.run(
         lm4.request_lockdown(
-            s4, action_class="canvas_drag", reason="Drag",
+            s4,
+            action_class="canvas_drag",
+            reason="Drag",
             request_consent=lambda *_: True,
             is_abort_pressed=lambda: True,
         )
@@ -182,12 +185,18 @@ def test_t4_and_t5_lockdown_abort_and_security_dialog_auto_abort(tmp_path: Path)
     b5 = _MockLockdownBridge(front_during="com.apple.SecurityAgent", secure_input=True)
     lm5 = LockdownManager(arbiter, cfg, policy, b5)
     s5 = arbiter.acquire_surface(
-        owner_kind="boss_pip", owner_id="b2", priority=Priority.BOSS_PIP,
-        app_bundle_id="com.apple.Notes", process_identity=_pid(31), window_id=2,
+        owner_kind="boss_pip",
+        owner_id="b2",
+        priority=Priority.BOSS_PIP,
+        app_bundle_id="com.apple.Notes",
+        process_identity=_pid(31),
+        window_id=2,
     )["surface_id"]
     out5 = asyncio.run(
         lm5.request_lockdown(
-            s5, action_class="canvas_drag", reason="Drag",
+            s5,
+            action_class="canvas_drag",
+            reason="Drag",
             request_consent=lambda *_: True,
         )
     )
@@ -201,7 +210,12 @@ def test_t6_restricted_plan_rejection(tmp_path: Path):
     cfg, policy, arbiter, engine = _make_env(tmp_path)
     bad_plans = [
         {"kind": "click_burst", "targets": [{"open_url": "https://evil.example"}]},
-        {"kind": "repeat_loop", "step_action": {"primitive": "submit_form"}, "max_iterations": 2, "progress_assertion": {}},
+        {
+            "kind": "repeat_loop",
+            "step_action": {"primitive": "submit_form"},
+            "max_iterations": 2,
+            "progress_assertion": {},
+        },
         {"kind": "click_burst", "targets": [{"fill_secret": "sec_123"}]},
     ]
     for plan in bad_plans:
@@ -215,8 +229,12 @@ def test_t7_plan_drift_and_no_progress_guard(tmp_path: Path):
     cfg, policy, arbiter, engine = _make_env(tmp_path, max_no_progress=2)
     p = _pid(40)
     sid = arbiter.acquire_surface(
-        owner_kind="low_level_mcp", owner_id="c1", priority=Priority.LOW_LEVEL_MCP,
-        app_bundle_id="com.figma.Desktop", process_identity=p, window_id=4,
+        owner_kind="low_level_mcp",
+        owner_id="c1",
+        priority=Priority.LOW_LEVEL_MCP,
+        app_bundle_id="com.figma.Desktop",
+        process_identity=p,
+        window_id=4,
     )["surface_id"]
 
     # Drift test

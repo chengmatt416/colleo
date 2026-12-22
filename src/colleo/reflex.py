@@ -232,7 +232,9 @@ def summary(a: dict[str, Any]) -> str:
     """For the confirmation: what it may do by itself, in a few words."""
     does = []
     for r in a["rules"]:
-        what = {"press": "press", "hold": "hold", "click": "click", "click_it": "click", "steer": "steer with"}.get(r["do"])
+        what = {"press": "press", "hold": "hold", "click": "click", "click_it": "click", "steer": "steer with"}.get(
+            r["do"]
+        )
         if what:
             words = f"{what} {r['key']}" if "key" in r else ("steer with the arrows" if r["do"] == "steer" else "click")
             if words not in does:
