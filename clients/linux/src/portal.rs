@@ -72,6 +72,28 @@ impl Stream {
         };
         (w > 0.0 && h > 0.0).then_some([x as f64, y as f64, w, h])
     }
+
+    /// This stream as large as `frame`, the shown part of a `canvas`: the
+    /// portal's size is that of the whole buffer.
+    pub fn cropped(&self, frame: [u32; 2], canvas: [u32; 2]) -> Stream {
+        let part = |i: usize, all: i32| (f64::from(all) * f64::from(frame[i]) / f64::from(canvas[i].max(1))).round();
+        Stream {
+            size: self.size.map(|[w, h]| [part(0, w) as i32, part(1, h) as i32]),
+            ..self.clone()
+        }
+    }
+}
+
+/// The part of a `canvas`-sized buffer that shows something. GNOME streams a
+/// window in a buffer as large as its monitor, since a stream cannot change
+/// its size and a window can, and says in the buffer's crop which part is the
+/// window. An empty crop or one outside the buffer means all of it.
+pub fn crop([x, y]: [i32; 2], [w, h]: [u32; 2], canvas: [u32; 2]) -> [u32; 4] {
+    let (x, y) = (x.max(0) as u32, y.max(0) as u32);
+    if w == 0 || h == 0 || x >= canvas[0] || y >= canvas[1] {
+        return [0, 0, canvas[0], canvas[1]];
+    }
+    [x, y, w.min(canvas[0] - x), h.min(canvas[1] - y)]
 }
 
 /// The window list a Wayland session can offer: in Private mode the one
@@ -257,6 +279,25 @@ mod tests {
         // Keep logical dimensions on a scaled display.
         stream.size = Some([800, 600]);
         assert_eq!(stream.bounds(frame), Some([-800.0, 10.0, 800.0, 600.0]));
+    }
+
+    #[test]
+    fn a_window_streamed_in_a_buffer_as_large_as_the_monitor_has_its_own_size() {
+        let canvas = [3200, 2000];
+        assert_eq!(crop([0, 0], [1120, 1000], canvas), [0, 0, 1120, 1000]);
+        assert_eq!(crop([3000, 1900], [1120, 1000], canvas), [3000, 1900, 200, 100]);
+        for nothing in [crop([0, 0], [0, 0], canvas), crop([3200, 0], [10, 10], canvas)] {
+            assert_eq!(nothing, [0, 0, 3200, 2000]);
+        }
+        let stream = Stream {
+            size: Some([1600, 1000]), // a display with scale 2
+            source_type: Some(SOURCE_WINDOW),
+            ..Stream::default()
+        };
+        let shown = stream.cropped([1120, 1000], canvas);
+        assert_eq!(shown.bounds(Some([1120, 1000])), Some([0.0, 0.0, 560.0, 500.0]));
+        assert_eq!(stream.cropped(canvas, canvas), stream);
+        assert_eq!(Stream::default().cropped([1120, 1000], canvas), Stream::default());
     }
 
     #[test]

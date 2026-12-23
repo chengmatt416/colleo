@@ -285,3 +285,30 @@ def test_a_project_without_a_commit_gets_one_by_itself(place, history):
         assert (shop / ".env").exists()
 
     asyncio.run(go())
+
+
+def test_a_computer_where_git_knows_nobody_can_start_and_merge(place, monkeypatch):
+    # Linux git refuses to commit then; the Mac's makes up a name.
+    monkeypatch.setenv("HOME", str(place / "home"))
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(place / "home/.config"))
+    for name in ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "EMAIL"):
+        monkeypatch.delenv(name, raising=False)
+    project, copy = place / "new", place / "copy/site"
+    project.mkdir()
+    (project / "a.txt").write_text("one\n")
+
+    async def go():
+        root = await copies.begin(project)
+        await copies.git(root, "config", "user.useConfigOnly", "true")  # whatever the host's name is
+        assert await copies.git(root, "ls-files") == "a.txt"
+        await copies.make_copy(root, copy, "colleo/mia-p1")
+        (copy / "b.txt").write_text("b\n")
+        await copies.git(copy, "add", "-A")
+        await copies.git(copy, "commit", "-qm", "work")
+        found = await copies.changes(root, copy, "colleo/mia-p1")
+        await copies.merge(root, found.commit, "Merge Mia's work")
+        assert (project / "b.txt").exists()
+        assert await copies.git(root, "log", "-1", "--format=%an") == "Colleo"
+
+    asyncio.run(go())

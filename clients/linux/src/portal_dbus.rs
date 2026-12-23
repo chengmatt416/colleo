@@ -346,6 +346,8 @@ impl Drop for PortalSession {
 pub struct RawFrame {
     pub width: u32,
     pub height: u32,
+    /// The size of the buffer it was cut from (`portal::crop`).
+    pub canvas: [u32; 2],
     pub stride: usize,
     pub format: PixelFormat,
     pub data: Vec<u8>,
@@ -353,6 +355,8 @@ pub struct RawFrame {
 
 pub trait FrameSource {
     fn latest(&self) -> Option<RawFrame>;
+    /// Its size and its canvas's, without a copy of the picture.
+    fn size(&self) -> Option<([u32; 2], [u32; 2])>;
 }
 
 /// Capture over a portal stream.
@@ -382,11 +386,21 @@ impl PortalCapture {
     }
 
     fn frame_size(&self) -> Option<[u32; 2]> {
-        self.frames.latest().map(|f| [f.width, f.height])
+        self.frames.size().map(|(frame, _)| frame)
     }
 
     fn bounds(&self) -> Option<[f64; 4]> {
-        let b = self.session.stream.bounds(self.frame_size())?;
+        self.bounds_of(self.frames.size())
+    }
+
+    /// The stream as large as what it shows now.
+    fn shown(&self, size: Option<([u32; 2], [u32; 2])>) -> Stream {
+        let stream = &self.session.stream;
+        size.map_or_else(|| stream.clone(), |(frame, canvas)| stream.cropped(frame, canvas))
+    }
+
+    fn bounds_of(&self, size: Option<([u32; 2], [u32; 2])>) -> Option<[f64; 4]> {
+        let b = self.shown(size).bounds(size.map(|(frame, _)| frame))?;
         // A window stream is its own display: origin at 0,0.
         Some(if self.target.is_some() {
             [0.0, 0.0, b[2], b[3]]
@@ -398,7 +412,8 @@ impl PortalCapture {
     /// The part of the newest picture that `plan` names.
     fn part(&self, plan: &CapturePlan) -> Result<Canvas, String> {
         let f = self.frames.latest().ok_or("no frame from the compositor yet")?;
-        let bounds = self.bounds().ok_or("unknown stream size")?;
+        let size = ([f.width, f.height], f.canvas);
+        let bounds = self.bounds_of(Some(size)).ok_or("unknown stream size")?;
         // The plan's region in buffer pixels (HiDPI buffers are larger than points).
         let region = [
             plan.region[0] - bounds[0],
@@ -437,7 +452,7 @@ impl Capture for PortalCapture {
 
     fn windows(&self) -> Vec<WindowInfo> {
         match self.target {
-            Some(t) => portal::private_window(&self.session.stream, t, self.frame_size()),
+            Some(t) => portal::private_window(&self.shown(self.frames.size()), t, self.frame_size()),
             None => Vec::new(),
         }
     }
