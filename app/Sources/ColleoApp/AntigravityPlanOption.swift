@@ -217,33 +217,10 @@ extension AppState {
 /// The one place an Antigravity plan can become the main model.
 struct RiskyAgyRow: View {
     @ObservedObject var state: AppState
-    @Environment(\.onboardingStatic) private var isStatic
 
     var body: some View {
-        SettingsCard {
-            HStack(alignment: .top, spacing: 12) {
-                VStack(alignment: .leading, spacing: 5) {
-                    HStack(spacing: 8) {
-                        Text("Use AGY as the main model").font(.system(size: 13, weight: .semibold)).foregroundStyle(OB.ink)
-                        Text("SUPER RISKY")
-                            .font(.system(size: 10, weight: .heavy)).foregroundStyle(.white)
-                            .padding(.horizontal, 7).padding(.vertical, 3)
-                            .background(Capsule().fill(Color(red: 0.80, green: 0.10, blue: 0.12)))
-                    }
-                    Text(AntigravityPlan.warning)
-                        .font(.caption).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
-                if isStatic {
-                    OBStatusTag(on: AntigravityPlan.planner, onText: "On")
-                } else {
-                    Toggle("Use AGY as the main model, super risky", isOn: Binding(get: { AntigravityPlan.planner }, set: { state.setAgyAsMainModel($0) }))
-                        .labelsHidden().toggleStyle(.switch)
-                        .accessibilityHint(AntigravityPlan.warning)
-                }
-            }
-            .padding(14)
-        }
+        RiskRow(title: "Use AGY as the main model", tag: "SUPER RISKY", warning: AntigravityPlan.warning,
+                isOn: Binding(get: { AntigravityPlan.planner }, set: { state.setAgyAsMainModel($0) }))
     }
 }
 

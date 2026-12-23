@@ -142,6 +142,7 @@ public enum BrainLaunch {
         env["COLLEO_APP_KEYS"] = given.keys.sorted().joined(separator: ",")
         env["COLLEO_EXIT_WITH_APP"] = "1"
         env["PYTHONUNBUFFERED"] = "1"
+        env.merge(ChoreOrder.environment) { _, new in new }
         env[AntigravityPlan.plannerEnv] = AntigravityPlan.planner ? "1" : nil
         return env
     }

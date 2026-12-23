@@ -26,7 +26,7 @@ export async function refresh(env, account) {
 
 export async function checkout(env, account, plan) {
   const product = { server: env.POLAR_SERVER, ai: env.POLAR_AI, both: env.POLAR_BOTH }[plan];
-  if (!product || (plan !== "server" && !env.OPENROUTER_KEY)) throw new Error("no such plan");
+  if (!product || (plan !== "server" && !(env.OPENROUTER_KEY && env.AI_OPEN === "yes"))) throw new Error("no such plan");
   const r = await call(env, "/v1/checkouts/", { method: "POST", body: JSON.stringify({ products: [product], external_customer_id: account.id, customer_email: account.email, success_url: `${env.APP_URL}/account?paid=1` }) });
   if (!r.ok) throw new Error(`Polar answered ${r.status}`);
   return (await r.json()).url;

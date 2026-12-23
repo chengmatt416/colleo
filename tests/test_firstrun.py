@@ -72,8 +72,8 @@ def test_doctor_explains_missing_permissions_and_keys(monkeypatch):
     assert "Microphone is blocked for Terminal" in text
     assert "No model is reachable" in text and "fake:demo" in text
     assert not any("MISSING" in f for f in fixes)
-    assert "offline 'local' checker" in doctor_notes(Config())[0]
-    assert "set OPENAI_API_KEY" in doctor_notes(Config())[0]
+    hosted = doctor_notes(Config(decider="openai:gpt-6-luna"))[0]
+    assert "offline 'local' checker" in hosted and "set OPENAI_API_KEY" in hosted
     # A Gemini Decision checker names the key it reads.
     note = doctor_notes(Config(decider="gemini-decision"))[0]
     assert "gemini-decision has no key" in note and "set GEMINI_API_KEY" in note and "OPENAI" not in note

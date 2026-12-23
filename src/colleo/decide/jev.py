@@ -13,7 +13,7 @@ from uuid import uuid4
 
 import httpx
 
-from .structured import answers, levels, validate
+from .structured import answers, levels, number, validate
 
 
 def systemone_questions(questions):
@@ -56,6 +56,37 @@ class JevDecider:
         self.openrouter = openrouter
         self.name = f"openrouter:{model}" if openrouter else f"typesafe:{model}"
 
+    async def locate(self, what, frame):
+        """Where `what` is in the picture: {left, top, right, bottom, confidence}
+        in fractions of the frame, or None. Only through OpenRouter."""
+        if not self.openrouter:
+            return None
+        image = "data:image/jpeg;base64," + base64.b64encode(frame.jpeg).decode("ascii")
+        d = await self._send(
+            {
+                "model": self.model,
+                "state": ["One app's window.", {"type": "image_url", "image_url": {"url": image}}],
+                "questions": {"target": {"type": "box", "instructions": f"Locate what to press for: {what!r}."}},
+            }
+        )
+        a = (d.get("answers") or {}).get("target") if isinstance(d, dict) else None
+        box = a.get("box") if isinstance(a, dict) else None
+        try:
+            out = {k: number(box[k]) for k in ("left", "top", "right", "bottom")}
+            out["confidence"] = number(a.get("confidence") or 0)
+        except (TypeError, KeyError, ValueError):
+            return None
+        return out if out["left"] < out["right"] and out["top"] < out["bottom"] else None
+
+    async def _send(self, body):
+        """One question to OpenRouter's Decisions API, never kept by the host."""
+        key = self.api_key or os.environ["OPENROUTER_API_KEY"]
+        body = {**body, "provider": {"zdr": True, "data_collection": "deny"}}
+        async with httpx.AsyncClient(timeout=30) as client:
+            r = await client.post(f"{self.base_url}/decisions", json=body, headers={"Authorization": f"Bearer {key}"})
+            r.raise_for_status()
+            return r.json()
+
     async def decide(self, questions, *, text="", images=(), state=None):
         if not questions:
             return []
@@ -64,10 +95,8 @@ class JevDecider:
         start = perf_counter()
         evidence = {"text": text, "context": state or {}}
         body = {"model": self.model, "state": evidence, "questions": systemone_questions(questions)}
-        path = "systemone"
         if self.openrouter:
             # OpenRouter takes inline image parts in a `state` array.
-            path = "decisions"
             body["state"] = [json.dumps(evidence)] + [
                 {
                     "type": "image_url",
@@ -86,12 +115,14 @@ class JevDecider:
             }
             evidence["frames"] = list(assets)
             body["assets"] = assets
+        if self.openrouter:
+            return systemone_answers(questions, await self._send(body), self.name, start)
         headers = {"Authorization": f"Bearer {key}"}
-        if images and not self.openrouter:
+        if images:
             headers["TypeSafe-Danger-Zone-Images"] = "true"
         async with httpx.AsyncClient(timeout=30) as client:
             response = await client.post(
-                f"{self.base_url}/{path}",
+                f"{self.base_url}/systemone",
                 json=body,
                 headers=headers,
             )
@@ -99,7 +130,15 @@ class JevDecider:
             return systemone_answers(questions, response.json(), self.name, start)
 
 
+TAP_MODEL = "typesafe/jev-1.16"  # on OpenRouter's list of hosts that keep nothing (checked 2026-12-23)
+
+
 def create(model, config):
+    if model == "colleo":
+        # The one that comes with a Colleo plan: same questions, this Mac's sign-in as the key.
+        return JevDecider(
+            TAP_MODEL, api_key=config.api_key("colleo"), base_url=config.base_url("colleo"), openrouter=True
+        )
     if model and model.startswith("openrouter:"):
         # jev:openrouter:typesafe/jev-1.14 -> OpenRouter Decisions API
         return JevDecider(

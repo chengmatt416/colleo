@@ -457,6 +457,8 @@ struct SettingsView: View {
                 }
             }
 
+            SettingsSection("Who does chores") { ChoreOrderCard(state: state) }
+
             if !onPlan { apiKey }
 
             if AntigravityPlan.planner, state.antigravitySignIn.usable || state.provider == AntigravityPlan.providerName {
@@ -538,6 +540,8 @@ struct SettingsView: View {
                     }
                 }
                 if onPlan { apiKey }
+                RiskRow(title: "Let Claude Code do chores", tag: "RISKY", warning: ChoreOrder.claudeWarning,
+                        isOn: Binding(get: { state.claudeChores }, set: { state.setClaudeChores($0) }))
                 RiskyAgyRow(state: state)
             }
         }
@@ -860,7 +864,7 @@ struct SettingsMore<Content: View>: View {
     }
 }
 
-private struct SettingsRow<Control: View>: View {
+struct SettingsRow<Control: View>: View {
     let title: String
     @ViewBuilder var control: () -> Control
 

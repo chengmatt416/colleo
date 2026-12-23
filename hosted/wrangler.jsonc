@@ -3,7 +3,8 @@
   // and its phones, and the included AI. Secrets are set with
   // `wrangler secret put`: SEAL_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
   // POLAR_TOKEN, POLAR_WEBHOOK_SECRET, OPENROUTER_KEY. Until they are there,
-  // sign-in, payment and AI answer that they open soon.
+  // sign-in, payment and AI answer that they open soon. AI_OPEN "yes" puts the
+  // AI plans on sale: only after the model passes Colleo's safety tests.
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
   "name": "colleo",
   "main": "src/index.js",
@@ -19,7 +20,7 @@
     { "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.txt"], "fallthrough": true },
     { "type": "Data", "globs": ["**/*.png"], "fallthrough": true }
   ],
-  "vars": { "APP_URL": "https://colleo.ideastone.tech", "POLAR_API": "https://api.polar.sh", "POLAR_SERVER": "", "POLAR_AI": "", "POLAR_BOTH": "" },
+  "vars": { "APP_URL": "https://colleo.ideastone.tech", "POLAR_API": "https://api.polar.sh", "POLAR_SERVER": "", "POLAR_AI": "", "POLAR_BOTH": "", "AI_OPEN": "no" },
   "d1_databases": [{ "binding": "DB", "database_name": "colleo", "database_id": "84f149f0-3599-43df-8c2d-0c9240e6b88e" }],
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }, { "name": "PURSE", "class_name": "Purse" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Purse"] }],

@@ -27,7 +27,7 @@ from colleo import server as server_mod
 from colleo.config import Config
 from colleo.server.dispatch import MissingKey
 
-HOSTED_DECIDER = Config().decider
+HOSTED_DECIDER = "openai:gpt-6-luna"  # only when someone writes it in: the default stays on this computer
 HOSTED_STT = Config().stt
 PLANNER = "anthropic:claude-sonnet-5"
 
@@ -60,18 +60,15 @@ def serve_config(env, *argv):
 
 def test_the_premise_a_key_in_the_shell_picks_openai(env):
     cfg = serve_config(env)
-    assert (cfg.decider, cfg.stt) == (HOSTED_DECIDER, HOSTED_STT)
-    assert HOSTED_DECIDER.startswith("openai:") and HOSTED_STT.startswith("openai:")
+    assert (cfg.decider, cfg.stt) == ("local", HOSTED_STT)
+    assert HOSTED_STT.startswith("openai:")
 
 
 def test_only_named_hosted_keeps_unnamed_jobs_on_this_computer(env, capsys):
     cfg = serve_config(env, "--only-named-hosted")
     assert (cfg.provider, cfg.decider, cfg.stt) == (PLANNER, "local", "off")
     out = capsys.readouterr().out
-    assert (
-        f"note: this brain sends data only to hosted services you named, so the safety check uses the offline 'local' checker instead of {HOSTED_DECIDER}"
-        in out
-    )
+    assert "the safety check uses" not in out  # it was on this computer already
     assert f"push to talk does not send your voice to {HOSTED_STT}" in out
     assert "Settings > Voice" not in out  # the Windows client has no Settings window
 

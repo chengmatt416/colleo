@@ -7,6 +7,7 @@ import { DAY, problem } from "./tools.js";
 export const MODEL = "z-ai/glm-5.3-flash";
 const PRICE = { in: 0.15, out: 0.5 };           // Z.ai's official dollars per million tokens; hosts above it are never used
 const BUDGET = 7_500_000;                       // millionths of a dollar for each payment
+const TAP = { model: "typesafe/jev-1.16", price: 0.05 };  // finds what to tap; double its price today, and only hosts under it are used
 const PARTS = 4;                                // it opens in weekly parts, which limits the loss when a payment is taken back
 const OUT_MAX = 16_000, IMAGES = 6, IMAGE_TOKENS = 12_000, BODY = 12_000_000, AT_ONCE = 4, STALE = 20 * 60_000;
 
@@ -57,6 +58,8 @@ export function prepare(d) {
   if (images > IMAGES) throw new Error("There are too many pictures in one request.");
   const out = Math.min(OUT_MAX, Math.max(1, Number(d.max_tokens || d.max_completion_tokens) || 4096));
   const body = {
+    // Little thinking unless asked for more, and one host for each task, which reuses the start of the prompt.
+    reasoning: { effort: "low", exclude: true }, ...(/^[0-9a-f]{32}$/.test(d.session_id) ? { session_id: d.session_id } : {}),
     model: MODEL, messages, max_tokens: out, stream: d.stream === true,
     ...Object.fromEntries(["temperature", "top_p", "tools", "tool_choice", "parallel_tool_calls", "response_format", "reasoning", "stop", "seed"].filter((k) => d[k] !== undefined).map((k) => [k, d[k]])),
     provider: { zdr: true, data_collection: "deny", sort: "price", max_price: { prompt: PRICE.in, completion: PRICE.out } },
@@ -66,19 +69,35 @@ export function prepare(d) {
   return { body, most: (new TextEncoder().encode(words).length + 2000 + images * IMAGE_TOKENS) * PRICE.in + out * PRICE.out };
 }
 
+/** A question about what to tap: one at a time, about a list or one picture. Throws a sentence. */
+export function tap(d) {
+  const q = d?.questions?.target, kind = q?.type;
+  if (!Array.isArray(d?.state) || Object.keys(d.questions || {}).length !== 1 || !["choice", "box"].includes(kind)) throw new Error("Only questions about what to tap are answered here.");
+  let images = 0;
+  const state = d.state.slice(0, 4).map((p) => {
+    if (typeof p === "string") return p;
+    if (p?.type === "image_url" && /^data:image\/(jpeg|png|webp);base64,/.test(p.image_url?.url) && ++images === 1) return { type: "image_url", image_url: { url: p.image_url.url } };
+    throw new Error("Only text and one picture can be sent.");
+  });
+  const criteria = kind === "choice" ? Object.fromEntries(Object.entries(q.criteria || {}).slice(0, 100).map(([k, v]) => [k, String(v)])) : undefined;
+  const body = { model: TAP.model, state, questions: { target: { type: kind, instructions: String(q.instructions), criteria } }, provider: { zdr: true, data_collection: "deny", max_price: { prompt: TAP.price, completion: TAP.price } } };
+  const words = JSON.stringify({ ...body, state: state.filter((p) => typeof p === "string") });
+  return { body, most: (new TextEncoder().encode(words).length + 4000 + images * IMAGE_TOKENS) * TAP.price };
+}
+
 const failed = (status, message, code) => Response.json({ error: { message, code } }, { status, headers: { "Cache-Control": "no-store" } });
 
-export async function chat(request, env, ctx, account) {
+export async function chat(request, env, ctx, account, read = prepare, path = "chat/completions") {
   if (!env.OPENROUTER_KEY) return failed(503, "The included AI opens soon.", "not_open");
   if (Number(request.headers.get("Content-Length")) > BODY) return failed(413, "The request is too large.", "too_large");
   let ready;
-  try { ready = prepare(JSON.parse(await request.text())); } catch (e) { return failed(400, e instanceof SyntaxError ? "That is not a request." : e.message, "bad_request"); }
+  try { ready = read(JSON.parse(await request.text())); } catch (e) { return failed(400, e instanceof SyntaxError ? "That is not a request." : e.message, "bad_request"); }
   const purse = env.PURSE.getByName(account.id), held = await purse.hold(account.ai_sub, account.ai_from, account.ai_until, ready.most);
   if (held.error === "busy") return failed(429, "Too many requests at once. Try again in a moment.", "busy");
   if (held.error) return failed(402, held.next ? `The included AI for this week is used up. More comes on ${new Date(held.next).toISOString().slice(0, 10)}. Until then you can use your ChatGPT plan or your own key.` : "The included AI for this month is used up. Until your plan renews you can use your ChatGPT plan or your own key.", "used_up");
   let r;
   try {
-    r = await fetch(env.OPENROUTER || "https://openrouter.ai/api/v1/chat/completions", { method: "POST", headers: { Authorization: `Bearer ${env.OPENROUTER_KEY}`, "Content-Type": "application/json", "HTTP-Referer": env.APP_URL, "X-Title": "Colleo" }, body: JSON.stringify(ready.body) });
+    r = await fetch(env.OPENROUTER || `https://openrouter.ai/api/v1/${path}`, { method: "POST", headers: { Authorization: `Bearer ${env.OPENROUTER_KEY}`, "Content-Type": "application/json", "HTTP-Referer": env.APP_URL, "X-Title": "Colleo" }, body: JSON.stringify(ready.body) });
   } catch (e) {
     await purse.settle(held.id, ready.most); // it may have been answered and paid for
     return failed(502, "The AI could not be reached. Try again.", "unreachable");
@@ -116,5 +135,6 @@ export async function serve(request, env, ctx, account, path) {
   if (path === "/ai/v1/models" && request.method === "GET") return Response.json({ data: [{ id: MODEL, object: "model" }] });
   if (path === "/ai/usage" && request.method === "GET") return Response.json(await env.PURSE.getByName(account.id).look(account.ai_sub, account.ai_from, account.ai_until));
   if (path === "/ai/v1/chat/completions" && request.method === "POST") return chat(request, env, ctx, account);
+  if (path === "/ai/v1/decisions" && request.method === "POST") return chat(request, env, ctx, account, tap, "decisions");
   return problem(404, "There is nothing here.");
 }

@@ -72,7 +72,7 @@ class Others(http.server.BaseHTTPRequestHandler):
         if self.path == "/ai":
             SEEN["ai"].append(d)
             usage = {"prompt_tokens": 10, "completion_tokens": 5, "cost": SEEN["cost"]}
-            if d["stream"]:
+            if d.get("stream"):
                 return self.answer(
                     f'data: {{"choices":[{{"delta":{{"content":"hi"}}}}]}}\n\ndata: {json.dumps({"choices": [], "usage": usage})}\n\ndata: [DONE]\n\n'.encode(),
                     kind="text/event-stream",
@@ -145,6 +145,7 @@ def configure(tmp):
         "POLAR_TOKEN": "pt",
         "POLAR_WEBHOOK_SECRET": HOOK,
         "OPENROUTER_KEY": "ok",
+        "AI_OPEN": "yes",
     }
     f = ROOT / "hosted/wrangler.test.json"
     f.write_text(json.dumps(c))
@@ -507,6 +508,23 @@ async def story(t, api, tmp):
             and up["provider"]["max_price"] == {"prompt": 0.15, "completion": 0.5},
             up,
         )
+        ok("little thinking unless asked", up["reasoning"]["effort"] == "low" and "session_id" not in up, up)
+        where = {"type": "choice", "instructions": "Which one?", "criteria": {"1. Save": "1. Save", "none": "none"}}
+        r = await api.post(
+            "/ai/v1/decisions", json={"model": "x", "state": ["app"], "questions": {"target": where}}, headers=mac
+        )
+        up = SEEN["ai"][-1]
+        ok(
+            "the tap model answers, with private hosts",
+            r.status_code == 200 and up["model"] == "typesafe/jev-1.16" and up["provider"]["zdr"] is True,
+            r.text,
+        )
+        r = await api.post(
+            "/ai/v1/decisions",
+            json={"state": ["app"], "questions": {"risk": {"type": "score", "instructions": "Risky?"}}},
+            headers=mac,
+        )
+        ok("it answers nothing but taps", r.status_code == 400, r.text)
         r = await api.post("/ai/v1/chat/completions", json={**ask, "stream": True}, headers=mac)
         ok("and streams", "[DONE]" in r.text)
         # The same as the app does it: the provider with this Mac's sign-in as its key.

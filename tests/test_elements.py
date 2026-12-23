@@ -507,3 +507,12 @@ def test_duplicate_numbers_reject_even_when_the_first_is_offscreen():
     with pytest.raises(ValueError):
         table(onscreen, offscreen_first)
     assert sorted(table(onscreen).elements) == [1]
+
+
+def test_a_finished_step_says_what_it_pressed():
+    """The next list numbers its elements anew: "press #2" alone would say nothing."""
+    from colleo.commands import element_text
+
+    t = table(FIELD, SEARCH, SEND)
+    assert element_text(parse_line("press #2", elements=t)) == 'button "Search"'
+    assert not element_text(parse_line("press return"))

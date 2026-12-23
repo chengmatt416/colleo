@@ -132,6 +132,7 @@ def _key_vendor(spec: str) -> str | None:
         "codex",
         "antigravity",
         "agy",
+        "agent",  # a whole chore for Claude Code or AGY (server/chores.py)
         "antigravity-live",
         "agy-live",
         "voice",  # continuous voice: its speech and planner specs are checked on their own
@@ -1626,6 +1627,7 @@ def build_parser() -> argparse.ArgumentParser:
     mcp.set_defaults(func=cmd_mcp)
     # Started by a colleague's coding agent (server/team.py), not by people.
     sub.add_parser("colleague-tools").set_defaults(func=cmd_colleague_tools)
+    sub.add_parser("chore-tools").set_defaults(func=cmd_chore_tools)
     from .update import add_parser as add_update_parser
 
     add_update_parser(sub)  # colleo update check|download (design: src/colleo/update.py)
@@ -1974,6 +1976,12 @@ def cmd_speech_model(args):
 
 def cmd_colleague_tools(args):
     from .mcp.colleague import run
+
+    run()
+
+
+def cmd_chore_tools(args):
+    from .mcp.chores import run
 
     run()
 

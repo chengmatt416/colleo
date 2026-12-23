@@ -6,7 +6,7 @@ Colleo is an agent for Mac, Windows and Linux (Windows and Linux in preview). It
 
 ## Install
 
-Version 0.3.1 (23 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
+Version 0.3.2 (23 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
 
 One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
 
@@ -374,7 +374,7 @@ Run `colleo serve` with the app connected and the MCP server drives the app thro
 | `ollama:<model>`, `lmstudio:<model>`, `vllm:<model>`, `openai-compatible:<model>` | local or self-hosted servers |
 | `chatgpt:` or `chatgpt:<model>` | your ChatGPT plan, no API key: runs the Codex CLI you installed and signed in with (`codex login`), locked down (no shell, apps, web search or MCP servers, read-only, ephemeral) to one tool that returns command lines. In the app: Settings > Models > Use my ChatGPT plan |
 
-**Subscriptions.** The main model takes an API key, a ChatGPT plan (through Codex, with your own sign-in) or a local model. Claude plans are not accepted there, because Anthropic allows them only in its own tools. The same is true of an Antigravity (AGY) plan: it is off, and Settings > Model & Voice > More options can turn it on, marked **SUPER RISKY**, because Google may suspend your account for it. Colleagues run those tools themselves (Claude Code, Codex, AGY), unmodified and on your own account. **Settings > Colleagues** installs each one with its maker's installer and opens its sign-in. Check your plan's terms and limits before leaving a team to work alone.
+**Subscriptions.** The main model takes an API key, a ChatGPT plan (through Codex, with your own sign-in) or a local model. Claude plans are not accepted there, because Anthropic allows them only in its own tools. The same is true of an Antigravity (AGY) plan: it is off, and Settings > Model & Voice > More options can turn it on, marked **SUPER RISKY**, because Google may suspend your account for it. **Whole chores** are different: under Settings > Model & Voice > Who does chores, AGY can take a chore from start to finish. The official program runs unmodified, with your own sign-in, one chore at a time, and works through Colleo's safety gate. Claude Code can do the same after you turn it on under More options, where it is marked **RISKY**: Anthropic has not said whether an app may do this. You choose the order; when a plan is used up the next one takes over, and a paid API key asks first. Colleagues run those tools themselves (Claude Code, Codex, AGY), unmodified and on your own account. **Settings > Colleagues** installs each one with its maker's installer and opens its sign-in. Check your plan's terms and limits before leaving a team to work alone.
 
 **When it stops.** A task has no turn or time limit: the agent ends it, or you do. Set `max_turns` or `max_seconds` in the config if you want one.
 
@@ -479,6 +479,7 @@ The Windows and Linux previews do the same in the terminal. A run with `--text` 
 | Your model (OpenRouter, OpenAI, Anthropic, Google, DeepSeek) | Newest frame, task, accessibility text, your notes for the app in use | Once per planning turn |
 | Live model (Google by default, or OpenAI) | Voice and screen | While Live is on: about 1 frame a second while you talk |
 | Anthropic (Claude Code), Google (AGY) or OpenAI (Codex), if a colleague works with it | What that tool reads in the project copy, your messages to the team, and screenshots it asks for | While a project runs |
+| Google (AGY) or Anthropic (Claude Code), if it is in your list under Who does chores | The chore, screenshots and accessibility text of the app in use, your notes for that app, and what Colleo remembers about you that the chore needs | While it does a chore |
 | DeepSeek, if it is your model, no OpenAI key is saved and no speech model on this Mac is selected | Push-to-talk audio | Per push to talk |
 | OpenAI, if its key is saved | Push-to-talk audio, unless a speech model on this Mac is selected; the action and frame for the safety check | Per push to talk; per click or typed text |
 | Your own Cloudflare account, only if you set up the phone app | Projects, plans, team chat, board files, questions, and the titles and replies of your tasks; a live window or your screen only while you watch it; clicks and typed text only while you control your Mac, never stored. Behind your sign-in, but not end-to-end encrypted | On every change while the phone app is set up |
@@ -527,7 +528,7 @@ Replace the example URL with your gateway URL; for a gateway on another host, us
 
 **The app says it cannot find its brain.** Run `make app` in the Colleo folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.3.1 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
+**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.3.2 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 <a id="intel-mac"></a>**Intel Mac?** Not supported, and not tested; Colleo says so plainly instead of failing. `Colleo-macOS.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). Colleo does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
 

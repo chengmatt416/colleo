@@ -94,7 +94,7 @@ class WorkControl:
         for last in (False, True):
             reply = ""
             async with asyncio.timeout(THINK_S):
-                async for part in get_provider(self.cfg.provider, self.cfg).stream(
+                async for part in get_provider(self.text_spec() or self.cfg.provider, self.cfg).stream(
                     messages, images=images, max_tokens=4000
                 ):
                     reply += part
@@ -408,7 +408,9 @@ class WorkControl:
     async def _run_step(self, step):
         extra = []
         for _ in range(MAX_ASKED + 1):
-            b = self.brain(planning=True)
+            spec = self.first_helper()
+            b = self.brain(spec, planning=True, model=self.no_model(spec))
+            b.helper, b.for_user = spec, True
             limit = max(STEP_S, self.cfg.max_seconds) if self.cfg.max_seconds else None
             b.cfg.max_seconds = limit or 0.0
             # Never cut the last turn short: its `done` line carries the facts later steps need.
@@ -425,7 +427,7 @@ class WorkControl:
                     self.planning = b
                     if self.paused is not None:
                         b.pause()
-                    result = await b.run(self._step_task(step))
+                    b, result = await self.carry_out(b, self._step_task(step))
             except TimeoutError:
                 result = RunResult("timeout", error="the step ran out of time")
             except AgentActing:

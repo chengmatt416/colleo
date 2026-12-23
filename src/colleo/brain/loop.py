@@ -38,6 +38,7 @@ from ..commands import (
     coordinate_space,
     element_name,
     element_describe,
+    element_text,
     parse_line,
     quote,
 )
@@ -193,6 +194,14 @@ def sends_keys(cmd: Command) -> bool:
     if cmd.verb in ("type", "press", "el_type", "el_press"):
         return True
     return cmd.verb == "hold" and cmd.args.get("key") != "mouse"
+
+
+# A step planned from the element list alone, without the picture
+# (_picture_not_needed). On GLM 5.3 Flash it cost about 30% less and took
+# about half the time (measured 2026-12-23).
+LEAN_VERBS = frozenset({"press", "type", "el_press", "el_type", "el_focus", "wait", "note", "task", "say"})
+LEAN_MIN_NAMED = 5
+LEAN_IN_A_ROW = 2  # then a picture again, to catch what the list leaves out
 
 
 @dataclass
@@ -506,6 +515,9 @@ class Brain:
         self.private_hints: list[str] = []
         self.timings: list[ActionTiming] = []
         self.extra_images: list[Frame] = []
+        self._pictureless = 0  # turns in a row planned from the element list alone
+        self._last_verbs: set[str] = set()  # what the turn before this one did
+        self._pictured_app = None  # the app in front on the last turn with a picture
         self.interrupted = asyncio.Event()
         self._resume = None  # an Event while the user holds the task (pause)
         self._paused_at = 0.0
@@ -521,6 +533,8 @@ class Brain:
         # One step of a work plan (server/work.py): the user's own request for
         # the safety gate, and who hears its `task` lines.
         self.gate_task: str | None = None
+        self.helper: str | None = None  # who in the user's order runs this (server/chores.py)
+        self.for_user = True
         self.step_line = None
         self.user_memory = None  # answers `recall` and `remember` (server/session.py)
         self.takeovers = 0
@@ -1592,7 +1606,10 @@ class Brain:
             status = "ok, simulated"
         if verdict.action == "confirm":
             status += ", would ask user" if self.cfg.dry_run else ""
-        self.confirmed.append(f"{cmd.as_written} ({status})")
+        # With the name: next turn's list numbers its elements anew, and
+        # "press #13" alone no longer says what was pressed.
+        what = element_text(cmd)
+        self.confirmed.append(f"{cmd.as_written}{f' = {what}' if what else ''} ({status})")
         self._report(cmd, res.events, verdict, timing)
         if cmd.verb == "note" and res.error is None:
             self.tasks.note_for(note_task_id, cmd.args["text"])
@@ -1667,7 +1684,7 @@ class Brain:
             if self.killswitch.stopped or self.interrupted.is_set():
                 return False
             f = self.ring.newest() or frame
-            sub = parse_line(line, width=f.width, height=f.height)
+            sub = parse_line(line, width=f.width, height=f.height, elements=self.table)
             if not isinstance(sub, Command) or sub.verb == "point":
                 return False
             sub_index += 1
@@ -1843,6 +1860,29 @@ class Brain:
             or (self.frame_ready and frame is not None and not self.frame_ready(frame))
         )
 
+    def _picture_not_needed(self, turn: int, table) -> bool:
+        """True when the element list alone can carry this turn. The picture
+        is most of what a step costs, but only the picture shows what
+        accessibility leaves out, so any doubt sends it."""
+        if not getattr(self.provider, "pictures_optional", False) or self.cfg.guide or self.cfg.dry_run:
+            return False
+        named = sum(1 for el in table.elements.values() if element_name(el)) if table else 0
+        ok = (
+            turn > 1
+            and named >= LEAN_MIN_NAMED
+            and not table.truncated
+            and named * 10 >= len(table) * 8
+            and not self.extra_images
+            and not self.feedback  # something failed, was refused or was asked for
+            and bool(self._last_verbs)
+            and self._last_verbs <= LEAN_VERBS
+            and self._pictureless < LEAN_IN_A_ROW
+            and self._plan_app == self._pictured_app
+        )
+        if not ok:
+            self._pictured_app = self._plan_app
+        return ok
+
     async def _turn(self, turn: int) -> tuple[int, bool]:
         """Run one planner turn. Returns (#commands, stopped_early)."""
         frames = self.ring.latest(self.cfg.frames_per_turn)
@@ -1877,6 +1917,8 @@ class Brain:
                 f"Use image {len(frames)} for screen coordinates. "
                 f"Zooms from the previous turn use pixel bounds (left, top, right, bottom). {zooms}."
             )
+        picture = not self._picture_not_needed(turn, table)
+        self._pictureless = 0 if picture else self._pictureless + 1
         cursor_px = self._cursor_px(frame)
         a = self.tasks.get(self.note_task_id) if self.note_task_id is not None else self.tasks.active()
         parts = dict(
@@ -1898,6 +1940,7 @@ class Brain:
             elements_truncated=bool(table and table.truncated),
             guide=self.cfg.guide,
             app_notes=self.app_notes.for_app(self.notes_app()) if self.app_notes else None,
+            picture=picture,
         )
         context = build_context(**parts)
         # Private hints (the user's memory) and per-app notes reach the model but never the run log.
@@ -1905,7 +1948,7 @@ class Brain:
             **{**parts, "hints": [h for h in self.hints if h not in self.private_hints], "app_notes": None}
         )
         self.feedback = []
-        images = list(frames) + self.extra_images
+        images = (list(frames) if picture else []) + self.extra_images
         self.extra_images = []
         prompt = system_prompt(
             self.space,
@@ -2115,6 +2158,8 @@ class Brain:
             ttft_ms=ttft,
             input_tokens=getattr(pt, "input_tokens", None),
             output_tokens=getattr(pt, "output_tokens", None),
+            cached_tokens=getattr(pt, "cached_tokens", None),
+            picture=picture,
             repeated_chunks=guard.repeats,
             reordered_chunks=guard.reordered,
             restarts=guard.restarts,
@@ -2620,7 +2665,7 @@ class Brain:
             self._inspected = self._showed = self._refused_turn = self._asked_turn = False
             self._turn_strokes = self._stroke_points = 0
             self._stroke_capped = False
-            self._turn_verbs = set()
+            self._last_verbs, self._turn_verbs = self._turn_verbs, set()
             self._turn_actions, self._repeat_blocked = [], []
             changes0 = getattr(self.ring, "changes", None)
             self._model_failed = False

@@ -380,6 +380,7 @@ def build_context(
     elements_truncated: bool = False,
     guide: bool = False,
     app_notes: tuple[str, list[str]] | None = None,
+    picture: bool = True,
 ) -> str:
     d = frame.display
     grid = space == "norm1000"
@@ -407,6 +408,12 @@ def build_context(
     screen += f", captured at t={frame.t:.2f}s"
     if grid:
         screen += "; write every X Y on the 0-1000 grid"
+    if not picture:
+        whole = "0 0 1000 1000" if grid else f"0 0 {frame.width} {frame.height}"
+        screen = (
+            "No screenshot this turn: your last lines worked and the element list below is the app's current state. "
+            f"Use #N lines. If you need to see the screen, write only: inspect {whole}"
+        )
     lines.append(screen)
     if cursor_px is not None:
         cx, cy = cursor_px

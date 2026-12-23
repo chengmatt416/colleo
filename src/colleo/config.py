@@ -106,6 +106,7 @@ CWD_CONFIG_UNTRUSTED = frozenset(
         "keys",
         "key_envs",
         "decider",
+        "chooser",
         # Which other providers and deciders an MCP caller or a client may
         # pick (safety/egress.py).
         "allowed_providers",
@@ -124,6 +125,8 @@ CWD_CONFIG_UNTRUSTED = frozenset(
         # Where the screen and the voice go: a cloned repo must not pick
         # another company than the one the user chose.
         "provider",
+        "chore_order",
+        "paid_fallback",
         "stt",
         "stt_early",
         # Live mode streams screen frames and the microphone to live_provider,
@@ -210,7 +213,18 @@ ACTING_MAX_TURNS = 0  # no limit
 @dataclass
 class Config:
     provider: str = "openrouter:anthropic/claude-haiku-5.5"  # model_picks.json best overall
-    decider: str = "openai:gpt-6-luna"
+    # Permissions, safety, routing, "is it done": the word rules and the Mac's
+    # own model. A decision model here is only for people who write one in.
+    decider: str = "local"
+    # Who takes a chore, first to last: "agent:claude", "agent:agy" or a
+    # provider spec. The next one takes over when a plan is used up. Empty:
+    # only `provider`.
+    chore_order: list[str] = field(default_factory=list)
+    # A paid API key further down that list: "ask" each time, or "yes".
+    paid_fallback: str = "ask"
+    # The decision model that finds what to tap, and nothing else: "auto"
+    # (the one that belongs to the main model), "off", or a decider spec.
+    chooser: str = "auto"
     dry_run: bool = True
 
     # capture

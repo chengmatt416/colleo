@@ -572,3 +572,57 @@ def test_a_run_that_changes_nothing_is_told_and_then_stopped():
     result = asyncio.run(brain.run("open the video"))
     assert result.status == "stuck" and result.turns == QUIET_TURNS_LIMIT and "nothing changed" in result.error
     assert any("Nothing visible has changed" in c["messages"][1].content for c in provider.calls)
+
+
+# ------------------------------------------------------- steps without a picture
+def test_a_step_leaves_the_picture_out_only_when_the_list_is_enough():
+    from types import SimpleNamespace
+
+    from colleo.brain.loop import LEAN_IN_A_ROW, Brain
+    from colleo.elements import parse_table
+
+    els = [dict(n=i, role="AXButton", title=f"B{i}", x=1, y=i, w=9, h=1) for i in range(1, 9)]
+
+    def table(rows=els, **more):
+        return parse_table(dict(table="t", frame_seq=1, frame=[100, 100], elements=rows, **more))
+
+    def needed(turn=2, rows=None, provider=True, **more):
+        b = SimpleNamespace(
+            provider=SimpleNamespace(pictures_optional=provider),
+            cfg=SimpleNamespace(guide=False, dry_run=False),
+            extra_images=[],
+            feedback=[],
+            _last_verbs={"el_press"},
+            _pictureless=0,
+            _plan_app="mail",
+            _pictured_app="mail",
+        )
+        vars(b).update(more)
+        return not Brain._picture_not_needed(b, turn, table() if rows is None else rows)
+
+    assert not needed()
+    assert needed(turn=1) and needed(provider=False)
+    assert needed(feedback=["denied"]) and needed(extra_images=["zoom"])
+    assert needed(_last_verbs={"click"}) and needed(_last_verbs=set())
+    assert needed(_pictureless=LEAN_IN_A_ROW) and needed(_plan_app="notes")
+    assert needed(rows=table(els[:3])) and needed(rows=table(truncated=True))
+    assert needed(rows=table(els[:6] + [dict(n=i, role="AXGroup", x=1, y=i, w=9, h=1) for i in range(20, 26)]))
+
+
+def test_without_a_picture_the_model_is_told_how_to_see():
+    from colleo.brain.prompt import build_context
+    from colleo.types import Frame
+
+    f = Frame(jpeg=b"", width=100, height=50, t=0.0)
+    text = build_context(
+        task="x",
+        frame=f,
+        turn=2,
+        max_turns=0,
+        held="none",
+        confirmed=[],
+        feedback=[],
+        elements=["#1 button"],
+        picture=False,
+    )
+    assert "No screenshot this turn" in text and "inspect 0 0 100 50" in text and "Screenshot:" not in text

@@ -85,11 +85,43 @@ def profile(copy: Path, tmp: Path, socket: Path | None = None, home: Path | None
     return "\n".join(lines)
 
 
-def locked(argv: list[str], copy: Path, tmp: Path, socket: Path | None = None, home: Path | None = None) -> list[str]:
+def only_tools(exe: str, home: Path | None = None) -> str:
+    """More rules for a chore, where the agent has two tools and nothing else.
+    AGY runs commands and reads files without asking in every mode, and what
+    it sees on screen may try to talk it into that: so it starts no other
+    program and cannot read the user's files, only its own and Colleo's."""
+    home = Path(os.path.realpath(home or Path.home()))
+    real = Path(os.path.realpath(exe))
+    ours = {Path(os.path.realpath(p)) for p in (sys.prefix, sys.base_prefix, Path(__file__).parents[1])}
+    run = {Path(sys.prefix), *(p for p in ours if p.name != "colleo")}
+    itself = " ".join(f"(literal {_q(p)})" for p in dict.fromkeys((Path(exe), real)))
+    beside = _q(Path(os.path.realpath(__file__)).parents[2])  # listed when Python looks for `colleo`
+    state = [home / s for s in (*_STATE, ".local/share/claude", "Library/Keychains", "Library/Preferences")]
+    subs = lambda paths: " ".join(f"(subpath {_q(p)})" for p in sorted(paths))  # noqa: E731
+    rx = re.escape(str(home)).replace('"', '\\"')
+    return "\n".join(
+        [
+            "(deny process-exec)",
+            # Claude Code reads its own sign-in from the Keychain with `security`.
+            f'(allow process-exec {subs(run)} {itself} (literal "/usr/bin/security"))',
+            '(deny file-read-data (subpath "/Users") (subpath "/Volumes"))',
+            f'(allow file-read-data {subs({*ours, *run, *state})} {itself} (literal {beside}) (regex #"^{rx}/\\.claude\\.json"))',
+        ]
+    )
+
+
+def locked(
+    argv: list[str],
+    copy: Path,
+    tmp: Path,
+    socket: Path | None = None,
+    home: Path | None = None,
+    more: str = "",
+) -> list[str]:
     """`argv` inside the lock."""
     if sys.platform != "darwin" or not os.access(SANDBOX, os.X_OK):
         raise LockUnavailable("colleagues need macOS: this computer has no sandbox to keep them in their own copy")
-    return [SANDBOX, "-p", profile(copy, tmp, socket, home), *argv]
+    return [SANDBOX, "-p", "\n".join(filter(None, [profile(copy, tmp, socket, home), more])), *argv]
 
 
 def child_env(tmp: Path, extra: dict[str, str] | None = None, env: dict[str, str] | None = None) -> dict[str, str]:

@@ -467,8 +467,13 @@ def test_session_builds_a_pointer_only_for_a_target_app_client(monkeypatch):
     assert remote.pointer() is None  # whole-screen capture: never the pointer lane
     remote.capture_mode = "app"  # Private mode: only the app's windows
     assert isinstance(remote.pointer(), DexterPointer)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     remote.cfg = Config()
-    assert remote.pointer() is None  # off by default
+    assert remote.pointer() is None  # no key for a tap model
+    monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+    assert remote.pointer().name == "choose:openrouter:typesafe/jev-1.16"
+    remote.cfg = Config(chooser="off")
+    assert remote.pointer() is None
 
     async def create(target, **extra):
         s = Session(cfg, ws=None)

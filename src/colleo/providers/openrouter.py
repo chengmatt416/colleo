@@ -51,6 +51,7 @@ class OpenRouterProvider(OpenAICompatibleProvider):
             # Keep latency low: no reasoning tokens unless the model requires them.
             p["reasoning"] = {"enabled": False}
         p["usage"] = {"include": True}
+        p["session_id"] = self.session_id
         return p
 
     async def stream(

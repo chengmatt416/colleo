@@ -4,6 +4,7 @@ server that speaks /v1/chat/completions. OpenRouter subclasses this."""
 from __future__ import annotations
 
 from typing import AsyncIterator, Sequence
+from uuid import uuid4
 from urllib.parse import urlsplit
 
 from ..commands import model_space
@@ -18,6 +19,11 @@ OLLAMA_PORT = 11434
 # reads `think`. Ollama ignores fields it does not know, so both are sent and
 # whichever this Ollama version reads takes effect.
 OLLAMA_THINK_OFF = {"reasoning_effort": "none", "think": False}
+# The included AI always thinks. At its own default it spent about 470 tokens
+# on one step and was cut off at max_tokens in 2 of 6 steps; at "low" it wrote
+# about 50 tokens and was never cut off (measured 2026-12-23).
+INCLUDED_THINKING = {"effort": "low", "exclude": True}
+INCLUDED_HEADROOM = 1024
 
 
 def build_payload(model: str, messages: list[Message], images: Sequence[Frame], max_tokens: int) -> dict:
@@ -68,6 +74,13 @@ class OpenAICompatibleProvider:
         self.base_url = base_url
         self.timing = StreamTiming()
         self.coordinate_space = model_space(model)
+        # One id for each provider object, so for each task: OpenRouter then
+        # keeps the task on one host, which reuses the unchanged start of the
+        # prompt. Random, so it says nothing about the user or the task.
+        self.session_id = uuid4().hex
+        # The loop may leave the picture out when the element list is enough.
+        # Only where each picture is paid for and this was measured.
+        self.pictures_optional = self.vendor in ("colleo", "openrouter")
 
     def headers(self) -> dict[str, str]:
         h = {"content-type": "application/json"}
@@ -81,6 +94,10 @@ class OpenAICompatibleProvider:
             p.update(OLLAMA_THINK_OFF)
         elif self.reasoning_effort:
             p["reasoning_effort"] = self.reasoning_effort
+        if self.vendor == "colleo":
+            p["session_id"] = self.session_id
+            p["reasoning"] = dict(INCLUDED_THINKING)
+            p["max_tokens"] = max_tokens + INCLUDED_HEADROOM
         return p
 
     async def stream(
@@ -117,6 +134,7 @@ class OpenAICompatibleProvider:
             if usage:
                 self.timing.input_tokens = usage.get("prompt_tokens")
                 self.timing.output_tokens = usage.get("completion_tokens")
+                self.timing.cached_tokens = (usage.get("prompt_tokens_details") or {}).get("cached_tokens")
         self.timing.mark_done()
 
 

@@ -119,7 +119,7 @@ const when = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", 
 // The AI is sold only when it can be used.
 const plans = (env) => `<div class="plans">
 ${form("/account/pay?plan=server", "<h2>Our server</h2><p>Your phone and iPad, connected and sealed. 200 hours of live screen a month, 5 GB for files.</p><p class=price>$4 a month</p>", "Choose the server")}
-${env.OPENROUTER_KEY ? form("/account/pay?plan=ai", "<h2>AI included</h2><p>GLM 5.3 Flash built into Colleo. Up to $15 of AI use, at least $7.50, counted at the model’s official price.</p><p class=price>$10 a month</p>", "Choose the AI") + form("/account/pay?plan=both", "<h2>Both</h2><p>The server and the AI in one payment.</p><p class=price>$14 a month</p>", "Choose both") : ""}</div>`;
+${env.OPENROUTER_KEY && env.AI_OPEN === "yes" ? form("/account/pay?plan=ai", "<h2>AI included</h2><p>GLM 5.3 Flash built into Colleo. Up to $15 of AI use, at least $7.50, counted at the model’s official price.</p><p class=price>$10 a month</p>", "Choose the AI") + form("/account/pay?plan=both", "<h2>Both</h2><p>The server and the AI in one payment.</p><p class=price>$14 a month</p>", "Choose both") : ""}</div>`;
 
 async function home(env, url, a) {
   if (polar.ready(env) && (url.searchParams.has("paid") || Date.now() - a.checked > DAY)) {

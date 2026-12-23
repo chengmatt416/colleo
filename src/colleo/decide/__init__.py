@@ -23,7 +23,7 @@ from ..config import Config, ConfigError, split_spec
 from ..providers import instantiate
 from .base import Answer, Decider, Question
 
-__all__ = ["get_decider", "Answer", "Decider", "Question", "DECIDERS"]
+__all__ = ["get_decider", "tap_decider", "Answer", "Decider", "Question", "DECIDERS"]
 
 DECIDERS: dict[str, str] = {
     "local": "local",
@@ -41,6 +41,26 @@ DECIDERS: dict[str, str] = {
     "typesafe": "jev",
     "nemotron": "nemotron",
 }
+
+
+def tap_decider(config: Config) -> Decider | None:
+    """The decision model that finds what to tap (`chooser`), or None. Only
+    taps use it: permissions, safety, routing and "is it done" never do.
+    "auto" sends nothing to a new company: it follows the main model."""
+    spec = config.chooser.strip().lower()
+    if spec == "auto":
+        spec = {
+            "colleo": "jev:colleo",
+            "openrouter": "jev:openrouter:typesafe/jev-1.16",
+        }.get(vendor := split_spec(config.provider)[0], "")
+        if spec and not config.api_key(vendor):
+            return None  # not signed in, or no key yet
+    if spec in ("", "off", "none"):
+        return None
+    try:
+        return get_decider(spec, config)
+    except Exception:  # no key yet, or a spec this build does not have: the planner taps by itself
+        return None
 
 
 def get_decider(spec: str, config: Config | None = None) -> Decider:

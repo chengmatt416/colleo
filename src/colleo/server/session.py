@@ -32,7 +32,7 @@ from ..platforms import PLATFORMS, resolve_platform  # `platform` in session.cre
 from ..capture.ring import FrameRing
 from ..clock import SessionClock
 from ..commands import MAX_TYPE_CHARS, quote
-from ..decide import Question, get_decider
+from ..decide import Question, get_decider, tap_decider
 from ..decide.app import AppJudge
 from ..providers import get_provider
 from ..redact import error_text, redact
@@ -45,6 +45,7 @@ from ..elements import ElementStore
 from ..types import Frame
 from .dispatch import MAX_REFUSALS, DryRunOnly, MissingKey, SessionBrain, WireGate, WireSink, refusal, scripted
 from . import routines
+from .chores import ChoreControl, engine_of
 from .control import TaskControl
 from .team import TeamControl
 from .work import WorkControl
@@ -279,7 +280,7 @@ MAX_TALK_S = 120
 CARDS = ("confirm.request", "decision.request", "clarify.request", "takeover.request")
 
 
-class Session(TaskControl, WorkControl, TeamControl):
+class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
     def __init__(self, cfg, ws=None, task_ids=None, team=None):
         self.ws = ws
         self.local = ws is None
@@ -374,6 +375,7 @@ class Session(TaskControl, WorkControl, TeamControl):
         self.capabilities = set()
         self.init_control()
         self.init_work()
+        self.init_chores()
         self.init_team(team)
         # (t, verb, line) per acknowledged mutating command, newest ACTION_TIMES_KEPT
         # only: the lines hold typed text, and benches read just their own run.
@@ -560,7 +562,10 @@ class Session(TaskControl, WorkControl, TeamControl):
         process starts; nothing about the screen is sent. Any failure is left
         for the first request to report, as before."""
         try:
-            await get_provider(self.cfg.provider, self.cfg).warm()
+            if engine_of(first := self.first_helper()) is not None:
+                await self.chores.warm(first)
+                return
+            await get_provider(first, self.cfg).warm()
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -1099,7 +1104,12 @@ class Session(TaskControl, WorkControl, TeamControl):
         (Private mode). Screen capture and local sessions never get one.
         """
         if not self.cfg.pointer or not self.private_capture:
-            return None
+            chooser = tap_decider(self.cfg)
+            if chooser is None or self.local:
+                return None
+            from ..point.chooser import ChooserPointer
+
+            return ChooserPointer(chooser, lambda: self.elements.latest if self.target_app else None)
         from ..point import get_pointer
 
         return get_pointer(self.cfg.pointer, self.cfg)
@@ -1281,15 +1291,18 @@ class Session(TaskControl, WorkControl, TeamControl):
             )
             if intent is not None:
                 return self.start_instant(text, intent, mode, decider, user=user)
-        self.require_key(provider or self.cfg.provider)
+        named = provider is not None or routine is not None
+        spec = provider or self.cfg.provider if named else self.first_helper(user)
+        self.require_key(spec)
         # A scripted planner (fake:demo and friends) replays fixed clicks and
         # keys without looking at the screen: never let them reach a real app.
-        if scripted(provider or self.cfg.provider) and not self.scripted_ok(mode or self.mode):
+        if scripted(spec) and not self.scripted_ok(mode or self.mode):
             raise DryRunOnly()
         previous = self.mode
         self.mode = mode or self.mode
         try:
-            b = self.brain(provider, decider, planning=True, model=NoModel() if routine else None)
+            b = self.brain(spec, decider, planning=True, model=NoModel() if routine else self.no_model(spec))
+            b.helper, b.for_user = None if named else spec, user
         except Exception:
             self.mode = previous
             raise
@@ -1304,6 +1317,7 @@ class Session(TaskControl, WorkControl, TeamControl):
         if not routine and user and self.private_capture and "routines" in self.capabilities and not b.cfg.guide:
             b.recording = Recording(t.title, self.target_app)
         larger = user and routine is None and provider is None and plan is not False and self.can_plan
+        larger = larger and self.text_spec() is not None
         self.job = asyncio.create_task(self.plan_work(b, t, plan is True) if larger else self.plan(b, t, routine))
         return self.describe(t)
 
@@ -1396,7 +1410,7 @@ class Session(TaskControl, WorkControl, TeamControl):
                 self.planning = b
                 try:
                     if routine is None:
-                        result = await b.run(t.title)
+                        b, result = await self.carry_out(b, t.title)
                     else:
                         result = await routines.replay(b, routine)
                         if result is None:
@@ -1662,8 +1676,9 @@ class Session(TaskControl, WorkControl, TeamControl):
                         grounder = None
                 ax = self.ax_query if "ax.query" in self.capabilities else None
                 decider = get_decider(cfg.decider, cfg)
+                chooser = tap_decider(cfg)  # which control was meant, nothing else
                 elements = self.elements if self.target_app and not self.local else None
-                resolver = Resolver(ax, grounder, self.ring.newest, chooser=decider, elements=elements, ring=self.ring)
+                resolver = Resolver(ax, grounder, self.ring.newest, chooser=chooser, elements=elements, ring=self.ring)
                 agent = LiveAgent(self, backend, resolver, decider, speak=speak)
                 await agent.start()
                 break
@@ -1881,6 +1896,8 @@ class Session(TaskControl, WorkControl, TeamControl):
         if self.team_hub is not None:
             self.team_hub.detach(self)
         async with AsyncExitStack() as cleanup:
+            if self._chores is not None:
+                cleanup.push_async_callback(self._chores.close)
             if self.telemetry:
                 cleanup.callback(self.telemetry.close)
             cleanup.callback(self.tasks.close)

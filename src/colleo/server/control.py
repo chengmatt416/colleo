@@ -286,7 +286,7 @@ class TaskControl:
         try:
             text = ""
             async with asyncio.timeout(ANSWER_TIMEOUT_S):
-                async for part in get_provider(self.cfg.provider, self.cfg).stream(
+                async for part in get_provider(self.text_spec() or self.cfg.provider, self.cfg).stream(
                     messages, images=images, max_tokens=200
                 ):
                     text += part

@@ -440,6 +440,10 @@ final class AppState: ObservableObject {
     @Published var antigravityQuotaRefreshing = false
     /// Onboarding's "Signed in on this Mac": each agent CLI's own status check (category only).
     @Published var agentAccounts: [AgentCLI: AgentAccount] = [:]
+    /// Who takes a chore, first to last (`ChoreOrder` ids).
+    @Published var choreOrder: [String] = [ChoreOrder.main] { didSet { defaults.set(choreOrder, forKey: ChoreOrder.setting) } }
+    @Published var paidFallback = false { didSet { defaults.set(paidFallback, forKey: ChoreOrder.paySetting) } }
+    @Published var claudeChores = false { didSet { defaults.set(claudeChores, forKey: ChoreOrder.claudeSetting) } }
     /// The onboarding page a first run left off on (`OnboardingStep.key`), so a
     /// relaunch (macOS asks to quit and reopen after Screen Recording) resumes there.
     var onboardingResumeStep: String? {
@@ -595,6 +599,9 @@ final class AppState: ObservableObject {
             d.set(first.model, forKey: "model")
             d.set(true, forKey: "providerPickedForMe")
         }
+        choreOrder = d.stringArray(forKey: ChoreOrder.setting) ?? [ChoreOrder.main]
+        paidFallback = d.bool(forKey: ChoreOrder.paySetting)
+        claudeChores = d.bool(forKey: ChoreOrder.claudeSetting)
         driveConsent = d.bool(forKey: "driveConsent")
         confirmRisky = d.object(forKey: "confirmRisky") as? Bool ?? false  // Auto mode
         // A new key: the old "countdown" gave 1 to 10 seconds to read and answer,
@@ -706,7 +713,7 @@ final class AppState: ObservableObject {
         Disclosure.recipients(provider: provider, model: model, liveProvider: includeLive ? effectiveLiveProvider : nil,
                               openAIKey: KeychainStore.has(account: "OPENAI_API_KEY"), localBaseURL: localBaseURL,
                               voiceLocal: voiceStaysLocal, decider: deciderSpec,
-                              brainSpecs: brainReportsSpecs,
+                              brainSpecs: brainReportsSpecs + ChoreOrder.recipientSpecs(choreList),
                               baseURL: { self.brainBaseURL(vendor: $0) })
     }
 
@@ -806,7 +813,10 @@ final class AppState: ObservableObject {
     /// of that process only: the selected provider's, the Live model's, and
     /// OpenAI's (speech-to-text, safety checker). Read only for our own brain.
     var keyAccountsForBrain: [String] {
-        BrainLaunch.brainKeyAccounts(provider: provider, liveProvider: LiveProviders.forApp(liveProvider))
+        updateChoreEnvironment()
+        let own = BrainLaunch.brainKeyAccounts(provider: provider, liveProvider: LiveProviders.forApp(liveProvider))
+        let others = choreList.compactMap { e in e.id == ChoreOrder.main || !e.paid ? nil : BrainLaunch.provider(named: e.id).keyAccount }
+        return own + others.filter { !own.contains($0) }
     }
 
     /// What to say when the app uses a brain it did not start.
