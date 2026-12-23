@@ -49,7 +49,7 @@ NAMES = {
 KEEP = re.compile(
     r"\{\w+\}|ChatGPT|Claude Code|Claude|Codex|Cursor(?!ul)|OpenRouter|Cloudflare|GitHub|Ollama|Cedar|Delta"
 )
-keys = (HERE / "en.txt").read_text().splitlines()
+keys = (HERE / "en.txt").read_text(encoding="utf-8").splitlines()
 SAME = [
     "iPad",
     "ChatGPT",
@@ -64,7 +64,7 @@ SAME = [
 bad, made = [], ["en"]
 for f in sorted((HERE / "src").glob("*.txt")):
     lines = []
-    for raw in f.read_text().splitlines():
+    for raw in f.read_text(encoding="utf-8").splitlines():
         if m := re.fullmatch(r"#(\d+)", raw):
             if int(m[1]) != len(lines) + 1:
                 bad.append(f"{f.name}: #{m[1]} but it is line {len(lines) + 1}")
@@ -81,11 +81,13 @@ for f in sorted((HERE / "src").glob("*.txt")):
     (OUT / f"{f.stem}.js").write_text(
         f"(window.WORDS ??= {{}})[{json.dumps(f.stem)}] = "
         + json.dumps(dict(zip(keys + SAME, lines + SAME)), ensure_ascii=False, separators=(",", ":"))
-        + ";\n"
+        + ";\n",
+        encoding="utf-8",
     )
     made.append(f.stem)
 (OUT / "list.js").write_text(
-    "window.LANGS = " + json.dumps({c: n for c, n in NAMES.items() if c in made}, ensure_ascii=False) + ";\n"
+    "window.LANGS = " + json.dumps({c: n for c, n in NAMES.items() if c in made}, ensure_ascii=False) + ";\n",
+    encoding="utf-8",
 )
 print(len(made), "languages:", " ".join(c for c in NAMES if c in made))
 print("\n".join(bad))

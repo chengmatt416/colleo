@@ -23,4 +23,4 @@ def test_a_translation_that_drops_something_is_caught():
 def test_lists_hold_the_same_sentences():
     keys = set(words.master())
     for f in words.LANG.glob("*.json"):
-        assert set(json.loads(f.read_text())) == keys, f.name
+        assert set(json.loads(f.read_text(encoding="utf-8"))) == keys, f.name

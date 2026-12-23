@@ -76,7 +76,7 @@ def app_sentences(only: str = "") -> dict[str, str]:
     for f in sorted((ROOT / "app/Sources").rglob("*.swift")):
         if SKIP_FILES.search(str(f)) or only not in f.name:
             continue
-        text = f.read_text()
+        text = f.read_text(encoding="utf-8")
         for pos, v in literals(text):
             v = v.strip(" ")  # " Turn it on here." follows another sentence
             line = text[text.rfind("\n", 0, pos) + 1 : text.find("\n", pos)]
@@ -160,13 +160,13 @@ def phone_sentences() -> dict[str, str]:
         ROOT / "hosted/src/index.js",
         ROOT / "hosted/src/room.js",
     ):
-        for v in js_literals(f.read_text())[0]:
+        for v in js_literals(f.read_text(encoding="utf-8"))[0]:
             v = v.strip(" ")
             if shown(v):
                 found.setdefault(v, f.name)
     # The account pages are HTML: what stands between two tags is one sentence.
     for f in (ROOT / "hosted/src/account.js", ROOT / "hosted/src/pages.js", ROOT / "hosted/src/polar.js"):
-        for v in js_literals(f.read_text())[0]:
+        for v in js_literals(f.read_text(encoding="utf-8"))[0]:
             for part in re.split(r"<[^>]*>", v) if re.search(r"</?[a-z]", v) else [v]:
                 count = iter(range(99))
                 s = re.sub(r"\{\d+\}", lambda _, count=count: f"{{{next(count)}}}", part.replace("&amp;", "&").strip())
@@ -181,7 +181,7 @@ def brain_sentences() -> dict[str, str]:
     for f in sorted((ROOT / "src/colleo").rglob("*.py")):
         if not re.search(r"/(server|team|phone)/", str(f)) and f.name not in ("errors.py",):
             continue
-        tree = ast.parse(f.read_text())
+        tree = ast.parse(f.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             parts: list[ast.expr] = []
             if isinstance(node, ast.Call):
@@ -223,7 +223,7 @@ def brain_sentences() -> dict[str, str]:
 
 
 def master() -> list[str]:
-    return [x.replace("\\n", "\n") for x in (LANG / "en.txt").read_text().splitlines()]
+    return [x.replace("\\n", "\n") for x in (LANG / "en.txt").read_text(encoding="utf-8").splitlines()]
 
 
 def damaged(en: str, to: str) -> bool:
@@ -239,7 +239,7 @@ def damaged(en: str, to: str) -> bool:
 def read(f: Path) -> tuple[list[str], list[str]]:
     lines: list[str] = []
     bad: list[str] = []
-    for raw in f.read_text().splitlines():
+    for raw in f.read_text(encoding="utf-8").splitlines():
         if m := re.fullmatch(r"#(\d+)", raw):
             if int(m[1]) != len(lines) + 1:
                 bad.append(f"{f.name}: #{m[1]} is line {len(lines) + 1}")
@@ -259,28 +259,35 @@ def build() -> list[str]:
             continue
         bad += [f"{f.name}:{n}: {k!r} -> {v!r}" for n, (k, v) in enumerate(zip(keys, lines), 1) if damaged(k, v)]
         made[f.stem] = dict(zip(keys, lines))
-        (LANG / f"{f.stem}.json").write_text(json.dumps(dict(zip(keys, lines)), ensure_ascii=False, indent=0) + "\n")
+        (LANG / f"{f.stem}.json").write_text(
+            json.dumps(dict(zip(keys, lines)), ensure_ascii=False, indent=0) + "\n", encoding="utf-8"
+        )
     # The phone gets one small file: its own sentences, English first, then every language in the same order.
     mine = {*phone_sentences(), *brain_sentences(), *app_sentences(only="PhoneSettings.swift")}
     few = [k for k in keys if k in mine]
     rows = {"en": few} | {c: [m[k] for k in few] for c, m in made.items()}
     PHONE.write_text(
-        "".join(f"{c}\t{json.dumps(r, ensure_ascii=False, separators=(',', ':'))}\n" for c, r in rows.items())
+        "".join(f"{c}\t{json.dumps(r, ensure_ascii=False, separators=(',', ':'))}\n" for c, r in rows.items()),
+        encoding="utf-8",
     )
     return bad
 
 
 def check() -> list[str]:
-    known = set(master()) | {x.replace("\\n", "\n") for x in (LANG / "not-shown.txt").read_text().splitlines()}
+    known = set(master()) | {
+        x.replace("\\n", "\n") for x in (LANG / "not-shown.txt").read_text(encoding="utf-8").splitlines()
+    }
     bad = [
         f"new sentence, add it to en.txt or not-shown.txt: {k!r} ({w})"
         for k, w in (app_sentences() | phone_sentences() | brain_sentences()).items()
         if k not in known
     ]
-    before = {f: f.read_text() for f in [*LANG.glob("*.json"), PHONE]}
+    before = {f: f.read_text(encoding="utf-8") for f in [*LANG.glob("*.json"), PHONE]}
     bad += build()
     return bad + [
-        f"{f.name} is not up to date: run scripts/words.py build" for f, t in before.items() if f.read_text() != t
+        f"{f.name} is not up to date: run scripts/words.py build"
+        for f, t in before.items()
+        if f.read_text(encoding="utf-8") != t
     ]
 
 

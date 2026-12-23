@@ -118,13 +118,13 @@ def ask(name: str, texts: dict[str, str]) -> dict:
 
 def run(which: str, code: str) -> str:
     folder = LISTS[which]
-    keys = (folder / "en.txt").read_text().splitlines()
+    keys = (folder / "en.txt").read_text(encoding="utf-8").splitlines()
     store = folder / ".cache" / f"{code}.json"
     store.parent.mkdir(exist_ok=True)
-    done = json.loads(store.read_text()) if store.exists() else {}
+    done = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
     out = folder / "src" / f"{code}.txt"
     if not done and out.exists():  # lines written by hand stay
-        old = [x for x in out.read_text().splitlines() if not re.fullmatch(r"#\d+", x)]
+        old = [x for x in out.read_text(encoding="utf-8").splitlines() if not re.fullmatch(r"#\d+", x)]
         done = dict(zip(keys, old))
     for size in (BATCH, BATCH, 40, 12):
         todo = [k for k in dict.fromkeys(keys) if k not in done]
@@ -133,11 +133,13 @@ def run(which: str, code: str) -> str:
             got = ask(NAMES[code], {str(i): k for i, k in enumerate(part, 1)})
             got = {n: v.strip().replace("\n", "\\n") if isinstance(v, str) else v for n, v in got.items()}
             done |= {k: got[str(i)] for i, k in enumerate(part, 1) if whole(k, got.get(str(i)))}
-            store.write_text(json.dumps(done, ensure_ascii=False, indent=0))
+            store.write_text(json.dumps(done, ensure_ascii=False, indent=0), encoding="utf-8")
     left = [k for k in keys if k not in done]
     if left:
         return f"{code}: {len(left)} left: {left[:4]}"
-    out.write_text("".join((f"#{n}\n" if n % 20 == 1 else "") + done[k] + "\n" for n, k in enumerate(keys, 1)))
+    out.write_text(
+        "".join((f"#{n}\n" if n % 20 == 1 else "") + done[k] + "\n" for n, k in enumerate(keys, 1)), encoding="utf-8"
+    )
     return f"{code}: done"
 
 

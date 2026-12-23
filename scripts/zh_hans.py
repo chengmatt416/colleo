@@ -24,4 +24,4 @@ if __name__ == "__main__":
         text = text.replace(*pair.split(" "))
     # 代理 is a proxy server on the mainland; an agent is 智能体.
     text = "代理服务器".join(part.replace("代理", "智能体") for part in text.split("代理服务器"))
-    (SRC / "zh-Hans.txt").write_text(text + "\n")
+    (SRC / "zh-Hans.txt").write_text(text + "\n", encoding="utf-8")
