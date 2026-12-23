@@ -410,3 +410,4 @@ açıldığında ayda
 Sayfa bulunamadı
 Bu sayfa mevcut değil.
 Başlangıç sayfasına git
+Telefonunuzu dik tutun

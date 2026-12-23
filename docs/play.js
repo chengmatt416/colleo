@@ -42,22 +42,24 @@ const flush = () => [...open].forEach((f) => f());
 const mac = $(".mac"), wind = $(".wind"), glass = $(".glass"), island = $(".island"), note = $(".note"), phone = $(".phone .scr"), pad = $(".pad .scr"), coach = $(".coach"), marble = $(".marble"), flood = $(".flood");
 const who = $$(".team .who").map((e, i) => ({ e, ball: $(".orb", e), i, x: 0, y: 0, k: 0.42 }));
 const local = (x, y) => { const r = mac.getBoundingClientRect(), s = r.width / mac.offsetWidth || 1; return [(x - r.left) / s, (y - r.top) / s]; };
-const size = () => (small.matches ? 0.3 : 0.42);
+const size = () => (small.matches ? 0.34 : 0.42);
 /** Jump to a point on the screen (the feet land there): even pace across, a thrown ball's arc, then weight. */
 async function jump(o, cx, cy, k = size(), ms = 560) {
   const [x, y] = local(cx, cy), from = [o.x, o.y], far = Math.hypot(x - from[0], y - from[1]);
-  Object.assign(o, { x, y }); o.ball.style.scale = o.k = k; o.e.getAnimations().forEach((a) => a.id === "jump" && a.cancel()); o.e.style.transform = `translate(${x}px, ${y}px)`;
+  Object.assign(o, { x, y }); fit(o); o.ball.style.scale = o.k = k; o.e.getAnimations().forEach((a) => a.id === "jump" && a.cancel()); o.e.style.transform = `translate(${x}px, ${y}px)`;
   if (calm.matches || fast() || far < 3) return;
   const up = Math.min(130, 30 + far * 0.24), f = [], n = 16, at = `translate(${x}px, ${y}px)`;
   for (let i = 0; i <= n; i++) { const p = i / n, e = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2, s = 0.2 * Math.abs(1 - 2 * p) * Math.sin(Math.PI * p); f.push({ transform: `translate(${from[0] + (x - from[0]) * e}px, ${from[1] + (y - from[1]) * e - 4 * p * (1 - p) * up}px) scale(${1 - s}, ${1 + s})`, offset: p * 0.76 }); }
   f.push({ transform: `${at} scale(1.2, .8)`, offset: 0.85 }, { transform: `${at} scale(.95, 1.06)`, offset: 0.93 }, { transform: at, offset: 1 });
   const a = o.e.animate(f, { duration: ms / 0.76 }); a.id = "jump"; setTimeout(() => a.playState === "running" && Sound.land(o.i), ms * 0.98); await a.finished.catch(() => {});
 }
-function says(i, text, ms = 1700) { if (!text || fast()) return; const s = $("s", who[i].e); s.textContent = t(text); s.classList.add("on"); clearTimeout(s.off); s.off = setTimeout(() => s.classList.remove("on"), ms); }
+/** Keep the words of a colleague at the edge inside the screen. */
+function fit(o) { const s = $("s", o.e), w = s.offsetWidth / 2 + 8, x = o.x + mac.offsetLeft - mac.offsetWidth / 2; s.style.setProperty("--dx", `${Math.max(0, w - x) - Math.max(0, x + w - innerWidth)}px`); }
+function says(i, text, ms = 1700) { if (!text || fast()) return; const s = $("s", who[i].e); s.textContent = t(text); fit(who[i]); s.classList.add("on"); clearTimeout(s.off); s.off = setTimeout(() => s.classList.remove("on"), ms); }
 const mood = (i, m) => who.forEach((o, n) => (i == null || n === i) && (o.ball.className = `orb ${TINT[n]} ${m || ""}`));
 /** Where each one stands in the open view. */
 function place(i) {
-  if (S.view === "plan") { const n = $(`.track li[data-at~="${i}"] .perch`); if (n) return n; }
+  if (S.view === "plan") { const n = $(`.track li[data-at~="${i}"] .perch`); if (n?.offsetParent) return n; }
   if (S.view === "meet") return $$(".seats div")[i];
   return $(`.spot[data-i="${i}"]`);
 }
@@ -89,6 +91,8 @@ function view(v, by) {
   $$(".top nav button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v)); if (by) Sound.press();
   mood(); settle(); S.seen?.(v);
 }
+// The window has come to rest somewhere else: everybody stands on their place again.
+wind.addEventListener("transitionend", (e) => { if (e.target === wind && e.propertyName !== "opacity" && S && body.dataset.at === "play" && mac.hasAttribute("data-on") && !mac.classList.contains("hero")) settle(); });
 $$(".top nav button").forEach((b) => (b.onclick = () => S && view(b.dataset.v, true)));
 $(".chatbtn").onclick = () => { const c = $(".wind .chat"), on = c.toggleAttribute("data-on"); c.inert = !on; Sound.press(); $(".chatbtn").classList.remove("dot"); S && settle(); if (on && !small.matches) $("input", c).focus({ preventScroll: true }); };
 const total = () => S.steps.length;
@@ -105,7 +109,7 @@ function step(n) { while (S.done < Math.min(n, total())) { S.done++; if (!fast()
 const crew = () => { const d = el("span", "crew"); NAMES.forEach((_, i) => d.append(face(i))); return d; };
 function drawIsland(ask) {
   const p = Math.round((S.done / total()) * 100);
-  island.classList.toggle("ask", !!ask); const top = el("span", "row"); top.append(ask ? face(ask.who, "stuck") : crew(), el("em", "", ask ? t("Needs you") : `${p}%`));
+  island.classList.toggle("ask", !!ask); const top = el("span", "row"); top.append(ask ? face(ask.who, "stuck") : crew(), el("b", "job2", t(S.j.title)), el("em", "", ask ? t("Needs you") : `${p}%`));
   const more = el("span", "more");
   if (ask) { const w = el("span"); w.append(el("strong", "", t(ask.q)), el("small", "", fill("{who} waits for your answer", { who: NAMES[ask.who] }))); more.append(w, el("u", "", t("Answer"))); }
   else { const bars = el("span", "bars"); S.steps.forEach((_, i) => bars.append(el("i", i < S.done ? "f" : i === S.done ? "h" : ""))); const n = S.steps[S.done]; more.append(el("strong", "", t(S.j.title)), bars, el("small", "", n ? `${NAMES[S.owner[S.done]]}: ${t(n)}` : t("Every step is done"))); }
@@ -115,12 +119,12 @@ island.onclick = () => { if (!S || S.isle) return S?.isle?.(); island.classList.
 function drawNote() {
   const box = el("span"), was = +note.dataset.done || 0; box.append(el("strong", "", t(S.j.title)));
   S.steps.forEach((s, i) => { const r = el("span", `l ${i < S.done ? "x" : ""} ${i >= was ? "new" : ""}`); r.append(face(S.owner[i]), el("i", "", t(s))); box.append(r); });
-  S.queue.forEach((q) => box.append(el("span", "l later", `+ ${t(q)}`))); note.replaceChildren(box); note.dataset.done = S.done;
+  S.queue.forEach((q) => box.append(el("span", "l later", `+ ${t(q)}`))); note.replaceChildren(el("b", "tally", `${S.done}/${total()}`), box); note.dataset.done = S.done;
 }
 note.onclick = () => { note.classList.toggle("big"); Sound.paper(); };
 
 /** The hint at the bottom says what to do, and does it when pressed. */
-function hint(text, act, els = []) { coach.firstElementChild.textContent = t(text); coach.onclick = act; coach.classList.add("on"); $$(".pulse").forEach((e) => e.classList.remove("pulse")); els.forEach((e) => e.classList.add("pulse")); }
+function hint(text, act, els = []) { coach.firstElementChild.textContent = t(text); coach.onclick = act; coach.classList.add("on"); coach.classList.toggle("big", els.length > 0 && els.every((e) => !e.offsetParent)); $$(".pulse").forEach((e) => e.classList.remove("pulse")); els.forEach((e) => e.classList.add("pulse")); }
 const calmHint = () => { coach.classList.remove("on"); $$(".pulse").forEach((e) => e.classList.remove("pulse")); };
 /** Wait until the visitor has done something. arm(done) connects it and gives back what the hint button does. */
 const gate = (text, els, arm, auto) => hold((end) => { const act = arm(end); hint(text, act || end, els); }, auto).then((v) => (calmHint(), v));
@@ -164,7 +168,7 @@ function pin(text) { S.n++; S.notes.push(text); const k = S.notes.length; card("
 
 // ---- The chapters.
 const CH = ["Hand over", "Work", "Meet", "Phone", "iPad", "Call", "Finish"];
-function chapter(k) { chap = k; closeChat(); if (chap >= target) target = -1; $$(".rail button").forEach((b, i) => { b.toggleAttribute("aria-current", i === k); b.classList.toggle("past", i < k); if (i === k) $(".rail").scrollTo({ left: b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2, behavior: calm.matches ? "auto" : "smooth" }); }); }
+function chapter(k) { chap = k; closeChat(); $(".name").dataset.ch = t(CH[k]); if (chap >= target) target = -1; $$(".rail button").forEach((b, i) => { b.toggleAttribute("aria-current", i === k); b.classList.toggle("past", i < k); if (i === k) $(".rail").scrollTo({ left: b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2, behavior: calm.matches ? "auto" : "smooth" }); }); }
 function rail() { $(".rail").replaceChildren(...CH.map((c, i) => { const li = el("li"), b = btn("", t(c), () => { Sound.press(); if (i > chap) { target = i; flush(); } else start(S.j, null, i); }); li.append(b); return li; })); }
 /** After a jump ahead the stage is put in order once. */
 const closeChat = () => { $(".wind .chat").removeAttribute("data-on"); $(".wind .chat").inert = true; };
@@ -214,7 +218,7 @@ async function meet(j) {
   box.replaceChildren(); step(3); view("stage"); await wait(900);
 }
 async function onPhone(j) {
-  await device("phone"); const P = j.phone; let live;
+  const P = j.phone; let live;
   const home = () => {
     const h = el("div", "home2"), ask = el("div", "tile"); h.append(el("h4", "", t(j.title)));
     live = el("button", "live"); live.type = "button"; const a = el("div", "art"); live.append(a, el("span", "", t("Your Mac, live"))); live.onclick = () => { Sound.press(); live.classList.toggle("zoom"); }; h.append(live);
@@ -226,9 +230,9 @@ async function onPhone(j) {
   const planPage = () => { const ol = el("ol", "steps"); S.steps.forEach((s, i) => { const li = el("li", i < S.done ? "done" : ""); li.append(el("i"), el("span", "", t(s)), face(S.owner[i])); ol.append(li); }); page("Plan", ol); };
   const chatPage = () => { const c = el("div", "chat"), f = $(".wind .chat .field").cloneNode(true); f.onsubmit = $(".wind .chat .field").onsubmit; $("input", f).placeholder = t("Message, @ for someone"); c.append(el("div", "lines"), f); page("Chat", c); drawChat($(".lines", c)); };
   if (!fast()) {
-    const lock = el("div", "lock"), n = btn("push", null), w = el("span"); w.append(el("strong", "", fill("{who} asks", { who: NAMES[P.who] })), el("span", "", t(P.q))); n.append(face(P.who, "stuck"), w); lock.append(el("time", "", new Date().toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })), el("p", "", t("You are on the bus. They kept working.")), n); phone.replaceChildren(lock); Sound.buzz(); navigator.vibrate?.([30, 60, 30]);
+    const lock = el("div", "lock"), n = btn("push", null), w = el("span"); w.append(el("strong", "", fill("{who} asks", { who: NAMES[P.who] })), el("span", "", t(P.q))); n.append(face(P.who, "stuck"), w); lock.append(el("time", "", new Date().toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })), el("p", "", t("You are on the bus. They kept working.")), n); phone.replaceChildren(lock); await device("phone"); Sound.buzz(); navigator.vibrate?.([30, 60, 30]);
     await gate("Your phone buzzes. Open it", [n], (end) => { n.onclick = end; }); Sound.press();
-  }
+  } else await device("phone");
   const pick = await hold((end) => { const s = el("div", "sheet"), o = el("div", "opts"); s.append(face(P.who, "stuck"), el("small", "", `${NAMES[P.who]}, ${t(j.title)}`), el("h4", "", t(P.q)), o); P.o.forEach((x, i) => { const b = btn(i ? "" : "first", null, () => { b.classList.add("yes"); Sound.yes(); setTimeout(() => end(i), calm.matches ? 0 : 260); }); b.append(el("b", "", i + 1), el("span", "", t(x))); o.append(b); }); phone.replaceChildren(s); hint("Decide with your thumb", () => $("button", o).click()); }, () => 0);
   calmHint(); set(P.k, pick); const talkb = home(); chat(P.who, ["Thank you! Back to work.", "All right."][pick]); await wait(900);
   const [line, k, i, back] = j.hold;
@@ -240,10 +244,9 @@ async function onPhone(j) {
   home().onclick = null; await gate("Look around, then take the iPad", [], (end) => { const b = $(".talkb"); b.onpointerdown = null; b.textContent = t("Next: the iPad"); b.onclick = () => (Sound.press(), end()); return () => b.click(); });
 }
 async function onPad(j) {
-  phone.replaceChildren(); await device("pad");
   const wrap = el("div", "sketch"), a = el("div", "art"), cv = el("canvas"), tools = el("div", "tools"); wrap.append(a, cv); let ink = "#e0334f", marks = [], ctx;
   const again = () => { ctx.clearRect(0, 0, cv.width, cv.height); marks.forEach(([c, pts]) => { ctx.strokeStyle = c; ctx.beginPath(); pts.forEach(([x, y, p], i) => { ctx.lineWidth = 5 + p * 5; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); }); };
-  pad.replaceChildren(wrap, tools); draw();
+  pad.replaceChildren(wrap, tools); draw(); await device("pad"); phone.replaceChildren();
   if (!fast()) {
     const r = cv.getBoundingClientRect(), d = devicePixelRatio, z = r.width / cv.offsetWidth || 1; cv.width = cv.offsetWidth * d; cv.height = cv.offsetHeight * d; ctx = cv.getContext("2d"); ctx.scale(d, d); ctx.lineCap = ctx.lineJoin = "round";
     const xy = (e) => { const q = cv.getBoundingClientRect(), s = q.width / cv.offsetWidth; return [(e.clientX - q.left) / s, (e.clientY - q.top) / s, e.pressure || 0.4]; };
@@ -280,7 +283,7 @@ async function call(j) {
   quiet(speakAs(0, "I’m here. Just talk, I’ll sort it out."));
   await hold((end) => {
     let n = 0; const finish = () => { if (over) return; over = true; cut?.(); Sound.hang(); end(); }; h.onclick = finish;
-    j.call.forEach(([line, k, i, back], q) => { const c = btn("say", null); c.append(el("span", "", quote(line))); c.onclick = async () => { if (muted) m.click(); cut?.(); S.n++; n++; c.disabled = true; c.append(el("em", "", t(["Changes it now", "Does it next", "Answers you"][q]))); Sound.yes(); cap.textContent = quote(line); await wait(520); if (q === 0) { S.c[k] = true; draw(); mood(i, "busy"); } if (q === 1) { S.queue.push(line); drawNote(); note.classList.add("ping"); setTimeout(() => note.classList.remove("ping"), 900); } await speakAs(i, back); if (n >= 2) bye.classList.add("pulse"); }; const run2 = c.onclick; c.onclick = () => quiet(run2()); says2.append(c); });
+    j.call.forEach(([line, k, i, back], q) => { const c = btn("say", null); c.append(el("span", "", quote(line))); c.onclick = async () => { if (muted) m.click(); cut?.(); S.n++; n++; c.disabled = true; c.classList.remove("pulse"); if (small.matches) setTimeout(() => c.remove(), 2600); c.append(el("em", "", t(["Changes it now", "Does it next", "Answers you"][q]))); Sound.yes(); cap.textContent = quote(line); await wait(520); if (q === 0) { S.c[k] = true; draw(); mood(i, "busy"); } if (q === 1) { S.queue.push(line); drawNote(); note.classList.add("ping"); setTimeout(() => note.classList.remove("ping"), 900); } await speakAs(i, back); if (n >= 2) bye.classList.add("pulse"); }; const run2 = c.onclick; c.onclick = () => quiet(run2()); says2.append(c); });
     const bye = btn("say", null, () => { cap.textContent = quote("That’s all, bye!"); setTimeout(finish, 500); }); bye.append(el("span", "", quote("That’s all, bye!")), el("em", "", t("Hangs up"))); says2.append(bye); hint("Say something. You can interrupt them at any time", () => (($(".say:not(:disabled)", says2)) || bye).click(), [$(".say", says2)]);
   });
   clearInterval(tick); delete mac.dataset.call; settle(); calmHint(); glass.replaceChildren(); mood(); const q = j.call[1]; if (S.queue.length) { await wait(500); says(q[2], "Now the other thing"); mood(q[2], "busy"); await wait(1100); S.c[q[1]] = true; S.queue = []; draw(); mood(); if (!fast()) Sound.paper(); } step(5); await wait(900);
@@ -331,12 +334,12 @@ async function speakIn(l) {
   if (l !== "en" && !WORDS[l]) await new Promise((ok) => { const s = el("script"); s.src = `/lang/${l}.js`; s.onload = s.onerror = ok; document.head.append(s); });
   if (asked !== l) return;
   if (l !== "en" && !WORDS[l]) l = lang === l ? "en" : lang;
-  lang = l; document.documentElement.lang = l; document.documentElement.dir = /^(ar|he|fa)$/.test(l) ? "rtl" : "ltr"; $(".lang").value = l; $$("[data-t]").forEach((e) => { e.dataset.en ??= e.textContent; e.textContent = t(e.dataset.en); }); mute(); offers(); window.drawInside?.(); const at = body.dataset.at; if (at === "setup") setup(); else if (at === "play" || (at === "end" && !$(".end").classList.contains("skip"))) home();
+  lang = l; document.documentElement.lang = l; document.documentElement.dir = /^(ar|he|fa)$/.test(l) ? "rtl" : "ltr"; $(".lang").value = l; $$("[data-t]").forEach((e) => { e.dataset.en ??= e.textContent; e.textContent = t(e.dataset.en); }); mute(); offers(); window.drawInside?.(); $(".close").setAttribute("aria-label", t("Go to the start page")); const at = body.dataset.at; if (at === "setup") setup(); else if (at === "play" || (at === "end" && !$(".end").classList.contains("skip"))) home();
 }
 function mute() { const b = $(".mute"); b.setAttribute("aria-pressed", Sound.on); $("span", b).textContent = t(Sound.on ? "Sound on" : "Sound off"); }
 $(".mute").onclick = () => { Sound.on = !Sound.on; mute(); if (Sound.on) Sound.yes(); };
 $(".lang").replaceChildren(...Object.entries(LANGS).map(([k, n]) => { const o = el("option", "", n); o.value = k; o.lang = k; return o; }));
-$(".lang").onchange = (e) => { localStorage.setItem("colleo-lang", e.target.value); speakIn(e.target.value); }; $(".name").onclick = (e) => { e.preventDefault(); home(); }; $$(".get").forEach((b) => (b.onclick = download));
+$(".lang").onchange = (e) => { localStorage.setItem("colleo-lang", e.target.value); speakIn(e.target.value); }; $(".close").onclick = () => (Sound.press(), home()); $(".name").onclick = (e) => { e.preventDefault(); home(); }; $$(".get").forEach((b) => (b.onclick = download));
 document.addEventListener("keydown", (e) => { if (e.target.matches("input, select") || body.dataset.at !== "play") return; if (e.key === "Escape") return home(); const b = $$(".glass.ask .opts button, .answers .pill, .sheet .opts button, .duel button").filter((x) => !x.disabled)[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } });
 addEventListener("resize", () => S && body.dataset.at === "play" && who.forEach((o) => { if (o.away) return; const [x, y] = local(...feet(place(o.i))); Object.assign(o, { x, y }); o.e.style.transform = `translate(${x}px, ${y}px)`; }));
 addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse" || body.dataset.at === "play") return; const r = marble.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 500) * r.width * 0.05; marble.style.setProperty("--ex", `${(dx / d) * k}px`); marble.style.setProperty("--ey", `${(dy / d) * k}px`); });

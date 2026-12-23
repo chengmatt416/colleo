@@ -410,3 +410,4 @@ pro Monat, sobald es startet
 Seite nicht gefunden
 Diese Seite existiert nicht.
 Zur Startseite
+Halte dein Telefon hochkant

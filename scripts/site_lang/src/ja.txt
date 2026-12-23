@@ -410,3 +410,4 @@ ColleoはOpenAI、Anthropic、Google、Apple、Cloudflareとは提携してい�
 ページが見つかりません
 このページは存在しません。
 スタートページへ
+スマホを縦向きにしてください
