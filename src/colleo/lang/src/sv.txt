@@ -1767,3 +1767,8 @@ Fram till dess kan du använda Colleo på din Mac eller ansluta din telefon via 
 Hämta Colleo för Mac
 Ett konto utan abonnemang raderas efter 30 dagar. Du kan skapa det igen när som helst.
 Du kan skapa ditt konto nu. Appen på din Mac fungerar även utan konto.
+Colleo tittar på skärmen för att se vad du frågar om och kontrollera sitt eget arbete.
+Colleo lyssnar medan du håller ned pratknappen så att du kan be om saker med rösten.
+Colleo kan omvandla din röst till text med Apples taligenkänning på den här Mac-datorn. Ingenting skickas iväg.
+Colleo använder Apple-händelser för att styra appar på din Mac när du ber om det.
+Colleo använder Hjälpmedel för att trycka på knappar och skriva i appar åt dig, och för att sluta så fort du rör musen eller tangentbordet.

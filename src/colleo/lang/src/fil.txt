@@ -1767,3 +1767,8 @@ Hanggang noon, gamitin ang Colleo sa Mac mo, o ikonekta ang telepono mo gamit an
 Kunin ang Colleo para sa Mac
 Tinatanggal ang account na walang plan pagkatapos ng 30 araw. Puwede kang gumawa ulit anumang oras.
 Puwede mo nang gawin ang account mo ngayon. Gumagana ang app sa Mac mo kahit wala nito.
+Tinitingnan ng Colleo ang iyong screen para makita ang tinatanong mo at masuri ang sarili nitong gawa.
+Nakikinig ang Colleo habang pinipindot mo ang talk key para makahingi ka gamit ang boses mo.
+Kayang gawing text ng Colleo ang boses mo gamit ang speech recognition ng Apple sa Mac na ito. Walang ipinapadalang data para rito.
+Gumagamit ang Colleo ng Apple Events para kontrolin ang mga app sa iyong Mac kapag hiniling mo.
+Gumagamit ang Colleo ng Accessibility para pumindot ng mga button at mag-type sa mga app para sa iyo, at huminto agad kapag hinawakan mo ang mouse o keyboard.

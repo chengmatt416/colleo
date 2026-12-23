@@ -1682,5 +1682,10 @@
 "Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Μέχρι τότε, χρησιμοποιήστε το Colleo στο Mac σας ή συνδέστε το τηλέφωνό σας μέσω του δικού σας λογαριασμού Cloudflare. Και τα δύο είναι δωρεάν.",
 "Get Colleo for Mac": "Λήψη του Colleo για Mac",
 "An account without a plan is deleted after 30 days. You can create it again at any time.": "Ένας λογαριασμός χωρίς πρόγραμμα διαγράφεται μετά από 30 ημέρες. Μπορείτε να τον δημιουργήσετε ξανά ανά πάσα στιγμή.",
-"You can create your account now. The app on your Mac works without one.": "Μπορείτε να δημιουργήσετε τον λογαριασμό σας τώρα. Η εφαρμογή στο Mac σας λειτουργεί και χωρίς αυτόν."
+"You can create your account now. The app on your Mac works without one.": "Μπορείτε να δημιουργήσετε τον λογαριασμό σας τώρα. Η εφαρμογή στο Mac σας λειτουργεί και χωρίς αυτόν.",
+"Colleo looks at your screen so it can see what you ask about and check its own work.": "Το Colleo βλέπει την οθόνη σας για να καταλαβαίνει τι ζητάτε και να ελέγχει τη δουλειά του.",
+"Colleo listens while you hold the talk key so you can ask for things with your voice.": "Το Colleo ακούει όσο κρατάτε πατημένο το πλήκτρο ομιλίας, ώστε να ζητάτε πράγματα με τη φωνή σας.",
+"Colleo can turn your voice into text with Apple's speech recognition on this Mac. Nothing is sent for it.": "Το Colleo μπορεί να μετατρέπει τη φωνή σας σε κείμενο με την αναγνώριση ομιλίας της Apple σε αυτό το Mac. Δεν αποστέλλεται τίποτα.",
+"Colleo uses Apple Events to control apps on your Mac when you ask it to.": "Το Colleo χρησιμοποιεί Apple Events για να ελέγχει εφαρμογές στο Mac σας όταν του το ζητάτε.",
+"Colleo uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.": "Το Colleo χρησιμοποιεί την Προσβασιμότητα για να πατά κουμπιά και να πληκτρολογεί σε εφαρμογές για εσάς, και να σταματά τη στιγμή που αγγίζετε το ποντίκι ή το πληκτρολόγιο."
 }

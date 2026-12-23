@@ -1767,3 +1767,8 @@ En attendant, utilisez Colleo sur votre Mac ou connectez votre téléphone via v
 Obtenir Colleo pour Mac
 Un compte sans abonnement est supprimé après 30 jours. Vous pourrez le recréer à tout moment.
 Vous pouvez créer votre compte maintenant. L’app sur votre Mac fonctionne sans compte.
+Colleo observe votre écran pour voir ce que vous demandez et vérifier son propre travail.
+Colleo vous écoute tant que vous maintenez la touche de parole pour formuler vos demandes à la voix.
+Colleo peut transcrire votre voix en texte grâce à la reconnaissance vocale d’Apple sur ce Mac. Rien n’est envoyé.
+Colleo utilise les événements Apple pour contrôler les apps sur votre Mac lorsque vous le lui demandez.
+Colleo utilise Accessibilité pour cliquer sur des boutons et saisir du texte dans les apps à votre place, et s’arrête dès que vous touchez la souris ou le clavier.

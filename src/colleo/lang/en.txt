@@ -1682,3 +1682,8 @@ Until then, use Colleo on your Mac, or connect your phone through your own Cloud
 Get Colleo for Mac
 An account without a plan is deleted after 30 days. You can create it again at any time.
 You can create your account now. The app on your Mac works without one.
+Colleo looks at your screen so it can see what you ask about and check its own work.
+Colleo listens while you hold the talk key so you can ask for things with your voice.
+Colleo can turn your voice into text with Apple's speech recognition on this Mac. Nothing is sent for it.
+Colleo uses Apple Events to control apps on your Mac when you ask it to.
+Colleo uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.

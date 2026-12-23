@@ -1767,3 +1767,8 @@ Do tego czasu korzystaj z Colleo na Macu lub połącz telefon przez własne kont
 Pobierz Colleo na Maca
 Konto bez planu jest usuwane po 30 dniach. Możesz je utworzyć ponownie w dowolnym momencie.
 Możesz utworzyć konto teraz. Aplikacja na Macu działa bez niego.
+Colleo patrzy na ekran, żeby widzieć, o co pytasz, i sprawdzać swoją pracę.
+Colleo słucha, gdy przytrzymujesz klawisz rozmowy, żebyś mógł wydawać polecenia głosem.
+Colleo może zamieniać Twój głos na tekst za pomocą rozpoznawania mowy Apple na tym Macu. Nic nie jest w tym celu wysyłane.
+Colleo używa Apple Events do sterowania aplikacjami na Twoim Macu, gdy o to poprosisz.
+Colleo używa Dostępności, żeby naciskać przyciski i pisać w aplikacjach za Ciebie oraz zatrzymać się, gdy tylko dotkniesz myszy lub klawiatury.

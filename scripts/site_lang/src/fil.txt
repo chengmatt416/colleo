@@ -407,3 +407,6 @@ Account
 Hindi kaanib ang Colleo sa OpenAI, Anthropic, Google, Apple o Cloudflare.
 Malapit na
 bawat buwan, kapag nagbukas na
+Hindi nahanap ang page
+Walang ganitong page.
+Pumunta sa start page

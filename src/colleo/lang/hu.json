@@ -1682,5 +1682,10 @@
 "Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Addig is használd a Colleo-t a Mac-eden, vagy csatlakoztasd a telefonodat a saját Cloudflare-fiókodon keresztül. Mindkettő ingyenes.",
 "Get Colleo for Mac": "Colleo letöltése Mac-re",
 "An account without a plan is deleted after 30 days. You can create it again at any time.": "A csomag nélküli fiók 30 nap után törlődik. Bármikor újra létrehozhatod.",
-"You can create your account now. The app on your Mac works without one.": "Most létrehozhatod a fiókodat. A Mac-es alkalmazás enélkül is működik."
+"You can create your account now. The app on your Mac works without one.": "Most létrehozhatod a fiókodat. A Mac-es alkalmazás enélkül is működik.",
+"Colleo looks at your screen so it can see what you ask about and check its own work.": "A Colleo figyeli a képernyődet, hogy lássa, mire kérdezel rá, és ellenőrizhesse a saját munkáját.",
+"Colleo listens while you hold the talk key so you can ask for things with your voice.": "A Colleo figyel, amíg nyomva tartod a beszédgombot, így hanggal is kérhetsz tőle dolgokat.",
+"Colleo can turn your voice into text with Apple's speech recognition on this Mac. Nothing is sent for it.": "A Colleo az Apple ezen a Macen futó beszédfelismerésével szöveggé alakítja a hangodat. Ehhez semmit sem küld el.",
+"Colleo uses Apple Events to control apps on your Mac when you ask it to.": "A Colleo az Apple Events segítségével vezérli a Macen lévő appokat, amikor megkéred rá.",
+"Colleo uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.": "A Colleo a Kisegítő lehetőségek segítségével nyom meg gombokat és gépel helyetted az appokban, és azonnal leáll, amint hozzáérsz az egérhez vagy a billentyűzethez."
 }

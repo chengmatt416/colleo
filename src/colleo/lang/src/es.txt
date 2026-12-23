@@ -1767,3 +1767,8 @@ Mientras tanto, usa Colleo en tu Mac o conecta tu teléfono mediante tu propia c
 Obtener Colleo para Mac
 Una cuenta sin plan se elimina después de 30 días. Puedes volver a crearla en cualquier momento.
 Puedes crear tu cuenta ahora. La app en tu Mac funciona sin una.
+Colleo mira tu pantalla para ver sobre qué preguntas y revisar su propio trabajo.
+Colleo escucha mientras mantienes pulsada la tecla para hablar, así puedes pedir cosas con la voz.
+Colleo puede convertir tu voz en texto con el reconocimiento de voz de Apple en esta Mac. No se envía nada.
+Colleo usa Apple Events para controlar apps en tu Mac cuando se lo pides.
+Colleo usa Accesibilidad para pulsar botones y escribir en apps por ti, y se detiene en cuanto tocas el mouse o el teclado.

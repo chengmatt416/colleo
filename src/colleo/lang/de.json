@@ -1682,5 +1682,10 @@
 "Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Nutze bis dahin Colleo auf deinem Mac oder verbinde dein Telefon über deinen eigenen Cloudflare-Account. Beides ist kostenlos.",
 "Get Colleo for Mac": "Colleo für Mac laden",
 "An account without a plan is deleted after 30 days. You can create it again at any time.": "Ein Account ohne Abo wird nach 30 Tagen gelöscht. Du kannst ihn jederzeit neu erstellen.",
-"You can create your account now. The app on your Mac works without one.": "Du kannst deinen Account jetzt erstellen. Die App auf deinem Mac funktioniert auch ohne."
+"You can create your account now. The app on your Mac works without one.": "Du kannst deinen Account jetzt erstellen. Die App auf deinem Mac funktioniert auch ohne.",
+"Colleo looks at your screen so it can see what you ask about and check its own work.": "Colleo sieht auf deinen Bildschirm, um zu erkennen, worum es geht, und seine eigene Arbeit zu prüfen.",
+"Colleo listens while you hold the talk key so you can ask for things with your voice.": "Colleo hört zu, solange du die Sprechtaste gedrückt hältst, damit du per Sprache Aufgaben geben kannst.",
+"Colleo can turn your voice into text with Apple's speech recognition on this Mac. Nothing is sent for it.": "Colleo kann deine Sprache mit der Apple-Spracherkennung auf diesem Mac in Text umwandeln. Dafür wird nichts gesendet.",
+"Colleo uses Apple Events to control apps on your Mac when you ask it to.": "Colleo nutzt Apple-Events, um Apps auf deinem Mac zu steuern, wenn du darum bittest.",
+"Colleo uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.": "Colleo nutzt die Bedienungshilfen, um für dich Tasten zu drücken und in Apps zu tippen – und stoppt sofort, sobald du Maus oder Tastatur berührst."
 }

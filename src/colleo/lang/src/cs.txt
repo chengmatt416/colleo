@@ -1767,3 +1767,8 @@ Do té doby používejte Colleo na svém Macu, nebo připojte telefon přes vlas
 Získat Colleo pro Mac
 Účet bez předplatného se po 30 dnech smaže. Můžete si ho kdykoli vytvořit znovu.
 Účet si můžete vytvořit hned. Aplikace na vašem Macu funguje i bez něj.
+Colleo se dívá na vaši obrazovku, aby vidělo, na co se ptáte, a mohlo zkontrolovat svou práci.
+Colleo poslouchá, dokud držíte klávesu pro mluvení, takže mu můžete zadávat úkoly hlasem.
+Colleo dokáže převést váš hlas na text pomocí rozpoznávání řeči Apple přímo na tomto Macu. Nic se nikam neodesílá.
+Colleo používá Apple Events k ovládání aplikací na vašem Macu, když ho o to požádáte.
+Colleo používá Zpřístupnění, aby za vás mohlo klikat na tlačítka a psát v aplikacích – a okamžitě přestat, jakmile se dotknete myši nebo klávesnice.

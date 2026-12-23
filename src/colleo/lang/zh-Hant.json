@@ -1682,5 +1682,10 @@
 "Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "在此之前，你可以在 Mac 上使用 Colleo，或透過你自己的 Cloudflare 帳號連接手機。兩者皆免費。",
 "Get Colleo for Mac": "取得 Mac 版 Colleo",
 "An account without a plan is deleted after 30 days. You can create it again at any time.": "沒有訂閱方案的帳號會在 30 天後刪除。你可以隨時重新建立。",
-"You can create your account now. The app on your Mac works without one.": "你現在就可以建立帳號。Mac 上的 App 不用帳號也能使用。"
+"You can create your account now. The app on your Mac works without one.": "你現在就可以建立帳號。Mac 上的 App 不用帳號也能使用。",
+"Colleo looks at your screen so it can see what you ask about and check its own work.": "Colleo 會查看你的螢幕畫面，這樣才能了解你的提問並檢查自己的工作成果。",
+"Colleo listens while you hold the talk key so you can ask for things with your voice.": "按住通話鍵時，Colleo 會聆聽你的聲音，讓你用語音提出需求。",
+"Colleo can turn your voice into text with Apple's speech recognition on this Mac. Nothing is sent for it.": "Colleo 可透過這部 Mac 上的 Apple 語音辨識功能將你的語音轉成文字，不會傳送任何資料。",
+"Colleo uses Apple Events to control apps on your Mac when you ask it to.": "當你提出要求時，Colleo 會使用「Apple 事件」來控制你 Mac 上的 App。",
+"Colleo uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.": "Colleo 會使用「輔助使用」替你在 App 中按按鈕和輸入文字，並在你碰觸滑鼠或鍵盤的瞬間立即停止。"
 }

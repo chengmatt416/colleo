@@ -1767,3 +1767,8 @@ Nutze bis dahin Colleo auf deinem Mac oder verbinde dein Telefon über deinen ei
 Colleo für Mac laden
 Ein Account ohne Abo wird nach 30 Tagen gelöscht. Du kannst ihn jederzeit neu erstellen.
 Du kannst deinen Account jetzt erstellen. Die App auf deinem Mac funktioniert auch ohne.
+Colleo sieht auf deinen Bildschirm, um zu erkennen, worum es geht, und seine eigene Arbeit zu prüfen.
+Colleo hört zu, solange du die Sprechtaste gedrückt hältst, damit du per Sprache Aufgaben geben kannst.
+Colleo kann deine Sprache mit der Apple-Spracherkennung auf diesem Mac in Text umwandeln. Dafür wird nichts gesendet.
+Colleo nutzt Apple-Events, um Apps auf deinem Mac zu steuern, wenn du darum bittest.
+Colleo nutzt die Bedienungshilfen, um für dich Tasten zu drücken und in Apps zu tippen – und stoppt sofort, sobald du Maus oder Tastatur berührst.

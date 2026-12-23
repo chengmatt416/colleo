@@ -1767,3 +1767,8 @@ Trong lúc đó, hãy dùng Colleo trên Mac hoặc kết nối điện thoại 
 Tải Colleo cho Mac
 Tài khoản chưa có gói sẽ bị xoá sau 30 ngày. Bạn có thể tạo lại bất cứ lúc nào.
 Bạn có thể tạo tài khoản ngay. Ứng dụng trên Mac vẫn hoạt động khi không có tài khoản.
+Colleo xem màn hình của bạn để thấy những gì bạn hỏi và tự kiểm tra công việc của mình.
+Colleo lắng nghe khi bạn giữ phím nói để bạn có thể yêu cầu bằng giọng nói.
+Colleo có thể chuyển giọng nói của bạn thành văn bản bằng tính năng nhận dạng giọng nói của Apple trên máy Mac này. Không có dữ liệu nào được gửi đi.
+Colleo sử dụng Apple Events để điều khiển các ứng dụng trên máy Mac của bạn khi bạn yêu cầu.
+Colleo sử dụng Trợ năng để bấm nút và nhập liệu trong ứng dụng giúp bạn, đồng thời dừng ngay khi bạn chạm vào chuột hoặc bàn phím.

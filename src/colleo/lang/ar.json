@@ -1682,5 +1682,10 @@
 "Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "حتى ذلك الحين، استخدم Colleo على Mac، أو صل هاتفك عبر حسابك في Cloudflare. كلاهما مجاني.",
 "Get Colleo for Mac": "احصل على Colleo لـ Mac",
 "An account without a plan is deleted after 30 days. You can create it again at any time.": "يُحذف الحساب الذي لا يحتوي على باقة بعد 30 يوماً. يمكنك إنشاؤه مجدداً في أي وقت.",
-"You can create your account now. The app on your Mac works without one.": "يمكنك إنشاء حسابك الآن. يعمل التطبيق على Mac بدونه."
+"You can create your account now. The app on your Mac works without one.": "يمكنك إنشاء حسابك الآن. يعمل التطبيق على Mac بدونه.",
+"Colleo looks at your screen so it can see what you ask about and check its own work.": "ينظر Colleo إلى شاشتك ليتمكن من رؤية ما تسأل عنه والتحقق من عمله.",
+"Colleo listens while you hold the talk key so you can ask for things with your voice.": "يستمع Colleo أثناء ضغطك على مفتاح التحدث لتتمكن من طلب ما تريد بصوتك.",
+"Colleo can turn your voice into text with Apple's speech recognition on this Mac. Nothing is sent for it.": "يمكن لـ Colleo تحويل صوتك إلى نص باستخدام ميزة التعرّف على الكلام من Apple على هذا الـ Mac. لا يتم إرسال أي شيء لذلك.",
+"Colleo uses Apple Events to control apps on your Mac when you ask it to.": "يستخدم Colleo أحداث Apple للتحكم في التطبيقات على جهاز Mac الخاص بك عندما تطلب منه ذلك.",
+"Colleo uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.": "يستخدم Colleo تسهيلات الاستخدام للضغط على الأزرار والكتابة في التطبيقات نيابةً عنك، وللتوقف فور لمسك للماوس أو لوحة المفاتيح."
 }

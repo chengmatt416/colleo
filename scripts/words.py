@@ -1,6 +1,7 @@
 """The sentences people see, and whether every language has them.
 
     scripts/words.py list            every English sentence in the Mac app, one per line, {0} for a part that changes
+    scripts/words.py permissions Colleo.app   the questions macOS asks for the app, in every language
     scripts/words.py build           src/colleo/lang/<code>.json from en.txt and src/<code>.txt
     scripts/words.py check           sentences in the app that no list knows, and damaged or missing translations
 
@@ -11,6 +12,7 @@ The app looks its text up when it is drawn (app/Sources/ColleoCore/Words.swift),
 
 import ast
 import json
+import plistlib
 import re
 import sys
 from pathlib import Path
@@ -273,13 +275,34 @@ def build() -> list[str]:
     return bad
 
 
+def permission_texts() -> dict[str, str]:
+    """What macOS shows when it asks for the microphone, the screen and so on: {key in Info.plist: English}."""
+    plist = plistlib.loads((ROOT / "app/Resources/Colleo-Info.plist").read_bytes())
+    return {k: v for k, v in plist.items() if k.endswith("UsageDescription")}
+
+
+def permissions(app: Path) -> None:
+    """Put them into a built app in every language: Contents/Resources/<code>.lproj/InfoPlist.strings."""
+    texts = permission_texts()
+    for f in sorted(LANG.glob("*.json")):
+        said = json.loads(f.read_text(encoding="utf-8"))
+        folder = app / "Contents/Resources" / f"{f.stem}.lproj"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "InfoPlist.strings").write_bytes(plistlib.dumps({k: said[v] for k, v in texts.items()}))
+
+
 def check() -> list[str]:
     known = set(master()) | {
         x.replace("\\n", "\n") for x in (LANG / "not-shown.txt").read_text(encoding="utf-8").splitlines()
     }
     bad = [
         f"new sentence, add it to en.txt or not-shown.txt: {k!r} ({w})"
-        for k, w in (app_sentences() | phone_sentences() | brain_sentences()).items()
+        for k, w in (
+            app_sentences()
+            | phone_sentences()
+            | brain_sentences()
+            | dict.fromkeys(permission_texts().values(), "Info.plist")
+        ).items()
         if k not in known
     ]
     before = {f: f.read_text(encoding="utf-8") for f in [*LANG.glob("*.json"), PHONE]}
@@ -293,7 +316,9 @@ def check() -> list[str]:
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "check"
-    if what == "list":
+    if what == "permissions":
+        permissions(Path(sys.argv[2]))
+    elif what == "list":
         for k, where in app_sentences().items():
             print(where, "|", k.replace("\n", "\\n"))
     else:

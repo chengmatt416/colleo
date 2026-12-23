@@ -1767,3 +1767,8 @@ Fino ad allora, usa Colleo sul Mac o collega il telefono tramite il tuo account 
 Scarica Colleo per Mac
 Un account senza piano viene eliminato dopo 30 giorni. Puoi ricrearlo in qualsiasi momento.
 Puoi creare il tuo account ora. L'app sul Mac funziona anche senza.
+Colleo guarda il tuo schermo per vedere cosa gli chiedi e controllare il proprio lavoro.
+Colleo ti ascolta mentre tieni premuto il tasto per parlare, così puoi chiedere cose con la voce.
+Colleo può trasformare la tua voce in testo con il riconoscimento vocale di Apple su questo Mac. Non viene inviato nulla.
+Colleo usa gli Eventi Apple per controllare le app sul tuo Mac quando glielo chiedi.
+Colleo usa Accessibilità per premere pulsanti e scrivere nelle app al posto tuo, e si ferma appena tocchi il mouse o la tastiera.

@@ -1767,3 +1767,8 @@ Sementara itu, gunakan Colleo pada Mac anda, atau sambungkan telefon anda melalu
 Dapatkan Colleo untuk Mac
 Akaun tanpa pelan akan dipadamkan selepas 30 hari. Anda boleh menciptanya semula pada bila-bila masa.
 Anda boleh cipta akaun anda sekarang. App pada Mac anda berfungsi tanpanya.
+Colleo melihat skrin anda supaya ia dapat melihat perkara yang anda tanya dan menyemak kerjanya sendiri.
+Colleo mendengar semasa anda menahan kekunci cakap supaya anda boleh meminta sesuatu dengan suara anda.
+Colleo boleh menukar suara anda kepada teks dengan pengecaman pertuturan Apple pada Mac ini. Tiada apa-apa yang dihantar untuknya.
+Colleo menggunakan Apple Events untuk mengawal app pada Mac anda apabila anda memintanya.
+Colleo menggunakan Kebolehcapaian untuk menekan butang dan menaip dalam app untuk anda, serta berhenti sebaik sahaja anda menyentuh tetikus atau papan kekunci.

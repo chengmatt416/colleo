@@ -1767,3 +1767,8 @@ O zamana kadar Colleo'yu Mac'inizde kullanın veya telefonunuzu kendi Cloudflare
 Mac için Colleo'yu edinin
 Planı olmayan hesaplar 30 gün sonra silinir. İstediğiniz zaman yeniden oluşturabilirsiniz.
 Hesabınızı şimdi oluşturabilirsiniz. Mac'inizdeki uygulama hesap olmadan da çalışır.
+Colleo, sorduğunuz şeyleri görebilmek ve kendi işini kontrol edebilmek için ekranınıza bakar.
+Colleo, sesli olarak bir şeyler isteyebilmeniz için konuşma tuşunu basılı tuttuğunuz sürece dinler.
+Colleo, bu Mac'teki Apple konuşma tanıma özelliğiyle sesinizi metne dönüştürebilir. Bunun için hiçbir veri gönderilmez.
+Colleo, istediğinizde Mac'inizdeki uygulamaları kontrol etmek için Apple Events'i kullanır.
+Colleo, uygulamalarda sizin yerinize düğmelere basmak, yazı yazmak ve fareye veya klavyeye dokunduğunuz anda durmak için Erişilebilirlik'i kullanır.

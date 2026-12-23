@@ -1682,5 +1682,10 @@
 "Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "그동안 Mac에서 Colleo를 사용하거나, 본인의 Cloudflare 계정을 통해 휴대폰을 연결해 보세요. 둘 다 무료입니다.",
 "Get Colleo for Mac": "Mac용 Colleo 받기",
 "An account without a plan is deleted after 30 days. You can create it again at any time.": "플랜이 없는 계정은 30일 후 삭제됩니다. 언제든 다시 만들 수 있습니다.",
-"You can create your account now. The app on your Mac works without one.": "지금 계정을 만들 수 있습니다. Mac 앱은 계정 없이도 작동합니다."
+"You can create your account now. The app on your Mac works without one.": "지금 계정을 만들 수 있습니다. Mac 앱은 계정 없이도 작동합니다.",
+"Colleo looks at your screen so it can see what you ask about and check its own work.": "Colleo가 화면을 보고 질문한 내용을 파악하며, 스스로 작업 결과를 확인합니다.",
+"Colleo listens while you hold the talk key so you can ask for things with your voice.": "말하기 키를 누르고 있는 동안 Colleo가 음성을 듣고 요청을 처리합니다.",
+"Colleo can turn your voice into text with Apple's speech recognition on this Mac. Nothing is sent for it.": "Colleo는 이 Mac의 Apple 음성 인식을 사용해 음성을 텍스트로 바꿀 수 있습니다. 이 과정에서 어떤 내용도 전송되지 않습니다.",
+"Colleo uses Apple Events to control apps on your Mac when you ask it to.": "Colleo는 요청에 따라 Mac의 앱을 제어하기 위해 Apple Events를 사용합니다.",
+"Colleo uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.": "Colleo는 손쉬운 사용을 통해 앱에서 버튼을 누르고 텍스트를 입력하며, 마우스나 키보드를 만지는 즉시 멈춥니다."
 }

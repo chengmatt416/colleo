@@ -1767,3 +1767,8 @@ Até lá, use o Colleo no Mac ou conecte seu telefone pela sua própria conta do
 Baixar o Colleo para Mac
 Uma conta sem plano é apagada após 30 dias. Você pode criá-la novamente a qualquer momento.
 Você pode criar sua conta agora. O app no Mac funciona mesmo sem uma.
+O Colleo olha a sua tela para ver o que você pede e conferir o próprio trabalho.
+O Colleo escuta enquanto você segura a tecla de falar para que você possa pedir coisas por voz.
+O Colleo pode transformar sua voz em texto usando o reconhecimento de fala da Apple neste Mac. Nada é enviado para fora.
+O Colleo usa o Apple Events para controlar apps no seu Mac quando você pedir.
+O Colleo usa a Acessibilidade para clicar em botões e digitar em apps para você, e para parar assim que você tocar no mouse ou no teclado.

@@ -1682,5 +1682,10 @@
 "Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "ততক্ষণ পর্যন্ত আপনার Mac-এ Colleo ব্যবহার করুন, অথবা আপনার নিজের Cloudflare অ্যাকাউন্টের মাধ্যমে ফোন সংযুক্ত করুন। দুটিই ফ্রি।",
 "Get Colleo for Mac": "Mac-এর জন্য Colleo নিন",
 "An account without a plan is deleted after 30 days. You can create it again at any time.": "প্ল্যান ছাড়া অ্যাকাউন্ট ৩০ দিন পর মুছে ফেলা হয়। আপনি যেকোনো সময় এটি আবার তৈরি করতে পারবেন।",
-"You can create your account now. The app on your Mac works without one.": "আপনি এখনই আপনার অ্যাকাউন্ট তৈরি করতে পারেন। অ্যাকাউন্ট ছাড়াও আপনার Mac-এ অ্যাপটি কাজ করে।"
+"You can create your account now. The app on your Mac works without one.": "আপনি এখনই আপনার অ্যাকাউন্ট তৈরি করতে পারেন। অ্যাকাউন্ট ছাড়াও আপনার Mac-এ অ্যাপটি কাজ করে।",
+"Colleo looks at your screen so it can see what you ask about and check its own work.": "আপনি কী জানতে চাইছেন তা দেখতে এবং নিজের কাজ যাচাই করতে Colleo আপনার স্ক্রিন দেখে।",
+"Colleo listens while you hold the talk key so you can ask for things with your voice.": "আপনি কথা বলার কী ধরে রাখলে Colleo শোনে, যাতে আপনি মুখে বলেই কাজ করতে পারেন।",
+"Colleo can turn your voice into text with Apple's speech recognition on this Mac. Nothing is sent for it.": "এই Mac-এ Apple-এর স্পিচ রিকগনিশন ব্যবহার করে Colleo আপনার কথাকে টেক্সটে রূপান্তর করতে পারে। এর জন্য বাইরে কিছু পাঠানো হয় না।",
+"Colleo uses Apple Events to control apps on your Mac when you ask it to.": "আপনি বললে আপনার Mac-এর অ্যাপগুলো নিয়ন্ত্রণ করতে Colleo Apple Events ব্যবহার করে।",
+"Colleo uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.": "আপনার হয়ে অ্যাপে বোতাম চাপতে ও টাইপ করতে এবং আপনি মাউস বা কীবোর্ড স্পর্শ করামাত্র থেমে যেতে Colleo অ্যাক্সেসিবিলিটি ব্যবহার করে।"
 }

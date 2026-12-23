@@ -1767,3 +1767,8 @@ Până atunci, folosește Colleo pe Mac sau conectează-ți telefonul prin propr
 Descarcă Colleo pentru Mac
 Un cont fără abonament este șters după 30 de zile. Îl poți crea din nou oricând.
 Îți poți crea contul acum. Aplicația de pe Mac funcționează și fără cont.
+Colleo se uită la ecranul tău ca să vadă despre ce întrebi și să își verifice propria muncă.
+Colleo ascultă cât timp ții apăsată tasta de vorbire, ca să îi poți cere lucruri cu vocea.
+Colleo îți poate transforma vocea în text cu recunoașterea vocală Apple de pe acest Mac. Nimic nu este trimis pentru asta.
+Colleo folosește Apple Events pentru a controla aplicațiile de pe Mac când îi ceri asta.
+Colleo folosește Accesibilitate pentru a apăsa butoane și a tasta în aplicații în locul tău și pentru a se opri în clipa în care atingi mouse-ul sau tastatura.

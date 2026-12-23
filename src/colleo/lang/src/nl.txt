@@ -1767,3 +1767,8 @@ Gebruik tot die tijd Colleo op je Mac, of verbind je telefoon via je eigen Cloud
 Download Colleo voor Mac
 Een account zonder abonnement wordt na 30 dagen verwijderd. Je kunt het op elk moment opnieuw aanmaken.
 Je kunt nu je account aanmaken. De app op je Mac werkt ook zonder account.
+Colleo kijkt naar je scherm zodat het ziet waar je om vraagt en zijn eigen werk kan controleren.
+Colleo luistert zolang je de spreektoets ingedrukt houdt, zodat je dingen met je stem kunt vragen.
+Colleo kan je stem omzetten in tekst met de spraakherkenning van Apple op deze Mac. Hiervoor wordt niets verstuurd.
+Colleo gebruikt Apple Events om apps op je Mac te bedienen wanneer je daarom vraagt.
+Colleo gebruikt Toegankelijkheid om voor je op knoppen te drukken en in apps te typen, en om te stoppen zodra je de muis of het toetsenbord aanraakt.

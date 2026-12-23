@@ -1767,3 +1767,8 @@ Sementara itu, gunakan Colleo di Mac Anda, atau hubungkan ponsel Anda melalui ak
 Dapatkan Colleo untuk Mac
 Akun tanpa paket akan dihapus setelah 30 hari. Anda dapat membuatnya lagi kapan saja.
 Anda dapat membuat akun sekarang. Aplikasi di Mac Anda tetap berfungsi tanpa akun.
+Colleo melihat layar Anda agar dapat melihat apa yang Anda tanyakan dan memeriksa pekerjaannya sendiri.
+Colleo mendengarkan saat Anda menahan tombol bicara agar Anda dapat meminta sesuatu dengan suara.
+Colleo dapat mengubah suara Anda menjadi teks dengan pengenalan suara Apple di Mac ini. Tidak ada yang dikirim untuk itu.
+Colleo menggunakan Apple Events untuk mengontrol app di Mac Anda saat Anda memintanya.
+Colleo menggunakan Aksesibilitas untuk menekan tombol dan mengetik di app untuk Anda, serta berhenti begitu Anda menyentuh mouse atau keyboard.

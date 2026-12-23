@@ -126,6 +126,8 @@ make_app() {
     for f in ../src/colleo/lang/*.json; do
       plutil -insert CFBundleLocalizations -string "$(basename "$f" .json)" -append "$app/Contents/Info.plist"
     done
+    # What macOS itself asks for the app (microphone, screen, Accessibility), in the same languages.
+    python3 ../scripts/words.py permissions "$app"
     # The iPad app, shown on an iPad that is a second screen (Sidecar).
     mkdir -p "$app/Contents/Resources/phone"
     cp ../src/colleo/phone/worker/{app.html,app.css,app.js.txt,words.txt,icon.png} "$app/Contents/Resources/phone/"

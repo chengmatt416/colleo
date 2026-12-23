@@ -1767,3 +1767,8 @@ Addig is használd a Colleo-t a Mac-eden, vagy csatlakoztasd a telefonodat a saj
 Colleo letöltése Mac-re
 A csomag nélküli fiók 30 nap után törlődik. Bármikor újra létrehozhatod.
 Most létrehozhatod a fiókodat. A Mac-es alkalmazás enélkül is működik.
+A Colleo figyeli a képernyődet, hogy lássa, mire kérdezel rá, és ellenőrizhesse a saját munkáját.
+A Colleo figyel, amíg nyomva tartod a beszédgombot, így hanggal is kérhetsz tőle dolgokat.
+A Colleo az Apple ezen a Macen futó beszédfelismerésével szöveggé alakítja a hangodat. Ehhez semmit sem küld el.
+A Colleo az Apple Events segítségével vezérli a Macen lévő appokat, amikor megkéred rá.
+A Colleo a Kisegítő lehetőségek segítségével nyom meg gombokat és gépel helyetted az appokban, és azonnal leáll, amint hozzáérsz az egérhez vagy a billentyűzethez.

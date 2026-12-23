@@ -1767,3 +1767,8 @@ Indtil da kan du bruge Colleo på din Mac eller forbinde din telefon via din ege
 Hent Colleo til Mac
 En konto uden abonnement slettes efter 30 dage. Du kan oprette den igen når som helst.
 Du kan oprette din konto nu. Appen på din Mac virker også uden.
+Colleo ser på din skærm, så den kan se, hvad du spørger om, og tjekke sit eget arbejde.
+Colleo lytter, mens du holder taletasten nede, så du kan bede om ting med din stemme.
+Colleo kan omdanne din stemme til tekst med Apples talegenkendelse på denne Mac. Intet sendes videre.
+Colleo bruger Apple Events til at styre apps på din Mac, når du beder den om det.
+Colleo bruger Tilgængelighed til at trykke på knapper og skrive i apps for dig, og til at stoppe i samme øjeblik du rører musen eller tastaturet.

@@ -1767,3 +1767,8 @@ Siihen asti voit käyttää Colleota Macillasi tai yhdistää puhelimesi oman Cl
 Hanki Colleo Macille
 Tilaukseton tili poistetaan 30 päivän kuluttua. Voit luoda sen milloin tahansa uudelleen.
 Voit luoda tilisi nyt. Mac-sovellus toimii myös ilman tiliä.
+Colleo katsoo näyttöäsi, jotta se näkee, mistä kysyt, ja voi tarkistaa oman työnsä.
+Colleo kuuntelee, kun pidät puhenäppäintä painettuna, jotta voit pyytää asioita äänelläsi.
+Colleo voi muuntaa puheesi tekstiksi Applen puheentunnistuksella tässä Macissa. Mitään ei lähetetä muualle.
+Colleo ohjaa Macisi appeja Apple Eventsillä, kun pyydät sitä.
+Colleo käyttää Käyttöapua painikkeiden painamiseen ja kirjoittamiseen appeissa puolestasi sekä pysähtyy heti, kun kosket hiireen tai näppäimistöön.
