@@ -76,7 +76,7 @@ def literals(text: str):
 def app_sentences(only: str = "") -> dict[str, str]:
     found: dict[str, str] = {}
     for f in sorted((ROOT / "app/Sources").rglob("*.swift")):
-        if SKIP_FILES.search(str(f)) or only not in f.name:
+        if SKIP_FILES.search(f.as_posix()) or only not in f.name:
             continue
         text = f.read_text(encoding="utf-8")
         for pos, v in literals(text):
@@ -181,7 +181,7 @@ def brain_sentences() -> dict[str, str]:
     """What the background program says to a person: errors and messages, not its instructions for models."""
     found: dict[str, str] = {}
     for f in sorted((ROOT / "src/colleo").rglob("*.py")):
-        if not re.search(r"/(server|team|phone)/", str(f)) and f.name not in ("errors.py",):
+        if not re.search(r"/(server|team|phone)/", f.as_posix()) and f.name not in ("errors.py",):
             continue
         tree = ast.parse(f.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
