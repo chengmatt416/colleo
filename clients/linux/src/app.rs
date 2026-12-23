@@ -83,12 +83,13 @@ pub fn main(args: &[String]) -> i32 {
 /// One running app: the name to show and pass back, and its process.
 /// Parts of the desktop that are on the accessibility bus as apps are. Their
 /// names in /proc end after 15 characters.
-const DESKTOP: [&str; 5] = [
+const DESKTOP: [&str; 6] = [
     "gnome-shell",
     "mutter-x11-fram", // the title bars of X11 apps
     "xdg-desktop-por",
     "gsd-",
     "ibus-",
+    "gnome-control-center-", // asks about shortcuts; Settings itself has no "-" there
 ];
 
 /// The apps to pick from; `active`: the processes whose window has the keyboard.
@@ -143,12 +144,18 @@ mod tests {
             c(7, &["Calculator"]),
             c(6, &["mutter-x11-fram", "mutter-x11-frames"]),
             c(5, &["xdg-desktop-por", "xdg-desktop-portal-gnome"]),
+            c(
+                4,
+                &["gnome-control-c", "gnome-control-center-global-shortcuts-provider"],
+            ),
+            c(3, &["gnome-control-c", "gnome-control-center"]),
         ];
         let v = describe(all, &[5, 9]);
         assert_eq!(
             v,
             serde_json::json!([
                 {"name": "Calculator", "pid": 7, "active": false},
+                {"name": "gnome-control-center", "pid": 3, "active": false},
                 {"name": "Text Editor", "pid": 9, "active": true}
             ])
         );

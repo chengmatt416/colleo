@@ -1908,7 +1908,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         def activated(event):
             try:
                 pid = event.source.get_process_id()
-                name = Path(f"/proc/{pid}/comm").read_text().strip()
+                name = computer.process_name(pid)
             except (GLib.Error, OSError):
                 return
             if pid == os.getpid():

@@ -202,7 +202,18 @@ class Client:
 
 
 # Parts of the desktop that say "active" as apps do; /proc cuts names after 15 characters.
-DESKTOP = ("gnome-shell", "mutter-x11-fram", "xdg-desktop-por", "gsd-", "ibus-")
+# The last one asks about shortcuts; without its "-" it would be GNOME's Settings.
+DESKTOP = ("gnome-shell", "mutter-x11-fram", "xdg-desktop-por", "gsd-", "ibus-", "gnome-control-center-")
+
+
+def process_name(pid, proc=Path("/proc")):
+    """The program's name, whole where /proc's own is cut."""
+    name = (proc / str(pid) / "comm").read_text().strip()
+    if len(name) == 15:
+        whole = os.path.basename((proc / str(pid) / "cmdline").read_bytes().split(b"\0")[0].decode("utf-8", "replace"))
+        if whole.startswith(name):
+            return whole
+    return name
 
 
 def apps(run=launcher):

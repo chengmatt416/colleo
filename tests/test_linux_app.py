@@ -1696,3 +1696,16 @@ def test_a_colleagues_share_dialog_is_explained_too(tmp_path):
     assert ui.desk_open and "the window of Notes" in ui.desk_card
     ui.desk_event("c1", {"event": "ready", "target_pid": 7})
     assert not ui.desk_open
+
+
+def test_the_desktops_shortcut_question_is_not_an_app_of_the_users(tmp_path):
+    for pid, exe in (
+        ("1", "gnome-control-center-global-shortcuts-provider"),
+        ("2", "gnome-control-center"),
+        ("3", "gedit"),
+    ):
+        (tmp_path / pid).mkdir()
+        (tmp_path / pid / "comm").write_text(exe[:15] + "\n")
+        (tmp_path / pid / "cmdline").write_bytes(f"/usr/libexec/{exe}\0--x\0".encode())
+    names = [app.computer.process_name(p, tmp_path) for p in ("1", "2", "3")]
+    assert [n.startswith(app.computer.DESKTOP) for n in names] == [True, False, False]
