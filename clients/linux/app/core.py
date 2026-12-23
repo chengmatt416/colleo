@@ -14,6 +14,7 @@ import time
 import models
 import store as stores
 from choosing import Choosing
+from team import Teaming
 
 CAPABILITIES = ["draw", "draw.visible", "task.pause", "task.steer", "plan", "team", "team.desk", "live", "voice.out"]
 # An approval in the first half second was already on its way (BuddyModel.approveSettle).
@@ -52,7 +53,7 @@ class Port:
     def front_app(self): ...  # -> the app the user is in, as (name, pid), or None
     def draw(self, event): ...  # a line, its end, or {"clear": True}
     def fly(self, x, y): ...
-    def notify(self, title, text): ...
+    def notify(self, title, text, sound=False): ...
     def focus_back(self): ...
     def typing(self): ...  # -> whether the bar has the keyboard
     def speak(self, text): ...
@@ -60,7 +61,20 @@ class Port:
     def quiet(self): ...
     def microphone(self, on, why): ...
     def page(self, message): ...
-    def desk(self, opened): ...
+    def desk(self, opened): ...  # a session with the app a colleague works in, or its end
+    def desk_send(self, who, kind, data): ...
+    def colleague_voice(self, text, who, voice, seat): ...  # after the others; on_speaking says who is heard
+    def colleagues_quiet(self): ...
+    def colleagues_busy(self):
+        return False
+
+    def hear(self, pcm, done): ...  # speech to text on this computer: done(text or "")
+    def sound(self, name): ...  # "finished" or "asks"
+    def idle(self):  # seconds since the user's last touch
+        return 0
+
+    def open_window(self, name): ...
+    def close_window(self, name): ...
     def keys(self): ...  # -> names of the saved keys
     def key(self, name): ...  # -> the key itself, to ask its own service with
     def work(self, fn, done): ...  # fn() on a thread, then done(what it said)
@@ -90,7 +104,7 @@ def step_words(line):
     return DONE.get(verb, line), ""
 
 
-class App(Choosing):
+class App(Choosing, Teaming):
     def __init__(self, port, settings, history, memory, words):
         self.port, self.settings, self.history, self.memory, self.words = port, settings, history, memory, words
         self.status = "off"  # off, connecting, connected, unreachable
@@ -123,7 +137,7 @@ class App(Choosing):
         self.plan_timer = None
         self.expanded = False
         self.dialogue = False
-        self.listening = None  # None, "ask" or "walkie"
+        self.listening = None  # None or "ask"
         self.live = False
         self.call = False
         self.muted = False
@@ -132,10 +146,8 @@ class App(Choosing):
         self.heard = ""
         self.remembered = set()
         self.stopped_by_user = set()
-        self.team = None
         self.phone = None
         self.team_memory = []
-        self.news = []
         self.speech = {}  # model id -> missing, ready, failed or 0..1
         self.speech_working = None
         self.capture_problem = None
@@ -143,6 +155,7 @@ class App(Choosing):
         self.practising = False  # the wizard's try-out: a dry run whatever the settings say
         self.confirm_waits = {}
         self.init_choosing()
+        self.init_team()
 
     # ---- the session
 
@@ -249,6 +262,7 @@ class App(Choosing):
         self.port.changed()
 
     def drop_session(self):
+        self.team_lost()
         self.prompts.clear()
         self.set_prompt(None)
         self.run_state = {"paused": False, "takeover": False, "reason": None}
@@ -477,9 +491,7 @@ class App(Choosing):
         self.ask_user("takeover", d["takeover_id"], d["reason"], d["countdown_s"])
 
     def brain_request_closed(self, d):
-        self.prompts = [p for p in self.prompts if p["id"] != d["id"]]
-        if self.prompt and self.prompt["id"] == d["id"]:
-            self.next_prompt()
+        self.withdraw(d["id"])
 
     def brain_computer_safety_started(self, d):
         if at := d.get("global"):
@@ -532,21 +544,6 @@ class App(Choosing):
         if d.get("interrupted"):
             self.port.quiet()
 
-    def brain_team_updated(self, d):
-        self.team = d
-
-    def brain_team_news(self, d):
-        self.news = [d, *self.news][:20]
-        who = d["who"]
-        if d["kind"] in ("done", "ready", "error", "ask", "mention", "announce", "present"):
-            self.port.notify(who, d["text"])
-
-    def brain_team_voice(self, d):
-        self.port.speak(d["text"])
-
-    def brain_team_desk(self, d):
-        self.port.desk(d)
-
     def brain_team_memory(self, d):
         self.team_memory = d["facts"]
 
@@ -576,10 +573,18 @@ class App(Choosing):
         # The wait is the user's setting, but never longer than the brain waits.
         limit = min(seconds, self.settings["countdown"]) if kind == "confirm" else seconds
         q = {"kind": kind, "id": ident, "text": text, "total": limit, "left": limit, **more}
-        self.prompts.append(q)
+        # Colleo's own questions go before the team's.
+        at = next((i for i, x in enumerate(self.prompts) if "answer" in x and "answer" not in q), len(self.prompts))
+        self.prompts.insert(at, q)
         if self.prompt is None:
             self.next_prompt()
         self.port.quiet()
+
+    def withdraw(self, ident):
+        """It was answered elsewhere, or is no longer needed."""
+        self.prompts = [p for p in self.prompts if p["id"] != ident]
+        if self.prompt and self.prompt["id"] == ident:
+            self.next_prompt()
 
     def next_prompt(self):
         self.set_prompt(self.prompts.pop(0) if self.prompts else None)
@@ -635,10 +640,16 @@ class App(Choosing):
             if value is not None and not (type(value) is int and 1 <= value <= len(q["options"])):
                 return
             label = q["options"][value - 1] if value else None
-            self.send("decision.reply", decision_id=ident, choice=value, label=label)
+            if answer := q.get("answer"):
+                answer(label)
+            else:
+                self.send("decision.reply", decision_id=ident, choice=value, label=label)
         else:
             text = value.strip() if isinstance(value, str) else None
-            self.send("clarify.reply", clarify_id=ident, text=text or None)
+            if answer := q.get("answer"):
+                answer(text or None)
+            else:
+                self.send("clarify.reply", clarify_id=ident, text=text or None)
         self.next_prompt()
         self.port.changed()
 
@@ -760,6 +771,11 @@ class App(Choosing):
         if self.listening:
             self.listening = None
             self.port.microphone(False, "")
+        if self.recording is not None:
+            self.recording = self.walkie = None
+            self.port.microphone(False, "walkie")
+        self.team_muted = self.meeting_mic
+        self.port.colleagues_quiet()
         self.prompts.clear()
         if self.prompt:
             self.reply(self.prompt["id"], None)
@@ -873,8 +889,10 @@ class App(Choosing):
 
     def talk(self, down, why="ask"):
         """Hold to talk."""
+        if why == "walkie":
+            return self.start_walkie() if down else self.stop_walkie()
         if down:
-            if self.listening or self.live:
+            if self.listening or self.live or self.recording is not None or self.meeting_mic:
                 return
             if self.status != "connected":
                 self.connect()
@@ -883,20 +901,15 @@ class App(Choosing):
                 return self.show_problem("Pick a speech model in Settings, Model & Voice, to talk to Colleo.")
             self.port.quiet()
             self.listening = why
-            if why == "walkie":
-                self.team_command("walkie", ok=True)
             self.port.microphone(True, why)
             if not self.prompt:
                 self.set_state("listening")
         elif self.listening:
             why, self.listening = self.listening, None
             self.port.microphone(False, why)
-            if why == "walkie":
-                self.team_command("walkie", ok=False)
-            else:
-                self.send("input.audio.end")
+            self.send("input.audio.end")
             if not self.prompt:
-                self.set_state("thinking" if why == "ask" else "idle")
+                self.set_state("thinking")
 
     def act_talk(self, on, why="ask"):
         self.talk(bool(on), why)
@@ -1004,12 +1017,6 @@ class App(Choosing):
     def act_history_clear(self):
         self.history.tasks = [t for t in self.history.tasks if t["state"] in ("active", "queued")]
         self.history.save()
-
-    def act_team(self, action, **more):
-        self.team_command(action, **more)
-
-    def team_command(self, action, **more):
-        self.send("team.command", action=action, **more)
 
     def phone_settings(self):
         s = self.settings
@@ -1192,6 +1199,7 @@ class App(Choosing):
             "answer": w(self.answer) if self.problem else self.answer, "problem": self.problem,
             "run": self.run_state, "takeover": self.run_state["takeover"] or self.takeover_wanted,
             "planNext": self.plan_next, "planPossible": self.mode != "guide",
+            "people": [{k: c.get(k) or "" for k in ("id", "name", "role", "color")} for c in self.colleagues],
             "plan": self.plan, "planCard": self.plan_card,
             "planLeft": None if self.plan_deadline is None else max(0, self.plan_deadline - now),
             "task": task and {"title": task["title"], "for": time.time() - task["started"]},

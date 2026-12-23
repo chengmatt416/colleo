@@ -20,10 +20,10 @@ function h(what, props, ...kids) {
   if (props && (props.nodeType || typeof props !== "object" || Array.isArray(props))) { kids.unshift(props); props = null; }
   for (const [k, v] of Object.entries(props || {})) {
     if (v === undefined || v === null || v === false) continue;
-    if (k.startsWith("on")) e[k] = v;
+    if (k.startsWith("on")) { e[k] = v; (e._on ||= []).push(k); }
     else if (k === "style") for (const [n, s] of Object.entries(v)) e.style.setProperty(n, s);
     else if (k in e && k !== "list" && typeof v !== "string") e[k] = v;
-    else if (k === "value") e.value = v;
+    else if (k === "value") { e.value = v; e._value = v; }
     else e.setAttribute(k, v === true ? "" : v);
   }
   e.append(...kids.flat(9).filter((k) => k !== null && k !== undefined && k !== false && k !== true));

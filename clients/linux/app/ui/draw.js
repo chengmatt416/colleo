@@ -155,7 +155,7 @@ function one(c, i, t) {
 }
 
 // A note or the answer: beside its target, never over it, never off the screen.
-function card(i) {
+function callout(i) {
   const answer = i.shape === "answer";
   const e = h("div.sheet.glass.solid-edge" + (answer ? ".answer" : ""), { "data-hit": answer || null },
     h("header", h("i.mark", { style: { background: colorOf(i) } }, "F"), h("span", answer ? "Colleo" : ""),
@@ -196,7 +196,7 @@ const PAGES = {
     const now = performance.now() / 1000, ids = new Set(s.items.map((i) => i.id));
     for (const i of s.items) {
       if (!born.has(i.id)) born.set(i.id, now);
-      if (["card", "answer"].includes(i.shape) && !cards.has(i.id)) cards.set(i.id, card(i));
+      if (["card", "answer"].includes(i.shape) && !cards.has(i.id)) cards.set(i.id, callout(i));
     }
     for (const [id, e] of cards) if (!ids.has(id)) { e.remove(); cards.delete(id); }
     for (const id of born.keys()) if (!ids.has(id)) born.delete(id);
@@ -224,6 +224,7 @@ const PAGES = {
   },
 
   note(s) {
+    if (s.project) return projectNote(s);
     const p = s.plan;
     if (!p) return root.replaceChildren();
     const counted = p.steps.filter((x) => x.status !== "skipped");
@@ -236,7 +237,7 @@ const PAGES = {
     const shown = p.steps.slice(from, from + 8), after = p.steps.length - from - shown.length;
     const boxed = "M10 16Q48 7 86 12Q93 50 88 90Q50 97 8 92Q5 52 12 10";
     const pen = { done: "M24 48Q38 60 46 76Q66 22 110 -10", failed: "M26 28Q54 48 74 76M74 26Q46 54 24 76", skipped: "M26 54Q50 47 74 50", active: "M24 52Q50 47 74 51M54 31Q68 40 75 51Q67 62 53 72" };
-    root.replaceChildren(h("div.note", { "data-hit": true, title: p.title, onclick: () => post("plan_open", { on: true }) }, h("header", h("span", p.title), h("small", status)),
+    root.replaceChildren(h("div.note", { "data-hit": true, title: p.title }, h("header", h("span", p.title), h("small", status)),
       from ? h("small", T("{0} earlier", from)) : null,
       shown.map((x) => h("div", h("div.item." + x.status, svg("0 0 100 100", 12, 12, [boxed, ...(pen[x.status] ? [pen[x.status]] : [])], 11), h("span" + (["done", "failed", "skipped"].includes(x.status) ? ".gone" : x.status === "active" ? ".active" : ""), x.title), ["fix", "added"].includes(x.origin) ? h("small", `(${T(x.origin)})`) : null),
         x.status === "active" ? (x.details || []).slice(0, 6).map((d) => h("div.sub", (d.done ? "✓ " : "– ") + d.text)) : null)),
@@ -245,61 +246,29 @@ const PAGES = {
   },
 
   preview(s) {
-    const card = root.querySelector(".pip") || root.appendChild(h("div.glass.pip", { "data-hit": true, onmousedown: (e) => { if (e.button === 0 && !e.target.closest("button, input, .shot")) post("drag"); } },
-      h("header"), h("div.area", { onclick: () => post("preview_size") }, h("div.shot", h("div.clip", h("img", { alt: "" })), h("div.marks"), svg("21 17.9 19.2 21", 16, 18, "M24.5 19L24.5 35.5L28.6 31.8L31.4 37.8L34 36.6L31.3 30.7L36.7 30.3Z", 1.8, "ghost"), h("small.intent")), h("div.wait")), h("form.nudge", { hidden: true, onsubmit: nudge }, h("input", { placeholder: T("Nudge this surface…"), onkeydown: (e) => { if (e.key === "Escape") steer(false); } }))));
-    const button = (icon, label, say, fn) => h("button.pick", { title: T(label), "aria-label": T(say), onclick: fn }, icon);
-    card.querySelector("header").replaceChildren(...h("div", h("i." + { Working: "ink", Paused: "hold", "Your turn": "hold" }[s.state]), h("b", s.app), h("small", T(s.state).toLowerCase()), h("span.gap"),
-      button(svg("0 0 24 24", 13, 13, "M21 12a8 8 0 0 1-8 8H4l2-3.3A8 8 0 1 1 21 12Z", 1.9), "Nudge / Steer", "Nudge surface", () => steer(card.querySelector("form").hidden)),
-      s.handsOn ? null : button(s.paused ? svg("0 0 24 24", 13, 13, "M7 4.5v15l12-7.5Z", 1, "fill") : svg("0 0 24 24", 13, 13, "M6.5 4.5h3.6v15H6.5ZM13.9 4.5h3.6v15h-3.6Z", 1, "fill"), s.paused ? "Resume" : "Pause", s.paused ? "Resume surface" : "Pause surface", () => post(s.paused ? "resume" : "pause")),
-      h("button.hand" + (s.handsOn ? ".on" : ""), { title: T(s.handsOn ? "Colleo goes on from here" : "Pause Colleo and use this window yourself"), "aria-label": T(s.handsOn ? "Hand back to Colleo" : "Take over window"), onclick: () => post("preview_take") }, T(s.handsOn ? "Hand back" : "Take over")),
-      button(svg("0 0 20 20", 10, 10, "M2 2L18 18M18 2L2 18", 2.6), "Hide for this task", "Hide preview for this task", () => post("preview_hide"))).childNodes);
-    card.setAttribute("aria-label", T("Colleo live preview"));
-    card.querySelector(".area").title = T(s.expanded ? "Click to shrink" : "Click to enlarge");
-    card.querySelector(".intent").textContent = s.intent;
-    card.querySelector(".intent").hidden = !s.intent;
-    settle();
+    if (!surface) root.append((surface = new Surface(s.who ? desk : own, { who: s.who, drag: () => post("drag") })).el);
+    surface.show(s);
     rects();
   },
 };
-let shot = null; // the last picture and where it is from
-function steer(on) {
-  const form = root.querySelector("form.nudge");
-  form.hidden = !on;
-  post("preview_nudge", { on });
-  if (on) form.firstChild.focus();
-  settle();
+// The project the team works on (ProjectNoteView).
+function projectNote({ project: p, others, people }) {
+  const rows = 7, of = (id) => people.find((x) => x.id === id) || {}, name = (id) => of(id).name || "Colleo";
+  const at = p.steps.findIndex((x) => x.status !== "done");
+  const from = p.steps.length > rows ? Math.min(Math.max(0, (at < 0 ? p.steps.length : at) - 1), p.steps.length - rows) : 0;
+  const after = p.steps.length - from - rows, done = p.steps.filter((x) => x.status === "done").length;
+  root.replaceChildren(h("div.note.wide", { "data-hit": true }, h("header", h("span", p.title), h("small", p.state === "paused" ? T("Paused") : p.state === "ready" ? T("All done") : T("{0} of {1}", done, p.steps.length))),
+    from ? h("small.sub", T("{0} done before", from)) : null,
+    p.steps.slice(from, from + rows).map((x) => h("div", h("div.item", orb(of(x.who).color, 17, "calm", { still: true }), h("span" + (x.status === "done" ? ".gone" : x.status === "working" ? ".active" : ""), x.title)),
+      x.status === "working" ? (x.details || []).slice(0, 6).map((d) => h("div.sub", d.done ? "✓ " : "– ", h("span" + (d.done ? ".gone" : ""), d.text))) : null)),
+    after > 0 ? h("small.sub", T("{0} more", after)) : null,
+    p.asks.slice(0, 2).map((a) => h("div.urgent", T("{0} asks: {1}", name(a.who), a.prompt))),
+    others.map((o) => h("div.other", h("span", o.title), h("small" + (o.asks.length ? ".urgent" : ""), o.asks.length ? T("needs you") : `${Math.round(o.progress * 100)}%`))),
+    p.state === "ready" ? h("div.urgent", T("Your turn: look, then merge")) : null));
+  rects();
 }
-function nudge(e) {
-  e.preventDefault();
-  const field = e.target.firstChild, text = field.value.trim();
-  if (!text) return;
-  post("ask", { text });
-  field.value = "";
-  steer(false);
-}
-// The picture keeps the window's shape, so marks land on it.
-function settle() {
-  const box = root.querySelector(".shot"), area = root.querySelector(".area");
-  if (!box) return;
-  root.querySelector(".wait").hidden = !!shot;
-  box.hidden = !shot;
-  if (!shot) return;
-  const [x, y, w, k] = shot.window, [rx, ry, rw, rk] = shot.region;
-  const f = Math.min(area.clientWidth / w, area.clientHeight / k), [bw, bh] = [w * f, k * f];
-  box.style.width = `${bw}px`;
-  box.style.height = `${bh}px`;
-  const img = box.querySelector("img");
-  Object.assign(img.style, { width: `${rw * f}px`, height: `${rk * f}px`, left: `${(rx - x) * f}px`, top: `${(ry - y) * f}px` });
-  box.querySelector(".marks").replaceChildren(...shot.covered.map(([cx, cy, cw, ch]) => {
-    const mark = h("div.locked", svg("0 0 24 24", 11, 11, "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13Z", 2.2));
-    Object.assign(mark.style, { left: `${(rx - x + cx * rw) * f}px`, top: `${(ry - y + cy * rk) * f}px`, width: `${Math.max(20, cw * rw * f)}px`, height: `${Math.max(14, ch * rk * f)}px` });
-    return mark;
-  }));
-  const c = S && S.cursor, ghost = box.querySelector(".ghost"), inside = c && c[0] >= x && c[1] >= y && c[0] <= x + w && c[1] <= y + k;
-  ghost.style.display = inside ? "" : "none";
-  if (inside) Object.assign(ghost.style, { left: `${(c[0] - x) * f}px`, top: `${(c[1] - y) * f}px` });
-}
-window.picture = (e) => { shot = e; const img = root.querySelector(".pip img"); if (img) { img.src = "data:image/jpeg;base64," + e.jpeg; settle(); } };
-if (PAGE === "preview") window.addEventListener("resize", settle);
+let surface;
+const own = (what, more) => ({ size: () => post("preview_size"), take: () => post("preview_take"), hide: () => post("preview_hide"), steer: () => post("preview_nudge", more), nudge: () => post("ask", more), pause: () => post("pause"), resume: () => post("resume") })[what]();
+const desk = (what, more) => ({ size: () => post("desk_size"), steer: () => post("preview_nudge", more), nudge: () => post("team", { action: "say", text: more.text, to: [S.who] }) }[what] || (() => post("desk", { who: S.who, what: what === "resume" ? "pause" : what })))();
 if (PAGE === "note" || PAGE === "preview") watchRects(root);
 render = (s) => PAGES[PAGE](s);

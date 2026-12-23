@@ -6,6 +6,7 @@ import importlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -20,7 +21,21 @@ from colleo.config import DEFAULT_KEY_ENVS
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "clients/linux/app"
-NAMES = ("models", "store", "core", "words", "ink", "computer", "desktop", "preview", "plans", "choosing")
+NAMES = (
+    "models",
+    "store",
+    "core",
+    "words",
+    "ink",
+    "computer",
+    "desktop",
+    "preview",
+    "plans",
+    "choosing",
+    "team",
+    "screens",
+    "voices",
+)
 
 
 def load():
@@ -841,3 +856,214 @@ def test_the_included_ai_is_there_while_the_account_has_it(tmp_path):
     a.phone = {"state": "off"}
     a.included_ai()
     assert not a.settings["colleoAI"]
+
+
+# ---- the team
+
+
+def a_project(ident="p1", state="running", asks=(), step="s1", **more):
+    steps = [
+        {"id": f"s{i}", "title": f"Step {i}", "who": "mia", "status": "todo", "note": "", "details": []} for i in (1, 2)
+    ]
+    who = [{"id": "mia", "state": "working", "doing": "", "step": step}]
+    return {
+        "project_id": ident, "title": ident, "summary": "", "folder": "", "state": state, "progress": 0.5, "at": 0,
+        "colleagues": who, "steps": steps, "problems": [], "asks": list(asks), **more,
+    }  # fmt: skip
+
+
+def a_team(project=None, **more):
+    people = [{"id": "mia", "name": "Mia", "engine": "claude"}, {"id": "theo", "name": "Theo", "engine": "codex"}]
+    return {"colleagues": people, "engines": ["claude"], "projects": [], "project": project or a_project(), "posts": [], "board": [], **more}  # fmt: skip
+
+
+ASK = {"id": "a1", "who": "mia", "prompt": "Which blue?", "options": ["Light", "Dark"], "kind": "question"}
+
+
+def with_team(tmp_path, **more):
+    a, port = connected(tmp_path, provider="OpenAI", mode="background")
+    port.said, port.sounds, port.opened, port.notes = [], [], [], []
+    port.colleague_voice = lambda *x: port.said.append(x)
+    port.colleagues_quiet = lambda: port.said.append(None)
+    port.colleagues_busy = lambda: False
+    port.sound, port.idle = port.sounds.append, lambda: 0
+    port.open_window, port.close_window = port.opened.append, lambda name: port.opened.append("-" + name)
+    port.notify = lambda title, text, sound=False: port.notes.append((text, sound))
+    port.hear = lambda pcm, done: done(port.heard)
+    port.desk = lambda d: None
+    port.desk_send = lambda *x: port.said.append(x)
+    port.heard = "Mia use the light blue"
+    brain(a, "team.updated", **a_team(**more))
+    return a, port
+
+
+def test_a_question_of_the_team_waits_in_the_island_and_goes_through_the_choice_menu(tmp_path):
+    a, port = with_team(tmp_path, project=a_project(asks=[ASK]))
+    assert a.team_view()["ask"] == "a1" and a.prompt is None
+    a.do({"a": "team_answer", "id": "a1"})
+    assert a.prompt["options"] == ["Light", "Dark"]
+    port.time += 5
+    a.do({"a": "reply", "id": "team:a1", "value": 2})
+    sent = [d for d in port.sent("team.command") if d["action"] == "decide"]
+    assert sent == [{"action": "decide", "id": "a1", "text": "Dark"}]
+
+
+def test_a_question_put_aside_leaves_the_island_until_there_is_a_new_one(tmp_path):
+    a, _ = with_team(tmp_path, project=a_project(asks=[ASK]))
+    a.do({"a": "team_aside", "id": "a1"})
+    assert a.team_view()["ask"] is None
+    brain(a, "team.updated", **a_team(a_project(asks=[ASK, {**ASK, "id": "a2"}])))
+    assert a.team_view()["ask"] == "a2"
+
+
+def test_what_happened_is_told_once_and_heard_only_when_the_user_wants(tmp_path):
+    a, port = with_team(tmp_path)
+    assert a.team_view()["happened"][1] == []
+    brain(a, "team.updated", **a_team(a_project(step="s2", asks=[ASK])))
+    n, what = a.team_view()["happened"]
+    assert what == [("asks", "p1", "mia"), ("moved", "p1", "mia")] and port.sounds == []
+    a.change("dashboardSounds", True)
+    brain(a, "team.updated", **a_team(a_project(state="ready")))
+    assert a.team_view()["happened"] == [n + 1, [("finished", "p1", None)]] and port.sounds == ["finished"]
+
+
+def test_words_for_the_user_float_and_can_be_answered(tmp_path):
+    a, port = with_team(tmp_path)
+    news = {"kind": "mention", "who": "mia", "project": "p1", "text": "Mia: is this right?"}
+    a.handle({"event": "brain", "type": "team.news", "data": news})
+    b = a.team_view()["bubbles"][0]
+    assert b["text"] == "is this right?"
+    a.do({"a": "bubble_reply", "id": b["id"], "text": "Yes"})
+    assert port.sent("team.command")[-1] == {"action": "say", "text": "@Mia Yes", "project": "p1"}
+    assert a.team_view()["bubbles"] == []
+
+
+def test_the_walkie_talkie_needs_a_speech_model_and_sends_only_words(tmp_path):
+    a, port = with_team(tmp_path)
+    a.talk(True, "walkie")
+    assert a.recording is None  # nothing listens without a model on this computer
+    a.speech = {"whisper:small": "ready"}
+    a.talk(True, "walkie")
+    assert port.mic[-1][0] is True and a.team_audio(b"\1\0" * 24000)
+    a.talk(False, "walkie")
+    assert port.mic[-1][0] is False
+    assert port.sent("team.command")[-1] == {"action": "walkie", "text": "Mia use the light blue"}
+    assert a.team_view()["walkie"]["who"] == "mia"
+
+
+def test_stop_ends_the_recording_and_the_voices_of_the_team(tmp_path):
+    a, port = with_team(tmp_path)
+    a.speech = {"whisper:small": "ready"}
+    a.talk(True, "walkie")
+    a.do({"a": "stop"})
+    assert a.recording is None and a.walkie is None and port.said[-1] is None and port.mic[-1][0] is False
+
+
+def test_a_colleagues_app_asks_with_their_name_and_gets_the_answer(tmp_path):
+    a, port = with_team(tmp_path)
+    brain(a, "team.desk", who="mia", app="gedit", open=True)
+    a.desk_event("mia", {"event": "ready", "target_pid": 9})
+    ask = {"confirm_id": "c1", "cmd_id": "1", "summary": "save the file", "countdown_s": 60}
+    a.desk_event("mia", {"event": "brain", "type": "confirm.request", "data": ask})
+    assert a.prompt["text"] == "Mia: save the file"
+    a.do({"a": "stop"})
+    assert ("mia", "confirm.reply", {"confirm_id": "c1", "approved": True}) not in port.said
+
+
+def test_the_gate_cuts_speech_from_a_quiet_room():
+    gate, loud, still = app.team.UtteranceGate(), b"\x00\x20" * 2400, b"\0\0" * 2400
+    said = [gate.feed(x) for x in [still] * 5 + [loud] * 6 + [still] * 9]
+    assert [x for x in said if x] and len([x for x in said if x]) == 1
+    assert not any(gate.feed(x) for x in [loud] + [still] * 12)  # a knock is no word
+
+
+def test_what_each_display_is_for():
+    def d(key, name="", primary=False):
+        return {"key": key, "name": name or key, "primary": primary}
+
+    plan = app.screens.plan
+    assert plan([d("a", primary=True)], {"a": "wall"}) == ({}, "a", set())
+    roles, shared, reserved = plan([d("b"), d("a", primary=True)], {"a": "mine"})
+    assert (roles, shared, reserved) == ({"a": "mine", "b": "none"}, "b", {"a"})
+    assert plan([d("a", primary=True), d("b")], {"a": "mine", "b": "mine"})[1] == "a"  # agents need somewhere
+    both = [d("a", primary=True), d("t", "iPad (Sidecar)")]
+    assert plan(both, {})[0]["t"] == "control"
+    assert app.screens.choose(both, {}, "t", "none") == {"t": "none"} and app.screens.choose(both, {"a": "wall"}, "a", "none") == {}  # fmt: skip
+
+
+def test_each_colleague_has_a_voice_of_the_texts_language():
+    v = app.voices
+    all_ = [("Anna", "de"), ("Bob", "en-US"), ("Eve", "en-GB"), ("Ming", "cmn")]
+    assert v.language_of("這個按鈕是藍色的", "en") == "zh" and v.language_of("The button is blue", "zh-Hant") == "en"
+    assert v.language_of("Der Knopf ist blau", "en") == "de" and v.language_of("OK", "fr") == "fr"
+    assert v.pick("en", "Eve", 0, all_)[0] == "Eve" and v.pick("en", "Anna", 1, all_)[0] == "Eve"
+    assert v.pick("zh", None, 5, all_)[0] == "Ming" and v.pick("ja", None, 0, all_) is None
+
+
+# ---- the windows
+
+
+def pages():
+    source = (APP / "colleo_app.py").read_text()
+    table = re.search(r"^PAGES = \{.*?^\}", source, re.MULTILINE | re.DOTALL)[0]
+    return {
+        page: re.findall(r'"([\w]+\.js)"', files) for page, files in re.findall(r'"(\w+)": \((.*?)\)', table, re.DOTALL)
+    }
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+@pytest.mark.parametrize("page", sorted(pages()))
+def test_the_scripts_of_a_page_fit_together(page, tmp_path):
+    """They share one space of names: a name used twice would leave the page empty."""
+    whole = tmp_path / "page.js"
+    whole.write_text("\n".join((APP / "ui" / f).read_text() for f in pages()[page]))
+    out = subprocess.run(["node", "--check", whole], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+
+
+PYTHON = os.environ.get("COLLEO_PYTHON", "/usr/bin/python3")  # as in scripts/linux-app.sh
+START = """
+import os, sys
+sys.path.insert(0, sys.argv.pop(1))
+import colleo_app as a
+from gi.repository import GLib
+a.core.App.act_begin = lambda *_: None
+a.Ui.start_client = lambda self: None
+ui = a.Ui()
+wrong = []
+def open_all():
+    for name in ("settings", "history", "setup", "dashboard", "chat", "meeting"):
+        ui.open_window(name)
+    GLib.timeout_add(200, look)
+    return False
+tries = [0]
+def look():
+    tries[0] += 1
+    views = [ui.hud, ui.talk, ui.note, ui.preview, ui.canvas, ui.companion.view, *ui.windows.values()]
+    if not all(v.page.ready for v in views) and tries[0] < 100:
+        return True
+    print("ready", sum(v.page.ready for v in views), "of", len(views), flush=True)
+    ui.finish()
+    return False
+GLib.timeout_add(300, open_all)
+GLib.timeout_add_seconds(40, lambda: os._exit(3))
+ui.run(["colleo_app.py", "--background"])
+"""
+
+
+def can_start():
+    need = "import gi\nfor n, v in (('Gtk','3.0'),('WebKit2','4.1'),('Soup','3.0'),('Secret','1'),('Atspi','2.0')): gi.require_version(n, v)"
+    ok = shutil.which("xvfb-run") and shutil.which("dbus-run-session") and Path(PYTHON).exists()
+    return bool(ok) and subprocess.run([PYTHON, "-I", "-c", need], capture_output=True).returncode == 0
+
+
+@pytest.mark.skipif(not can_start(), reason="needs Xvfb, GTK and WebKitGTK of the system")
+def test_the_app_starts_and_every_page_loads(tmp_path):
+    env = {
+        "PATH": os.environ["PATH"], "HOME": str(tmp_path), "LANG": "C.UTF-8", "COLLEO_APPRUN": "/bin/true", "COLLEO_BRAIN_SOURCE": str(ROOT / "src"),
+        "COLLEO_UI_DEBUG": "1", "WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS": "1", "NO_AT_BRIDGE": "1",
+    }  # fmt: skip
+    argv = ["dbus-run-session", "--", "xvfb-run", "-a", PYTHON, "-I", "-c", START, str(APP)]
+    out = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=120)
+    assert "ready 12 of 12" in out.stdout, out.stdout[-3000:] + out.stderr[-3000:]
+    assert "Error" not in out.stdout and "Traceback" not in out.stderr, out.stdout[-3000:] + out.stderr[-3000:]

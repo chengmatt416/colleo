@@ -14,11 +14,8 @@ let shape = "";
 
 // ---- parts
 
-const card = (...kids) => h("div.cardbox", kids);
 const sect = (title, ...kids) => h("section.sect", h("h2", T(title)), kids);
 const line = (title, detail, ...val) => h("div.line", h("span.what", T(title), detail ? h("small", T(detail)) : null), h("span.val", val));
-const btn = (title, act, kind = "", o = {}) => h("button.btn" + (kind ? "." + kind : ""), { onclick: act, ...o }, T(title));
-const tag = (on, yes, no) => h("span.tagged" + (on ? ".on" : ""), on ? "✓ " : "", T(on ? yes : no));
 const note = (text, ...parts) => h("p.faint", T(text, ...parts));
 const heavy = (text) => h("b", { style: { "font-size": "15px" } }, T(text));
 
@@ -88,8 +85,6 @@ function general() {
 }
 
 const ok = (cli) => S.accounts[cli] === "signed-in";
-const small = (title, act, o) => h("button.linkish", { onclick: act, ...o }, T(title));
-const spin = () => h("i.spin", { "aria-hidden": "true" });
 
 // "Sign in with …", then what the tool is waiting for, or why it did not work.
 function signIn(cli) {
@@ -130,16 +125,6 @@ function modelMenu() {
     group("Reads the screen", sees.slice(0, 80)), group(sees.length ? "Text only, or not stated" : "Models", rest.slice(0, 60)));
 }
 
-const TOOLS = [["claude", "Claude Code", "Claude account"], ["codex", "Codex", "ChatGPT account"], ["antigravity", "AGY", "Google account"]];
-// One line for each coding tool: ready, or the one button that gets it ready.
-function toolList() {
-  if (!own.looked) { own.looked = true; post("accounts"); }
-  return [card(TOOLS.map(([cli, name, account]) => {
-    const at = S.accounts[cli], busy = S.settingUp === cli, needs = { missing: "Set up", "signed-out": "Sign in" }[at];
-    const say = busy ? T("Finish in the Terminal window that opened. Colleo notices when it is done.") : T(at === "missing" ? "Works with your {0}. Not on this Mac yet." : at === "signed-out" ? "Sign in with your {0}." : "Works with your {0}.", T(account));
-    return h("div.line", h("span.what", name, h("small", say)), h("span.val", busy ? [spin(), small("Cancel", () => post("tool_cancel"))] : !at ? h("small.faint", T("Checking")) : needs ? btn(needs, () => post("tool", { cli }), "", { disabled: !!S.settingUp, title: T("Opens Terminal, where {0} is installed if needed and signs you in", name) }) : tag(true, "Ready")));
-  })), S.setupProblem ? h("p.faint.warn", S.setupProblem) : null];
-}
 
 const riskTag = (text) => h("span.risk", T(text));
 function riskRow(title, name, warning, on, act) {
@@ -165,7 +150,7 @@ function apiKey() {
 function chores() {
   const list = S.chores, order = list.map((c) => c.id), put = (ids) => post("chores", { ids });
   const swap = (i, by) => { const o = [...order]; o.splice(i + by, 0, ...o.splice(i, 1)); put(o); };
-  const step = (sign, title, on, act) => h("button.step", { "aria-label": title, title, disabled: !on, onclick: act }, sign);
+  const step = (sign, title, on, act) => h("button.pm", { "aria-label": title, title, disabled: !on, onclick: act }, sign);
   if (!own.looked) { own.looked = true; post("accounts"); }
   return sect("Who does chores", card(
     list.map((c, i) => h("div.line", h("span.what", c.title, c.connection ? [" ", h("span.kind" + (c.connection === "RISKY" ? ".risk" : ""), T(c.connection))] : null, h("small", T(c.detail))), h("span.val",
@@ -234,10 +219,6 @@ function safety() {
   ];
 }
 
-const ENGINES = [["claude", "Claude Code"], ["agy", "AGY"], ["codex", "Codex"]];
-const TINTS = { coral: "#ff7246", blue: "#5e9bff", green: "#2fb981", violet: "#9a7bff", amber: "#f2a93b", teal: "#2ab3c0", pink: "#f0709f", slate: "#8390a6" };
-const face = (c, size = 38) => h("span.face", { style: { width: `${size}px`, height: `${size}px`, background: TINTS[c] || TINTS.slate, display: "inline-block" } });
-
 function colleagues() {
   const all = (S.team && S.team.colleagues) || [], engines = (S.team && S.team.engines) || [];
   if (S.status !== "connected") return [note("Your team starts with Colleo. Connect first."), btn("Start Colleo", () => post("connect"), "go")];
@@ -247,19 +228,23 @@ function colleagues() {
   const free = ["Mia", "Theo", "Ines", "Noah", "Lena", "Kai", "Ada", "Sam"].find((n) => !all.some((x) => x.name === n)) || "Alex";
   return [
     h("div", { style: { display: "flex", gap: "6px", "flex-wrap": "wrap" } },
-      all.map((x) => h("button", { style: { width: "66px", height: "74px", "border-radius": "12px", background: x === c ? "var(--card-on)" : "none" }, onclick: () => { own.picked = x.id; again(); } }, face(x.color), h("div", { style: { "font-size": "12px" } }, x.name))),
+      all.map((x) => h("button", { style: { width: "66px", height: "74px", "border-radius": "12px", background: x === c ? "var(--card-on)" : "none" }, onclick: () => { own.picked = x.id; again(); } }, orb(x.color, 38), h("div", { style: { "font-size": "12px" } }, x.name))),
       all.length < 8 && engines.length ? h("button", { style: { width: "66px", height: "74px" }, title: T("Add a colleague"), onclick: () => team("colleague.save", { colleague: { name: free, role: "", engine: engines[0] } }) }, h("div", { style: { "font-size": "24px" } }, "+"), h("div", { style: { "font-size": "12px" } }, T("Add"))) : null),
     c ? card(
       line("Name", null, text("name-" + c.id, c.name, (v) => { delete own["name-" + c.id]; if (v.trim()) save({ name: v.trim() }); })),
       line("Good at", null, text("role-" + c.id, c.role || "", (v) => { delete own["role-" + c.id]; save({ role: v }); }, { hint: "For example design and front end", width: 260 })),
-      line("Colour", null, Object.keys(TINTS).map((n) => h("button", { title: n, style: { "border-radius": "50%", padding: "2px", border: `1.5px solid ${c.color === n ? "var(--w-ink)" : "transparent"}`, "line-height": "0" }, onclick: () => save({ color: n }) }, face(n, 18)))),
+      line("Colour", null, Object.keys(TINTS).map((n) => h("button", { title: n, style: { "border-radius": "50%", padding: "2px", border: `1.5px solid ${c.color === n ? "var(--w-ink)" : "transparent"}`, "line-height": "0" }, onclick: () => save({ color: n }) }, h("i", { style: { display: "block", width: "18px", height: "18px", "border-radius": "50%", background: TINTS[n] } })))),
       line("Works with", null, segs(ENGINES, c.engine, (e) => save({ engine: e, model: "" }), Object.fromEntries(ENGINES.filter(([e]) => !engines.includes(e)).map(([e]) => [e, T("Not installed on this Mac")])))),
       h("div.line", h("p.faint", T("{0} reads the project folder and sends what the work needs to {1}, through your own account.", c.name, { claude: "Anthropic", agy: "Google", codex: "OpenAI" }[c.engine] || ""))),
+      line("Voice", null, menu([["", T("Chosen by Colleo")], ...S.voices.map((v) => [v, v])], c.voice || "", (v) => save({ voice: v })), btn("Listen", () => post("present", { who: c.id, text: T("Hi, I am {0}.", c.name) }))),
       line("May take the whole screen", null, menu([["ask", T("Asks every time")], ["allow", T("Always")], ["never", T("Never")]], c.screen || "ask", (x) => save({ screen: x }))),
       h("div.line", h("button.faint" + (own.sure === c.id ? ".warn" : ""), { onclick: () => { if (own.sure === c.id) { team("colleague.remove", { id: c.id }); own.sure = null; } else own.sure = c.id; again(); } }, T(own.sure === c.id ? "Really remove {0}?" : "Remove {0}", c.name))))
       : note(engines.length ? "No colleagues yet. Add one to hand over real project work." : "Set up one of the tools below to begin."),
     toolList(),
-    card(toggle("Sound when a project is finished or needs you", null, "teamSounds"), line("Your team", null, btn("Open", () => post("team_window"), "go"))),
+    S.teamProblem ? h("p.faint.warn", S.teamProblem) : null,
+    card(toggle("Show the project in the island", null, "showIsland"),
+      line("Dashboard animations", null, segs([["calm", "Calm"], ["lively", "Lively"], ["showy", "Showy"]], S.values.dashboardMotion, (v) => set("dashboardMotion", v))),
+      toggle("Sound when a project is finished or needs you", null, "dashboardSounds")),
   ];
 }
 
@@ -322,18 +307,26 @@ function qr(rows) {
 
 const BRANCHES = [["person", "About you"], ["style", "How you like things"], ["tools", "Your apps and tools"], ["work", "Your work"], ["projects", "Projects"], ["people", "People"]];
 function memory() {
-  const facts = S.facts || [], in_ = (b) => facts.filter((f) => f.path.split("/")[0] === b);
-  const others = facts.filter((f) => !BRANCHES.some(([b]) => f.path.split("/")[0] === b));
-  const branch = (title, all) => all.length ? card(h("div.line", h("span.what", T(title)), String(all.length)), all.map((f) => h("div.line", h("span.what", { style: { "font-weight": "400" } }, h("small", f.path.split("/").pop()), own.edit === f.id ? text("fact", f.value, (v) => { own.edit = null; delete own.fact; team("memory.save", { id: f.path, text: v }); again(); }, { width: 330 }) : f.value, f.evidence ? h("small", T("You said: “{0}”", f.evidence)) : null),
-    h("span.val", btn("Edit", () => { own.edit = f.id; delete own.fact; again(); }), btn("Forget", () => team("memory.forget", { id: f.path })))))) : null;
+  const facts = S.facts || [], of = (f) => f.path.split("/")[0], open_ = keep("branches", new Set());
+  const all = [...BRANCHES, ["", "More"]].map(([b, title]) => [b, title, facts.filter((f) => (b ? of(f) === b : !BRANCHES.some(([x]) => x === of(f))))]).filter(([, , f]) => f.length);
+  const save = (f, v) => { own.edit = null; delete own.fact; team("memory.save", { id: f.path, text: v }); again(); };
+  const fact = (f) => h("div.fact", h("span.what", h("small", f.path.split("/").pop()), own.edit === f.id ? text("fact", f.value, (v) => save(f, v), { width: 380, button: true }) : h("div", f.value), f.evidence ? h("small", T("You said: “{0}”", f.evidence)) : null),
+    h("button", { onclick: () => { if (own.edit === f.id) return save(f, "fact" in own ? own.fact : f.value); own.edit = f.id; delete own.fact; again(); } }, T(own.edit === f.id ? "Save" : "Edit")),
+    h("button", { onclick: () => team("memory.forget", { id: String(f.id) }) }, T("Forget")));
+  const branch = ([b, title, f]) => [h("button.branch" + (open_.has(b) ? ".open" : ""), { "aria-expanded": String(open_.has(b)), onclick: () => { if (!open_.delete(b)) open_.add(b); again(); } }, h("i", "▸"), h("span", T(title)), h("small.mono", String(f.length))), open_.has(b) ? f.map(fact) : null];
   return [card(toggle("Remember me", "Only from your own words, kept on this Mac. Colleo sees the names and opens a part when a task needs it.", "memory")),
-    facts.length ? [BRANCHES.map(([b, title]) => branch(title, in_(b))), branch("More", others), h("button.faint" + (own.clear ? ".warn" : ""), { onclick: () => { if (own.clear) team("memory.clear"); own.clear = !own.clear; again(); } }, T(own.clear ? "Really forget everything?" : "Forget everything"))]
+    facts.length ? [h("div.cardbox.branches", all.map(branch)), h("button.faint" + (own.clear ? ".warn" : ""), { onclick: () => { if (own.clear) team("memory.clear"); own.clear = !own.clear; again(); } }, T(own.clear ? "Really forget everything?" : "Forget everything"))]
       : note("Nothing yet. Say something like “From now on, answer in German” while you give Colleo a task.")];
 }
 
+const ROLES = [["none", "Shared", "Colleo may work and show its notes here."], ["mine", "Only mine", "Agents never click, look or show anything here."], ["dashboard", "Dashboard", "Your team’s page and chat fill this screen."],
+  ["wall", "Agents at work", "The windows agents work in, live and side by side."], ["control", "Tablet", "The tablet app, for touch and pen. A tablet you use as a second screen gets it by itself."]];
 function screens() {
-  return [card(S.screens.map((s, i) => line(s.name, `${s.w} × ${s.h}`, s.primary ? tag(true, "Main screen") : null, h("span.keycap", String(i + 1))))),
-    card(line("Show your team on another screen", S.screens.length > 1 ? null : "Connect a second screen to use this.", btn("Open", () => post("team_window", { screen: true }), "", { disabled: S.screens.length < 2 })))];
+  const all = S.screens;
+  return [note(all.length < 2 ? "You have one screen, so you and Colleo share it. Connect another one to give each its own purpose. All of this is optional." : "Give each screen a purpose, or leave them shared. Colleo remembers a screen when you connect it again."),
+    all.length > 1 && S.sharedScreen ? h("p", { style: { margin: 0, "font-weight": "500" } }, T("No screen is shared, so agents work on {0}.", S.sharedScreen)) : null,
+    all.map((s) => h("div.cardbox.screen", h("div", h("b", s.name), h("small.mono", `${s.w} × ${s.h}`)),
+      all.length > 1 ? [segs(ROLES.map(([r, t]) => [r, t]), s.role, (r) => post("screen_role", { key: s.key, role: r })), note(ROLES.find(([r]) => r === s.role)[2])] : null))];
 }
 
 const KEYS = { escape: "Esc", return: "Return", delete: "Backspace", forwarddelete: "Delete", pageup: "Page Up", pagedown: "Page Down", left: "←", right: "→", up: "↑", down: "↓" };

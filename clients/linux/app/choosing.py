@@ -300,8 +300,6 @@ class Choosing:
             if self.accounts.get(cli) == "signed-in":
                 self.setting_up = None
                 self.port.come_forward()
-                if self.team is not None:
-                    self.team_command("setup")
             else:
                 self.port.later(WATCH_S, self.watch_tool)
 

@@ -57,9 +57,15 @@ DEFAULTS = {
     "paidFallback": False,
     "orbX": None,
     "dialogue": None,
-    "teamSounds": True,
+    "showIsland": True,
+    "dashboardMotion": "showy",
+    "dashboardSounds": False,
+    "teamDrafts": [],  # colleagues set up before the brain was there
+    "boardOrder": {},  # project -> its pins as the user arranged them
+    "screenRoles": {},  # display -> none, mine, dashboard, wall, control
 }
 CHOICES = {
+    "dashboardMotion": ("calm", "lively", "showy"),
     "mode": ("dry-run", "guide", "background", "drive"),
     "captureMode": ("screen", "app"),
     "voiceSource": ("computer", "provider"),

@@ -19,6 +19,7 @@ import threading
 import time
 import urllib.request
 from pathlib import Path
+from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # -I leaves the script's own folder out
@@ -51,6 +52,8 @@ import models  # noqa: E402
 import plans  # noqa: E402
 import preview  # noqa: E402
 import store  # noqa: E402
+import team_windows  # noqa: E402
+import voices  # noqa: E402
 import words  # noqa: E402
 
 APP_ID = desktop.APP_ID
@@ -61,8 +64,9 @@ CSP = (
     "media-src colleo: blob:; form-action 'none'; base-uri 'none'"
 )
 PAGES = {
-    "hud": ("base.js", "hud.js"), "dialogue": ("base.js", "dialogue.js"),
-    "draw": ("base.js", "draw.js"), "windows": ("base.js", "windows.js"),
+    "hud": ("base.js", "hud.js"), "dialogue": ("base.js", "faces.js", "dialogue.js"),
+    "draw": ("base.js", "faces.js", "surface.js", "draw.js"), "windows": ("base.js", "faces.js", "windows.js"),
+    "team": ("base.js", "faces.js", "surface.js", "motion.js", "team.js"),
 }  # fmt: skip
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
 BAR = (728, 28 + 57 + 4 * 67 + 48)
@@ -81,7 +85,8 @@ def idle(fn, *args):
 
 def page_html(page):
     scripts = "".join(f'<script src="colleo://ui/{s}"></script>' for s in PAGES[page])
-    return f'<!doctype html><html><head><meta charset="utf-8"><title>Colleo</title><link rel="stylesheet" href="colleo://ui/app.css"></head><body>{scripts}</body></html>'
+    more = '<link rel="stylesheet" href="colleo://ui/team.css">' if page == "team" else ""
+    return f'<!doctype html><html><head><meta charset="utf-8"><title>Colleo</title><link rel="stylesheet" href="colleo://ui/app.css">{more}</head><body>{scripts}</body></html>'
 
 
 class Timer:
@@ -152,7 +157,7 @@ class Page(WebKit2.WebView):
         self.connect("web-process-terminated", lambda *_: self.reload())
         if clear:
             self.set_background_color(Gdk.RGBA(0, 0, 0, 0))
-        self.load_uri(f"colleo://ui/{page}.html#{part}")
+        self.load_uri("colleo://app/" if page == "app" else f"colleo://ui/{page}.html#{part}")
 
     def decide(self, _view, decision, kind):
         """Only the app's own pages load here. A link the user clicks opens in their browser."""
@@ -189,8 +194,9 @@ def open_link(uri):
 class Floating:
     """A see-through window above the others that takes clicks only where the page has something."""
 
-    def __init__(self, ui, page, part, size, focusable=False, solid=False):
+    def __init__(self, ui, page, part, size, focusable=False, through=False):
         self.ui, self.part = ui, part
+        self.through = through  # only to look at: every click goes to what is behind it
         self.window = Gtk.Window(type=Gtk.WindowType.TOPLEVEL if focusable else Gtk.WindowType.POPUP)
         w = self.window
         w.set_title("Colleo")
@@ -253,7 +259,7 @@ class Floating:
         region = cairo.Region()
         for x, y, w, h, _ in self.rects:
             region.union(cairo.RectangleInt(x, y, w, h))
-        gdk.input_shape_combine_region(region, 0, 0)
+        gdk.input_shape_combine_region(cairo.Region() if self.through else region, 0, 0)
         if not self.window.get_screen().is_composited():
             # Without a compositor the see-through part would be black.
             solid = cairo.Region()
@@ -355,23 +361,36 @@ class Companion:
 class Window:
     """An ordinary window: settings, setup, history, the team."""
 
-    def __init__(self, ui, part, title, size, page="windows", heard=None):
+    def __init__(self, ui, part, title, size, page="windows", smallest=None, fills=None):
         self.ui, self.part = ui, part
         self.window = Gtk.Window(title=title, icon_name=APP_ID)
         self.window.set_default_size(*size)
+        if smallest:
+            self.window.set_size_request(*smallest)
         self.window.set_position(Gtk.WindowPosition.CENTER)
         self.window.set_wmclass(APP_ID, APP_ID)
-        self.page = Page(ui, page, part, heard or (lambda v: ui.heard(self, v)), clear=False)
+        heard = ui.team_heard if page == "app" else ui.heard
+        self.page = Page(ui, page, part, lambda v: heard(self, v), clear=False)
         self.window.add(self.page)
         self.window.connect("delete-event", self.closed)
         self.window.connect("notify::is-active", lambda *_: ui.changed())
+        if fills is not None:  # a display set aside for this page: it fills it, and stays
+            self.window.set_decorated(False)
+            self.window.set_skip_taskbar_hint(True)
+            self.window.stick()
+            area = fills.get_geometry()
+            self.window.move(area.x, area.y)
+            self.window.fullscreen_on_monitor(ui.screen, ui.monitor_number(fills))
         self.window.show_all()
-        self.present()
+        if fills is None:
+            self.present()
 
     def present(self):
         self.window.present_with_time(GdkX11.x11_get_server_time(self.window.get_window()))
 
     def closed(self, *_):
+        if self.part.startswith("fill:"):
+            return True
         self.ui.window_closed(self.part)
         self.window.destroy()
         return True
@@ -413,8 +432,10 @@ class Port(core.Port):
         self.ui.agent_cursor = [x, y]
         self.ui.companion.go(x / k, y / k, "")
 
-    def notify(self, title, text):
+    def notify(self, title, text, sound=False):
         self.ui.notify(title, text)
+        if sound:
+            self.ui.teamwork.sound("asks")
 
     def focus_back(self):
         self.ui.focus_back()
@@ -441,7 +462,37 @@ class Port(core.Port):
         self.ui.to_team(message)
 
     def desk(self, d):
-        self.ui.desk(d)
+        self.ui.teamwork.desk(d)
+
+    def desk_send(self, who, kind, data):
+        desk = self.ui.teamwork.desks.get(who)
+        if desk:
+            desk.client.send({"op": "send", "kind": kind, "data": data})
+
+    def colleague_voice(self, text, who, voice, seat):
+        self.ui.teamwork.voices.say(text, who, voice, seat, self.ui.say.code)
+
+    def colleagues_quiet(self):
+        self.ui.teamwork.voices.stop()
+
+    def colleagues_busy(self):
+        return self.ui.teamwork.voices.busy
+
+    def hear(self, pcm, done):
+        self.ui.teamwork.hear(pcm, done)
+
+    def sound(self, name):
+        self.ui.teamwork.sound(name)
+
+    def idle(self):
+        return self.ui.teamwork.idle()
+
+    def open_window(self, name):
+        self.ui.open_window(name)
+
+    def close_window(self, name):
+        if name in self.ui.windows:
+            self.ui.windows[name].closed()
 
     def keys(self):
         return tuple(self.ui.keyring.keys)
@@ -480,7 +531,7 @@ class Port(core.Port):
         self.ui.setting(key, value)
 
 
-class Ui(Gtk.Application):
+class Ui(team_windows.TeamPages, Gtk.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self.started = False
@@ -488,7 +539,6 @@ class Ui(Gtk.Application):
         self.client = None
         self.ops = []
         self.windows = {}
-        self.desks = {}
         self.mic = None
         self.last_level = 0
         self.last_app = None  # the window the user was in last (X11)
@@ -503,7 +553,6 @@ class Ui(Gtk.Application):
         self.running_apps = []
         self.app_names = {}  # pid to the name the client knows an app by
         self.mics = []
-        self.reserved = self.here.reserved()
 
     # ---- start
 
@@ -537,6 +586,7 @@ class Ui(Gtk.Application):
         self.version = ink.brain_module("commands") and read_version()
         command = os.environ.get("COLLEO_APP_COMMAND") or "/usr/bin/colleo-app"
         self.here = desktop.Desktop(Gio, command)
+        self.reserved = self.here.reserved()
         self.brain = computer.Brain()
         self.speaker = computer.Speaker()
         self.voice = computer.Voice(self.speaker)
@@ -552,12 +602,15 @@ class Ui(Gtk.Application):
         self.screen.connect("monitors-changed", lambda *_: self.arrange())
         self.hud = Floating(self, "hud", "", BAR, focusable=True)
         self.talk = Floating(self, "dialogue", "", TALK, focusable=True)
-        self.note = Floating(self, "draw", "note", (280, 480))
+        self.note = Floating(self, "draw", "note", (306, 560), through=True)
         self.preview = Floating(self, "draw", "preview", [n + 2 * preview.EDGE for n in preview.SMALL], focusable=True)
         self.pip = preview.Preview(self, self.preview)
-        area = self.monitor()
+        area = (
+            Gdk.Display.get_default().get_primary_monitor() or Gdk.Display.get_default().get_monitor(0)
+        ).get_geometry()
         self.canvas = Floating(self, "draw", "draw", (area.width, area.height))
         self.companion = Companion(self)
+        self.teamwork = team_windows.TeamWindows(self)
         self.arrange()
         self.hud.show()
         self.watch_front()
@@ -575,12 +628,30 @@ class Ui(Gtk.Application):
         return self.hud.window.get_scale_factor()
 
     def monitor(self):
+        """The display Colleo shares with the user."""
+        return self.teamwork.shared().get_geometry()
+
+    @staticmethod
+    def monitor_number(monitor):
         display = Gdk.Display.get_default()
-        return (display.get_primary_monitor() or display.get_monitor(0)).get_geometry()
+        return next(i for i in range(display.get_n_monitors()) if display.get_monitor(i) == monitor)
+
+    def float(self, page, part, size, types=False, through=False):
+        return Floating(self, page, part, size, focusable=types, through=through)
+
+    def fill_screen(self, page, part, name, monitor):
+        view = Window(
+            self, part, "Colleo", (monitor.get_geometry().width, monitor.get_geometry().height), page, fills=monitor
+        )
+        view.part = name
+        return view
+
+    @staticmethod
+    def later(fn, *args):
+        idle(fn, *args)
 
     def arrange(self):
-        display = Gdk.Display.get_default()
-        a = (display.get_primary_monitor() or display.get_monitor(0)).get_workarea()
+        a = self.teamwork.shared().get_workarea()
         self.edge = a.x + a.width
         self.hud.move(a.x + (a.width - BAR[0]) // 2, a.y - 18)
         at = self.settings["dialogue"]
@@ -592,7 +663,9 @@ class Ui(Gtk.Application):
             self.talk.move(a.x + a.width - TALK[0], a.y + 24)
         self.work = a
         self.pip.place()
-        self.canvas.move(self.monitor().x, self.monitor().y)
+        area = self.monitor()
+        self.canvas.resize(area.width, area.height)
+        self.canvas.move(area.x, area.y)
 
     def set_words(self):
         own = UI.parent / "lang"  # the package's copy: the brain's wheel has none
@@ -613,7 +686,19 @@ class Ui(Gtk.Application):
     def serve(self, request):
         host, _, path = request.get_uri().removeprefix("colleo://").partition("/")
         path = path.partition("?")[0].partition("#")[0]
-        data, kind = self.resource(host, path)
+        if (
+            host == "app"
+            and (m := re.fullmatch(r"pdf/(\d+)/(.+)", path))
+            and self.teamwork.allowed(file := unquote(m[2]))
+        ):
+            # Drawing a page takes a moment: not here.
+            return self.app.port.work(
+                lambda: self.teamwork.pdf_page(file, int(m[1])),
+                lambda png: self.answer(request, png or None, "image/png"),
+            )
+        self.answer(request, *self.resource(host, path))
+
+    def answer(self, request, data, kind):
         if data is None:
             return request.finish_error(
                 GLib.Error.new_literal(Gio.io_error_quark(), "not found", Gio.IOErrorEnum.NOT_FOUND)
@@ -659,6 +744,8 @@ class Ui(Gtk.Application):
             if path in names:
                 return (worker / names[path][0]).read_bytes(), names[path][1]
             file = self.files.get(path.removeprefix("file/"))
+            if path.startswith("board/") and self.teamwork.allowed(unquote(path.removeprefix("board/"))):
+                file, path = unquote(path.removeprefix("board/")), "file/"
             if path.startswith("file/") and file and Path(file).is_file():
                 return Path(file).read_bytes(), mimetypes.guess_type(file)[0] or "application/octet-stream"
         return None, ""
@@ -711,6 +798,16 @@ class Ui(Gtk.Application):
         if view is self.preview:
             self.pip.start_drag()
             GLib.timeout_add(16, self.pip.dragged)
+        elif self.teamwork.desk_of(view):
+            x, y = self.pointer()
+            grip = (x - view.place[0], y - view.place[1])
+
+            def follow():
+                x, y = self.pointer()
+                view.move(x - grip[0], y - grip[1])
+                return self.button_down()
+
+            GLib.timeout_add(16, follow)
 
     def ui_typing(self, _view):
         self.talk.take_keyboard()
@@ -788,8 +885,11 @@ class Ui(Gtk.Application):
                 self.app.change("speechModel", "")
         self.speech_changed(None)
 
-    def ui_team_window(self, _view, screen=False):
-        self.open_team(screen)
+    def ui_team_window(self, _view):
+        self.open_window("dashboard")
+
+    def ui_team_app(self, _view):
+        self.open_team()
 
     def ui_test_voice(self, _view):
         self.app.port.speak(self.say("Found one result: Jev Lindqvist."))
@@ -859,13 +959,22 @@ class Ui(Gtk.Application):
         self.focus(v)
         self.talk.show(v["dialogue"])
         plan = self.app.plan
-        note = bool(
-            s["showPlanNote"] and plan and len(plan["steps"]) > 2 and plan["state"] not in ("review", "drafting")
+        project = self.app.followed
+        # For big work only; a proposal dropped in review never became work to follow.
+        note = bool(s["showPlanNote"]) and bool(
+            project
+            or plan
+            and len(plan["steps"]) > 2
+            and plan["state"] not in ("asking", "review", "drafting")
+            and (plan["state"] not in ("done", "stopped") or any(x["status"] != "pending" for x in plan["steps"]))
         )
         self.note.show(note)
         self.place_note()
         if self.note.shown:
-            self.give(self.note, {k: v[k] for k in ("plan", "run", "doing", "bound")})
+            others = [p for p in self.app.projects_on if p is not project][:3]
+            self.give(
+                self.note, {"plan": plan, "run": v["run"], "project": project, "others": others, "people": v["people"]}
+            )
         self.pip.update()
         if self.preview.shown:
             self.give(self.preview, self.pip.state(v))
@@ -882,20 +991,21 @@ class Ui(Gtk.Application):
                     "flip": self.companion.flip,
                 },
             )
-        if self.windows:
+        self.teamwork.update()
+        if any(name in self.windows for name in ("settings", "setup")):
             state = self.settings_state()
             for name in ("settings", "setup"):
                 if name in self.windows:
                     self.give(self.windows[name], state)
-            if "history" in self.windows:
-                self.give(self.windows["history"], {"tasks": self.app.history.tasks})
+        if "history" in self.windows:
+            self.give(self.windows["history"], {"tasks": self.app.history.tasks})
         self.set_tray(v)
         return False
 
     def place_note(self):
         """At the top right, under the dialogue when that is there too."""
         a, t = self.work, self.talk
-        x, y = a.x + a.width - 290, a.y + 24
+        x, y = a.x + a.width - 306, a.y
         if t.shown and t.rects and t.place[0] + TALK[0] > x:
             y = max(y, min(t.place[1] + max(r[1] + r[3] for r in t.rects) + 6, a.y + a.height - 300))
         if (x, y) != self.note.place:
@@ -924,8 +1034,6 @@ class Ui(Gtk.Application):
         if code and code != self.qr_code:
             self.qr_code = code
             self.qr = desktop.qr(f"{phone['url']}/app#code={code}" if phone.get("hosted") else phone.get("url") or "")
-        display = Gdk.Display.get_default()
-        monitors = [display.get_monitor(i) for i in range(display.get_n_monitors())]
         team = self.app.team
         if self.app.status == "connected" and team is None and self.app.ready.get("team") is False:
             team = {"unavailable": w("Colleagues need a newer Linux kernel.")}
@@ -935,10 +1043,7 @@ class Ui(Gtk.Application):
             "permissions": self.here.permissions(self.mics, w), "stopKey": desktop.shown(self.here.stop_key or self.here.free_stop_key) if self.here.needs_stop_key else None,
             "reserved": self.reserved, "update": self.update_note, "reported": self.reported, "pane": "general", "disclosure": self.disclosure(),
             "qr": self.qr if code else None,
-            "screens": [
-                {"name": m.get_model() or f"{i + 1}", "w": m.get_geometry().width, "h": m.get_geometry().height, "primary": m.is_primary()}
-                for i, m in enumerate(monitors)
-            ],
+            "screens": self.teamwork.screen_list(), "voices": self.voice_list, "sharedScreen": self.teamwork.unshared(), "teamProblem": self.app.team_problem and w(self.app.team_problem),
         }  # fmt: skip
 
     qr_code, qr = None, None
@@ -960,15 +1065,20 @@ class Ui(Gtk.Application):
             company,
         )  # fmt: skip
 
+    voice_list = ()
+
     def look_around(self):
         """What takes a moment to find out, on a thread."""
 
         def look():
             apps = sorted({a["name"] for a in computer.apps()} - {"colleo-app", "python3"})
             mics = computer.microphones()
+            heard = self.teamwork.voices.known()
 
             def done():
                 self.running_apps, self.mics = apps, mics
+                own = {"en", self.say.code.split("-")[0]}
+                self.voice_list = [name for name, *_ in sorted(v for v in heard if any(voices.fits(v, c) for c in own))]
                 self.changed()
 
             idle(done)
@@ -993,11 +1103,12 @@ class Ui(Gtk.Application):
                 self.preview,
                 self.canvas,
                 self.companion.view,
+                *self.teamwork.pages_open(),
                 *(v for k, v in self.windows.items() if k != "team"),
             ]:
                 view.page.call("words", self.word_message())
-            if "team" in self.windows:
-                self.windows["team"].page.reload()
+            for view in self.team_apps():
+                view.page.reload()
         if key in KEYS:
             if key in ("open", "stop") and self.here.stop_key:
                 self.here.install_stop_key(self.settings["open"], self.settings["stop"])
@@ -1024,8 +1135,18 @@ class Ui(Gtk.Application):
         follow()
 
     def open_window(self, name):
+        if name == "dashboard" and self.teamwork.focus_dashboard_screen():
+            return
         if name in self.windows:
             return self.windows[name].present()
+        if name in team_windows.VIEWS:
+            title, size, smallest = team_windows.VIEWS[name]
+            view = self.windows[name] = Window(self, name, self.say(title), size, "team", smallest)
+            if name == "chat" and "dashboard" in self.windows:
+                self.beside(view, self.windows["dashboard"])
+            if self.app.status != "connected":
+                self.app.act_connect()
+            return self.changed()
         self.look_around()
         title, size = {
             "settings": ("Settings", (760, 560)),
@@ -1034,48 +1155,46 @@ class Ui(Gtk.Application):
         }[name]
         self.windows[name] = Window(self, name, self.say(title), size)
 
-    def open_team(self, other_screen=False):
+    def beside(self, view, other):
+        """The chat next to the dashboard: right of it, else left, else over its right edge (AppWindows.place)."""
+        f = other.window.get_window().get_frame_extents()
+        display = Gdk.Display.get_default()
+        a = display.get_monitor_at_window(other.window.get_window()).get_workarea()
+        w = view.window.get_size()[0]
+        x = f.x + f.width + 12
+        if x + w > a.x + a.width:
+            x = f.x - w - 12 if f.x - w - 12 >= a.x else a.x + a.width - w
+        view.window.move(x, f.y)
+
+    def open_team(self):
+        """The phone app, here: everything a phone sees, on this computer."""
         if "team" in self.windows:
             return self.windows["team"].present()
-        w = Window.__new__(Window)
-        w.ui, w.part = self, "team"
-        w.window = Gtk.Window(title=self.say("Your team"), icon_name=APP_ID)
-        w.window.set_default_size(1100, 760)
-        w.window.set_wmclass(APP_ID, APP_ID)
-        w.page = Page(self, "hud", "", self.team_heard, clear=False)
-        w.page.load_uri("colleo://app/")
-        w.window.add(w.page)
-        w.window.connect("delete-event", w.closed)
-        w.window.show_all()
-        display = Gdk.Display.get_default()
-        others = [
-            display.get_monitor(i) for i in range(display.get_n_monitors()) if not display.get_monitor(i).is_primary()
-        ]
-        if other_screen and others:
-            area = others[0].get_geometry()
-            w.window.move(area.x, area.y)
-            w.window.fullscreen()
-        self.windows["team"] = w
-        w.present()
+        self.windows["team"] = Window(self, "team", self.say("Your team"), (1100, 760), "app")
         if self.app.status != "connected":
             self.app.act_connect()
+
+    def team_apps(self):
+        """Every window with the phone app in it."""
+        filled = [v for role, v in self.teamwork.filled.values() if role == "control"]
+        return [self.windows["team"], *filled] if "team" in self.windows else filled
 
     def window_closed(self, name):
         view = self.windows.pop(name, None)
         self.sent.pop(view, None)
+        self.teamwork.watching.pop(view, None)
         if name == "setup":
             self.app.end_practice()
         self.changed()
 
     # ---- the team's page: the phone app, here
 
-    def team_heard(self, value):
-        view = self.windows.get("team")
+    def team_heard(self, view, value):
         try:
             m = json.loads(value.to_json(0))
         except ValueError:
             return
-        if not isinstance(m, dict) or not view:
+        if not isinstance(m, dict):
             return
         kind = m.get("t")
         if kind == "open":
@@ -1100,9 +1219,8 @@ class Ui(Gtk.Application):
             pass
 
     def to_team(self, message):
-        view = self.windows.get("team")
         if message is None:  # a new session: ask for everything again
-            if view and view.page.ready:
+            if any(v.page.ready for v in self.team_apps()):
                 self.app.team_command("phone.local", text=json.dumps({"t": "open"}))
             return
         message = dict(message)
@@ -1112,7 +1230,7 @@ class Ui(Gtk.Application):
             message["files"] = list(files)
         if isinstance(message.get("inbox"), str):
             self.inbox = Path(message.pop("inbox"))
-        if view:
+        for view in self.team_apps():
             view.page.call("fromMac", message)
 
     # ---- the client and the brain
@@ -1142,6 +1260,7 @@ class Ui(Gtk.Application):
             return
         kind = e.get("event")
         if kind == "peek":
+            self.teamwork.show_picture("colleo", e)
             return self.pip.picture(e)
         if kind == "ready":
             self.told = None  # a new session knows nothing about our windows
@@ -1178,32 +1297,6 @@ class Ui(Gtk.Application):
 
         threading.Thread(target=start, daemon=True).start()
 
-    def desk(self, d):
-        """A colleague works in one app beside the others: a Background session of its own."""
-        old = self.desks.pop(d["who"], None)
-        if old:
-            old.close()
-        if not d["open"] or self.app.status != "connected":
-            return
-        hello = {
-            "op": "hello", "brain": self.brain.url, "mode": "background", "private": d["app"], "colleague": d["who"],
-            "confirmations": self.settings["confirmRisky"], "stop_key": bool(self.here.stop_key), "capabilities": [],
-        }  # fmt: skip
-        desk = None
-
-        def heard(e):
-            if e["event"] == "consent":  # the same brain and people the user agreed to a moment ago
-                same = self.app.ready.get("recipients") == e["recipients"]
-                desk.send({"op": "consent", "ok": same})
-            elif e["event"] == "user" and e["what"] == "stop":
-                idle(self.app.act_stop)
-            elif e["event"] == "closed":
-                desk.close()
-
-        desk = computer.Client(self.brain, [], heard, lambda _: None)
-        self.desks[d["who"]] = desk
-        desk.send(hello)
-
     # ---- sound
 
     def microphone(self, on, why):
@@ -1223,18 +1316,20 @@ class Ui(Gtk.Application):
             idle(self.app.show_problem, "The microphone gives no sound. Check it in Settings, Sound.")
 
         try:
-            self.mic = computer.Microphone(self.settings["microphone"], why == "live", heard, failed)
+            self.mic = computer.Microphone(self.settings["microphone"], why in ("live", "meeting"), heard, failed)
         except OSError:
             self.app.show_problem("The microphone needs the pulseaudio-utils package.")
 
     def send_audio(self, pcm):
+        if self.app.team_audio(pcm):
+            return
         if self.mic and not self.app.muted:
             self.send({"op": "audio", "pcm": computer.b64(pcm)})
 
     def set_level(self, value):
         self.last_level = value if value > self.last_level else self.last_level * 0.7 + value * 0.3
-        for view in (self.hud, self.companion.view):
-            if view.shown:
+        for view in (self.hud, self.companion.view, self.teamwork.floating.get("walkie")):
+            if view and view.shown:
                 view.page.call("level", round(self.last_level, 2))
 
     # ---- drawings and the companion
@@ -1298,7 +1393,16 @@ class Ui(Gtk.Application):
                 return w.focus(GdkX11.x11_get_server_time(self.hud.window.get_window()))
 
     def ours(self):
-        all_ = [self.hud, self.talk, self.note, self.preview, self.canvas, self.companion.view, *self.windows.values()]
+        all_ = [
+            self.hud,
+            self.talk,
+            self.note,
+            self.preview,
+            self.canvas,
+            self.companion.view,
+            *self.windows.values(),
+            *self.teamwork.pages_open(),
+        ]
         return {v.window.get_window().get_xid(): v for v in all_ if v.window.get_window()}
 
     def watch_front(self):
@@ -1373,9 +1477,10 @@ class Ui(Gtk.Application):
         """Where our own windows are, so the client never takes a click on them for one of the user's in an app."""
         if not self.started or not self.client:
             return
-        rects = [r for v in (self.hud, self.talk, self.note, self.preview, self.canvas) for r in v.screen_rects()]
+        own = (self.hud, self.talk, self.note, self.preview, self.canvas, *self.teamwork.pages_open(floating=True))
+        rects = [r for v in own for r in v.screen_rects()]
         k = self.scale
-        for v in self.windows.values():
+        for v in [*self.windows.values(), *(v for _, v in self.teamwork.filled.values())]:
             if v.window.get_window():
                 f = v.window.get_window().get_frame_extents()
                 rects.append([f.x * k, f.y * k, f.width * k, f.height * k])
@@ -1446,7 +1551,7 @@ class Ui(Gtk.Application):
             (w("Hang up") if a.call else w("Start a call"), lambda: a.do({"a": "call"})),
             *([(w("Stop"), lambda: a.do({"a": "stop"}))] if a.current else []),
             None,
-            (w("Your team") + "…", self.open_team),
+            (w("Your team") + "…", lambda: self.open_window("dashboard")),
             (w("Settings") + "…", lambda: self.open_window("settings")),
             None,
             (w("Quit Colleo"), self.finish),
@@ -1465,8 +1570,6 @@ class Ui(Gtk.Application):
         n.set_body(text)
         n.set_icon(Gio.ThemedIcon.new(APP_ID))
         self.send_notification(None, n)
-        if self.settings["teamSounds"]:
-            Gdk.beep()
 
     # ---- the end
 
@@ -1475,9 +1578,9 @@ class Ui(Gtk.Application):
         if self.mic:
             self.mic.close()
         self.voice.stop()
-        for client in [self.client, *self.desks.values()]:
-            if client:
-                client.close()
+        self.teamwork.stop()
+        if self.client:
+            self.client.close()
         self.brain.stop()
         self.quit()
 

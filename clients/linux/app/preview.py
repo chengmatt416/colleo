@@ -64,7 +64,9 @@ class Preview:
             self.expanded = False
             self.view.leave_keyboard()
         self.view.show(show)
-        ask = {"op": "preview", "on": show, "large": self.expanded}
+        # The wall shows Colleo's own work as well.
+        wall, large = ui.teamwork.films("colleo")
+        ask = {"op": "preview", "on": show or wall, "large": self.expanded or large}
         if app.status != "connected":
             self.asked = None
         elif ask != self.asked:

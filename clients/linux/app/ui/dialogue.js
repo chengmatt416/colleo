@@ -87,6 +87,14 @@ function changeRows(p, fn, save) {
   if (save) { saveEdits(p); shape = ""; render(S); }
 }
 
+// Who does the step; a click gives it to someone else.
+function whoDoes(p, x, title, at) {
+  const who = at === null ? x.who : waiting(p)[at].who || x.who, c = S.people.find((y) => y.id === who);
+  if (!who) return null;
+  return h("span.does", c ? c.name : "", orb(c && c.color, 22), at === null ? null : h("select", { title: T("Give this step to someone else"), "aria-label": T("{0} is done by {1}. Change", title, c ? c.name : T("nobody")), onchange: (e) => changeRows(p, (r) => { r[at].who = e.target.value; }, true) },
+    S.people.map((y) => h("option", { value: y.id, selected: y.id === who }, [y.name, y.role].filter(Boolean).join(", ")))));
+}
+
 function planRow(p, x, title, at) {
   const shown = open.has(x.id) || x.status === "active";
   const details = title === x.title ? x.details || [] : [];
@@ -97,6 +105,7 @@ function planRow(p, x, title, at) {
     at === null ? h("span.title", title) : h("input", { value: title, "aria-label": T("Step"), onfocus: () => post("typing"), oninput: (ev) => { const v = ev.target.value; changeRows(p, (r) => { r[at].title = v; }); }, onchange: () => saveEdits(p),
       onkeydown: (ev) => { if (ev.altKey && ev.key === "ArrowUp" && at) move(-1); if (ev.altKey && ev.key === "ArrowDown" && at < waiting(p).length - 1) move(1); if (ev.key === "Enter" && !ev.isComposing) ev.target.blur(); } }),
     ["fix", "added"].includes(x.origin) ? h("span.tag", T(x.origin)) : null,
+    whoDoes(p, x, title, at),
     at === null ? null : h("button.bin", { title: T("Remove this step"), onclick: () => changeRows(p, (r) => r.splice(at, 1), true) }, icon.cancel(9))),
   shown && details.length ? h("ul", details.map((d) => h("li" + (d.done ? ".done" : ""), h("i", d.done ? "✓" : "•"), d.text))) : null);
   if (at !== null) {

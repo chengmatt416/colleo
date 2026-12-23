@@ -140,7 +140,7 @@ button.lead:hover { transform: scale(1.12); }
 .plan h1 { font: 700 21px/1.25 Ubuntu, system-ui, sans-serif; margin: 0; flex: 1; }
 .plan header p { margin: 6px 0 0; color: var(--ink2); font-size: 13px; }
 .plan .x { width: 26px; height: 26px; color: var(--ink2); display: grid; place-items: center; }
-.plan .steps { max-height: 330px; overflow: auto; }
+.plan .steps { max-height: 330px; overflow: hidden auto; }
 .step { padding: 0 20px 0 6px; margin: 0 8px 2px; border-radius: 7px; }
 .step:hover { background: rgba(var(--ink-rgb), .04); }
 .step.dragging { background: rgba(var(--ink-rgb), .08); }
@@ -160,6 +160,8 @@ button.lead:hover { transform: scale(1.12); }
 .step li i { font-style: normal; width: 18px; display: inline-block; color: var(--ink3); }
 .step li.done i { color: var(--ok); }
 .assumed { margin: 10px 26px 0; padding: 9px 12px; border-radius: 8px; background: rgba(var(--ink-rgb), .05); color: var(--ink2); font-size: 12.5px; }
+.plan .does { position: relative; display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink2); flex: none; }
+.plan .does select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .plan footer { display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--hairline); margin-top: 14px; padding: 12px 14px 12px 26px; }
 .plan footer input { flex: 1; font-size: 14px; }
 .main { height: 36px; border-radius: 18px; padding: 0 20px; background: var(--ink); color: var(--surface); font-weight: 600; font-size: 13.5px; }
@@ -174,6 +176,14 @@ button.lead:hover { transform: scale(1.12); }
 .note .gone { color: #614f1c; text-decoration: line-through; }
 .note .active { text-decoration: underline; }
 .note .failed svg { color: #b3291f; }
+.note.wide { width: 276px; box-sizing: border-box; border-radius: 2px 2px 16px 2px; }
+.note.wide .item .orbface { flex: none; margin-top: 1px; }
+.note.wide .sub { padding-left: 25px; }
+.note small.sub { display: block; }
+.note .urgent { color: #a32117; margin-top: 7px; font-size: 14px; }
+.note .other { display: flex; justify-content: space-between; gap: 6px; margin-top: 7px; font-size: 14px; color: #614f1c; }
+.note .other span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note .other .urgent { margin: 0; }
 .note .sub { padding-left: 20px; font-size: 13.5px; color: #614f1c; margin-top: 3px; }
 
 /* ---- the companion */
@@ -266,7 +276,6 @@ select.field { padding: 0 6px; max-width: 200px; } input.field:focus { border-co
 .keycap { display: inline-block; min-width: 26px; height: 22px; line-height: 20px; padding: 0 7px; border-radius: 6px; border: 1px solid var(--line); border-bottom-width: 2px; background: var(--card); font: 600 11px/20px Ubuntu, system-ui; text-align: center; }
 .keycap.wait { border-color: var(--canopy); color: var(--canopy); }
 .bar { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; width: 120px; } .bar i { display: block; height: 100%; background: var(--action); }
-.face { width: 26px; height: 26px; border-radius: 50%; flex: none; background: var(--sky); }
 .qr { width: 190px; height: 190px; image-rendering: pixelated; background: #fff; border-radius: 12px; padding: 10px; }
 
 /* setup */
@@ -293,7 +302,7 @@ select.field { padding: 0 6px; max-width: 200px; } input.field:focus { border-co
 .bar i.low { background: #c8452f; } .bar i.mid { background: #c98a1b; } .bar i.fine { background: #2f9e6b; }
 .risk { font: 800 10px/1 Ubuntu, system-ui; color: #fff; background: #cc1a1f; border-radius: 9px; padding: 3px 7px; display: inline-block; vertical-align: 1px; }
 .kind { font: 800 9px/1 Ubuntu, system-ui; border-radius: 9px; padding: 3px 6px; display: inline-block; vertical-align: 1px; } .kind:not(.risk) { color: var(--w-ink2); background: rgba(127,127,127,.16); }
-.step { width: 24px; height: 24px; color: var(--w-ink2); } .step:disabled { opacity: .25; }
+.pm { width: 24px; height: 24px; color: var(--w-ink2); } .pm:disabled { opacity: .25; }
 .past .field { margin: 16px 14px 8px; height: 32px; } .past .list { flex: 1; overflow: auto; padding: 0 8px 12px; }
 .past h2 { font: 600 10.5px/1 Ubuntu, system-ui; letter-spacing: .6px; text-transform: uppercase; color: var(--w-ink2); margin: 14px 8px 6px; }
 .past button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 9px; } .past button.on { background: var(--action); color: var(--action-text); }
@@ -303,6 +312,36 @@ select.field { padding: 0 6px; max-width: 200px; } input.field:focus { border-co
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; } }
 .panes > .btn, .mid > .btn { align-self: flex-start; justify-self: start; }
-.face { position: relative; border-radius: 50%; }
-.face::before, .face::after { content: ""; position: absolute; top: 40%; width: 9%; height: 20%; border-radius: 40%; background: #16181f; }
-.face::before { left: 34%; } .face::after { right: 34%; }
+
+/* ---- a colleague's face (ColleagueOrb), and setting colleagues up (TeamSetup.swift) */
+.orbface { position: relative; display: inline-block; width: var(--s); height: var(--s); border-radius: 50%; flex: none; overflow: hidden;
+  background: radial-gradient(circle calc(var(--s) * .62) at 50% 38%, transparent 58%, rgba(0, 0, 0, .24)), radial-gradient(circle calc(var(--s) * .52) at 50% 36%, rgba(255, 255, 255, .42), transparent), var(--c);
+  box-shadow: inset 0 0 0 max(.5px, calc(var(--s) * .02)) rgba(255, 255, 255, .4); }
+.orbface .sheen { position: absolute; left: 22%; top: 7%; width: 56%; height: 32%; border-radius: 50%; background: linear-gradient(rgba(255, 255, 255, .85), transparent); }
+.orbface .eyes { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 13%; transform: translate(calc(var(--s) * .11 * var(--gx, 0)), calc(var(--s) * .09 * var(--gy, 0))); }
+.orbface .eyes i { width: 9.5%; height: 20%; border-radius: calc(var(--s) * .05); background: #17181d; }
+.orbface.thinking .eyes { top: -7%; bottom: 7%; } .orbface.stuck .eyes { top: 5%; bottom: -5%; } .orbface.stuck .eyes i { width: 15%; height: 7.5%; }
+.orbface.alive .eyes i { animation: blink 4.6s linear infinite; } .orbface.stuck .eyes i { animation: none; }
+.orbface.alive.thinking .eyes i { animation: blink 4.6s linear infinite, ponder 4.83s ease-in-out infinite; }
+.orbface.alive.talking { animation: talk .7s ease-in-out infinite, talk .31s ease-in-out infinite reverse; animation-composition: replace, add; }
+@keyframes blink { 0%, 2.6% { scale: 1 .1; } 2.9%, 99.9% { scale: 1 1; } }
+@keyframes ponder { 25% { translate: calc(var(--s) * .05); } 75% { translate: calc(var(--s) * -.05); } }
+@keyframes talk { 50% { scale: 1.035; } }
+.hire { display: flex; flex-direction: column; gap: 18px; } .joined { display: flex; flex-wrap: wrap; gap: 14px; } .joined span { display: flex; align-items: center; gap: 7px; font-weight: 500; } .hire p { margin: 0; color: var(--w-ink2); font-size: 13px; }
+.hireform { display: flex; gap: 34px; align-items: flex-start; } .hello { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 150px; flex: none; } .fields { flex: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; } .fields .val { display: flex; align-items: center; gap: 12px; } .fields small { color: var(--w-ink2); font-size: 11.5px; }
+.frow { display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; align-items: center; } .frow b { font-weight: 500; } .frow > small { grid-column: 2; } .frow .segs { justify-self: start; } .tfield { height: 32px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); padding: 0 11px; } .tfield:focus { border-color: var(--w-ink2); }
+.dots8 { display: flex; gap: 9px; } .dots8 button { width: 20px; height: 20px; border-radius: 50%; } .dots8 button.on { box-shadow: 0 0 0 2px var(--w-surface), 0 0 0 3.5px var(--w-ink); }
+
+/* ---- memory and screens in Settings */
+.branches { padding: 6px 0; }
+.branch { display: flex; align-items: center; gap: 9px; width: 100%; height: 34px; padding: 0 14px; font: 500 13.5px Ubuntu, system-ui, sans-serif; }
+.branch i { font-style: normal; font-size: 10px; color: var(--w-ink2); transition: transform .2s; }
+.branch.open i { transform: rotate(90deg); }
+.branch span { flex: 1; text-align: left; }
+.branch small, .fact small { color: var(--w-ink2); font-size: 12px; }
+.fact { display: flex; gap: 10px; align-items: baseline; padding: 6px 14px 6px 31px; font-size: 13.5px; }
+.fact .what { flex: 1; min-width: 0; font-weight: 400; }
+.fact button { font-weight: 500; font-size: 12.5px; }
+.screen { padding: 14px; display: grid; gap: 10px; justify-items: start; }
+.screen > div { display: flex; gap: 8px; align-items: baseline; }
+.screen b { font-size: 14px; } .screen small { color: var(--w-ink2); }
