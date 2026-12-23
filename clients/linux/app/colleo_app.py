@@ -770,7 +770,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def arrange(self):
         a = self.teamwork.shared().get_workarea()
         self.edge = a.x + a.width
-        self.hud.move(a.x + (a.width - BAR[0]) // 2, a.y - 18)
+        self.work = a
+        self.place_bar()
         at = self.settings["dialogue"]
         if isinstance(at, list) and len(at) == 2 and all(isinstance(n, (int, float)) for n in at):
             self.talk.move(
@@ -778,7 +779,6 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             )
         else:
             self.talk.move(a.x + a.width - TALK[0], a.y + 24)
-        self.work = a
         self.hands.move(a.x + (a.width - HANDS[0]) // 2, a.y + a.height - HANDS[1])
         self.pip.place()
         area = self.everywhere()
@@ -786,6 +786,14 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.canvas.move(area.x, area.y)
         self.tell_windows()
         self.changed()
+
+    def place_bar(self):
+        """At the top, under the project's island: that has the height of the Mac's menu bar, which no window covers here."""
+        a, island = self.work, self.teamwork.floating.get("island")
+        low = max((island.place[1] + r[1] + r[3] for r in island.rects), default=0) if island and island.shown else 0
+        at = a.x + (a.width - BAR[0]) // 2, max(a.y - 18, low - 14)
+        if at != self.hud.place:
+            self.hud.move(*at)
 
     def set_words(self):
         own = UI.parent / "lang"  # the package's copy: the brain's wheel has none
@@ -897,6 +905,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         view.shape()
         if view is self.talk:
             self.place_note()
+        if view is self.teamwork.floating.get("island"):
+            self.place_bar()
         self.tell_windows()
 
     def ui_preview_size(self, _view):
@@ -1193,6 +1203,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.give(self.hands, {"name": self.app.hands})
         self.hands.show(bool(self.app.hands))
         self.teamwork.update()
+        self.place_bar()
         if any(name in self.windows for name in ("settings", "setup", "disclosure")):
             state = self.settings_state()
             for name in ("settings", "setup", "disclosure"):
