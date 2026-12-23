@@ -5,6 +5,10 @@ import style from "./app.css";
 import script from "./app.js.txt";
 import worker from "./sw.js.txt";
 import icon from "./icon.png";
+import words from "./words.txt";
+
+// A phone asks for its own language: English, the key of every line, and that one.
+const wordsFor = (code) => (code ? words.split("\n").filter((l) => l.startsWith("en\t") || l.startsWith(`${code}\t`)).join("\n") : words);
 
 export { Room };
 
@@ -72,6 +76,7 @@ export default {
       if (request.method === "GET" && path === "/") return text(page, "text/html; charset=utf-8");
       if (request.method === "GET" && path === "/app.css") return text(style, "text/css; charset=utf-8");
       if (request.method === "GET" && path === "/app.js") return text(script, "text/javascript; charset=utf-8");
+      if (request.method === "GET" && path === "/words.txt") return text(wordsFor(new URL(request.url).search.slice(1)), "text/plain; charset=utf-8");
       if (request.method === "GET" && path === "/sw.js") return text(worker, "text/javascript; charset=utf-8");
       // Everything below changes or shows something: only from this app's own pages.
       const upgrade = request.headers.has("Upgrade");

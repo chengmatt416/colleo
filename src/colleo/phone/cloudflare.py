@@ -30,6 +30,7 @@ FILES = {
     "app.css": "text/plain",
     "app.js.txt": "text/plain",
     "sw.js.txt": "text/plain",
+    "words.txt": "text/plain",
     "icon.png": "application/octet-stream",
 }
 DATE = "2026-12-01"

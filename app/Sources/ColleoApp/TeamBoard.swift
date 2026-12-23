@@ -124,14 +124,14 @@ struct BoardView: View {
     /// The user's words are a sticky note; everything else is a card.
     @ViewBuilder private func piece(_ p: TeamUpdated.Pin, author: Bool) -> some View {
         if p.kind == "text", p.who == "you" {
-            Text(p.text.isEmpty ? p.title : p.text).font(Handwriting.font(21)).foregroundStyle(Color(nsColor: NSColor(hex: 0x2B2410))).lineLimit(9).multilineTextAlignment(.leading)
+            Text(verbatim: p.text.isEmpty ? p.title : p.text).font(Handwriting.font(21)).foregroundStyle(Color(nsColor: NSColor(hex: 0x2B2410))).lineLimit(9).multilineTextAlignment(.leading)
                 .padding(22).frame(maxWidth: .infinity, minHeight: 130, alignment: .topLeading).background(Color(nsColor: NSColor(hex: 0xFCEB96)))
         } else {
             let picture = ["image", "video", "pdf"].contains(p.kind)
             VStack(alignment: .leading, spacing: 8) {
                 if picture { PinPicture(pin: p).frame(height: 190).clipShape(RoundedRectangle(cornerRadius: 5)).padding(.bottom, 4) }
                 if p.title != p.text || picture { Text(p.title).font(.system(size: 15.5, weight: .semibold)).foregroundStyle(TP.ink).lineLimit(2) }
-                if !p.text.isEmpty, !picture { Text(p.text).font(.system(size: 14)).foregroundStyle(p.kind == "text" ? TP.ink : TP.ink2).lineLimit(8) }
+                if !p.text.isEmpty, !picture { Text(verbatim: p.text).font(.system(size: 14)).foregroundStyle(p.kind == "text" ? TP.ink : TP.ink2).lineLimit(8) }
                 if let u = p.url { Label(u.host() ?? p.link, systemImage: "arrow.up.right.square").font(.system(size: 13.5, weight: .medium)).foregroundStyle(TP.ink).lineLimit(1) }
                 by(p, author: author).padding(.top, 2)
             }
@@ -146,7 +146,7 @@ struct BoardView: View {
                 if author { RoamingOrb(id: "orb:\(key):\(p.who)", color: c.color, size: 22) } else { ColleagueOrb(color: c.color, size: 22) }
             }
             Text(team.name(p.who)).font(.system(size: 12.5, weight: .medium)).foregroundStyle(TP.ink)
-            Text(Date(timeIntervalSince1970: p.at), format: .relative(presentation: .named)).font(.system(size: 12)).foregroundStyle(TP.ink2)
+            Text(verbatim: Date(timeIntervalSince1970: p.at).formatted(.relative(presentation: .named).locale(Words.shared.locale))).font(.system(size: 12)).foregroundStyle(TP.ink2)
         }
     }
 
@@ -413,7 +413,7 @@ struct SlideCard: View {
                             Text(p).font(.system(size: 2.5 * u)).foregroundStyle(TP.ink).minimumScaleFactor(0.6)
                         }
                     }
-                    if !slide.text.isEmpty { Text(slide.text).font(.system(size: 2.3 * u)).foregroundStyle(TP.ink2).minimumScaleFactor(0.55) }
+                    if !slide.text.isEmpty { Text(verbatim: slide.text).font(.system(size: 2.3 * u)).foregroundStyle(TP.ink2).minimumScaleFactor(0.55) }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 if !slide.image.isEmpty, let i = NSImage(contentsOfFile: slide.image) {

@@ -1,0 +1,407 @@
+#1
+Hent
+Vær chefen et øjeblik
+Vælg en opgave. Dit team klarer den lige her, og du træffer beslutningerne.
+Gratis til Mac. Virker med det ChatGPT-, Claude- eller Google-abonnement, du allerede har.
+Hent til Mac
+Gratis. Ingen konto nødvendig.
+Lyd til
+Lyd fra
+Plan
+Tavle
+Scene
+Start et møde
+Chat
+Besluttet indtil nu
+Giv videre
+Arbejd
+Mødes
+Telefon
+Ring op
+Afslut
+#21
+Modtaget. Det følger vi.
+{n} af {m} trin
+Mangler dig
+{who} venter på dit svar
+Svar
+Alle trin er færdige
+God idé. Den bruger jeg.
+Noteret. De andre har den også.
+Forstået.
+Giv et trin til en anden, eller tryk på Start
+Fjern dette trin
+Start
+Åbn Scenen og se dem arbejde
+Sådan ser det ud nu
+De har efterladt noget til dig på Tavlen
+Skriv en note til teamet, eller flyt rundt på et kort
+Øen viser, at nogen har brug for dig
+To ting er nemmere at tale om. Start et møde
+Svar, når du har lyst. De stopper med at tale, når du gør det
+Tjek noterne. Så går alle tilbage til arbejdet.
+#41
+Afslut mødet
+Bekræft, tilbage til arbejdet
+Din Mac, live
+Hold inde for at tale til teamet
+Besked, @ for en person
+{who} spørger
+Du sidder i bussen. De arbejdede videre.
+Din telefon summer. Åbn den
+Beslut med tommelfingeren
+Tak! Tilbage til arbejdet.
+I orden.
+Hold knappen inde og tal
+Kig dig omkring, og tag så iPad’en
+Næste: iPad’en
+Rød pen
+Blå pen
+Sort pen
+Send til teamet
+Fortryd
+Sæt ring om det, der skal ændres, og send det
+#61
+Jeg kan se, hvad du mener. Bedre?
+Tryk på den, du vil have
+En tegning
+Hurtigt opkald
+Start et hurtigt opkald. Linjen forbliver åben
+Lydløs
+Læg på
+Jeg er her. Bare tal, så ordner jeg det.
+Ændrer det nu
+Gør det næste gang
+Svarer dig
+Det var det, hej!
+Lægger på
+Sig noget. Du kan afbryde dem når som helst
+Nu den anden ting
+Flet ind i min mappe
+Din mappe er uændret, indtil du fletter.
+Klar!
+Tag et kig
+Alt tjekket
+#81
+Du har det sidste ord
+Skriv en note, indsæt et link, eller @ nogen
+{n} beslutninger, alle dine.
+Nemt, vi hoster det
+Log ind med Google, indtast én kode, færdig.
+om måneden
+Din telefon og iPad når din Mac overalt
+Låst på dine egne enheder. Vi kan ikke læse det
+200 timers live-skærm og 5 GB filer om måneden
+Stop når som helst
+Indstil det
+På din egen Cloudflare
+Ét klik lægger det på din egen konto.
+til os
+Den samme app til telefon og iPad
+Kun personer, du tillader, kommer ind
+Cloudflares egne grænser og priser gælder
+Vis mig hvordan
+Bare Mac’en indtil videre
+Tilføj din telefon senere, når du har lyst.
+#101
+Alt det, du lige så på Mac’en
+Jeg er klar
+Åbn alligevel
+Apple kender ikke Colleo endnu, så din Mac spørger én gang. Prøv det her først:
+Anonymitet & sikkerhed
+“Colleo” blev blokeret for at beskytte din Mac.
+Det var det
+Send det til din Mac
+Colleo er på vej
+Del linket
+Skal din telefon også kunne nå din Mac?
+Selve appen forbliver gratis.
+Få Annas bageri online
+Annas Bageri, online
+Du besluttede. De byggede det.
+En hjemmeside, lavet som du kan lide den. I appen arbejder de i en kopi, og intet bliver flettet, før du siger til.
+Design siden
+Find billederne
+Tilføj priser og bestillinger
+Tjek det på en telefon
+#121
+Skriv åbningsopslaget
+Jeg antog: priser i dollars. Intet kommer online, før du siger til.
+Tilføj en side om Anna
+Friske billeder
+Hvad med det her?
+Priser er i
+Hvordan skal det føles?
+Varmt
+Modigt
+Roligt
+Nat
+På vej
+Skal folk kunne bestille online?
+Ja, lad dem
+Nej, kun besøg
+Færdig
+Når bagerier melder udsolgt
+Det meste surdejsbrød er væk klokken ti.
+Theos noter
+Venligt og kort, tak
+#141
+De fleste vil åbne dette på en telefon. Jeg ville sætte åbningstiderne først.
+Tider først
+Brød først
+Åbningstider kommer først
+Brød kommer først
+Og én ting på siden kunne ændre sig hver dag, så folk kommer tilbage.
+Dagens tilbud
+Hold det enkelt
+Et tilbud for hver dag
+Intet dagligt tilbud
+En kunde spørger om levering. Tilbyd det?
+Ja, i nærheden
+Kun afhentning
+Gør knappen større
+Større er den. Se nu.
+Hvilket billede vinder?
+Flyt billedet til venstre
+Flyttet. Det gik hurtigt.
+Derefter, tilføj en fransk version
+Det gør jeg næste gang.
+#161
+Er priserne rigtige?
+Ja. Syv, tre og fem dollars, som på Annas liste.
+Varmt brød fra klokken seks
+Stadig varmt. Kom hurtigt.
+Bagt mens du sov
+Annas Bageri
+Brød
+Besøg os
+Bestil
+Åben i dag, 6 til 14
+Gratis levering i nærheden
+I dag: figenbrød
+Surdejsbrød
+Smørbolle
+Æblekage
+Ryd min indbakke
+En tom indbakke
+Du besluttede. Indbakken er tom.
+I appen arbejder den i din egen Mail, i baggrunden, mens du laver noget andet.
+Læs alt
+#181
+Sorter nyhedsbrevene
+Svar Ben
+Arkiver resten
+Tjek at intet er overset
+Jeg antog: intet bliver sendt eller slettet, før du siger til.
+Skriv alle åbne løfter ned
+Otte mails
+Nyhedsbreve
+Svar er påbegyndt
+Fem nyhedsbreve, du aldrig åbner. Hvad nu?
+Afmeld
+Arkiver dem
+Én opsamling om ugen
+Ben spørger om frokost. Hvilken dag?
+Fredag
+Lørdag
+Sig nej pænt
+Hvad mangler dig
+Kun Ben og banken. Resten kan vente.
+Vær aldrig stiv over for mine venner
+#201
+Kontoudtoget har én betaling, jeg ikke kan forklare. Niogfyrre dollars. Skal jeg markere den?
+Marker den
+Den er fin
+Marker betalingen på $49
+Betalingen på $49 er fin
+Og din mor sendte billeder fra søndag. Jeg kunne lægge dem i familiealbummet.
+Gem dem
+Lad dem være
+Gem mors billeder
+Lad mors billeder være
+Svaret til Ben er klar. Send det?
+Send
+Behold som kladde
+Tilføj at jeg tager dessert med
+Tilføjet. Det vil Ben kunne lide.
+Hvilken lyder som dig?
+Gør svaret kortere
+Kortere. Det er bedre nu.
+Derefter, gør dette hver fredag
+Det sætter jeg op næste gang.
+#221
+Gik jeg glip af noget?
+Kun kontoudtoget. Alt andet kan vente.
+Ben
+Frokost i denne uge?
+Sendt
+Svar klar
+Butiksnyt, rejsetips og tre mere
+Afmeldt
+Arkiveret
+Ugentligt overblik
+Bank
+Dit kontoudtog
+Markeret
+Tjekket
+Mor
+Billeder fra søndag
+I albummet
+Beholdt
+Hvor er det dejligt at høre fra dig!
+Hej Ben, tak for din besked.
+#241
+Frokost! Ja!
+Fredag passer fint. Vi ses kl. 12.
+Lørdag passer fint. Vi ses kl. 12.
+Denne uge er fuld. Skal vi prøve næste uge?
+Hvilken dag passer dig bedst?
+Jeg tager dessert med.
+Intet tilbage
+Igen hver fredag
+Til Ben
+Find en god bærbar til mig
+Den helt rigtige bærbar
+Du bestemte. De læste det hele.
+I appen læser de rigtige sider, samler fakta i én tabel og fortæller dig, hvad de ikke kunne tjekke.
+Læs anmeldelserne
+Tjek dagens priser
+Lav tabellen
+Find hagen
+Skriv én side
+Jeg antog: ny, til rejser, priser i dollars. Intet er købt.
+Spørg to butikker om en bedre pris
+#261
+Læste 40 anmeldelser
+Priser fra i dag
+Fire tilbage
+Hvad er vigtigst?
+Pris
+Batteri
+Vægt
+Sorteret for dig
+Er 1.200 $ grænsen?
+Ja, ikke en krone mere
+Jeg kan strække mig lidt
+Hagen
+To af de fire har kun én port.
+Den skal kunne være i min lille taske
+En butik har Cedar brugt, næsten tre hundrede dollars billigere. Skal jeg tage brugte med?
+Brugt er fint
+Kun ny
+Brugte tæller også med
+Kun nye
+Jeg ville tilføje, hvor nem hver enkelt er at reparere. Du beholder dine bærbare i årevis.
+#281
+Tilføj reparation
+Spring over
+Vis hvor nemme de er at reparere
+Reparation er ligegyldig
+Del tabellen med Sam?
+Del den
+Kun til mig
+Vis priserne i euro
+Nu i euro til dagens kurs.
+Tal eller søjler?
+Marker den letteste
+Markeret. Det er Delta.
+Lav derefter en side, jeg kan udskrive
+Hvilken ville du vælge?
+Cedar. Den holder længst og er under din grænse.
+Reparation
+Lettest
+Brugt
+Delt med Sam
+Udskriftsside klar
+#301
+Se alt, hvad den gør
+Hvad den laver hele dagen
+I dine apps
+Den klikker og skriver i dine apps i et vindue bag dit eget. Din egen markør forbliver fri.
+Faktura
+Dit arbejde
+Ét tryk åbner en linje, der forbliver åben. Tal, afbryd, skift mening. Colleo ordner det, til du lægger på.
+Gør titlen blå
+Udskriv den derefter
+Hvad er klokken i Paris?
+Dit team
+Op til otte kolleger, hver med et navn, en rolle og en stemme. Alle arbejder i en separat kopi, til du fletter.
+Flettet
+Spørgsmål
+Den spørger én gang med stor skrift. Tryk på et tal, klik, eller sig det. Retur tillader, Esc afviser.
+Fra din telefon
+Følg din Mac live, svar, tal med teamet, eller overtag musen. Det er en webapp, så der er ingen appbutik.
+På hver skærm
+Giv hver skærm en opgave. På en skærm, der kun er din, klikker, skriver eller kigger Colleo aldrig.
+Kun min
+#321
+Oversigt
+Agenter på arbejde
+Tryk på en skærm for at ændre dens opgave
+Hukommelse
+Den husker, hvad du fortæller den om dig selv, i små dele. Se hver del, ret den eller slet den.
+Stil
+Værktøjer
+Korte og venlige mails
+Fakturaer sendes til Anna
+Kladder bliver i Noter
+Glem dette
+Tegning og spil
+Ét strøg kan følge en hel kurve med sin egen hastighed og sit eget tryk. I simple spil reagerer den uden at spørge en model.
+En API-nøgle
+En model på denne Mac
+ChatGPT-abonnement
+Din nøgle
+Din egen model
+Tilføj et ChatGPT-, Claude- eller Google-abonnement for at give projekter til et team.
+tager over, når den ovenfor er brugt op
+#341
+går først
+Start med demoen. Den kræver hverken abonnement eller nøgle.
+Småopgaver
+Projekter
+Colleo starter den officielle Claude Code med dit eget login. Anthropic har endnu ikke sagt, om en app må gøre det.
+Colleo spørger, før den skifter til en betalt nøgle.
+Intet forlader din Mac.
+Hvad betaler du allerede for?
+Colleo bruger det. Du vælger rækkefølgen.
+Esc to gange stopper alt
+Prøv det. Tryk på tasten to gange.
+Alt er stoppet. Tryk én gang mere for at fortsætte.
+En fletning venter altid på dig
+Kolleger arbejder i kopier. Din mappe ændres først, når du trykker på Flet.
+Du vælger, hvor meget den spørger
+Tilladelsestilstand spørger, før den sender, sletter, betaler eller logger ind. Autotilstand, som er standard, gør ikke.
+Vi kigger ikke med
+Ingen telemetri og ingen konto. Din skærm sendes kun til den AI, du har valgt.
+Version
+Gratis og open source (MIT)
+#361
+macOS 14 eller nyere, Apple silicon
+iPhone og iPad
+Webapp på hjemmeskærmen med notifikationer og Apple Pencil
+Ekstra skærm
+iPad via Sidecar, ingen server nødvendig
+Windows og Linux
+Forhåndsvisning med færre funktioner på GitHub
+AI-abonnementer
+ChatGPT, Claude, Google AI
+AI-nøgler
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek m.fl.
+På din egen Mac
+Ollama, LM Studio, vLLM
+Stemme til tekst
+Indbygget i macOS eller en hentet model. Op til 99 sprog
+Team
+Op til 8 kolleger og så mange projekter, du vil
+Virker med andre agenter
+MCP-server til Claude Code, Codex og Cursor
+Anonymitet
+#381
+Vilkår
+Hvad der forlader din computer
+Kildekode
+Alle overførsler
+Det med småt, med stor skrift
+Konto
+Colleo er ikke tilknyttet OpenAI, Anthropic, Google, Apple eller Cloudflare.

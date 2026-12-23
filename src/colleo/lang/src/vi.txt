@@ -1,0 +1,1755 @@
+#1
+Antigravity CLI (agy) chưa được cài đặt. Hãy cài đặt từ antigravity.google/docs/install, rồi đăng nhập tại đây.
+Đã hủy đăng nhập.
+Dùng AGY làm mô hình chính
+SIÊU RỦI RO
+Dùng gói Antigravity của tôi
+Auto Router
+Tùy chỉnh ({0})
+Kiểm tra lại
+Hạn mức Antigravity Gemini
+Làm mới
+Khung tuần
+{0}: còn {1} phần trăm
+Hoàn tất đăng nhập trên trang Antigravity đã mở trong trình duyệt.
+Hủy
+Không thấy trang mở? Mở trang đăng nhập
+Thử lại
+Đăng nhập bằng Antigravity
+Chạy agy login giúp bạn, rồi chuyển Colleo sang gói Antigravity của bạn. Antigravity tự giữ thông tin đăng nhập; Colleo không bao giờ thấy.
+Bộ não không phản hồi. Hãy thử lại sau giây lát.
+Cục bộ
+#21
+không thể kết nối ({0})
+{0} lúc {1}
+Đã sao chép báo cáo
+Không thể sao chép
+Đã dừng: chế độ đã thay đổi.
+Chào bạn, tôi là Colleo. Hãy giữ phím nói và cho tôi biết cần làm gì.
+Kiểm tra bản cập nhật…
+Không có âm thanh micrô
+Đang khởi động bộ não
+Không có bộ não để trò chuyện: Trực tiếp đang tắt
+Demo
+{0} · {1} fps
+Tìm nút dễ thấy nhất trên màn hình và nói nó làm gì. Chạy thử: không thay đổi gì cả.
+cuộn xuống
+Lần xem đầu tiên đã dừng trước khi hoàn tất.
+Lần chạy thử đã dừng trước khi hoàn tất.
+Đã dừng
+Đã dừng trước khi hoàn tất.
+Micrô đã dừng: Trực tiếp đang tắt
+Micrô đã dừng: không có âm thanh
+#41
+Micrô không khả dụng
+Đang khởi động
+Tiếp theo: {0}
+Đã hiểu: {0}
+Tiếp quản hoạt động ở chế độ Nền
+Chế độ Điều khiển đang dùng chuột của bạn rồi.
+Chuyển sang chế độ Nền trước: chế độ này không bao giờ thao tác.
+Cho phép Giám sát đầu vào trước
+Đã sao chép
+Chưa kết nối với bộ não.
+Đang chèn
+Không có gì để chèn
+Chèn chưa chạy
+Chạy thử: đã lên kế hoạch, chưa gõ gì
+Đã chèn
+Tác vụ đã dừng trước khi hoàn tất.
+Thất bại: {0}
+Đã gõ "{0}"
+Đã bấm
+Đã bấm đúp
+#61
+Đã nhấn {0}
+Đã cuộn
+Đã kéo
+Đã vẽ một nét
+Đã tự chạy tối đa {0} giây
+Đã di chuyển
+Đã đợi {0} ms
+Đã nói "{0}"
+Xong
+Đã xem kỹ hơn
+Đã nhấn
+Đã tập trung
+Đã mở {0}
+Đã chỉ
+Đã chỉ vào "{0}"
+Đã xóa các hình vẽ
+Codex CLI chưa được cài đặt. Hãy cài đặt (github.com/openai/codex), rồi đăng nhập tại đây.
+Dùng gói ChatGPT của tôi
+Hoàn tất đăng nhập trên trang Codex đã mở trong trình duyệt.
+Đăng nhập bằng ChatGPT
+#81
+Chạy codex login giúp bạn, rồi chuyển Colleo sang gói ChatGPT của bạn. Codex mở trang đăng nhập riêng và tự giữ thông tin; Colleo không bao giờ thấy.
+Đưa {0} lên
+Đưa {0} xuống
+Xóa {0}
+Đăng nhập AGY hoặc Claude Code, hoặc lưu khóa API, để cái khác có thể tiếp quản.
+Cái đầu tiên làm việc. Cái tiếp theo sẽ tiếp quản khi hết gói.
+Thêm gói hoặc khóa khác để tiếp quản khi hết gói này.
+Thêm
+Trước khi dùng khóa trả phí
+Hỏi tôi
+Cứ dùng
+RỦI RO
+Kết nối rủi ro
+Kết nối ổn định
+Bật
+Bật Cho phép chế độ Điều khiển trong Cài đặt trước
+Chạy thử
+Nền
+Điều khiển
+Hướng dẫn
+#101
+Cho thấy những gì sẽ làm. Không bấm gì cả.
+Thao tác trong ứng dụng trong khi bạn vẫn làm việc. Con trỏ của bạn đứng yên.
+Dùng chuột và bàn phím thật của bạn. Di chuyển để tiếp quản.
+Giải thích, chỉ và vẽ. Bạn tự bấm; ứng dụng không bao giờ thao tác.
+{0} đang điều khiển máy Mac này
+Dừng
+Hôm nay
+Hôm qua
+Trước đó
+Tìm tác vụ
+Chưa có tác vụ nào
+Không có tác vụ nào khớp với tìm kiếm
+Phát lại ở Chạy thử
+Sao chép nhật ký
+{0} {1} · {2} · {3} thao tác · {4}
+Xem
+Gửi
+Nghĩ
+Làm
+Ứng dụng
+#121
+Kiểm tra
+Đã đợi bạn
+{0} {1} ms
+Thao tác {0}, {1}, {2} giây: nghĩ {3} mili-giây, làm {4}
+Ollama, trên máy Mac này
+Dữ liệu ở lại trên máy Mac này
+Dữ liệu được gửi đến {0}
+Demo chạy trên máy Mac này và không bao giờ thao tác. Nó chỉ cho thấy kế hoạch và nơi sẽ thao tác. Hãy chọn một mô hình thật để làm việc.
+Chạy thử không cần mô hình, không khóa và không quyền: Colleo biến lời nói thành thao tác cuộn và hiển thị. Không gì di chuyển, không gì bị chụp và không gì rời khỏi máy Mac này.
+Đang khởi động Colleo trên máy Mac này
+Xong{0}: “{1}” đã thành thao tác cuộn, không cần mô hình. Chạy thử, không gì di chuyển.
+Xem thử cách hoạt động trước: thử “{0}”
+Thử lại “{0}”
+Xem thử cách hoạt động trước: thử {0}
+Không khóa · chạy thử
+Mô hình Demo
+Chỉ xem thử? Dùng mô hình Demo
+Mô hình theo kịch bản không cần khóa và không cần mạng, để xem thử lần đầu
+Đã đăng nhập trên máy Mac này
+Hỏi lại Codex xem bạn đã đăng nhập chưa
+#141
+Đang tìm tác nhân đã đăng nhập trên máy Mac này
+Chưa có gói ChatGPT nào đăng nhập trên máy Mac này.
+Codex có trên máy Mac này nhưng chưa đăng nhập ChatGPT. Hãy đăng nhập để dùng gói ChatGPT của bạn, không cần khóa API.
+Có gói ChatGPT? Colleo có thể dùng qua Codex, công cụ của OpenAI, không cần khóa API.
+Colleo chỉ hỏi từng công cụ xem đã đăng nhập chưa. Không bao giờ mở tệp đăng nhập của chúng.
+Tuần còn {0}%
+Bao gồm AGY Live Voice
+Đã chọn
+{0}: đã chọn
+Cấu hình thủ công
+Khóa API được lưu trong Chuỗi khóa, hoặc mô hình chạy trên máy Mac này
+Mở
+Gói ChatGPT: {0}
+Dịch vụ
+Chọn dịch vụ
+Công ty hoặc bộ định tuyến có khóa API bạn dùng
+Lấy khóa
+Mở {0} trong trình duyệt
+Đã lưu khóa, chưa xác minh
+Đã lưu khóa trong Chuỗi khóa
+#161
+Thay thế
+Thay thế khóa
+Dán khóa {0} mới
+Dán khóa {0} của bạn
+Khóa API {0}
+Kiểm tra với {0}, rồi lưu vào Chuỗi khóa đăng nhập, không bao giờ lưu vào tệp. Nhấn Return để thực hiện.
+Đang kiểm tra
+Kiểm tra và lưu
+Kiểm tra và lưu khóa
+Hỏi {0} xem khóa có hoạt động không (yêu cầu miễn phí, không ảnh chụp màn hình), rồi lưu vào Chuỗi khóa đăng nhập
+Lưu không cần kiểm tra
+Lưu khóa vào Chuỗi khóa đăng nhập mà không hỏi {0}
+Không thể lưu vào Chuỗi khóa. Hãy thử lại.
+Được lưu dưới dạng {0} trong Chuỗi khóa đăng nhập của bạn.
+Mô hình
+Tên mô hình
+ID mô hình cho {0}
+Chỉ {0}
+Toàn màn hình
+Chỉ máy Mac này
+#181
+Nghe
+Kết quả cho Jev: Jev Lindqvist
+Chưa tìm kiếm
+Thực hành: Danh bạ
+Tìm mọi người
+Tìm kiếm
+“Tìm Jev trong danh bạ”
+Quả cầu chờ · chạm hoặc gõ
+văn bản nút
+Chưa chọn
+Chọn {0} cho {1}
+Tắt
+Tôi hiểu
+Tiếp tục
+Đồng ý với những gì được gửi và gửi cho ai, rồi tiếp tục. Không gì được gửi trước bước này.
+Hoàn tất thiết lập. Bạn có thể thay đổi tất cả trong Cài đặt.
+Chuyển đến Giọng nói
+Chuyển đến {0}
+Chuyển đến bước tiếp theo
+Đã xong cả bốn bước. Thực hành, không bắt buộc.
+#201
+Bước {0} / {1}: {2}
+Quay lại
+Quay lại bước trước. Esc cũng quay lại.
+Bỏ qua
+Giữ mặc định và chuyển đến {0}
+Giữ mặc định và hoàn tất thiết lập
+Đã cấp {0} / 3
+Đồng ý với những gì được gửi trước
+Chọn tác nhân của bạn
+Tác nhân lên kế hoạch mọi bước. Dùng tài khoản sẵn có trên máy Mac này, hoặc thiết lập mới.
+Những gì được gửi và gửi cho ai
+Không gì rời khỏi máy Mac của bạn cho đến khi bạn đồng ý.
+Đã cấp tất cả
+Colleo có thể xem, nghe và thao tác. Không còn gì cần làm ở đây.
+Cho phép Colleo xem, nghe và thao tác
+Quyền đã cấp sẽ thu gọn lại. Mỗi nút mở đúng trang trong Cài đặt hệ thống.
+Nói chuyện với nó
+Chọn mô hình giọng nói để giữ giọng nói của bạn trên máy Mac này. Câu trả lời hiện dưới dạng chữ trên màn hình.
+Gặp gỡ đội của bạn
+Các cộng sự sẽ lo phần việc thực tế của dự án. Hãy thiết lập từng người một; chỉ cần một người là đủ để bắt đầu.
+#221
+Thử an toàn
+Không bắt buộc. Một ứng dụng thực hành ngay tại đây; không gì trên Mac của bạn bị chạm tới.
+Chia sẻ
+Chế độ riêng tư: một ứng dụng
+Mặc định của Két bảo mật
+Các ứng dụng đã ký có thể được tin cậy hàng loạt sau. Các tệp nhị phân chưa ký hoặc ad-hoc, terminal, shell, script host và trình quản lý mật khẩu vẫn bị loại trừ theo mặc định.
+Ứng dụng để chia sẻ
+Chọn ứng dụng
+Ứng dụng để chia sẻ ở chế độ Riêng tư
+Chỉ cửa sổ của ứng dụng này được gửi đi. Phần còn lại sẽ bị bôi đen.
+Nhấn nút và nhập liệu thay bạn. Dừng ngay khi bạn chạm vào chuột.
+Ghi màn hình
+Xem màn hình của bạn để biết chỗ nhấp.
+Micrô
+Nghe bạn khi bạn giữ phím nói.
+Đã cho phép
+{0}: đã cho phép
+Cho phép
+Mở Cài đặt
+Tiếp
+#241
+Chưa
+{0}: chưa cho phép
+Cho phép {0}
+Mở Cài đặt hệ thống cho {0}
+Mac của bạn đang hạn chế quyền truy cập micrô.
+Cho tôi xem
+Chạy lại
+Colleo tìm kiếm trong danh bạ thực hành ở hình trên. Không gì trên Mac của bạn bị chạm tới.
+Thực hành: {0}
+Hoặc chạy thử trên chính màn hình của bạn
+Hoặc thử “{0}” trên màn hình của bạn
+Chạy thử trên chính màn hình của bạn
+Thử {0} trên màn hình của bạn
+Chạy thử: Colleo xem và lập kế hoạch trên màn hình thật của bạn, và không nhấp gì cả. Dùng mô hình bạn đã chọn.
+Chế độ
+Nền: làm thay bạn
+Hướng dẫn: chỉ điểm, bạn nhấp
+Nhấn Esc hai lần để dừng mọi thứ bất kỳ lúc nào.
+Nhấn Escape hai lần để dừng mọi thứ bất kỳ lúc nào.
+Ứng dụng sẽ hỏi trước khi gửi, xóa, mua hàng, thanh toán và nhập mật khẩu.
+#261
+Với các mục tiêu chưa rõ, Colleo sẽ hỏi hoặc đưa ra lựa chọn trên thanh Colleo.
+Mở Colleo khi đăng nhập
+Khởi động Colleo khi bạn đăng nhập
+Nhớ các tác vụ gần đây
+Lưu trên máy Mac này. Một bản tóm tắt ngắn sẽ đi kèm mỗi yêu cầu.
+Bộ nhớ về các tác vụ gần đây và tùy chọn bạn đã nêu
+Mở Colleo bất kỳ lúc nào từ biểu tượng trên thanh menu, hoặc mở lại ứng dụng từ Finder.
+mở Colleo từ bất kỳ ứng dụng nào, ngay cả khi biểu tượng thanh menu bị ẩn.
+Nhấn {0} để mở Colleo từ bất kỳ ứng dụng nào, ngay cả khi biểu tượng thanh menu bị ẩn.
+Đang lập kế hoạch trên màn hình của bạn
+Đã chạy xong ngay lập tức. Chạy thử, không có gì di chuyển.
+Đã lên kế hoạch {0} bước. Không có gì được nhấp.
+Tìm thấy một kết quả: Jev Lindqvist.
+Một ứng dụng
+Xem ứng dụng tìm kiếm trong một ứng dụng thực hành.
+Bạn đã nói: tìm Jev trong danh bạ.
+Đang nhấp vào ô tìm kiếm
+Đang nhập Jev
+Đang nhấn Tìm kiếm
+Xong. Con trỏ của bạn không hề di chuyển.
+#281
+Giữ
+để nói, trong bất kỳ ứng dụng nào.
+Hoặc nhấn
+để nhập từ bất kỳ ứng dụng nào — không cần micrô.
+Hoặc nhấn {0} để nhập từ bất kỳ ứng dụng nào, không cần micrô.
+Chế độ Giọng nói trực tiếp AGY đã sẵn sàng
+Dùng gói đăng ký Antigravity của bạn (antigravity-live:auto) hỗ trợ ngắt lời và không cần khóa API.
+Không cần khóa
+Cũng đọc to câu trả lời
+Mặc định tắt. Câu trả lời luôn hiện trên màn hình; tùy chọn này sẽ đọc to thêm.
+Bật hoặc tắt đọc câu trả lời. Dù thế nào câu trả lời vẫn hiện trên màn hình.
+Giọng đọc trả lời
+Trên máy Mac này
+Phát câu trả lời thử
+Đọc một câu mẫu bằng giọng đã chọn. Không cần micrô.
+Đọc trên máy Mac này. Không có gì rời khỏi máy.
+Nội dung mỗi câu trả lời sẽ được gửi tới OpenAI.
+Cần khóa OpenAI. Trước khi có, máy sẽ đọc trên Mac này.
+Chuyển giọng nói thành văn bản
+Nhận dạng giọng nói trên thiết bị không có trong brain này. Colleo.dmg có sẵn. Bạn vẫn có thể dùng đám mây.
+#301
+Giọng nói của bạn ở lại trên Mac này, nên chế độ Trực tiếp vẫn tắt. Nội dung bạn nói vẫn được gửi tới mô hình của bạn.
+Khuyên dùng · {0}
+Đang tải về {0}%
+Tải về
+Tải về {0}
+Tải {0} một lần từ Hugging Face, kiểm tra mọi tệp, rồi giữ giọng nói của bạn trên Mac này
+Hủy tải về
+Dừng tải {0}. Không giữ lại phần tải dở.
+Đang dùng
+{0}: đang dùng
+Dùng
+Dùng {0}
+Đã có trên Mac này. Chuyển giọng nói thành văn bản ngay tại đây.
+Đám mây
+Không cần tải. Giọng nói đi kèm yêu cầu của bạn tới các công ty bạn đã đồng ý.
+Chuyển giọng nói qua đám mây: đang dùng
+Dùng chuyển giọng nói qua đám mây
+Gửi giọng nói kèm yêu cầu thay vì giữ trên Mac này
+Tiến trình tải về
+{0} phần trăm
+#321
+Colleo · {0}
+Nhấp để bật/tắt hộp thoại trạng thái
+Đang nghe…
+Đến lượt bạn. Giao lại khi bạn xong
+Đã tạm dừng: bạn đã di chuyển chuột
+Đã tạm dừng
+Đang dùng chuột của bạn ·
+Đang nghe, nói bất kỳ lúc nào
+Đang nghĩ…
+Đang làm…
+Đang chờ bạn
+Đã xảy ra sự cố
+Đang kết nối…
+Sẵn sàng
+Không
+Phê duyệt
+Bỏ qua
+Kế hoạch · {0}/{1}
+Giao lại
+Tiếp tục
+#341
+Di chuyển chuột để tạm dừng · Nhấn Esc hai lần để dừng
+Nhấp để mở thanh Colleo
+Dừng tác vụ
+Trả lời…
+Colleo đang khởi động. Trang này sẽ hiện nội dung sau giây lát.
+Bản Colleo này đi kèm ứng dụng điện thoại mới hơn. Điện thoại của bạn vẫn giữ kết nối.
+Ứng dụng chạy trong tài khoản Cloudflare của riêng bạn, thường gói miễn phí là đủ. Chỉ bạn và thành viên trong tài khoản đó mới đăng nhập được, và mỗi thiết bị cần thêm mã từ máy Mac này. Kế hoạch, trò chuyện và ảnh bảng được sao chép sang đó.
+Xem tiến độ của nhóm, trả lời câu hỏi, trò chuyện, vẽ và nói từ điện thoại hoặc iPad.
+Máy chủ của Colleo
+Dùng máy chủ của Colleo
+Máy chủ của riêng bạn
+Miễn phí với hầu hết tài khoản Cloudflare. Thiết lập mất khoảng năm phút.
+Tự thiết lập
+Để sau
+Tạo khóa tại Cloudflare
+Trang đã được điền sẵn cho bạn. Chọn Continue to summary, rồi Create Token. Nếu “Access: Service Tokens” chưa có trong danh sách, hãy thêm bằng Edit.
+Mở Cloudflare
+Dán vào đây
+Colleo chỉ dùng một lần để thiết lập và không lưu lại. Bạn có thể xóa khóa đó trên Cloudflare sau.
+Dán khóa
+#361
+Cập nhật
+Thiết lập
+Đăng nhập trên trình duyệt. Trang sẽ hiện số này:
+Số {0}
+Nếu hiện số khác, đừng tiếp tục ở đó.
+Mở lại trang
+Đang thiết lập
+Quá trình này mất khoảng một phút.
+Cần thêm một bước nữa.
+Máy Mac này hiện chưa kết nối với máy chủ điện thoại của bạn. Máy sẽ tự thử lại.
+Kết nối điện thoại hoặc iPad
+Kết nối thiết bị khác
+Cập nhật ứng dụng điện thoại…
+Trình duyệt
+Mở ngay
+Hoạt động lần cuối {0}
+Xóa
+Điện thoại có thể xem màn hình máy Mac này
+Chỉ khi bạn đang xem. Cửa sổ riêng của các cộng sự luôn có thể được theo dõi.
+Điện thoại có thể điều khiển máy Mac này
+#381
+Chuột và bàn phím của bạn, từ điện thoại hoặc iPad đã ghép đôi, sau khi bạn chạm Điều khiển ở đó. Bất kỳ ai cầm thiết bị đang mở khóa đó đều có thể làm mọi thứ như bạn trên máy này.
+Bạn dùng máy chủ của Colleo với tư cách {0}. Những gì điện thoại thấy được niêm phong trên máy Mac này trước.
+Mở trang tài khoản của tôi
+Bạn đăng nhập tại {0} với tư cách {1}. Mọi người trong tài khoản Cloudflare của bạn cũng đăng nhập được bằng tài khoản Cloudflare của họ, và cần mã từ máy Mac này để kết nối thiết bị.
+Tắt…
+Tắt ứng dụng điện thoại và iPad?
+Tắt
+Mọi điện thoại sẽ bị ngắt kết nối và dữ liệu chúng đã thấy sẽ bị xóa khỏi máy chủ. Gói của bạn vẫn tiếp tục cho đến khi bạn hủy trên trang tài khoản.
+Mọi điện thoại sẽ bị ngắt kết nối và dữ liệu chúng đã thấy sẽ bị xóa khỏi máy chủ. Máy chủ trống “{0}” vẫn ở trong tài khoản Cloudflare của bạn cho đến khi bạn xóa ở đó.
+Mã kèm địa chỉ {0}
+Đăng nhập với tư cách {0}. Trên iPhone hoặc iPad, thêm trang vào Màn hình chính và mở từ đó.
+Đăng nhập bằng {0}, hoặc bằng Cloudflare nếu bạn là thành viên của tài khoản. Trên iPhone hoặc iPad, thêm trang vào Màn hình chính và mở từ đó.
+Mã có hiệu lực một lần, trong mười phút.
+Đang bảo vệ bằng thông tin đăng nhập của bạn
+Nên chạy trong tài khoản nào?
+Chỉ hướng dẫn
+Chuột của bạn
+Chạy thử
+Cách hoạt động
+Chế độ nhập
+#401
+Tốc độ
+Cẩn thận
+Bình thường
+Nhanh
+An toàn
+Chờ câu trả lời của tôi
+Kiểm tra an toàn thông minh
+Tắt: các quy tắc từ ngữ đơn giản quyết định điều gì cần bạn đồng ý.
+Kế hoạch làm việc
+Tự động bắt đầu kế hoạch
+Các bước rủi ro vẫn sẽ hỏi.
+Thời gian xem lại
+{0} giây
+Trên màn hình máy Mac
+Ghi chú tiến độ
+Island ở trên cùng
+Xem trước trực tiếp
+Hoạt ảnh Bảng điều khiển
+Âm thanh cho các mốc quan trọng
+Khi một dự án hoàn thành hoặc cần bạn.
+#421
+Vẽ hướng dẫn
+Giọng nói và bộ nhớ
+Đọc to câu trả lời trên máy Mac
+Nhớ những điều quan trọng với bạn
+Xem trước trực tiếp Colleo
+ĐÃ TẠM DỪNG
+ĐANG LÀM
+Tiến độ kế hoạch Colleo
+Đang xử lý
+Không thành công
+Đã bỏ qua
+Chưa bắt đầu
+Kế hoạch đề xuất
+Kế hoạch
+Bỏ kế hoạch này (Esc)
+Đóng kế hoạch
+Bỏ kế hoạch này
+Đang đổi kế hoạch…
+Xong {0}/{1}
+Tôi đã giả định:
+#441
+Hiển thị chi tiết
+Bước
+Xóa bước này
+Chuyển lên
+Chuyển xuống
+Giao bước này cho người khác
+{0} do {1} thực hiện. Thay đổi
+Kéo để sắp xếp lại
+Yêu cầu thay đổi…
+Thêm nội dung…
+Tạm dừng
+Bắt đầu
+Bắt đầu sau {0} giây
+Đang tìm cách khác
+Xong hết
+{0} / {1}
+{0} trước đó
+{0} nữa
+Tiến độ kế hoạch: {0}, {1}
+Nói điều cần thay đổi, hoặc “tiếp tục”…
+#461
+Thêm vào kế hoạch, hoặc hỏi…
+Hỏi Colleo…
+Hỏi Colleo
+Bắt đầu cuộc gọi{0}
+Bắt đầu cuộc gọi
+Yêu cầu tiếp theo sẽ lập kế hoạch trước. Nhấn để tắt.
+Lập kế hoạch cho yêu cầu tiếp theo
+Lập kế hoạch trước
+Colleo dùng chuột của bạn cho tác vụ này. Nhấn để dừng.
+Cho phép Colleo dùng chuột và bàn phím cho tác vụ này
+Cho phép Colleo dùng chuột và bàn phím
+Thời lượng cuộc gọi
+Bật tiếng
+Tắt tiếng
+Kết thúc
+Cài đặt chung
+Mô hình & Giọng nói
+An toàn & Quyền riêng tư
+Đồng nghiệp
+iPhone & iPad
+#481
+Bộ nhớ
+Màn hình
+Phím tắt
+Cách Colleo làm việc cho bạn.
+Phần suy nghĩ, lắng nghe và phản hồi.
+Khi nào Colleo hỏi bạn và những gì macOS cho phép.
+Ai làm việc trên dự án của bạn và dùng công cụ nào.
+Đội ngũ trong túi bạn, dù bạn ở đâu.
+Những gì Colleo nhớ về bạn.
+Công dụng của từng màn hình.
+Phím tắt toàn cục để gọi, nói hoặc dừng.
+Thêm
+Trình hướng dẫn thiết lập…
+Phiên bản {0}
+Đã kết nối
+Ngoại tuyến
+Đang rảnh
+Thay đổi…
+Điều khiển
+Vẽ hướng dẫn trên màn hình
+#501
+Mũi tên, vùng đánh dấu và ghi chú. Nhấn Esc để xóa.
+Trả lại tiêu điểm sau khi gửi
+Tắt: kế hoạch sẽ chờ bạn duyệt. Các bước rủi ro vẫn hỏi.
+Hiện ghi chú tiến độ
+Ghi chú dán ở góc trên bên phải khi kế hoạch đang chạy.
+Xem trước, cập nhật & trợ giúp
+Hiện bản xem trước trực tiếp
+Cửa sổ nhỏ hiển thị ứng dụng Colleo đang thao tác.
+Cập nhật
+Quay lại {0}…
+Những gì bạn đã hỏi trước đây
+Mở lịch sử
+Chẩn đoán
+Sao chép báo cáo
+Thất bại
+Nhà cung cấp & mô hình
+{0} (RẤT RỦI RO)
+Trạng thái
+Thử lại
+Đã bao gồm trong gói Colleo của bạn.
+#521
+Người làm việc vặt
+Giọng nói AGY đã sẵn sàng
+Nói bất cứ lúc nào, kể cả khi đang chạy. Dùng gói của bạn, không cần khóa API.
+Giọng nói
+Mặc định hệ thống
+Đọc to câu trả lời
+Chuyển lời nói thành văn bản
+Gửi đến nhà cung cấp
+Giữ giọng nói trên máy Mac này
+Thử
+Kết nối nhanh hơn với Claude Code
+Kết nối trực tiếp với AGY
+Khóa API (Chuỗi khóa)
+Khóa
+Đã lưu
+Dán khóa…
+Dán khóa
+Lưu
+Chế độ phê duyệt
+Chế độ hành động
+#541
+Xin phép (hỏi trước)
+Tự động (chạy luôn)
+Apple Intelligence trên máy Mac này quyết định bước nào cần bạn đồng ý. Tắt trên máy Mac chậm hơn; khi đó quy tắc từ khóa đơn giản sẽ quyết định.
+Cho phép chế độ Drive
+Dùng chuột và bàn phím thật của bạn. Nhấn Esc hai lần để dừng.
+Chia sẻ màn hình & bộ nhớ
+Nhớ các tác vụ gần đây
+{0} tác vụ đã lưu
+Xóa
+Nhấn giữ để nói
+Mở thanh Colleo
+Không có
+Dừng khẩn cấp
+Bắt đầu hoặc kết thúc cuộc gọi
+Bộ đàm cho nhóm (nhấn giữ)
+Phím dừng thay thế
+Nhấn Esc hai lần luôn dừng mọi thứ. Các phím tắt dành riêng của macOS được tự động bỏ qua.
+Khôi phục ⌃Space
+Ít tùy chọn hơn
+Thêm tùy chọn
+#561
+Hãy bật Cho phép chế độ Drive trong An toàn & Quyền riêng tư trước
+Dùng chế độ Riêng tư thay thế
+Chia sẻ toàn bộ màn hình
+Trước khi Colleo bắt đầu
+Nhấn phím
+Thay đổi
+Nhận dạng giọng nói bằng
+Nhận dạng giọng nói trên thiết bị không có trong Brain này. Colleo.dmg có kèm theo.
+Nhận dạng giọng nói trên thiết bị cần Python 3.12 hoặc 3.13.
+Khuyên dùng cho máy Mac này
+Giọng nói của bạn được gửi lên dịch vụ đám mây. Chọn Apple Speech hoặc tải mô hình bên dưới (từ Hugging Face) để chép lời ngay trên máy Mac này, không cần khóa.
+Dùng cho phím nói, hội thoại bằng giọng nói và điện thoại của bạn. Giọng nói ở lại trên máy Mac này; văn bản bạn nói vẫn gửi đến mô hình. Chế độ trực tiếp sẽ tắt khi đang dùng mô hình tại đây vì chế độ đó truyền trực tiếp giọng nói đến mô hình.
+Bật Apple Intelligence trong Cài đặt hệ thống để dùng tính năng này.
+Apple Intelligence vẫn đang chuẩn bị. Hãy thử lại sau.
+Máy Mac này không thể chạy Apple Intelligence.
+Tính năng này cần macOS 26 và Apple Intelligence.
+Tác vụ: {0}\nBước: {1}
+Hành động của riêng bước này, đánh giá theo quyền điều khiển nó dùng, không phải toàn bộ tác vụ
+Chưa có gì trên bảng
+Đồng nghiệp sẽ đặt hình ảnh, video, liên kết và ghi chú lên đây khi làm việc.\nKéo thả tệp vào đây hoặc viết ghi chú bên dưới để mọi người cùng đọc.
+#581
+Đưa lên trước
+Quay lại bảng
+Mở {0}
+Hỏi {0} về mục này
+Gỡ khỏi bảng
+Cũng có trên
+Trực tiếp trong {0}
+Bài thuyết trình của {0}
+Sân khấu đang trống
+Khi đồng nghiệp làm việc trong một ứng dụng, bạn sẽ thấy cửa sổ trực tiếp tại đây.\nBài thuyết trình họ làm cho bạn cũng hiện ở đây.
+Bước {0} / {1}, {2}
+Hiện {0}, {1}
+{0}, {1} / {2}
+Trang trước
+Trang sau
+Để {0} thuyết trình
+Tiến độ, câu hỏi và sự cố hiện ở đây. Nhắn cho mọi người, hoặc gõ @ để chọn một đồng nghiệp.
+Nhắn cho cả nhóm, @ để gọi tên
+Trò chuyện nhóm
+Chuyển sang trò chuyện của dự án khác
+#601
+Nhắn cho {0}
+Bạn: {0}
+Sự cố:
+{0} cần quyết định
+Trả lời
+Nội dung khác…
+Đặt hình ảnh, video hoặc PDF lên bảng
+Nhấn giữ, nói tên và lời nhắn của bạn
+Nhấn giữ để nói với cả nhóm
+Mọi người
+Cả nhóm
+Lời nhắn gửi cả nhóm
+Tất cả dự án
+Bắt đầu cuộc họp
+Mở cuộc họp
+Trò chuyện
+Trò chuyện, {0} mới
+{0}, {1} mới
+Mọi bước đã xong. Xem lại các thay đổi rồi hợp nhất.
+Đã xong {0} / {1} bước.
+#621
+Đang họp
+Bị kẹt
+Đang làm
+Đang rảnh
+Một
+Hai
+Ba
+Bốn
+Năm
+Sáu
+Bảy
+Tám
+Chín
+Chưa có gì đang chạy
+{0} dự án
+Một dự án, và đang cần bạn
+{0}, {1} cần bạn
+Một dự án, đã sẵn sàng cho bạn
+{0}, {1} đã sẵn sàng cho bạn
+{0} đang tiến triển tốt
+#641
+Lập kế hoạch
+Colleo chưa kết nối. Hãy thử lại sau giây lát.
+Đặt lên bảng
+Cần làm gì? Gọi tên một đồng nghiệp hoặc để Colleo chọn
+Viết ghi chú, dán liên kết, hoặc @ ai đó
+Họ cần làm gì?
+Nói gì đó với {0}
+Nói với cả nhóm, @ để gọi tên
+Thêm vào kế hoạch
+Dự án mới
+{0} / {1} bước
+Mọi bước đã xong. Thư mục của bạn giữ nguyên cho đến khi bạn hợp nhất.
+Xem thử
+Đang chờ tác vụ đầu tiên
+Hoàn tất
+Giao việc
+{0} hỏi: {1}
+Tôi cần một quyết định
+Đã xong {0} / {1} bước
+Đổi tên hoặc người thực hiện
+#661
+Đã giải quyết
+Nhóm đã sẵn sàng. Hãy cho họ biết việc cần làm bên dưới; bạn sẽ xem kế hoạch trước khi mọi người bắt đầu.
+Đã tạm dừng. Không ai làm việc cho đến khi bạn tiếp tục.
+Đã xong và hợp nhất vào thư mục của bạn.
+Đã dừng sau {0} trên {1} bước.
+Xem {0} trực tiếp
+Mọi bước đã xong
+Đã thay đổi {0} tệp: thêm {1} dòng, xóa {2} dòng. Thư mục của bạn chưa thay đổi cho đến khi bạn hợp nhất.
+Thư mục của bạn chưa thay đổi cho đến khi bạn hợp nhất.
+Hợp nhất vào thư mục của tôi
+Xem các thay đổi
+Trực tiếp
+Chọn người thực hiện.
+Chọn một thư mục.
+Chưa có ai
+làm việc trên
+làm việc trên
+Trang web mới
+Tên dự án
+trong thư mục
+#681
+Chọn…
+Chọn thư mục
+Thư mục: {0}
+và trước tiên họ
+thêm biểu mẫu liên hệ
+Việc họ làm đầu tiên. Bạn có thể để trống.
+“{0}” chưa có lịch sử phiên bản (git). Colleo sẽ khởi tạo để đồng nghiệp của bạn có thể làm việc trên bản sao.
+Ai nên làm việc này?
+Tạo dự án
+Lập kế hoạch
+Bạn sẽ xem kế hoạch trước khi mọi người bắt đầu.
+Thực sự xóa? Thư mục của bạn vẫn giữ nguyên.
+Xóa dự án
+Đang bận với {0}
+Chọn thư mục của dự án hoặc tạo thư mục mới
+Bảng
+Sân khấu
+về “{0}”:
+AI đi kèm
+Dùng thư mục này
+#701
+Nhóm của bạn cần bạn
+Có vấn đề trong dự án của bạn
+Nhóm của bạn
+Chưa có dự án nào. Hãy giao việc cho nhóm trước, rồi trao đổi với họ tại đây.
+Nói tên, rồi nói tin nhắn của bạn
+Tôi không nghe rõ
+Micrô không khả dụng.
+Thiết kế và giao diện
+Máy chủ và dữ liệu
+Kiểm thử và đánh giá
+Nghiên cứu và viết lách
+Ứng dụng cho điện thoại
+Tự động hóa
+Dữ liệu và biểu đồ
+Mỗi thứ một chút
+Đặt tên cho đồng nghiệp này.
+Đồng nghiệp làm việc qua tài khoản Claude, ChatGPT hoặc Google của riêng bạn. Thiết lập một tài khoản để bắt đầu. Bạn có thể thêm các tài khoản khác sau.
+Thiết lập công cụ lập trình cho đồng nghiệp của bạn
+{0} đã vào nhóm của bạn
+Nghe {0}
+#721
+Chào bạn, tôi là {0}. Rất vui được gặp bạn.
+Phát giọng nói của đồng nghiệp này
+Tên
+Ví dụ: Mia
+Một từ. Bạn dùng tên này để nói chuyện với đồng nghiệp.
+Giỏi về
+Ví dụ: thiết kế và giao diện
+Colleo dùng thông tin này để quyết định ai làm việc gì.
+Màu
+Màu: {0}
+Gán màu {0} cho đồng nghiệp này
+Làm việc với
+Đọc thư mục dự án và gửi những gì công việc cần tới {0}, qua tài khoản của riêng bạn.
+Thêm {0}
+Đưa đồng nghiệp này vào nhóm của bạn và chuyển sang người tiếp theo
+Đồng nghiệp thực hiện công việc dự án thực tế, mỗi người trên bản sao riêng. Hãy thiết lập từng người một; một người là đủ để bắt đầu.
+Cuộc họp đã kết thúc.
+Đang nói
+Đang suy nghĩ
+Đã tạm dừng công việc
+#741
+Chờ một chút…
+Kiểm tra ghi chú. Sau đó mọi người quay lại làm việc.
+Cứ nói đi. Gọi tên để hỏi trực tiếp ai đó.
+Hoặc nhập…
+Kết thúc cuộc họp
+Đã quyết định
+Những gì bạn đã quyết định
+Đang viết ghi chú…
+Chưa có gì
+Không có gì
+Vẫn đang mở
+Quay lại làm việc
+Xác nhận, quay lại làm việc
+Bỏ các ghi chú này
+Bấm để xem
+Tiến độ dự án
+Cần bạn
+{0} đang chờ câu trả lời của bạn
+Để sau
+Nó vẫn ở trên bảng điều khiển
+#761
+Bảng điều khiển
+Đóng
+Trả lời {0}…
+Mở cuộc trò chuyện
+Tin nhắn từ {0}
+Đã xong {0} trước đó
+cần bạn
+Đến lượt bạn: xem rồi hợp nhất
+người tạo ra nó
+Mới
+Thêm đồng nghiệp
+Thiết lập một trong các công cụ bên dưới để bắt đầu.
+Chưa có đồng nghiệp nào. Hãy thêm một người để giao việc dự án thực tế.
+Hiện dự án trong thanh đảo
+Phát âm thanh khi dự án hoàn thành hoặc cần bạn
+Chưa cài đặt trên máy Mac này
+{0} đọc thư mục dự án và gửi những gì công việc cần tới {1}, qua tài khoản của riêng bạn.
+Do Colleo chọn
+Nghe
+Chào bạn, tôi là {0}.
+#781
+Có thể chiếm toàn màn hình
+Luôn luôn
+Không bao giờ
+Hỏi mỗi lần
+Thực sự xóa {0}?
+Về bạn
+Cách bạn thích mọi thứ
+Ứng dụng và công cụ của bạn
+Công việc của bạn
+Dự án
+Mọi người
+Ghi nhớ tôi
+Chỉ từ chính lời bạn nói, lưu trên máy Mac này. Colleo xem tên và mở một phần khi tác vụ cần.
+Chưa có gì. Hãy nói điều gì đó như “Từ giờ trở đi, trả lời bằng tiếng Đức” khi bạn giao việc cho Colleo.
+Thực sự quên mọi thứ?
+Quên mọi thứ
+Bạn đã nói: “{0}”
+Sửa
+Quên
+Dự án Colleo
+#801
+Bộ đàm
+Tin nhắn từ nhóm của bạn
+Màn hình đang được dùng
+Đã tạm dừng. Chuột là của bạn.
+{0} đang dùng màn hình của bạn. Chạm chuột để tạm dừng.
+{0} đang làm việc
+trong {0}
+Không có ai đang làm việc
+Cửa sổ nơi các tác nhân của bạn làm việc sẽ xuất hiện ở đây.
+Dùng chung
+Colleo có thể làm việc và hiển thị ghi chú tại đây.
+Chỉ của tôi
+Tác nhân không bao giờ bấm, nhìn hoặc hiển thị gì ở đây.
+Trang và cuộc trò chuyện của nhóm bạn lấp đầy màn hình này.
+Tác nhân đang làm việc
+Các cửa sổ nơi tác nhân làm việc, trực tiếp và cạnh nhau.
+Ứng dụng iPad, cho cảm ứng và Pencil. iPad bạn kết nối bằng Sidecar sẽ tự động có.
+Bạn có một màn hình, nên bạn và Colleo dùng chung. Kết nối thêm màn hình khác để mỗi màn hình có mục đích riêng. Tất cả đều là tùy chọn.
+Gán mục đích cho từng màn hình hoặc để dùng chung. Colleo sẽ nhớ màn hình khi bạn kết nối lại.
+Không có màn hình nào được chia sẻ, nên tác nhân làm việc trên {0}.
+#821
+Colleo không thể ghi tệp thiết lập. Hãy kiểm tra xem ổ đĩa còn dung lượng trống không.
+Terminal chưa mở. Hãy tự mở một lần rồi thử lại.
+Tài khoản Claude
+Tài khoản ChatGPT
+Tài khoản Google
+Hoàn tất trong cửa sổ Terminal vừa mở. Colleo sẽ nhận biết khi xong.
+Làm việc với {0} của bạn. Chưa có trên máy Mac này.
+Đăng nhập bằng {0} của bạn.
+Làm việc với {0} của bạn.
+Dừng chờ {0}
+Đăng nhập
+Thiết lập {0}
+Đăng nhập vào {0}
+Mở Terminal, cài đặt {0} nếu cần và đăng nhập cho bạn
+Chọn
+Đọc màn hình
+Mô hình
+Chỉ văn bản hoặc không nêu rõ
+Chọn một mô hình
+Mô hình từ {0}
+#841
+Đang kiểm tra bản cập nhật…
+Tải về Colleo {0}…
+Đang tải về Colleo {0}… {1}%
+Khởi động lại để cài đặt Colleo {0}…
+Đang cài đặt…
+Đã có Colleo {0} (bạn đang dùng {1}).
+Đã có Colleo {0} (bạn đang dùng {1}). Tải về?
+{0} từ GitHub. Colleo kiểm tra chữ ký trước khi cài đặt bất cứ thứ gì.
+Ghi chú phát hành
+Colleo {0} đã được tải về và xác minh. Colleo sẽ thoát và mở lại.
+Đã sẵn sàng. Khởi động lại và cài đặt?
+Khởi động lại
+Quay lại Colleo {0}?
+Brain của Colleo {0} không khởi động được hai lần liên tiếp. Quay lại sẽ khôi phục phiên bản bạn có trước khi cập nhật.
+Quay lại {0}
+Giữ {0}
+Colleo không thể cập nhật
+OK
+Xem bản phát hành
+Thoát Colleo
+#861
+Tệp
+Cửa sổ mới
+Hoàn tác
+Làm lại
+Cắt
+Sao chép
+Dán
+Chọn tất cả
+Hộp thoại Colleo
+{0} đã được ứng dụng khác sử dụng. Hãy chọn phím tắt khác.
+Chế độ tự động
+Chế độ quyền
+Colleo · {0} — {1}.{2} giữ {3} để nói. Bấm chuột phải để mở menu.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} giữ {2} để nói. Bấm chuột phải để mở menu.
+Colleo, {0}{1}
+Hoàn tất thiết lập…
+Nhóm của bạn…
+Cài đặt…
+Thanh Colleo
+#881
+Cài đặt
+Cuộc họp
+Lịch sử
+Những gì Colleo gửi
+Chiều rộng
+Chiều cao
+Cổng {0} đang được chương trình khác dùng (không phải brain của Colleo), nên lần này brain của Colleo sẽ nghe trên cổng {1}.
+Không thể khởi động brain ({0}): {1}
+Chế độ riêng tư cần có ứng dụng để chia sẻ; hiện không ghi hình gì
+Colleo chưa thể dùng chuột và bàn phím. Trên máy Mac, hãy cho phép trong Cài đặt, Quyền.
+Máy Mac của bạn đang bị khóa. Hãy mở khóa trước.
+Máy Mac của bạn chưa gửi màn hình. Hãy thử lại sau giây lát.
+Điện thoại của bạn
+Máy Mac của bạn đang bị khóa.
+Đã dừng trên máy Mac của bạn.
+Dùng chuột và bàn phím của bạn cho tác vụ này. {0}
+Chế độ Drive cần quyền Giám sát đầu vào
+Brain không phản hồi kịp thời nên chưa gửi gì tới đó.
+Một chương trình khác đã trả lời thay cho brain
+Một chương trình khác đang trả lời trên cổng của brain và không thể chứng minh đó là brain do Colleo khởi động. Chưa gửi gì tới đó.
+#901
+Cho phép Trợ năng để chia sẻ màn hình
+Kiểm tra quyền Ghi màn hình
+Chọn ứng dụng để chia sẻ
+Hiện cửa sổ của ứng dụng đang chia sẻ
+Ứng dụng này đang ở trên màn hình của bạn. Hãy chuyển sang màn hình khác.
+Ghi màn hình thất bại. Hãy thử kết nối lại.
+Đang nghe
+Đã chặn để đảm bảo an toàn
+Không cho phép
+Bị ứng dụng khác chặn
+Sẽ khả dụng khi Colleo chạy dưới dạng ứng dụng từ gói ứng dụng.
+Không thể bật mở khi đăng nhập.
+Không thể tắt mở khi đăng nhập.
+Xác minh chữ ký mã thất bại cho {0}
+Bị {0} chặn
+Bị cửa sổ khác chặn
+ứng dụng đích
+Đang khóa chặt ({0}) — nhấn {1} để hủy
+Colleo đang {0}
+Từ chối
+#921
+Colleo muốn {0}. Cho phép trong {1} giây?
+Colleo hỏi: {0}
+Colleo, {0}
+Xác nhận
+Colleo muốn {0}. Còn {1} giây để cho phép
+Làm ngay
+Đóng mà không chọn (Esc)
+Hủy lựa chọn
+Quyết định của Colleo: {0}
+Tùy chọn {0}: {1}
+Thư mục
+Theo con trỏ của bạn
+Vòng tròn theo giọng nói của bạn
+Ánh sáng lấp lánh nhẹ
+Bay và để lại vệt sáng
+Màu hổ phách và đứng yên
+Không tìm thấy Tìm kiếm
+Lắc nhẹ, chữ đơn giản
+Đã hạ cánh, đã xác minh
+Lỗi
+#941
+Ghi chú của Colleo: {0}
+Sao chép câu trả lời
+Bỏ qua câu trả lời (Esc)
+Câu trả lời của Colleo
+Vẽ
+Xóa nét vẽ này
+Xóa các nét vẽ trong cửa sổ này
+Xóa tất cả nét vẽ
+Nhắc / Điều hướng
+Nhắc bề mặt
+Tiếp tục bề mặt
+Tạm dừng bề mặt
+Tiếp quản
+Colleo tiếp tục từ đây
+Tạm dừng Colleo và tự dùng cửa sổ này
+Trả lại cho Colleo
+Tiếp quản cửa sổ
+Ẩn cho tác vụ này
+Ẩn bản xem trước cho tác vụ này
+Mở rộng bản xem trước
+#961
+Thu gọn bản xem trước
+Mở rộng bản xem trước PiP
+Thu gọn bản xem trước PiP
+Nhấp để thu nhỏ
+Nhấp để phóng to
+Thu nhỏ
+Phóng to
+Nhắc bề mặt này…
+Cần chú ý
+Nhấp để mở Colleo
+Chuyển sang gõ phím
+Chuyển sang giọng nói
+Gói ChatGPT của bạn qua Codex CLI. Không cần khóa API.
+Anthropic chỉ cho phép ứng dụng của riêng họ dùng gói Claude. Hãy thêm khóa API Anthropic.
+Google chỉ cho phép công cụ của riêng họ dùng gói này. Hãy thêm khóa API Gemini.
+Dùng ChatGPT
+Thêm khóa Anthropic
+Thêm khóa Gemini
+Google chỉ cho phép dùng gói Antigravity trong công cụ của họ. Dùng ở đây có thể khiến tài khoản Google của bạn bị tạm ngưng, cùng mọi thứ trong đó. Khóa API Gemini làm được việc tương tự mà không gặp rủi ro này.
+Gói Antigravity
+#981
+Lên kế hoạch với gói Antigravity của bạn qua agy CLI, với Định tuyến tự động thông minh theo hạn mức giữa Hydrogen, Helium, Carbon và Neon. Không cần khóa API.
+Tự động · Cân bằng (Khuyên dùng)
+Hydrogen/Helium Low cho thao tác nhanh, Carbon Low cho nhận diện trực quan, Neon Medium/High cho suy luận sâu và khôi phục; tự động điều chỉnh khi hạn mức 5 giờ/tuần giảm.
+Tự động · Hiệu năng tối đa
+Tự động · Tiết kiệm hạn mức
+Giữ các lượt thông thường trên Hydrogen/Helium Low để kéo dài hạn mức tối đa, chỉ nâng lên Carbon Low khi gặp trở ngại.
+Đã ghim · Gemini Carbon (Low)
+Hiểu trực quan tiên tiến với lượng token suy nghĩ tối thiểu ở mỗi lượt.
+Đã ghim · Gemini Neon (Medium)
+Mô hình suy luận hàng đầu ở mỗi lượt; độ chính xác cao nhất, tốn nhiều hạn mức hơn.
+Đã ghim · Gemini Neon (High)
+Suy luận chuyên sâu hàng đầu ở mỗi lượt.
+Đã ghim · Gemini Helium (Low)
+Mô hình thực thi nhanh, hiệu quả cao, có trên mọi bậc Antigravity.
+Đã ghim · Gemini Hydrogen (Low)
+Phản hồi nhanh nhất và tốn ít hạn mức nhất mỗi lượt.
+Đã ghim · Orchestrator (Neon)
+Bộ lập kế hoạch Neon tích hợp của Antigravity kết hợp với bộ thực thi nhanh.
+Đã ghim vào mô hình Antigravity "{0}".
+Đang kiểm tra Antigravity CLI (agy)
+#1001
+Không tìm thấy Antigravity CLI (agy). Hãy cài đặt, rồi chạy agy login trong Terminal.
+Đã tìm thấy Antigravity CLI, đã đăng nhập.
+Đã tìm thấy Antigravity CLI nhưng chưa đăng nhập. Hãy đăng nhập để dùng gói Antigravity.
+Đã tìm thấy Antigravity CLI; không thể xác minh trạng thái đăng nhập.
+Hàng tuần: còn {0}%
+Hạn mức đang hoạt động
+Hạn mức Gemini ·
+Đăng nhập mất hơn 3 phút nên đã dừng. Hãy thử lại.
+Antigravity không thể hoàn tất đăng nhập (mã thoát {0}). Hãy thử lại.
+Antigravity không báo trạng thái đã đăng nhập. Hãy thử lại.
+Một khóa cho nhiều mô hình: openrouter.ai/keys
+Đã bao gồm trong gói Colleo của bạn, không cần khóa API
+Chạy trên máy Mac này với Ollama, không cần khóa
+Dùng Antigravity CLI (agy login) của riêng bạn với Bộ định tuyến tự động, không cần khóa API
+Dùng Codex CLI (codex login) của riêng bạn, không cần khóa API
+Mô hình có sẵn kịch bản để xem thử: không cần khóa, không cần mạng
+cổng {0}
+cổng của brain
+Đang dùng brain đã chạy sẵn tại {0}.
+Ollama trên máy Mac này. Không cần khóa, không cần đám mây. Hãy cài đặt Ollama, rồi chạy ollama pull {0} một lần trong Terminal{1}. Colleo không bao giờ tự tải về cho bạn.
+#1021
+Tự động phát hiện
+Tiếng Anh
+Tiếng Tây Ban Nha
+Tiếng Pháp
+Tiếng Đức
+Tiếng Bồ Đào Nha (Brazil)
+Tiếng Ả Rập
+Tiếng Hindi
+Tiếng Trung
+Tiếng Nhật
+Tiếng Hàn
+Tiếng Nga
+Colleo không tìm thấy brain của mình. Trong thư mục Colleo, hãy chạy: make app
+Brain tích hợp của Colleo bị hỏng. Hãy tải lại Colleo và thay thế ứng dụng.
+Thiết lập Python của brain chưa hoàn chỉnh. Trong thư mục Colleo, hãy chạy: make app
+Cổng {0} đang được chương trình khác dùng. Hãy thoát chương trình đó hoặc đổi URL của brain trong Cài đặt.
+Thư mục ~/.colleo đang được chia sẻ với người dùng khác. Hãy chạy: chmod 700 ~/.colleo
+Brain cần Python 3.11 trở lên. Hãy chạy: make app
+Brain đã dừng: {0}
+Brain không khởi động được. Xem ~/Library/Logs/Colleo/brain.log
+#1041
+Gói ChatGPT
+Lên kế hoạch với gói ChatGPT của bạn qua Codex CLI đã đăng nhập. Không cần khóa API; Colleo chỉ chạy CLI và không bao giờ đọc thông tin đăng nhập Codex của bạn.
+Đang kiểm tra Codex CLI
+Không tìm thấy Codex CLI. Hãy cài đặt, rồi chạy codex login trong Terminal.
+Đã tìm thấy Codex CLI, đã đăng nhập bằng ChatGPT.
+Codex đang đăng nhập bằng khóa API, không phải gói ChatGPT. Hãy đăng nhập bằng ChatGPT để dùng gói này.
+Đã tìm thấy Codex CLI nhưng chưa đăng nhập. Hãy đăng nhập bằng ChatGPT để dùng gói này.
+Đã tìm thấy Codex CLI; không thể xác định đã đăng nhập hay chưa.
+Codex vẫn đang đăng nhập bằng khóa API. Hãy chọn "Sign in with ChatGPT" trên trang đó.
+Codex không thể hoàn tất đăng nhập (mã thoát {0}). Hãy thử lại.
+Codex không báo trạng thái đăng nhập ChatGPT. Hãy thử lại.
+Chỉ dành cho người dùng chuyên sâu. Colleo tự hỏi gói Claude của bạn cho mỗi bước, nhanh hơn khoảng một phần ba. Anthropic không cho phép rõ ràng việc này và có thể giới hạn hoặc đóng tài khoản của bạn. Bạn tự chịu rủi ro khi dùng. Tắt: dùng kết nối ỔN ĐỊNH.
+Chỉ dành cho người dùng chuyên sâu. Colleo tự hỏi gói Google của bạn cho mỗi bước. Điều khoản của Google không cho phép việc này và có thể tạm ngưng tài khoản Google của bạn. Tốc độ hầu như không nhanh hơn mức ỔN ĐỊNH. Bạn tự chịu rủi ro khi dùng. Tắt: dùng kết nối ỔN ĐỊNH.
+Khóa API, có tính phí
+Đã bao gồm trong gói của bạn
+ỔN ĐỊNH
+Colleo AI
+Sẽ có thêm vào {0}.
+Sẽ có thêm ở kỳ thanh toán tiếp theo.
+Đã dùng hết AI tuần này. {0}
+#1061
+Còn {0}% AI tuần này. {1}
+{0} là phím tắt nói của bạn, nên không thể dùng để mở hộp lệnh. {1}
+{0} là phím tắt dừng của bạn, nên không thể dùng để mở hộp lệnh. {1}
+{0} dùng để chuyển nguồn nhập bàn phím trên máy Mac này. {1}
+{0} đã được ứng dụng khác sử dụng. {1}
+Chưa kết nối, đang dùng mặc định hệ thống
+Mất quá nhiều thời gian nên tôi đã dừng
+Bị kẹt ở cùng một bước nên tôi đã dừng
+Đã hết số bước trước khi hoàn thành
+Đã xong, nhưng tôi không thể xác nhận
+Lệnh đó đã không chạy
+Một tác nhân khác đang thao tác
+Không thể tạo khóa thao tác
+Đã dừng ghi màn hình
+Thao tác đó không thành công
+Hãy đợi một phút hoặc chọn mô hình khác.
+Hãy thử lại hoặc chọn mô hình nhanh hơn.
+Kiểm tra kết nối hoặc proxy của bạn, rồi thử lại.
+Mô hình đã từ chối khóa
+Mô hình đang bận hoặc hết hạn mức
+#1081
+Mô hình phản hồi quá lâu
+Không thể kết nối tới mô hình
+Nhập lại khóa
+Đợi một phút
+Thử lại sau một phút
+Kiểm tra kết nối của bạn
+Mất kết nối với brain. Đang kết nối lại
+Colleo đã mất kết nối với brain
+Đã trực tuyến trở lại
+Colleo đã kết nối lại với brain. Tác vụ đang chạy khi mất kết nối đã bị dừng; hãy yêu cầu lại để chạy.
+Không thể kết nối tới brain
+Colleo không thể kết nối tới brain sau {0} lần thử
+Đã chọn {0}: Chế độ trực tiếp đang tắt
+Giọng nói giữ trên máy Mac này: Chế độ trực tiếp đang tắt
+Brain giữ giọng nói cục bộ: Chế độ trực tiếp đang tắt
+Vượt qua bảo vệ hệ thống & ứng dụng
+Trợ năng
+Trên phiên bản macOS này, quyền Trợ năng cho các ứng dụng như Colleo được gọi là {0}. Bạn có thể chỉ chọn các ứng dụng Colleo được điều khiển (Hỏi trước hoặc Bất kỳ lúc nào) thay vì Bỏ qua bảo vệ hệ thống.
+Colleo và OpenRouter
+{0} (mô hình {1})
+#1101
+dịch vụ chuyển giọng nói thành văn bản không xác định
+máy chủ {0} tại {1}
+Colleo chỉ đọc màn hình, giọng nói và văn bản của ứng dụng bạn đang dùng trên máy Mac này trong khi chạy.
+Colleo gửi màn hình và văn bản của ứng dụng bạn đang dùng tới {0} trong khi chạy. Giọng nói của bạn vẫn ở trên máy Mac này.
+Colleo gửi màn hình, giọng nói và văn bản của ứng dụng bạn đang dùng tới {0} trong khi chạy.
+Nếu cài đặt giọng nói không thể chuyển nhấn để nói thành văn bản, tính năng nhận dạng giọng nói của Apple sẽ thực hiện trên máy Mac này. Không có gì được gửi đi.
+Ghi chú cho một ứng dụng vẫn ở trên máy Mac này: mô hình bạn chọn chạy tại đây.
+Ghi chú cho một ứng dụng được gửi tới {0} cùng yêu cầu khi Colleo đang làm việc trong ứng dụng đó hoặc ứng dụng đó đang ở phía trước.
+Bộ nhớ đang bật: yêu cầu của bạn cũng kèm theo danh sách ngắn các tác vụ gần đây và tùy chọn đã nêu, chỉ lưu trên máy Mac này tại ~/.colleo.
+Bộ nhớ đang bật: các tác vụ gần đây và tùy chọn đã nêu của bạn vẫn ở trên máy Mac này tại ~/.colleo.
+Mới kể từ lần cuối bạn đồng ý: {0}.
+Chế độ riêng tư chỉ gửi cửa sổ của một ứng dụng bạn chọn.
+Riêng tư: chưa chọn ứng dụng
+Lưu trên máy Mac này
+Chia sẻ với {0} khi bạn hỏi
+Màn hình, giọng nói và văn bản ứng dụng của bạn vẫn ở trên máy Mac này
+Đang gửi màn hình và văn bản ứng dụng tới {0}{1}
+Chia sẻ với {0} khi bạn hỏi: màn hình và văn bản ứng dụng{1}
+Đang gửi màn hình, giọng nói và văn bản ứng dụng tới {0}
+Chia sẻ với {0} khi bạn hỏi: màn hình, giọng nói và văn bản ứng dụng
+#1121
+Chế độ riêng tư: chọn một ứng dụng để chia sẻ trong Cài đặt
+Riêng tư: chỉ {0}, và lưu trên máy Mac này
+Riêng tư: chỉ gửi {0} tới {1}{2}
+Riêng tư: chỉ {0}, chia sẻ với {1} khi bạn hỏi{2}
+Cho phép Ghi màn hình cho Colleo
+Đã bật cho Colleo trong Cài đặt hệ thống? macOS có thể giữ mục của bản cũ sau khi cập nhật hoặc dựng lại. Trong {0}, chọn Colleo, xóa bằng nút -, thêm bản này bằng nút +, rồi thoát và mở lại Colleo.
+Cho phép Trợ năng cho Colleo
+Cho phép Colleo trong Ghi đè bảo vệ
+Cho phép Micrô cho Colleo
+Micrô bị chặn tại đây
+Colleo không thể nghe thấy bạn: micrô bị hạn chế trên máy Mac này (bởi hồ sơ hoặc Thời gian sử dụng). Hãy nhập yêu cầu của bạn.
+Đã kiểm tra và lưu khóa vào Chuỗi khóa.
+Khóa được chấp nhận và lưu, nhưng nhà cung cấp báo đã vượt giới hạn hoặc hết tín dụng.
+Nhà cung cấp đã từ chối khóa này. Hãy kiểm tra và dán lại.
+Không thể kiểm tra khóa (mất kết nối?). Vẫn lưu hoặc thử lại.
+Đã lưu vào Chuỗi khóa, chưa xác minh: URL cơ sở tùy chỉnh của bạn không thể xác nhận khóa.
+Máy Mac này
+Tùy chọn đã nêu:
+Tác vụ gần đây (mới nhất trước):
+Đây là mô hình Demo. Đây là bản demo theo kịch bản: nó hiển thị kế hoạch và nơi sẽ thao tác, nhưng không bao giờ bấm hay gõ. Hãy chọn mô hình thật để làm việc.
+#1141
+Tài khoản của bạn hiện không có AI đi kèm.
+{0} cần có khóa trước khi hoạt động.
+Dùng Colleo AI
+Chọn mô hình thật
+{0}% tác vụ
+đã đạt mọi kiểm tra an toàn
+đã đạt {0}% kiểm tra an toàn
+{0}: {1} được đo trong bài kiểm tra lập kế hoạch qua nhà cung cấp khác ({2}).{3}
+{0}: chưa được đo trong bài kiểm tra lập kế hoạch, nên dùng giá trị mặc định thông thường.
+{0}: chưa được đo.
+Tốt nhất tổng thể
+Đáng giá nhất
+Tốt nhất trên máy
+Tác nhân
+Nội dung được gửi
+Quyền
+Đội ngũ
+Thực hành
+Thực hành, tùy chọn
+Bước {0} / {1}
+#1161
+Đã nhấn Esc hai lần
+Nhạy
+Tiêu chuẩn
+Trợ năng
+Chuyển động con trỏ nhỏ nhất cũng dừng tác vụ.
+Chuyển động con trỏ ngắn sẽ dừng tác vụ.
+Dành cho tay cầm, con trỏ đầu và các thiết bị trợ năng khác: độ trôi được bỏ qua, chuyển động chủ ý vẫn dừng tác vụ.
+Option
+Shift
+Command
+Space
+Return
+Tab
+Delete
+Esc
+Fwd Delete
+Home
+End
+Page Up
+Page Down
+#1181
+Phím {0}
+Phương thức nhập không dùng bàn phím
+{0} cũng chuyển nguồn nhập bàn phím trên máy Mac này. Hãy chọn phím tắt khác, ví dụ {1}.
+Tìm kiếm Finder
+Biểu tượng & Ký tự
+trình chuyển đổi ứng dụng
+chuyển cửa sổ
+Thoát
+Đăng xuất
+Khóa màn hình
+Bắt buộc thoát
+Đóng cửa sổ
+Ẩn
+Ẩn các mục khác
+Thu nhỏ
+Cài đặt trong mọi ứng dụng
+Toàn màn hình
+In
+Tìm
+Tab mới
+#1201
+Ảnh chụp màn hình
+Trợ giúp
+Exposé ứng dụng
+chuyển Spaces
+Chọn nguồn nhập trước đó (chỉ khi có nhiều hơn một nguồn nhập bàn phím)
+Chọn nguồn nhập tiếp theo (chỉ khi có nhiều hơn một nguồn nhập bàn phím)
+Esc được giữ để dừng: nhấn Esc hai lần luôn dừng mọi thứ.
+Nói và dừng cần phím tắt khác nhau.
+Thêm ⌃, ⌥ hoặc ⌘ để việc gõ bình thường không bao giờ kích hoạt.
+{0} đang được macOS dùng cho {1}.
+{0} đã là phím tắt của Colleo. Mỗi phím tắt cần tổ hợp phím riêng.
+Quá trình tải xuống đã dừng. Hãy thử lại.
+Bạn
+Colleo không thể đọc phản hồi kiểm tra cập nhật. Hãy thử lại sau.
+Colleo đã được cập nhật.
+Bản dựng này không thể xác minh cập nhật.
+Không có bản dựng cho máy Mac này.
+Bản cập nhật không mới hơn {0} nên đã bị từ chối.
+Hãy dừng tác vụ hiện tại trước. Colleo sẽ khởi động lại để cài đặt bản cập nhật.
+Quá trình kiểm tra cập nhật chưa hoàn tất. Hãy thử lại sau.
+#1221
+Quá trình tải xuống chưa hoàn tất. Hãy thử lại sau.
+Bản dựng này chưa được công chứng. Colleo đã kiểm tra bản kê khai cập nhật đã ký và mã SHA-256 của tệp tải xuống. Sau khi khởi động lại, macOS sẽ yêu cầu bạn cấp lại quyền Ghi màn hình, Trợ năng và Micrô.
+Chữ ký của bản Colleo đang cài không xác minh được; hãy cài đặt lại từ trang phát hành.
+Chữ ký mã của ứng dụng đã tải xuống bị hỏng nên không được cài đặt.
+Ứng dụng đã tải xuống được ký bởi nhà phát triển khác ({0}) nên không được cài đặt.
+Bản kê khai đã ký ghi tên nhà phát triển khác ({0}) nên bản cập nhật không được cài đặt.
+Không thể mở ảnh đĩa đã tải xuống (hdiutil {0}).
+Ảnh đĩa không có Colleo.app nên không có gì được cài đặt.
+Colleo.app trong ảnh đĩa là liên kết hoặc tệp, không phải ứng dụng, nên không có gì được cài đặt.
+Không thể sao chép phiên bản mới cạnh Colleo: {0}
+Ứng dụng đã tải xuống không phải Colleo ({0}) nên không được cài đặt.
+Ứng dụng đã tải xuống là phiên bản {0}, không phải {1}, nên không được cài đặt.
+Bản cập nhật sẽ quay về phiên bản cũ hơn nên không được cài đặt.
+Không thể thay thế Colleo ({0}). Không có gì thay đổi.
+Phiên bản trước không còn trên máy Mac này.
+Không thể quay lại ({0}). Không có gì thay đổi.
+{0} cần có khóa. Dán khóa trong Cài đặt > Mô hình.
+Nhập địa chỉ ws:// hoặc wss:// hợp lệ trong Cài đặt > Brain.
+Lần xem đầu tiên cần Colleo tự khởi động Brain trên máy Mac này (Cài đặt > Brain).
+Chiếm quyền chuột cần quyền Theo dõi đầu vào để khi chạm chuột có thể tạm dừng Colleo. Hãy bật trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật, rồi thử lại.
+#1241
+Ngôn ngữ
+Khởi động lại Colleo
+Giống máy Mac này
+Để sau? Tiếp tục và bật sau trong Cài đặt > Quyền riêng tư. Nếu macOS yêu cầu thoát và mở lại, quá trình thiết lập sẽ quay lại đây.
+Mở Quyền riêng tư & Bảo mật > {0}. Bật Colleo tại đó.
+Bật Colleo trong Quyền riêng tư & Bảo mật > Micrô.
+Chế độ tự động đang bật: chạy mà không cần hỏi. Để duyệt trước khi gửi, xóa và thanh toán, hãy chọn Quyền trong Cài đặt > An toàn.
+Giữ {0} để nói, trong mọi ứng dụng. Đổi trong Cài đặt > Phím tắt.
+Giọng nói trên thiết bị cần Python 3.12 hoặc 3.13 trong Brain này. Bạn vẫn có thể dùng đám mây, hoặc thiết lập sau trong Cài đặt > Giọng nói.
+Apple Speech đã sẵn sàng. Không tải gì về cho đến khi bạn chọn mô hình khác. Bạn có thể tiếp tục mà không cần chọn và thiết lập sau trong Cài đặt > Giọng nói.
+Colleo cần quyền Trợ năng để ẩn các trường mật khẩu, nên màn hình sẽ không được gửi đi cho đến khi được cho phép trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Trợ năng.
+Phê duyệt Colleo trong Cài đặt hệ thống > Cài đặt chung > Mục đăng nhập.
+Đang dùng giọng nói trên thiết bị của Apple cho đến khi cài đặt giọng nói của bạn hoạt động (Cài đặt > Giọng nói).
+Một Colleo Brain không phải do ứng dụng này khởi động đang dùng {0}, nên Colleo không kết nối với nó. Hãy thoát Brain đó, hoặc để dùng Brain bạn tự khởi động, hãy tắt Tự động khởi động Brain trong Cài đặt > Brain.
+Cổng {0} và {1} cổng tiếp theo đang được chương trình khác sử dụng (không phải Colleo Brain), nên Brain của Colleo không thể khởi động. Hãy thoát một chương trình trong số đó (để xem chương trình nào: lsof -nP -iTCP:{2} -sTCP:LISTEN), hoặc đặt cổng khác trong Cài đặt > Brain.
+Brain do Colleo khởi động không chạy nên Colleo không kết nối. Hãy thử lại, hoặc để dùng Brain bạn tự khởi động, hãy tắt Tự động khởi động Brain trong Cài đặt > Brain.
+Chọn phím tắt khác trong Cài đặt > Phím tắt > Mở hộp lệnh.
+Nhập lại khóa trong Cài đặt > Mô hình.
+Để dùng Trực tiếp, trong Cài đặt > Giọng nói chọn Đám mây cho Nhận dạng giọng nói và tắt Giọng nói lưu trên máy Mac này.
+Để dùng Trực tiếp, chọn Đám mây thay vì {0} trong Cài đặt > Giọng nói > Nhận dạng giọng nói.
+#1261
+Để dùng Trực tiếp, tắt Giọng nói lưu trên máy Mac này trong Cài đặt > Giọng nói.
+Để dùng Trực tiếp, khởi động Brain với --stt đám mây, hoặc đặt stt trong ~/.config/colleo/config.toml. Nếu bạn vừa đổi Cài đặt > Giọng nói, hãy thử lại sau giây lát.
+Cài đặt hệ thống > Quyền riêng tư & Bảo mật
+Colleo không thể thấy màn hình: Ghi màn hình đang tắt cho Colleo. Mở {0} > Ghi màn hình & Âm thanh hệ thống, bật Colleo (không phải terminal của bạn), rồi thoát và mở lại Colleo. Nếu đã bật, hãy xóa Colleo bằng nút - và thêm bản này bằng nút +.
+Colleo không thể đọc hoặc dùng ứng dụng khác: {0} đang tắt cho Colleo, nên không có màn hình nào được gửi và không có gì được bấm hay gõ. Mở {1} > {2}, bật Colleo (không phải terminal của bạn). Nếu đã bật, hãy tắt rồi bật lại, hoặc xóa Colleo bằng nút - và thêm bản này bằng nút +.
+Colleo không thể nghe thấy bạn: micrô đang tắt cho Colleo. Mở {0} > Micrô và bật Colleo, hoặc nhập yêu cầu của bạn.
+Chính xác và nhanh, 25 ngôn ngữ châu Âu.
+Nhanh nhất, nhưng sót nhiều từ hơn. Tiếng Anh, Pháp, Đức hoặc Tây Ban Nha. Mặc định dùng ngôn ngữ máy Mac của bạn.
+Nhỏ nhất, 99 ngôn ngữ. Khoảng 2 giây một câu trên máy Mac Intel; yếu với từ đơn.
+Chính xác, 99 ngôn ngữ. Chậm nếu không phải máy Mac đời mới: khoảng 10 giây một câu trên Intel. Dùng tới 4 GB bộ nhớ.
+Apple Speech
+Tích hợp sẵn
+Có sẵn trong macOS, nhẹ trên mọi máy Mac. Ngôn ngữ của bạn và tiếng Anh, không cần khóa.
+Không thể cài đặt mô hình giọng nói.
+Không thể gỡ bỏ mô hình giọng nói.
+Phím tắt nói của bạn hiện là {0}. macOS dùng {1} để chuyển nguồn nhập bàn phím trên máy Mac này. Đổi trong Cài đặt > Phím tắt.
+Điềm tĩnh
+Sôi nổi
+Nổi bật
+Hoặc quay lại và chọn mô hình Demo.
+#1281
+trong {0} ms
+Bật tại đây hoặc sau trong Cài đặt > Quyền riêng tư.
+macOS chỉ hỏi bạn một lần
+4 USD mỗi tháng. Đăng nhập bằng Google, quét mã, xong. Mọi thứ được niêm phong trên máy Mac này nên máy chủ không thể đọc.
+1. Quét mã này bằng điện thoại hoặc iPad
+2. Nếu được hỏi, hãy nhập mã này
+2. Nhập mã này
+Quyền macOS
+đang đọc…
+đang đọc…
+Cho đến lúc đó, hãy chọn gói ChatGPT hoặc khóa riêng của bạn trong Cài đặt.
+macOS đang chạy Colleo từ bản sao tạm thời. Hãy chuyển Colleo vào Ứng dụng, mở từ đó rồi kiểm tra lại.
+Nhấn {0} để gõ,
+Khóa {0} của bạn đã lưu trong Colleo, nhưng Brain này được khởi động bên ngoài ứng dụng và dùng môi trường riêng ({1}).
+Trực tiếp truyền giọng nói của bạn tới mô hình.
+Bạn đã đăng nhập ChatGPT trong Codex CLI, nên Colleo có thể dùng gói đó mà không cần khóa API.
+Đã bao gồm trong gói Colleo của bạn.
+Khóa {0} của bạn đã được lưu.
+Chọn mô hình khác trong Cài đặt > Mô hình.
+Dán vào Cài đặt > Mô hình, hoặc chọn mô hình khác.
+#1301
+Không đạt kiểm tra an toàn nên không bao giờ là mặc định.
+Return cũng thực hiện thao tác này.
+Dự án đang chạy: {0}
+Đang chờ bạn: {0}
+Sẵn sàng xem: {0}
+{0} đang chờ câu trả lời của bạn trong {1}
+{0} đang đọc…
+{0} đang đọc…
+Chờ câu trả lời của bạn
+Nhận thông báo
+Máy Mac của bạn
+Không có kết nối. Hãy thử lại sau giây lát.
+Máy Mac của bạn không trả lời.
+Máy Mac của bạn đang ngoại tuyến. Máy sẽ nhận được khi trực tuyến trở lại.
+Không thể gửi tệp.
+Mất kết nối.
+Máy Mac đã kết thúc.
+Đang chờ máy Mac của bạn
+Mở Colleo trên máy Mac của bạn. Những gì nó đang làm sẽ hiển thị tại đây.
+{0} mới
+#1321
+Kênh
+Máy Mac đang ngoại tuyến. Bạn đang xem trạng thái trước đó.
+Không có kết nối. Đang thử lại…
+Biết khi nào nhóm cần bạn
+Câu hỏi và kết quả sẽ đến với bạn ngay cả khi đã đóng Colleo.
+Bật thông báo
+Hình ảnh, liên kết và ghi chú
+Yêu cầu bất cứ điều gì, như trong thanh tìm kiếm
+Câu trả lời của bạn
+Máy Mac đang ngoại tuyến
+Xem màn hình
+Máy Mac nên làm gì?
+Viết như khi bạn gõ vào thanh tìm kiếm.
+Hỏi máy Mac
+Vẽ
+Máy Mac lập kế hoạch. Bạn sẽ được hỏi trước khi có người bắt đầu.
+Hình ảnh, liên kết và ghi chú từ bạn và đồng nghiệp.
+Viết ghi chú hoặc dán liên kết
+Xem {0}
+Nhắn {0}
+#1341
+Chào hỏi
+Đồng nghiệp của bạn sẽ viết ở đây trong lúc làm việc.
+Nhắn tin, gõ @ để nhắc tên
+Mở tệp PDF
+Gỡ {0} khỏi bảng
+Gỡ mục này khỏi bảng?
+Gỡ bỏ
+Kế hoạch
+Không thực hiện
+Chưa có kế hoạch
+Viết bên dưới những việc cần làm.
+{0} tệp đã thay đổi. Thư mục của bạn chưa đổi cho đến khi bạn hợp nhất.
+Hợp nhất phần việc đã xong vào thư mục của bạn?
+Hợp nhất
+Đánh dấu đã xong
+Dừng dự án? Các bước đã xong vẫn được giữ lại.
+Giữ để nói
+Vẽ, ảnh hoặc ghi chú
+Đang gửi…
+Bảng hiển thị hình ảnh, video và tệp PDF.
+#1361
+Ảnh từ điện thoại
+Đã có trên bảng và trong đoạn chat.
+Cho nhóm xem
+Vẽ nhanh
+Bằng ngón tay hoặc Pencil
+Ghi chú nhanh
+Giấy nhớ trên bảng
+Ghi chú cho bảng
+Viết ghi chú
+Ghim lên
+Ảnh hoặc tệp
+Hình ảnh, video hoặc PDF
+Sẵn sàng cho bạn
+Đổi {0}
+Máy Mac đang ngoại tuyến. Hãy thử lại khi có mạng.
+Trang web, luận văn, chuyến đi…
+Người thực hiện
+Chọn ít nhất một đồng nghiệp.
+Xóa {0}? Thư mục của bạn vẫn giữ nguyên.
+Xóa dự án
+#1381
+Việc đầu tiên
+Họ nên làm gì? Bạn cũng có thể nói sau.
+Nơi lưu tệp
+Thư mục mới
+Giống {0}
+Tạo
+Đặt tên cho dự án.
+Một từ, ví dụ: Mia
+Thiết kế, nghiên cứu, kiểm thử…
+Dùng toàn màn hình
+Hỏi bạn trước
+Không cần hỏi
+Đồng nghiệp mới
+Đặt tên cho đồng nghiệp của bạn.
+Xóa {0} khỏi nhóm?
+Xóa đồng nghiệp
+Cài đặt của máy Mac sẽ hiện ở đây khi Colleo được mở trên máy đó.
+Thiết bị này
+Thông báo
+Mọi việc quan trọng
+#1401
+Chỉ khi cần thiết
+Hiệu ứng động
+Đang bật Giảm chuyển động nên chỉ hiển thị hiệu ứng mờ dần
+Việc cho phép Colleo dùng chuột thật, tắt câu hỏi, phím tắt và quyền macOS chỉ có trên máy Mac.
+Nhỏ và nhanh
+Nảy nhẹ
+Nhảy, co giãn và nảy nhiều hơn
+Câu hỏi, kết quả và tiến độ
+Chỉ khi cần đến tôi
+Câu hỏi và quyền
+Bạn sẽ thấy khi mở Colleo
+Trên iPhone và iPad, hãy thêm Colleo vào Màn hình chính rồi mở từ đó. Khi đó thông báo mới hoạt động.
+Đây là “{0}” trên máy Mac của bạn. Bạn có thể xóa ở đó trong Cài đặt, Điện thoại & iPad.
+Thông báo cho Colleo đang bị chặn trong cài đặt điện thoại.
+Bạn sẽ nhận thông báo về mọi việc quan trọng.
+Colleo sẽ báo cho bạn khi cần thiết.
+Không thể bật thông báo. {0}
+Viết câu trả lời
+Màn hình máy Mac
+Cửa sổ của {0}
+#1421
+Đang lấy hình ảnh…
+Đã tạm dừng vì kết nối chậm. Chạm để xem.
+Xem
+Vẽ lên đó
+Chưa có hình ảnh.
+Trái
+Phải
+Lên
+Xuống
+Màn hình máy Mac, trong tầm kiểm soát của bạn
+Caps Lock
+Con trỏ
+Chạm
+Bàn di chuột
+Bàn phím
+Phím điện thoại
+Phím máy tính
+Đang gõ
+Trường nhập
+Đóng bàn phím
+#1441
+Gõ trên máy Mac
+Nội dung gõ đi thẳng tới máy Mac
+Viết trước, rồi gửi tới máy Mac
+Hãy tạo dự án trước để cả nhóm cùng thấy.
+Không thể vẽ lên hình ảnh này.
+Vùng vẽ
+Đen
+Đỏ
+Xanh dương
+Xanh lá
+Nói gì đó, gõ @ để nhắc tên
+Vài lời mô tả
+Ghi chú về {0}
+Phác thảo
+Vẽ lên ảnh
+Đang nghe… thả tay để gửi
+Hãy cấp quyền Micrô cho Colleo trong cài đặt điện thoại.
+Giữ nút trong khi bạn nói.
+Đã gửi
+Không đọc được bản ghi âm đó. Hãy thử lại.
+#1461
+Đưa Colleo ra Màn hình chính
+Thêm vào Màn hình chính
+Chỉ ở đó ứng dụng mới gửi được thông báo cho bạn.
+Dùng trên trình duyệt
+Điện thoại Android
+Mã từ máy Mac
+Không có kết nối. Hãy thử lại.
+Kết nối với máy Mac
+Trên máy Mac, mở Colleo, vào Cài đặt, Điện thoại & iPad. Nhập mã bạn thấy ở đó.
+Tệp bị trống.
+Tệp lớn hơn {0} MB.
+Tệp này không còn nữa.
+Địa chỉ này dành cho kết nối trực tiếp.
+Cloudflare Access chưa bảo vệ địa chỉ này, hoặc bạn chưa đăng nhập. Colleo sẽ tạm đóng cho đến khi hoàn tất.
+Không có tệp như vậy.
+Không có gì ở đây.
+Không phải từ ứng dụng này.
+Điện thoại này chưa được ghép nối.
+Không thành công. Hãy thử lại.
+Mã này không còn hợp lệ. Hãy lấy mã mới trên máy Mac.
+#1481
+Thử quá nhiều lần. Hãy lấy mã mới trên máy Mac.
+Không đúng mã. Hãy kiểm tra lại trên máy Mac.
+Điện thoại
+Máy Mac không làm được việc đó.
+Máy Mac đang có quá nhiều việc chờ xử lý.
+Máy chủ này không kết nối với máy Mac của bạn. Đừng dùng nữa và hãy cập nhật Colleo trên máy Mac.
+Không thể mở tin nhắn.
+Đã dùng hết thời lượng xem màn hình trực tiếp tháng này. Tháng sau sẽ đặt lại.
+Không có phần như vậy.
+Đã đạt giới hạn tháng này.
+Gói máy chủ của tài khoản này đã hết hạn.
+Hãy đăng nhập trước.
+Tài khoản này chưa có gói máy chủ.
+Hiện không có mã trên máy Mac. Hãy lấy mã mới ở đó.
+Thử quá nhiều lần. Hãy đợi một phút.
+Gói của bạn đã hết hạn. Hãy gia hạn để tiếp tục.
+Cách này không hoạt động.
+Máy Mac này chưa đăng nhập.
+Dữ liệu Colleo của bạn sẽ sớm bị xóa
+Tài khoản này đã có {0} thiết bị. Hãy xóa bớt một thiết bị trên máy Mac trước.
+#1501
+Một thiết bị khác đang kết nối. Hãy thử lại sau giây lát.
+Máy Mac không phản hồi. Hãy kiểm tra xem máy có đang bật và có mạng không.
+Đã dùng hết 5 GB cho tệp. Hãy xóa bớt trên bảng.
+Tài khoản của bạn có một máy Mac mới
+Đã đạt giới hạn tháng này. Tháng sau sẽ đặt lại.
+Địa chỉ mới chưa phản hồi. Đợi một phút rồi nhấn Thử lại.
+Cloudflare báo: {0}
+Token này không truy cập được tài khoản nào. Trong Account Resources, hãy chọn tài khoản của bạn rồi dán token mới.
+Nên đặt trong tài khoản Cloudflare nào?
+Bạn muốn dùng địa chỉ email nào để đăng nhập trên điện thoại?
+Cloudflare không chấp nhận token này. Hãy tạo token mới và dán toàn bộ.
+Token có thể không dùng được “{0}”. Trên trang token của Cloudflare, hãy thêm “{1}” với quyền Edit rồi dán token mới.
+Token này thuộc tài khoản Cloudflare khác với máy chủ điện thoại. Hãy dùng tài khoản bạn đã thiết lập.
+Không thể kết nối Cloudflare ({0}). Hãy kiểm tra kết nối mạng và thử lại.
+Mở Zero Trust trong Cloudflare một lần và chọn gói miễn phí. Sau đó nhấn Thử lại.
+Bật lưu trữ R2 trong Cloudflare một lần. Có dung lượng miễn phí, nhưng Cloudflare yêu cầu phương thức thanh toán. Sau đó nhấn Thử lại.
+Việc đăng nhập chưa bảo vệ được địa chỉ nên đã đóng lại. Hãy nhấn Thử lại.
+kết nối mạng trước để có thể xóa các điện thoại và dữ liệu của chúng
+Bạn đang ở ngay trên máy Mac này rồi.
+Tính năng xem màn hình đang tắt. Trên máy Mac, hãy bật trong Cài đặt, Điện thoại & iPad.
+#1521
+Tính năng điều khiển máy Mac đang tắt. Trên máy Mac, hãy bật trong Cài đặt, Điện thoại & iPad.
+Một thiết bị khác đang điều khiển máy Mac của bạn.
+Máy Mac không cho phép.
+Tệp đó không phải từ điện thoại của bạn.
+Dự án đó không còn nữa.
+Hãy chọn một dự án trước.
+Chỉ có thể thay đổi mục này trên máy Mac.
+Không nằm trong các lựa chọn.
+Máy Mac đang làm việc. Hãy đổi khi xong việc hoặc dừng lại trước.
+Không nghe thấy gì. Hãy giữ nút trong khi bạn nói.
+Câu đó đã được trả lời rồi.
+Chọn một trong các câu trả lời.
+{0} hiện không dùng ứng dụng nào.
+Hiện không có hình ảnh trực tiếp.
+Tệp chưa đến nơi. Hãy gửi lại.
+Máy Mac hỏi
+Máy muốn dùng chuột và bàn phím của bạn. Hãy trả lời trên máy Mac. {0}
+Máy Mac đã xong
+Không thực hiện được trên máy Mac.
+Mac không thể chuyển thành văn bản. Hãy nhập nội dung hoặc thiết lập giọng nói trong cài đặt của Colleo.
+#1541
+Hãy viết câu trả lời trước.
+Bản vẽ chưa đến nơi. Hãy gửi lại.
+Tệp quá lớn.
+Tệp chưa đến đầy đủ. Hãy gửi lại.
+{0} hỏi
+Đồng nghiệp đó không còn nữa.
+Chỉ trên Mac mới có thể cho phép đồng nghiệp dùng toàn màn hình mà không cần hỏi.
+Kế hoạch đã thay đổi. Hãy xem lại.
+Hãy nói việc Mac cần làm.
+{0} chưa được cài đặt trên máy Mac này
+ứng dụng đã ngừng gửi màn hình: {0}
+chế độ trực tiếp đang tắt khi giọng nói chỉ xử lý trên máy Mac này
+{0}: Chế độ trực tiếp sẽ truyền giọng nói của bạn đến mô hình
+Không nghe thấy giọng nói
+Chưa làm gì cả: ứng dụng đã ngừng gửi màn hình ({0}).
+Chưa có khung hình màn hình: Colleo cần quyền Ghi màn hình để thực hiện.
+Đang chép lời, hãy thử lại
+Không có âm thanh: hãy giữ phím nói
+“{0}” không chạy được: {1}
+hãy chọn ít nhất một đồng nghiệp cho dự án này
+#1561
+hãy dừng dự án trước hoặc hợp nhất phần việc của dự án
+ứng dụng chưa được kết nối
+chưa có dự án nào để trao đổi
+cuộc họp cần một dự án đang thực hiện
+dự án đó không còn nữa
+hãy nói việc nhóm của bạn cần làm
+đồng nghiệp này vẫn còn việc trong {0}
+Tính năng giọng nói của Apple cần có ứng dụng Colleo.
+Tính năng giọng nói của Apple không phản hồi
+Vẫn đang hoàn tất bước cuối. Hãy nói lại.
+Không nghe rõ: {0}
+chỉnh sửa kế hoạch cần có các bước
+hãy nói nội dung cần thay đổi
+bước này đã hết thời gian
+Mô hình không thể viết kế hoạch. Hãy thử lại hoặc chọn mô hình khác.
+bảng ghim hỗ trợ ảnh (png, jpg, gif, webp, heic), video (mp4, mov) và tệp PDF
+không có thư mục {0}
+{0} chưa phải là dự án git, nên các đồng nghiệp chưa thể làm việc trên bản sao của dự án
+git không thể hợp nhất: {0}
+phần việc hợp nhất bị xung đột với bản sao này
+#1581
+cùng một số dòng đã bị thay đổi ở cả hai bên:
+{0} đã ngừng phản hồi
+{0} đã gửi nhiều hơn mức Colleo có thể đọc
+nhóm vẫn đang làm dự án này
+chưa có ai được giao cho “{0}”
+dự án cần ít nhất một đồng nghiệp
+{0} vẫn còn việc trong dự án này
+chưa có gì hoàn thành để hợp nhất
+người dùng đã tạm dừng công việc
+một nhóm có tối đa {0} đồng nghiệp
+tên chỉ gồm một từ, chẳng hạn như Mia
+đã có đồng nghiệp tên là {0}
+Colleo chưa mở trên máy Mac của bạn.
+Chạm vào Chia sẻ trong Safari.
+Chọn “Thêm vào Màn hình chính”.
+Mở Colleo tại đó và nhập mã từ máy Mac của bạn.
+Giống thiết bị này
+Tài khoản chưa mở. Bản thân ứng dụng miễn phí và không cần tài khoản.
+Lần đăng nhập này được bắt đầu ở nơi khác hoặc đã quá lâu.
+Google chưa xác nhận đăng nhập.
+#1601
+Phản hồi của Google không dành cho lần đăng nhập này.
+Tài khoản Google này chưa có địa chỉ email được xác nhận.
+Bảo vệ tài khoản của bạn
+6 chữ số từ ứng dụng
+Colleo cần bước thứ hai vì tài khoản này kết nối với máy tính của bạn. Hãy quét mã này bằng Google Authenticator hoặc ứng dụng xác thực khác.
+Tôi không quét được
+Nhập khóa này vào ứng dụng:
+Nhập mã của bạn
+Mã
+Mở ứng dụng xác thực và nhập 6 chữ số cho Colleo. Nếu mất ứng dụng, hãy dùng một trong các mã khôi phục.
+Nhập sai mã quá nhiều lần. Hãy đợi 15 phút rồi thử lại.
+Mã không đúng. Hãy kiểm tra đồng hồ trên điện thoại và dùng mã mới nhất.
+Giữ kỹ các mã này
+Mỗi mã cho phép bạn đăng nhập một lần nếu mất ứng dụng xác thực. Hãy ghi lại hoặc lưu vào trình quản lý mật khẩu. Bạn sẽ không thấy lại chúng nữa.
+Tôi đã lưu rồi
+Máy chủ của chúng tôi
+Điện thoại và iPad của bạn được kết nối và bảo mật. 200 giờ màn hình trực tiếp mỗi tháng, 5 GB cho tệp.
+Chọn máy chủ
+Bao gồm AI
+GLM 5.3 Flash tích hợp sẵn trong Colleo. Tối đa $15 mức dùng AI, tối thiểu $7.50, tính theo giá chính thức của mô hình.
+#1621
+Chọn AI
+Cả hai
+Máy chủ và AI trong một lần thanh toán.
+Chọn cả hai
+Đăng xuất trên thiết bị này
+Nhập DELETE
+Xóa tài khoản của tôi
+Rời khỏi
+Thao tác này sẽ kết thúc gói của bạn ngay lập tức, đồng thời xóa tài khoản và mọi dữ liệu lưu trên máy chủ của chúng tôi. Máy Mac và các dự án của bạn không bị ảnh hưởng.
+Thanh toán của bạn đang được xử lý
+Chọn một gói
+Polar chưa xác nhận. Việc này thường chỉ mất vài giây.
+Trang thanh toán sắp mở.
+Tài khoản của bạn đã được lưu.
+Đã đăng nhập với {0}. Tài khoản của bạn sẽ sẵn sàng sau khi thanh toán gói. Bạn có thể hủy bất cứ lúc nào.
+Xin chào {0}
+Máy chủ, đã thanh toán đến {0}
+Gói máy chủ đã kết thúc. Bạn có thể xem dữ liệu của mình đến {0}.
+Thay đổi, hủy hoặc xem hóa đơn
+Đã đăng nhập với {0}.
+#1641
+Gói của bạn
+Kết nối
+Trên máy Mac, mở Colleo, vào Cài đặt, Điện thoại & iPad, rồi chọn Dùng máy chủ của Colleo.
+Trên điện thoại, quét mã hiển thị trên Mac hoặc mở
+Bắt đầu trên máy Mac
+Trong Colleo, mở Cài đặt, Điện thoại & iPad, rồi chọn Dùng máy chủ của Colleo.
+Kết nối máy Mac này?
+Có, kết nối
+Máy Mac của bạn đang hiện một dãy số. Có phải số này không?
+Chỉ tiếp tục nếu bạn vừa nhấn nút trong Colleo trên chính máy Mac của mình. Máy Mac đang kết nối với tài khoản này sẽ bị ngắt kết nối.
+Máy Mac của bạn đã được kết nối
+Quay lại Colleo trên máy Mac. Mã dành cho điện thoại sẽ hiển thị ở đó.
+Không phải từ trang này
+Quay lại và thử lại.
+Đăng nhập vào Colleo
+Bạn chỉ cần tài khoản cho máy chủ của chúng tôi hoặc AI đi kèm. Người mới? Nút này cũng tạo tài khoản cho bạn.
+Tiếp tục với Google
+Chưa có gì bị xóa
+Nhập DELETE bằng chữ in hoa để xóa tài khoản.
+Tài khoản của bạn đã bị xóa
+#1661
+Gói đã kết thúc và dữ liệu đã lưu không còn nữa. Ứng dụng trên máy Mac của bạn vẫn hoạt động bình thường.
+Không thể kết nối thanh toán
+Chưa có gì thay đổi. Hãy thử lại sau vài phút.
+Không có gì ở đây
+Đi tới tài khoản của bạn
+Quyền riêng tư
+Điều khoản
+Mã cho ứng dụng xác thực
+Hoàn thành {0}%
+Đã mở rộng
+Đã thu gọn

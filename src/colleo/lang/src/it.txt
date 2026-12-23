@@ -1,0 +1,1755 @@
+#1
+La CLI di Antigravity (agy) non è installata. Installala da antigravity.google/docs/install, poi accedi qui.
+Accesso annullato.
+Usa AGY come modello principale
+MOLTO RISCHIOSO
+Usa il mio piano Antigravity
+Router automatico
+Personalizzato ({0})
+Controlla di nuovo
+Quota Antigravity Gemini
+Aggiorna
+Finestra settimanale
+{0}: {1} percento rimanente
+Completa l'accesso nella pagina che Antigravity ha aperto nel browser.
+Annulla
+Nessuna pagina aperta? Apri la pagina di accesso
+Riprova
+Accedi con Antigravity
+Esegue agy login per te, poi passa Colleo al tuo piano Antigravity. Antigravity mantiene il proprio accesso; Colleo non lo vede mai.
+Il brain non ha risposto. Riprova tra poco.
+Locale
+#21
+non raggiungibile ({0})
+{0} alle {1}
+Resoconto copiato
+Impossibile copiare
+Interrotto: la modalità è cambiata.
+Ciao, sono Colleo. Tieni premuti i tasti per parlare e dimmi cosa fare.
+Verifica aggiornamenti…
+Nessun audio dal microfono
+Avvio del brain
+Nessun brain con cui parlare: Live è disattivato
+Demo
+{0} · {1} fps
+Trova il pulsante più evidente sullo schermo e di' cosa fa. Prova a vuoto: non modificare nulla.
+scorri verso il basso
+La prima occhiata si è interrotta prima di finire.
+La prova a vuoto si è interrotta prima di finire.
+Interrotto
+Interrotto prima di finire.
+Microfono interrotto: Live è disattivato
+Microfono interrotto: nessun suono
+#41
+Microfono non disponibile
+Avvio
+Avanti: {0}
+Capito: {0}
+Il subentro funziona in modalità Background
+La modalità Drive usa già il tuo mouse.
+Passa prima alla modalità Background: questa modalità non agisce mai.
+Consenti prima Monitoraggio input
+Copiato
+Non connesso al brain.
+Inserimento
+Niente da inserire
+Inserimento non eseguito
+Prova a vuoto: pianificato, niente digitato
+Inserito
+L'attività si è interrotta prima di poter finire.
+Non riuscito: {0}
+Digitato "{0}"
+Cliccato
+Doppio clic
+#61
+Premuto {0}
+Scorso
+Trascinato
+Tracciato un segno
+Ha agito da solo fino a {0} s
+Spostato
+Atteso {0} ms
+Detto "{0}"
+Fatto
+Osservato più da vicino
+Premuto
+In primo piano
+Aperto {0}
+Indicato
+Indicato "{0}"
+Disegni cancellati
+La CLI di Codex non è installata. Installala (github.com/openai/codex), poi accedi qui.
+Usa il mio piano ChatGPT
+Completa l'accesso nella pagina aperta da Codex nel browser.
+Accedi con ChatGPT
+#81
+Esegue codex login per te, poi passa Colleo al tuo piano ChatGPT. Codex apre la sua pagina di accesso e conserva le proprie credenziali; Colleo non le vede mai.
+Sposta {0} su
+Sposta {0} giù
+Rimuovi {0}
+Accedi ad AGY o Claude Code, oppure salva una chiave API, per farne subentrare un altro.
+Il primo lavora. Il successivo subentra quando un piano si esaurisce.
+Aggiungi un altro piano o chiave per subentrare quando questo si esaurisce.
+Aggiungi
+Prima di usare una chiave a pagamento
+Chiedimelo
+Usala subito
+RISCHIOSO
+Connessione a rischio
+Connessione stabile
+Attivo
+Attiva prima Consenti modalità Controllo in Impostazioni
+Prova
+Background
+Controllo
+Guida
+#101
+Mostra cosa farebbe. Non clicca nulla.
+Agisce nelle tue app mentre continui a lavorare. Il puntatore resta fermo.
+Usa il tuo mouse e la tua tastiera reali. Muovi per riprendere il controllo.
+Spiega, indica e disegna. Clicchi tu; non agisce mai.
+{0} controlla questo Mac
+Stop
+Oggi
+Ieri
+Precedenti
+Cerca attività
+Nessuna attività
+Nessuna attività corrisponde alla ricerca
+Riproduci in Prova
+Copia log
+{0} {1} · {2} · {3} azioni · {4}
+Vedi
+Invia
+Pensa
+Agisci
+App
+#121
+Verifica
+In attesa di te
+{0} {1} ms
+Azione {0}, {1}, {2} secondi: pensa {3} millisecondi, agisci {4}
+Ollama, su questo Mac
+I dati restano su questo Mac
+I dati vanno a {0}
+Demo gira su questo Mac e non agisce mai. Mostra un piano e dove agirebbe. Scegli un modello reale per lavorare.
+Una prova senza modello, senza chiave e senza permessi: Colleo trasforma le parole in uno scorrimento e lo mostra. Nulla si muove, nulla viene catturato e nulla lascia questo Mac.
+Avvio di Colleo su questo Mac
+Fatto{0}: “{1}” è diventato uno scorrimento, senza modello. Prova, nulla si è mosso.
+Guardalo all'opera: prova “{0}”
+Riprova “{0}”
+Guardalo all'opera: prova {0}
+Nessuna chiave · prova
+Modello Demo
+Dai solo un'occhiata? Usa il modello Demo
+Un modello preimpostato senza chiave e senza rete, per una prima occhiata
+Accesso effettuato su questo Mac
+Chiede di nuovo a Codex se hai effettuato l'accesso
+#141
+Cerco agenti connessi su questo Mac
+Nessun piano ChatGPT è ancora connesso su questo Mac.
+Codex è su questo Mac ma non è connesso con ChatGPT. Accedi per usare il tuo piano ChatGPT, senza chiave API.
+Hai un piano ChatGPT? Colleo può usarlo tramite Codex, lo strumento di OpenAI, senza chiave API.
+Colleo chiede solo a ogni strumento se è connesso. Non apre mai i suoi file di accesso.
+Settimanale: {0}% rimasto
+Include AGY Live Voice
+Selezionato
+{0}: selezionato
+Configura manualmente
+Una chiave API, salvata nel Portachiavi, o un modello su questo Mac
+Apri
+Piano ChatGPT: {0}
+Servizio
+Scegli un servizio
+L'azienda o il router di cui usi la chiave API
+Ottieni una chiave
+Apre {0} nel browser
+Chiave salvata, non verificata
+Chiave salvata nel Portachiavi
+#161
+Sostituisci
+Sostituisci chiave
+Incolla una nuova chiave {0}
+Incolla la tua chiave {0}
+Chiave API {0}
+Verificata con {0}, poi salvata nel Portachiavi di accesso, mai in un file. Premi Invio per farlo.
+Verifica in corso
+Verifica e salva
+Verifica e salva chiave
+Chiede a {0} se la chiave funziona (richiesta gratuita, nessuno screenshot), poi la salva nel Portachiavi di accesso
+Salva senza verificare
+Salva la chiave nel Portachiavi di accesso senza chiedere a {0}
+Impossibile salvare nel Portachiavi. Riprova.
+Salvata come {0} nel Portachiavi di accesso.
+Modello
+Nome modello
+L'ID del modello per {0}
+Solo {0}
+Tutto lo schermo
+Solo questo Mac
+#181
+Ascolta
+Risultati per Jev: Jev Lindqvist
+Nessuna ricerca ancora
+Pratica: Elenco
+Cerca persone
+Cerca
+“Cerca Jev nell'elenco”
+Sfera in attesa · tocca o scrivi
+testo del pulsante
+Non selezionato
+Scegli {0} per {1}
+Disattivato
+Ho capito
+Continua
+Accetta cosa viene inviato e a chi, poi prosegue. Nulla viene inviato prima.
+Completa la configurazione. Puoi cambiare tutto in Impostazioni.
+Va a Voce
+Va a {0}
+Va al passaggio successivo
+Tutti e quattro i passaggi completati. Pratica, facoltativa.
+#201
+Passaggio {0} di {1}: {2}
+Indietro
+Va al passaggio precedente. Anche Esc torna indietro.
+Salta
+Mantiene i valori predefiniti e va a {0}
+Mantiene i valori predefiniti e completa la configurazione
+{0} su 3 consentiti
+Accetta prima cosa viene inviato
+Scegli il tuo agente
+Pianifica ogni passaggio. Usa un account già presente su questo Mac o configurane uno.
+Cosa viene inviato e a chi
+Nulla lascia il tuo Mac finché non acconsenti.
+Tutto consentito
+Colleo può vedere, sentire e agire. Non c'è altro da fare qui.
+Lascia che Colleo veda, senta e agisca
+Quelli consentiti si chiudono. Ogni pulsante apre la pagina giusta in Impostazioni di Sistema.
+Parlagli
+Scegli un modello vocale per mantenere la tua voce su questo Mac. Le risposte appaiono scritte sullo schermo.
+Incontra il tuo team
+I colleghi fanno il vero lavoro sul progetto. Configurali uno per uno; uno basta per iniziare.
+#221
+Provalo in sicurezza
+Facoltativo. Un'app di prova, proprio qui; nulla sul tuo Mac viene toccato.
+Condividi
+Modalità privata: un'app
+Impostazioni predefinite di Confidential Vault
+Le app firmate possono essere autorizzate in blocco in seguito. I file binari non firmati o ad-hoc, i terminali, le shell, gli host di script e i gestori di password restano esclusi per impostazione predefinita.
+App da condividere
+Scegli un'app
+App da condividere in modalità privata
+Vengono inviate solo le finestre di questa app. Il resto è oscurato.
+Preme i pulsanti e scrive al posto tuo. Si ferma appena tocchi il mouse.
+Registrazione schermo
+Vede lo schermo per sapere dove fare clic.
+Microfono
+Ti ascolta mentre tieni premuti i tasti per parlare.
+Consentito
+{0}: consentito
+Consenti
+Apri Impostazioni
+Avanti
+#241
+Non ancora
+{0}: non ancora consentito
+Consenti {0}
+Apri Impostazioni di Sistema per {0}
+Il tuo Mac limita l'accesso al microfono.
+Mostrami
+Esegui di nuovo
+Colleo cerca in una directory di prova nell'immagine sopra. Nulla sul tuo Mac viene toccato.
+Prova: {0}
+Oppure prova una simulazione sul tuo schermo
+Oppure prova “{0}” sul tuo schermo
+Prova una simulazione sul tuo schermo
+Prova {0} sul tuo schermo
+Simulazione: Colleo guarda e pianifica sul tuo schermo reale, senza fare clic su nulla. Usa il modello scelto.
+Modalità
+Background: agisce per te
+Guida: indica, tu fai clic
+Premi due volte Esc per fermare tutto, in qualsiasi momento.
+Premi due volte Escape per fermare tutto, in qualsiasi momento.
+Chiede conferma prima di invii, eliminazioni, acquisti, pagamenti e password.
+#261
+Per obiettivi vaghi, Colleo chiede o propone scelte nella barra di Colleo.
+Apri Colleo al login
+Avvia Colleo quando effettui il login
+Ricorda le mie attività recenti
+Conservate su questo Mac. Un breve riepilogo accompagna ogni richiesta.
+Memoria delle attività recenti e delle preferenze indicate
+Apri Colleo in qualsiasi momento dall'icona nella barra dei menu, oppure riapri l'app dal Finder.
+apre Colleo da qualsiasi app, anche quando l'icona nella barra dei menu è nascosta.
+Premi {0} per aprire Colleo da qualsiasi app, anche quando l'icona nella barra dei menu è nascosta.
+Pianificazione sullo schermo
+Eseguito all'istante. Simulazione, nulla si è mosso.
+Pianificati {0} passaggi. Nessun clic effettuato.
+Trovato un risultato: Jev Lindqvist.
+Un'app
+Guardalo cercare in un'app di prova.
+Hai detto: cerca Jev nella directory.
+Clic sul campo di ricerca
+Scrittura di Jev
+Pressione di Cerca
+Fatto. Il puntatore non si è mosso.
+#281
+Tieni premuto
+per parlare, in qualsiasi app.
+Oppure premi
+per scrivere da qualsiasi app, senza microfono.
+Oppure premi {0} per scrivere da qualsiasi app, senza microfono.
+Modalità Voce Live AGY pronta
+Usa il tuo abbonamento Antigravity (antigravity-live:auto) con interruzione immediata e zero chiavi API.
+Zero chiavi
+Leggi anche le risposte ad alta voce
+Disattivata per impostazione predefinita. Le risposte appaiono sempre sullo schermo; questa opzione le legge anche ad alta voce.
+Attiva o disattiva le risposte vocali. In ogni caso, le risposte restano scritte sullo schermo.
+Voce per le risposte
+Su questo Mac
+Riproduci risposta di prova
+Legge una frase di prova con la voce scelta. Non serve il microfono.
+Letta su questo Mac. Nulla esce dal dispositivo.
+Il testo di ogni risposta viene inviato a OpenAI.
+Serve una chiave OpenAI. Fino ad allora, la lettura avviene su questo Mac.
+Riconoscimento vocale
+Il riconoscimento vocale sul dispositivo non è incluso in questo brain. Colleo.dmg lo include. Puoi comunque usare il cloud.
+#301
+La tua voce resta su questo Mac, quindi la modalità Live resta disattivata. Il testo di ciò che dici viene comunque inviato al tuo modello.
+Consigliato · {0}
+Download {0}%
+Scarica
+Scarica {0}
+Scarica {0} una volta da Hugging Face, verifica ogni file e poi mantiene la tua voce su questo Mac
+Annulla download
+Interrompe il download di {0}. Nessun file incompleto viene conservato.
+In uso
+{0}: in uso
+Usa
+Usa {0}
+Già su questo Mac. Trasforma la tua voce in testo qui.
+Cloud
+Nessun download. La tua voce viene inviata con la richiesta alle aziende che hai autorizzato.
+Riconoscimento vocale su cloud: in uso
+Usa riconoscimento vocale su cloud
+Invia la tua voce con la richiesta invece di mantenerla su questo Mac
+Avanzamento download
+{0} percento
+#321
+Colleo · {0}
+Fai clic per mostrare o nascondere la finestra di stato
+In ascolto…
+Tocca a te. Restituisci il controllo quando hai finito
+In pausa: hai mosso il mouse
+In pausa
+Uso del mouse ·
+In ascolto, parla quando vuoi
+Elaborazione…
+Al lavoro…
+In attesa di una tua risposta
+Qualcosa è andato storto
+Connessione…
+Pronto
+No
+Approva
+Chiudi
+Piano · {0} di {1}
+Restituisci controllo
+Riprendi
+#341
+Muovi il mouse per mettere in pausa · Premi due volte Esc per fermare
+Fai clic per aprire la barra di Colleo
+Interrompi attività
+Rispondi…
+Colleo si sta avviando. Questa pagina si caricherà tra un attimo.
+Questo Colleo include un'app per telefono più recente. I tuoi telefoni restano connessi.
+Funziona sul tuo account Cloudflare, dove di solito basta un piano gratuito. Solo tu e i membri di quell'account potete accedere, e ogni dispositivo richiede anche un codice da questo Mac. Piani, chat e immagini della bacheca vengono copiati lì.
+Segui i progressi del tuo team, rispondi alle domande, chatta, disegna e parla dal tuo telefono o iPad.
+Server di Colleo
+Usa il server di Colleo
+Il tuo server
+Gratis con la maggior parte degli account Cloudflare. Richiede circa cinque minuti.
+Configura il mio
+Non ora
+Crea una chiave su Cloudflare
+La pagina è già compilata. Scegli Continue to summary, poi Create Token. Se “Access: Service Tokens” non è nell'elenco, aggiungilo con Edit.
+Apri Cloudflare
+Incollala qui
+Colleo la usa una volta per la configurazione e non la conserva. Dopo puoi eliminarla su Cloudflare.
+Incolla la chiave
+#361
+Aggiorna
+Configura
+Accedi nel browser. Mostra questo numero:
+Numero {0}
+Se ne mostra un altro, non continuare.
+Riapri la pagina
+Configurazione
+Richiede circa un minuto.
+Serve un'ultima cosa.
+Questo Mac non è connesso al server del telefono al momento. Riprova da solo.
+Collega un telefono o iPad
+Collegane un altro
+Aggiorna l'app del telefono…
+Browser
+Apri ora
+Ultimo accesso {0}
+Rimuovi
+I telefoni possono vedere lo schermo di questo Mac
+Solo mentre lo guardi. Le finestre dei tuoi colleghi possono sempre essere viste.
+I telefoni possono controllare questo Mac
+#381
+Il tuo mouse e la tua tastiera, da un telefono o iPad abbinato, dopo aver toccato Controlla lì. Chiunque abbia quel dispositivo sbloccato potrà fare ciò che puoi fare qui.
+Usi il server di Colleo come {0}. Ciò che vedono i tuoi telefoni viene cifrato prima su questo Mac.
+Apri la pagina del mio account
+Accedi su {0} come {1}. Anche tutti gli altri nel tuo account Cloudflare possono accedere con il loro login Cloudflare e hanno bisogno di un codice da questo Mac per collegare un dispositivo.
+Disattiva…
+Disattivare l'app per telefono e iPad?
+Disattiva
+Tutti i telefoni vengono disconnessi e ciò che vedevano viene eliminato dal server. Il tuo piano continua finché non lo annulli nella pagina del tuo account.
+Tutti i telefoni vengono disconnessi e ciò che vedevano viene eliminato dal server. Il server vuoto “{0}” resta nel tuo account Cloudflare finché non lo elimini lì.
+Codice con l'indirizzo {0}
+Accedi come {0}. Su iPhone o iPad, aggiungi la pagina alla schermata Home e aprila da lì.
+Accedi con {0}, o con Cloudflare se fai parte dell'account. Su iPhone o iPad, aggiungi la pagina alla schermata Home e aprila da lì.
+Funziona una sola volta, per dieci minuti.
+Protezione con il tuo accesso
+In quale account deve essere eseguito?
+Solo guida
+Il tuo mouse
+Prova
+Come funziona
+Modalità di input
+#401
+Velocità
+Attenta
+Normale
+Veloce
+Sicurezza
+Attendi la mia risposta
+Controllo di sicurezza smart
+Disattivo: semplici regole sulle parole decidono cosa richiede il tuo OK.
+Piani di lavoro
+Avvia i piani da soli
+I passaggi rischiosi chiedono comunque conferma.
+Tempo per rivedere
+{0} secondi
+Sullo schermo del Mac
+Nota di avanzamento
+Isola in alto
+Anteprima live
+Animazioni della Dashboard
+Suono per i momenti importanti
+Quando un progetto è finito o ha bisogno di te.
+#421
+Disegna indicazioni
+Voce e memoria
+Leggi le risposte ad alta voce sul Mac
+Ricorda ciò che conta per te
+Anteprima in diretta di Colleo
+IN PAUSA
+AL LAVORO
+Avanzamento piano di Colleo
+Ci sto lavorando
+Non ha funzionato
+Saltato
+Non iniziato
+Piano proposto
+Piano
+Scarta questo piano (Esc)
+Chiudi il piano
+Scarta questo piano
+Modifico il piano…
+{0} di {1} completati
+Ho dato per scontato:
+#441
+Mostra i dettagli
+Passaggio
+Rimuovi questo passaggio
+Sposta su
+Sposta giù
+Assegna questo passaggio a qualcun altro
+{0} è svolto da {1}. Cambia
+Trascina per riordinare
+Chiedi una modifica…
+Aggiungi qualcosa…
+Pausa
+Avvia
+Avvia tra {0} s
+Cerco un altro modo
+Tutto fatto
+{0} di {1}
+{0} precedenti
+Altri {0}
+Avanzamento piano: {0}, {1}
+Di' cosa cambiare, o “procedi”…
+#461
+Aggiungi al piano o chiedi…
+Chiedi a Colleo…
+Chiedi a Colleo
+Avvia una chiamata{0}
+Avvia una chiamata
+La prossima richiesta avrà prima un piano. Fai clic per disattivare.
+Crea un piano per la prossima richiesta
+Crea prima un piano
+Colleo usa il mouse per questa attività. Fai clic per interrompere.
+Consenti a Colleo di usare mouse e tastiera per questa attività
+Consenti a Colleo di usare mouse e tastiera
+Durata chiamata
+Attiva audio
+Disattiva audio
+Riaggancia
+Generali
+Modello e voce
+Sicurezza e privacy
+Colleghi
+Telefono e iPad
+#481
+Memoria
+Schermi
+Abbreviazioni
+Come Colleo lavora per te.
+Cosa pensa, ascolta e parla.
+Quando Colleo ti chiede conferma e cosa gli consente macOS.
+Chi lavora ai tuoi progetti e con quale strumento.
+Il tuo team in tasca, ovunque tu sia.
+Cosa ricorda Colleo di te.
+A cosa serve ciascuno dei tuoi schermi.
+Tasti globali per chiamare, parlare o fermare.
+Altro
+Impostazione guidata…
+Versione {0}
+Connesso
+Non in linea
+Inattivo
+Cambia…
+Controllo
+Disegna indicazioni sullo schermo
+#501
+Frecce, evidenziazioni e note. Esc le cancella.
+Torna al focus dopo l'invio
+Disattivo: un piano ti aspetta. I passaggi rischiosi chiedono comunque conferma.
+Mostra la nota di avanzamento
+Una nota adesiva in alto a destra mentre un piano è in esecuzione.
+Anteprima, aggiornamenti e aiuto
+Mostra un'anteprima dal vivo
+Una piccola finestra con l'app su cui lavora Colleo.
+Aggiornamenti
+Torna a {0}…
+Cosa hai chiesto prima
+Apri cronologia
+Diagnostica
+Copia resoconto
+Non riuscito
+Fornitore e modello
+{0} (MOLTO RISCHIOSO)
+Stato
+Riprova
+Incluso nel tuo piano Colleo.
+#521
+Chi svolge i compiti
+Voce AGY pronta
+Parla in qualsiasi momento, anche mentre lavora. Il tuo piano, nessuna chiave API.
+Voce
+Default di sistema
+Leggi le risposte ad alta voce
+Trasforma il parlato in testo
+Invia al fornitore
+Mantieni la voce su questo Mac
+Prova
+Connessione più rapida a Claude Code
+Connessione diretta a AGY
+Chiave API (Portachiavi)
+Chiave
+Salvata
+Incolla chiave…
+Incolla chiave
+Salva
+Modalità di approvazione
+Modalità azione
+#541
+Permesso (chiede)
+Auto (esegue)
+Apple Intelligence su questo Mac decide quali passaggi richiedono il tuo OK. Disattivalo su un Mac più lento; in tal caso decidono semplici regole basate sulle parole.
+Consenti modalità Drive
+Usa il tuo puntatore e la tua tastiera reali. Premi due volte Esc per fermare.
+Condivisione schermo e memoria
+Ricorda le attività recenti
+{0} attività salvate
+Cancella
+Premi per parlare (tieni premuto)
+Apri la barra di Colleo
+Nessuno
+Arresto di emergenza
+Avvia o termina una chiamata
+Walkie-talkie con il tuo team (tieni premuto)
+Arresto alternativo
+Doppio Esc ferma sempre tutto. Le abbreviazioni riservate di macOS vengono saltate automaticamente.
+Ripristina ⌃Space
+Meno opzioni
+Altre opzioni
+#561
+Attiva prima Consenti modalità Drive in Sicurezza e privacy
+Usa invece la modalità Privata
+Condividi l'intero schermo
+Prima dell'avvio di Colleo
+Premi i tasti
+Modifica
+Riconosci il parlato con
+Il parlato su dispositivo non è incluso in questo brain. Colleo.dmg lo include.
+Il parlato su dispositivo richiede Python 3.12 o 3.13.
+Consigliato per questo Mac
+La tua voce viene inviata a un servizio cloud. Scegli Apple Speech o scarica un modello qui sotto (da Hugging Face) per trascrivere invece su questo Mac, senza alcuna chiave.
+Usato per i tasti per parlare, la conversazione vocale e il tuo telefono. La tua voce resta su questo Mac; il testo di ciò che dici viene comunque inviato al tuo modello. La modalità Live resta disattiva mentre è in uso un modello qui, perché trasmette la tua voce in streaming al suo modello.
+Attiva Apple Intelligence in Impostazioni di Sistema per usare questa funzione.
+Apple Intelligence si sta ancora preparando. Riprova più tardi.
+Questo Mac non può eseguire Apple Intelligence.
+Richiede macOS 26 e Apple Intelligence.
+Attività: {0}\nPassaggio: {1}
+Ciò che fa il passaggio stesso, valutato dal controllo che usa, non dall'intera attività
+Ancora nulla sulla bacheca
+I tuoi colleghi mettono qui immagini, video, link e note mentre lavorano.\nTrascina qui un file o scrivi una nota sotto: potranno leggerla tutti.
+#581
+Porta in primo piano
+Torna alla bacheca
+Apri {0}
+Chiedi a {0}
+Rimuovi dalla bacheca
+Anche su
+In diretta in {0}
+Presentazione di {0}
+Il palco è vuoto
+Quando un collega lavora in un'app, qui vedi la finestra dal vivo.\nAnche le presentazioni che crea per te appaiono qui.
+Passaggio {0} di {1}, {2}
+Mostra {0}, {1}
+{0}, {1} di {2}
+Diapositiva precedente
+Diapositiva successiva
+Lascia presentare {0}
+Progressi, domande e problemi appaiono qui. Scrivi a tutti, oppure digita @ per scegliere un collega.
+Messaggio al team, @ per qualcuno
+Chat del team
+Passa alla chat di un altro progetto
+#601
+Scrivi a {0}
+Tu: {0}
+Problema:
+{0} richiede una decisione
+Rispondi
+Altro…
+Metti un'immagine, un video o un PDF sulla bacheca
+Tieni premuto, pronuncia un nome e il tuo messaggio
+Tieni premuto per parlare con il team
+Tutti
+Tutto il team
+Messaggio al team
+Tutti i progetti
+Avvia una riunione
+Apri la riunione
+Chat
+Chat, {0} nuovi
+{0}, {1} nuovi
+Ogni passaggio è completato. Controlla le modifiche, poi uniscile.
+{0} di {1} passaggi completati.
+#621
+In riunione
+Bloccato
+Al lavoro
+Libero
+Uno
+Due
+Tre
+Quattro
+Cinque
+Sei
+Sette
+Otto
+Nove
+Nessuna attività in corso
+Progetti: {0}
+Un progetto ha bisogno di te
+{0}, {1} ha bisogno di te
+Un progetto è pronto per te
+{0}, {1} pronto per te
+{0} procede bene
+#641
+Crea un piano
+Colleo non è ancora connesso. Riprova tra un attimo.
+Metti sulla bacheca
+Cosa c'è da fare? Nomina un collega o lascia fare a Colleo
+Scrivi una nota, incolla un link o usa @ per qualcuno
+Cosa devono fare?
+Di' qualcosa a {0}
+Avvisa il team, usa @ per qualcuno
+Aggiungi al piano
+Nuovo progetto
+{0} di {1} passaggi
+Tutti i passaggi sono completati. La tua cartella resta invariata finché non unisci.
+Guarda
+In attesa della prima attività
+Completato
+Assegna un lavoro
+{0} chiede: {1}
+Serve una decisione
+{0} di {1} passaggi completati
+Cambia il nome o chi ci lavora
+#661
+Risolto
+Il team è pronto. Scrivi qui sotto cosa fare; vedrai un piano prima che qualcuno inizi.
+In pausa. Nessuno lavora finché non riprendi.
+Completato e unito alla tua cartella.
+Fermato dopo {0} di {1} passaggi.
+Guarda {0} dal vivo
+Tutti i passaggi sono completati
+{0} file modificati: {1} righe aggiunte, {2} rimosse. La tua cartella resta invariata finché non unisci.
+La tua cartella resta invariata finché non unisci.
+Unisci alla mia cartella
+Vedi le modifiche
+Dal vivo
+Scegli chi ci lavora.
+Scegli una cartella.
+Nessuno ancora
+lavora su
+lavorano su
+Nuovo sito web
+Nome del progetto
+nella cartella
+#681
+Scegli…
+Scegli la cartella
+Cartella: {0}
+e per prima cosa
+aggiungi un modulo di contatto
+Cosa fare per prima cosa. Puoi lasciare vuoto.
+“{0}” non ha ancora una cronologia delle versioni (git). Colleo ne avvia una così i colleghi possono lavorare su delle copie.
+Chi dovrebbe lavorarci?
+Crea progetto
+Crea il piano
+Vedrai il piano prima che qualcuno inizi.
+Rimuoverlo davvero? La tua cartella resta.
+Rimuovi progetto
+Occupato con {0}
+Scegli la cartella del progetto o creane una nuova
+Bacheca
+Palco
+riguardo a “{0}”:
+IA inclusa
+Usa questa cartella
+#701
+Il tuo team ha bisogno di te
+Un problema nel progetto
+Il tuo team
+Nessun progetto ancora. Assegna prima un lavoro al team, poi parlagli qui.
+Di' un nome, poi il messaggio
+Non ho sentito
+Il microfono non è disponibile.
+Design e front-end
+Server e dati
+Test e revisione
+Ricerca e scrittura
+App per telefoni
+Automazione
+Dati e grafici
+Un po' di tutto
+Dai un nome a questo collega.
+I colleghi lavorano tramite il tuo account Claude, ChatGPT o Google. Configurane uno per iniziare. Puoi aggiungere gli altri dopo.
+Configura uno strumento di coding per i tuoi colleghi
+{0} è nel tuo team
+Ascolta {0}
+#721
+Ciao, sono {0}. Piacere di conoscerti.
+Riproduce la voce di questo collega
+Nome
+Ad esempio Mia
+Una parola. La usi per parlare con questo collega.
+Bravo in
+Ad esempio design e front-end
+Colleo lo usa per decidere chi fa cosa.
+Colore
+Colore: {0}
+Assegna a questo collega il colore {0}
+Lavora con
+Legge la cartella del progetto e invia ciò che serve a {0}, tramite il tuo account.
+Aggiungi {0}
+Aggiunge questo collega al tuo team e passa al successivo
+I colleghi fanno il vero lavoro sul progetto, ognuno nella propria copia. Configurali uno alla volta; ne basta uno per iniziare.
+La riunione è finita.
+Sta parlando
+Sta pensando
+Lavoro in pausa
+#741
+Un momento…
+Controlla le note. Poi tutti tornano al lavoro.
+Parla pure. Di' un nome per chiedere a qualcuno in particolare.
+Oppure scrivi…
+Termina riunione
+Deciso finora
+Cosa avete deciso
+Scrivo le note…
+Ancora nulla
+Nulla
+Ancora aperto
+Torna al lavoro
+Conferma, torna al lavoro
+Scarta queste note
+Fai clic per guardare
+Avanzamento del progetto
+Ha bisogno di te
+{0} aspetta la tua risposta
+Più tardi
+Resta nella dashboard
+#761
+Dashboard
+Chiudi
+Rispondi a {0}…
+Apri la chat
+Messaggio da {0}
+{0} fatti prima
+ha bisogno di te
+Tocca a te: guarda, poi unisci
+il suo autore
+Nuovo
+Aggiungi un collega
+Configura uno degli strumenti qui sotto per iniziare.
+Ancora nessun collega. Aggiungine uno per affidargli il lavoro sui progetti.
+Mostra il progetto nell’isola
+Suono quando un progetto è finito o ha bisogno di te
+Non installato su questo Mac
+{0} legge la cartella del progetto e invia ciò che serve a {1}, tramite il tuo account.
+Scelto da Colleo
+Ascolta
+Ciao, sono {0}.
+#781
+Può usare tutto lo schermo
+Sempre
+Mai
+Chiede ogni volta
+Vuoi davvero rimuovere {0}?
+Su di te
+Come preferisci lavorare
+Le tue app e i tuoi strumenti
+Il tuo lavoro
+Progetti
+Persone
+Ricordami
+Solo dalle tue parole, salvate su questo Mac. Colleo vede i nomi e apre una parte quando un’attività lo richiede.
+Ancora nulla. Di’ qualcosa come “D’ora in poi, rispondi in tedesco” mentre dai un’attività a Colleo.
+Vuoi davvero dimenticare tutto?
+Dimentica tutto
+Hai detto: “{0}”
+Modifica
+Dimentica
+Progetto Colleo
+#801
+Walkie-talkie
+Messaggi dal tuo team
+Schermo in uso
+In pausa. Il mouse è tuo.
+{0} sta usando il tuo schermo. Muovi il mouse per mettere in pausa.
+{0} al lavoro
+in {0}
+Nessuno sta lavorando
+Le finestre in cui lavorano i tuoi agenti appaiono qui.
+Condiviso
+Colleo può lavorare e mostrare le sue note qui.
+Solo mio
+Gli agenti non cliccano, non guardano e non mostrano mai nulla qui.
+La pagina e la chat del tuo team riempiono questo schermo.
+Agenti al lavoro
+Le finestre in cui lavorano gli agenti, dal vivo e affiancate.
+L’app per iPad, per tocco e Pencil. Un iPad collegato con Sidecar la riceve automaticamente.
+Hai un solo schermo, quindi tu e Colleo lo condividete. Collegarne un altro ti permette di dare a ciascuno il proprio scopo. Tutto questo è facoltativo.
+Dai a ogni schermo uno scopo o lasciali condivisi. Colleo ricorda uno schermo quando lo ricolleghi.
+Nessuno schermo è condiviso, quindi gli agenti lavorano su {0}.
+#821
+Colleo non è riuscito a scrivere il file di configurazione. Controlla che ci sia spazio libero sul disco.
+Terminale non si è aperto. Aprilo una volta manualmente, poi riprova.
+Account Claude
+Account ChatGPT
+Account Google
+Completa nella finestra di Terminale che si è aperta. Colleo se ne accorgerà al termine.
+Funziona con il tuo {0}. Non ancora su questo Mac.
+Accedi con il tuo {0}.
+Funziona con il tuo {0}.
+Smette di attendere {0}
+Accedi
+Configura {0}
+Accedi a {0}
+Apre Terminale, dove {0} viene installato se necessario, ed effettua l’accesso
+Scegli
+Legge lo schermo
+Modelli
+Solo testo o non specificato
+Scegli un modello
+Modelli da {0}
+#841
+Cerco aggiornamenti…
+Scarica Colleo {0}…
+Scarico Colleo {0}… {1}%
+Riavvia per installare Colleo {0}…
+Installo…
+È disponibile Colleo {0} (hai la versione {1}).
+È disponibile Colleo {0} (hai la versione {1}). Vuoi scaricarlo?
+{0} da GitHub. Colleo verifica la firma prima di installare qualsiasi cosa.
+Note di rilascio
+Colleo {0} è stato scaricato e verificato. Colleo si chiuderà e si riaprirà.
+Tutto pronto. Vuoi riavviare e installare?
+Riavvia
+Tornare a Colleo {0}?
+Il brain di Colleo {0} non si è avviato due volte di fila. Tornando indietro ripristini la versione che avevi prima dell'aggiornamento.
+Torna a {0}
+Mantieni {0}
+Impossibile aggiornare Colleo
+OK
+Vedi versioni
+Esci da Colleo
+#861
+File
+Nuova finestra
+Annulla
+Ripeti
+Taglia
+Copia
+Incolla
+Seleziona tutto
+Finestra di dialogo Colleo
+{0} è già usato da un'altra app. Scegli un'altra abbreviazione.
+Modalità automatica
+Modalità permessi
+Colleo · {0} — {1}.{2} tieni premuto {3} per parlare. Fai clic destro per il menu.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} tieni premuto {2} per parlare. Fai clic destro per il menu.
+Colleo, {0}{1}
+Completa la configurazione…
+Il tuo team…
+Impostazioni…
+Barra di Colleo
+#881
+Impostazioni
+Riunione
+Cronologia
+Cosa invia Colleo
+Larghezza
+Altezza
+La porta {0} è usata da un altro programma (non è un brain di Colleo), quindi stavolta il brain di Colleo ascolta su {1}.
+Impossibile avviare il brain ({0}): {1}
+La modalità privata richiede un'app da condividere; nessuna acquisizione in corso
+Colleo non può ancora usare mouse e tastiera. Sul Mac, consentilo in Impostazioni, Permessi.
+Il Mac è bloccato. Sbloccalo prima lì.
+Il Mac non invia ancora lo schermo. Riprova tra un momento.
+Il tuo telefono
+Il Mac è bloccato.
+Interrotto sul Mac.
+Usa mouse e tastiera per questa attività. {0}
+Drive richiede Monitoraggio input
+Il brain non ha risposto in tempo, quindi non è stato inviato nulla.
+Un altro programma ha risposto come brain
+Un altro programma sta rispondendo sulla porta del brain e non ha dimostrato di essere il brain avviato da Colleo. Non è stato inviato nulla.
+#901
+Consenti Accessibilità per condividere lo schermo
+Controlla il permesso Registrazione schermo
+Scegli un'app da condividere
+Mostra la finestra dell'app condivisa
+Questa app è sul tuo schermo. Spostala su un altro.
+Acquisizione schermo non riuscita. Prova a riconnetterti.
+In ascolto
+Bloccato per sicurezza
+Non consentire
+Bloccato da un'altra app
+Disponibile quando Colleo viene eseguito come app dal suo bundle.
+Impossibile attivare l'apertura al login.
+Impossibile disattivare l'apertura al login.
+Verifica della firma del codice non riuscita per {0}
+Bloccato da {0}
+Bloccato da un'altra finestra
+l'app di destinazione
+Blocco attivo ({0}) — premi {1} per annullare
+Colleo è {0}
+Rifiuta
+#921
+Colleo chiede di {0}. Consentire entro {1} secondi?
+Colleo chiede: {0}
+Colleo, {0}
+Conferma
+Colleo chiede di {0}. {1} secondi rimasti per consentire
+Fallo ora
+Chiudi senza scegliere (Esc)
+Annulla scelta
+Decisione di Colleo: {0}
+Opzione {0}: {1}
+Elenco
+Segue il cursore
+Gli anelli seguono la tua voce
+Un leggero luccichio
+Vola, lascia una scia
+Ambra e fermo
+Impossibile trovare Cerca
+Una scossa, parole semplici
+Atterrato, verificato
+Errore
+#941
+Nota di Colleo: {0}
+Copia la risposta
+Chiudi la risposta (Esc)
+Risposta di Colleo
+Disegno
+Cancella questo disegno
+Cancella i disegni in questa finestra
+Cancella tutti i disegni
+Dai un tocco / Guida
+Dai un tocco all'area
+Riprendi area
+Metti in pausa l'area
+Prendi il controllo
+Colleo continua da qui
+Metti in pausa Colleo e usa tu questa finestra
+Restituisci a Colleo
+Prendi il controllo della finestra
+Nascondi per questa attività
+Nascondi anteprima per questa attività
+Espandi anteprima
+#961
+Comprimi anteprima
+Espandi anteprima PiP
+Comprimi anteprima PiP
+Fai clic per ridurre
+Fai clic per ingrandire
+Riduci
+Ingrandisci
+Dai un tocco a quest'area…
+Richiede attenzione
+Fai clic per aprire Colleo
+Passa alla tastiera
+Passa alla voce
+Il tuo piano ChatGPT tramite la CLI Codex. Nessuna chiave API.
+Anthropic consente di usare un piano Claude solo nelle proprie app. Aggiungi invece una chiave API Anthropic.
+Google consente di usare questo piano solo nei propri strumenti. Aggiungi invece una chiave API Gemini.
+Usa ChatGPT
+Aggiungi chiave Anthropic
+Aggiungi chiave Gemini
+Google consente di usare un piano Antigravity solo nei propri strumenti. Usarlo qui può far sospendere il tuo account Google, con tutto ciò che contiene. Una chiave API Gemini fa lo stesso lavoro senza questo rischio.
+Piano Antigravity
+#981
+Pianifica con il tuo abbonamento Antigravity tramite la CLI agy, con routing automatico intelligente tra Hydrogen, Helium, Carbon e Neon. Nessuna chiave API.
+Auto · Bilanciato (Consigliato)
+Hydrogen/Helium Low per azioni rapide, Carbon Low per il riconoscimento visivo, Neon Medium/High per ragionamento approfondito e recupero; si adatta automaticamente al calare della quota 5h/settimanale.
+Auto · Massima capacità
+Auto · Risparmio quota
+Mantiene i turni di routine e standard su Hydrogen/Helium Low per far durare di più la quota, passando a Carbon Low solo in caso di difficoltà.
+Fisso · Gemini Carbon (Low)
+Comprensione visiva avanzata con il minimo overhead di token di ragionamento in ogni turno.
+Fisso · Gemini Neon (Medium)
+Modello di ragionamento di punta in ogni turno; massima precisione, maggiore uso di quota.
+Fisso · Gemini Neon (High)
+Ragionamento approfondito di punta in ogni turno.
+Fisso · Gemini Helium (Low)
+Modello di esecuzione veloce ad alta efficienza disponibile su ogni livello Antigravity.
+Fisso · Gemini Hydrogen (Low)
+Risposta più rapida e minor costo di quota per turno.
+Fisso · Orchestrator (Neon)
+Il pianificatore Neon integrato di Antigravity abbinato a un esecutore veloce.
+Fissato sul modello Antigravity "{0}".
+Verifica della CLI Antigravity (agy)
+#1001
+CLI Antigravity (agy) non trovata. Installala, poi esegui agy login nel Terminale.
+CLI Antigravity trovata, accesso effettuato.
+CLI Antigravity trovata ma accesso non effettuato. Accedi per usare il tuo piano Antigravity.
+CLI Antigravity trovata; impossibile verificare lo stato di accesso.
+Settimanale: {0}% rimasto
+Quota attiva
+Quota Gemini ·
+L'accesso ha richiesto più di 3 minuti ed è stato interrotto. Riprova.
+Antigravity non è riuscito a completare l'accesso (uscita {0}). Riprova.
+Antigravity non ha segnalato un accesso attivo. Riprova.
+Una chiave per molti modelli: openrouter.ai/keys
+Incluso nel tuo piano Colleo, nessuna chiave API
+Eseguito su questo Mac con Ollama, nessuna chiave richiesta
+Usa la tua CLI Antigravity (agy login) con Auto Router, nessuna chiave API
+Usa la tua CLI Codex (codex login), nessuna chiave API
+Un modello preimpostato per una prima prova: nessuna chiave, nessuna rete
+porta {0}
+la porta di Brain
+Utilizzo di Brain già in esecuzione su {0}.
+Ollama su questo Mac. Nessuna chiave, nessun cloud. Installa Ollama, poi esegui ollama pull {0} una volta nel Terminale{1}. Colleo non lo scarica mai per te.
+#1021
+Rileva automaticamente
+Inglese
+Spagnolo
+Francese
+Tedesco
+Portoghese (Brasile)
+Arabo
+Hindi
+Cinese
+Giapponese
+Coreano
+Russo
+Colleo non è riuscito a trovare Brain. Nella cartella di Colleo, esegui: make app
+Il Brain integrato di Colleo è danneggiato. Scarica di nuovo Colleo e sostituisci l'app.
+La configurazione Python di Brain è incompleta. Nella cartella di Colleo, esegui: make app
+La porta {0} è occupata da un altro programma. Chiudilo o cambia l'URL di Brain nelle Impostazioni.
+La cartella ~/.colleo è condivisa con altri utenti. Esegui: chmod 700 ~/.colleo
+Brain richiede Python 3.11 o successivo. Esegui: make app
+Brain si è fermato: {0}
+Brain non si è avviato. Vedi ~/Library/Logs/Colleo/brain.log
+#1041
+Piano ChatGPT
+Pianifica con il tuo piano ChatGPT tramite la CLI Codex con cui hai effettuato l'accesso. Nessuna chiave API; Colleo esegue solo la CLI e non legge mai il tuo accesso Codex.
+Verifica della CLI Codex
+CLI Codex non trovata. Installala, poi esegui codex login nel Terminale.
+CLI Codex trovata, accesso effettuato con ChatGPT.
+Codex ha effettuato l'accesso con una chiave API, non con un piano ChatGPT. Accedi con ChatGPT per usare il piano.
+CLI Codex trovata ma accesso non effettuato. Accedi con ChatGPT per usare il piano.
+CLI Codex trovata; impossibile verificare se l'accesso è stato effettuato.
+Codex ha ancora effettuato l'accesso con una chiave API. Scegli "Sign in with ChatGPT" nella pagina.
+Codex non è riuscito a completare l'accesso (uscita {0}). Riprova.
+Codex non ha segnalato un accesso ChatGPT. Riprova.
+Solo per utenti esperti. Colleo interroga direttamente il tuo piano Claude per ogni passaggio, il che è circa un terzo più veloce. Anthropic non lo consente chiaramente e potrebbe limitare o chiudere il tuo account. Lo usi a tuo rischio. Disattivato: la connessione STABILE.
+Solo per utenti esperti. Colleo interroga direttamente il tuo piano Google per ogni passaggio. I termini di Google non lo consentono e possono sospendere il tuo account Google. È appena più veloce di STABILE. Lo usi a tuo rischio. Disattivato: la connessione STABILE.
+Chiave API, a pagamento
+Incluso nel tuo piano
+STABILE
+Colleo AI
+Altro disponibile il {0}.
+Altro disponibile con il prossimo pagamento.
+L'IA di questa settimana è esaurita. {0}
+#1061
+Rimane il {0}% dell'IA di questa settimana. {1}
+{0} è la tua abbreviazione per parlare, quindi non può aprire anche il riquadro comandi. {1}
+{0} è la tua abbreviazione per fermare, quindi non può aprire anche il riquadro comandi. {1}
+{0} cambia la sorgente di input della tastiera su questo Mac. {1}
+{0} è già usato da un'altra app. {1}
+Non connesso, utilizzo delle impostazioni di sistema
+Ha richiesto troppo tempo, quindi mi sono fermato
+Bloccato sullo stesso passaggio, quindi mi sono fermato
+Passaggi esauriti prima di finire
+Fatto, ma non ho potuto confermarlo
+Quel comando non è stato eseguito
+Un altro agente sta agendo
+Impossibile creare il blocco di azione
+Registrazione schermo interrotta
+Non ha funzionato
+Attendi un minuto o scegli un altro modello.
+Riprova o scegli un modello più veloce.
+Controlla la connessione o il proxy, poi riprova.
+Il modello ha rifiutato la chiave
+Il modello è occupato o ha esaurito la quota
+#1081
+Il modello ha impiegato troppo tempo
+Impossibile raggiungere il modello
+Inserisci di nuovo la chiave
+Attendi un minuto
+Riprova tra un minuto
+Controlla la connessione
+Connessione a Brain persa. Riconnessione
+Colleo ha perso la connessione a Brain
+Di nuovo online
+Colleo è di nuovo connesso a Brain. Un'attività in corso quando la connessione è caduta è stata interrotta; chiedi di nuovo per eseguirla.
+Impossibile raggiungere Brain
+Colleo non è riuscito a raggiungere Brain dopo {0} tentativi
+{0} selezionato: Live disattivato
+La voce resta su questo Mac: Live disattivato
+Brain mantiene la voce in locale: Live disattivato
+Esclusione protezione sistema e app
+Accessibilità
+Su questa versione di macOS, Accessibilità per app come Colleo si chiama {0}. Puoi scegliere solo le app che Colleo può controllare (Chiedi prima o In qualsiasi momento) invece di Ignora protezioni di sistema.
+Colleo e OpenRouter
+{0} (modello {1})
+#1101
+un servizio di trascrizione vocale sconosciuto
+il server {0} su {1}
+Colleo legge il tuo schermo, la tua voce e il testo dell'app che stai usando solo su questo Mac, mentre è in esecuzione.
+Colleo invia il tuo schermo e il testo dell'app che stai usando a {0}, mentre è in esecuzione. La tua voce resta su questo Mac.
+Colleo invia il tuo schermo, la tua voce e il testo dell'app che stai usando a {0}, mentre è in esecuzione.
+Se la tua impostazione vocale non riesce a trasformare un premi-per-parlare in testo, lo fa il riconoscimento vocale di Apple su questo Mac. Non viene inviato nulla per questo.
+Le note per un'app restano su questo Mac: il modello che hai scelto gira qui.
+Le note per un'app vanno a {0} con le richieste mentre quell'app è quella in cui lavora Colleo o quella in primo piano.
+La memoria è attiva: le tue richieste includono anche un breve elenco delle attività recenti e delle preferenze dichiarate, conservate solo su questo Mac in ~/.colleo.
+La memoria è attiva: le tue attività recenti e le preferenze dichiarate restano su questo Mac in ~/.colleo.
+Novità dall'ultima volta che hai accettato: {0}.
+La modalità privata invia solo le finestre di un'app che scegli tu.
+Privata: nessuna app scelta
+Resta su questo Mac
+Condiviso con {0} quando chiedi
+Il tuo schermo, la voce e il testo dell'app restano su questo Mac
+Invio dello schermo e del testo dell'app a {0}{1}
+Condiviso con {0} quando chiedi: il tuo schermo e il testo dell'app{1}
+Invio dello schermo, della voce e del testo dell'app a {0}
+Condiviso con {0} quando chiedi: il tuo schermo, la voce e il testo dell'app
+#1121
+Modalità privata: scegli un'app da condividere nelle Impostazioni
+Privata: solo {0}, e resta su questo Mac
+Privata: invio solo di {0} a {1}{2}
+Privata: solo {0}, condiviso con {1} quando chiedi{2}
+Consenti Registrazione schermo per Colleo
+Già attivo per Colleo in Impostazioni di Sistema? macOS può conservare la voce di una copia precedente dopo un aggiornamento o una nuova compilazione. In {0}, seleziona Colleo, rimuovilo con -, aggiungi questa copia con +, poi esci e riapri Colleo.
+Consenti Accessibilità per Colleo
+Consenti Colleo in Esclusione protezione
+Consenti il microfono per Colleo
+Il microfono è bloccato qui
+Colleo non può sentirti: il microfono è limitato su questo Mac (da un profilo o da Tempo di utilizzo). Scrivi invece la tua richiesta.
+Chiave verificata e salvata nel Portachiavi.
+Chiave accettata e salvata, ma il fornitore indica che ha superato il limite o esaurito il credito.
+Il fornitore ha rifiutato questa chiave. Controllala e incollala di nuovo.
+Impossibile verificare la chiave (nessuna connessione?). Salvala comunque o riprova.
+Salvata nel Portachiavi, non verificata: il tuo URL di base personalizzato non ha potuto confermare la chiave.
+Questo Mac
+Preferenze indicate:
+Attività recenti (dalla più recente):
+Questo è il modello Demo. È una demo guidata: mostra un piano e dove agirebbe, ma non fa mai clic né scrive. Scegli un modello reale per lavorare.
+#1141
+Il tuo account non ha AI inclusa al momento.
+{0} richiede una chiave prima di poter funzionare.
+Usa Colleo AI
+Scegli un modello reale
+{0}% delle attività
+tutti i controlli di sicurezza superati
+{0}% dei controlli di sicurezza superati
+{0}: {1} misurato nel benchmark del pianificatore tramite un altro fornitore ({2}).{3}
+{0}: non ancora misurato nel benchmark del pianificatore, quindi viene usato il valore predefinito.
+{0}: non ancora misurato.
+Migliore in assoluto
+Miglior rapporto qualità-prezzo
+Migliore locale
+Agente
+Cosa viene inviato
+Permessi
+Team
+Pratica
+Pratica, facoltativo
+Passaggio {0} di {1}
+#1161
+Esc premuto due volte
+Sensibile
+Standard
+Assistivo
+Il minimo movimento del puntatore ferma l'attività.
+Un breve movimento del puntatore ferma l'attività.
+Per gamepad, puntatori cefalici e altri dispositivi assistivi: la deriva viene ignorata, un movimento intenzionale ferma comunque l'attività.
+Opzione
+Maiuscole
+Comando
+Spazio
+Invio
+Tab
+Elimina
+Esc
+Canc
+Inizio
+Fine
+Pagina su
+Pagina giù
+#1181
+Tasto {0}
+Metodo di input non da tastiera
+{0} cambia anche la sorgente di input della tastiera su questo Mac. Scegli un'altra abbreviazione, ad esempio {1}.
+Ricerca Finder
+Emoji e simboli
+il selettore app
+il cambio finestra
+Esci
+Chiudi sessione
+Blocca schermo
+Uscita forzata
+Chiudi finestra
+Nascondi
+Nascondi altre
+Contrai
+Impostazioni in ogni app
+A tutto schermo
+Stampa
+Cerca
+Nuovo pannello
+#1201
+Istantanea
+Aiuto
+Exposé app
+il cambio di Spazi
+Seleziona la sorgente di input precedente (solo con più di una sorgente di input)
+Seleziona la sorgente di input successiva (solo con più di una sorgente di input)
+Esc è riservato per fermare: Esc due volte ferma sempre tutto.
+Parla e ferma richiedono abbreviazioni diverse.
+Aggiungi ⌃, ⌥ o ⌘ così la digitazione normale non lo attiva mai.
+{0} è usato da macOS per {1}.
+{0} è già un'abbreviazione di Colleo. Ognuna deve avere i propri tasti.
+Il download si è interrotto. Riprova.
+Tu
+Colleo non è riuscito a leggere la risposta del controllo aggiornamenti. Riprova più tardi.
+Colleo è aggiornato.
+Questa build non può verificare gli aggiornamenti.
+Non c'è alcuna build per questo Mac.
+L'aggiornamento non sarebbe più recente di {0}, quindi è stato rifiutato.
+Ferma prima l'attività corrente. Colleo si riavvia per installare l'aggiornamento.
+Il controllo degli aggiornamenti non è terminato. Riprova più tardi.
+#1221
+Il download non è terminato. Riprova più tardi.
+Questa build non è notarizzata. Colleo ha verificato invece il manifest firmato dell'aggiornamento e lo SHA-256 del download. Dopo il riavvio, macOS ti chiederà di consentire di nuovo Registrazione schermo, Accessibilità e Microfono.
+La firma del tuo Colleo installato non è valida; reinstallalo dalla pagina delle release.
+La firma del codice dell'app scaricata è danneggiata, quindi non è stata installata.
+L'app scaricata è firmata da uno sviluppatore diverso ({0}), quindi non è stata installata.
+Il manifest firmato indica un altro sviluppatore ({0}), quindi l'aggiornamento non è stato installato.
+Impossibile aprire l'immagine disco scaricata (hdiutil {0}).
+L'immagine disco non contiene Colleo.app, quindi non è stato installato nulla.
+Colleo.app nell'immagine disco è un collegamento o un file, non un'app, quindi non è stato installato nulla.
+Impossibile copiare la nuova versione accanto a Colleo: {0}
+L'app scaricata non è Colleo ({0}), quindi non è stata installata.
+L'app scaricata è la versione {0}, non {1}, quindi non è stata installata.
+L'aggiornamento tornerebbe a una versione precedente, quindi non è stato installato.
+Impossibile sostituire Colleo ({0}). Non è stato modificato nulla.
+La versione precedente non è più su questo Mac.
+Impossibile tornare indietro ({0}). Non è stato modificato nulla.
+{0} richiede una chiave. Incollala in Impostazioni > Modelli.
+Inserisci un indirizzo ws:// o wss:// valido in Impostazioni > Brain.
+La prima occhiata richiede che Colleo avvii il proprio brain su questo Mac (Impostazioni > Brain).
+La ripresa del mouse richiede Monitoraggio input, così toccare il mouse può mettere in pausa Colleo. Attivalo in Impostazioni di Sistema > Privacy e sicurezza, poi riprova.
+#1241
+Lingua
+Riavvia Colleo
+Come questo Mac
+Non ora? Continua e attivali più tardi in Impostazioni > Privacy. Se macOS chiede di uscire e riaprire, la configurazione torna qui.
+Apre Privacy e sicurezza > {0}. Attiva Colleo lì.
+Attiva Colleo in Privacy e sicurezza > Microfono.
+La modalità automatica è attiva: lavora senza chiedere. Per approvare prima invii, eliminazioni e pagamenti, scegli Permesso in Impostazioni > Sicurezza.
+Tieni premuto {0} per parlare, in qualsiasi app. Cambialo in Impostazioni > Abbreviazioni.
+Il riconoscimento vocale sul dispositivo richiede Python 3.12 o 3.13 in questo brain. Puoi comunque usare il cloud o configurarlo più tardi in Impostazioni > Voce.
+Apple Speech è pronto all'uso. Non viene scaricato nulla finché non scegli un altro modello. Puoi continuare senza uno e sceglierlo più tardi in Impostazioni > Voce.
+Colleo ha bisogno dell'accesso ad Accessibilità per nascondere i campi password, quindi non viene inviato alcuno schermo finché non è consentito in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità.
+Approva Colleo in Impostazioni di Sistema > Generali > Elementi login.
+Uso del riconoscimento vocale sul dispositivo di Apple finché la tua impostazione vocale non funziona (Impostazioni > Voce).
+Un brain di Colleo non avviato da questa app sta usando {0}, quindi Colleo non si è connesso. Esci da quel brain oppure, per usare un brain avviato da te, disattiva Avvia il brain automaticamente in Impostazioni > Brain.
+La porta {0} e la successiva {1} sono usate da altri programmi (non da un brain di Colleo), quindi il brain di Colleo non si è avviato. Esci da uno di essi (per vedere quale: lsof -nP -iTCP:{2} -sTCP:LISTEN) o imposta un'altra porta in Impostazioni > Brain.
+Il brain avviato da Colleo non è in esecuzione, quindi Colleo non si è connesso. Riprova oppure, per usare un brain avviato da te, disattiva Avvia il brain automaticamente in Impostazioni > Brain.
+Scegline un'altra in Impostazioni > Abbreviazioni > Apri il riquadro comandi.
+Inserisci di nuovo la chiave in Impostazioni > Modelli.
+Per usare Live, in Impostazioni > Voce scegli Cloud per Riconoscimento vocale e disattiva La voce resta su questo Mac.
+Per usare Live, scegli Cloud invece di {0} in Impostazioni > Voce > Riconoscimento vocale.
+#1261
+Per usare Live, disattiva La voce resta su questo Mac in Impostazioni > Voce.
+Per usare Live, avvia il brain con un --stt cloud o imposta stt in ~/.config/colleo/config.toml. Se hai appena cambiato Impostazioni > Voce, riprova tra un momento.
+Impostazioni di Sistema > Privacy e sicurezza
+Colleo non può vedere lo schermo: Registrazione schermo è disattivata per Colleo. Apri {0} > Registrazione schermo e audio di sistema, attiva Colleo (non il terminale), poi esci e riapri Colleo. Se è già attivo, rimuovi Colleo con - e aggiungi questa copia con +.
+Colleo non può leggere o usare altre app: {0} è disattivato per Colleo, quindi non viene inviato alcuno schermo e non viene cliccato o scritto nulla. Apri {1} > {2}, attiva Colleo (non il terminale). Se è già attivo, disattivalo e riattivalo, oppure rimuovi Colleo con - e aggiungi questa copia con +.
+Colleo non può sentirti: il microfono è disattivato per Colleo. Apri {0} > Microfono e attiva Colleo, oppure scrivi la tua richiesta.
+Preciso e veloce, 25 lingue europee.
+Il più veloce, ma perde più parole. Inglese, francese, tedesco o spagnolo. Usa la lingua del tuo Mac per impostazione predefinita.
+Il più piccolo, 99 lingue. Circa 2 s a frase su un Mac Intel; debole sulle parole singole.
+Preciso, 99 lingue. Lento senza un Mac recente: circa 10 s a frase su Intel. Usa fino a 4 GB di memoria.
+Apple Speech
+Integrato
+Parte di macOS, leggero su qualsiasi Mac. La tua lingua e l'inglese, nessuna chiave.
+Impossibile installare il modello vocale.
+Impossibile rimuovere il modello vocale.
+La tua abbreviazione per parlare ora è {0}. macOS usa {1} per cambiare la sorgente di input della tastiera su questo Mac. Cambiala in Impostazioni > Abbreviazioni.
+Calmo
+Vivace
+Appariscente
+Oppure torna indietro e scegli il modello Demo.
+#1281
+in {0} ms
+Attivalo qui o più tardi in Impostazioni > Privacy.
+macOS te lo chiede una sola volta
+4 $ al mese. Accedi con Google, scansiona un codice, fatto. Tutto è sigillato su questo Mac, così il server non può leggerlo.
+1. Scansiona questo con il tuo telefono o iPad
+2. Se te lo chiede, inserisci questo codice
+2. Inserisci questo codice
+Permessi di macOS
+lo sta leggendo…
+lo stanno leggendo…
+Nel frattempo, scegli il tuo piano ChatGPT o la tua chiave nelle Impostazioni.
+macOS sta eseguendo Colleo da una copia temporanea. Sposta Colleo in Applicazioni, aprilo da lì e poi ricontrolla.
+Premi {0} per scrivere,
+La tua chiave {0} è salvata in Colleo, ma questo brain è stato avviato fuori dall'app e usa il proprio ambiente ({1}).
+Live trasmette la tua voce al suo modello.
+Hai effettuato l'accesso a ChatGPT in Codex CLI, quindi Colleo può usare quel piano senza chiave API.
+È incluso nel tuo piano Colleo.
+La tua chiave {0} è già salvata.
+Scegli un altro modello in Impostazioni > Modelli.
+Incollala in Impostazioni > Modelli o scegli un altro modello.
+#1301
+Non ha superato un controllo di sicurezza, quindi non è mai predefinito.
+Anche Invio fa questo.
+Progetti in corso: {0}
+In attesa di te: {0}
+Pronti da guardare: {0}
+{0} aspetta la tua risposta in {1}
+{0} lo sta leggendo…
+{0} lo stanno leggendo…
+Aspetta la tua risposta
+Riceve notifiche
+Il tuo Mac
+Nessuna connessione. Riprova tra un momento.
+Il tuo Mac non ha risposto.
+Il tuo Mac è offline. Lo riceverà quando tornerà online.
+Impossibile inviare il file.
+Connessione persa.
+Il Mac l'ha terminato.
+In attesa del tuo Mac
+Apri Colleo sul tuo Mac. Quello che sta facendo appare qui.
+{0} nuovi
+#1321
+Canali
+Il tuo Mac è offline. Vedi com'era la situazione.
+Nessuna connessione. Nuovo tentativo…
+Scopri quando il tuo team ha bisogno di te
+Domande e risultati ti raggiungono anche quando Colleo è chiuso.
+Attiva le notifiche
+Immagini, link e note
+Chiedi qualsiasi cosa, come nella barra di ricerca
+La tua risposta
+Il tuo Mac è offline
+Vedi lo schermo
+Cosa dovrebbe fare il tuo Mac?
+Scrivilo come faresti nella barra di ricerca.
+Chiedi al tuo Mac
+Disegna
+Il tuo Mac prepara un piano. Ti viene chiesto prima che qualcuno inizi.
+Immagini, link e note da te e dai tuoi colleghi.
+Scrivi una nota o incolla un link
+Guarda {0}
+Dillo a {0}
+#1341
+Saluta
+I tuoi colleghi scrivono qui mentre lavorano.
+Messaggio, @ per qualcuno
+Apri il PDF
+Togli {0} dalla bacheca
+Togliere dalla bacheca?
+Togli
+Il piano
+Non farlo
+Nessun piano
+Scrivi qui sotto cosa fare.
+{0} file modificati. La tua cartella resta invariata finché non unisci.
+Unire il lavoro finito nella tua cartella?
+Unisci
+Segna come risolto
+Fermare il progetto? I passaggi completati restano.
+Tieni premuto per parlare
+Disegno, foto o nota
+Invio…
+La bacheca mostra immagini, video e file PDF.
+#1361
+Foto dal telefono
+È sulla bacheca e nella chat.
+Mostra al team
+Disegno rapido
+Con il dito o la Pencil
+Nota rapida
+Un post-it sulla bacheca
+Una nota per la bacheca
+Scrivila
+Appendi
+Foto o file
+Immagine, video o PDF
+Pronto per te
+Cambia {0}
+Il tuo Mac è offline. Riprova quando torna online.
+Sito web, tesi, viaggio…
+Chi ci lavora
+Scegli almeno un collega.
+Rimuovere {0}? La tua cartella resta com'è.
+Rimuovi progetto
+#1381
+Prima attività
+Cosa devono fare? Puoi dirlo anche dopo.
+Dove vanno i file
+Una nuova cartella
+Come {0}
+Crea
+Dai un nome al progetto.
+Una parola, ad esempio Mia
+Design, ricerca, test…
+Usa tutto lo schermo
+Chiede prima a te
+Senza chiedere
+Nuovo collega
+Dai un nome al collega.
+Rimuovere {0} dal tuo team?
+Rimuovi collega
+Le impostazioni del tuo Mac appaiono qui quando Colleo è aperto lì.
+Questo dispositivo
+Notifiche
+Tutto ciò che è importante
+#1401
+Solo quando serve
+Animazioni
+Riduci movimento è attivo, quindi vengono mostrate solo dissolvenze
+Consentire a Colleo di usare il mouse reale, disattivare le sue domande, i tasti e i permessi di macOS sono solo sul tuo Mac.
+Piccole e veloci
+Un po' di rimbalzo
+Salti, allungamenti e più rimbalzo
+Domande, risultati e progressi
+Solo quando servo
+Domande e permessi
+Lo vedi quando apri Colleo
+Su iPhone e iPad, aggiungi Colleo alla schermata Home e aprilo da lì. Così le notifiche funzionano.
+Questo è “{0}” sul tuo Mac. Puoi rimuoverlo lì in Impostazioni, Telefono e iPad.
+Le notifiche sono bloccate per Colleo nelle impostazioni del telefono.
+Ricevi avvisi per tutto ciò che è importante.
+Colleo ti avvisa quando servi.
+Impossibile attivare le notifiche. {0}
+Scrivi una risposta
+Lo schermo del tuo Mac
+Finestra di {0}
+#1421
+Carico l'immagine…
+In pausa, connessione lenta. Tocca per guardare.
+Guarda
+Disegnaci sopra
+Non c'è ancora nessuna immagine.
+Sinistra
+Destra
+Su
+Giù
+Lo schermo del tuo Mac, sotto il tuo controllo
+Bloc maiusc
+Puntatore
+Tocco
+Trackpad
+Tastiera
+Tasti del telefono
+Tasti del computer
+Digitazione
+Campo
+Chiudi tastiera
+#1441
+Scrivi sul tuo Mac
+Ciò che scrivi va subito sul tuo Mac
+Scrivi prima, poi invia al tuo Mac
+Crea prima un progetto, così il team può vederlo.
+Non puoi disegnare su questa immagine.
+Area di disegno
+Nero
+Rosso
+Blu
+Verde
+Di' qualcosa, @ per qualcuno
+Due parole a riguardo
+Note su {0}
+Schizzo
+Disegna sull'immagine
+Ascolto… rilascia per inviare
+Consenti il microfono per Colleo nelle impostazioni del telefono.
+Tieni premuto il pulsante mentre parli.
+Inviato
+Impossibile leggere la registrazione. Riprova.
+#1461
+Metti Colleo sulla schermata Home
+Aggiungi alla schermata Home
+Solo lì può inviarti notifiche.
+Usalo invece nel browser
+Telefono Android
+Codice dal tuo Mac
+Nessuna connessione. Riprova.
+Connetti al tuo Mac
+Sul tuo Mac, apri Colleo, poi Impostazioni, Telefono e iPad. Inserisci il codice che vedi lì.
+Il file è vuoto.
+Il file supera i {0} MB.
+Questo file non c'è più.
+Questo indirizzo è per connessioni live.
+Cloudflare Access non protegge ancora questo indirizzo, oppure non hai effettuato l'accesso. Colleo resta chiuso finché non lo fai.
+Questo file non esiste.
+Qui non c'è niente.
+Non proviene da questa app.
+Questo telefono non è abbinato.
+Non ha funzionato. Riprova.
+Questo codice non è più valido. Generane uno nuovo sul tuo Mac.
+#1481
+Troppi tentativi. Genera un nuovo codice sul tuo Mac.
+Non è il codice giusto. Controllalo sul tuo Mac.
+Telefono
+Il Mac non può farlo.
+C'è già troppo in attesa per il tuo Mac.
+Questo server non è connesso al tuo Mac. Non usarlo e aggiorna Colleo sul tuo Mac.
+Impossibile aprire un messaggio.
+Il tempo di schermo live di questo mese è esaurito. Riparte il mese prossimo.
+Questa parte non esiste.
+Il limite di questo mese è stato raggiunto.
+Il piano server di questo account è scaduto.
+Accedi prima.
+Questo account non ha un piano server.
+Al momento non c'è nessun codice sul tuo Mac. Generane uno lì.
+Troppi tentativi. Attendi un minuto.
+Il tuo piano è scaduto. Rinnovalo per continuare.
+Non funziona così.
+Questo Mac non ha effettuato l'accesso.
+I tuoi dati di Colleo verranno eliminati a breve
+Questo account ha {0} dispositivi. Rimuovine uno sul tuo Mac prima.
+#1501
+Un altro dispositivo si sta connettendo. Riprova tra poco.
+Il tuo Mac non ha risposto. Controlla che sia acceso e online.
+I 5 GB per i file sono pieni. Rimuovi qualcosa da una bacheca.
+Il tuo account ha un nuovo Mac
+Il limite di questo mese è stato raggiunto. Riparte il mese prossimo.
+Il nuovo indirizzo non risponde ancora. Attendi un minuto e premi Riprova.
+Cloudflare ha risposto: {0}
+Questo token non raggiunge nessun account. Sotto Account Resources scegli il tuo account, poi incolla il nuovo token.
+In quale account Cloudflare deve essere?
+Con quale indirizzo email vuoi accedere sul telefono?
+Cloudflare non accetta questo token. Creane uno nuovo e incollalo tutto.
+Il token non può usare “{0}”. Nella pagina dei token di Cloudflare, aggiungi “{1}” con Edit, poi incolla il nuovo token.
+Questo token è per un account Cloudflare diverso da quello del server del telefono. Usa l'account con cui l'hai configurato.
+Impossibile raggiungere Cloudflare ({0}). Controlla la connessione internet e riprova.
+Apri Zero Trust in Cloudflare una volta e scegli il piano gratuito. Poi premi Riprova.
+Attiva l'archiviazione R2 in Cloudflare una volta. Ha una quota gratuita, ma Cloudflare chiede un metodo di pagamento. Poi premi Riprova.
+L'accesso non ha protetto l'indirizzo, quindi è stato chiuso di nuovo. Premi Riprova.
+connettiti prima a internet, così i telefoni e i loro dati possono essere rimossi
+Sei già su questo Mac.
+La visualizzazione dello schermo è disattivata. Sul tuo Mac, attivala in Impostazioni, Telefono e iPad.
+#1521
+Il controllo del tuo Mac è disattivato. Sul tuo Mac, attivalo in Impostazioni, Telefono e iPad.
+Un altro dispositivo controlla il tuo Mac ora.
+Il tuo Mac non l'ha consentito.
+Quel file non proviene dal tuo telefono.
+Quel progetto non c'è più.
+Scegli prima un progetto.
+Questo si può cambiare solo sul tuo Mac.
+Non è una delle scelte.
+Il tuo Mac sta lavorando. Cambialo quando ha finito, o fermalo prima.
+Non si è sentito nulla. Tieni premuto il pulsante mentre parli.
+Hai già risposto.
+Scegli una delle risposte.
+{0} non sta usando un'app ora.
+Al momento non c'è nessuna immagine live.
+Il file non è arrivato. Invialo di nuovo.
+Il tuo Mac chiede
+Vuole usare mouse e tastiera. Rispondi sul tuo Mac. {0}
+Il tuo Mac ha finito
+Non ha funzionato sul tuo Mac.
+Il tuo Mac non è riuscito a trasformarlo in testo. Scrivilo, o configura la voce nelle impostazioni di Colleo.
+#1541
+Scrivi prima una risposta.
+Il disegno non è arrivato. Invialo di nuovo.
+Il file è troppo grande.
+Il file non è arrivato intero. Invialo di nuovo.
+{0} chiede
+Quel collega non c'è più.
+Consentire a un collega di usare tutto lo schermo senza chiedere è possibile solo sul tuo Mac.
+Il piano è cambiato. Guardalo di nuovo.
+Di' cosa deve fare il tuo Mac.
+{0} non è installato su questo Mac
+l'app ha smesso di inviare lo schermo: {0}
+la modalità live è disattivata mentre la voce resta su questo Mac
+{0}: La modalità live invierebbe la tua voce in streaming al suo modello
+Nessuna voce rilevata
+Non è stato fatto nulla: l'app ha smesso di inviare lo schermo ({0}).
+Nessun fotogramma ancora: Colleo ha bisogno di Registrazione schermo per agire.
+Trascrizione in corso, riprova
+Nessun audio: tieni premuti i tasti per parlare
+“{0}” non è stato eseguito: {1}
+scegli almeno un collega per questo progetto
+#1561
+ferma prima il progetto, o unisci il suo lavoro
+l'app non è connessa
+non c'è ancora nessun progetto di cui parlare
+una riunione richiede un progetto in corso
+quel progetto non c'è più
+di' cosa deve fare il tuo team
+questo collega ha ancora del lavoro in {0}
+Il riconoscimento vocale di Apple richiede l'app Colleo.
+Il riconoscimento vocale di Apple non ha risposto
+Sto ancora completando l'ultimo passaggio. Ripeti.
+Non sono riuscito a sentire: {0}
+una modifica al piano richiede dei passaggi
+di' cosa cambiare
+il passaggio è scaduto
+Il modello non è riuscito a scrivere un piano. Riprova o scegli un altro modello.
+la bacheca mostra immagini (png, jpg, gif, webp, heic), video (mp4, mov) e file PDF
+la cartella {0} non esiste
+{0} non è ancora un progetto git, quindi i colleghi non possono lavorare su una sua copia
+git non è riuscito a unire: {0}
+il lavoro unito è in conflitto con questa copia
+#1581
+le stesse righe sono state modificate su entrambi i lati:
+{0} ha smesso di rispondere
+{0} ha inviato più dati di quanti Colleo possa leggere
+il team sta ancora lavorando a questo progetto
+nessuno è assegnato a “{0}”
+un progetto richiede almeno un collega
+{0} ha ancora del lavoro in questo progetto
+non c'è nulla di completato da unire
+l'utente ha messo in pausa il lavoro
+un team ha al massimo {0} colleghi
+un nome è una sola parola, come Mia
+esiste già un collega chiamato {0}
+Colleo non è aperto sul tuo Mac.
+Tocca Condividi in Safari.
+Scegli “Aggiungi alla schermata Home”.
+Apri Colleo lì e inserisci il codice dal tuo Mac.
+Come questo dispositivo
+Gli account non sono ancora disponibili. L’app è gratuita e non ne richiede uno.
+Questo accesso è stato avviato altrove o ha richiesto troppo tempo.
+Google non ha confermato l’accesso.
+#1601
+La risposta di Google non corrisponde a questo accesso.
+Questo account Google non ha un indirizzo email confermato.
+Proteggi il tuo account
+Le 6 cifre dell’app
+Colleo richiede un secondo passaggio, perché questo account dà accesso al tuo computer. Scansiona il codice con Google Authenticator o un’altra app di autenticazione.
+Non riesco a scansionarlo
+Inserisci questa chiave nell’app:
+Inserisci il codice
+Codice
+Apri l’app di autenticazione e inserisci le 6 cifre per Colleo. Se non hai più l’app, usa uno dei codici di recupero.
+Troppi codici errati. Attendi 15 minuti e riprova.
+Il codice non è corretto. Verifica che l’orologio del telefono sia giusto e usa il codice più recente.
+Conserva questi codici
+Ognuno ti permette di accedere una volta se perdi l’app di autenticazione. Trascrivili o salvali in un gestore di password. Non li vedrai più.
+Li ho salvati
+Il nostro server
+Il tuo telefono e iPad, collegati e protetti. 200 ore di schermo live al mese, 5 GB per i file.
+Scegli il server
+AI inclusa
+GLM 5.3 Flash integrato in Colleo. Fino a 15 $ di utilizzo AI, almeno 7,50 $, calcolati al prezzo ufficiale del modello.
+#1621
+Scegli l’AI
+Entrambi
+Il server e l’AI in un unico pagamento.
+Scegli entrambi
+Esci da questo dispositivo
+Scrivi DELETE
+Elimina il mio account
+Esci
+Questo termina subito il tuo piano ed elimina l’account e tutto ciò che è salvato sul nostro server. Il tuo Mac e i tuoi progetti non vengono toccati.
+Il pagamento è in corso
+Scegli un piano
+Polar non l’ha ancora confermato. Di solito richiede pochi secondi.
+Il pagamento si aprirà a breve.
+Il tuo account è stato salvato.
+Accesso effettuato come {0}. Il tuo account sarà pronto dopo il pagamento di un piano. Puoi annullare in qualsiasi momento.
+Ciao {0}
+Server, pagato fino al {0}
+Il piano server è terminato. Puoi leggere i tuoi dati fino al {0}.
+Modifica, annulla o vedi le ricevute
+Accesso effettuato come {0}.
+#1641
+Il tuo piano
+Collega
+Sul Mac, apri Colleo, poi Impostazioni, Telefono e iPad, e scegli Usa il server di Colleo.
+Sul telefono, scansiona il codice mostrato dal Mac oppure apri
+Inizia sul Mac
+In Colleo, apri Impostazioni, Telefono e iPad, e scegli Usa il server di Colleo.
+Collegare questo Mac?
+Sì, collegalo
+Il Mac mostra un numero. È questo?
+Continua solo se hai appena premuto il pulsante in Colleo sul tuo Mac. Un Mac attualmente collegato a questo account verrà scollegato.
+Il tuo Mac è collegato
+Torna su Colleo sul Mac. Lì trovi il codice per il telefono.
+Non proviene da questo sito
+Torna indietro e riprova.
+Accedi a Colleo
+Ti serve un account solo per il nostro server o per l’AI inclusa. È la prima volta? Lo stesso pulsante crea il tuo account.
+Continua con Google
+Non è stato eliminato nulla
+Scrivi DELETE in maiuscolo per eliminare l’account.
+Il tuo account è stato eliminato
+#1661
+Il piano è terminato e i dati salvati sono stati rimossi. L’app sul Mac continua a funzionare.
+Pagamento non raggiungibile
+Non è cambiato nulla. Riprova tra qualche minuto.
+Non c’è niente qui
+Vai al tuo account
+Privacy
+Termini
+Codice per l’app di autenticazione
+{0}% completato
+Espanso
+Compresso

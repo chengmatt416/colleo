@@ -253,7 +253,7 @@ extension OnboardingView {
             }
             .buttonStyle(OBTextButton())
             .obControl("Configure manually", hint: "An API key, kept in the Keychain, or a model running on this Mac",
-                       value: showManual ? "Open" : "Closed")
+                       value: showManual ? "Expanded" : "Collapsed")
             if showManual {
                 VStack(alignment: .leading, spacing: 10) {
                     serviceRow

@@ -1,4 +1,5 @@
 import ColleoClient
+import ColleoCore
 import SwiftUI
 
 /// History: tasks by day, each action with its six clocks
@@ -65,7 +66,7 @@ struct HistoryView: View {
             StepGlyph(status: t.state == "active" ? .active : t.landed ? .done : .failed)
             VStack(alignment: .leading, spacing: 1) {
                 Text(t.title).font(T.body).lineLimit(1)
-                Text(t.started.formatted(date: .omitted, time: .shortened)).font(T.caption).foregroundStyle(P.ink3)
+                Text(t.started.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: Words.shared.locale))).font(T.caption).foregroundStyle(P.ink3)
             }
             Spacer()
             Text(formatDuration(t.duration)).font(T.mono.monospacedDigit()).foregroundStyle(P.ink3)
@@ -116,8 +117,8 @@ struct HistoryView: View {
     func meta(_ t: TaskRecord, waited: Double) -> String {
         let cal = Calendar.current
         let day = cal.isDateInToday(t.started) ? "Today" : cal.isDateInYesterday(t.started) ? "Yesterday"
-            : t.started.formatted(.dateTime.day().month(.abbreviated))
-        var s = "\(day) \(t.started.formatted(date: .omitted, time: .shortened)) · \(t.mode.capitalized) · \(t.steps.count) actions · \(String(format: "%.1f s", t.duration))"
+            : t.started.formatted(.dateTime.locale(Words.shared.locale).day().month(.abbreviated))
+        var s = "\(day) \(t.started.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: Words.shared.locale))) · \(t.mode.capitalized) · \(t.steps.count) actions · \(String(format: "%.1f s", t.duration))"
         if waited > 0 { s += String(format: ", %.1f s of it waiting for you", waited / 1000) }
         return s
     }
@@ -148,7 +149,7 @@ struct HistoryView: View {
             Text("\(n)").font(T.mono).foregroundStyle(P.ink3).frame(width: 16, alignment: .leading)
             VStack(alignment: .leading, spacing: 2) {
                 Text(s.line).font(T.mono).foregroundStyle(P.ink).lineLimit(1)
-                Text(s.text).font(T.caption).foregroundStyle(P.ink3).lineLimit(1)
+                Text(verbatim: s.text).font(T.caption).foregroundStyle(P.ink3).lineLimit(1)
             }
             .frame(width: 170, alignment: .leading)
             Image(systemName: s.ok ? "checkmark" : "xmark").font(.system(size: 9, weight: .bold)).foregroundStyle(s.ok ? P.canopy : P.cutaway)

@@ -95,12 +95,12 @@ struct TeamChat: View {
         let names = team.members.filter { c in
             posts[at].text.localizedCaseInsensitiveContains("@\(c.name)") && !later.contains(c.key) && ["working", "stuck"].contains(team.desk(of: c.key, in: team.project)?.state)
         }.map(\.name)
-        return names.isEmpty ? nil : names.formatted(.list(type: .and)) + (names.count == 1 ? " is reading it…" : " are reading it…")
+        return names.isEmpty ? nil : names.count == 1 ? "\(names[0]) is reading it…" : "\(names.formatted(.list(type: .and).locale(Words.shared.locale))) are reading it…"
     }
 
     private func day(_ at: Double) -> some View {
         let d = Date(timeIntervalSince1970: at), c = Calendar.current
-        return Text(c.isDateInToday(d) ? "Today" : c.isDateInYesterday(d) ? "Yesterday" : d.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: "en_GB"))))
+        return Text(c.isDateInToday(d) ? "Today" : c.isDateInYesterday(d) ? "Yesterday" : d.formatted(.dateTime.locale(Words.shared.locale).weekday(.wide).day().month(.wide)))
             .font(.system(size: 12)).foregroundStyle(TP.ink2).frame(maxWidth: .infinity).padding(.top, 14)
     }
 
@@ -127,7 +127,7 @@ struct TeamChat: View {
                     }
                     if p.kind == "board" {
                         Button { team.show(nil, p.text.hasPrefix("Presentation") ? .showcase : .board) } label: {
-                            Text(p.text).font(.system(size: 14)).underline().foregroundStyle(TP.ink).multilineTextAlignment(.leading)
+                            Text(verbatim: p.text).font(.system(size: 14)).underline().foregroundStyle(TP.ink).multilineTextAlignment(.leading)
                         }
                         .buttonStyle(.plain)
                     } else {

@@ -21,7 +21,7 @@ struct TeamSetup: View {
         let names = Set(taken.map { $0.name.lowercased() })
         let p = people.first { !names.contains($0.name.lowercased()) } ?? ("New", "", "slate")
         let engine = engines.min { a, b in taken.filter { $0.engine == a }.count < taken.filter { $0.engine == b }.count }
-        return TeamColleague(name: p.name, role: p.role, engine: engine ?? "claude", color: p.color, screen: "ask")
+        return TeamColleague(name: p.name, role: tr(p.role), engine: engine ?? "claude", color: p.color, screen: "ask")
     }
 
     /// The tools that are installed and signed in, by the brain's names.

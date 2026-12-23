@@ -111,3 +111,12 @@ technology choice and the first tasks per OS: `clients/MONOREPO.md`.
 ## Style
 
 Python 3.11+, type hints, small modules, plain docstrings that say why. Run `make ci` before sending a change.
+
+## Translations
+
+`src/colleo/lang/en.txt` has every sentence of the apps, one per line; `src/colleo/lang/src/<code>.txt` has the same lines in another language. The website's are in `scripts/site_lang/`.
+
+- To fix a line, change it in `<code>.txt`, then run `python3 scripts/words.py build` (website: `python3 scripts/site_lang/build.py`).
+- Keep `{0}`, product names and `\n` as they are.
+- After new English text in the code, `python3 scripts/words.py check` lists the sentences that are in no list yet. Add them to `en.txt`, or to `not-shown.txt` if nobody sees them. `python3 scripts/translate.py app <codes>` fills in the missing lines with AGY.
+- `.venv/bin/python tests/phone_words.py FOLDER <codes>` opens every phone screen in these languages and lists English that was left over.

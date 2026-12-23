@@ -1,0 +1,1755 @@
+#1
+Antigravity CLI:tä (agy) ei ole asennettu. Asenna se osoitteesta antigravity.google/docs/install ja kirjaudu sitten sisään tästä.
+Kirjautuminen peruttiin.
+Käytä AGY:tä päämallina
+ERITTÄIN RISKIALTIS
+Käytä Antigravity-tilaustani
+Automaattinen reititin
+Mukautettu ({0})
+Tarkista uudelleen
+Antigravity Gemini -kiintiö
+Päivitä
+Viikkokiintiö
+{0}: {1} prosenttia jäljellä
+Viimeistele kirjautuminen selaimessa avautuneella Antigravity-sivulla.
+Kumoa
+Eikö sivu auennut? Avaa kirjautumissivu
+Yritä uudelleen
+Kirjaudu Antigravityllä
+Suorittaa agy login -komennon puolestasi ja vaihtaa Colleon Antigravity-tilaukseesi. Antigravity säilyttää oman kirjautumisensa, eikä Colleo koskaan näe sitä.
+Aivot eivät vastanneet. Yritä hetken kuluttua uudelleen.
+Paikallinen
+#21
+ei tavoitettavissa ({0})
+{0} klo {1}
+Raportti kopioitu
+Kopiointi epäonnistui
+Pysäytetty: tila vaihtui.
+Hei, olen Colleo. Pidä puhenäppäimiä painettuna ja kerro, mitä tehdään.
+Etsi päivityksiä…
+Ei mikrofonin ääntä
+Käynnistetään aivoja
+Ei aivoja, joille puhua: Live on pois päältä
+Demo
+{0} · {1} fps
+Etsi näytön selkein painike ja kerro, mitä se tekee. Kuivaharjoitus: älä muuta mitään.
+vieritä alas
+Ensivilkaisu pysähtyi ennen valmistumista.
+Kuivaharjoitus pysähtyi ennen valmistumista.
+Pysäytetty
+Pysähtyi ennen valmistumista.
+Mikrofoni pysäytetty: Live on pois päältä
+Mikrofoni pysäytetty: ei ääntä
+#41
+Mikrofoni ei ole käytettävissä
+Käynnistetään
+Seuraavaksi: {0}
+Selvä: {0}
+Hallinnan otto toimii Tausta-tilassa
+Ohjaus-tila käyttää jo hiirtäsi.
+Vaihda ensin Tausta-tilaan: tämä tila ei tee koskaan toimintoja.
+Salli ensin Syötteen valvonta
+Kopioitu
+Ei yhteyttä aivoihin.
+Syötetään
+Ei syötettävää
+Syöttö ei käynnistynyt
+Kuivaharjoitus: suunniteltu, mitään ei kirjoitettu
+Syötetty
+Tehtävä pysähtyi ennen kuin se ehti valmistua.
+Epäonnistui: {0}
+Kirjoitettiin ”{0}”
+Klikattiin
+Kaksoisklikattiin
+#61
+Painettiin {0}
+Vieritettiin
+Vedettiin
+Piirrettiin viiva
+Toimi itsekseen enintään {0} s
+Siirrettiin
+Odotettiin {0} ms
+Sanottiin ”{0}”
+Valmis
+Katsottiin tarkemmin
+Painettiin
+Kohdistettiin
+Avattiin {0}
+Osoitettiin
+Osoitettiin kohtaa ”{0}”
+Piirrokset tyhjennettiin
+Codex CLI:tä ei ole asennettu. Asenna se (github.com/openai/codex) ja kirjaudu sitten sisään tästä.
+Käytä ChatGPT-tilaustani
+Viimeistele kirjautuminen selaimessa avautuneella Codex-sivulla.
+Kirjaudu ChatGPT:llä
+#81
+Suorittaa codex login -komennon puolestasi ja vaihtaa Colleon ChatGPT-tilaukseesi. Codex avaa oman kirjautumissivunsa ja säilyttää kirjautumisensa, eikä Colleo koskaan näe sitä.
+Siirrä {0} ylös
+Siirrä {0} alas
+Poista {0}
+Kirjaudu AGY:hyn tai Claude Codeen tai tallenna API-avain, jotta toinen voi ottaa vastuun.
+Ensimmäinen tekee työt. Seuraava ottaa vastuun, kun tilaus on käytetty loppuun.
+Lisää toinen tilaus tai avain ottamaan vastuun, kun tämä on käytetty loppuun.
+Lisää
+Ennen maksullisen avaimen käyttöä
+Kysy minulta
+Käytä suoraan
+RISKI
+Epävakaa yhteys
+Vakaa yhteys
+Päällä
+Laita ensin Salli Ohjaus-tila päälle Asetuksissa
+Kuivaharjoitus
+Tausta
+Ohjaus
+Opas
+#101
+Näyttää, mitä se tekisi. Mitään ei klikata.
+Toimii apeissasi, kun jatkat työskentelyä. Osoittimesi pysyy paikoillaan.
+Käyttää oikeaa hiirtäsi ja näppäimistöäsi. Liikuta ottaaksesi hallinnan.
+Selittää, osoittaa ja piirtää. Sinä klikkaat; se ei tee koskaan toimintoja.
+{0} hallitsee tätä Macia
+Pysäytä
+Tänään
+Eilen
+Aiemmin
+Etsi tehtäviä
+Ei vielä tehtäviä
+Hakuasi vastaavia tehtäviä ei ole
+Toista kuivaharjoituksessa
+Kopioi loki
+{0} {1} · {2} · {3} toimintoa · {4}
+Näe
+Lähetä
+Ajattele
+Toimi
+Appi
+#121
+Tarkista
+Odotettiin sinua
+{0} {1} ms
+Toiminto {0}, {1}, {2} sekuntia: ajattelu {3} millisekuntia, toiminta {4}
+Ollama, tässä Macissa
+Tiedot pysyvät tässä Macissa
+Tiedot lähetetään kohteeseen {0}
+Demo toimii tässä Macissa eikä tee koskaan toimintoja. Se näyttää suunnitelman ja missä se toimisi. Valitse oikea malli saadaksesi työt tehtyä.
+Kuivaharjoitus ilman mallia, avainta tai lupaa: Colleo muuttaa sanat vieritykseksi ja näyttää sen. Mikään ei liiku, mitään ei tallenneta eikä mikään poistu tästä Macista.
+Käynnistetään Colleo tässä Macissa
+Valmis{0}: ”{1}” muuttui vieritykseksi ilman mallia. Kuivaharjoitus, mikään ei liikkunut.
+Katso ensin, miten se toimii: kokeile ”{0}”
+Kokeile ”{0}” uudelleen
+Katso ensin, miten se toimii: kokeile {0}
+Ei avainta · kuivaharjoitus
+Demomalli
+Katseletko vain? Käytä demomallia
+Käsikirjoitettu malli ilman avainta ja verkkoa ensivilkaisua varten
+Kirjautuneena tässä Macissa
+Kysyy Codexilta uudelleen, oletko kirjautunut sisään
+#141
+Etsitään tähän Maciin kirjautuneita agentteja
+Tähän Maciin ei ole vielä kirjautunut yhtään ChatGPT-tilausta.
+Codex on tässä Macissa, mutta ei kirjautuneena ChatGPT:hen. Kirjaudu sisään käyttääksesi ChatGPT-tilaustasi ilman API-avainta.
+Onko sinulla ChatGPT-tilaus? Colleo voi käyttää sitä Codexin, OpenAI:n oman työkalun, kautta ilman API-avainta.
+Colleo vain kysyy kultakin työkalulta, onko se kirjautunut sisään. Se ei koskaan avaa niiden kirjautumistiedostoja.
+Viikosta {0} % jäljellä
+Sisältää AGY Live Voice -äänen
+Valittu
+{0}: valittu
+Määritä käsin
+API-avain Avainnipussa tai tässä Macissa toimiva malli
+Avaa
+ChatGPT-tilaus: {0}
+Palvelu
+Valitse palvelu
+Yritys tai reititin, jonka API-avainta käytät
+Hanki avain
+Avaa {0} selaimessasi
+Avain tallennettu, ei vahvistettu
+Avain tallennettu Avainnippuun
+#161
+Korvaa
+Korvaa avain
+Sijoita uusi {0}-avain
+Sijoita {0}-avaimesi
+{0} API-avain
+Tarkistetaan palvelussa {0} ja tallennetaan sitten kirjautumisavainnippuun, ei koskaan tiedostoon. Rivinvaihto tekee tämän.
+Tarkistetaan
+Tarkista ja tallenna
+Tarkista ja tallenna avain
+Kysyy palvelulta {0}, toimiiko avain (maksuton pyyntö, ei näyttökuvaa), ja tallentaa sen sitten kirjautumisavainnippuun
+Tallenna tarkistamatta
+Tallentaa avaimen kirjautumisavainnippuun kysymättä palvelulta {0}
+Tallennus Avainnippuun epäonnistui. Yritä uudelleen.
+Tallennettu nimellä {0} kirjautumisavainnippuusi.
+Malli
+Mallin nimi
+Mallin tunnus palvelulle {0}
+Vain {0}
+Koko näyttö
+Vain tämä Mac
+#181
+Kuule
+Tulokset haulle Jev: Jev Lindqvist
+Ei vielä hakuja
+Harjoitus: Hakemisto
+Etsi henkilöitä
+Etsi
+”Etsi hakemistosta Jev”
+Pallo valmiina · napauta tai kirjoita
+painikkeen teksti
+Ei valittu
+Valitse {0} kohteelle {1}
+Pois
+Ymmärrän
+Jatka
+Hyväksyy, mitä lähetetään ja kenelle, ja jatkaa. Mitään ei lähetetä ennen tätä.
+Viimeistelee käyttöönoton. Voit muuttaa näitä kaikkia Asetuksissa.
+Siirtyy kohtaan Ääni
+Siirtyy kohtaan {0}
+Siirtyy seuraavaan vaiheeseen
+Kaikki neljä vaihetta tehty. Harjoitus, valinnainen.
+#201
+Vaihe {0} / {1}: {2}
+Takaisin
+Siirtyy edelliseen vaiheeseen. Myös Esc palaa takaisin.
+Ohita
+Säilyttää oletukset ja siirtyy kohtaan {0}
+Säilyttää oletukset ja viimeistelee käyttöönoton
+{0} / 3 sallittu
+Hyväksy ensin, mitä lähetetään
+Valitse agenttisi
+Se suunnittelee jokaisen vaiheen. Käytä tässä Macissa jo olevaa tiliä tai ota uusi käyttöön.
+Mitä lähetetään ja kenelle
+Mikään ei poistu Macistasi, ennen kuin hyväksyt.
+Kaikki sallittu
+Colleo voi nähdä, kuulla ja toimia. Täällä ei ole muuta tehtävää.
+Anna Colleon nähdä, kuulla ja toimia
+Sallitut sulkeutuvat. Kukin painike avaa oikean sivun Järjestelmäasetuksissa.
+Puhu sille
+Valitse puhemalli pitääksesi äänesi tässä Macissa. Vastaukset näkyvät kirjoitettuina näytöllä.
+Tapaa tiimisi
+Kollegat tekevät varsinaisen projektityön. Ota ne käyttöön yksi kerrallaan; yksi riittää alkuun.
+#221
+Kokeile turvallisesti
+Valinnainen. Harjoitussovellus tässä; mihinkään Macissasi ei kosketa.
+Jaa
+Yksityistila: yksi sovellus
+Luottamuksellisen holvin oletukset
+Allekirjoitetut sovellukset voi luottaa kerralla myöhemmin. Allekirjoittamattomat tai ad-hoc-binäärit, päätteet, komentotulkit, skripti-isännät ja salasananhallintaohjelmat pysyvät oletuksena pois suljettuina.
+Jaettava sovellus
+Valitse sovellus
+Yksityistilassa jaettava sovellus
+Vain tämän sovelluksen ikkunat lähetetään. Muu näkymä peitetään.
+Painaa painikkeita ja kirjoittaa puolestasi. Pysähtyy heti, kun kosket hiireen.
+Näytön tallennus
+Näkee näyttösi, jotta tietää mihin klikata.
+Mikrofoni
+Kuulee sinut, kun pidät puhenäppäimiä painettuna.
+Sallittu
+{0}: sallittu
+Salli
+Avaa Asetukset
+Seuraava
+#241
+Ei vielä
+{0}: ei vielä sallittu
+Salli {0}
+Avaa Järjestelmäasetukset kohteelle {0}
+Macisi rajoittaa mikrofonin käyttöä.
+Näytä
+Suorita uudelleen
+Colleo hakee yllä olevan kuvan harjoitushakemistosta. Mihinkään Macissasi ei kosketa.
+Harjoitus: {0}
+Tai kokeile kuivaharjoittelua omalla näytölläsi
+Tai kokeile ”{0}” näytölläsi
+Kokeile kuivaharjoittelua omalla näytölläsi
+Kokeile {0} näytölläsi
+Kuivaharjoittelu: Colleo katsoo ja suunnittelee oikealla näytölläsi, eikä klikkaa mitään. Käyttää valitsemaasi mallia.
+Tila
+Tausta: toimii puolestasi
+Opas: osoittaa, sinä klikkaat
+Paina Esc kahdesti pysäyttääksesi kaiken milloin tahansa.
+Paina Escape kahdesti pysäyttääksesi kaiken milloin tahansa.
+Se kysyy ensin ennen lähetyksiä, poistoja, ostoksia, maksuja ja salasanoja.
+#261
+Epämääräisissä tavoitteissa Colleo kysyy tai tarjoaa vaihtoehtoja Colleo-palkissa.
+Avaa Colleo kirjautuessa
+Käynnistää Colleon, kun kirjaudut sisään
+Muista viimeaikaiset tehtäväni
+Säilytetään tässä Macissa. Lyhyt yhteenveto lähtee jokaisen pyynnön mukana.
+Muisti viimeaikaisista tehtävistäsi ja ilmoitetuista asetuksista
+Avaa Colleo milloin tahansa valikkorivin kuvakkeesta tai avaa sovellus uudelleen Finderista.
+avaa Colleon mistä tahansa sovelluksesta, vaikka sen valikkorivikuvake olisi piilotettu.
+Paina {0} avataksesi Colleon mistä tahansa sovelluksesta, vaikka sen valikkorivikuvake olisi piilotettu.
+Suunnitellaan näytölläsi
+Suoritettiin heti. Kuivaharjoittelu, mitään ei siirretty.
+Suunniteltu {0} vaihetta. Mitään ei klikattu.
+Löytyi yksi tulos: Jev Lindqvist.
+Yksi sovellus
+Katso, kuinka se hakee harjoitussovelluksesta.
+Sanoit: etsi hakemistosta Jev.
+Klikataan hakukenttää
+Kirjoitetaan Jev
+Painetaan Etsi
+Valmis. Osoittimesi ei liikkunut.
+#281
+Pidä
+puhuaksesi missä tahansa sovelluksessa.
+Tai paina
+kirjoittaaksesi mistä tahansa sovelluksesta – mikrofonia ei tarvita.
+Tai paina {0} kirjoittaaksesi mistä tahansa sovelluksesta, mikrofonia ei tarvita.
+AGY Live-äänitila valmis
+Käyttää Antigravity-tilaustasi (antigravity-live:auto) keskeytystoiminnolla ja ilman API-avaimia.
+Ei avainta
+Puhu myös vastaukset
+Oletuksena pois päältä. Vastaukset kirjoitetaan aina näytölle; tämä myös lukee ne ääneen.
+Laittaa puhutut vastaukset päälle tai pois. Vastaukset pysyvät näytöllä joka tapauksessa.
+Vastausääni
+Tässä Macissa
+Toista testivastaus
+Puhuu yhden esimerkkilauseen valitulla äänellä. Mikrofonia ei tarvita.
+Puhutaan tässä Macissa. Mitään ei lähde ulos.
+Jokaisen vastauksen teksti lähetetään OpenAI:lle.
+Vaatii OpenAI-avaimen. Siihen asti se puhuu tässä Macissa.
+Puhe tekstiksi
+Laitteella tapahtuva puheentunnistus ei kuulu tähän aivoon. Colleo.dmg sisältää sen. Voit silti käyttää pilveä.
+#301
+Äänesi pysyy tässä Macissa, joten Live-tila pysyy pois päältä. Sanomasi teksti menee silti mallillesi.
+Suositeltu · {0}
+Ladataan {0} %
+Lataa
+Lataa {0}
+Lataa {0} kerran Hugging Facesta, tarkistaa jokaisen tiedoston ja pitää äänesi tässä Macissa
+Kumoa lataus
+Pysäyttää kohteen {0} latauksen. Mitään keskeneräistä ei säilytetä.
+Käytössä
+{0}: käytössä
+Käytä
+Käytä kohdetta {0}
+Jo tässä Macissa. Muuntaa puheesi tekstiksi täällä.
+Pilvi
+Ei latausta. Äänesi lähtee pyyntösi mukana hyväksymillesi yrityksille.
+Pilvipuheentunnistus: käytössä
+Käytä pilvipuheentunnistusta
+Lähettää äänesi pyyntösi mukana sen sijaan, että pitäisi sen tässä Macissa
+Latauksen edistyminen
+{0} prosenttia
+#321
+Colleo · {0}
+Klikkaa vaihtaaksesi tilaikkunaa
+Kuunnellaan…
+Sinun vuorosi. Anna takaisin, kun olet valmis
+Keskeytetty: liikutit hiirtä
+Keskeytetty
+Käyttää hiirtäsi ·
+Kuunnellaan, puhu milloin tahansa
+Ajatellaan…
+Työskennellään…
+Odotetaan sinua
+Jokin meni pieleen
+Yhdistetään…
+Valmis
+Ei
+Hyväksy
+Hylkää
+Suunnitelma · {0}/{1}
+Anna takaisin
+Jatka
+#341
+Liikuta hiirtä keskeyttääksesi · Esc kahdesti pysäyttää
+Klikkaa avataksesi Colleo-palkin
+Pysäytä tehtävä
+Vastaa…
+Colleo käynnistyy. Tämä sivu täyttyy hetken kuluttua.
+Tämä Colleo tuo uudemman puhelinsovelluksen. Puhelimesi pysyvät yhteydessä.
+Se toimii omalla Cloudflare-tililläsi, jossa ilmainen tilaus yleensä riittää. Vain sinä ja kyseisen tilin jäsenet voitte kirjautua sisään, ja jokainen laite tarvitsee myös koodin tästä Macista. Suunnitelmat, keskustelut ja taulun kuvat kopioidaan sinne.
+Näe tiimisi edistyminen, vastaa kysymyksiin, keskustele, piirrä ja puhu puhelimestasi tai iPadistasi.
+Colleon palvelin
+Käytä Colleon palvelinta
+Oma palvelimesi
+Ilmainen useimmilla Cloudflare-tileillä. Käyttöönotto kestää noin viisi minuuttia.
+Ota oma käyttöön
+Ei nyt
+Luo avain Cloudflaressa
+Sivu on täytetty puolestasi. Valitse Continue to summary ja sitten Create Token. Jos ”Access: Service Tokens” ei ole listassa, lisää se valinnalla Edit.
+Avaa Cloudflare
+Liitä se tähän
+Colleo käyttää sitä kerran käyttöönottoon eikä säilytä sitä. Voit poistaa sen Cloudflaressa sen jälkeen.
+Liitä avain
+#361
+Päivitä
+Ota käyttöön
+Kirjaudu sisään selaimessasi. Se näyttää tämän numeron:
+Numero {0}
+Jos se näyttää toisen numeron, älä jatka siellä.
+Avaa sivu uudelleen
+Otetaan käyttöön
+Tämä kestää noin minuutin.
+Yksi asia tarvitaan vielä.
+Tämä Mac ei ole tällä hetkellä yhteydessä puhelinpalvelimeesi. Se yrittää uudelleen itsestään.
+Yhdistä puhelin tai iPad
+Yhdistä toinen
+Päivitä puhelinsovellus…
+Selain
+Avaa nyt
+Nähty viimeksi {0}
+Poista
+Puhelimet saavat nähdä tämän Macin näytön
+Vain silloin, kun katsot sitä. Kollegojesi omia ikkunoita voi aina katsoa.
+Puhelimet saavat ohjata tätä Macia
+#381
+Oma hiiresi ja näppäimistösi liitetystä puhelimesta tai iPadista, kun napautat siellä Ohjaa. Kuka tahansa, jolla on kyseinen lukitsematon laite, voi silloin tehdä saman kuin sinä täällä.
+Käytät Colleon palvelinta käyttäjänä {0}. Se, mitä puhelimesi näkevät, sinetöidään ensin tässä Macissa.
+Avaa tilisivuni
+Kirjaudut osoitteessa {0} käyttäjänä {1}. Myös kaikki Cloudflare-tilisi jäsenet voivat kirjautua omalla Cloudflare-tunnuksellaan ja tarvitsevat koodin tästä Macista laitteen yhdistämiseen.
+Laita pois päältä…
+Laitetaanko puhelin- ja iPad-sovellus pois päältä?
+Laita pois päältä
+Kaikkien puhelinten yhteys katkaistaan ja niiden näkemä poistetaan palvelimelta. Tilauksesi jatkuu, kunnes perut sen tilisivullasi.
+Kaikkien puhelinten yhteys katkaistaan ja niiden näkemä poistetaan palvelimelta. Tyhjä palvelin ”{0}” pysyy Cloudflare-tililläsi, kunnes poistat sen sieltä.
+Koodi osoitteelle {0}
+Kirjaudu käyttäjänä {0}. Lisää sivu iPhonessa tai iPadissa Koti-valikkoon ja avaa se sieltä.
+Kirjaudu tunnuksella {0} tai Cloudflarella, jos olet tilin jäsen. Lisää sivu iPhonessa tai iPadissa Koti-valikkoon ja avaa se sieltä.
+Se toimii kerran, kymmenen minuutin ajan.
+Suojataan kirjautumisellasi
+Millä tilillä sen tulisi toimia?
+Vain opas
+Oma hiiri
+Kuivaharjoittelu
+Miten se toimii
+Syöttötapa
+#401
+Nopeus
+Varovainen
+Normaali
+Nopea
+Turvallisuus
+Odota vastaustani
+Älykäs turvatarkistus
+Pois: yksinkertaiset sanasäännöt päättävät, mikä vaatii hyväksyntäsi.
+Työsuunnitelmat
+Aloita suunnitelmat itsestään
+Riskialttiit vaiheet kysyvät joka tapauksessa.
+Tarkistusaika
+{0} sekuntia
+Macin näytöllä
+Edistymislappu
+Saareke yläreunassa
+Live-esikatselu
+Kojelaudan animaatiot
+Ääni tärkeille hetkille
+Kun projekti valmistuu tai tarvitsee sinua.
+#421
+Piirrä opastus
+Ääni ja muisti
+Puhu vastaukset ääneen Macissa
+Muista sinulle tärkeät asiat
+Colleon live-esikatselu
+KESKEYTETTY
+TYÖSKENNELLÄÄN
+Colleo-suunnitelman edistyminen
+Työn alla
+Ei onnistunut
+Ohitettu
+Ei aloitettu
+Ehdotettu suunnitelma
+Suunnitelma
+Hylkää tämä suunnitelma (Esc)
+Sulje suunnitelma
+Hylkää tämä suunnitelma
+Muutetaan suunnitelmaa…
+{0}/{1} valmis
+Oletin:
+#441
+Näyttää tiedot
+Vaihe
+Poista tämä vaihe
+Siirrä ylös
+Siirrä alas
+Anna tämä vaihe muulle
+{0} tekee {1}. Vaihda
+Järjestä vetämällä
+Pyydä muutosta…
+Lisää jotain…
+Keskeytä
+Aloita
+Alkaa {0} s kuluttua
+Etsitään toista tapaa
+Kaikki valmista
+{0} / {1}
+{0} aiemmin
+{0} lisää
+Suunnitelma etenee: {0}, {1}
+Kerro mitä muutetaan, tai ”anna mennä”…
+#461
+Lisää suunnitelmaan tai kysy…
+Kysy Colleolta…
+Kysy Colleolta
+Aloita puhelu{0}
+Aloita puhelu
+Seuraavasta pyynnöstä tehdään ensin suunnitelma. Poista käytöstä klikkaamalla.
+Tee suunnitelma seuraavalle pyynnölle
+Tee ensin suunnitelma
+Colleo käyttää hiirtäsi tässä tehtävässä. Lopeta klikkaamalla.
+Anna Colleon käyttää hiirtä ja näppäimistöä tässä tehtävässä
+Anna Colleon käyttää hiirtäni ja näppäimistöäni
+Puheluaika
+Poista mykistys
+Mykistä
+Lopeta puhelu
+Yleiset
+Malli ja ääni
+Turvallisuus ja tietosuoja
+Kollegat
+Puhelin ja iPad
+#481
+Muisti
+Näytöt
+Oikotiet
+Miten Colleo työskentelee puolestasi.
+Mikä ajattelee, kuuntelee ja puhuu.
+Milloin Colleo kysyy sinulta, ja mitä macOS sallii sen tehdä.
+Kuka työskentelee projekteissasi ja millä työkalulla.
+Tiimisi taskussasi, missä ikinä oletkin.
+Mitä Colleo muistaa sinusta.
+Mihin kutakin näyttöäsi käytetään.
+Yleiset näppäimet kutsumiseen, puhumiseen ja pysäyttämiseen.
+Lisää
+Käyttöönottoapuri…
+Versio {0}
+Yhdistetty
+Ei yhteyttä
+Vapaa
+Vaihda…
+Ohjaus
+Piirrä opastusta näytölle
+#501
+Nuolet, korostukset ja muistiinpanot. Esc tyhjentää ne.
+Palauta kohdistus lähetyksen jälkeen
+Pois: suunnitelma odottaa sinua. Riskialttiit vaiheet kysyvät aina.
+Näytä edistymismuistio
+Muistilappu oikeassa yläkulmassa suunnitelman aikana.
+Esikatselu, päivitykset ja ohje
+Näytä live-esikatselu
+Pieni ikkuna apista, jossa Colleo työskentelee.
+Päivitykset
+Palaa kohtaan {0}…
+Mitä pyysit aiemmin
+Avaa historia
+Vianmääritys
+Kopioi raportti
+Epäonnistui
+Palveluntarjoaja ja malli
+{0} (ERITTÄIN RISKIALTIS)
+Tila
+Yritä uudelleen
+Sisältyy Colleo-tilaukseesi.
+#521
+Kuka hoitaa rutiinit
+AGY-ääni valmis
+Puhu milloin vain, myös työn aikana. Oma tilauksesi, ei API-avainta.
+Ääni
+Järjestelmän oletus
+Lue vastaukset ääneen
+Muunna puhe tekstiksi
+Lähetä palveluntarjoajalle
+Pidä ääni tässä Macissa
+Testaa
+Nopeampi yhteys Claude Codeen
+Suora yhteys AGY:hyn
+API-avain (Avainnippu)
+Avain
+Tallennettu
+Liitä avain…
+Liitä avain
+Tallenna
+Hyväksyntätila
+Toimintatila
+#541
+Lupa (kysyy)
+Automaattinen (suorittaa)
+Tämän Macin Apple Intelligence päättää, mitkä vaiheet vaativat hyväksyntäsi. Laita pois päältä hitaammassa Macissa; silloin yksinkertaiset sanasäännöt päättävät.
+Salli Drive-tila
+Käyttää oikeaa osoitinta ja näppäimistöä. Pysäytä painamalla Esc kahdesti.
+Näytönjako ja muisti
+Muista viimeisimmät tehtävät
+{0} tallennettua tehtävää
+Tyhjennä
+Puhu painamalla (pidä pohjassa)
+Avaa Colleo-palkki
+Ei mitään
+Hätäpysäytys
+Aloita tai lopeta puhelu
+Radiopuhelin tiimille (pidä pohjassa)
+Vaihtoehtoinen pysäytys
+Tupla-Esc pysäyttää aina kaiken. Varatut macOS-oikotiet ohitetaan automaattisesti.
+Palauta ⌃Space
+Vähemmän valintoja
+Lisää valintoja
+#561
+Laita ensin Salli Drive-tila päälle Turvallisuus ja tietosuoja -asetuksissa
+Käytä sen sijaan yksityistä tilaa
+Jaa koko näyttö
+Ennen kuin Colleo aloittaa
+Paina näppäimiä
+Vaihda
+Tunnista puhe
+Laitteessa toimiva puheentunnistus ei sisälly tähän aivoon. Colleo.dmg sisältää sen.
+Laitteessa toimiva puheentunnistus vaatii Python 3.12:n tai 3.13:n.
+Suositeltu tälle Macille
+Äänesi menee pilvipalveluun. Valitse Apple Speech tai lataa malli alta (Hugging Face), jotta puhe litteroidaan tässä Macissa ilman avainta.
+Käytetään puhenäppäimiin, äänikeskusteluun ja puhelimeesi. Äänesi pysyy tässä Macissa; sanomasi teksti menee silti mallillesi. Live-tila pysyy pois päältä, kun täällä on malli käytössä, koska se suoratoistaa äänesi mallilleen.
+Laita Apple Intelligence päälle Järjestelmäasetuksista käyttääksesi tätä.
+Apple Intelligence valmistautuu vielä. Yritä myöhemmin uudelleen.
+Tämä Mac ei tue Apple Intelligencea.
+Tämä vaatii macOS 26:n ja Apple Intelligencen.
+Tehtävä: {0}\nVaihe: {1}
+Mitä itse vaihe tekee, arvioituna sen käyttämän säätimen perusteella, ei koko tehtävän
+Taululla ei ole vielä mitään
+Kollegasi lisäävät tänne kuvia, videoita, linkkejä ja muistiinpanoja työskennellessään.\nPudota tiedosto tähän tai kirjoita muistiinpano alle, niin kaikki voivat lukea sen.
+#581
+Tuo eteen
+Takaisin taululle
+Avaa {0}
+Kysy tästä: {0}
+Poista taululta
+Myös kohteessa
+Livenä: {0}
+Esitys: {0}
+Lava on tyhjä
+Kun kollega työskentelee apissa, näet ikkunan tässä livenä.\nMyös sinulle tehdyt esitykset näkyvät tässä.
+Vaihe {0}/{1}, {2}
+Näytä {0}, {1}
+{0}, {1}/{2}
+Edellinen dia
+Seuraava dia
+Anna {0} esittää
+Edistyminen, kysymykset ja ongelmat näkyvät tässä. Kirjoita kaikille tai valitse kollega kirjoittamalla @.
+Viesti tiimille, @ henkilölle
+Tiimikeskustelu
+Vaihda toisen projektin keskusteluun
+#601
+Kirjoita: {0}
+Sinä: {0}
+Ongelma:
+{0} tarvitsee päätöksen
+Vastaa
+Jotain muuta…
+Laita kuva, video tai PDF taululle
+Pidä pohjassa, sano nimi ja viestisi
+Puhu tiimille pitämällä pohjassa
+Kaikki
+Koko tiimi
+Viesti tiimille
+Kaikki projektit
+Aloita kokous
+Avaa kokous
+Keskustelu
+Keskustelu, {0} uutta
+{0}, {1} uutta
+Kaikki vaiheet on tehty. Katso muutokset ja yhdistä ne.
+{0}/{1} vaihetta tehty.
+#621
+Kokouksessa
+Jumissa
+Työskentelee
+Vapaa
+Yksi
+Kaksi
+Kolme
+Neljä
+Viisi
+Kuusi
+Seitsemän
+Kahdeksan
+Yhdeksän
+Ei mitään käynnissä
+{0} projektia
+Yksi projekti, ja se tarvitsee sinua
+{0}, {1} tarvitsee sinua
+Yksi projekti, valmis sinulle
+{0}, {1} valmis sinulle
+{0} sujuu hyvin
+#641
+Tee suunnitelma
+Colleo ei ole vielä yhteydessä. Yritä hetken kuluttua uudelleen.
+Laita taululle
+Mitä pitäisi tehdä? Nimeä kollega tai jätä se Colleolle
+Kirjoita muistiinpano, liitä linkki tai @ henkilö
+Mitä heidän pitäisi tehdä?
+Sano jotain: {0}
+Kerro tiimille, @ henkilölle
+Lisää suunnitelmaan
+Uusi projekti
+{0}/{1} vaihetta
+Kaikki vaiheet on tehty. Kansiosi pysyy muuttumattomana, kunnes yhdistät.
+Katso sitä
+Odottaa ensimmäistä tehtäväänsä
+Valmis
+Anna sille työtä
+{0} kysyy: {1}
+Tarvitsen päätöksen
+{0}/{1} vaihetta tehty
+Muuta nimeä tai tekijöitä
+#661
+Ratkaistu
+Tiimi on valmis. Kerro alla, mitä tehdään – näet suunnitelman ennen kuin kukaan aloittaa.
+Keskeytetty. Kukaan ei työskentele ennen kuin jatkat.
+Valmis ja yhdistetty kansioosi.
+Pysäytetty {0}/{1} vaiheen jälkeen.
+Seuraa {0} livenä
+Kaikki vaiheet on tehty
+{0} tiedostoa muuttui: {1} riviä lisättiin, {2} poistettiin. Kansiosi pysyy ennallaan, kunnes yhdistät muutokset.
+Kansiosi pysyy ennallaan, kunnes yhdistät muutokset.
+Yhdistä kansiooni
+Näytä muutokset
+Live
+Valitse tekijät.
+Valitse kansio.
+Ei vielä ketään
+työstää projektia
+työstävät projektia
+Uusi verkkosivu
+Projektin nimi
+kansiossa
+#681
+Valitse…
+Valitse kansio
+Kansio: {0}
+ja ensin
+lisätään yhteydenottolomake
+Mitä tehdään ensin. Voit jättää tämän tyhjäksi.
+Kansiossa ”{0}” ei ole vielä versiohistoriaa (git). Colleo luo sen, jotta kollegat voivat työskennellä kopioissa.
+Kuka tätä työstää?
+Luo projekti
+Tee suunnitelma
+Näet suunnitelman ennen kuin kukaan aloittaa.
+Poistetaanko projekti? Kansiosi säilyy.
+Poista projekti
+Työstää projektia {0}
+Valitse projektin kansio tai luo uusi
+Taulu
+Lava
+projektista ”{0}”:
+Sisältyvä tekoäly
+Käytä tätä kansiota
+#701
+Tiimisi tarvitsee sinua
+Ongelma projektissasi
+Tiimisi
+Projektia ei ole vielä. Anna tiimillesi ensin jotain tehtävää ja puhu heille sitten täällä.
+Sano nimi ja sitten viestisi
+En kuullut tuota
+Mikrofoni ei ole käytettävissä.
+Suunnittelu ja käyttöliittymä
+Palvelin ja data
+Testaus ja tarkistus
+Tutkimus ja kirjoittaminen
+Puhelinsovellukset
+Automaatio
+Data ja kaaviot
+Vähän kaikkea
+Anna tälle kollegalle nimi.
+Kollegat toimivat oman Claude-, ChatGPT- tai Google-tilisi kautta. Ota yksi käyttöön aloittaaksesi. Voit lisätä muut myöhemmin.
+Ota koodaustyökalu käyttöön kollegoillesi
+{0} on tiimissäsi
+Kuuntele: {0}
+#721
+Hei, olen {0}. Hauska tutustua.
+Toistaa tämän kollegan äänen
+Nimi
+Esimerkiksi Mia
+Yksi sana. Käytät sitä puhuessasi tälle kollegalle.
+Vahvuus
+Esimerkiksi suunnittelu ja käyttöliittymä
+Colleo päättää tämän perusteella, kuka tekee mitäkin.
+Väri
+Väri: {0}
+Antaa tälle kollegalle värin {0}
+Toimii työkalulla
+Lukee projektikansion ja lähettää työn tarvitsemat tiedot palveluun {0} oman tilisi kautta.
+Lisää {0}
+Lisää tämän kollegan tiimiisi ja siirtyy seuraavaan
+Kollegat tekevät varsinaisen projektityön, kukin omassa kopiossaan. Ota heidät käyttöön yksitellen – yksikin riittää alkuun.
+Kokous on päättynyt.
+Puhuu
+Miettii
+Työ keskeytetty
+#741
+Hetkinen…
+Tarkista muistiinpanot. Sitten kaikki palaavat töihin.
+Puhu vain. Sano nimi, jos haluat kysyä joltakulta suoraan.
+Tai kirjoita…
+Päätä kokous
+Päätetty tähän mennessä
+Mitä päätit
+Kirjoitetaan muistiinpanoja…
+Ei vielä mitään
+Ei mitään
+Vielä auki
+Takaisin töihin
+Vahvista ja palaa töihin
+Hylkää nämä muistiinpanot
+Klikkaa seurataksesi
+Projektin eteneminen
+Tarvitsee sinua
+{0} odottaa vastaustasi
+Myöhemmin
+Se pysyy etusivulla
+#761
+Etusivu
+Sulje
+Vastaa: {0}…
+Avaa keskustelu
+Viesti: {0}
+{0} tehty aiemmin
+tarvitsee sinua
+Sinun vuorosi: katso ja yhdistä
+sen tekijä
+Uusi
+Lisää kollega
+Aloita ottamalla käyttöön jokin alla olevista työkaluista.
+Ei vielä kollegoita. Lisää yksi, jotta voit jakaa oikeaa projektityötä.
+Näytä projekti saarekkeessa
+Ääni, kun projekti valmistuu tai tarvitsee sinua
+Ei asennettu tähän Maciin
+{0} lukee projektikansion ja lähettää työn tarvitsemat tiedot palveluun {1} oman tilisi kautta.
+Colleon valitsema
+Kuuntele
+Hei, olen {0}.
+#781
+Voi käyttää koko näyttöä
+Aina
+Ei koskaan
+Kysyy joka kerta
+Poistetaanko {0}?
+Tietoja sinusta
+Miten pidät asioista
+Sovelluksesi ja työkalusi
+Työsi
+Projektit
+Ihmiset
+Muista minut
+Vain omista sanoistasi, tallennettuna tähän Maciin. Colleo näkee nimet ja avaa osion, kun tehtävä sitä tarvitsee.
+Ei vielä mitään. Sano esimerkiksi ”Vastaa tästä lähtien saksaksi”, kun annat Colleolle tehtävän.
+Unohdetaanko kaikki?
+Unohda kaikki
+Sanoit: ”{0}”
+Muokkaa
+Unohda
+Colleo-projekti
+#801
+Radiopuhelin
+Viestit tiimiltäsi
+Näyttö käytössä
+Keskeytetty. Hiiri on sinun.
+{0} käyttää näyttöäsi. Keskeytä liikuttamalla hiirtä.
+{0} työssä
+näytöllä {0}
+Kukaan ei työskentele
+Agenttien käyttämät ikkunat näkyvät täällä.
+Jaettu
+Colleo voi työskennellä ja näyttää muistiinpanojaan täällä.
+Vain minun
+Agentit eivät koskaan klikkaa, katso tai näytä mitään täällä.
+Tiimisi sivu ja keskustelu täyttävät tämän näytön.
+Agentit työssä
+Agenttien käyttämät ikkunat, livenä ja rinnakkain.
+iPad-sovellus kosketukselle ja Pencilille. Sidecarilla yhdistetty iPad saa sen automaattisesti.
+Sinulla on yksi näyttö, joten jaat sen Colleon kanssa. Yhdistä toinen näyttö antaaksesi kullekin oman tarkoituksen. Kaikki tämä on valinnaista.
+Anna kullekin näytölle tarkoitus tai jätä ne jaetuiksi. Colleo muistaa näytön, kun yhdistät sen uudelleen.
+Yhtään näyttöä ei ole jaettu, joten agentit työskentelevät näytöllä {0}.
+#821
+Colleo ei voinut kirjoittaa asetustiedostoa. Tarkista, että levyllä on vapaata tilaa.
+Pääte ei auennut. Avaa se kerran itse ja yritä sitten uudelleen.
+Claude-tili
+ChatGPT-tili
+Google-tili
+Viimeistele avautuneessa Pääte-ikkunassa. Colleo huomaa, kun se on valmis.
+Toimii {0}-tililläsi. Ei vielä tässä Macissa.
+Kirjaudu sisään {0}-tililläsi.
+Toimii {0}-tililläsi.
+Lopettaa odottamisen: {0}
+Kirjaudu sisään
+Ota käyttöön: {0}
+Kirjaudu palveluun {0}
+Avaa Pääte-sovelluksen, asentaa työkalun {0} tarvittaessa ja kirjaa sinut sisään
+Valitse
+Lukee näyttöä
+Mallit
+Vain teksti tai ei ilmoitettu
+Valitse malli
+Mallit lähteestä {0}
+#841
+Tarkistetaan päivityksiä…
+Lataa Colleo {0}…
+Ladataan Colleo {0}… {1} %
+Käynnistä uudelleen ja asenna Colleo {0}…
+Asennetaan…
+Colleo {0} on saatavilla (sinulla on {1}).
+Colleo {0} on saatavilla (sinulla on {1}). Ladataanko?
+{0} GitHubista. Colleo tarkistaa allekirjoituksen ennen asennusta.
+Julkaisutiedot
+Colleo {0} on ladattu ja vahvistettu. Colleo sulkeutuu ja avautuu uudelleen.
+Valmis. Käynnistetäänkö uudelleen ja asennetaan?
+Käynnistä uudelleen
+Palataanko versioon Colleo {0}?
+Colleo {0} -version Brain ei käynnistynyt kahdesti peräkkäin. Palaaminen palauttaa version, joka sinulla oli ennen päivitystä.
+Palaa versioon {0}
+Pidä {0}
+Colleo ei voinut päivittää
+OK
+Näytä julkaisut
+Lopeta Colleo
+#861
+Arkisto
+Uusi ikkuna
+Kumoa
+Tee sittenkin
+Leikkaa
+Kopioi
+Sijoita
+Valitse kaikki
+Colleo-ikkuna
+{0} on jo toisen sovelluksen käytössä. Valitse toinen oikotie.
+Automaattitila
+Lupatila
+Colleo · {0} — {1}.{2} puhu pitämällä {3} pohjassa. Avaa valikko klikkaamalla oikealla.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} puhu pitämällä {2} pohjassa. Avaa valikko klikkaamalla oikealla.
+Colleo, {0}{1}
+Viimeistele käyttöönotto…
+Tiimisi…
+Asetukset…
+Colleo-palkki
+#881
+Asetukset
+Kokous
+Historia
+Mitä Colleo lähettää
+Leveys
+Korkeus
+Portti {0} on toisen ohjelman (ei Colleon aivojen) käytössä, joten Colleon aivot kuuntelevat tällä kertaa porttia {1}.
+Aivoja ei voitu käynnistää ({0}): {1}
+Yksityinen tila vaatii jaettavan apin; mitään ei tallenneta
+Colleo ei saa vielä käyttää hiirtä ja näppäimistöä. Salli se Macin kohdassa Asetukset, Käyttöoikeudet.
+Mac on lukittu. Avaa sen lukitus ensin.
+Mac ei lähetä vielä näyttöään. Yritä hetken kuluttua uudelleen.
+Puhelimesi
+Mac on lukittu.
+Pysäytetty Macissa.
+Käytä hiirtä ja näppäimistöä tähän tehtävään. {0}
+Ohjaus vaatii syötön seurannan
+Aivot eivät vastanneet ajoissa, joten niille ei lähetetty mitään.
+Toinen ohjelma vastasi aivoina
+Toinen ohjelma vastaa aivojen portissa eikä pystynyt todistamaan olevansa Colleon käynnistämät aivot. Sille ei lähetetty mitään.
+#901
+Salli Käyttöapu näytön jakamista varten
+Tarkista Näytön tallennus -käyttöoikeus
+Valitse jaettava appi
+Näytä jaetun apin ikkuna
+Tämä appi on omalla näytölläsi. Siirrä se toiselle näytölle.
+Näytön kaappaus epäonnistui. Yritä yhdistää uudelleen.
+Kuuntelee
+Estetty turvallisuussyistä
+Älä salli
+Toisen apin estämä
+Käytettävissä, kun Colleo suoritetaan appina pakkauksestaan.
+Avaa kirjautuessa -asetusta ei voitu laittaa päälle.
+Avaa kirjautuessa -asetusta ei voitu laittaa pois päältä.
+Koodin allekirjoituksen vahvistus epäonnistui kohteelle {0}
+{0} esti tämän
+Toisen ikkunan estämä
+kohdeappi
+Lukitus aktiivinen ({0}) — peruuta painamalla {1}
+Colleo on {0}
+Estä
+#921
+Colleo pyytää lupaa: {0}. Sallitaanko {1} sekunnin kuluessa?
+Colleo kysyy: {0}
+Colleo, {0}
+Vahvista
+Colleo pyytää lupaa: {0}. {1} sekuntia aikaa sallia
+Tee nyt
+Sulje valitsematta (Esc)
+Peruuta valinta
+Colleon päätös: {0}
+Vaihtoehto {0}: {1}
+Hakemisto
+Seuraa osoitinta
+Renkaat seuraavat ääntäsi
+Kevyt hohde
+Lentää, jättää jäljen
+Meripihka ja tyyni
+Hakua ei löydy
+Yksi ravistus, selkeät sanat
+Laskeutui, vahvistettu
+Virhe
+#941
+Colleon muistiinpano: {0}
+Kopioi vastaus
+Hylkää vastaus (Esc)
+Colleon vastaus
+Piirros
+Pyyhi tämä piirros
+Pyyhi tämän ikkunan piirrokset
+Pyyhi kaikki piirrokset
+Tökkää / Ohjaa
+Tökkää pintaa
+Jatka pintaa
+Keskeytä pinta
+Ota hallintaan
+Colleo jatkaa tästä
+Keskeytä Colleo ja käytä tätä ikkunaa itse
+Palauta Colleolle
+Ota ikkuna hallintaan
+Piilota tältä tehtävältä
+Piilota esikatselu tältä tehtävältä
+Laajenna esikatselu
+#961
+Supista esikatselu
+Laajenna PiP-esikatselu
+Supista PiP-esikatselu
+Pienennä klikkaamalla
+Suurenna klikkaamalla
+Pienennä
+Suurenna
+Tökkää tätä pintaa…
+Vaatii huomiota
+Avaa Colleo klikkaamalla
+Vaihda kirjoittamiseen
+Vaihda ääneen
+ChatGPT-tilauksesi Codex CLI:n kautta. Ei API-avainta.
+Anthropic sallii Claude-tilauksen käytön vain omissa apeissaan. Lisää sen sijaan Anthropic API -avain.
+Google sallii tämän tilauksen käytön vain omissa työkaluissaan. Lisää sen sijaan Gemini API -avain.
+Käytä ChatGPT:tä
+Lisää Anthropic-avain
+Lisää Gemini-avain
+Google sallii Antigravity-tilauksen vain omissa työkaluissaan. Sen käyttö täällä voi johtaa Google-tilisi ja kaiken siinä olevan jäädyttämiseen. Gemini API -avain tekee saman ilman tätä riskiä.
+Antigravity-tilaus
+#981
+Suunnittelee Antigravity-tilauksellasi agy CLI:n kautta, älykkäällä kiintiöreitityksellä mallien Hydrogen, Helium, Carbon ja Neon välillä. Ei API-avainta.
+Auto · Tasapainotettu (Suositus)
+Hydrogen/Helium Low nopeisiin toimiin, Carbon Low visuaaliseen hahmottamiseen, Neon Medium/High syvään päättelyyn ja palautumiseen; mukautuu automaattisesti 5 h / viikkokiintiön laskiessa.
+Auto · Enimmäiskyky
+Auto · Kiintiönsäästäjä
+Pitää rutiini- ja perusvuorot Hydrogen/Helium Low -malleilla kiintiön säästämiseksi ja siirtyy Carbon Low -malliin vain tarvittaessa.
+Kiinnitetty · Gemini Carbon (Low)
+Huippuluokan visuaalinen ymmärrys minimaalisella päättelytokenien kulutuksella joka vuorolla.
+Kiinnitetty · Gemini Neon (Medium)
+Lippulaivatason päättelymalli joka vuorolla; paras tarkkuus, suurempi kiintiön kulutus.
+Kiinnitetty · Gemini Neon (High)
+Syvä lippulaivatason päättely joka vuorolla.
+Kiinnitetty · Gemini Helium (Low)
+Nopea ja tehokas suoritusmalli saatavilla kaikilla Antigravity-tasoilla.
+Kiinnitetty · Gemini Hydrogen (Low)
+Nopein vasteaika ja pienin kiintiökustannus vuoroa kohden.
+Kiinnitetty · Orchestrator (Neon)
+Antigravityn sisäänrakennettu Neon-suunnittelija yhdistettynä nopeaan suorittajaan.
+Kiinnitetty Antigravity-malliin "{0}".
+Tarkistetaan Antigravity CLI (agy)
+#1001
+Antigravity CLI:tä (agy) ei löydy. Asenna se ja suorita agy login Terminalissa.
+Antigravity CLI löytyi, kirjauduttu sisään.
+Antigravity CLI löytyi, mutta ei kirjauduttu sisään. Kirjaudu sisään käyttääksesi Antigravity-tilausta.
+Antigravity CLI löytyi; kirjautumistilaa ei voitu vahvistaa.
+Viikko: {0} % jäljellä
+Kiintiö aktiivinen
+Gemini-kiintiö ·
+Kirjautuminen kesti yli 3 minuuttia, joten se pysäytettiin. Yritä uudelleen.
+Antigravity ei saanut kirjautumista valmiiksi (paluuarvo {0}). Yritä uudelleen.
+Antigravity ei ilmoittanut aktiivisesta kirjautumisesta. Yritä uudelleen.
+Yksi avain monelle mallille: openrouter.ai/keys
+Sisältyy Colleo-tilaukseesi, ei API-avainta
+Suoritetaan tässä Macissa Ollamalla, ei avainta
+Käyttää omaa Antigravity CLI:täsi (agy login) Auto Routerilla, ei API-avainta
+Käyttää omaa Codex CLI:täsi (codex login), ei API-avainta
+Käsikirjoitettu malli ensikatseluun: ei avainta, ei verkkoa
+portti {0}
+aivojen portti
+Käytetään jo käynnissä olevia aivoja osoitteessa {0}.
+Ollama tässä Macissa. Ei avainta, ei pilveä. Asenna Ollama ja suorita kerran Terminalissa ollama pull {0}{1}. Colleo ei koskaan lataa sitä puolestasi.
+#1021
+Tunnista automaattisesti
+Englanti
+Espanja
+Ranska
+Saksa
+Portugali (Brasilia)
+Arabia
+Hindi
+Kiina
+Japani
+Korea
+Venäjä
+Colleo ei löytänyt aivojaan. Suorita Colleo-kansiossa: make app
+Colleon sisäänrakennetut aivot ovat vioittuneet. Lataa Colleo uudelleen ja korvaa appi.
+Aivojen Python-ympäristö on puutteellinen. Suorita Colleo-kansiossa: make app
+Portti {0} on toisen ohjelman käytössä. Lopeta se tai vaihda aivojen URL-osoite Asetuksissa.
+Kansio ~/.colleo on jaettu muiden käyttäjien kanssa. Suorita: chmod 700 ~/.colleo
+Aivot vaativat Python 3.11:n tai uudemman. Suorita: make app
+Aivot pysähtyivät: {0}
+Aivot eivät käynnistyneet. Katso ~/Library/Logs/Colleo/brain.log
+#1041
+ChatGPT-tilaus
+Suunnittelee ChatGPT-tilauksellasi kirjautumasi Codex CLI:n kautta. Ei API-avainta; Colleo vain suorittaa CLI:n eikä koskaan lue Codex-kirjautumistasi.
+Tarkistetaan Codex CLI
+Codex CLI:tä ei löydy. Asenna se ja suorita codex login Terminalissa.
+Codex CLI löytyi, kirjauduttu ChatGPT:llä.
+Codex on kirjautunut API-avaimella, ei ChatGPT-tilauksella. Kirjaudu ChatGPT:llä käyttääksesi tilausta.
+Codex CLI löytyi, mutta ei kirjauduttu sisään. Kirjaudu ChatGPT:llä käyttääksesi tilausta.
+Codex CLI löytyi; kirjautumistilaa ei voitu selvittää.
+Codex on yhä kirjautunut API-avaimella. Valitse sivulta "Sign in with ChatGPT".
+Codex ei saanut kirjautumista valmiiksi (paluuarvo {0}). Yritä uudelleen.
+Codex ei ilmoittanut ChatGPT-kirjautumisesta. Yritä uudelleen.
+Vain tehokäyttäjille. Colleo kysyy jokaisen vaiheen suoraan Claude-tilaukseltasi, mikä on noin kolmanneksen nopeampaa. Anthropic ei selvästi salli tätä ja voi rajoittaa tai sulkea tilisi. Käytät tätä omalla vastuullasi. Pois: STABLE-yhteys.
+Vain tehokäyttäjille. Colleo kysyy jokaisen vaiheen suoraan Google-tilaukseltasi. Googlen ehdot eivät salli tätä, ja se voi jäädyttää Google-tilisi. Se ei ole juurikaan nopeampi kuin STABLE. Käytät tätä omalla vastuullasi. Pois: STABLE-yhteys.
+API-avain, maksullinen
+Sisältyy tilaukseesi
+STABLE
+Colleo AI
+Lisää tulee {0}.
+Lisää tulee seuraavan maksun yhteydessä.
+Tämän viikon AI on käytetty loppuun. {0}
+#1061
+{0} % tämän viikon AI:sta on jäljellä. {1}
+{0} on puheoikotiesi, joten se ei voi myös avata komentoruutua. {1}
+{0} on pysäytysoikotiesi, joten se ei voi myös avata komentoruutua. {1}
+{0} vaihtaa näppäimistön syöttötavan tässä Macissa. {1}
+{0} on jo toisen apin käytössä. {1}
+Ei yhteyttä, käytetään järjestelmän oletusta
+Kesti liian kauan, joten pysäytin
+Jäin jumiin samaan vaiheeseen, joten pysäytin
+Vaiheet loppuivat kesken ennen valmistumista
+Valmis, mutta en voinut vahvistaa sitä
+Tuo komento ei suorittunut
+Toinen agentti toimii parhaillaan
+Toimintalukkoa ei voida luoda
+Näytön kaappaus pysähtyi
+Tuo ei onnistunut
+Odota hetki tai valitse toinen malli.
+Yritä uudelleen tai valitse nopeampi malli.
+Tarkista yhteys tai välityspalvelin ja yritä uudelleen.
+Malli hylkäsi avaimen
+Malli on varattu tai kiintiö on loppu
+#1081
+Mallilla kesti liian kauan
+Malliin ei saatu yhteyttä
+Syötä avain uudelleen
+Odota hetki
+Yritä hetken kuluttua uudelleen
+Tarkista yhteys
+Yhteys aivoihin katkesi. Yhdistetään uudelleen
+Colleo menetti yhteyden aivoihin
+Takaisin verkossa
+Colleo on taas yhteydessä aivoihin. Yhteyden katketessa käynnissä ollut tehtävä pysäytettiin; pyydä uudelleen sen suorittamista.
+Aivoihin ei saada yhteyttä
+Colleo ei saanut yhteyttä aivoihin {0} yrityksen jälkeen
+{0} on valittu: Live on pois päältä
+Ääni pysyy tässä Macissa: Live on pois päältä
+Aivot pitävät äänen paikallisena: Live on pois päältä
+Järjestelmän ja appien suojauksen ohitus
+Käyttöapu
+Tässä macOS-versiossa Colleon kaltaisten appien Käyttöapu on nimeltään {0}. Voit valita vain ne apit, joita Colleo saa ohjata (Kysy ensin tai Milloin tahansa) järjestelmän suojausten ohittamisen sijaan.
+Colleo ja OpenRouter
+{0} ({1}-malli)
+#1101
+tuntematon puheentunnistuspalvelu
+{0}-palvelin osoitteessa {1}
+Colleo lukee näyttöäsi, ääntäsi ja käyttämäsi apin tekstiä vain tässä Macissa, kun se on käynnissä.
+Colleo lähettää näyttösi ja käyttämäsi apin tekstin kohteeseen {0}, kun se on käynnissä. Äänesi pysyy tässä Macissa.
+Colleo lähettää näyttösi, äänesi ja käyttämäsi apin tekstin kohteeseen {0}, kun se on käynnissä.
+Jos puheasetuksesi ei pysty muuntamaan puhetta tekstiksi, Applen puheentunnistus tekee sen tässä Macissa. Mitään ei lähetetä sitä varten.
+Yhden apin muistiinpanot pysyvät tässä Macissa: valitsemasi malli toimii täällä.
+Yhden apin muistiinpanot lähetetään kohteeseen {0} pyyntöjen mukana, kun kyseinen appi on Colleossa työn alla tai etualalla.
+Muisti on päällä: pyyntöjesi mukana kulkee myös lyhyt lista viimeaikaisista tehtävistäsi ja ilmoittamistasi mieltymyksistä, joita säilytetään vain tässä Macissa polussa ~/.colleo.
+Muisti on päällä: viimeaikaiset tehtäväsi ja ilmoittamasi mieltymykset pysyvät tässä Macissa polussa ~/.colleo.
+Uutta edellisen suostumuksesi jälkeen: {0}.
+Yksityinen tila lähettää vain valitsemasi apin ikkunat.
+Yksityinen: ei valittua appia
+Pysyy tässä Macissa
+Jaetaan kohteelle {0} kysyttäessä
+Näyttösi, äänesi ja apin teksti pysyvät tässä Macissa
+Lähetetään näyttösi ja apin teksti kohteeseen {0}{1}
+Jaetaan kohteelle {0} kysyttäessä: näyttösi ja apin teksti{1}
+Lähetetään näyttösi, äänesi ja apin teksti kohteeseen {0}
+Jaetaan kohteelle {0} kysyttäessä: näyttösi, äänesi ja apin teksti
+#1121
+Yksityinen tila: valitse jaettava appi Asetuksista
+Yksityinen: vain {0}, ja se pysyy tässä Macissa
+Yksityinen: lähetetään vain {0} kohteeseen {1}{2}
+Yksityinen: vain {0}, jaetaan kohteelle {1} kysyttäessä{2}
+Salli näytön tallennus Colleolle
+Onko se jo päällä Colleolle Järjestelmäasetuksissa? macOS voi säilyttää vanhemman kopion tiedon päivityksen tai uudelleenkäännöksen jälkeen. Valitse kohdassa {0} Colleo, poista se painamalla - ja lisää tämä kopio painamalla +. Lopeta sitten Colleo ja avaa se uudelleen.
+Salli käyttöapu Colleolle
+Salli Colleo suojauksen ohituksessa
+Salli mikrofoni Colleolle
+Mikrofoni on estetty täällä
+Colleo ei kuule sinua: mikrofoni on rajoitettu tässä Macissa (profiilin tai Ruutuajan vuoksi). Kirjoita pyyntösi sen sijaan.
+Avain tarkistettu ja tallennettu Avainnippuun.
+Avain hyväksytty ja tallennettu, mutta palveluntarjoajan mukaan sen raja on täynnä tai saldo lopussa.
+Palveluntarjoaja hylkäsi tämän avaimen. Tarkista se ja liitä uudelleen.
+Avainta ei voitu tarkistaa (ei yhteyttä?). Tallenna se silti tai yritä uudelleen.
+Tallennettu Avainnippuun, ei vahvistettu: mukautettu perus-URL-osoitteesi ei voinut vahvistaa avainta.
+Tämä Mac
+Ilmoitetut mieltymykset:
+Viimeaikaiset tehtävät (uusin ensin):
+Tämä on Demo-malli. Se on käsikirjoitettu esittely: se näyttää suunnitelman ja missä se toimisi, mutta se ei koskaan klikkaa tai kirjoita. Valitse oikea malli saadaksesi työt tehtyä.
+#1141
+Tililläsi ei ole nyt sisältyvää tekoälyä.
+{0} tarvitsee avaimen ennen kuin se voi toimia.
+Käytä Colleo AI:ta
+Valitse oikea malli
+{0} % tehtävistä
+kaikki turvatarkistukset läpäisty
+{0} % turvatarkistuksista läpäisty
+{0}: {1} mitattu suunnittelutestissä toisen palveluntarjoajan ({2}) kautta.{3}
+{0}: ei vielä mitattu suunnittelutestissä, joten käytetään sen tavallista oletusta.
+{0}: ei vielä mitattu.
+Paras kokonaisuus
+Paras hinta-laatusuhde
+Paras paikallinen
+Agentti
+Mitä lähetetään
+Käyttöoikeudet
+Tiimi
+Harjoittelu
+Harjoittelu, valinnainen
+Vaihe {0}/{1}
+#1161
+Esc painettu kahdesti
+Herkkä
+Vakio
+Avustava
+Pieninkin osoittimen liike pysäyttää tehtävän.
+Lyhyt osoittimen liike pysäyttää tehtävän.
+Peliohjaimille, pääosoittimille ja muille apuvälineille: ajautuminen ohitetaan, mutta tarkoituksellinen liike pysäyttää tehtävän silti.
+Optio
+Vaihto
+Komento
+Välilyönti
+Rivinvaihto
+Sarkain
+Poista
+Esc
+Poista eteenpäin
+Alkuun
+Loppuun
+Sivu ylös
+Sivu alas
+#1181
+Näppäin {0}
+Muu kuin näppäimistön syöttötapa
+{0} vaihtaa myös näppäimistön syöttölähdettä tässä Macissa. Valitse toinen oikotie, esimerkiksi {1}.
+Finder-haku
+Emojit ja symbolit
+appien vaihtaja
+ikkunoiden vaihtaminen
+Lopeta
+Kirjaudu ulos
+Lukitse näyttö
+Pakota lopettamaan
+Sulje ikkuna
+Kätke
+Kätke muut
+Pienennä
+Asetukset jokaisessa apissa
+Koko näyttö
+Tulosta
+Etsi
+Uusi välilehti
+#1201
+Näyttökuva
+Ohje
+Appien Exposé
+Tilojen vaihtaminen
+Valitse edellinen syöttölähde (vain jos syöttölähteitä on enemmän kuin yksi)
+Valitse seuraava syöttölähde (vain jos syöttölähteitä on enemmän kuin yksi)
+Esc on varattu pysäyttämiseen: Esc kahdesti pysäyttää aina kaiken.
+Puhuminen ja pysäytys tarvitsevat eri oikotiet.
+Lisää ⌃, ⌥ tai ⌘, jotta tavallinen kirjoittaminen ei koskaan käynnistä sitä.
+macOS käyttää yhdistelmää {0} toimintoon {1}.
+{0} on jo Colleon oikotie. Jokainen tarvitsee omat näppäimensä.
+Lataus pysähtyi. Yritä uudelleen.
+Sinä
+Colleo ei voinut lukea päivitystarkistuksen vastausta. Yritä myöhemmin uudelleen.
+Colleo on ajan tasalla.
+Tämä versio ei voi vahvistaa päivityksiä.
+Tälle Macille ei ole versiota.
+Päivitys ei olisi uudempi kuin {0}, joten se hylättiin.
+Pysäytä ensin nykyinen tehtävä. Colleo käynnistyy uudelleen asentaakseen päivityksen.
+Päivitystarkistus ei valmistunut. Yritä myöhemmin uudelleen.
+#1221
+Lataus ei valmistunut. Yritä myöhemmin uudelleen.
+Tätä versiota ei ole notarisoitu. Colleo tarkisti sen sijaan allekirjoitetun päivitysluettelon ja latauksen SHA-256-tarkistussumman. Uudelleenkäynnistyksen jälkeen macOS pyytää sinua sallimaan näytön tallennuksen, käyttöavun ja mikrofonin uudelleen.
+Asennetun Colleon allekirjoitusta ei voi vahvistaa; asenna uudelleen julkaisusivulta.
+Ladatun apin koodiallekirjoitus on rikki, joten sitä ei asennettu.
+Ladatun apin on allekirjoittanut eri kehittäjä ({0}), joten sitä ei asennettu.
+Allekirjoitettu luettelo nimeää toisen kehittäjän ({0}), joten päivitystä ei asennettu.
+Ladattua levytiedostoa ei voitu avata (hdiutil {0}).
+Levytiedostossa ei ole Colleo.appia, joten mitään ei asennettu.
+Levytiedoston Colleo.app on linkki tai tiedosto, ei appi, joten mitään ei asennettu.
+Uutta versiota ei voitu kopioida Colleon viereen: {0}
+Ladattu appi ei ole Colleo ({0}), joten sitä ei asennettu.
+Ladattu appi on versio {0}, ei {1}, joten sitä ei asennettu.
+Päivitys palaisi vanhempaan versioon, joten sitä ei asennettu.
+Colleota ei voitu korvata ({0}). Mitään ei muutettu.
+Edellinen versio ei ole enää tässä Macissa.
+Palaaminen ei onnistunut ({0}). Mitään ei muutettu.
+{0} tarvitsee avaimen. Liitä se kohdassa Asetukset > Mallit.
+Syötä kelvollinen ws://- tai wss://-osoite kohdassa Asetukset > Brain.
+Ensimmäinen tarkastelu vaatii, että Colleo käynnistää oman Braininsa tässä Macissa (Asetukset > Brain).
+Hiiren haltuunotto tarvitsee syötteen seurannan, jotta hiiren koskettaminen voi keskeyttää Colleon. Laita se päälle kohdassa Järjestelmäasetukset > Tietosuoja ja suojaus ja yritä uudelleen.
+#1241
+Kieli
+Käynnistä Colleo uudelleen
+Sama kuin tässä Macissa
+Ei nyt? Jatka ja laita ne päälle myöhemmin kohdassa Asetukset > Tietosuoja. Jos macOS pyytää lopettamaan ja avaamaan uudelleen, käyttöönotto palaa tähän.
+Avaa Tietosuoja ja suojaus > {0}. Laita Colleo päälle siellä.
+Laita Colleo päälle kohdassa Tietosuoja ja suojaus > Mikrofoni.
+Automaattinen tila on päällä: se toimii kysymättä. Jos haluat hyväksyä lähetykset, poistot ja maksut ensin, valitse Lupa kohdassa Asetukset > Turvallisuus.
+Pidä {0} painettuna puhuaksesi missä tahansa apissa. Vaihda se kohdassa Asetukset > Oikotiet.
+Laitteessa toimiva puheentunnistus tarvitsee Python 3.12:n tai 3.13:n tässä Brainissa. Voit silti käyttää pilveä tai määrittää sen myöhemmin kohdassa Asetukset > Ääni.
+Apple Speech on valmis käyttöön. Mitään ei ladata ennen kuin valitset toisen mallin. Voit jatkaa ilman sitä ja valita sen myöhemmin kohdassa Asetukset > Ääni.
+Colleo tarvitsee käyttöavun luvan piilottaakseen salasanakentät, joten näyttöä ei lähetetä ennen kuin se on sallittu kohdassa Järjestelmäasetukset > Tietosuoja ja suojaus > Käyttöapu.
+Hyväksy Colleo kohdassa Järjestelmäasetukset > Yleiset > Kirjautumiskohteet.
+Käytetään Applen laitteessa toimivaa puheentunnistusta, kunnes puheasetuksesi toimii (Asetukset > Ääni).
+Colleon Brain, jota tämä appi ei käynnistänyt, käyttää porttia {0}, joten Colleo ei yhdistänyt siihen. Lopeta kyseinen Brain, tai jos haluat käyttää itse käynnistämääsi Brainia, poista Käynnistä Brain automaattisesti käytöstä kohdassa Asetukset > Brain.
+Portti {0} ja seuraavat {1} ovat muiden ohjelmien (eivät Colleon Brainin) käytössä, joten Colleon Brain ei voinut käynnistyä. Lopeta jokin niistä (näet mitkä komennolla: lsof -nP -iTCP:{2} -sTCP:LISTEN) tai aseta toinen portti kohdassa Asetukset > Brain.
+Colleon käynnistämä Brain ei ole käynnissä, joten Colleo ei yhdistänyt. Yritä uudelleen, tai jos haluat käyttää itse käynnistämääsi Brainia, poista Käynnistä Brain automaattisesti käytöstä kohdassa Asetukset > Brain.
+Valitse toinen kohdassa Asetukset > Oikotiet > Avaa komentoruutu.
+Syötä avain uudelleen kohdassa Asetukset > Mallit.
+Käyttääksesi Liveä valitse kohdassa Asetukset > Ääni Puheentunnistukseksi Pilvi ja poista Ääni pysyy tässä Macissa käytöstä.
+Käyttääksesi Liveä valitse Pilvi vaihtoehdon {0} sijaan kohdassa Asetukset > Ääni > Puheentunnistus.
+#1261
+Käyttääksesi Liveä poista Ääni pysyy tässä Macissa käytöstä kohdassa Asetukset > Ääni.
+Käyttääksesi Liveä käynnistä Brain pilvi-stt:llä (--stt) tai aseta stt tiedostossa ~/.config/colleo/config.toml. Jos muutit juuri kohtaa Asetukset > Ääni, yritä hetken kuluttua uudelleen.
+Järjestelmäasetukset > Tietosuoja ja suojaus
+Colleo ei näe näyttöä: Näytön tallennus on pois päältä Colleolle. Avaa {0} > Näytön ja järjestelmän äänen tallennus, laita Colleo päälle (ei päätettäsi), lopeta sitten Colleo ja avaa se uudelleen. Jos se on jo päällä, poista Colleo painamalla - ja lisää tämä kopio painamalla +.
+Colleo ei voi lukea tai käyttää muita appeja: {0} on pois päältä Colleolle, joten näyttöä ei lähetetä eikä mitään klikata tai kirjoiteta. Avaa {1} > {2}, laita Colleo päälle (ei päätettäsi). Jos se on jo päällä, laita se pois päältä ja takaisin päälle, tai poista Colleo painamalla - ja lisää tämä kopio painamalla +.
+Colleo ei kuule sinua: mikrofoni on pois päältä Colleolle. Avaa {0} > Mikrofoni ja laita Colleo päälle, tai kirjoita pyyntösi sen sijaan.
+Tarkka ja nopea, 25 eurooppalaista kieltä.
+Nopein, mutta jättää enemmän sanoja väliin. Englanti, ranska, saksa tai espanja. Käyttää oletuksena Macisi kieltä.
+Pienin, 99 kieltä. Noin 2 s lausetta kohden Intel Macilla; heikko yksittäisissä sanoissa.
+Tarkka, 99 kieltä. Hidas ilman uudempaa Macia: noin 10 s lausetta kohden Intelillä. Käyttää enintään 4 Gt muistia.
+Apple Speech
+Sisäänrakennettu
+Osa macOS:ää, kevyt millä tahansa Macilla. Oma kielesi ja englanti, ei avainta.
+Puhemallia ei voitu asentaa.
+Puhemallia ei voitu poistaa.
+Puheoikotiesi on nyt {0}. macOS käyttää yhdistelmää {1} näppäimistön syöttölähteen vaihtamiseen tässä Macissa. Vaihda se kohdassa Asetukset > Oikotiet.
+Rauhallinen
+Eläväinen
+Näyttävä
+Tai palaa takaisin ja valitse Demo-malli.
+#1281
+{0} ms:ssa
+Laita se päälle tässä tai myöhemmin kohdassa Asetukset > Tietosuoja.
+macOS kysyy sinulta kerran
+4 $ kuukaudessa. Kirjaudu sisään Googlella, skannaa koodi, valmista. Kaikki on sinetöity tässä Macissa, joten palvelin ei voi lukea sitä.
+1. Skannaa tämä puhelimellasi tai iPadillasi
+2. Jos se kysyy, syötä tämä koodi
+2. Syötä tämä koodi
+macOS-käyttöoikeudet
+lukee sitä…
+lukevat sitä…
+Siihen asti valitse ChatGPT-tilauksesi tai oma avaimesi Asetuksista.
+macOS ajaa Colleota väliaikaisesta kopiosta. Siirrä Colleo Apit-kansioon, avaa se sieltä ja tarkista sitten uudelleen.
+Paina {0} kirjoittaaksesi,
+{0}-avaimesi on tallennettu Colleoon, mutta tämä Brain käynnistettiin apin ulkopuolella ja käyttää omaa ympäristöään ({1}).
+Live suoratoistaa äänesi mallilleen.
+Olet kirjautunut ChatGPT:hen Codex CLI:ssä, joten Colleo voi käyttää kyseistä tilausta ilman API-avainta.
+Se sisältyy Colleo-tilaukseesi.
+{0}-avaimesi on jo tallennettu.
+Valitse toinen malli kohdassa Asetukset > Mallit.
+Liitä se kohdassa Asetukset > Mallit tai valitse toinen malli.
+#1301
+Se ei läpäissyt turvatarkistusta, joten se ei ole koskaan oletuksena.
+Myös Rivinvaihto tekee tämän.
+Käynnissä olevia projekteja: {0}
+Odottaa sinua: {0}
+Valmiina tarkasteltavaksi: {0}
+{0} odottaa vastaustasi kohteessa {1}
+{0} lukee sitä…
+{0} lukevat sitä…
+Odottaa vastaustasi
+Saa ilmoitukset
+Macisi
+Ei yhteyttä. Yritä hetken kuluttua uudelleen.
+Macisi ei vastannut.
+Macisi on offline-tilassa. Se saa tämän, kun se on taas verkossa.
+Tiedostoa ei voitu lähettää.
+Yhteys katkesi.
+Mac lopetti sen.
+Odotetaan Maciasi
+Avaa Colleo Macissasi. Se mitä se tekee, näkyy tässä.
+{0} uutta
+#1321
+Kanavat
+Mac ei ole verkossa. Näet aiemman tilanteen.
+Ei yhteyttä. Yritetään uudelleen…
+Tiedä, milloin tiimisi tarvitsee sinua
+Kysymykset ja tulokset tavoittavat sinut, kun Colleo on suljettu.
+Ota ilmoitukset käyttöön
+Kuvat, linkit ja muistiinpanot
+Pyydä mitä vain, kuten hakupalkissa
+Vastauksesi
+Mac ei ole verkossa
+Näytä näyttö
+Mitä Macin pitäisi tehdä?
+Kirjoita se kuten hakupalkkiin.
+Kysy Macilta
+Piirrä
+Mac tekee suunnitelman. Sinulta kysytään ennen kuin kukaan aloittaa.
+Kuvia, linkkejä ja muistiinpanoja sinulta ja kollegoiltasi.
+Kirjoita muistiinpano tai liitä linkki
+Seuraa: {0}
+Kerro: {0}
+#1341
+Sano hei
+Kollegasi kirjoittavat tähän työskennellessään.
+Viesti, @ mainitaksesi
+Avaa PDF
+Poista {0} taululta
+Poistetaanko tämä taululta?
+Poista
+Suunnitelma
+Älä tee sitä
+Ei vielä suunnitelmaa
+Kirjoita alle, mitä pitäisi tehdä.
+{0} tiedostoa muuttui. Kansiosi pysyy ennallaan, kunnes yhdistät.
+Yhdistetäänkö valmis työ kansioosi?
+Yhdistä
+Merkitse ratkaistuksi
+Pysäytetäänkö projekti? Valmiit vaiheet säilyvät.
+Puhu pitämällä pohjassa
+Piirrä, kuva tai muistiinpano
+Lähetetään…
+Taululla näkyy kuvia, videoita ja PDF-tiedostoja.
+#1361
+Kuva puhelimesta
+Se on taululla ja keskustelussa.
+Näytä tiimille
+Pikapiirros
+Sormella tai kynällä
+Pikamuistiinpano
+Muistilappu taululle
+Muistiinpano taululle
+Kirjoita se
+Kiinnitä
+Kuva tai tiedosto
+Kuva, video tai PDF
+Valmiina sinulle
+Muuta: {0}
+Mac ei ole verkossa. Yritä uudelleen, kun se on taas verkossa.
+Verkkosivu, opinnäytetyö, matka…
+Kuka tekee
+Valitse vähintään yksi kollega.
+Poistetaanko {0}? Oma kansiosi säilyy ennallaan.
+Poista projekti
+#1381
+Ensimmäinen tehtävä
+Mitä heidän pitäisi tehdä? Voit kertoa sen myös myöhemmin.
+Minne tiedostot menevät
+Uusi kansio
+Sama kuin {0}
+Luo
+Anna projektille nimi.
+Yksi sana, kuten Mia
+Suunnittelu, tutkimus, testaus…
+Käytä koko näyttöä
+Kysyy sinulta ensin
+Kysymättä
+Uusi kollega
+Anna kollegallesi nimi.
+Poistetaanko {0} tiimistäsi?
+Poista kollega
+Macisi asetukset näkyvät täällä, kun Colleo on auki siellä.
+Tämä laite
+Ilmoitukset
+Kaikki tärkeä
+#1401
+Vain tarvittaessa
+Animaatiot
+Vähennä liikettä on päällä, joten vain häivytykset näytetään
+Colleon pääsy oikeaan hiireen, kysymysten poisto, näppäimet ja macOS-käyttöoikeudet ovat vain Macilla.
+Pieni ja nopea
+Hieman joustoa
+Hyppyjä, venytystä ja enemmän joustoa
+Kysymykset, tulokset ja edistyminen
+Vain kun minua tarvitaan
+Kysymykset ja käyttöoikeudet
+Näet sen, kun avaat Colleon
+Lisää Colleo iPhonessa ja iPadissa Koti-valikkoon ja avaa se sieltä. Silloin ilmoitukset toimivat.
+Tämä on ”{0}” Macillasi. Voit poistaa sen siellä kohdasta Asetukset > Puhelin ja iPad.
+Colleon ilmoitukset on estetty puhelimesi asetuksissa.
+Kuulet kaikesta tärkeästä.
+Kuulet Colleosta, kun sinua tarvitaan.
+Ilmoituksia ei voitu ottaa käyttöön. {0}
+Kirjoita vastaus
+Macin näyttö
+{0}:n ikkuna
+#1421
+Haetaan kuvaa…
+Keskeytetty, yhteys on hidas. Napauta katsoaksesi.
+Katso
+Piirrä päälle
+Kuvaa ei ole vielä.
+Vasen
+Oikea
+Ylös
+Alas
+Macisi näyttö hallinnassasi
+Caps Lock
+Osoitin
+Kosketus
+Ohjauslevy
+Näppäimistö
+Puhelimen näppäimet
+Tietokoneen näppäimet
+Kirjoitus
+Kenttä
+Sulje näppäimistö
+#1441
+Kirjoita Macilla
+Kirjoitus menee suoraan Macille
+Kirjoita ensin ja lähetä sitten Macille
+Luo projekti ensin, jotta tiimi näkee sen.
+Tähän kuvaan ei voi piirtää.
+Piirtoalue
+Musta
+Punainen
+Sininen
+Vihreä
+Sano jotain, @ mainitaksesi
+Muutama sana siitä
+Muistiinpanot: {0}
+Luonnos
+Piirrä kuvaan
+Kuunnellaan… lähetä päästämällä irti
+Salli mikrofoni Colleolle puhelimesi asetuksissa.
+Pidä painiketta pohjassa puhuessasi.
+Lähetetty
+Äänitystä ei voitu lukea. Yritä uudelleen.
+#1461
+Lisää Colleo Koti-valikkoon
+Lisää Koti-valikkoon
+Vain sieltä se voi lähettää sinulle ilmoituksia.
+Käytä selaimessa sen sijaan
+Android-puhelin
+Koodi Maciltasi
+Ei yhteyttä. Yritä uudelleen.
+Yhdistä Maciin
+Avaa Macillasi Colleo ja sitten Asetukset > Puhelin ja iPad. Syötä siellä näkyvä koodi.
+Tiedosto on tyhjä.
+Tiedosto on suurempi kuin {0} Mt.
+Tämä tiedosto on kadonnut.
+Tämä osoite on live-yhteyksiä varten.
+Cloudflare Access ei suojaa tätä osoitetta vielä, tai et ole kirjautunut sisään. Colleo pysyy suljettuna siihen asti.
+Tällaista tiedostoa ei ole.
+Täällä ei ole mitään.
+Ei tästä sovelluksesta.
+Tätä puhelinta ei ole yhdistetty.
+Se ei onnistunut. Yritä uudelleen.
+Tämä koodi ei ole enää voimassa. Hae uusi Maciltasi.
+#1481
+Liian monta yritystä. Hae uusi koodi Maciltasi.
+Se ei ole oikea koodi. Tarkista se Maciltasi.
+Puhelin
+Mac ei voi tehdä sitä.
+Macilla on jo liikaa odottamassa.
+Tämä palvelin ei ole yhteydessä Maciisi. Älä käytä sitä ja päivitä Colleo Macillasi.
+Viestiä ei voitu avata.
+Tämän kuukauden live-näyttöaika on käytetty. Se alkaa taas ensi kuussa.
+Tällaista osaa ei ole.
+Tämän kuukauden raja on saavutettu.
+Tämän tilin palvelintilaus on päättynyt.
+Kirjaudu ensin sisään.
+Tällä tilillä ei ole palvelintilausta.
+Macillasi ei ole nyt koodia. Hae uusi sieltä.
+Liian monta yritystä. Odota hetki.
+Tilauksesi on päättynyt. Uusi se jatkaaksesi.
+Se ei toimi näin.
+Tämä Mac ei ole kirjautunut sisään.
+Colleo-tietosi poistetaan pian
+Tällä tilillä on {0} laitetta. Poista yksi Maciltasi ensin.
+#1501
+Toista laitetta yhdistetään. Yritä hetken kuluttua uudelleen.
+Macisi ei vastannut. Tarkista, että se on päällä ja verkossa.
+5 Gt tiedostotilaa on täynnä. Poista jotain taululta.
+Tililläsi on uusi Mac
+Tämän kuukauden raja on saavutettu. Se alkaa taas ensi kuussa.
+Uusi osoite ei vastaa vielä. Odota minuutti ja paina Yritä uudelleen.
+Cloudflare sanoi: {0}
+Tämä tunnus ei tavoita mitään tiliä. Valitse tilisi kohdasta Account Resources ja liitä sitten uusi tunnus.
+Mihin Cloudflare-tiliin sen pitäisi kuulua?
+Millä sähköpostiosoitteella haluat kirjautua sisään puhelimellasi?
+Cloudflare ei hyväksy tätä tunnusta. Luo uusi ja liitä se kokonaan.
+Tunnus ei saa käyttää kohdetta ”{0}”. Lisää Cloudflaren tunnussivulla ”{1}” ja Edit, ja liitä sitten uusi tunnus.
+Tämä tunnus on eri Cloudflare-tilille kuin puhelinpalvelin. Käytä tiliä, jolla otit sen käyttöön.
+Cloudflareen ei saatu yhteyttä ({0}). Tarkista verkkoyhteys ja yritä uudelleen.
+Avaa Zero Trust Cloudflaressa kerran ja valitse ilmainen tilaus. Paina sitten Yritä uudelleen.
+Ota R2-tallennustila käyttöön Cloudflaressa kerran. Siinä on ilmainen osuus, mutta Cloudflare kysyy maksutapaa. Paina sitten Yritä uudelleen.
+Kirjautuminen ei suojannut osoitetta, joten se suljettiin taas. Paina Yritä uudelleen.
+yhdistä ensin verkkoon, jotta puhelimet ja niiden tiedot voidaan poistaa
+Olet jo tällä Macilla.
+Näytön katselu on pois päältä. Laita se päälle Macillasi kohdasta Asetukset > Puhelin ja iPad.
+#1521
+Macin hallinta on pois päältä. Laita se päälle Macillasi kohdasta Asetukset > Puhelin ja iPad.
+Toinen laite hallitsee Maciasi nyt.
+Macisi ei sallinut sitä.
+Tuo tiedosto ei ole puhelimestasi.
+Tuo projekti on kadonnut.
+Valitse ensin projekti.
+Tätä voi muuttaa vain Macillasi.
+Tuo ei ole yksi vaihtoehdoista.
+Macisi työskentelee. Muuta tätä, kun se on valmis, tai pysäytä se ensin.
+Mitään ei kuulunut. Pidä painiketta pohjassa puhuessasi.
+Tuohon on jo vastattu.
+Valitse yksi vastauksista.
+{0} ei käytä sovellusta nyt.
+Live-kuvaa ei ole juuri nyt.
+Tiedosto ei saapunut perille. Lähetä se uudelleen.
+Macisi kysyy
+Se haluaa käyttää hiirtäsi ja näppäimistöäsi. Vastaa Macillasi. {0}
+Macisi on valmis
+Se ei onnistunut Macillasi.
+Mac ei pystynyt muuttamaan tätä tekstiksi. Kirjoita se tai ota puhe käyttöön Colleon asetuksissa.
+#1541
+Kirjoita ensin vastaus.
+Piirros ei tullut perille. Lähetä se uudelleen.
+Tiedosto on liian suuri.
+Tiedosto ei tullut perille kokonaan. Lähetä se uudelleen.
+{0} kysyy
+Tuo kollega on poissa.
+Kollegan päästäminen koko näytölle kysymättä onnistuu vain Macilla.
+Suunnitelma on muuttunut. Katso se uudelleen.
+Kerro, mitä Macin pitäisi tehdä.
+{0} ei ole asennettuna tähän Maciin
+appi lopetti näytön lähettämisen: {0}
+live-tila on pois päältä, kun ääni pysyy tällä Macilla
+{0}: Live-tila lähettäisi äänesi suoraan sen mallille
+Puhetta ei kuulunut
+Mitään ei tehty: appi lopetti näytön lähettämisen ({0}).
+Ei vielä näyttökuvaa: Colleo tarvitsee Näytön tallennus -luvan toimiakseen.
+Tekstitetään yhä, yritä uudelleen
+Ei ääntä: pidä puhenäppäimiä pohjassa
+”{0}” ei käynnistynyt: {1}
+valitse tälle projektille vähintään yksi kollega
+#1561
+pysäytä projekti ensin tai yhdistä sen työ
+appi ei ole yhdistetty
+ei ole vielä projektia, josta puhua
+kokous vaatii käynnissä olevan projektin
+tuo projekti on poissa
+kerro, mitä tiimisi pitäisi tehdä
+tällä kollegalla on yhä työtä kohteessa {0}
+Applen puheentunnistus tarvitsee Colleo-apin.
+Applen puheentunnistus ei vastannut
+Viimeistellään yhä edellistä vaihetta. Sano tuo uudelleen.
+Tuota ei saatu kuuluviin: {0}
+suunnitelman muokkaus tarvitsee vaiheet
+kerro, mitä muutetaan
+vaiheen aika loppui
+Malli ei pystynyt laatimaan suunnitelmaa. Yritä uudelleen tai valitse toinen malli.
+taululla näkyy kuvia (png, jpg, gif, webp, heic), videoita (mp4, mov) ja PDF-tiedostoja
+kansiota {0} ei ole
+{0} ei ole vielä git-projekti, joten kollegat eivät voi työskennellä sen kopiolla
+git ei pystynyt yhdistämään: {0}
+yhdistetty työ on ristiriidassa tämän kopion kanssa
+#1581
+samat rivit muuttuivat molemmilla puolilla:
+{0} lakkasi vastaamasta
+{0} lähetti enemmän kuin Colleo pystyy lukemaan
+tiimi työskentelee yhä tämän projektin parissa
+ketään ei ole nimetty kohteeseen ”{0}”
+projekti tarvitsee vähintään yhden kollegan
+{0} työskentelee yhä tässä projektissa
+ei ole mitään valmista yhdistettäväksi
+käyttäjä keskeytti työn
+tiimissä voi olla enintään {0} kollegaa
+nimi on yksi sana, kuten Mia
+kollega nimeltä {0} on jo olemassa
+Colleo ei ole auki Macissasi.
+Napauta Jaa Safarissa.
+Valitse ”Lisää Koti-valikkoon”.
+Avaa Colleo siellä ja syötä Macissa näkyvä koodi.
+Sama kuin tässä laitteessa
+Tilit eivät ole vielä auki. Itse appi on ilmainen eikä tarvitse tiliä.
+Tämä kirjautuminen aloitettiin muualla tai se kesti liian kauan.
+Google ei vahvistanut kirjautumista.
+#1601
+Googlen vastaus ei koskenut tätä kirjautumista.
+Tällä Google-tilillä ei ole vahvistettua sähköpostiosoitetta.
+Suojaa tilisi
+6 numeroa apista
+Colleo vaatii toisen vaiheen, koska tämä tili johtaa tietokoneellesi. Skannaa tämä Google Authenticatorilla tai muulla todennusapilla.
+En voi skannata sitä
+Syötä tämä avain appiin:
+Syötä koodisi
+Koodi
+Avaa todennusappisi ja syötä Colleon 6 numeroa. Jos kadotit apin, käytä jotakin palautuskoodeistasi.
+Liian monta väärää koodia. Odota 15 minuuttia ja yritä uudelleen.
+Tuo ei ole oikea koodi. Tarkista, että puhelimesi kello on ajassa, ja käytä uusinta koodia.
+Pidä nämä koodit tallessa
+Jokaisella pääset sisään kerran, jos kadotat todennusappisi. Kirjoita ne muistiin tai tallenna salasanojen hallintaan. Et näe niitä enää uudelleen.
+Olen tallentanut ne
+Meidän palvelimemme
+Puhelimesi ja iPadisi yhdistettyinä ja suojattuina. 200 tuntia live-näyttöä kuukaudessa, 5 Gt tiedostoille.
+Valitse palvelin
+Tekoäly mukana
+GLM 5.3 Flash sisäänrakennettuna Colleoon. Jopa 15 $ tekoälykäyttöä, vähintään 7,50 $, mallin virallisen hinnan mukaan.
+#1621
+Valitse tekoäly
+Molemmat
+Palvelin ja tekoäly yhdellä maksulla.
+Valitse molemmat
+Kirjaudu ulos tällä laitteella
+Kirjoita DELETE
+Poista tilini
+Poistu
+Tämä päättää tilauksesi heti ja poistaa tilin sekä kaiken palvelimellemme tallennetun. Maciisi ja projekteihisi ei kosketa.
+Maksusi on matkalla
+Valitse tilaus
+Polar ei ole vielä vahvistanut sitä. Tämä kestää yleensä muutaman sekunnin.
+Maksu avautuu pian.
+Tilisi on tallennettu.
+Kirjauduttu nimellä {0}. Tilisi on valmis, kun tilaus on maksettu. Voit perua milloin tahansa.
+Hei {0}
+Palvelin, maksettu {0} asti
+Palvelintilaus päättyi. Voit lukea tietojasi {0} asti.
+Vaihda, peru tai katso kuitit
+Kirjauduttu nimellä {0}.
+#1641
+Tilauksesi
+Yhdistä
+Avaa Macissasi Colleo, sitten Asetukset, Puhelin ja iPad, ja valitse Käytä Colleon palvelinta.
+Skannaa puhelimellasi Macin näyttämä koodi tai avaa
+Aloita Macillasi
+Avaa Colleossa Asetukset, Puhelin ja iPad, ja valitse Käytä Colleon palvelinta.
+Yhdistetäänkö tämä Mac?
+Kyllä, yhdistä se
+Macisi näyttää numeron. Onko se tämä?
+Jatka vain, jos painoit juuri painiketta oman Macisi Colleossa. Tähän tiliin nyt yhdistetty Mac irrotetaan.
+Macisi on yhdistetty
+Palaa Macisi Colleoon. Se näyttää siellä koodin puhelimellesi.
+Ei tältä sivustolta
+Palaa takaisin ja yritä uudelleen.
+Kirjaudu Colleoon
+Tarvitset tilin vain palvelintamme tai mukana tulevaa tekoälyä varten. Uusi täällä? Sama painike luo tilisi.
+Jatka Googlella
+Mitään ei poistettu
+Kirjoita DELETE suuraakkosin poistaaksesi tilin.
+Tilisi on poistettu
+#1661
+Tilaus on päättynyt ja tallennetut tiedot ovat poissa. Macisi appi jatkaa toimintaansa.
+Maksuun ei saada yhteyttä
+Mikään ei ole muuttunut. Yritä uudelleen muutaman minuutin kuluttua.
+Täällä ei ole mitään
+Siirry tilillesi
+Tietosuoja
+Ehdot
+Koodi todennusappillesi
+{0}% valmis
+Laajennettu
+Tiivistetty

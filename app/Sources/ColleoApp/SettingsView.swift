@@ -121,7 +121,7 @@ struct SettingsView: View {
                     }
                     .foregroundStyle(OB.ink2).padding(.horizontal, 11).frame(height: 32).contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).accessibilityValue(rareOpen ? "Open" : "Closed")
+                .buttonStyle(.plain).accessibilityValue(rareOpen ? "Expanded" : "Collapsed")
                 if rareOpen { ForEach(Pane.rare) { sidebarRow($0) } }
             }
             .padding(.horizontal, 10)
@@ -308,6 +308,8 @@ struct SettingsView: View {
                                 launchNote = state.loginItem.note
                             })
                         )
+                        SettingsDivider()
+                        LanguageRow(isStatic: isStatic)
                     }
                 }
             }
@@ -446,7 +448,7 @@ struct SettingsView: View {
                             Group {
                                 if state.provider == ColleoAI.providerName {
                                     let ai = state.team.phone?.ai
-                                    Text(ai.map { ColleoAI.summary(left: $0.left, next: $0.next) { $0.formatted(.dateTime.day().month()) } } ?? "Included in your Colleo plan.")
+                                    Text(ai.map { ColleoAI.summary(left: $0.left, next: $0.next) { $0.formatted(.dateTime.locale(Words.shared.locale).day().month()) } } ?? "Included in your Colleo plan.")
                                         .font(.system(size: 12.5)).foregroundStyle((ai?.left ?? 100) <= 20 ? OB.ink : OB.ink2)
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                 } else if state.provider == ChatGPTPlan.providerName { ChatGPTPlanRow(state: state) } else { AntigravityPlanRow(state: state) }
@@ -832,7 +834,7 @@ private struct SettingsSection<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
-            Text(title.uppercased())
+            Text(verbatim: tr(title).uppercased())
                 .font(.system(size: 10.5, weight: .semibold))
                 .tracking(0.6)
                 .foregroundStyle(OB.ink2)

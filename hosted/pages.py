@@ -19,6 +19,7 @@ now = {
     "/app.js": (WORKER / "app.js.txt").read_bytes(),
     "/link.js": (HERE / "app/link.js.txt").read_bytes(),
     "/sw.js": (HERE / "app/sw.js.txt").read_bytes(),
+    "/words.txt": (WORKER / "words.txt").read_bytes(),
     "/app.css": (WORKER / "app.css").read_bytes(),
 }
 public = HERE / "pages.json"

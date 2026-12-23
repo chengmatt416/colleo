@@ -7,10 +7,14 @@ import page from "../../src/colleo/phone/worker/app.html";
 import style from "../../src/colleo/phone/worker/app.css";
 import script from "../../src/colleo/phone/worker/app.js.txt";
 import icon from "../../src/colleo/phone/worker/icon.png";
+import words from "../../src/colleo/phone/worker/words.txt";
 import link from "../app/link.js.txt";
 import worker from "../app/sw.js.txt";
 
 export { Purse, Room };
+
+// A phone asks for its own language: English, the key of every line, and that one. A Mac compares the whole list.
+const wordsFor = (code) => (code ? words.split("\n").filter((l) => l.startsWith("en\t") || l.startsWith(`${code}\t`)).join("\n") : words);
 
 const NAME = /^[0-9a-f]{32}$/, FROM_PHONE = 25 << 20, FROM_MAC = 95 << 20;
 const MANIFEST = JSON.stringify({
@@ -27,6 +31,7 @@ const APP = {
   "/app": () => text(page.replace('<script src="/app.js">', '<script src="/link.js"></script>\n<script src="/app.js">'), "text/html; charset=utf-8"),
   "/app.css": () => text(style, "text/css; charset=utf-8"),
   "/app.js": () => text(script, "text/javascript; charset=utf-8"),
+  "/words.txt": (url) => text(wordsFor(url.search.slice(1)), "text/plain; charset=utf-8"),
   "/link.js": () => text(link, "text/javascript; charset=utf-8"),
   "/sw.js": () => text(worker, "text/javascript; charset=utf-8"),
   "/public/icon.png": () => text(icon, "image/png"),
@@ -125,7 +130,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), path = url.pathname;
     try {
-      if (APP[path] && request.method === "GET") return APP[path]();
+      if (APP[path] && request.method === "GET") return APP[path](url);
       if (path.startsWith("/download/")) { const r = await download(request, env, path); if (r) return r; }
       if (path === "/polar/webhook" && request.method === "POST") return await polar.hook(request, env, ctx);
       const door = path === "/mac" || path.startsWith("/account") || path.startsWith("/auth/");

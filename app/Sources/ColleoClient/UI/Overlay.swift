@@ -323,7 +323,7 @@ public final class OverlayController {
             let p = OverlayPanel(screen: screen, displayID: id)
             p.model = model
             let b = CGDisplayBounds(id)
-            let host = NSHostingView(rootView: OverlayRootView(model: model, origin: b.origin, size: b.size))
+            let host = NSHostingView(rootView: OverlayRootView(model: model, origin: b.origin, size: b.size).exactPlaces())
             p.contentView = host
             p.orderFrontRegardless()
             OwnWindows.set(p.windowNumber, ignoresMouseEvents: p.ignoresMouseEvents)

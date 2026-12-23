@@ -1,0 +1,407 @@
+#1
+İndir
+Bir dakikalığına patron olun
+Bir iş seçin. Ekibiniz burada halletsin, kararları siz verin.
+Mac için ücretsiz. Mevcut ChatGPT, Claude veya Google planınızla çalışır.
+Mac için İndir
+Ücretsiz. Hesap gerekmez.
+Ses açık
+Ses kapalı
+Plan
+Pano
+Sahne
+Toplantı başlat
+Sohbet
+Şimdiye kadar kararlaştırılanlar
+Devret
+Çalış
+Toplantı
+Telefon
+Ara
+Bitir
+#21
+Anlaşıldı. Buna göre ilerleyeceğiz.
+{n} / {m} adım
+Sizi bekliyor
+{who} yanıtınızı bekliyor
+Yanıtla
+Tüm adımlar tamamlandı
+İyi fikir. Bunu kullanacağım.
+Not edildi. Diğerleri de gördü.
+Anlaşıldı.
+Bir adımı başkasına verin veya Başlat’a basın
+Bu adımı kaldır
+Başlat
+Sahne’yi açıp çalışmalarını izleyin
+Şu anki görünüm
+Pano’ya sizin için bir şey bıraktılar
+Ekibe bir not bırakın veya bir kart atın
+Ada, birinin size ihtiyacı olduğunu söylüyor
+İki konuyu konuşarak çözmek daha kolay. Toplantı başlatın
+İstediğiniz zaman yanıtlayın. Siz konuşunca onlar durur
+Notları kontrol edin. Sonra herkes işine döner.
+#41
+Toplantıyı bitir
+Onayla, işe dön
+Mac’iniz, canlı
+Ekiple konuşmak için basılı tutun
+Mesaj yazın, birini etiketlemek için @ kullanın
+{who} soruyor
+Siz otobüstesiniz. Onlar çalışmaya devam etti.
+Telefonunuz titriyor. Açın
+Başparmağınızla karar verin
+Teşekkürler! İşe dönüyoruz.
+Tamamdır.
+Düğmeyi basılı tutun ve konuşun
+Etrafa bakın, sonra iPad’i elinize alın
+Sırada: iPad
+Kırmızı kalem
+Mavi kalem
+Siyah kalem
+Ekibe gönder
+Geri Al
+Değişmesini istediğiniz yeri daire içine alıp gönderin
+#61
+Ne demek istediğinizi anladım. Daha iyi mi?
+İstediğinize dokunun
+Bir çizim
+Hızlı arama
+Hızlı bir arama başlatın. Hat açık kalır
+Sesi Kapat
+Kapat
+Buradayım. Siz anlatın, ben hallederim.
+Şimdi değiştiriyor
+Sonra yapacak
+Sizi yanıtlıyor
+Hepsi bu, görüşürüz!
+Telefonu kapatıyor
+Bir şey söyleyin. İstediğiniz zaman sözlerini kesebilirsiniz
+Şimdi diğer konu
+Klasörümle birleştir
+Siz birleştirene kadar klasörünüz değişmez.
+Hazır!
+Bir göz atın
+Hepsi kontrol edildi
+#81
+Son söz sizin
+Bir not yazın, bağlantı yapıştırın veya @ ile birini etiketleyin
+{n} karar, hepsi sizin.
+Kolay, biz barındırıyoruz
+Google ile giriş yapın, tek bir kod yazın, bitti.
+aylık
+Telefonunuz ve iPad’iniz Mac’inize her yerden ulaşır
+Kendi aygıtlarınızda kilitli. Biz okuyamayız
+Ayda 200 saat canlı ekran ve 5 GB dosya
+İstediğiniz zaman durdurun
+Kur
+Kendi Cloudflare’inizde
+Tek tıklamayla kendi hesabınıza kurulur.
+bize
+Aynı telefon ve iPad uygulaması
+Yalnızca izin verdiğiniz kişiler girer
+Cloudflare’in kendi sınırları ve fiyatları geçerlidir
+Nasıl yapıldığını göster
+Şimdilik sadece Mac
+Telefonunuzu daha sonra istediğiniz zaman ekleyin.
+#101
+Az önce Mac’te gördüğünüz her şey
+Hazırım
+Yine de Aç
+Apple henüz Colleo’yu tanımıyor, bu yüzden Mac’iniz bir kez sorar. Önce buradan deneyin:
+Gizlilik ve Güvenlik
+“Colleo”, Mac’inizi korumak için engellendi.
+Hepsi bu
+Mac’inize gönderin
+Colleo yolda
+Bağlantıyı paylaş
+Telefonunuz da Mac’inize ulaşsın mı?
+Uygulamanın kendisi ücretsiz kalır.
+Anna’nın fırınını internete taşı
+Anna’nın Fırını, çevrimiçi
+Siz karar verdiniz. Onlar yaptı.
+Tam istediğiniz gibi bir web sitesi. Uygulamada bir kopya üzerinde çalışırlar ve siz onaylayana kadar hiçbir şey birleştirilmez.
+Sayfayı tasarla
+Fotoğrafları bul
+Fiyatları ve siparişleri ekle
+Telefonda kontrol et
+#121
+Açılış gönderisini yaz
+Varsayım: fiyatlar dolar cinsinden. Siz onaylamadan hiçbir şey yayınlanmaz.
+Anna hakkında bir sayfa ekle
+Taze fotoğraflar
+Bu nasıl?
+Fiyatlar şu birimde:
+Nasıl bir his vermeli?
+Sıcak
+Cesur
+Sakin
+Gece
+Hallediyorum
+İnsanlar çevrimiçi sipariş verebilsin mi?
+Evet, verebilsinler
+Hayır, sadece ziyaret
+Bitti
+Fırınlar ne zaman tükenir
+Ekşi mayalı ekmeklerin çoğu saat ona kadar biter.
+Theo’nun notları
+Samimi ve kısa olsun lütfen
+#141
+Çoğu kişi bunu telefonda açacak. Ben olsam açılış saatlerini başa koyardım.
+Önce saatler
+Önce ekmek
+Açılış saatleri başta olsun
+Ekmekler başta olsun
+Sayfada her gün değişen bir şey de olabilir, böylece insanlar tekrar gelir.
+Günün lezzeti
+Basit tut
+Her gün için bir lezzet
+Günlük lezzet yok
+Bir müşteri teslimatı soruyor. Sunalım mı?
+Evet, yakın çevreye
+Sadece gel-al
+Düğmeyi büyüt
+Büyütüldü. Şimdi bakın.
+Hangi fotoğraf daha iyi?
+Fotoğrafı sola taşı
+Taşındı. Çabucak halloldu.
+Ardından Fransızca bir sürüm ekle
+Sıradaki iş olarak onu yapacağım.
+#161
+Fiyatlar doğru mu?
+Evet. Anna’nın listesindeki gibi yedi, üç ve beş dolar.
+Altıdan itibaren sıcak ekmek
+Hâlâ sıcak. Çabuk gelin.
+Siz uyurken pişti
+Anna’nın Fırını
+Ekmek
+Bizi ziyaret edin
+Sipariş ver
+Bugün açık, 6 - 2
+Yakın çevreye ücretsiz teslimat
+Bugün: incirli ekmek
+Ekşi mayalı
+Tereyağlı çörek
+Elmalı kek
+Gelen kutumu temizle
+Boş bir gelen kutusu
+Siz karar verdiniz. Gelen kutusu boş.
+Uygulamada siz başka bir şey yaparken arka planda kendi Mail’inizde çalışır.
+Her şeyi oku
+#181
+Bültenleri ayır
+Ben’i yanıtla
+Kalanları dosyala
+Hiçbir şeyin atlanmadığını kontrol et
+Varsayım: siz onaylamadan hiçbir şey gönderilmez veya silinmez.
+Verilmiş tüm sözleri not et
+Sekiz e-posta
+Bültenler
+Yanıt başlatıldı
+Hiç açmadığınız beş bülten. Ne yapalım?
+Abonelikten çık
+Arşivle
+Haftada bir özet
+Ben öğle yemeğini soruyor. Hangi gün?
+Cuma
+Cumartesi
+Nazikçe reddet
+Sizi bekleyenler
+Sadece Ben ve banka. Gerisi bekleyebilir.
+Arkadaşlarıma karşı asla resmi olma
+#201
+Banka ekstresinde açıklayamadığım bir ödeme var. Kırk dokuz dolar. İşaretleyeyim mi?
+İşaretle
+Sorun yok
+49 $ ödemeyi işaretle
+49 $ ödemede sorun yok
+Anneniz de Pazar gününden fotoğraflar göndermiş. Aile albümüne koyabilirim.
+Kaydet
+Bırak
+Annemin fotoğraflarını kaydet
+Annemin fotoğraflarını bırak
+Ben’e yanıt hazır. Gönderilsin mi?
+Gönder
+Taslak olarak tut
+Tatlıyı benim getireceğimi ekle
+Eklendi. Ben buna sevinecektir.
+Hangisi size daha çok benziyor?
+Yanıtı kısalt
+Kısaldı. Şimdi daha iyi.
+Ardından bunu her Cuma yap
+Sıradaki iş olarak bunu ayarlayacağım.
+#221
+Bir şey kaçırdım mı?
+Sadece banka ekstresi. Diğerleri bekleyebilir.
+Can
+Bu hafta öğle yemeği?
+Gönderildi
+Yanıt hazır
+Mağaza haberleri, seyahat ipuçları ve üç tane daha
+Abonelikten çıkıldı
+Arşivlendi
+Haftalık özet
+Banka
+Ekstreniz
+İşaretlendi
+Kontrol edildi
+Annem
+Pazar gününden fotoğraflar
+Albümde
+Saklandı
+Senden haber almak çok güzel!
+Merhaba Can, mesajın için teşekkürler.
+#241
+Öğle yemeği! Evet!
+Cuma uygun. Öğlen görüşürüz.
+Cumartesi uygun. Öğlen görüşürüz.
+Bu hafta dolu. Haftaya deneyelim mi?
+Hangi gün olsun?
+Tatlıyı ben getiririm.
+Hiçbir şey kalmadı
+Her cuma tekrarla
+Alıcı: Can
+Bana iyi bir dizüstü bilgisayar bul
+Doğru dizüstü bilgisayar
+Siz karar verdiniz. Onlar her şeyi okudu.
+Uygulamada gerçek sayfaları okur, bilgileri tek bir tabloda toplar ve kontrol edemediklerini size bildirirler.
+Yorumları oku
+Bugünkü fiyatları kontrol et
+Tabloyu oluştur
+Püf noktasını bul
+Tek sayfa yaz
+Varsaydım: yeni, seyahat için, fiyatlar dolar. Hiçbir şey satın alınmadı.
+İki mağazadan daha iyi fiyat iste
+#261
+40 yorum okundu
+Bugünkü fiyatlar
+Dört tane kaldı
+En önemli şey ne?
+Fiyat
+Pil
+Ağırlık
+Sizin için sıralandı
+1.200 $ sınır mı?
+Evet, bir kuruş bile fazla olmasın
+Biraz esneyebilirim
+Püf noktası
+Dördünden ikisinde yalnızca tek bağlantı noktası var.
+Küçük çantama sığmalı
+Bir mağazada ikinci el Cedar var, neredeyse üç yüz dolar daha ucuz. İkinci elleri de sayayım mı?
+İkinci el olur
+Sadece yeni
+İkinci eller de dahil
+Sadece yeniler
+Her birinin onarımının ne kadar kolay olduğunu da eklerdim. Dizüstü bilgisayarlarınızı yıllarca kullanıyorsunuz.
+#281
+Onarımı ekle
+Atla
+Onarımın ne kadar kolay olduğunu göster
+Onarım önemli değil
+Tablo Sam ile paylaşılsın mı?
+Paylaş
+Sadece benim için
+Fiyatları euro olarak göster
+Şimdi bugünkü kurla euro.
+Sayılar mı çubuklar mı?
+En hafif olanı işaretle
+İşaretlendi. Delta.
+Ondan sonra yazdırabileceğim bir sayfa yap
+Hangisini alırdın?
+Cedar. En uzun süre dayanan o ve sınırınızın altında.
+Onarım
+En hafif
+İkinci el
+Sam ile paylaşıldı
+Yazdırma sayfası hazır
+#301
+Yaptığı her şeyi gör
+Gün boyu ne yapıyor
+Uygulamalarınızda
+Sizinkinin arkasındaki bir pencerede, sahip olduğunuz uygulamalara tıklar ve yazar. Kendi imleciniz serbest kalır.
+Fatura
+İşiniz
+Tek bir basışla açık kalan bir hat açılır. Konuşun, sözünü kesin, fikrinizi değiştirin. Siz kapatana kadar Colleo halleder.
+Başlığı mavi yap
+Ondan sonra yazdır
+Paris'te saat kaç?
+Ekibiniz
+Her birinin adı, rolü ve sesi olan sekize kadar çalışma arkadaşı. Siz birleştirene kadar herkes ayrı bir kopyada çalışır.
+Birleştirildi
+Sorular
+Büyük puntoyla bir kez sorar. Bir numaraya basın, tıklayın veya söyleyin. Return izin verir, Esc reddeder.
+Telefonunuzdan
+Mac'inizi canlı izleyin, yanıtlayın, ekiple konuşun veya fareyi devralın. Bir web uygulamasıdır, bu yüzden uygulama mağazası gerekmez.
+Her ekranda
+Her ekrana bir görev verin. Yalnızca size ait olan ekranda Colleo asla tıklamaz, yazmaz veya bakmaz.
+Sadece benim
+#321
+Pano
+Çalışan ajanlar
+Görevini değiştirmek için bir ekrana dokunun
+Bellek
+Kendinizle ilgili söylediklerinizi küçük parçalar halinde hatırlar. Her parçayı görün, düzeltin veya silin.
+Stil
+Araçlar
+Kısa ve samimi e-postalar
+Faturalar Anna'ya gider
+Taslaklar Notlar'da kalır
+Bunu unut
+Çizim ve oyunlar
+Tek bir darbe, kendi hızı ve basıncıyla tüm bir eğriyi takip edebilir. Basit oyunlarda modele sormadan tepki verir.
+Bir API anahtarı
+Bu Mac'teki bir model
+ChatGPT planı
+Sizin anahtarınız
+Kendi modeliniz
+Bir ekibe proje vermek için ChatGPT, Claude veya Google planı ekleyin.
+yukarıdaki tükendiğinde devralır
+#341
+ilk sırada yer alır
+Demo ile başlayın. Plan veya anahtar gerekmez.
+Küçük işler
+Projeler
+Colleo, kendi oturum açma bilgilerinizle resmi Claude Code'u başlatır. Anthropic bir uygulamanın bunu yapıp yapamayacağını henüz açıklamadı.
+Colleo ücretli bir anahtara geçmeden önce sorar.
+Mac'inizden hiçbir şey çıkmaz.
+Zaten ne için ödeme yapıyorsunuz?
+Colleo bunu kullanır. Sırayı siz seçersiniz.
+İki kez Esc her şeyi durdurur
+Deneyin. Tuşa iki kez basın.
+Hepsi durduruldu. Devam etmek için bir kez daha basın.
+Birleştirme her zaman sizi bekler
+Çalışma arkadaşları kopyalarda çalışır. Klasörünüz yalnızca Birleştir'e bastığınızda değişir.
+Ne kadar soracağını siz seçersiniz
+İzin modu göndermeden, silmeden, ödemeden veya oturum açmadan önce sorar. Varsayılan olan Otomatik mod sormaz.
+İzlemiyoruz
+Telemetri yok, hesap yok. Ekranınız yalnızca seçtiğiniz yapay zekaya gider.
+Sürüm
+Ücretsiz ve açık kaynak (MIT)
+#361
+macOS 14 veya üzeri, Apple silicon
+iPhone ve iPad
+Bildirimler ve Apple Pencil ile Ana Ekranda web uygulaması
+İkinci ekran
+Sidecar üzerinden iPad, sunucu gerekmez
+Windows ve Linux
+GitHub'da daha az özellikli önizleme
+Yapay zeka planları
+ChatGPT, Claude, Google AI
+Yapay zeka anahtarları
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek ve daha fazlası
+Kendi Mac'inizde
+Ollama, LM Studio, vLLM
+Sesten metne
+macOS'te yerleşik veya indirilen bir model. 99'a kadar dil
+Ekip
+8'e kadar çalışma arkadaşı, istediğiniz kadar proje
+Diğer ajanlarla çalışır
+Claude Code, Codex ve Cursor için MCP sunucusu
+Gizlilik
+#381
+Koşullar
+Bilgisayarınızdan çıkanlar
+Kaynak kodu
+Tüm indirmeler
+Küçük yazılar, büyük puntolarla
+Hesap
+Colleo; OpenAI, Anthropic, Google, Apple veya Cloudflare ile bağlantılı değildir.

@@ -131,7 +131,7 @@ struct PlanCardView: View {
             if review && !plan.assumptions.isEmpty {
                 HStack(alignment: .firstTextBaseline, spacing: 9) {
                     Image(systemName: "lightbulb").font(.system(size: 12)).accessibilityHidden(true)
-                    Text("I assumed: " + plan.assumptions.joined(separator: " · ")).font(.system(size: 12.5))
+                    Text(verbatim: tr("I assumed:") + " " + plan.assumptions.joined(separator: " · ")).font(.system(size: 12.5))
                     Spacer(minLength: 0)
                 }
                 .foregroundStyle(P.ink2)

@@ -19,3 +19,5 @@ e2e_artifacts/
 # Wrangler keeps the name of the Cloudflare account here.
 .wrangler/
 .dev.vars*
+src/colleo/lang/.cache/
+scripts/site_lang/.cache/

@@ -1,5 +1,5 @@
 // Notifications, and the app's shell while there is no connection.
-const SHELL = ["/", "/app.css", "/app.js"];
+const SHELL = ["/", "/app.css", "/app.js", "/words.txt"];
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 

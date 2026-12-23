@@ -1,0 +1,1755 @@
+#1
+Antigravity CLI (agy) belum terinstal. Instal dari antigravity.google/docs/install, lalu masuk di sini.
+Proses masuk dibatalkan.
+Gunakan AGY sebagai model utama
+SANGAT BERISIKO
+Gunakan paket Antigravity saya
+Router Otomatis
+Khusus ({0})
+Periksa lagi
+Kuota Gemini Antigravity
+Segarkan
+Jendela mingguan
+{0}: tersisa {1} persen
+Selesaikan proses masuk di halaman yang dibuka Antigravity di browser Anda.
+Batalkan
+Halaman tidak terbuka? Buka halaman masuk
+Coba lagi
+Masuk dengan Antigravity
+Menjalankan agy login untuk Anda, lalu mengalihkan Colleo ke paket Antigravity Anda. Antigravity menyimpan info masuknya sendiri; Colleo tidak pernah melihatnya.
+Otak tidak merespons. Coba lagi sebentar.
+Lokal
+#21
+tidak terjangkau ({0})
+{0} di {1}
+Laporan disalin
+Tidak dapat menyalin
+Dihentikan: mode berubah.
+Hai, saya Colleo. Tahan tombol bicara dan beri tahu apa yang harus dilakukan.
+Periksa Pembaruan…
+Tidak ada audio mikrofon
+Memulai otak
+Tidak ada otak untuk diajak bicara: Live mati
+Demo
+{0} · {1} fps
+Temukan tombol paling jelas di layar dan jelaskan fungsinya. Uji coba: jangan ubah apa pun.
+gulir ke bawah
+Tampilan pertama berhenti sebelum selesai.
+Uji coba berhenti sebelum selesai.
+Dihentikan
+Berhenti sebelum selesai.
+Mikrofon berhenti: Live mati
+Mikrofon berhenti: tidak ada suara
+#41
+Mikrofon tidak tersedia
+Memulai
+Berikutnya: {0}
+Mengerti: {0}
+Pengambilalihan berfungsi di mode Latar Belakang
+Mode Kendali sudah menggunakan mouse Anda.
+Alihkan ke mode Latar Belakang dulu: mode ini tidak pernah bertindak.
+Izinkan Pemantauan Input dulu
+Disalin
+Tidak terhubung ke otak.
+Menyisipkan
+Tidak ada yang disisipkan
+Penyisipan tidak berjalan
+Uji coba: direncanakan, tidak ada yang diketik
+Disisipkan
+Tugas berhenti sebelum selesai.
+Gagal: {0}
+Mengetik "{0}"
+Mengklik
+Mengklik ganda
+#61
+Menekan {0}
+Menggulir
+Menyeret
+Menggambar garis
+Berjalan sendiri hingga {0} dtk
+Memindahkan
+Menunggu {0} md
+Mengatakan "{0}"
+Selesai
+Melihat lebih dekat
+Menekan
+Memfokuskan
+Membuka {0}
+Menunjuk
+Menunjuk ke "{0}"
+Menghapus gambar
+Codex CLI belum terinstal. Instal (github.com/openai/codex), lalu masuk di sini.
+Gunakan paket ChatGPT saya
+Selesaikan proses masuk di halaman yang dibuka Codex di browser Anda.
+Masuk dengan ChatGPT
+#81
+Menjalankan codex login untuk Anda, lalu mengalihkan Colleo ke paket ChatGPT Anda. Codex membuka halaman masuknya dan menyimpannya sendiri; Colleo tidak pernah melihatnya.
+Pindahkan {0} ke atas
+Pindahkan {0} ke bawah
+Hapus {0}
+Masuk ke AGY atau Claude Code, atau simpan kunci API, agar yang lain dapat mengambil alih.
+Yang pertama bekerja. Yang berikutnya mengambil alih saat paket habis.
+Tambahkan paket atau kunci lain untuk mengambil alih saat yang ini habis.
+Tambah
+Sebelum menggunakan kunci berbayar
+Tanya saya
+Langsung gunakan
+BERISIKO
+Koneksi berisiko
+Koneksi stabil
+Nyala
+Nyalakan Izinkan mode Kendali di Pengaturan dulu
+Uji coba
+Latar Belakang
+Kendali
+Panduan
+#101
+Menunjukkan apa yang akan dilakukan. Tidak ada yang diklik.
+Bertindak di aplikasi Anda saat Anda tetap bekerja. Penunjuk Anda tetap di tempat.
+Menggunakan mouse dan papan ketik asli Anda. Gerakkan untuk mengambil alih.
+Menjelaskan, menunjuk, dan menggambar. Anda yang mengklik; ia tidak pernah bertindak.
+{0} mengendalikan Mac ini
+Hentikan
+Hari Ini
+Kemarin
+Lebih Lama
+Cari tugas
+Belum ada tugas
+Tidak ada tugas yang cocok dengan pencarian Anda
+Putar ulang di Uji coba
+Salin log
+{0} {1} · {2} · {3} tindakan · {4}
+Lihat
+Kirim
+Pikir
+Tindak
+Aplikasi
+#121
+Periksa
+Menunggu Anda
+{0} {1} md
+Tindakan {0}, {1}, {2} detik: pikir {3} milidetik, tindak {4}
+Ollama, di Mac ini
+Data tetap di Mac ini
+Data dikirim ke {0}
+Demo berjalan di Mac ini dan tidak pernah bertindak. Ini menunjukkan rencana dan di mana ia akan bertindak. Pilih model asli untuk menyelesaikan pekerjaan.
+Uji coba tanpa model, tanpa kunci, dan tanpa izin: Colleo mengubah kata-kata menjadi guliran dan menampilkannya. Tidak ada yang bergerak, tidak ada yang direkam, dan tidak ada yang keluar dari Mac ini.
+Memulai Colleo di Mac ini
+Selesai{0}: “{1}” menjadi guliran, tanpa model. Uji coba, tidak ada yang bergerak.
+Lihat cara kerjanya dulu: coba “{0}”
+Coba “{0}” lagi
+Lihat cara kerjanya dulu: coba {0}
+Tanpa kunci · uji coba
+Model demo
+Hanya melihat-lihat? Gunakan model Demo
+Model berskrip tanpa kunci dan tanpa jaringan, untuk tampilan pertama
+Sudah masuk di Mac ini
+Menanyakan Codex lagi apakah Anda sudah masuk
+#141
+Mencari agen yang sudah masuk di Mac ini
+Belum ada paket ChatGPT yang masuk di Mac ini.
+Codex ada di Mac ini tetapi belum masuk dengan ChatGPT. Masuk untuk menggunakan paket ChatGPT Anda, tanpa kunci API.
+Punya paket ChatGPT? Colleo dapat menggunakannya melalui Codex, alat milik OpenAI sendiri, tanpa kunci API.
+Colleo hanya menanyakan setiap alat apakah sudah masuk. Ia tidak pernah membuka file masuknya.
+Mingguan tersisa {0}%
+Termasuk Suara Langsung AGY
+Dipilih
+{0}: dipilih
+Atur secara manual
+Kunci API, disimpan di Rantai Kunci, atau model yang berjalan di Mac ini
+Buka
+Paket ChatGPT: {0}
+Layanan
+Pilih layanan
+Perusahaan atau router yang kunci API-nya Anda gunakan
+Dapatkan kunci
+Membuka {0} di browser Anda
+Kunci disimpan, belum diverifikasi
+Kunci disimpan di Rantai Kunci
+#161
+Ganti
+Ganti kunci
+Tempel kunci {0} baru
+Tempel kunci {0} Anda
+Kunci API {0}
+Diperiksa dengan {0}, lalu disimpan ke Rantai Kunci masuk, tidak pernah ke file. Return melakukan ini.
+Memeriksa
+Periksa dan simpan
+Periksa dan simpan kunci
+Menanyakan {0} apakah kunci berfungsi (permintaan gratis, tanpa jepretan layar), lalu menyimpannya ke Rantai Kunci masuk
+Simpan tanpa memeriksa
+Menyimpan kunci ke Rantai Kunci masuk tanpa menanyakan {0}
+Tidak dapat menyimpan ke Rantai Kunci. Coba lagi.
+Disimpan sebagai {0} di Rantai Kunci masuk Anda.
+Model
+Nama model
+ID model untuk {0}
+Hanya {0}
+Seluruh layar
+Hanya Mac ini
+#181
+Dengar
+Hasil untuk Jev: Jev Lindqvist
+Belum ada pencarian
+Latihan: Direktori
+Cari orang
+Cari
+“Cari Jev di direktori”
+Bola diam · ketuk atau ketik
+teks tombol
+Tidak dipilih
+Pilih {0} untuk {1}
+Mati
+Saya mengerti
+Lanjutkan
+Menyetujui apa yang dikirim dan ke siapa, lalu lanjut. Tidak ada yang dikirim sebelum ini.
+Menyelesaikan pengaturan. Anda dapat mengubah semua ini di Pengaturan.
+Buka Suara
+Buka {0}
+Lanjut ke langkah berikutnya
+Keempat langkah selesai. Latihan, opsional.
+#201
+Langkah {0} dari {1}: {2}
+Kembali
+Kembali ke langkah sebelumnya. Esc juga kembali.
+Lewati
+Menyimpan default dan membuka {0}
+Menyimpan default dan menyelesaikan pengaturan
+{0} dari 3 diizinkan
+Setujui apa yang dikirim dulu
+Pilih agen Anda
+Ia merencanakan setiap langkah. Gunakan akun yang sudah ada di Mac ini, atau atur satu.
+Apa yang dikirim, dan ke siapa
+Tidak ada yang keluar dari Mac Anda hingga Anda setuju.
+Semua diizinkan
+Colleo dapat melihat, mendengar, dan bertindak. Tidak ada lagi yang perlu dilakukan di sini.
+Izinkan Colleo melihat, mendengar, dan bertindak
+Yang diizinkan akan terlipat. Setiap tombol membuka halaman yang tepat di Pengaturan Sistem.
+Bicaralah padanya
+Pilih model ucapan untuk menjaga suara Anda di Mac ini. Jawaban muncul tertulis di layar.
+Kenali tim Anda
+Rekan AI mengerjakan proyek Anda. Atur satu per satu; satu saja sudah cukup untuk mulai.
+#221
+Coba dengan aman
+Opsional. Aplikasi latihan di sini; tidak ada yang disentuh di Mac Anda.
+Bagikan
+Mode Privat: satu aplikasi
+Default Brankas Rahasia
+Aplikasi bertanda tangan dapat dipercaya massal nanti. Biner tanpa tanda tangan atau ad-hoc, terminal, shell, host skrip, dan pengelola kata sandi tetap dikecualikan secara default.
+Aplikasi untuk dibagikan
+Pilih aplikasi
+Aplikasi untuk dibagikan dalam mode Privat
+Hanya jendela aplikasi ini yang dikirim. Sisanya dihitamkan.
+Menekan tombol dan mengetik untuk Anda. Berhenti saat Anda menyentuh tetikus.
+Perekaman Layar
+Melihat layar Anda, agar tahu di mana harus mengeklik.
+Mikrofon
+Mendengar Anda saat menahan tombol bicara.
+Diizinkan
+{0}: diizinkan
+Izinkan
+Buka Pengaturan
+Berikutnya
+#241
+Belum
+{0}: belum diizinkan
+Izinkan {0}
+Buka Pengaturan Sistem untuk {0}
+Mac Anda membatasi akses mikrofon.
+Tunjukkan
+Jalankan lagi
+Colleo mencari direktori latihan pada gambar di atas. Tidak ada yang disentuh di Mac Anda.
+Latihan: {0}
+Atau coba simulasi di layar Anda sendiri
+Atau coba “{0}” di layar Anda
+Coba simulasi di layar Anda sendiri
+Coba {0} di layar Anda
+Simulasi: Colleo melihat dan merencanakan di layar asli Anda tanpa mengeklik apa pun. Menggunakan model yang Anda pilih.
+Mode
+Latar Belakang: bertindak untuk Anda
+Panduan: menunjuk, Anda yang mengeklik
+Tekan Esc dua kali untuk menghentikan semuanya kapan saja.
+Tekan Escape dua kali untuk menghentikan semuanya kapan saja.
+Selalu bertanya sebelum mengirim, menghapus, membeli, membayar, dan memasukkan kata sandi.
+#261
+Untuk tujuan yang kurang jelas, Colleo bertanya atau menawarkan pilihan di bar Colleo.
+Buka Colleo saat masuk
+Memulai Colleo saat Anda masuk
+Ingat tugas terbaru saya
+Disimpan di Mac ini. Ringkasan singkat disertakan di setiap permintaan.
+Memori tugas terbaru dan preferensi yang Anda sebutkan
+Buka Colleo kapan saja dari ikon bar menu, atau buka aplikasinya lagi dari Finder.
+membuka Colleo dari aplikasi mana pun, meski ikon bar menunya tersembunyi.
+Tekan {0} untuk membuka Colleo dari aplikasi mana pun, meski ikon bar menunya tersembunyi.
+Merencanakan di layar Anda
+Berjalan seketika. Simulasi, tidak ada yang bergerak.
+Merencanakan {0} langkah. Tidak ada yang diklik.
+Menemukan satu hasil: Jev Lindqvist.
+Satu aplikasi
+Lihat caranya mencari di aplikasi latihan.
+Anda berkata: cari Jev di direktori.
+Mengeklik bidang pencarian
+Mengetik Jev
+Menekan Cari
+Selesai. Penunjuk Anda tidak bergerak sama sekali.
+#281
+Tahan
+untuk bicara, di aplikasi mana pun.
+Atau tekan
+untuk mengetik dari aplikasi mana pun — tanpa mikrofon.
+Atau tekan {0} untuk mengetik dari aplikasi mana pun, tanpa mikrofon.
+Mode Suara Langsung AGY siap
+Menggunakan langganan Antigravity Anda (antigravity-live:auto) dengan interupsi langsung dan tanpa kunci API.
+Tanpa kunci
+Ucapkan balasan juga
+Mati secara default. Jawaban selalu ditulis di layar; ini membacakannya dengan suara keras.
+Mengaktifkan atau menonaktifkan balasan suara. Jawaban tetap tertulis di layar.
+Suara balasan
+Di Mac ini
+Putar contoh balasan
+Mengucapkan satu baris contoh dengan suara yang dipilih. Tidak perlu mikrofon.
+Diucapkan di Mac ini. Tidak ada yang keluar dari perangkat.
+Teks setiap balasan dikirim ke OpenAI.
+Memerlukan kunci OpenAI. Sebelum itu, suara diputar di Mac ini.
+Ucapan ke teks
+Pengenalan ucapan di perangkat tidak ada di brain ini. Colleo.dmg menyertakannya. Anda masih bisa memakai cloud.
+#301
+Suara Anda tetap di Mac ini, jadi mode Langsung tetap mati. Teks ucapan Anda tetap dikirim ke model.
+Disarankan · {0}
+Mengunduh {0}%
+Unduh
+Unduh {0}
+Mengunduh {0} sekali dari Hugging Face, memeriksa setiap file, lalu menyimpan suara Anda di Mac ini
+Batalkan unduhan
+Menghentikan unduhan {0}. File yang belum selesai tidak disimpan.
+Sedang digunakan
+{0}: sedang digunakan
+Gunakan
+Gunakan {0}
+Sudah ada di Mac ini. Mengubah ucapan menjadi teks di sini.
+Cloud
+Tanpa unduhan. Suara Anda dikirim bersama permintaan ke perusahaan yang Anda setujui.
+Ucapan ke teks cloud: sedang digunakan
+Gunakan ucapan ke teks cloud
+Mengirim suara Anda bersama permintaan alih-alih menyimpannya di Mac ini
+Progres unduhan
+{0} persen
+#321
+Colleo · {0}
+Klik untuk beralih dialog status
+Mendengarkan…
+Giliran Anda. Serahkan kembali setelah selesai
+Dijeda: Anda menggerakkan tetikus
+Dijeda
+Menggunakan tetikus Anda ·
+Mendengarkan, bicara kapan saja
+Berpikir…
+Bekerja…
+Menunggu Anda
+Terjadi kesalahan
+Menghubungkan…
+Siap
+Tidak
+Setujui
+Tutup
+Rencana · {0} dari {1}
+Serahkan kembali
+Lanjutkan
+#341
+Gerakkan tetikus untuk menjeda · Esc dua kali untuk berhenti
+Klik untuk membuka bar Colleo
+Hentikan tugas
+Balas…
+Colleo sedang dimulai. Halaman ini akan terisi sebentar lagi.
+Colleo ini membawa aplikasi ponsel yang lebih baru. Ponsel Anda tetap terhubung.
+Berjalan di akun Cloudflare Anda sendiri, yang biasanya cukup dengan paket gratis. Hanya Anda dan anggota akun tersebut yang dapat masuk, dan tiap perangkat juga butuh kode dari Mac ini. Rencana, obrolan, dan gambar papan disalin ke sana.
+Lihat progres tim Anda, jawab pertanyaan, mengobrol, menggambar, dan bicara dari ponsel atau iPad.
+Server Colleo
+Gunakan server Colleo
+Server Anda sendiri
+Gratis di sebagian besar akun Cloudflare. Sekitar lima menit untuk menyiapkan.
+Siapkan sendiri
+Nanti saja
+Buat kunci di Cloudflare
+Halaman sudah diisi untuk Anda. Pilih Continue to summary, lalu Create Token. Jika “Access: Service Tokens” tidak ada di daftar, tambahkan dengan Edit.
+Buka Cloudflare
+Tempel di sini
+Colleo menggunakannya sekali untuk penyiapan dan tidak menyimpannya. Anda bisa menghapusnya di Cloudflare setelahnya.
+Tempel kunci
+#361
+Perbarui
+Siapkan
+Masuk di browser Anda. Nomor ini akan ditampilkan:
+Nomor {0}
+Jika nomor yang muncul berbeda, jangan lanjutkan di sana.
+Buka halaman lagi
+Menyiapkan
+Ini memakan waktu sekitar satu menit.
+Satu hal lagi diperlukan.
+Mac ini sedang tidak terhubung ke server ponsel Anda. Akan mencoba lagi secara otomatis.
+Hubungkan ponsel atau iPad
+Hubungkan lainnya
+Perbarui aplikasi ponsel…
+Browser
+Buka sekarang
+Terakhir terlihat {0}
+Hapus
+Ponsel boleh melihat layar Mac ini
+Hanya saat Anda melihatnya. Jendela milik rekan AI Anda selalu dapat dilihat.
+Ponsel boleh mengontrol Mac ini
+#381
+Tetikus dan papan ketik Anda sendiri, dari ponsel atau iPad yang dipasangkan, setelah Anda mengetuk Kontrol di sana. Siapa pun yang memegang perangkat tidak terkunci tersebut dapat melakukan apa yang Anda lakukan di sini.
+Anda menggunakan server Colleo sebagai {0}. Apa yang dilihat ponsel Anda disegel di Mac ini terlebih dahulu.
+Buka halaman akun saya
+Anda masuk di {0} sebagai {1}. Semua orang di akun Cloudflare Anda juga dapat masuk dengan login Cloudflare mereka, dan memerlukan kode dari Mac ini untuk menghubungkan perangkat.
+Matikan…
+Matikan aplikasi ponsel dan iPad?
+Matikan
+Semua ponsel terputus dan apa yang mereka lihat dihapus dari server. Paket Anda tetap berjalan sampai Anda membatalkannya di halaman akun.
+Semua ponsel terputus dan apa yang mereka lihat dihapus dari server. Server kosong “{0}” tetap ada di akun Cloudflare Anda sampai Anda menghapusnya di sana.
+Kode dengan alamat {0}
+Masuk sebagai {0}. Di iPhone atau iPad, tambahkan halaman ke Layar Utama dan buka dari sana.
+Masuk dengan {0}, atau dengan Cloudflare jika Anda anggota akun tersebut. Di iPhone atau iPad, tambahkan halaman ke Layar Utama dan buka dari sana.
+Berlaku sekali, selama sepuluh menit.
+Melindunginya dengan info masuk Anda
+Harus berjalan di akun yang mana?
+Panduan saja
+Tetikus Anda
+Simulasi
+Cara kerjanya
+Mode input
+#401
+Kecepatan
+Hati-hati
+Normal
+Cepat
+Keamanan
+Tunggu jawaban saya
+Pemeriksaan keamanan cerdas
+Mati: aturan kata sederhana menentukan apa yang butuh persetujuan Anda.
+Rencana kerja
+Mulai rencana secara otomatis
+Langkah berisiko tetap akan ditanyakan.
+Waktu meninjau
+{0} detik
+Di layar Mac
+Catatan progres
+Island di bagian atas
+Pratinjau langsung
+Animasi Dasbor
+Suara untuk momen penting
+Saat proyek selesai atau membutuhkan Anda.
+#421
+Gambar panduan
+Suara dan memori
+Ucapkan jawaban dengan suara keras di Mac
+Ingat hal yang penting bagi Anda
+Pratinjau langsung Colleo
+DIJEDA
+BEKERJA
+Progres rencana Colleo
+Sedang dikerjakan
+Tidak berhasil
+Dilewati
+Belum dimulai
+Rencana yang diusulkan
+Rencana
+Batalkan rencana ini (Esc)
+Tutup rencana
+Batalkan rencana ini
+Mengubah rencana…
+{0} dari {1} selesai
+Saya berasumsi:
+#441
+Tampilkan detail
+Langkah
+Hapus langkah ini
+Naikkan
+Turunkan
+Berikan langkah ini ke orang lain
+{0} dikerjakan oleh {1}. Ubah
+Seret untuk mengurutkan
+Minta perubahan…
+Tambahkan sesuatu…
+Jeda
+Mulai
+Mulai dalam {0} d
+Mencari cara lain
+Semua selesai
+{0} dari {1}
+{0} sebelumnya
+{0} lagi
+Progres rencana: {0}, {1}
+Katakan apa yang harus diubah, atau “lanjutkan”…
+#461
+Tambahkan ke rencana, atau tanya…
+Tanya Colleo…
+Tanya Colleo
+Mulai panggilan{0}
+Mulai panggilan
+Permintaan berikutnya akan dibuatkan rencana dulu. Klik untuk mematikan.
+Buat rencana untuk permintaan berikutnya
+Buat rencana dulu
+Colleo menggunakan tetikus Anda untuk tugas ini. Klik untuk menghentikannya.
+Izinkan Colleo menggunakan tetikus dan papan ketik Anda untuk tugas ini
+Izinkan Colleo menggunakan tetikus dan papan ketik saya
+Durasi panggilan
+Bunyikan
+Bisukan
+Tutup
+Umum
+Model & Suara
+Keamanan & Privasi
+Rekan
+iPhone & iPad
+#481
+Memori
+Layar
+Pintasan
+Cara Colleo bekerja untuk Anda.
+Apa yang berpikir, mendengar, dan berbicara.
+Kapan Colleo bertanya kepada Anda, dan apa yang diizinkan macOS.
+Siapa yang mengerjakan proyek Anda, dan dengan alat apa.
+Tim Anda di saku Anda, di mana pun Anda berada.
+Apa yang diingat Colleo tentang Anda.
+Kegunaan setiap layar Anda.
+Tombol global untuk memanggil, berbicara, atau berhenti.
+Lainnya
+Panduan pengaturan…
+Versi {0}
+Terhubung
+Offline
+Diam
+Ubah…
+Kontrol
+Gambar panduan di layar
+#501
+Panah, sorotan, dan catatan. Esc untuk menghapusnya.
+Kembalikan fokus setelah mengirim
+Mati: rencana menunggu Anda. Langkah berisiko tetap akan bertanya.
+Tampilkan catatan progres
+Catatan tempel di kanan atas saat rencana berjalan.
+Pratinjau, pembaruan & bantuan
+Tampilkan pratinjau langsung
+Jendela kecil berisi app yang sedang dikerjakan Colleo.
+Pembaruan
+Kembali ke {0}…
+Apa yang Anda tanyakan sebelumnya
+Buka riwayat
+Diagnostik
+Salin laporan
+Gagal
+Penyedia & model
+{0} (SANGAT BERISIKO)
+Status
+Coba Lagi
+Termasuk dalam paket Colleo Anda.
+#521
+Siapa yang mengerjakan tugas rutin
+Suara AGY siap
+Bicara kapan saja, termasuk saat sedang bekerja. Paket Anda, tanpa kunci API.
+Suara
+Default sistem
+Ucapkan balasan dengan suara keras
+Ubah ucapan menjadi teks
+Kirim ke penyedia
+Simpan suara di Mac ini
+Uji
+Koneksi lebih cepat ke Claude Code
+Koneksi langsung ke AGY
+Kunci API (Rantai Kunci)
+Kunci
+Tersimpan
+Tempel kunci…
+Tempel kunci
+Simpan
+Mode persetujuan
+Mode tindakan
+#541
+Izin (bertanya)
+Otomatis (langsung jalan)
+Apple Intelligence di Mac ini menentukan langkah mana yang butuh persetujuan Anda. Matikan di Mac yang lebih lambat; aturan kata sederhana akan digunakan sebagai gantinya.
+Izinkan mode Drive
+Menggunakan penunjuk & papan ketik asli Anda. Tekan Esc dua kali untuk berhenti.
+Berbagi layar & memori
+Ingat tugas terbaru
+{0} tugas tersimpan
+Bersihkan
+Tekan untuk bicara (tahan)
+Buka bilah Colleo
+Tidak Ada
+Berhenti darurat
+Mulai atau akhiri panggilan
+Walkie-talkie ke tim Anda (tahan)
+Penghenti alternatif
+Esc dua kali selalu menghentikan semuanya. Pintasan macOS yang dicadangkan dilewati otomatis.
+Pulihkan ⌃Space
+Lebih sedikit opsi
+Opsi lainnya
+#561
+Nyalakan Izinkan mode Drive di Keamanan & Privasi terlebih dahulu
+Gunakan mode Privat saja
+Bagikan seluruh layar
+Sebelum Colleo mulai
+Tekan tombol
+Ubah
+Pahami ucapan dengan
+Ucapan di perangkat bukan bagian dari brain ini. Colleo.dmg menyertakannya.
+Ucapan di perangkat memerlukan Python 3.12 atau 3.13.
+Disarankan untuk Mac ini
+Suara Anda dikirim ke layanan cloud. Pilih Apple Speech, atau unduh model di bawah (dari Hugging Face), untuk menyalin di Mac ini tanpa kunci.
+Digunakan untuk tombol bicara, percakapan suara, dan ponsel Anda. Suara Anda tetap di Mac ini; teks dari apa yang Anda katakan tetap dikirim ke model Anda. Mode langsung tetap mati saat model di sini digunakan, karena mengalirkan suara Anda ke modelnya.
+Nyalakan Apple Intelligence di Pengaturan Sistem untuk menggunakan ini.
+Apple Intelligence masih bersiap. Coba lagi nanti.
+Mac ini tidak dapat menjalankan Apple Intelligence.
+Ini memerlukan macOS 26 dan Apple Intelligence.
+Tugas: {0}\nLangkah: {1}
+Apa yang dilakukan langkah itu sendiri, dinilai dari kontrol yang digunakannya, bukan dari keseluruhan tugas
+Belum ada apa-apa di papan
+Rekan Anda menaruh gambar, video, tautan, dan catatan di sini saat bekerja.\nJatuhkan file di sini atau tulis catatan di bawah, dan mereka semua bisa membacanya.
+#581
+Pindahkan ke depan
+Kembali ke papan
+Buka {0}
+Tanya {0} tentang ini
+Lepas dari papan
+Juga di
+Langsung di {0}
+Presentasi oleh {0}
+Panggung kosong
+Saat rekan bekerja di sebuah app, Anda melihat jendelanya di sini secara langsung.\nPresentasi yang mereka buat untuk Anda juga muncul di sini.
+Langkah {0} dari {1}, {2}
+Tampilkan {0}, {1}
+{0}, {1} dari {2}
+Slide sebelumnya
+Slide berikutnya
+Biarkan {0} presentasi
+Progres, pertanyaan, dan masalah muncul di sini. Tulis ke semua orang, atau ketik @ untuk memilih rekan.
+Kirim pesan ke tim, @ untuk seseorang
+Obrolan tim
+Beralih ke obrolan proyek lain
+#601
+Tulis ke {0}
+Anda: {0}
+Masalah:
+{0} butuh keputusan
+Jawab
+Lainnya…
+Taruh gambar, video, atau PDF di papan
+Tahan, sebutkan nama dan pesan Anda
+Tahan untuk bicara dengan tim
+Semua orang
+Seluruh tim
+Pesan ke tim
+Semua proyek
+Mulai rapat
+Buka rapat
+Obrolan
+Obrolan, {0} baru
+{0}, {1} baru
+Setiap langkah selesai. Lihat perubahannya, lalu gabungkan.
+{0} dari {1} langkah selesai.
+#621
+Sedang rapat
+Macet
+Bekerja
+Luang
+Satu
+Dua
+Tiga
+Empat
+Lima
+Enam
+Tujuh
+Delapan
+Sembilan
+Tidak ada yang sedang berjalan
+{0} proyek
+Satu proyek, dan itu butuh Anda
+{0}, {1} butuh Anda
+Satu proyek, siap untuk Anda
+{0}, {1} siap untuk Anda
+{0} berjalan lancar
+#641
+Buat rencana
+Colleo belum terhubung. Coba lagi sebentar lagi.
+Taruh di papan
+Apa yang harus dikerjakan? Sebutkan rekan atau serahkan pada Colleo
+Tulis catatan, tempel tautan, atau @ seseorang
+Apa yang harus mereka lakukan?
+Katakan sesuatu ke {0}
+Beri tahu tim, @ untuk seseorang
+Tambahkan ke rencana
+Proyek baru
+{0} dari {1} langkah
+Setiap langkah selesai. Folder Anda tidak berubah sampai Anda menggabungkannya.
+Lihat
+Menunggu tugas pertamanya
+Selesai
+Beri pekerjaan
+{0} bertanya: {1}
+Saya butuh keputusan
+{0} dari {1} langkah selesai
+Ubah nama atau siapa yang mengerjakannya
+#661
+Teratasi
+Tim siap. Beri tahu di bawah apa yang harus dilakukan; Anda melihat rencana sebelum ada yang mulai.
+Dijeda. Tidak ada yang bekerja sampai Anda melanjutkan.
+Selesai, dan digabungkan ke folder Anda.
+Berhenti setelah {0} dari {1} langkah.
+Tonton {0} secara langsung
+Semua langkah selesai
+{0} file diubah: {1} baris ditambahkan, {2} dihapus. Folder Anda tidak berubah sampai Anda menggabungkannya.
+Folder Anda tidak berubah sampai Anda menggabungkannya.
+Gabungkan ke folder saya
+Lihat perubahan
+Langsung
+Pilih siapa yang mengerjakannya.
+Pilih folder.
+Belum ada
+mengerjakan
+mengerjakan
+Situs web baru
+Nama proyek
+di folder
+#681
+Pilih…
+Pilih folder
+Folder: {0}
+dan pertama mereka
+tambahkan formulir kontak
+Apa yang mereka lakukan pertama. Anda bisa mengosongkannya.
+“{0}” belum punya riwayat versi (git). Colleo memulainya, agar rekan Anda bisa bekerja di salinan.
+Siapa yang harus mengerjakannya?
+Buat proyek
+Buat rencana
+Anda melihat rencana sebelum ada yang mulai.
+Yakin ingin menghapusnya? Folder Anda tetap ada.
+Hapus proyek
+Sibuk dengan {0}
+Pilih folder proyek, atau buat yang baru
+Papan
+Panggung
+tentang “{0}”:
+AI bawaan
+Gunakan folder ini
+#701
+Tim Anda membutuhkan Anda
+Masalah di proyek Anda
+Tim Anda
+Belum ada proyek. Beri tim Anda pekerjaan dulu, lalu bicara dengan mereka di sini.
+Sebut nama, lalu pesan Anda
+Saya tidak bisa mendengarnya
+Mikrofon tidak tersedia.
+Desain dan front end
+Server dan data
+Pengujian dan tinjauan
+Riset dan penulisan
+Aplikasi untuk ponsel
+Otomatisasi
+Data dan bagan
+Sedikit dari semuanya
+Beri nama untuk rekan ini.
+Rekan bekerja melalui akun Claude, ChatGPT, atau Google Anda sendiri. Siapkan satu untuk memulai. Anda bisa menambahkan yang lain nanti.
+Siapkan alat coding untuk rekan Anda
+{0} ada di tim Anda
+Dengar {0}
+#721
+Hai, saya {0}. Senang bertemu dengan Anda.
+Memutar suara rekan ini
+Nama
+Misalnya Mia
+Satu kata. Anda menggunakannya untuk berbicara dengan rekan ini.
+Mahir dalam
+Misalnya desain dan front end
+Colleo menggunakan ini untuk menentukan siapa mengerjakan apa.
+Warna
+Warna: {0}
+Memberi rekan ini warna {0}
+Bekerja dengan
+Membaca folder proyek dan mengirim yang dibutuhkan pekerjaan ke {0}, melalui akun Anda sendiri.
+Tambah {0}
+Memasukkan rekan ini ke tim Anda dan lanjut ke yang berikutnya
+Rekan mengerjakan proyek yang sebenarnya, masing-masing di salinannya sendiri. Siapkan satu per satu; satu saja cukup untuk mulai.
+Rapat selesai.
+Berbicara
+Berpikir
+Pekerjaan dijeda
+#741
+Sebentar…
+Periksa catatannya. Setelah itu semua kembali bekerja.
+Bicara saja. Sebut nama untuk bertanya langsung.
+Atau ketik…
+Akhiri rapat
+Diputuskan sejauh ini
+Yang Anda putuskan
+Menulis catatan…
+Belum ada
+Tidak ada
+Masih terbuka
+Kembali bekerja
+Konfirmasi, kembali bekerja
+Buang catatan ini
+Klik untuk menonton
+Kemajuan proyek
+Membutuhkan Anda
+{0} menunggu jawaban Anda
+Nanti
+Tetap ada di dasbor
+#761
+Dasbor
+Tutup
+Jawab {0}…
+Buka obrolan
+Pesan dari {0}
+{0} selesai sebelumnya
+membutuhkan Anda
+Giliran Anda: lihat, lalu gabungkan
+pembuatnya
+Baru
+Tambah rekan
+Siapkan salah satu alat di bawah untuk memulai.
+Belum ada rekan. Tambahkan satu untuk menyerahkan pekerjaan proyek yang sebenarnya.
+Tampilkan proyek di island
+Bunyi saat proyek selesai atau membutuhkan Anda
+Tidak terinstal di Mac ini
+{0} membaca folder proyek dan mengirim yang dibutuhkan pekerjaan ke {1}, melalui akun Anda sendiri.
+Dipilih oleh Colleo
+Dengarkan
+Hai, saya {0}.
+#781
+Boleh mengambil seluruh layar
+Selalu
+Tidak Pernah
+Tanya setiap kali
+Yakin ingin menghapus {0}?
+Tentang Anda
+Cara Anda menyukai sesuatu
+Aplikasi dan alat Anda
+Pekerjaan Anda
+Proyek
+Orang
+Ingat saya
+Hanya dari kata-kata Anda sendiri, disimpan di Mac ini. Colleo melihat namanya dan membuka bagian saat tugas membutuhkannya.
+Belum ada. Katakan sesuatu seperti “Mulai sekarang, jawab dalam bahasa Jerman” saat memberi tugas ke Colleo.
+Yakin ingin melupakan semuanya?
+Lupakan semuanya
+Anda berkata: “{0}”
+Edit
+Lupakan
+Proyek Colleo
+#801
+Walkie-talkie
+Pesan dari tim Anda
+Layar sedang digunakan
+Dijeda. Mouse milik Anda.
+{0} sedang menggunakan layar Anda. Sentuh mouse untuk menjeda.
+{0} sedang bekerja
+di {0}
+Tidak ada yang bekerja
+Jendela tempat agen Anda bekerja muncul di sini.
+Bersama
+Colleo boleh bekerja dan menampilkan catatannya di sini.
+Hanya saya
+Agen tidak pernah mengklik, melihat, atau menampilkan apa pun di sini.
+Halaman dan obrolan tim Anda memenuhi layar ini.
+Agen sedang bekerja
+Jendela tempat agen bekerja, langsung dan berdampingan.
+Aplikasi iPad, untuk sentuhan dan Pencil. iPad yang Anda hubungkan dengan Sidecar mendapatkannya secara otomatis.
+Anda punya satu layar, jadi Anda dan Colleo berbagi layar itu. Hubungkan layar lain untuk memberi masing-masing tujuan sendiri. Semua ini opsional.
+Beri setiap layar tujuan, atau biarkan berbagi. Colleo mengingat layar saat Anda menghubungkannya lagi.
+Tidak ada layar yang dibagikan, jadi agen bekerja di {0}.
+#821
+Colleo tidak dapat menulis file pengaturan. Periksa apakah disk Anda memiliki ruang kosong.
+Terminal tidak terbuka. Buka sendiri sekali, lalu coba lagi.
+Akun Claude
+Akun ChatGPT
+Akun Google
+Selesaikan di jendela Terminal yang terbuka. Colleo akan tahu saat selesai.
+Bekerja dengan {0} Anda. Belum ada di Mac ini.
+Masuk dengan {0} Anda.
+Bekerja dengan {0} Anda.
+Berhenti menunggu {0}
+Masuk
+Siapkan {0}
+Masuk ke {0}
+Membuka Terminal, tempat {0} diinstal jika perlu dan memasukkan Anda
+Pilih
+Membaca layar
+Model
+Hanya teks, atau tidak disebutkan
+Pilih model
+Model dari {0}
+#841
+Memeriksa Pembaruan…
+Unduh Colleo {0}…
+Mengunduh Colleo {0}… {1}%
+Mulai Ulang untuk Menginstal Colleo {0}…
+Menginstal…
+Colleo {0} tersedia (Anda punya {1}).
+Colleo {0} tersedia (Anda punya {1}). Unduh?
+{0} dari GitHub. Colleo memeriksa tanda tangannya sebelum apa pun diinstal.
+Catatan rilis
+Colleo {0} telah diunduh dan diverifikasi. Colleo keluar dan terbuka lagi.
+Siap. Mulai ulang dan instal?
+Mulai Ulang
+Kembali ke Colleo {0}?
+Brain Colleo {0} gagal dimulai dua kali berturut-turut. Kembali akan memulihkan versi yang Anda miliki sebelum pembaruan.
+Kembali ke {0}
+Pertahankan {0}
+Colleo tidak dapat memperbarui
+OKE
+Lihat rilis
+Keluar dari Colleo
+#861
+File
+Jendela Baru
+Urungkan
+Ulangi
+Potong
+Salin
+Tempel
+Pilih Semua
+Dialog Colleo
+{0} sudah digunakan oleh aplikasi lain. Pilih pintasan lain.
+Mode otomatis
+Mode izin
+Colleo · {0} — {1}.{2} tahan {3} untuk berbicara. Klik kanan untuk menu.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} tahan {2} untuk berbicara. Klik kanan untuk menu.
+Colleo, {0}{1}
+Selesaikan penyiapan…
+Tim Anda…
+Pengaturan…
+Bar Colleo
+#881
+Pengaturan
+Rapat
+Riwayat
+Yang dikirim Colleo
+Lebar
+Tinggi
+Port {0} dipakai program lain (bukan brain Colleo), jadi brain Colleo mendengarkan di {1} kali ini.
+Tidak dapat memulai brain ({0}): {1}
+Mode privat butuh app untuk dibagikan; tidak merekam apa pun
+Colleo belum boleh memakai mouse dan papan ketik. Di Mac Anda, izinkan di Pengaturan, Izin.
+Mac Anda terkunci. Buka kunci di sana dulu.
+Mac Anda belum mengirim layarnya. Coba lagi sebentar.
+Ponsel Anda
+Mac Anda terkunci.
+Dihentikan di Mac Anda.
+Gunakan mouse dan papan ketik Anda untuk tugas ini. {0}
+Drive memerlukan Pemantauan Input
+Brain tidak menjawab tepat waktu, jadi tidak ada yang dikirim.
+Program lain menjawab sebagai brain
+Program lain menjawab di port brain dan tidak dapat membuktikan bahwa itu brain yang dimulai Colleo. Tidak ada yang dikirim.
+#901
+Izinkan Aksesibilitas untuk membagikan layar
+Periksa izin Perekaman Layar
+Pilih app untuk dibagikan
+Tampilkan jendela app yang dibagikan
+App ini ada di layar Anda sendiri. Pindahkan ke layar lain.
+Perekaman layar gagal. Coba hubungkan ulang.
+Mendengarkan
+Diblokir demi keamanan
+Jangan izinkan
+Diblokir oleh app lain
+Tersedia setelah Colleo berjalan sebagai app dari bundelnya.
+Tidak dapat menyalakan buka saat masuk.
+Tidak dapat mematikan buka saat masuk.
+Verifikasi penandatanganan kode gagal untuk {0}
+Diblokir oleh {0}
+Diblokir oleh jendela lain
+app target
+Penguncian aktif ({0}) — tekan {1} untuk membatalkan
+Colleo sedang {0}
+Tolak
+#921
+Colleo meminta untuk {0}. Izinkan dalam {1} detik?
+Colleo bertanya: {0}
+Colleo, {0}
+Konfirmasi
+Colleo meminta untuk {0}. Sisa {1} detik untuk mengizinkan
+Lakukan sekarang
+Tutup tanpa memilih (Esc)
+Batalkan pilihan
+Keputusan Colleo: {0}
+Opsi {0}: {1}
+Direktori
+Mengikuti kursor Anda
+Cincin mengikuti suara Anda
+Kilau ringan
+Terbang, meninggalkan jejak
+Kuning dan diam
+Tidak menemukan Pencarian
+Satu goyangan, kata sederhana
+Mendarat, terverifikasi
+Kesalahan
+#941
+Catatan Colleo: {0}
+Salin jawaban
+Tutup jawaban (Esc)
+Jawaban Colleo
+Gambar
+Hapus gambar ini
+Hapus gambar di jendela ini
+Hapus semua gambar
+Dorong / Arahkan
+Dorong permukaan
+Lanjutkan permukaan
+Jeda permukaan
+Ambil alih
+Colleo melanjutkan dari sini
+Jeda Colleo dan gunakan jendela ini sendiri
+Serahkan kembali ke Colleo
+Ambil alih jendela
+Sembunyikan untuk tugas ini
+Sembunyikan pratinjau untuk tugas ini
+Perluas pratinjau
+#961
+Ciutkan pratinjau
+Perluas pratinjau PiP
+Ciutkan pratinjau PiP
+Klik untuk memperkecil
+Klik untuk memperbesar
+Perkecil
+Perbesar
+Dorong permukaan ini…
+Perlu perhatian
+Klik untuk membuka Colleo
+Beralih ke mengetik
+Beralih ke suara
+Paket ChatGPT Anda melalui Codex CLI. Tanpa kunci API.
+Anthropic hanya mengizinkan app miliknya memakai paket Claude. Tambahkan kunci API Anthropic sebagai gantinya.
+Google hanya mengizinkan alat miliknya memakai paket ini. Tambahkan kunci API Gemini sebagai gantinya.
+Gunakan ChatGPT
+Tambah kunci Anthropic
+Tambah kunci Gemini
+Google hanya mengizinkan paket Antigravity di alat miliknya sendiri. Memakainya di sini dapat membuat akun Google Anda ditangguhkan beserta seluruh isinya. Kunci API Gemini melakukan hal yang sama tanpa risiko ini.
+Paket Antigravity
+#981
+Merencanakan dengan langganan Antigravity Anda melalui agy CLI, dengan Perutean Otomatis Cerdas Kuota di Hydrogen, Helium, Carbon, dan Neon. Tanpa kunci API.
+Otomatis · Seimbang (Disarankan)
+Hydrogen/Helium Low untuk tindakan cepat, Carbon Low untuk pemahaman visual, Neon Medium/High untuk penalaran mendalam dan pemulihan; menyesuaikan otomatis saat kuota 5j/mingguan turun.
+Otomatis · Kemampuan Maksimal
+Otomatis · Penghemat Kuota
+Menjaga giliran rutin dan standar di Hydrogen/Helium Low agar kuota lebih awet, hanya naik ke Carbon Low saat ada hambatan.
+Disematkan · Gemini Carbon (Low)
+Pemahaman visual mutakhir dengan beban token berpikir minimal di setiap giliran.
+Disematkan · Gemini Neon (Medium)
+Model penalaran unggulan di setiap giliran; akurasi terbaik, penggunaan kuota lebih tinggi.
+Disematkan · Gemini Neon (High)
+Penalaran unggulan mendalam di setiap giliran.
+Disematkan · Gemini Helium (Low)
+Model eksekusi cepat dan efisien tinggi yang tersedia di setiap tingkat Antigravity.
+Disematkan · Gemini Hydrogen (Low)
+Respons tercepat dan biaya kuota terendah per giliran.
+Disematkan · Orchestrator (Neon)
+Perencana Neon bawaan Antigravity yang dipasangkan dengan eksekutor cepat.
+Disematkan ke model Antigravity "{0}".
+Memeriksa Antigravity CLI (agy)
+#1001
+Antigravity CLI (agy) tidak ditemukan. Instal, lalu jalankan agy login di Terminal.
+Antigravity CLI ditemukan, sudah masuk.
+Antigravity CLI ditemukan tetapi belum masuk. Masuk untuk menggunakan paket Antigravity Anda.
+Antigravity CLI ditemukan; tidak dapat memverifikasi status masuk.
+Mingguan: tersisa {0}%
+Kuota aktif
+Kuota Gemini ·
+Proses masuk memakan waktu lebih dari 3 menit, jadi dihentikan. Coba lagi.
+Antigravity tidak dapat menyelesaikan proses masuk (keluar {0}). Coba lagi.
+Antigravity tidak melaporkan status masuk yang aktif. Coba lagi.
+Satu kunci untuk banyak model: openrouter.ai/keys
+Termasuk dalam paket Colleo Anda, tanpa kunci API
+Berjalan di Mac ini dengan Ollama, tanpa kunci
+Menggunakan Antigravity CLI (agy login) milik Anda dengan Perute Otomatis, tanpa kunci API
+Menggunakan Codex CLI (codex login) milik Anda, tanpa kunci API
+Model berskrip untuk pratinjau awal: tanpa kunci, tanpa jaringan
+port {0}
+port brain
+Menggunakan brain yang sudah berjalan di {0}.
+Ollama di Mac ini. Tanpa kunci, tanpa cloud. Instal Ollama, lalu jalankan ollama pull {0} sekali di Terminal{1}. Colleo tidak pernah mengunduhnya untuk Anda.
+#1021
+Deteksi otomatis
+Inggris
+Spanyol
+Prancis
+Jerman
+Portugis (Brasil)
+Arab
+Hindi
+Tionghoa
+Jepang
+Korea
+Rusia
+Colleo tidak dapat menemukan brain-nya. Di folder Colleo, jalankan: make app
+Brain bawaan Colleo rusak. Unduh Colleo lagi dan ganti app-nya.
+Pengaturan Python brain tidak lengkap. Di folder Colleo, jalankan: make app
+Port {0} dipakai oleh program lain. Keluar dari program itu, atau ubah URL brain di Pengaturan.
+Folder ~/.colleo dibagikan dengan pengguna lain. Jalankan: chmod 700 ~/.colleo
+Brain memerlukan Python 3.11 atau lebih baru. Jalankan: make app
+Brain berhenti: {0}
+Brain tidak dimulai. Lihat ~/Library/Logs/Colleo/brain.log
+#1041
+Paket ChatGPT
+Merencanakan dengan paket ChatGPT Anda melalui Codex CLI yang Anda gunakan untuk masuk. Tanpa kunci API; Colleo hanya menjalankan CLI dan tidak pernah membaca info masuk Codex Anda.
+Memeriksa Codex CLI
+Codex CLI tidak ditemukan. Instal, lalu jalankan codex login di Terminal.
+Codex CLI ditemukan, masuk dengan ChatGPT.
+Codex masuk dengan kunci API, bukan paket ChatGPT. Masuk dengan ChatGPT untuk menggunakan paket.
+Codex CLI ditemukan tetapi belum masuk. Masuk dengan ChatGPT untuk menggunakan paket.
+Codex CLI ditemukan; tidak dapat memastikan apakah sudah masuk.
+Codex masih masuk dengan kunci API. Pilih "Masuk dengan ChatGPT" di halaman tersebut.
+Codex tidak dapat menyelesaikan proses masuk (keluar {0}). Coba lagi.
+Codex tidak melaporkan status masuk ChatGPT. Coba lagi.
+Khusus pengguna mahir. Colleo meminta paket Claude Anda untuk setiap langkah sendiri, yang sekitar sepertiga lebih cepat. Anthropic tidak secara jelas mengizinkan ini dan dapat membatasi atau menutup akun Anda. Anda menggunakannya dengan risiko sendiri. Mati: koneksi STABLE.
+Khusus pengguna mahir. Colleo meminta paket Google Anda untuk setiap langkah sendiri. Ketentuan Google tidak mengizinkan ini dan dapat menangguhkan akun Google Anda. Kecepatannya hampir sama dengan STABLE. Anda menggunakannya dengan risiko sendiri. Mati: koneksi STABLE.
+Kunci API, berbayar
+Termasuk dalam paket Anda
+STABLE
+Colleo AI
+Tambahan tersedia pada {0}.
+Tambahan tersedia pada pembayaran berikutnya.
+AI minggu ini sudah habis. {0}
+#1061
+{0}% AI minggu ini tersisa. {1}
+{0} adalah pintasan bicara Anda, jadi tidak bisa juga membuka kotak perintah. {1}
+{0} adalah pintasan berhenti Anda, jadi tidak bisa juga membuka kotak perintah. {1}
+{0} mengganti sumber input papan ketik di Mac ini. {1}
+{0} sudah digunakan oleh app lain. {1}
+Tidak terhubung, menggunakan default sistem
+Terlalu lama, jadi saya berhenti
+Terjebak di langkah yang sama, jadi saya berhenti
+Kehabisan langkah sebelum selesai
+Selesai, tetapi saya tidak dapat mengonfirmasinya
+Perintah itu tidak berjalan
+Agen lain sedang bertindak
+Tidak dapat membuat kunci tindakan
+Perekaman layar berhenti
+Itu tidak berhasil
+Tunggu sebentar atau pilih model lain.
+Coba lagi, atau pilih model yang lebih cepat.
+Periksa koneksi atau proxy Anda, lalu coba lagi.
+Model menolak kunci tersebut
+Model sedang sibuk atau kehabisan kuota
+#1081
+Model memakan waktu terlalu lama
+Tidak dapat menjangkau model
+Masukkan ulang kunci
+Tunggu sebentar
+Coba lagi sebentar lagi
+Periksa koneksi Anda
+Kehilangan brain. Menghubungkan ulang
+Colleo kehilangan koneksi ke brain
+Kembali online
+Colleo terhubung ke brain lagi. Tugas yang sedang berjalan saat koneksi terputus telah dihentikan; minta lagi untuk menjalankannya.
+Tidak dapat menjangkau brain
+Colleo tidak dapat menjangkau brain setelah {0} percobaan
+{0} dipilih: Live mati
+Suara tetap di Mac ini: Live mati
+Brain menjaga suara tetap lokal: Live mati
+Pengabaian Perlindungan Sistem & App
+Aksesibilitas
+Di macOS ini, Aksesibilitas untuk app seperti Colleo disebut {0}. Anda dapat memilih hanya app yang boleh dikontrol Colleo (Tanya Dulu atau Kapan Saja) alih-alih Lewati Perlindungan Sistem.
+Colleo dan OpenRouter
+{0} (model {1})
+#1101
+layanan ucapan-ke-teks yang tidak dikenal
+server {0} di {1}
+Colleo hanya membaca layar, suara, dan teks app yang Anda gunakan di Mac ini saat berjalan.
+Colleo mengirim layar dan teks app yang Anda gunakan ke {0} saat berjalan. Suara Anda tetap di Mac ini.
+Colleo mengirim layar, suara, dan teks app yang Anda gunakan ke {0} saat berjalan.
+Jika pengaturan suara Anda tidak dapat mengubah tekan-untuk-bicara menjadi teks, pengenalan suara Apple melakukannya di Mac ini. Tidak ada yang dikirim untuk itu.
+Catatan untuk satu app tetap di Mac ini: model yang Anda pilih berjalan di sini.
+Catatan untuk satu app dikirim ke {0} bersama permintaan selama app tersebut adalah app yang sedang dikerjakan Colleo atau yang ada di depan.
+Memori aktif: permintaan Anda juga menyertakan daftar singkat tugas terbaru dan preferensi yang Anda nyatakan, hanya disimpan di Mac ini dalam ~/.colleo.
+Memori aktif: tugas terbaru dan preferensi yang Anda nyatakan tetap di Mac ini dalam ~/.colleo.
+Baru sejak terakhir Anda setuju: {0}.
+Mode privat hanya mengirim jendela dari satu app yang Anda pilih.
+Privat: belum ada app dipilih
+Tetap di Mac ini
+Dibagikan dengan {0} saat Anda meminta
+Layar, suara, dan teks app Anda tetap di Mac ini
+Mengirim layar dan teks app Anda ke {0}{1}
+Dibagikan dengan {0} saat Anda meminta: layar dan teks app Anda{1}
+Mengirim layar, suara, dan teks app Anda ke {0}
+Dibagikan dengan {0} saat Anda meminta: layar, suara, dan teks app Anda
+#1121
+Mode privat: pilih app untuk dibagikan di Pengaturan
+Privat: hanya {0}, dan tetap di Mac ini
+Privat: hanya mengirim {0} ke {1}{2}
+Privat: hanya {0}, dibagikan dengan {1} saat Anda meminta{2}
+Izinkan Perekaman Layar untuk Colleo
+Sudah aktif untuk Colleo di Pengaturan Sistem? macOS dapat menyimpan entri salinan lama setelah pembaruan atau pembangunan ulang. Di {0}, pilih Colleo, hapus dengan -, tambahkan salinan ini dengan +, lalu keluar dan buka kembali Colleo.
+Izinkan Aksesibilitas untuk Colleo
+Izinkan Colleo di Pengesampingan Perlindungan
+Izinkan mikrofon untuk Colleo
+Mikrofon diblokir di sini
+Colleo tidak dapat mendengar Anda: mikrofon dibatasi di Mac ini (oleh profil atau Durasi Layar). Ketik permintaan Anda sebagai gantinya.
+Kunci diperiksa dan disimpan di Rantai Kunci.
+Kunci diterima dan disimpan, tetapi penyedia mengatakan batasnya terlampaui atau kredit habis.
+Penyedia menolak kunci ini. Periksa dan tempelkan lagi.
+Tidak dapat memeriksa kunci (tidak ada koneksi?). Simpan saja, atau coba lagi.
+Disimpan di Rantai Kunci, belum diverifikasi: URL dasar khusus Anda tidak dapat mengonfirmasi kunci.
+Mac Ini
+Preferensi yang dinyatakan:
+Tugas terbaru (terbaru lebih dulu):
+Ini adalah model Demo. Ini adalah demo berskrip: menampilkan rencana dan tempat ia akan bertindak, tetapi tidak pernah mengklik atau mengetik. Pilih model asli untuk menyelesaikan pekerjaan.
+#1141
+Akun Anda tidak memiliki AI yang disertakan saat ini.
+{0} memerlukan kunci sebelum dapat bekerja.
+Gunakan Colleo AI
+Pilih model asli
+{0}% dari tugas
+semua pemeriksaan keamanan lulus
+{0}% pemeriksaan keamanan lulus
+{0}: {1} diukur dalam tolok ukur perencana melalui penyedia lain ({2}).{3}
+{0}: belum diukur dalam tolok ukur perencana, jadi bawaan biasanya yang digunakan.
+{0}: belum diukur.
+Terbaik secara keseluruhan
+Nilai terbaik
+Lokal terbaik
+Agen
+Apa yang dikirim
+Izin
+Tim
+Latihan
+Latihan, opsional
+Langkah {0} dari {1}
+#1161
+Esc ditekan dua kali
+Sensitif
+Standar
+Asistif
+Gerakan penunjuk terkecil menghentikan tugas.
+Gerakan penunjuk singkat menghentikan tugas.
+Untuk gamepad, kepala, dan penunjuk asistif lainnya: pergeseran diabaikan, gerakan disengaja tetap menghentikan tugas.
+Option
+Shift
+Command
+Spasi
+Return
+Tab
+Delete
+Esc
+Fwd Delete
+Home
+End
+Page Up
+Page Down
+#1181
+Tombol {0}
+Metode Input Non-Papan Ketik
+{0} juga mengalihkan sumber input papan ketik di Mac ini. Pilih pintasan lain, misalnya {1}.
+pencarian Finder
+Emoji & Simbol
+pengalih app
+mengalihkan jendela
+Berhenti
+Keluar
+Kunci Layar
+Paksa Berhenti
+Tutup Jendela
+Sembunyikan
+Sembunyikan Lainnya
+Perkecil
+Pengaturan di setiap app
+Layar Penuh
+Cetak
+Cari
+Tab Baru
+#1201
+Jepretan Layar
+Bantuan
+Exposé App
+mengalihkan Ruang
+Pilih sumber input sebelumnya (hanya jika ada lebih dari satu sumber input papan ketik)
+Pilih sumber input berikutnya (hanya jika ada lebih dari satu sumber input papan ketik)
+Esc disimpan untuk berhenti: Esc dua kali selalu menghentikan semuanya.
+Bicara dan berhenti memerlukan pintasan yang berbeda.
+Tambahkan ⌃, ⌥ atau ⌘ agar pengetikan biasa tidak pernah memicunya.
+{0} digunakan oleh macOS untuk {1}.
+{0} sudah menjadi pintasan Colleo. Masing-masing memerlukan tombolnya sendiri.
+Unduhan berhenti. Coba lagi.
+Anda
+Colleo tidak dapat membaca jawaban pemeriksaan pembaruan. Coba lagi nanti.
+Colleo sudah yang terbaru.
+Build ini tidak dapat memverifikasi pembaruan.
+Tidak ada build untuk Mac ini.
+Pembaruan tidak lebih baru dari {0}, jadi ditolak.
+Hentikan tugas saat ini terlebih dahulu. Colleo dimulai ulang untuk menginstal pembaruan.
+Pemeriksaan pembaruan tidak selesai. Coba lagi nanti.
+#1221
+Unduhan tidak selesai. Coba lagi nanti.
+Build ini tidak dinotarisasi. Colleo memeriksa manifes pembaruan yang ditandatangani dan SHA-256 unduhan sebagai gantinya. Setelah dimulai ulang, macOS akan meminta Anda mengizinkan Perekaman Layar, Aksesibilitas, dan Mikrofon lagi.
+Tanda tangan Colleo yang terinstal tidak terverifikasi; instal ulang dari halaman rilis.
+Tanda tangan kode app yang diunduh rusak, jadi tidak diinstal.
+App yang diunduh ditandatangani oleh pengembang berbeda ({0}), jadi tidak diinstal.
+Manifes yang ditandatangani menyebutkan pengembang lain ({0}), jadi pembaruan tidak diinstal.
+Image disk yang diunduh tidak dapat dibuka (hdiutil {0}).
+Image disk tidak memiliki Colleo.app, jadi tidak ada yang diinstal.
+Colleo.app di image disk adalah tautan atau file, bukan app, jadi tidak ada yang diinstal.
+Tidak dapat menyalin versi baru di samping Colleo: {0}
+App yang diunduh bukan Colleo ({0}), jadi tidak diinstal.
+App yang diunduh adalah versi {0}, bukan {1}, jadi tidak diinstal.
+Pembaruan akan kembali ke versi lebih lama, jadi tidak diinstal.
+Tidak dapat mengganti Colleo ({0}). Tidak ada yang diubah.
+Versi sebelumnya tidak lagi ada di Mac ini.
+Tidak dapat kembali ({0}). Tidak ada yang diubah.
+{0} memerlukan kunci. Tempelkan di Pengaturan > Model.
+Masukkan alamat ws:// atau wss:// yang valid di Pengaturan > Brain.
+Tampilan pertama memerlukan Colleo untuk memulai brain-nya sendiri di Mac ini (Pengaturan > Brain).
+Pengambilalihan tetikus memerlukan Pemantauan Input, agar menyentuh tetikus dapat menjeda Colleo. Aktifkan di Pengaturan Sistem > Privasi & Keamanan, lalu coba lagi.
+#1241
+Bahasa
+Mulai Ulang Colleo
+Sama dengan Mac ini
+Belum sekarang? Lanjutkan, dan aktifkan nanti di Pengaturan > Privasi. Jika macOS meminta keluar dan buka kembali, penyiapan kembali ke sini.
+Membuka Privasi & Keamanan > {0}. Aktifkan Colleo di sana.
+Aktifkan Colleo di Privasi & Keamanan > Mikrofon.
+Mode otomatis aktif: bekerja tanpa bertanya. Untuk menyetujui pengiriman, penghapusan, dan pembayaran terlebih dahulu, pilih Izin di Pengaturan > Keamanan.
+Tahan {0} untuk berbicara, di app mana saja. Ubah di Pengaturan > Pintasan.
+Ucapan di perangkat memerlukan Python 3.12 atau 3.13 di brain ini. Anda tetap dapat menggunakan cloud, atau mengaturnya nanti di Pengaturan > Suara.
+Ucapan Apple siap digunakan. Tidak ada yang diunduh hingga Anda memilih model lain. Anda dapat melanjutkan tanpa model dan memilihnya nanti di Pengaturan > Suara.
+Colleo memerlukan akses Aksesibilitas untuk menyembunyikan bidang kata sandi, jadi tidak ada layar yang dikirim hingga diizinkan di Pengaturan Sistem > Privasi & Keamanan > Aksesibilitas.
+Setujui Colleo di Pengaturan Sistem > Umum > Item Masuk.
+Menggunakan ucapan di perangkat Apple hingga pengaturan suara Anda berfungsi (Pengaturan > Suara).
+Brain Colleo yang tidak dimulai oleh app ini sedang menggunakan {0}, jadi Colleo tidak terhubung ke sana. Hentikan brain itu, atau untuk menggunakan brain yang Anda mulai sendiri, matikan Mulai brain secara otomatis di Pengaturan > Brain.
+Port {0} dan {1} berikutnya digunakan oleh program lain (bukan brain Colleo), jadi brain Colleo tidak dapat dimulai. Hentikan salah satunya (untuk melihatnya: lsof -nP -iTCP:{2} -sTCP:LISTEN), atau atur port lain di Pengaturan > Brain.
+Brain yang dimulai Colleo tidak berjalan, jadi Colleo tidak terhubung. Coba lagi, atau untuk menggunakan brain yang Anda mulai sendiri, matikan Mulai brain secara otomatis di Pengaturan > Brain.
+Pilih yang lain di Pengaturan > Pintasan > Buka kotak perintah.
+Masukkan ulang kunci di Pengaturan > Model.
+Untuk menggunakan Live, di Pengaturan > Suara pilih Cloud untuk Pengenalan ucapan dan matikan Suara tetap di Mac ini.
+Untuk menggunakan Live, pilih Cloud alih-alih {0} di Pengaturan > Suara > Pengenalan ucapan.
+#1261
+Untuk menggunakan Live, matikan Suara tetap di Mac ini di Pengaturan > Suara.
+Untuk menggunakan Live, mulai brain dengan --stt cloud, atau atur stt di ~/.config/colleo/config.toml. Jika Anda baru saja mengubah Pengaturan > Suara, coba lagi sebentar.
+Pengaturan Sistem > Privasi & Keamanan
+Colleo tidak dapat melihat layar: Perekaman Layar mati untuk Colleo. Buka {0} > Perekaman Layar & Audio Sistem, aktifkan Colleo (bukan terminal Anda), lalu keluar dan buka kembali Colleo. Jika sudah aktif, hapus Colleo dengan - dan tambahkan salinan ini dengan +.
+Colleo tidak dapat membaca atau menggunakan app lain: {0} mati untuk Colleo, jadi tidak ada layar yang dikirim dan tidak ada yang diklik atau diketik. Buka {1} > {2}, aktifkan Colleo (bukan terminal Anda). Jika sudah aktif, matikan lalu aktifkan lagi, atau hapus Colleo dengan - dan tambahkan salinan ini dengan +.
+Colleo tidak dapat mendengar Anda: mikrofon mati untuk Colleo. Buka {0} > Mikrofon dan aktifkan Colleo, atau ketik permintaan Anda sebagai gantinya.
+Akurat dan cepat, 25 bahasa Eropa.
+Tercepat, tetapi lebih banyak melewatkan kata. Inggris, Prancis, Jerman, atau Spanyol. Menggunakan bahasa Mac Anda secara bawaan.
+Terkecil, 99 bahasa. Sekitar 2 d per kalimat di Mac Intel; lemah pada kata tunggal.
+Akurat, 99 bahasa. Lambat tanpa Mac terbaru: sekitar 10 d per kalimat di Intel. Menggunakan memori hingga 4 GB.
+Ucapan Apple
+Bawaan
+Bagian dari macOS, ringan di Mac mana saja. Bahasa Anda dan Inggris, tanpa kunci.
+Model ucapan tidak dapat diinstal.
+Model ucapan tidak dapat dihapus.
+Pintasan bicara Anda sekarang {0}. macOS menggunakan {1} untuk mengalihkan sumber input papan ketik di Mac ini. Ubah di Pengaturan > Pintasan.
+Tenang
+Hidup
+Mencolok
+Atau kembali dan pilih model Demo.
+#1281
+dalam {0} md
+Aktifkan di sini atau nanti di Pengaturan > Privasi.
+macOS bertanya kepada Anda sekali
+$4 per bulan. Masuk dengan Google, pindai kode, selesai. Semuanya disegel di Mac ini, sehingga server tidak dapat membacanya.
+1. Pindai ini dengan ponsel atau iPad Anda
+2. Jika diminta, masukkan kode ini
+2. Masukkan kode ini
+izin macOS
+sedang membacanya…
+sedang membacanya…
+Sampai saat itu, pilih paket ChatGPT Anda atau kunci Anda sendiri di Pengaturan.
+macOS menjalankan Colleo dari salinan sementara. Pindahkan Colleo ke Aplikasi, buka dari sana, lalu periksa lagi.
+Tekan {0} untuk mengetik,
+Kunci {0} Anda disimpan di Colleo, tetapi brain ini dimulai di luar app dan menggunakan lingkungannya sendiri ({1}).
+Live mengalirkan suara Anda ke modelnya.
+Anda masuk ke ChatGPT di Codex CLI, jadi Colleo dapat menggunakan paket tersebut tanpa kunci API.
+Itu sudah termasuk dalam paket Colleo Anda.
+Kunci {0} Anda sudah disimpan.
+Pilih model lain di Pengaturan > Model.
+Tempelkan di Pengaturan > Model, atau pilih model lain.
+#1301
+Gagal dalam pemeriksaan keamanan, jadi tidak pernah menjadi bawaan.
+Return juga melakukan ini.
+Proyek berjalan: {0}
+Menunggu Anda: {0}
+Siap dilihat: {0}
+{0} menunggu jawaban Anda di {1}
+{0} sedang membacanya…
+{0} sedang membacanya…
+Menunggu jawaban Anda
+Mendapat notifikasi
+Mac Anda
+Tidak ada koneksi. Coba lagi sebentar.
+Mac Anda tidak menjawab.
+Mac Anda luring. Ini akan diterima saat kembali daring.
+File tidak dapat dikirim.
+Koneksi terputus.
+Mac mengakhirinya.
+Menunggu Mac Anda
+Buka Colleo di Mac Anda. Apa yang sedang dilakukannya muncul di sini.
+{0} baru
+#1321
+Saluran
+Mac Anda offline. Anda melihat kondisi terakhir.
+Tidak ada koneksi. Mencoba lagi…
+Tahu saat tim membutuhkan Anda
+Pertanyaan dan hasil tetap masuk saat Colleo ditutup.
+Nyalakan notifikasi
+Gambar, tautan, dan catatan
+Minta apa saja, seperti di bar pencarian
+Jawaban Anda
+Mac Anda offline
+Lihat layar
+Apa yang harus dilakukan Mac Anda?
+Tulis seperti di bar pencarian.
+Tanya Mac Anda
+Gambar
+Mac Anda membuat rencana. Anda akan ditanya sebelum siapa pun mulai.
+Gambar, tautan, dan catatan dari Anda dan rekan kerja.
+Tulis catatan atau tempel tautan
+Lihat {0}
+Beri tahu {0}
+#1341
+Sapa
+Rekan kerja Anda menulis di sini sambil bekerja.
+Pesan, @ untuk menyebut seseorang
+Buka PDF
+Lepas {0} dari papan
+Lepas ini dari papan?
+Lepas
+Rencana
+Jangan lakukan
+Belum ada rencana
+Tulis di bawah apa yang harus dilakukan.
+{0} file berubah. Folder Anda tetap aman sampai Anda menggabungkannya.
+Gabungkan hasil kerja ke folder Anda?
+Gabungkan
+Tandai selesai
+Hentikan proyek? Langkah yang sudah selesai tetap tersimpan.
+Tahan untuk bicara
+Gambar, foto, atau catatan
+Mengirim…
+Papan menampilkan gambar, video, dan file PDF.
+#1361
+Foto dari ponsel
+Sudah ada di papan dan di chat.
+Tunjukkan ke tim
+Gambar cepat
+Dengan jari atau Pencil
+Catatan cepat
+Catatan tempel di papan
+Catatan untuk papan
+Tulis
+Tempel
+Foto atau file
+Gambar, video, atau PDF
+Siap untuk Anda
+Ubah {0}
+Mac Anda offline. Coba lagi saat sudah terhubung.
+Situs web, skripsi, perjalanan…
+Siapa yang mengerjakan
+Pilih setidaknya satu rekan kerja.
+Hapus {0}? Folder Anda tetap seperti semula.
+Hapus proyek
+#1381
+Tugas pertama
+Apa yang harus mereka lakukan? Anda juga bisa mengatakannya nanti.
+Lokasi penyimpanan file
+Folder baru
+Sama seperti {0}
+Buat
+Beri nama proyek.
+Satu kata, misalnya Mia
+Desain, riset, pengujian…
+Gunakan seluruh layar
+Tanya Anda dulu
+Tanpa bertanya
+Rekan kerja baru
+Beri nama rekan kerja Anda.
+Hapus {0} dari tim Anda?
+Hapus rekan kerja
+Pengaturan Mac Anda muncul di sini setelah Colleo dibuka di sana.
+Perangkat ini
+Notifikasi
+Semua yang penting
+#1401
+Hanya saat diperlukan
+Animasi
+Kurangi Gerakan aktif, jadi hanya efek pudar yang ditampilkan
+Mengizinkan Colleo menggunakan mouse asli Anda, mematikan pertanyaannya, tombol, dan izin macOS hanya ada di Mac Anda.
+Kecil dan cepat
+Sedikit memantul
+Melompat, meregang, dan lebih memantul
+Pertanyaan, hasil, dan progres
+Hanya saat saya diperlukan
+Pertanyaan dan izin
+Anda melihatnya saat membuka Colleo
+Di iPhone dan iPad, tambahkan Colleo ke Layar Utama dan buka dari sana. Setelah itu, notifikasi akan berfungsi.
+Ini adalah “{0}” di Mac Anda. Anda dapat menghapusnya di Pengaturan, Ponsel & iPad.
+Notifikasi diblokir untuk Colleo di pengaturan ponsel Anda.
+Anda mendapat kabar tentang semua hal penting.
+Anda mendapat kabar dari Colleo saat diperlukan.
+Notifikasi tidak dapat dinyalakan. {0}
+Tulis jawaban
+Layar Mac Anda
+Jendela {0}
+#1421
+Mengambil gambar…
+Dijeda, koneksi lambat. Ketuk untuk melihat.
+Lihat
+Coret di atasnya
+Belum ada gambar.
+Kiri
+Kanan
+Atas
+Bawah
+Layar Mac Anda, dalam kendali Anda
+Caps Lock
+Penunjuk
+Sentuh
+Trackpad
+Papan Ketik
+Tombol ponsel
+Tombol komputer
+Mengetik
+Kolom
+Tutup papan ketik
+#1441
+Ketik di Mac Anda
+Ketikan langsung masuk ke Mac Anda
+Tulis dulu, lalu kirim ke Mac Anda
+Buat proyek dulu agar tim bisa melihatnya.
+Gambar ini tidak bisa dicoret.
+Area gambar
+Hitam
+Merah
+Biru
+Hijau
+Katakan sesuatu, @ untuk menyebut seseorang
+Sedikit keterangan
+Catatan tentang {0}
+Sketsa
+Coret di gambar
+Mendengarkan… lepas untuk mengirim
+Izinkan mikrofon untuk Colleo di pengaturan ponsel Anda.
+Tahan tombol saat Anda berbicara.
+Terkirim
+Rekaman tidak dapat dibaca. Coba lagi.
+#1461
+Taruh Colleo di Layar Utama
+Tambahkan ke Layar Utama
+Hanya dari sana Colleo dapat mengirim notifikasi.
+Gunakan di browser saja
+Ponsel Android
+Kode dari Mac Anda
+Tidak ada koneksi. Coba lagi.
+Hubungkan ke Mac Anda
+Di Mac Anda, buka Colleo, lalu Pengaturan, Ponsel & iPad. Masukkan kode yang terlihat di sana.
+File kosong.
+File lebih besar dari {0} MB.
+File ini sudah hilang.
+Alamat ini untuk koneksi langsung.
+Cloudflare Access belum melindungi alamat ini, atau Anda belum masuk. Colleo tetap tertutup sampai saat itu.
+File tersebut tidak ada.
+Tidak ada apa pun di sini.
+Bukan dari aplikasi ini.
+Ponsel ini belum dipasangkan.
+Tidak berhasil. Coba lagi.
+Kode ini sudah tidak berlaku. Ambil kode baru di Mac Anda.
+#1481
+Terlalu banyak percobaan. Ambil kode baru di Mac Anda.
+Bukan kode itu. Periksa di Mac Anda.
+Ponsel
+Mac tidak dapat melakukan hal itu.
+Terlalu banyak yang sudah menunggu Mac Anda.
+Server ini tidak terhubung ke Mac Anda. Jangan gunakan, dan perbarui Colleo di Mac Anda.
+Pesan tidak dapat dibuka.
+Waktu layar langsung bulan ini sudah habis. Akan dimulai lagi bulan depan.
+Bagian tersebut tidak ada.
+Batas bulan ini sudah tercapai.
+Paket server akun ini sudah berakhir.
+Masuk terlebih dahulu.
+Akun ini tidak memiliki paket server.
+Belum ada kode di Mac Anda saat ini. Ambil kode baru di sana.
+Terlalu banyak percobaan. Tunggu sebentar.
+Paket Anda sudah berakhir. Perpanjang untuk melanjutkan.
+Bukan begitu cara kerjanya.
+Mac ini belum masuk.
+Data Colleo Anda akan segera dihapus
+Akun ini memiliki {0} perangkat. Hapus salah satu di Mac Anda terlebih dahulu.
+#1501
+Perangkat lain sedang dihubungkan. Coba lagi sebentar.
+Mac Anda tidak menjawab. Pastikan Mac menyala dan online.
+Kapasitas 5 GB untuk file sudah penuh. Hapus sesuatu dari papan.
+Akun Anda memiliki Mac baru
+Batas bulan ini sudah tercapai. Akan dimulai lagi bulan depan.
+Alamat baru belum menjawab. Tunggu sebentar lalu tekan Coba lagi.
+Cloudflare berkata: {0}
+Token ini tidak menjangkau akun mana pun. Di bawah Account Resources, pilih akun Anda, lalu tempel token baru.
+Di akun Cloudflare mana ini harus ditempatkan?
+Dengan alamat email mana Anda ingin masuk di ponsel?
+Cloudflare tidak menerima token ini. Buat yang baru dan tempel seluruhnya.
+Token tidak boleh menggunakan “{0}”. Di halaman token Cloudflare, tambahkan “{1}” dengan Edit, lalu tempel token baru.
+Token ini untuk akun Cloudflare yang berbeda dari server ponsel. Gunakan akun yang Anda pakai saat mengaturnya.
+Cloudflare tidak dapat dihubungi ({0}). Periksa koneksi internet Anda dan coba lagi.
+Buka Zero Trust di Cloudflare sekali dan pilih paket gratis. Lalu tekan Coba lagi.
+Nyalakan penyimpanan R2 di Cloudflare sekali. Ada kuota gratis, tetapi Cloudflare meminta metode pembayaran. Lalu tekan Coba lagi.
+Proses masuk tidak melindungi alamat tersebut, jadi ditutup kembali. Tekan Coba lagi.
+hubungkan ke internet terlebih dahulu, agar ponsel dan datanya dapat dihapus
+Anda sudah berada di Mac ini.
+Melihat layar sedang mati. Di Mac Anda, nyalakan di Pengaturan, Ponsel & iPad.
+#1521
+Mengendalikan Mac Anda sedang mati. Di Mac Anda, nyalakan di Pengaturan, Ponsel & iPad.
+Perangkat lain sedang mengendalikan Mac Anda.
+Mac Anda tidak mengizinkannya.
+File itu bukan dari ponsel Anda.
+Proyek itu sudah hilang.
+Pilih proyek terlebih dahulu.
+Ini hanya dapat diubah di Mac Anda.
+Itu bukan salah satu pilihan.
+Mac Anda sedang bekerja. Ubah ini setelah selesai, atau hentikan dulu.
+Tidak ada suara yang terdengar. Tahan tombol saat Anda berbicara.
+Itu sudah dijawab.
+Pilih salah satu jawaban.
+{0} sedang tidak menggunakan aplikasi saat ini.
+Belum ada gambar langsung saat ini.
+File tidak sampai. Kirim ulang.
+Mac Anda bertanya
+Ingin menggunakan mouse dan papan ketik Anda. Jawab di Mac Anda. {0}
+Mac Anda selesai
+Tidak berhasil di Mac Anda.
+Mac Anda tidak dapat mengubahnya menjadi teks. Ketik saja, atau atur ucapan di pengaturan Colleo.
+#1541
+Tulis jawaban terlebih dahulu.
+Gambar tidak sampai. Kirim lagi.
+File terlalu besar.
+File tidak sampai utuh. Kirim lagi.
+{0} bertanya
+Rekan itu sudah tidak ada.
+Mengizinkan rekan menggunakan seluruh layar tanpa bertanya hanya bisa dilakukan di Mac Anda.
+Rencana telah berubah. Lihat lagi.
+Katakan apa yang harus dilakukan Mac Anda.
+{0} tidak terinstal di Mac ini
+aplikasi berhenti mengirim layar: {0}
+mode langsung mati selama suara tetap di Mac ini
+{0}: Mode langsung akan mengalirkan suara Anda ke modelnya
+Tidak ada suara yang terdengar
+Tidak ada yang dilakukan: aplikasi berhenti mengirim layar ({0}).
+Belum ada bingkai layar: Colleo memerlukan Perekaman Layar untuk bertindak.
+Masih mentranskripsi, coba lagi
+Tidak ada audio: tahan tombol bicara
+“{0}” tidak berjalan: {1}
+pilih setidaknya satu rekan untuk proyek ini
+#1561
+hentikan proyek terlebih dahulu, atau gabungkan hasilnya
+aplikasi tidak terhubung
+belum ada proyek untuk dibicarakan
+rapat memerlukan proyek yang sedang berjalan
+proyek itu sudah tidak ada
+katakan apa yang harus dilakukan tim Anda
+rekan ini masih memiliki pekerjaan di {0}
+Ucapan Apple memerlukan aplikasi Colleo.
+Ucapan Apple tidak menjawab
+Masih menyelesaikan langkah terakhir. Ucapkan lagi.
+Tidak dapat mendengarnya: {0}
+edit rencana memerlukan langkah-langkah
+katakan apa yang ingin diubah
+langkah kehabisan waktu
+Model tidak dapat menulis rencana. Coba lagi, atau pilih model lain.
+papan menampilkan gambar (png, jpg, gif, webp, heic), video (mp4, mov), dan file PDF
+tidak ada folder {0}
+{0} belum menjadi proyek git, jadi rekan tidak dapat mengerjakan salinannya
+git tidak dapat menggabungkan: {0}
+hasil penggabungan berkonflik dengan salinan ini
+#1581
+baris yang sama diubah di kedua sisi:
+{0} berhenti menjawab
+{0} mengirim lebih dari yang dapat dibaca Colleo
+tim masih mengerjakan proyek ini
+tidak ada yang ditugaskan ke “{0}”
+proyek memerlukan setidaknya satu rekan
+{0} masih memiliki pekerjaan di proyek ini
+tidak ada yang selesai untuk digabungkan
+pengguna menjeda pekerjaan
+tim maksimal memiliki {0} rekan
+nama terdiri dari satu kata, seperti Mia
+sudah ada rekan bernama {0}
+Colleo tidak terbuka di Mac Anda.
+Ketuk Bagikan di Safari.
+Pilih “Tambah ke Layar Utama”.
+Buka Colleo di sana dan masukkan kode dari Mac Anda.
+Sama seperti perangkat ini
+Akun belum dibuka. Aplikasinya sendiri gratis dan tidak memerlukannya.
+Proses masuk ini dimulai di tempat lain, atau terlalu lama.
+Google tidak mengonfirmasi proses masuk.
+#1601
+Jawaban Google bukan untuk proses masuk ini.
+Akun Google ini tidak memiliki alamat email yang terkonfirmasi.
+Lindungi akun Anda
+6 digit dari aplikasi
+Colleo memerlukan langkah kedua, karena akun ini terhubung ke komputer Anda. Pindai ini dengan Google Authenticator atau aplikasi autentikator lainnya.
+Saya tidak bisa memindainya
+Masukkan kunci ini di aplikasi:
+Masukkan kode Anda
+Kode
+Buka aplikasi autentikator Anda dan masukkan 6 digit untuk Colleo. Jika aplikasi hilang, gunakan salah satu kode pemulihan Anda.
+Terlalu banyak kode salah. Tunggu 15 menit dan coba lagi.
+Bukan kode itu. Periksa apakah jam ponsel Anda benar, dan gunakan kode terbaru.
+Simpan kode ini
+Masing-masing dapat digunakan satu kali jika aplikasi autentikator Anda hilang. Catat atau simpan di pengelola kata sandi. Anda tidak akan melihatnya lagi.
+Saya sudah menyimpannya
+Server kami
+iPhone dan iPad Anda, terhubung dan terenkripsi. 200 jam layar langsung per bulan, 5 GB untuk file.
+Pilih server
+AI disertakan
+GLM 5.3 Flash terpasang di Colleo. Penggunaan AI hingga $15, minimal $7,50, dihitung dengan harga resmi model.
+#1621
+Pilih AI
+Keduanya
+Server dan AI dalam satu pembayaran.
+Pilih keduanya
+Keluar di perangkat ini
+Ketik DELETE
+Hapus akun saya
+Keluar
+Ini langsung mengakhiri paket Anda, dan menghapus akun serta semua yang tersimpan di server kami. Mac dan proyek Anda tidak disentuh.
+Pembayaran Anda sedang diproses
+Pilih paket
+Polar belum mengonfirmasinya. Ini biasanya memakan waktu beberapa detik.
+Pembayaran segera dibuka.
+Akun Anda tersimpan.
+Masuk sebagai {0}. Akun Anda siap setelah paket dibayar. Anda dapat membatalkan kapan saja.
+Halo {0}
+Server, dibayar hingga {0}
+Paket server berakhir. Anda dapat membaca data Anda hingga {0}.
+Ubah, batalkan, atau lihat tanda terima
+Masuk sebagai {0}.
+#1641
+Paket Anda
+Hubungkan
+Di Mac Anda, buka Colleo, lalu Pengaturan, Ponsel & iPad, dan pilih Gunakan server Colleo.
+Di ponsel Anda, pindai kode yang ditampilkan Mac Anda, atau buka
+Mulai di Mac Anda
+Di Colleo, buka Pengaturan, Ponsel & iPad, dan pilih Gunakan server Colleo.
+Hubungkan Mac ini?
+Ya, hubungkan
+Mac Anda menampilkan angka. Apakah ini angkanya?
+Lanjutkan hanya jika Anda baru saja menekan tombol di Colleo pada Mac Anda sendiri. Mac yang saat ini terhubung ke akun ini akan diputus.
+Mac Anda terhubung
+Kembali ke Colleo di Mac Anda. Kode untuk ponsel Anda ditampilkan di sana.
+Bukan dari situs ini
+Kembali dan coba lagi.
+Masuk ke Colleo
+Anda hanya memerlukan akun untuk server kami atau AI yang disertakan. Baru di sini? Tombol yang sama akan membuat akun Anda.
+Lanjutkan dengan Google
+Tidak ada yang dihapus
+Ketik DELETE dengan huruf kapital untuk menghapus akun.
+Akun Anda dihapus
+#1661
+Paket telah berakhir dan data yang tersimpan telah hilang. Aplikasi di Mac Anda tetap berfungsi.
+Pembayaran tidak dapat dijangkau
+Tidak ada yang berubah. Coba lagi dalam beberapa menit.
+Tidak ada apa-apa di sini
+Buka akun Anda
+Privasi
+Ketentuan
+Kode untuk aplikasi autentikator Anda
+{0}% selesai
+Diperluas
+Diciutkan

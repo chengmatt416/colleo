@@ -1,0 +1,407 @@
+#1
+Letöltés
+Legyél te a főnök egy percre
+Válassz egy feladatot. A csapatod itt helyben elvégzi, te pedig döntesz.
+Ingyenes Macre. Működik a meglévő ChatGPT, Claude vagy Google előfizetéseddel.
+Letöltés Macre
+Ingyenes. Fiók nélkül.
+Hang be
+Hang ki
+Terv
+Tábla
+Színpad
+Megbeszélés indítása
+Csevegés
+Eddigi döntések
+Átadás
+Munka
+Megbeszélés
+Telefon
+Hívás
+Befejezés
+#21
+Értettem. Így csináljuk.
+{n} / {m} lépés
+Rád vár
+{who} a válaszodra vár
+Válasz
+Minden lépés kész
+Jó ötlet. Használom.
+Feljegyezve. A többiek is látják.
+Értettem.
+Add át egy lépést másnak, vagy nyomd meg az Indítást
+Lépés eltávolítása
+Indítás
+Nyisd meg a Színpadot, és nézd, ahogy dolgoznak
+Így néz ki most
+Hagytak neked valamit a Táblán
+Hagyj egy cetlit a csapatnak, vagy dobj fel egy kártyát
+A sziget jelzi, hogy valakinek szüksége van rád
+Két dolgot könnyebb megbeszélni. Indíts megbeszélést
+Válaszolj, amikor szeretnél. Rögtön elhallgatnak, amint megszólalsz
+Nézd át a jegyzeteket. Aztán mindenki visszamegy dolgozni.
+#41
+Megbeszélés vége
+Megerősítés, vissza a munkához
+A Maced, élőben
+Tartsd nyomva, hogy beszélj a csapattal
+Üzenet, @ ha valakit megemlítesz
+{who} kérdezi
+A buszon ülsz. Ők tovább dolgoztak.
+Rezeg a telefonod. Nyisd meg
+Dönts egy hüvelykujj-mozdulattal
+Köszönöm! Vissza a munkához.
+Rendben.
+Tartsd nyomva a gombot és beszélj
+Nézz körül, aztán vedd elő az iPadet
+Következő: az iPad
+Piros toll
+Kék toll
+Fekete toll
+Küldés a csapatnak
+Visszavonás
+Karikázd be, mi legyen más, aztán küldd el
+#61
+Értem, mire gondolsz. Így jobb?
+Koppints arra, amelyiket szeretnéd
+Egy rajz
+Gyorshívás
+Indíts gyorshívást. A vonal nyitva marad
+Némítás
+Bontás
+Itt vagyok. Csak mondd, elintézem.
+Most módosítja
+Következőként csinálja
+Válaszol neked
+Ennyi volt, szia!
+Leteszi
+Mondj valamit. Bármikor közbeszólhatsz
+Most a másik dolog
+Összefésülés a mappámba
+A mappád változatlan marad, amíg össze nem fésülöd.
+Kész!
+Nézz rá
+Minden ellenőrizve
+#81
+Az utolsó szó a tiéd
+Írj egy cetlit, illessz be egy linket, vagy említs meg valakit @-cal
+{n} döntés, mind a tiéd.
+Egyszerű, mi hosztoljuk
+Jelentkezz be Google-lel, írj be egy kódot, kész.
+havonta
+A telefonod és az iPaded bárhonnan eléri a Maced
+A saját eszközeiden zárolva. Mi nem tudjuk olvasni
+Havi 200 óra élő képernyő és 5 GB fájl
+Bármikor leállítható
+Beállítás
+Saját Cloudflare-en
+Egy kattintással a saját fiókodba kerül.
+nekünk
+Ugyanaz a telefonos és iPades app
+Csak az léphet be, akit engedélyezel
+A Cloudflare saját korlátai és árai érvényesek
+Mutasd, hogyan
+Egyelőre csak a Mac
+A telefonodat később bármikor hozzáadhatod.
+#101
+Minden, amit az imént láttál a Macen
+Készen állok
+Megnyitás mindenképp
+Az Apple még nem ismeri a Colleo appot, ezért a Mac egyszer rákérdez. Próbáld ki először itt:
+Adatvédelem és biztonság
+A „Colleo” blokkolva lett a Mac védelme érdekében.
+Ennyi az egész
+Küldés a Macre
+A Colleo úton van
+Link megosztása
+A telefonod is elérje a Maced?
+Maga az app ingyenes marad.
+Tegyük fel online Anna pékségét
+Anna Péksége, online
+Te döntöttél. Ők megépítették.
+Egy weboldal, pontosan úgy, ahogy szeretted volna. Az appban másolaton dolgoznak, és semmi nem kerül összevonásra, amíg nem szólsz.
+Oldal megtervezése
+Fotók keresése
+Árak és rendelés hozzáadása
+Ellenőrzés telefonon
+#121
+Nyitóbejegyzés megírása
+Feltételeztem: az árak dollárban vannak. Semmi nem kerül ki online, amíg nem szólsz.
+Adj hozzá egy oldalt Annáról
+Friss fotók
+Mit szólsz ehhez?
+Az árak pénzneme
+Milyen hangulata legyen?
+Meleg
+Karakteres
+Nyugodt
+Éjszakai
+Rajta vagyok
+Rendelhessenek online az emberek?
+Igen, hadd rendeljenek
+Nem, csak látogassanak el
+Kész
+Amikor a pékségek kifogynak
+A kovászos kenyér nagyja tízre elfogy.
+Theo jegyzetei
+Barátságos és rövid legyen, kérlek
+#141
+A legtöbben telefonon fogják megnyitni. Én a nyitvatartást tenném előre.
+Nyitvatartás előre
+Kenyér előre
+A nyitvatartás van elöl
+A kenyér van elöl
+És egy dolog az oldalon változhatna minden nap, hogy az emberek visszajöjjenek.
+Mai ajánlat
+Maradjon egyszerű
+Napi ajánlat minden napra
+Nincs napi ajánlat
+Egy vásárló a kiszállításról kérdez. Felajánljuk?
+Igen, a közelben
+Csak személyes átvétel
+Legyen nagyobb a gomb
+Nagyobb lett. Nézd meg most.
+Melyik kép nyer?
+Tedd a képet balra
+Áttettem. Gyorsan ment.
+Utána adj hozzá egy francia verziót
+Következőként megcsinálom.
+#161
+Jók az árak?
+Igen. Hét, három és öt dollár, ahogy Anna listáján szerepel.
+Meleg kenyér hattól
+Még forró. Siess!
+Alvás közben sütve
+Anna Péksége
+Kenyér
+Látogass el hozzánk
+Rendelés
+Ma nyitva: 6–14
+Ingyenes kiszállítás a közelben
+Ma: fügés kenyér
+Kovászos
+Vajas kifli
+Almás pite
+Bejövő mappa kiürítése
+Üres bejövő mappa
+Te döntöttél. A bejövő mappa üres.
+Az appban a saját Mailben dolgozik, a háttérben, miközben mást csinálsz.
+Minden elolvasása
+#181
+Hírlevelek rendezése
+Válasz Bennek
+A többi iktatása
+Ellenőrzés, hogy semmi ne maradjon ki
+Feltételeztem: semmi nem kerül elküldésre vagy törlésre, amíg nem szólsz.
+Minden nyitott ígéret feljegyzése
+Nyolc levél
+Hírlevelek
+A válasz elkezdve
+Öt hírlevél, amit sosem nyitsz meg. Mi legyen?
+Leiratkozás
+Archiválás
+Heti egy összefoglaló
+Ben az ebédről kérdez. Melyik nap?
+Péntek
+Szombat
+Mondj nemet kedvesen
+Ami rád vár
+Csak Ben és a bank. A többi várhat.
+Soha ne legyél merev a barátaimmal
+#201
+A bankkivonaton van egy tétel, amit nem tudok megmagyarázni. Negyvenkilenc dollár. Megjelöljem?
+Megjelölés
+Rendben van
+A $49-os tétel megjelölése
+A $49-os tétel rendben van
+És anyukád küldött fotókat vasárnapról. Betehetem őket a családi albumba.
+Mentés
+Hagyjuk
+Anya fotóinak mentése
+Anya fotóinak kihagyása
+A válasz Bennek kész. Elküldjem?
+Küldés
+Maradjon piszkozat
+Írd bele, hogy viszek desszertet
+Hozzáadva. Ben örülni fog neki.
+Melyik hangzik úgy, mint te?
+Legyen rövidebb a válasz
+Rövidebb lett. Így jobb.
+Utána csináld ezt minden pénteken
+Következőként beállítom.
+#221
+Lemaradtam valamiről?
+Csak a bankszámlakivonatról. Minden más várhat.
+Ben
+Ebéd ezen a héten?
+Elküldve
+Válasz kész
+Bolti hírek, utazási tippek és három másik
+Leiratkozva
+Archiválva
+Heti összefoglaló
+Bank
+A kivonatod
+Megjelölve
+Ellenőrizve
+Anya
+Vasárnapi fotók
+Az albumban
+Megtartva
+De jó, hogy írsz!
+Szia Ben, köszönöm az üzeneted.
+#241
+Ebéd! Igen!
+A péntek jó. Találkozunk délben.
+A szombat jó. Találkozunk délben.
+Ez a hét tele van. Próbáljuk a következőt?
+Melyik nap lenne jó?
+Viszek desszertet.
+Nem maradt semmi
+Minden pénteken újra
+Címzett: Ben
+Keress nekem egy jó laptopot
+A megfelelő laptop
+Te döntöttél. Ők mindent elolvastak.
+Az appban valódi oldalakat olvasnak, egy táblázatba gyűjtik a tényeket, és szólnak, ha valamit nem tudtak ellenőrizni.
+Olvasd el a teszteket
+Nézd meg a mai árakat
+Készítsd el a táblázatot
+Keresd meg a buktatót
+Írj egy oldalt
+Feltételeztem: új, utazáshoz, árak dollárban. Semmit nem vettem meg.
+Kérj jobb árat két bolttól
+#261
+40 teszt elolvasva
+Mai árak
+Négy maradt
+Mi a legfontosabb?
+Ár
+Akkumulátor
+Súly
+Rendezve neked
+1200 $ a határ?
+Igen, egy centtel sem több
+Belefér egy kicsit több
+A buktató
+A négyből kettőn csak egy port van.
+Be kell férnie a kis táskámba
+Az egyik boltban van használt Cedar, majdnem háromszáz dollárral olcsóbban. Számoljak a használtakkal is?
+A használt is jó
+Csak új
+A használtak is számítanak
+Csak az újak
+Hozzáadnám, mennyire könnyű javítani őket. Évekig használod a laptopjaidat.
+#281
+Javítás hozzáadása
+Kihagyás
+Mutasd, mennyire könnyű javítani
+A javítás nem számít
+Megosztod a táblázatot Sammel?
+Megosztás
+Csak nekem
+Mutasd az árakat euróban
+Mostantól euróban, a mai árfolyamon.
+Számok vagy sávok?
+Jelöld meg a legkönnyebbet
+Megjelölve. Ez a Delta.
+Utána készíts egy nyomtatható oldalt
+Melyiket vinnéd?
+A Cedart. Ez bírja legtovább, és a kereteden belül van.
+Javítás
+Legkönnyebb
+Használt
+Megosztva Sammel
+Nyomtatható oldal kész
+#301
+Nézd meg, mit csinál
+Mit csinál egész nap
+Az appjaidban
+Kattint és gépel az appjaidban, egy ablakban a tied mögött. A saját kurzorod szabad marad.
+Számla
+A te munkád
+Egy gombnyomás nyit egy vonalat, ami nyitva marad. Beszélj, szakítsd félbe, gondold meg magad. A Colleo intézi, amíg le nem teszed.
+Legyen kék a cím
+Utána nyomtasd ki
+Mennyi az idő Párizsban?
+A csapatod
+Akár nyolc kolléga, mindegyiknek saját neve, szerepe és hangja van. Mindenki külön másolatban dolgozik, amíg össze nem fésülöd.
+Összefésülve
+Kérdések
+Egyszer kérdez, nagy betűkkel. Nyomj egy számot, kattints, vagy mondd ki. Az Enter engedélyezi, az Esc elutasítja.
+A telefonodról
+Nézd a Macedet élőben, válaszolj, beszélj a csapattal, vagy vedd át az egeret. Webes app, szóval nincs App Store.
+Minden kijelzőn
+Adj feladatot minden kijelzőnek. Azon, amelyik csak a tied, a Colleo sosem kattint, nem gépel és nem néz.
+Csak az enyém
+#321
+Irányítópult
+Ügynökök munkában
+Koppints egy kijelzőre a feladat módosításához
+Memória
+Megjegyzi, amit magadról mondasz neki, apró részekben. Nézd meg, javítsd vagy töröld bármelyiket.
+Stílus
+Eszközök
+Rövid és barátságos levelek
+A számlák Annának mennek
+A piszkozatok a Jegyzetekben maradnak
+Felejtsd el ezt
+Rajzolás és játékok
+Egy vonás egy teljes görbét követhet, saját sebességgel és nyomással. Egyszerű játékokban modell kérdezése nélkül reagál.
+Egy API-kulcs
+Egy modell ezen a Macen
+ChatGPT-előfizetés
+A te kulcsod
+A saját modelled
+Adj hozzá egy ChatGPT-, Claude- vagy Google-előfizetést, hogy projekteket adhass egy csapatnak.
+átveszi, ha a felette lévő elfogy
+#341
+megy először
+Kezdd a demóval. Nem kell hozzá előfizetés és kulcs sem.
+Kis feladatok
+Projektek
+A Colleo a saját bejelentkezéseddel indítja a hivatalos Claude Code-ot. Az Anthropic még nem mondta ki, hogy egy app teheti-e ezt.
+A Colleo megkérdez, mielőtt fizetős kulcsra vált.
+Semmi nem hagyja el a Macedet.
+Miért fizetsz már most?
+A Colleo azt használja. Te választod a sorrendet.
+A dupla Esc mindent megállít
+Próbáld ki. Nyomd meg kétszer a billentyűt.
+Minden leállt. Nyomd meg még egyszer a folytatáshoz.
+Az összefésülés mindig megvár
+A kollégák másolatokban dolgoznak. A mappád csak akkor változik, ha megnyomod az Összefésülést.
+Te választod, mennyit kérdezzen
+Az Engedély mód megkérdez küldés, törlés, fizetés vagy bejelentkezés előtt. Az Automatikus mód (az alapértelmezett) nem.
+Nem figyelünk
+Nincs telemetria és nincs fiók. A képernyőd csak ahhoz az AI-hoz jut el, amelyiket választottad.
+Verzió
+Ingyenes és nyílt forráskódú (MIT)
+#361
+macOS 14 vagy újabb, Apple silicon
+iPhone és iPad
+Webes app a Főképernyőn, értesítésekkel és Apple Pencillel
+Második kijelző
+iPad Sidecaron keresztül, szerver nélkül
+Windows és Linux
+Előzetes kevesebb funkcióval, a GitHubon
+AI-előfizetések
+ChatGPT, Claude, Google AI
+AI-kulcsok
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek és mások
+A saját Macen
+Ollama, LM Studio, vLLM
+Hangból szöveg
+A macOS-be építve, vagy letöltött modellként. Akár 99 nyelven
+Csapat
+Akár 8 kolléga, annyi projekt, amennyit csak akarsz
+Együttműködik más ügynökökkel
+MCP-szerver a Claude Code-hoz, a Codexhez és a Cursorhoz
+Adatvédelem
+#381
+Feltételek
+Ami elhagyja a gépedet
+Forráskód
+Minden letöltés
+Az apró betűs rész, nagy betűkkel
+Fiók
+A Colleo nem áll kapcsolatban az OpenAI-jal, az Anthropickal, a Google-lel, az Apple-lel vagy a Cloudflare-rel.

@@ -189,7 +189,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     /// Built-in updates (design: src/colleo/update.py): nothing is asked until the user clicks
     /// "Check for Updates…" or turns on the daily check.
     var updates: UpdateController?
-    let updateItem = NSMenuItem(title: "Check for Updates…", action: nil, keyEquivalent: "")
+    let updateItem = NSMenuItem(title: tr("Check for Updates…"), action: nil, keyEquivalent: "")
 
     /// An accessory app shows no menu bar, but AppKit still finds the editing shortcuts
     /// (Cmd+V, Cmd+C, Cmd+A, Cmd+Z) through the main menu's key equivalents. Without one,
@@ -202,25 +202,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         updateItem.action = #selector(UpdateController.menuAction)
         appMenu.addItem(updateItem)
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit Colleo", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: tr("Quit Colleo"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         main.addItem(appItem)
         let fileItem = NSMenuItem()
-        let file = NSMenu(title: "File")
-        let newWin = NSMenuItem(title: "New Window", action: #selector(openNewWindow), keyEquivalent: "n")
+        let file = NSMenu(title: tr("File"))
+        let newWin = NSMenuItem(title: tr("New Window"), action: #selector(openNewWindow), keyEquivalent: "n")
         newWin.target = self
         file.addItem(newWin)
         fileItem.submenu = file
         main.addItem(fileItem)
         let editItem = NSMenuItem()
-        let edit = NSMenu(title: "Edit")
-        edit.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
-        edit.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "Z")
+        let edit = NSMenu(title: tr("Edit"))
+        edit.addItem(withTitle: tr("Undo"), action: Selector(("undo:")), keyEquivalent: "z")
+        edit.addItem(withTitle: tr("Redo"), action: Selector(("redo:")), keyEquivalent: "Z")
         edit.addItem(.separator())
-        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        edit.addItem(withTitle: tr("Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: tr("Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: tr("Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: tr("Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         editItem.submenu = edit
         main.addItem(editItem)
         NSApp.mainMenu = main
@@ -1172,10 +1172,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let word = label == .idle ? "" : ", \(label.word)"
         let typeHint = state.workingOpenShortcut.map { " Press \($0.display) to type," } ?? ""
         if state.status == .connected {
-            b.toolTip = "Colleo · \(modeName) — \(state.sendingText).\(typeHint) hold \(state.companion.talk.display) to talk. Right-click for the menu."
+            b.toolTip = tr("Colleo · \(modeName) — \(state.sendingText).\(typeHint) hold \(state.companion.talk.display) to talk. Right-click for the menu.")
             b.setAccessibilityLabel("Colleo, \(modeName)\(word). \(state.sendingText)")
         } else {
-            b.toolTip = "Colleo · \(modeName).\(typeHint) hold \(state.companion.talk.display) to talk. Right-click for the menu."
+            b.toolTip = tr("Colleo · \(modeName).\(typeHint) hold \(state.companion.talk.display) to talk. Right-click for the menu.")
             b.setAccessibilityLabel("Colleo, \(modeName)\(word)")
         }
     }
@@ -1232,7 +1232,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let lines = Self.menuLines(setUp: state.onboarded, question: state.team.pendingAsk.map { state.team.name($0.who) },
                                    running: state.current?.state == "active", paused: state.runState.paused, update: ready, inCall: state.inCall)
         for l in lines {
-            let i = NSMenuItem(title: l.title, action: #selector(menuChosen(_:)), keyEquivalent: l.does == .settings ? "," : l.does == .quit ? "q" : "")
+            let i = NSMenuItem(title: tr(l.title), action: #selector(menuChosen(_:)), keyEquivalent: l.does == .settings ? "," : l.does == .quit ? "q" : "")
             i.target = self
             i.representedObject = l.does.rawValue
             m.addItem(i)
@@ -1324,7 +1324,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     /// The app menu's update item follows the update phase (title, progress, enabled).
     func refreshUpdateItem() {
         guard let u = updates else { return }
-        updateItem.title = u.menuTitle
+        updateItem.title = tr(u.menuTitle)
         updateItem.isEnabled = u.menuEnabled
         state.updateLine = AppState.UpdateLine(title: u.menuTitle, enabled: u.menuEnabled, back: u.installer.rollbackVersion)
     }
@@ -1379,7 +1379,7 @@ enum AppWindows {
             title = "Settings"
             style.insert(.fullSizeContentView)
         case "dashboard":
-            view = AnyView(DashboardView(team: state.team, openSettings: { (NSApp.delegate as? AppDelegate)?.openTeamSettings() }))
+            view = AnyView(DashboardView(team: state.team, openSettings: { (NSApp.delegate as? AppDelegate)?.openTeamSettings() }).exactPlaces())
             title = "Dashboard"
             style.formUnion([.fullSizeContentView, .resizable])
         case "chat":
@@ -1387,7 +1387,7 @@ enum AppWindows {
             title = "Team chat"
             style.formUnion([.fullSizeContentView, .resizable])
         case "meeting":
-            view = AnyView(MeetingView(team: state.team))
+            view = AnyView(MeetingView(team: state.team).exactPlaces())
             title = "Meeting"
             style.formUnion([.fullSizeContentView, .resizable])
         case "history":
@@ -1407,7 +1407,7 @@ enum AppWindows {
             w.isReleasedWhenClosed = false
         }
         w.styleMask = style
-        w.title = title
+        w.title = tr(title)
         if name == "onboarding" {
             // The page runs under the title bar: without this the window is higher than the page.
             host.sizingOptions = []
@@ -1505,6 +1505,7 @@ final class Hotkey {
 // MARK: - Entry
 
 let argv = CommandLine.arguments
+Language.start()
 let app = NSApplication.shared
 if let i = argv.firstIndex(of: "--render-onboarding"), i + 1 < argv.count {
     exit(MainActor.assumeIsolated { OnboardingRender.run(to: argv[i + 1]) } ? 0 : 1)

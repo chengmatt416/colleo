@@ -253,7 +253,7 @@ final class TeamModel: ObservableObject {
         s.events.teamPhone = { [weak self] p in
             guard let self else { return }
             if let ai = p.ai, ColleoAI.warn(before: self.phone?.ai?.left, now: ai.left) {
-                self.banner("Included AI", ColleoAI.summary(left: ai.left, next: ai.next) { $0.formatted(.dateTime.day().month()) }
+                self.banner("Included AI", ColleoAI.summary(left: ai.left, next: ai.next) { $0.formatted(.dateTime.locale(Words.shared.locale).day().month()) }
                     + (ai.left <= 0 ? " Until then, choose your ChatGPT plan or your own key in Settings." : ""))
             }
             // Without a connection nothing is known about the account: keep what was.
@@ -396,8 +396,8 @@ final class TeamModel: ObservableObject {
         center.requestAuthorization(options: [.alert, .sound]) { ok, _ in
             guard ok else { return }
             let c = UNMutableNotificationContent()
-            c.title = title
-            c.body = text
+            c.title = tr(title)
+            c.body = tr(text)
             if sound { c.sound = .default }
             center.add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil))
         }

@@ -1,0 +1,407 @@
+#1
+Stáhnout
+Buďte na chvíli šéfem
+Vyberte úkol. Váš tým ho udělá přímo tady a vy o všem rozhodujete.
+Zdarma pro Mac. Funguje s tarifem ChatGPT, Claude nebo Google, který už máte.
+Stáhnout pro Mac
+Zdarma. Bez účtu.
+Zvuk zapnutý
+Zvuk vypnutý
+Plán
+Nástěnka
+Scéna
+Zahájit schůzku
+Chat
+Zatím rozhodnuto
+Předat
+Práce
+Schůzka
+Telefon
+Hovor
+Dokončit
+#21
+Rozumím. Budeme se tím řídit.
+{n} z {m} kroků
+Potřebuje vás
+{who} čeká na vaši odpověď
+Odpovědět
+Všechny kroky jsou hotové
+Dobrý nápad. Použiju to.
+Poznamenáno. Ostatní to mají taky.
+Rozumím.
+Předejte krok někomu jinému, nebo stiskněte Start
+Odstranit tento krok
+Start
+Otevřete Scénu a sledujte je při práci
+Jak to vypadá teď
+Nechali vám něco na Nástěnce
+Nechte týmu vzkaz, nebo přehoďte kartu
+Ostrůvek hlásí, že vás někdo potřebuje
+Dvě věci se snáz proberou. Zahajte schůzku
+Odpovězte, kdy chcete. Jakmile začnete mluvit, ztichnou
+Zkontrolujte poznámky. Pak se všichni vrátí do práce.
+#41
+Ukončit schůzku
+Potvrdit, zpět do práce
+Váš Mac živě
+Podržte a mluvte na tým
+Zpráva, @ pro někoho
+{who} se ptá
+Jste v autobuse. Oni dál pracovali.
+Telefon zavibruje. Otevřete ho
+Rozhodněte palcem
+Díky! Zpět do práce.
+Dobře.
+Podržte tlačítko a mluvte
+Rozhlédněte se a pak vezměte iPad
+Další: iPad
+Červené pero
+Modré pero
+Černé pero
+Poslat týmu
+Zpět
+Zakroužkujte, co má být jinak, a pak to pošlete
+#61
+Už chápu. Lepší?
+Klepněte na to, které chcete
+Kresba
+Rychlý hovor
+Zahajte rychlý hovor. Linka zůstává otevřená
+Ztlumit
+Zavěsit
+Jsem tu. Jen mluvte, vyřeším to.
+Mění to hned
+Udělá to příště
+Odpovídá vám
+To je vše, ahoj!
+Zavěsí
+Řekněte něco. Kdykoli je můžete přerušit
+Teď tu druhou věc
+Sloučit do mé složky
+Vaše složka zůstane beze změny, dokud ji nesloučíte.
+Hotovo!
+Podívejte se
+Vše zkontrolováno
+#81
+Poslední slovo je vaše
+Napište poznámku, vložte odkaz nebo @ někoho
+{n} rozhodnutí, všechna vaše.
+Snadno, hostujeme to my
+Přihlaste se přes Google, zadejte jeden kód a je to.
+měsíčně
+Váš telefon a iPad se k Macu dostanou odkudkoli
+Zamčeno na vašich zařízeních. Nemůžeme to číst
+200 hodin živé obrazovky a 5 GB souborů měsíčně
+Zrušit kdykoli
+Nastavit
+Na vašem vlastním Cloudflare
+Jedním kliknutím se to uloží na váš vlastní účet.
+nám
+Stejná aplikace pro telefon i iPad
+Dovnitř se dostanou jen lidé, které povolíte
+Platí vlastní limity a ceny Cloudflare
+Ukažte mi jak
+Zatím jen Mac
+Telefon přidáte později, kdykoli budete chtít.
+#101
+Všechno, co jste právě viděli na Macu
+Jsem připraven
+Přesto otevřít
+Apple zatím Colleo nezná, takže se Mac jednou zeptá. Zkuste to nejdřív tady:
+Soukromí a zabezpečení
+Aplikace „Colleo“ byla zablokována, aby byl váš Mac chráněn.
+To je vše
+Poslat na Mac
+Colleo je na cestě
+Sdílet odkaz
+Měl by se k vašemu Macu dostat i telefon?
+Samotná aplikace zůstává zdarma.
+Dejte Anninu pekárnu online
+Annina pekárna online
+Vy jste rozhodli. Oni to postavili.
+Web přesně podle vašich představ. V aplikaci pracují v kopii a nic se nesloučí, dokud neřeknete.
+Navrhnout stránku
+Najít fotky
+Přidat ceny a objednávky
+Zkontrolovat na telefonu
+#121
+Napsat úvodní příspěvek
+Předpokládal jsem: ceny v dolarech. Nic nepůjde online, dokud neřeknete.
+Přidat stránku o Anně
+Čerstvé fotky
+Co třeba tohle?
+Ceny jsou v
+Jak by to mělo působit?
+Hřejivě
+Výrazně
+Klidně
+Nočně
+Jdu na to
+Měli by si lidé objednávat online?
+Ano, nechte je
+Ne, jen návštěva
+Hotovo
+Kdy mají pekárny vyprodáno
+Většina kváskového chleba je do desíti pryč.
+Theovy poznámky
+Přátelsky a krátce, prosím
+#141
+Většina lidí to otevře na telefonu. Dal bych otevírací dobu na první místo.
+Otevírací doba první
+Chleba první
+Otevírací doba je na prvním místě
+Chleba je na prvním místě
+A jedna věc na stránce by se mohla měnit každý den, aby se lidé vraceli.
+Dnešní speciál
+Nechat to jednoduché
+Speciál na každý den
+Bez denního speciálu
+Zákazník se ptá na rozvoz. Nabídnout ho?
+Ano, po okolí
+Jen osobní odběr
+Zvětšit tlačítko
+Je větší. Podívejte se teď.
+Který obrázek vyhrává?
+Posunout obrázek doleva
+Posunuto. Bylo to hned.
+Pak přidat francouzskou verzi
+Udělám to příště.
+#161
+Jsou ceny správně?
+Ano. Sedm, tři a pět dolarů, jak je na Annině seznamu.
+Teplý chleba od šesti
+Ještě horký. Přijďte rychle.
+Upečeno, zatímco jste spali
+Annina pekárna
+Chleba
+Navštivte nás
+Objednat
+Dnes otevřeno, 6 až 14
+Rozvoz po okolí zdarma
+Dnes: fíkový chleba
+Kváskový chleba
+Máslový rohlík
+Jablečný koláč
+Vyčistit schránku
+Prázdná schránka
+Vy jste rozhodli. Schránka je prázdná.
+V aplikaci to běží ve vašem vlastním Mailu na pozadí, zatímco děláte něco jiného.
+Přečíst vše
+#181
+Roztřídit newslettery
+Odpovědět Benovi
+Založit zbytek
+Zkontrolovat, že nic nechybí
+Předpokládal jsem: nic se neodešle ani nesmaže, dokud neřeknete.
+Zapsat všechny otevřené sliby
+Osm e-mailů
+Newslettery
+Odpověď je rozepsaná
+Pět newsletterů, které nikdy neotvíráte. Co s nimi?
+Odhlásit odběr
+Archivovat je
+Jeden souhrn týdně
+Ben se ptá na oběd. Který den?
+Pátek
+Sobota
+Slušně odmítnout
+Co vás potřebuje
+Jen Ben a banka. Zbytek může počkat.
+S přáteli nikdy nebuď upjatý
+#201
+Na výpisu z banky je jedna platba, kterou si neumím vysvětlit. Čtyřicet devět dolarů. Mám ji označit?
+Označit
+To je v pořádku
+Označit platbu $49
+Platba $49 je v pořádku
+A máma poslala fotky z neděle. Můžu je dát do rodinného alba.
+Uložit je
+Nechat je
+Uložit máminy fotky
+Nechat máminy fotky
+Odpověď Benovi je připravená. Poslat?
+Poslat
+Nechat jako koncept
+Přidat, že přinesu dezert
+Přidáno. To se Benovi bude líbit.
+Která zní jako vy?
+Zkrátit odpověď
+Kratší. Teď je to lepší.
+Pak to dělej každý pátek
+Nastavím to příště.
+#221
+Uteklo mi něco?
+Jen výpis z banky. Všechno ostatní počká.
+Ben
+Oběd tento týden?
+Odesláno
+Odpověď připravena
+Novinky z obchodu, tipy na cesty a další tři
+Odhlášeno
+Archivováno
+Týdenní přehled
+Banka
+Váš výpis
+Označeno
+Zkontrolováno
+Máma
+Fotky z neděle
+V albu
+Ponecháno
+Rád o tobě slyším!
+Ahoj Bene, díky za zprávu.
+#241
+Oběd! Jasně!
+Pátek se hodí. Vidíme se v poledne.
+Sobota se hodí. Vidíme se v poledne.
+Tento týden mám plno. Zkusíme příští?
+Který den se ti hodí?
+Přinesu dezert.
+Nic nezbývá
+Znovu každý pátek
+Benovi
+Najdi mi dobrý notebook
+Ten pravý notebook
+Vy rozhodujete. Oni všechno přečtou.
+V aplikaci čtou skutečné stránky, dají fakta do jedné tabulky a řeknou vám, co nešlo ověřit.
+Přečíst recenze
+Ověřit dnešní ceny
+Sestavit tabulku
+Najít háček
+Napsat jednu stránku
+Předpokládal jsem: nový, na cesty, ceny v dolarech. Nic není koupeno.
+Požádat dva obchody o lepší cenu
+#261
+Přečteno 40 recenzí
+Dnešní ceny
+Zbývají čtyři
+Na čem záleží nejvíc?
+Cena
+Baterie
+Hmotnost
+Seřazeno pro vás
+Je limit 1 200 $?
+Ano, ani o cent víc
+Můžu trochu přidat
+Háček
+Dva ze čtyř mají jen jeden port.
+Musí se vejít do malé tašky
+Jeden obchod má použitý Cedar skoro o tři sta dolarů levnější. Mám počítat i použité?
+Použitý nevadí
+Jen nový
+Počítat i použité
+Jen nové
+Přidal bych, jak snadno se každý opravuje. Notebooky si necháváte roky.
+#281
+Přidat opravy
+Přeskočit
+Ukázat, jak snadné jsou opravy
+Na opravách nezáleží
+Sdílet tabulku se Samem?
+Sdílet
+Jen pro mě
+Ukázat ceny v eurech
+Teď v eurech, podle dnešního kurzu.
+Čísla nebo pruhy?
+Označit nejlehčí
+Označeno. Je to Delta.
+Pak vytvořit stránku k tisku
+Který bys vybral?
+Cedar. Vydrží nejdéle a je pod vaším limitem.
+Opravy
+Nejlehčí
+Použitý
+Sdíleno se Samem
+Stránka k tisku připravena
+#301
+Podívejte se, co všechno umí
+Co dělá celý den
+Ve vašich aplikacích
+Kliká a píše ve vašich aplikacích, v okně za vaším. Váš vlastní kurzor zůstává volný.
+Faktura
+Vaše práce
+Jedno stisknutí otevře linku, která zůstane otevřená. Mluvte, skákejte do řeči, měňte názor. Colleo to vyřídí, dokud nezavěsíte.
+Udělat nadpis modrý
+Pak to vytisknout
+Kolik je hodin v Paříži?
+Váš tým
+Až osm kolegů, každý se jménem, rolí a hlasem. Každý pracuje v samostatné kopii, dokud je nesloučíte.
+Sloučeno
+Otázky
+Zeptá se jednou, velkým písmem. Stiskněte číslo, klikněte nebo to řekněte. Return povolí, Esc zamítne.
+Z telefonu
+Sledujte svůj Mac živě, odpovídejte, mluvte s týmem nebo převezměte myš. Je to webová aplikace, takže žádný App Store.
+Na každé obrazovce
+Dejte každé obrazovce úkol. Na té, která je jen vaše, Colleo nikdy nekliká, nepíše ani se nedívá.
+Jen moje
+#321
+Přehled
+Agenti v práci
+Klepnutím na obrazovku změníte její úkol
+Paměť
+Pamatuje si, co mu o sobě řeknete, po malých částech. Každou část můžete zobrazit, opravit nebo smazat.
+Styl
+Nástroje
+Krátké a přátelské e-maily
+Faktury jdou Anně
+Koncepty zůstávají v Poznámkách
+Zapomenout
+Kreslení a hry
+Jeden tah může sledovat celou křivku s vlastní rychlostí a přítlakem. V jednoduchých hrách reaguje bez dotazu na model.
+API klíč
+Model na tomto Macu
+Tarif ChatGPT
+Váš klíč
+Váš vlastní model
+Přidejte tarif ChatGPT, Claude nebo Google a zadávejte projekty týmu.
+převezme práci, když se ten nad ním vyčerpá
+#341
+jde první
+Začněte s demem. Nepotřebuje žádný tarif ani klíč.
+Malé úkoly
+Projekty
+Colleo spouští oficiální Claude Code s vaším vlastním přihlášením. Anthropic zatím neřekl, zda to aplikace smí dělat.
+Colleo se zeptá, než se přepne na placený klíč.
+Nic neopustí váš Mac.
+Za co už platíte?
+Colleo to použije. Pořadí vyberete vy.
+Dvojité Esc všechno zastaví
+Zkuste to. Stiskněte klávesu dvakrát.
+Vše zastaveno. Stiskněte ještě jednou pro pokračování.
+Sloučení vždy čeká na vás
+Kolegové pracují v kopiích. Vaše složka se změní, až když stisknete Sloučit.
+Vy určujete, jak moc se ptá
+Režim oprávnění se ptá před odesláním, smazáním, platbou nebo přihlášením. Výchozí automatický režim ne.
+Nesledujeme vás
+Žádná telemetrie ani účet. Vaše obrazovka jde jen k AI, kterou jste vybrali.
+Verze
+Zdarma a open source (MIT)
+#361
+macOS 14 nebo novější, Apple silicon
+iPhone a iPad
+Webová aplikace na ploše, s oznámeními a Apple Pencil
+Druhá obrazovka
+iPad přes Sidecar, bez nutnosti serveru
+Windows a Linux
+Náhled s méně funkcemi, na GitHubu
+AI tarify
+ChatGPT, Claude, Google AI
+AI klíče
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek a další
+Na vlastním Macu
+Ollama, LM Studio, vLLM
+Hlas na text
+Vestavěné v macOS nebo stažený model. Až 99 jazyků
+Tým
+Až 8 kolegů, kolik projektů chcete
+Funguje s dalšími agenty
+MCP server pro Claude Code, Codex a Cursor
+Soukromí
+#381
+Podmínky
+Co opouští váš počítač
+Zdrojový kód
+Všechna stažení
+Malé písmo velkým písmem
+Účet
+Colleo není spojeno se společnostmi OpenAI, Anthropic, Google, Apple ani Cloudflare.

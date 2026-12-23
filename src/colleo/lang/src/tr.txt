@@ -1,0 +1,1755 @@
+#1
+Antigravity CLI (agy) yüklü değil. antigravity.google/docs/install adresinden yükleyin, ardından buradan giriş yapın.
+Giriş iptal edildi.
+Ana model olarak AGY kullan
+ÇOK RİSKLİ
+Antigravity planımı kullan
+Otomatik Yönlendirici
+Özel ({0})
+Tekrar denetle
+Antigravity Gemini Kotası
+Yenile
+Haftalık pencere
+{0}: yüzde {1} kaldı
+Antigravity’nin tarayıcınızda açtığı sayfada girişi tamamlayın.
+Vazgeç
+Sayfa açılmadı mı? Giriş sayfasını aç
+Tekrar dene
+Antigravity ile giriş yap
+Sizin yerinize agy login komutunu çalıştırır, ardından Colleo’yu Antigravity planınıza geçirir. Antigravity kendi girişini saklar; Colleo bunu asla görmez.
+Beyin yanıt vermedi. Birazdan tekrar deneyin.
+Yerel
+#21
+ulaşılamıyor ({0})
+{1} konumunda {0}
+Rapor kopyalandı
+Kopyalanamadı
+Durduruldu: mod değişti.
+Merhaba, ben Colleo. Konuşma tuşlarını basılı tutun ve ne yapacağımı söyleyin.
+Güncellemeleri Denetle…
+Mikrofon sesi yok
+Beyin başlatılıyor
+Konuşulacak beyin yok: Canlı kapalı
+Demo
+{0} · {1} fps
+Ekrandaki en belirgin düğmeyi bul ve ne işe yaradığını söyle. Deneme: hiçbir şeyi değiştirme.
+aşağı kaydır
+İlk bakış tamamlanmadan durdu.
+Deneme tamamlanmadan durdu.
+Durduruldu
+Tamamlanmadan durdu.
+Mikrofon durduruldu: Canlı kapalı
+Mikrofon durduruldu: ses yok
+#41
+Mikrofon kullanılamıyor
+Başlatılıyor
+Sıradaki: {0}
+Anlaşıldı: {0}
+Devralma Arka Plan modunda çalışır
+Sürüş modu zaten farenizi kullanıyor.
+Önce Arka Plan moduna geçin: bu mod hiç işlem yapmaz.
+Önce Giriş İzleme’ye izin verin
+Kopyalandı
+Beyne bağlı değil.
+Ekleniyor
+Eklenecek bir şey yok
+Ekleme çalışmadı
+Deneme: planlandı, hiçbir şey yazılmadı
+Eklendi
+Görev tamamlanamadan durdu.
+Başarısız: {0}
+“{0}” yazıldı
+Tıklandı
+Çift tıklandı
+#61
+{0} tuşuna basıldı
+Kaydırıldı
+Sürüklendi
+Çizgi çizildi
+En fazla {0} sn kendi kendine oynatıldı
+Taşındı
+{0} ms beklendi
+“{0}” dedi
+Bitti
+Yakından baktı
+Basıldı
+Odaklandı
+{0} açıldı
+İşaret etti
+“{0}” işaret edildi
+Çizimler temizlendi
+Codex CLI yüklü değil. Yükleyin (github.com/openai/codex), ardından buradan giriş yapın.
+ChatGPT planımı kullan
+Codex’in tarayıcınızda açtığı sayfada girişi tamamlayın.
+ChatGPT ile giriş yap
+#81
+Sizin yerinize codex login komutunu çalıştırır, ardından Colleo’yu ChatGPT planınıza geçirir. Codex kendi giriş sayfasını açar ve girişini saklar; Colleo bunu asla görmez.
+{0} öğesini yukarı taşı
+{0} öğesini aşağı taşı
+{0} öğesini kaldır
+Başka birinin devralabilmesi için AGY veya Claude Code’a giriş yapın ya da bir API anahtarı kaydedin.
+İlki çalışır. Plan tükendiğinde sıradaki devralır.
+Bu tükendiğinde devralması için başka bir plan veya anahtar ekleyin.
+Ekle
+Ücretli anahtar kullanmadan önce
+Bana sor
+Doğrudan kullan
+RİSKLİ
+Riskli bağlantı
+Kararlı bağlantı
+Açık
+Önce Ayarlar’da Sürüş moduna izin ver seçeneğini açın
+Deneme
+Arka Plan
+Sürüş
+Rehber
+#101
+Ne yapacağını gösterir. Hiçbir şeye tıklanmaz.
+Siz çalışmaya devam ederken uygulamalarınızda işlem yapar. İmleciniz yerinde kalır.
+Gerçek farenizi ve klavyenizi kullanır. Devralmak için hareket ettirin.
+Açıklar, işaret eder ve çizer. Tıklamaları siz yaparsınız; hiç işlem yapmaz.
+{0} bu Mac’i denetliyor
+Durdur
+Bugün
+Dün
+Daha eski
+Görevlerde ara
+Henüz görev yok
+Aramanızla eşleşen görev yok
+Deneme modunda yeniden oynat
+Günlüğü kopyala
+{0} {1} · {2} · {3} işlem · {4}
+Gör
+Gönder
+Düşün
+Uygula
+Uygulama
+#121
+Denetle
+Sizi bekledi
+{0} {1} ms
+İşlem {0}, {1}, {2} saniye: düşünme {3} milisaniye, uygulama {4}
+Ollama, bu Mac’te
+Veriler bu Mac’te kalır
+Veriler {0} konumuna gider
+Demo bu Mac’te çalışır ve hiç işlem yapmaz. Bir plan ve nerede işlem yapacağını gösterir. İş yapmak için gerçek bir model seçin.
+Model, anahtar ve izin olmadan deneme: Colleo sözcükleri bir kaydırmaya dönüştürür ve gösterir. Hiçbir şey hareket etmez, yakalanmaz ve bu Mac’ten dışarı çıkmaz.
+Colleo bu Mac’te başlatılıyor
+Bitti{0}: “{1}” model olmadan bir kaydırmaya dönüştü. Deneme, hiçbir şey hareket etmedi.
+Önce nasıl çalıştığını görün: “{0}” deneyin
+“{0}” tekrar deneyin
+Önce nasıl çalıştığını görün: {0} deneyin
+Anahtar yok · deneme
+Demo modeli
+Sadece bakıyor musunuz? Demo modelini kullanın
+İlk bakış için anahtarsız ve ağsız, senaryolu bir model
+Bu Mac’te giriş yapıldı
+Codex’e giriş yapılıp yapılmadığını tekrar sorar
+#141
+Bu Mac’te giriş yapılmış aracılar aranıyor
+Bu Mac’te henüz giriş yapılmış bir ChatGPT planı yok.
+Codex bu Mac’te var ancak ChatGPT ile giriş yapılmamış. API anahtarı olmadan ChatGPT planınızı kullanmak için giriş yapın.
+ChatGPT planınız var mı? Colleo bunu OpenAI’ın kendi aracı olan Codex üzerinden, API anahtarı olmadan kullanabilir.
+Colleo her araca yalnızca giriş yapılıp yapılmadığını sorar. Giriş dosyalarını asla açmaz.
+Haftalık %{0} kaldı
+AGY Canlı Ses dahildir
+Seçili
+{0}: seçili
+Elle yapılandır
+Anahtar Zinciri’nde saklanan bir API anahtarı veya bu Mac’te çalışan bir model
+Aç
+ChatGPT planı: {0}
+Servis
+Bir servis seçin
+API anahtarını kullandığınız şirket veya yönlendirici
+Anahtar al
+{0} adresini tarayıcınızda açar
+Anahtar kaydedildi, doğrulanmadı
+Anahtar Anahtar Zinciri’ne kaydedildi
+#161
+Değiştir
+Anahtarı değiştir
+Yeni bir {0} anahtarı yapıştırın
+{0} anahtarınızı yapıştırın
+{0} API anahtarı
+{0} ile denetlenir, ardından asla bir dosyaya değil, oturum Anahtar Zinciri’ne kaydedilir. Return tuşu bunu yapar.
+Denetleniyor
+Denetle ve kaydet
+Anahtarı denetle ve kaydet
+{0} servisine anahtarın çalışıp çalışmadığını sorar (ücretsiz istek, ekran görüntüsü yok), ardından oturum Anahtar Zinciri’ne kaydeder
+Denetlemeden kaydet
+Anahtarı {0} servisine sormadan oturum Anahtar Zinciri’ne kaydeder
+Anahtar Zinciri’ne kaydedilemedi. Tekrar deneyin.
+Oturum Anahtar Zinciri’nizde {0} olarak saklanır.
+Model
+Model adı
+{0} için model kimliği
+Yalnızca {0}
+Tüm ekran
+Yalnızca bu Mac
+#181
+Duy
+Jev için sonuçlar: Jev Lindqvist
+Henüz arama yok
+Alıştırma: Dizin
+Kişilerde ara
+Ara
+“Dizinde Jev’i ara”
+Boşta küre · dokunun veya yazın
+düğme metni
+Seçili değil
+{1} için {0} seçin
+Kapalı
+Anladım
+Sürdür
+Neyin kime gönderileceğini onaylar ve devam eder. Bundan önce hiçbir şey gönderilmez.
+Kurulumu tamamlar. Bunların tümünü Ayarlar’da değiştirebilirsiniz.
+Ses’e gider
+{0} adımına gider
+Sonraki adıma gider
+Dört adımın tümü tamamlandı. Alıştırma isteğe bağlıdır.
+#201
+Adım {0} / {1}: {2}
+Geri
+Önceki adıma gider. Esc de geri gider.
+Atla
+Saptanmışları korur ve {0} adımına gider
+Saptanmışları korur ve kurulumu tamamlar
+3 izinden {0} verildi
+Önce ne gönderileceğini onaylayın
+Aracınızı seçin
+Her adımı o planlar. Bu Mac’te zaten bulunan bir hesabı kullanın veya yeni bir tane ayarlayın.
+Ne gönderilir ve kime
+Siz onaylayana kadar Mac’inizden hiçbir şey çıkmaz.
+Tümüne izin verildi
+Colleo görebilir, duyabilir ve işlem yapabilir. Burada yapılacak başka bir şey yok.
+Colleo’nun görmesine, duymasına ve işlem yapmasına izin verin
+İzin verilenler katlanır. Her düğme Sistem Ayarları’nda ilgili sayfayı açar.
+Onunla konuşun
+Sesinizi bu Mac’te tutmak için bir konuşma modeli seçin. Yanıtlar ekranda yazılı olarak görünür.
+Ekibinizle tanışın
+İş arkadaşları asıl proje işini yapar. Tek tek kurun; başlamak için biri yeter.
+#221
+Güvenle deneyin
+İsteğe bağlı. Hemen burada bir deneme uygulaması; Mac'inizde hiçbir şeye dokunulmaz.
+Paylaş
+Özel mod: tek uygulama
+Gizli Kasa varsayılanları
+İmzalı uygulamalara daha sonra toplu olarak güvenilebilir. İmzasız veya ad-hoc ikili dosyalar, terminaller, kabuklar, betik sunucuları ve parola yöneticileri varsayılan olarak hariç tutulur.
+Paylaşılacak uygulama
+Bir uygulama seçin
+Özel modda paylaşılacak uygulama
+Yalnızca bu uygulamanın pencereleri gönderilir. Geri kalanı karartılır.
+Sizin için düğmelere basar ve yazar. Fareye dokunduğunuz anda durur.
+Ekran Kaydı
+Nereye tıklayacağını bilmesi için ekranınızı görür.
+Mikrofon
+Konuşma tuşlarını basılı tutarken sizi duyar.
+İzin verildi
+{0}: izin verildi
+İzin Ver
+Ayarları Aç
+İleri
+#241
+Henüz değil
+{0}: henüz izin verilmedi
+{0} için İzin Ver
+{0} için Sistem Ayarları'nı Aç
+Mac'iniz mikrofon erişimini kısıtlıyor.
+Göster
+Yeniden çalıştır
+Colleo yukarıdaki resimde bir deneme dizininde arama yapar. Mac'inizde hiçbir şeye dokunulmaz.
+Deneme: {0}
+Ya da kendi ekranınızda deneme çalışması yapın
+Ya da ekranınızda “{0}” seçeneğini deneyin
+Kendi ekranınızda deneme çalışması yapın
+Ekranınızda {0} seçeneğini deneyin
+Deneme çalışması: Colleo gerçek ekranınıza bakar ve planlar, hiçbir şeye tıklamaz. Seçtiğiniz modeli kullanır.
+Mod
+Arka Plan: sizin için hareket eder
+Rehber: gösterir, siz tıklarsınız
+Her şeyi durdurmak için istediğiniz zaman Esc tuşuna iki kez basın.
+Her şeyi durdurmak için istediğiniz zaman Escape tuşuna iki kez basın.
+Gönderme, silme, satın alma, ödeme ve parolalardan önce sorar.
+#261
+Belirsiz hedefler için Colleo, Colleo çubuğunda sorar veya seçenekler sunar.
+Oturum açıldığında Colleo'yu aç
+Oturum açtığınızda Colleo'yu başlatır
+Son görevlerimi hatırla
+Bu Mac'te saklanır. Her istekle birlikte kısa bir özet gider.
+Son görevlerinizin ve belirttiğiniz tercihlerin belleği
+Colleo'yu istediğiniz zaman menü çubuğu simgesinden veya Finder'dan yeniden açın.
+menü çubuğu simgesi gizli olsa bile herhangi bir uygulamadan Colleo'yu açar.
+Menü çubuğu simgesi gizli olsa bile herhangi bir uygulamadan Colleo'yu açmak için {0} tuşlarına basın.
+Ekranınızda planlanıyor
+Anında çalıştı. Deneme çalışması, hiçbir şey hareket etmedi.
+{0} adım planlandı. Hiçbir şeye tıklanmadı.
+Bir sonuç bulundu: Jev Lindqvist.
+Tek uygulama
+Deneme uygulamasında arama yapmasını izleyin.
+Şunu söylediniz: dizinde Jev'i ara.
+Arama alanına tıklanıyor
+Jev yazılıyor
+Ara'ya basılıyor
+Bitti. İmleciniz hiç hareket etmedi.
+#281
+Basılı tut:
+herhangi bir uygulamada konuşmak için.
+Ya da basın:
+herhangi bir uygulamadan yazmak için — mikrofon gerekmez.
+Ya da herhangi bir uygulamadan yazmak için {0} tuşlarına basın, mikrofon gerekmez.
+AGY Canlı Ses Modu hazır
+Söz kesme özelliğiyle ve API anahtarı olmadan Antigravity aboneliğinizi (antigravity-live:auto) kullanır.
+Anahtarsız
+Yanıtları sesli de oku
+Varsayılan olarak kapalıdır. Yanıtlar her zaman ekranda yazılır; bu seçenek onları sesli de okur.
+Sesli yanıtları açar veya kapatır. Yanıtlar her iki durumda da ekranda yazılı kalır.
+Yanıt sesi
+Bu Mac'te
+Deneme yanıtı çal
+Seçilen sesle örnek bir cümle okur. Mikrofon gerekmez.
+Bu Mac'te seslendirildi. Hiçbir şey dışarı çıkmaz.
+Her yanıtın metni OpenAI'a gider.
+OpenAI anahtarı gerekir. O zamana kadar bu Mac'te konuşur.
+Konuşmadan metne
+Aygıt içi konuşma bu Brain'in parçası değil. Colleo.dmg bunu içerir. Yine de bulutu kullanabilirsiniz.
+#301
+Sesiniz bu Mac'te kalır, bu nedenle Canlı mod kapalı kalır. Söylediklerinizin metni yine modelinize gider.
+Önerilen · {0}
+İndiriliyor %{0}
+İndir
+{0} indir
+{0} modelini Hugging Face'ten bir kez indirir, her dosyayı denetler, ardından sesinizi bu Mac'te tutar
+İndirmeyi iptal et
+{0} indirmesini durdurur. Yarım kalan hiçbir şey tutulmaz.
+Kullanımda
+{0}: kullanımda
+Kullan
+{0} kullan
+Bu Mac'te zaten var. Konuşmanızı burada metne dönüştürür.
+Bulut
+İndirme yok. Sesiniz isteğinizle birlikte onayladığınız şirketlere gider.
+Bulut konuşmadan metne: kullanımda
+Bulut konuşmadan metne özelliğini kullan
+Sesinizi bu Mac'te tutmak yerine isteğinizle birlikte gönderir
+İndirme durumu
+Yüzde {0}
+#321
+Colleo · {0}
+Durum penceresini açıp kapatmak için tıklayın
+Dinleniyor…
+Sıra sizde. Bitirdiğinizde geri verin
+Duraklatıldı: fareyi hareket ettirdiniz
+Duraklatıldı
+Farenizi kullanıyor ·
+Dinleniyor, istediğiniz zaman konuşun
+Düşünüyor…
+Çalışıyor…
+Sizi bekliyor
+Bir sorun oluştu
+Bağlanıyor…
+Hazır
+Hayır
+Onayla
+Kapat
+Plan · {0} / {1}
+Geri ver
+Sürdür
+#341
+Duraklatmak için fareyi oynatın · İki kez Esc durdurur
+Colleo çubuğunu açmak için tıklayın
+Görevi durdur
+Yanıtla…
+Colleo başlıyor. Bu sayfa birazdan dolacak.
+Bu Colleo daha yeni bir telefon uygulaması getirir. Telefonlarınız bağlı kalır.
+Kendi Cloudflare hesabınızda çalışır; burada ücretsiz bir plan genellikle yeterlidir. Yalnızca siz ve o hesabın üyeleri oturum açabilir ve her aygıtın bu Mac'ten bir koda da ihtiyacı vardır. Planlar, sohbet ve pano resimleri oraya kopyalanır.
+Ekibinizin ilerlemesini görün, soruları yanıtlayın, telefonunuzdan veya iPad'inizden sohbet edin, çizin ve konuşun.
+Colleo'nun sunucusu
+Colleo'nun sunucusunu kullan
+Kendi sunucunuz
+Çoğu Cloudflare hesabıyla ücretsizdir. Kurulumu yaklaşık beş dakika sürer.
+Kendiminkini kur
+Şimdi değil
+Cloudflare'de bir anahtar oluşturun
+Sayfa sizin için doldurulmuştur. Continue to summary, ardından Create Token seçeneğini seçin. Listede “Access: Service Tokens” yoksa Edit ile ekleyin.
+Cloudflare'i Aç
+Buraya yapıştırın
+Colleo bunu kurulum için bir kez kullanır ve saklamaz. Daha sonra Cloudflare'de silebilirsiniz.
+Anahtarı yapıştırın
+#361
+Güncelle
+Kur
+Tarayıcınızda oturum açın. Şu numarayı gösterir:
+Numara {0}
+Başka bir numara gösteriyorsa orada devam etmeyin.
+Sayfayı yeniden aç
+Kuruluyor
+Bu yaklaşık bir dakika sürer.
+Bir şey daha gerekiyor.
+Bu Mac şu anda telefon sunucunuza bağlı değil. Kendi kendine yeniden dener.
+Bir telefon veya iPad bağla
+Başka bir tane bağla
+Telefon uygulamasını güncelle…
+Tarayıcı
+Şimdi aç
+Son görülme {0}
+Kaldır
+Telefonlar bu Mac'in ekranını görebilir
+Yalnızca siz bakarken. İş arkadaşlarınızın kendi pencereleri her zaman izlenebilir.
+Telefonlar bu Mac'i denetleyebilir
+#381
+Eşleştirilmiş bir telefon veya iPad'den, orada Denetle'ye dokunduktan sonra kendi fareniz ve klavyeniz. Kilidi açık o aygıtı tutan herkes burada sizin yapabildiklerinizi yapabilir.
+Colleo'nun sunucusunu {0} olarak kullanıyorsunuz. Telefonlarınızın gördükleri önce bu Mac'te mühürlenir.
+Hesap sayfamı aç
+{0} adresinde {1} olarak oturum açarsınız. Cloudflare hesabınızdaki herkes kendi Cloudflare oturum açma bilgileriyle oturum açabilir ve bir aygıtı bağlamak için bu Mac'ten bir koda ihtiyaç duyar.
+Kapat…
+Telefon ve iPad uygulaması kapatılsın mı?
+Kapat
+Tüm telefonların bağlantısı kesilir ve gördükleri sunucudan silinir. Planınız, hesap sayfanızdan iptal edene kadar devam eder.
+Tüm telefonların bağlantısı kesilir ve gördükleri sunucudan silinir. Boş “{0}” sunucusu, siz orada silene kadar Cloudflare hesabınızda kalır.
+{0} adresli kod
+{0} olarak oturum açın. iPhone veya iPad'de sayfayı Ana Ekran'a ekleyin ve oradan açın.
+{0} ile veya hesabın üyesiyseniz Cloudflare ile oturum açın. iPhone veya iPad'de sayfayı Ana Ekran'a ekleyin ve oradan açın.
+On dakika boyunca bir kez çalışır.
+Oturum açma bilgilerinizle korunuyor
+Hangi hesapta çalışsın?
+Yalnızca rehber
+Fareniz
+Deneme çalışması
+Nasıl çalışır
+Giriş modu
+#401
+Hız
+Dikkatli
+Normal
+Hızlı
+Güvenlik
+Yanıtımı bekle
+Akıllı güvenlik denetimi
+Kapalı: onayınızı neyin gerektireceğine basit sözcük kuralları karar verir.
+Çalışma planları
+Planları kendiliğinden başlat
+Riskli adımlar her durumda sorar.
+Gözden geçirme süresi
+{0} saniye
+Mac'in ekranında
+İlerleme notu
+Üstte ada
+Canlı önizleme
+Dashboard animasyonları
+Önemli anlar için ses
+Bir proje bittiğinde veya size ihtiyaç duyduğunda.
+#421
+Rehberlik çiz
+Ses ve bellek
+Yanıtları Mac'te sesli oku
+Sizin için önemli olanları hatırla
+Colleo canlı önizleme
+DURAKLATILDI
+ÇALIŞIYOR
+Colleo plan ilerlemesi
+Üzerinde çalışılıyor
+İşe yaramadı
+Atlandı
+Başlamadı
+Önerilen plan
+Plan
+Bu planı bırak (Esc)
+Planı kapat
+Bu planı bırak
+Plan değiştiriliyor…
+{0} / {1} tamamlandı
+Şöyle varsaydım:
+#441
+Ayrıntıları gösterir
+Adım
+Bu adımı kaldır
+Yukarı taşı
+Aşağı taşı
+Bu adımı başkasına ver
+{0} adımını {1} yapıyor. Değiştir
+Sıralamak için sürükle
+Değişiklik iste…
+Bir şey ekle…
+Duraklat
+Başlat
+{0} sn içinde başlat
+Başka bir yol aranıyor
+Hepsi tamam
+{0} / {1}
+{0} önce
+{0} daha
+Plan durumu: {0}, {1}
+Neyi değiştireceğimi söyle veya “devam et” de…
+#461
+Plana ekle veya sor…
+Colleo’ya sor…
+Colleo’ya Sor
+Arama başlat{0}
+Arama başlat
+Sonraki istekte önce plan yapılır. Kapatmak için tıkla.
+Sonraki istek için plan yap
+Önce plan yap
+Colleo bu görevde farenizi kullanır. Durdurmak için tıklayın.
+Colleo’nun bu görevde farenizi ve klavyenizi kullanmasına izin verin
+Colleo faremi ve klavyemi kullanabilsin
+Arama süresi
+Sesi aç
+Sesi kapat
+Kapat
+Genel
+Model ve Ses
+Güvenlik ve Gizlilik
+İş Arkadaşları
+Telefon ve iPad
+#481
+Bellek
+Ekranlar
+Kestirmeler
+Colleo sizin için nasıl çalışır.
+Ne düşünür, dinler ve konuşur.
+Colleo size ne zaman sorar ve macOS nelere izin verir.
+Projelerinizde kimler, hangi araçla çalışır.
+Nerede olursanız olun, ekibiniz cebinizde.
+Colleo’nun sizin hakkınızda hatırladıkları.
+Her ekranınızın ne için olduğu.
+Çağırmak, konuşmak veya durdurmak için genel tuşlar.
+Daha Fazla
+Kurulum sihirbazı…
+Sürüm {0}
+Bağlı
+Çevrimdışı
+Boşta
+Değiştir…
+Kontrol
+Ekrana yol gösterici çiz
+#501
+Oklar, vurgular ve notlar. Esc ile temizlenir.
+Gönderdikten sonra odağı geri ver
+Kapalı: plan onayınızı bekler. Riskli adımlar her durumda sorar.
+İlerleme notunu göster
+Plan çalışırken sağ üstte duran yapışkan not.
+Önizleme, güncellemeler ve yardım
+Canlı önizleme göster
+Colleo’nun çalıştığı uygulamayı gösteren küçük pencere.
+Güncellemeler
+{0} sürümüne geri dön…
+Daha önce sorduklarınız
+Geçmişi aç
+Tanılar
+Raporu kopyala
+Başarısız
+Sağlayıcı ve model
+{0} (ÇOK RİSKLİ)
+Durum
+Yeniden Dene
+Colleo planınıza dahil.
+#521
+İşleri kim yapar
+AGY sesi hazır
+İstediğiniz zaman, çalışırken bile konuşun. Kendi planınız, API anahtarı gerekmez.
+Ses
+Sistem varsayılanı
+Yanıtları sesli oku
+Konuşmayı metne çevir
+Sağlayıcıya gönder
+Sesi bu Mac’te tut
+Sına
+Claude Code ile daha hızlı bağlantı
+AGY ile doğrudan bağlantı
+API anahtarı (Anahtar Zinciri)
+Anahtar
+Kaydedildi
+Anahtarı yapıştır…
+Anahtarı yapıştır
+Kaydet
+Onay modu
+İşlem modu
+#541
+İzin (sorar)
+Otomatik (çalıştırır)
+Bu Mac’teki Apple Intelligence hangi adımların onayınızı gerektirdiğine karar verir. Yavaş bir Mac’te kapatın; o zaman basit kelime kuralları karar verir.
+Sürüş moduna izin ver
+Gerçek imlecinizi ve klavyenizi kullanır. Durdurmak için iki kez Esc’ye basın.
+Ekran paylaşımı ve bellek
+Son görevleri hatırla
+{0} kayıtlı görev
+Temizle
+Bas konuş (basılı tut)
+Colleo çubuğunu aç
+Yok
+Acil durdurma
+Arama başlat veya bitir
+Ekiple telsiz (basılı tut)
+Alternatif durdurma
+Çift Esc her zaman her şeyi durdurur. Ayrılmış macOS kestirmeleri otomatik olarak atlanır.
+⌃Space’i geri yükle
+Daha az seçenek
+Daha fazla seçenek
+#561
+Önce Güvenlik ve Gizlilik’te Sürüş moduna izin ver’i açın
+Bunun yerine Özel modu kullan
+Tüm ekranı paylaş
+Colleo başlamadan önce
+Tuşlara bas
+Değiştir
+Konuşmayı şununla anla:
+Aygıt içi konuşma bu beyinde yok. Colleo.dmg içinde yer alır.
+Aygıt içi konuşma için Python 3.12 veya 3.13 gerekir.
+Bu Mac için önerilen
+Sesiniz bir bulut servisine gider. Anahtar gerekmeden doğrudan bu Mac'te metne dönüştürmek için Apple Speech'i seçin veya aşağıdan bir model indirin (Hugging Face'ten).
+Konuşma tuşları, sesli sohbet ve telefonunuz için kullanılır. Sesiniz bu Mac’te kalır; söylediklerinizin metni yine modelinize gider. Buradaki bir model kullanılırken Canlı mod kapalı kalır, çünkü o sesinizi modeline aktarır.
+Bunu kullanmak için Sistem Ayarları’nda Apple Intelligence’ı açın.
+Apple Intelligence hâlâ hazırlanıyor. Daha sonra tekrar deneyin.
+Bu Mac, Apple Intelligence’ı çalıştıramıyor.
+Bunun için macOS 26 ve Apple Intelligence gerekir.
+Görev: {0}\nAdım: {1}
+Tüm göreve göre değil, adımın kullandığı denetime göre ne yaptığı
+Panoda henüz bir şey yok
+İş arkadaşlarınız çalıştıkça buraya resim, video, bağlantı ve not ekler.\nBuraya bir dosya bırakın veya aşağıya bir not yazın; hepsi okuyabilir.
+#581
+Öne getir
+Panoya dön
+{0} uygulamasını aç
+{0} kişisine bunu sor
+Panodan kaldır
+Şurada da var:
+{0} içinde canlı
+{0} sunumu
+Sahne boş
+Bir iş arkadaşınız bir uygulamada çalışırken pencereyi burada canlı görürsünüz.\nSizin için hazırladıkları sunumlar da burada görünür.
+Adım {0} / {1}, {2}
+{0} göster, {1}
+{0}, {1} / {2}
+Önceki slayt
+Sonraki slayt
+{0} sunsun
+İlerleme, sorular ve sorunlar burada görünür. Herkese yazın veya bir iş arkadaşı seçmek için @ yazın.
+Ekibe mesaj yaz, birini seçmek için @
+Ekip sohbeti
+Başka bir projenin sohbetine geç
+#601
+{0} kişisine yaz
+Siz: {0}
+Sorun:
+{0} için kararınız gerekiyor
+Yanıtla
+Başka bir şey…
+Panoya resim, video veya PDF ekle
+Basılı tutun, bir ad ve mesajınızı söyleyin
+Ekiple konuşmak için basılı tutun
+Herkes
+Tüm ekip
+Ekibe mesaj
+Tüm projeler
+Toplantı başlat
+Toplantıyı aç
+Sohbet
+Sohbet, {0} yeni
+{0}, {1} yeni
+Her adım tamamlandı. Değişikliklere göz atıp birleştirin.
+{0} / {1} adım tamamlandı.
+#621
+Toplantıda
+Takıldı
+Çalışıyor
+Müsait
+Bir
+İki
+Üç
+Dört
+Beş
+Altı
+Yedi
+Sekiz
+Dokuz
+Devam eden bir şey yok
+{0} proje
+Bir proje var ve sizi bekliyor
+{0}, {1} sizi bekliyor
+Bir proje var, sizin için hazır
+{0}, {1} sizin için hazır
+{0} iyi gidiyor
+#641
+Plan yap
+Colleo henüz bağlanmadı. Birazdan tekrar deneyin.
+Panoya koy
+Ne yapılmalı? Bir iş arkadaşı seçin veya Colleo’ya bırakın
+Bir not yazın, bağlantı yapıştırın veya @ ile birini etiketleyin
+Ne yapsınlar?
+{0} kişisine bir şey söyle
+Ekibe söyle, birini seçmek için @
+Plana ekle
+Yeni proje
+{0} / {1} adım
+Her adım tamamlandı. Siz birleştirene kadar klasörünüz değişmez.
+Göz at
+İlk görevini bekliyor
+Tamamlandı
+Görev ver
+{0} soruyor: {1}
+Bir karara ihtiyacım var
+{0} / {1} adım tamamlandı
+Adı veya kimin çalıştığını değiştir
+#661
+Çözüldü
+Ekip hazır. Ne yapılacağını aşağıya yaz; kimse başlamadan önce planı görürsün.
+Duraklatıldı. Sen devam ettirene kadar kimse çalışmaz.
+Bitti ve klasörünle birleştirildi.
+{1} adımdan {0} tanesi tamamlandıktan sonra durduruldu.
+{0} adlı kişiyi canlı izle
+Tüm adımlar tamamlandı
+{0} dosya değişti: {1} satır eklendi, {2} satır silindi. Sen birleştirene kadar klasörün değişmez.
+Sen birleştirene kadar klasörün değişmez.
+Klasörümle birleştir
+Değişiklikleri gör
+Canlı
+Kimin çalışacağını seç.
+Bir klasör seç.
+Henüz kimse yok
+üzerinde çalışıyor
+üzerinde çalışıyor
+Yeni web sitesi
+Projenin adı
+klasöründe
+#681
+Seç…
+Klasörü seç
+Klasör: {0}
+ve ilk olarak
+bir iletişim formu eklesin
+İlk yapacakları iş. Burayı boş bırakabilirsin.
+“{0}” klasöründe henüz sürüm geçmişi (git) yok. Colleo bir tane başlatır; böylece iş arkadaşların kopyalar üzerinde çalışabilir.
+Üzerinde kim çalışsın?
+Projeyi oluştur
+Planı oluştur
+Kimse başlamadan önce planı görürsün.
+Gerçekten kaldırılsın mı? Klasörün kalır.
+Projeyi kaldır
+{0} ile meşgul
+Projenin klasörünü seç veya yeni bir tane oluştur
+Pano
+Sahne
+“{0}” hakkında:
+Dahili yapay zekâ
+Bu klasörü kullan
+#701
+Ekibinin sana ihtiyacı var
+Projende bir sorun var
+Ekibin
+Henüz proje yok. Önce ekibine bir iş ver, sonra burada onlarla konuş.
+Bir ad söyle, ardından mesajını ilet
+Bunu duyamadım
+Mikrofon kullanılamıyor.
+Tasarım ve ön yüz
+Sunucu ve veri
+Test ve inceleme
+Araştırma ve yazım
+Telefon uygulamaları
+Otomasyon
+Veri ve grafikler
+Her şeyden biraz
+Bu iş arkadaşına bir ad ver.
+İş arkadaşların kendi Claude, ChatGPT veya Google hesabın üzerinden çalışır. Başlamak için birini ayarla. Diğerlerini sonra ekleyebilirsin.
+İş arkadaşların için bir kodlama aracı ayarla
+{0} ekibinde
+{0} adlı kişiyi dinle
+#721
+Merhaba, ben {0}. Tanıştığımıza memnun oldum.
+Bu iş arkadaşının sesini oynatır
+Ad
+Örneğin Mia
+Tek kelime. Bu iş arkadaşıyla konuşmak için kullanırsın.
+Uzmanlık alanı
+Örneğin tasarım ve ön yüz
+Colleo kimin ne yapacağına buna göre karar verir.
+Renk
+Renk: {0}
+Bu iş arkadaşına {0} rengini verir
+Kullandığı araç
+Proje klasörünü okur ve işin gerektirdiklerini kendi hesabın üzerinden {0} aracına gönderir.
+{0} ekle
+Bu iş arkadaşını ekibine ekler ve sonrakine geçer
+İş arkadaşları asıl proje işini her biri kendi kopyasında yapar. Onları tek tek ayarla; başlamak için bir kişi yeter.
+Toplantı bitti.
+Konuşuyor
+Düşünüyor
+İş duraklatıldı
+#741
+Bir saniye…
+Notları kontrol et. Sonra herkes işe döner.
+Sadece konuş. Birine doğrudan sormak için adını söyle.
+Veya yaz…
+Toplantıyı bitir
+Şimdiye kadar kararlaştırılanlar
+Kararlaştırdıkların
+Notlar yazılıyor…
+Henüz bir şey yok
+Hiçbir şey
+Hâlâ açık
+İşe dön
+Onayla, işe dön
+Bu notları sil
+İzlemek için tıkla
+Proje ilerlemesi
+Sana ihtiyacı var
+{0} yanıtını bekliyor
+Daha sonra
+Panelde kalır
+#761
+Panel
+Kapat
+{0} adlı kişiyi yanıtla…
+Sohbeti aç
+{0} adlı kişiden mesaj
+Daha önce {0} tamamlandı
+sana ihtiyacı var
+Sıra sende: incele, sonra birleştir
+oluşturucusu
+Yeni
+İş arkadaşı ekle
+Başlamak için aşağıdaki araçlardan birini ayarla.
+Henüz iş arkadaşı yok. Gerçek proje işlerini devretmek için birini ekle.
+Projeyi adada göster
+Bir proje bittiğinde veya sana ihtiyacı olduğunda ses çal
+Bu Mac’te yüklü değil
+{0}, proje klasörünü okur ve işin gerektirdiklerini kendi hesabın üzerinden {1} aracına gönderir.
+Colleo tarafından seçildi
+Dinle
+Merhaba, ben {0}.
+#781
+Tüm ekranı kaplayabilir
+Her zaman
+Hiçbir zaman
+Her seferinde sorar
+{0} gerçekten kaldırılsın mı?
+Senin hakkında
+Tercihlerin
+Uygulamaların ve araçların
+İşlerin
+Projeler
+Kişiler
+Beni hatırla
+Yalnızca kendi sözlerinden oluşur ve bu Mac’te saklanır. Colleo adları görür ve bir görev gerektirdiğinde ilgili bölümü açar.
+Henüz bir şey yok. Colleo’ya bir görev verirken “Bundan sonra Almanca yanıt ver” gibi bir şey söyle.
+Her şey gerçekten unutulsun mu?
+Her şeyi unut
+Şunu söyledin: “{0}”
+Düzenle
+Unut
+Colleo projesi
+#801
+Telsiz
+Ekibinden mesajlar
+Ekran kullanımda
+Duraklatıldı. Fare sende.
+{0} ekranını kullanıyor. Duraklatmak için fareye dokun.
+{0} iş başında
+{0} içinde
+Kimse çalışmıyor
+Ajanlarının çalıştığı pencereler burada görünür.
+Paylaşılan
+Colleo burada çalışabilir ve notlarını gösterebilir.
+Yalnızca benim
+Ajanlar burada asla tıklamaz, bakmaz veya bir şey göstermez.
+Ekibinin sayfası ve sohbeti bu ekranı kaplar.
+Ajanlar iş başında
+Ajanların çalıştığı pencereler, canlı ve yan yana.
+Dokunma ve Pencil için iPad uygulaması. Sidecar ile bağladığın bir iPad bunu otomatik olarak alır.
+Tek ekranın var, bu yüzden Colleo ile paylaşıyorsun. Her birine ayrı amaç vermek için başka bir ekran bağla. Bunların hepsi isteğe bağlı.
+Her ekrana bir amaç ver veya paylaşılan olarak bırak. Bir ekranı tekrar bağladığında Colleo onu hatırlar.
+Hiçbir ekran paylaşılmıyor, bu yüzden ajanlar {0} üzerinde çalışıyor.
+#821
+Colleo kurulum dosyasını yazamadı. Diskinde boş yer olduğundan emin ol.
+Terminal açılmadı. Önce kendin bir kez aç, sonra tekrar dene.
+Claude hesabı
+ChatGPT hesabı
+Google hesabı
+Açılan Terminal penceresinde tamamla. Colleo bittiğini fark eder.
+{0} ile çalışır. Henüz bu Mac’te değil.
+{0} ile giriş yap.
+{0} ile çalışır.
+{0} için beklemeyi durdurur
+Giriş yap
+{0} ayarla
+{0} hesabına giriş yap
+Terminal’i açar, gerekirse {0} kurulur ve giriş yapmanı sağlar
+Seç
+Ekranı okur
+Modeller
+Yalnızca metin veya belirtilmemiş
+Bir model seç
+{0} modelleri
+#841
+Güncellemeler Denetleniyor…
+Colleo {0} Sürümünü İndir…
+Colleo {0} İndiriliyor… %{1}
+Colleo {0} Sürümünü Yüklemek İçin Yeniden Başlat…
+Yükleniyor…
+Colleo {0} kullanılabilir (sendeki {1}).
+Colleo {0} kullanılabilir (sendeki {1}). İndirilsin mi?
+GitHub’dan {0}. Colleo yüklemeden önce imzasını denetler.
+Sürüm notları
+Colleo {0} indirildi ve doğrulandı. Colleo kapanıp yeniden açılacak.
+Hazır. Yeniden başlatılıp yüklensin mi?
+Yeniden Başlat
+Colleo {0} sürümüne geri dönülsün mü?
+Colleo {0} beyin programı art arda iki kez başlatılamadı. Geri dönmek güncellemeden önceki sürümü geri yükler.
+{0} sürümüne geri dön
+{0} sürümünü tut
+Colleo güncellenemedi
+Tamam
+Sürümleri görüntüle
+Colleo’dan Çık
+#861
+Dosya
+Yeni Pencere
+Geri Al
+Yinele
+Kes
+Kopyala
+Yapıştır
+Tümünü Seç
+Colleo Diyaloğu
+{0} zaten başka bir uygulama tarafından kullanılıyor. Başka bir kestirme seç.
+Otomatik mod
+İzin modu
+Colleo · {0} — {1}.{2} konuşmak için {3} tuşunu basılı tut. Menü için sağ tıkla.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} konuşmak için {2} tuşunu basılı tut. Menü için sağ tıkla.
+Colleo, {0}{1}
+Kurulumu tamamla…
+Ekibin…
+Ayarlar…
+Colleo çubuğu
+#881
+Ayarlar
+Toplantı
+Geçmiş
+Colleo'nun gönderdikleri
+Genişlik
+Yükseklik
+{0} portu başka bir program tarafından kullanılıyor (Colleo beyni değil), bu yüzden Colleo'nun beyni bu sefer {1} portunu dinliyor.
+Beyin başlatılamadı ({0}): {1}
+Gizli mod için paylaşılacak bir uygulama gerekir; hiçbir şey yakalanmıyor
+Colleo henüz fare ve klavyeyi kullanamıyor. Mac'inizde Ayarlar, İzinler bölümünden izin verin.
+Mac'iniz kilitli. Önce orada kilidi açın.
+Mac'iniz henüz ekranını göndermiyor. Birazdan tekrar deneyin.
+Telefonunuz
+Mac'iniz kilitli.
+Mac'inizde durduruldu.
+Bu görev için farenizi ve klavyenizi kullanın. {0}
+Sürüş modu Giriş İzleme gerektirir
+Beyin zamanında yanıt vermedi, bu yüzden ona hiçbir şey gönderilmedi.
+Başka bir program beyin gibi yanıt verdi
+Beynin portunda başka bir program yanıt veriyor ve Colleo'nun başlattığı beyin olduğunu doğrulayamadı. Ona hiçbir şey gönderilmedi.
+#901
+Ekranı paylaşmak için Erişilebilirlik izni verin
+Ekran Kaydı iznini kontrol edin
+Paylaşılacak bir uygulama seçin
+Paylaşılan uygulamanın penceresini göster
+Bu uygulama kendi ekranınızda. Başka bir ekrana taşıyın.
+Ekran yakalama başarısız oldu. Yeniden bağlanmayı deneyin.
+Dinleniyor
+Güvenlik için engellendi
+İzin verme
+Başka bir uygulama tarafından engellendi
+Colleo kendi paketinden bir uygulama olarak çalıştığında kullanılabilir.
+Oturum açılışında başlatma açılamadı.
+Oturum açılışında başlatma kapatılamadı.
+{0} için kod imzalama doğrulaması başarısız oldu
+{0} tarafından engellendi
+Başka bir pencere tarafından engellendi
+hedef uygulama
+Kilitleme etkin ({0}) — iptal etmek için {1} tuşuna basın
+Colleo: {0}
+Reddet
+#921
+Colleo {0} istiyor. {1} saniye içinde izin verilsin mi?
+Colleo soruyor: {0}
+Colleo, {0}
+Onayla
+Colleo {0} istiyor. İzin vermek için {1} saniye kaldı
+Şimdi yap
+Seçim yapmadan kapat (Esc)
+Seçimi iptal et
+Colleo kararı: {0}
+Seçenek {0}: {1}
+Dizin
+İmlecinizi takip eder
+Halkalar sesinizi takip eder
+Hafif bir parıltı
+Uçar, arkasında iz bırakır
+Kehribar ve hareketsiz
+Arama bulunamıyor
+Tek sarsıntı, sade sözler
+İndi, doğrulandı
+Hata
+#941
+Colleo notu: {0}
+Yanıtı kopyala
+Yanıtı kapat (Esc)
+Colleo'nun yanıtı
+Çizim
+Bu çizimi sil
+Bu penceredeki çizimleri sil
+Tüm çizimleri sil
+Dürt / Yönlendir
+Yüzeyi dürt
+Yüzeyi sürdür
+Yüzeyi duraklat
+Devral
+Colleo buradan devam eder
+Colleo'yu duraklat ve bu pencereyi kendin kullan
+Colleo'ya geri ver
+Pencereyi devral
+Bu görev için gizle
+Bu görev için önizlemeyi gizle
+Önizlemeyi genişlet
+#961
+Önizlemeyi daralt
+PiP önizlemesini genişlet
+PiP önizlemesini daralt
+Küçültmek için tıklayın
+Büyütmek için tıklayın
+Küçült
+Büyüt
+Bu yüzeyi dürt…
+İlgi gerekiyor
+Colleo'yu açmak için tıklayın
+Yazmaya geç
+Sese geç
+Codex CLI üzerinden ChatGPT planınız. API anahtarı gerekmez.
+Anthropic, Claude planının yalnızca kendi uygulamalarında kullanılmasına izin verir. Bunun yerine bir Anthropic API anahtarı ekleyin.
+Google, bu planın yalnızca kendi araçlarında kullanılmasına izin verir. Bunun yerine bir Gemini API anahtarı ekleyin.
+ChatGPT Kullan
+Anthropic anahtarı ekle
+Gemini anahtarı ekle
+Google, Antigravity planına yalnızca kendi araçlarında izin verir. Burada kullanmak Google hesabınızın içindeki her şeyle birlikte askıya alınmasına neden olabilir. Bir Gemini API anahtarı bu risk olmadan aynı işi görür.
+Antigravity planı
+#981
+Hydrogen, Helium, Carbon ve Neon arasında Kota Akıllı Otomatik Yönlendirme ile agy CLI üzerinden Antigravity aboneliğinizle planlar. API anahtarı gerekmez.
+Otomatik · Dengeli (Önerilen)
+Hızlı işlemler için Hydrogen/Helium Low, görsel temelendirme için Carbon Low, derin akıl yürütme ve kurtarma için Neon Medium/High; 5 saatlik/haftalık kota düştükçe otomatik uyum sağlar.
+Otomatik · Maksimum Kapasite
+Otomatik · Kota Tasarrufu
+Kotayı en uzun süre korumak için rutin ve standart turları Hydrogen/Helium Low'da tutar, yalnızca zorlanınca Carbon Low'a geçer.
+Sabit · Gemini Carbon (Low)
+Her turda minimum düşünme belirteci yüküyle en ileri görsel kavrama.
+Sabit · Gemini Neon (Medium)
+Her turda amiral gemisi akıl yürütme modeli; en iyi doğruluk, daha yüksek kota kullanımı.
+Sabit · Gemini Neon (High)
+Her turda derin amiral gemisi akıl yürütme.
+Sabit · Gemini Helium (Low)
+Her Antigravity katmanında kullanılabilen hızlı, yüksek verimli yürütme modeli.
+Sabit · Gemini Hydrogen (Low)
+En hızlı yanıt ve tur başına en düşük kota maliyeti.
+Sabit · Orchestrator (Neon)
+Antigravity'nin yerleşik Neon planlayıcısı ve hızlı yürütücüsü bir arada.
+"{0}" Antigravity modeline sabitlendi.
+Antigravity CLI (agy) kontrol ediliyor
+#1001
+Antigravity CLI (agy) bulunamadı. Yükleyin, ardından Terminal'de agy login komutunu çalıştırın.
+Antigravity CLI bulundu, giriş yapılmış.
+Antigravity CLI bulundu ancak giriş yapılmamış. Antigravity planınızı kullanmak için giriş yapın.
+Antigravity CLI bulundu; giriş durumu doğrulanamadı.
+Haftalık: %{0} kaldı
+Kota etkin
+Gemini kotası ·
+Giriş 3 dakikadan uzun sürdüğü için durduruldu. Tekrar deneyin.
+Antigravity girişi tamamlayamadı (çıkış {0}). Tekrar deneyin.
+Antigravity etkin bir giriş bildirmedi. Tekrar deneyin.
+Birçok model için tek anahtar: openrouter.ai/keys
+Colleo planınıza dahil, API anahtarı gerekmez
+Bu Mac'te Ollama ile çalışır, anahtar gerekmez
+Otomatik Yönlendirici ile kendi Antigravity CLI'nızı (agy login) kullanır, API anahtarı gerekmez
+Kendi Codex CLI'nızı (codex login) kullanır, API anahtarı gerekmez
+İlk bakış için senaryolu bir model: anahtar yok, ağ yok
+port {0}
+beynin portu
+{0} adresinde zaten çalışan beyin kullanılıyor.
+Bu Mac'te Ollama. Anahtar yok, bulut yok. Ollama'yı yükleyin, ardından Terminal'de{1} bir kez ollama pull {0} komutunu çalıştırın. Colleo bunu sizin için asla indirmez.
+#1021
+Otomatik algıla
+İngilizce
+İspanyolca
+Fransızca
+Almanca
+Portekizce (Brezilya)
+Arapça
+Hintçe
+Çince
+Japonca
+Korece
+Rusça
+Colleo beynini bulamadı. Colleo klasöründe şunu çalıştırın: make app
+Colleo'nun yerleşik beyni hasarlı. Colleo'yu tekrar indirin ve uygulamayı değiştirin.
+Beynin Python kurulumu eksik. Colleo klasöründe şunu çalıştırın: make app
+{0} portu başka bir program tarafından kullanılıyor. O programı kapatın veya Ayarlar'dan beyin URL'sini değiştirin.
+~/.colleo klasörü diğer kullanıcılarla paylaşılıyor. Şunu çalıştırın: chmod 700 ~/.colleo
+Beyin için Python 3.11 veya daha yenisi gerekir. Şunu çalıştırın: make app
+Beyin durdu: {0}
+Beyin başlatılamadı. Bkz. ~/Library/Logs/Colleo/brain.log
+#1041
+ChatGPT planı
+Giriş yaptığınız Codex CLI üzerinden ChatGPT planınızla planlar. API anahtarı gerekmez; Colleo yalnızca CLI'yı çalıştırır ve Codex giriş bilgilerinizi asla okumaz.
+Codex CLI kontrol ediliyor
+Codex CLI bulunamadı. Yükleyin, ardından Terminal'de codex login komutunu çalıştırın.
+Codex CLI bulundu, ChatGPT ile giriş yapılmış.
+Codex bir ChatGPT planıyla değil, bir API anahtarıyla giriş yapmış. Planı kullanmak için ChatGPT ile giriş yapın.
+Codex CLI bulundu ancak giriş yapılmamış. Planı kullanmak için ChatGPT ile giriş yapın.
+Codex CLI bulundu; giriş yapılıp yapılmadığı anlaşılamadı.
+Codex hâlâ bir API anahtarıyla giriş yapmış durumda. Sayfada "ChatGPT ile giriş yap" seçeneğini seçin.
+Codex girişi tamamlayamadı (çıkış {0}). Tekrar deneyin.
+Codex bir ChatGPT girişi bildirmedi. Tekrar deneyin.
+Yalnızca ileri düzey kullanıcılar için. Colleo her adım için doğrudan Claude planınıza sorar, bu da yaklaşık üçte bir daha hızlıdır. Anthropic buna açıkça izin vermez ve hesabınızı kısıtlayabilir veya kapatabilir. Riski size aittir. Kapalı: STABLE bağlantısı.
+Yalnızca ileri düzey kullanıcılar için. Colleo her adım için doğrudan Google planınıza sorar. Google koşulları buna izin vermez ve Google hesabınızı askıya alabilir. STABLE'dan neredeyse hiç daha hızlı değildir. Riski size aittir. Kapalı: STABLE bağlantısı.
+API anahtarı, ücretlidir
+Planınıza dahil
+STABLE
+Colleo AI
+Yenisi {0} tarihinde gelir.
+Yenisi bir sonraki ödemenizle gelir.
+Bu haftanın AI kotası tükendi. {0}
+#1061
+Bu haftanın AI kotasının %{0}'i kaldı. {1}
+{0} konuşma kestirmenizdir, bu yüzden komut kutusunu da açamaz. {1}
+{0} durdurma kestirmenizdir, bu yüzden komut kutusunu da açamaz. {1}
+{0} bu Mac'te klavye giriş kaynağını değiştirir. {1}
+{0} zaten başka bir uygulama tarafından kullanılıyor. {1}
+Bağlı değil, sistem varsayılanı kullanılıyor
+Çok uzun sürdü, bu yüzden durdurdum
+Aynı adımda takıldı, bu yüzden durdurdum
+Bitirmeden adımlar tükendi
+Tamamlandı ancak doğrulayamadım
+O komut çalışmadı
+Başka bir ajan işlem yapıyor
+İşlem kilidi oluşturulamıyor
+Ekran yakalama durduruldu
+Bu işe yaramadı
+Bir dakika bekleyin veya başka bir model seçin.
+Tekrar deneyin veya daha hızlı bir model seçin.
+Bağlantınızı veya proxy'nizi kontrol edip tekrar deneyin.
+Model anahtarı reddetti
+Model meşgul veya kotası dolmuş
+#1081
+Model çok uzun sürdü
+Modele ulaşılamadı
+Anahtarı yeniden girin
+Bir dakika bekleyin
+Bir dakika sonra tekrar deneyin
+Bağlantınızı kontrol edin
+Beyin bağlantısı kesildi. Yeniden bağlanılıyor
+Colleo beyinle olan bağlantısını kaybetti
+Tekrar çevrimiçi
+Colleo beyne tekrar bağlandı. Bağlantı koptuğunda çalışmakta olan bir görev durduruldu; çalıştırmak için tekrar isteyin.
+Beyne ulaşılamıyor
+Colleo {0} denemeden sonra beyne ulaşamadı
+{0} seçili: Canlı kapalı
+Ses bu Mac'te kalır: Canlı kapalı
+Beyin sesi yerel tutar: Canlı kapalı
+Sistem ve Uygulama Korumasını Geçersiz Kılma
+Erişilebilirlik
+Bu macOS sürümünde Colleo gibi uygulamalar için Erişilebilirlik, {0} olarak adlandırılır. Sistem Korumalarını Atla yerine yalnızca Colleo'nun kontrol edebileceği uygulamaları seçebilirsiniz (Önce Sor veya Her Zaman).
+Colleo ve OpenRouter
+{0} ({1} modeli)
+#1101
+bilinmeyen bir sesten metne dönüştürme servisi
+{1} adresindeki {0} sunucusu
+Colleo yalnızca çalışırken bu Mac'teki ekranınızı, sesinizi ve kullandığınız uygulamanın metnini okur.
+Colleo çalışırken ekranınızı ve kullandığınız uygulamanın metnini {0} konumuna gönderir. Sesiniz bu Mac'te kalır.
+Colleo çalışırken ekranınızı, sesinizi ve kullandığınız uygulamanın metnini {0} konumuna gönderir.
+Konuşma ayarınız bas-konuş özelliğini metne dönüştüremezse, bunu bu Mac'te Apple'ın konuşma tanıma özelliği yapar. Bunun için hiçbir şey gönderilmez.
+Tek bir uygulamaya ait notlar bu Mac'te kalır: seçtiğiniz model burada çalışır.
+Tek bir uygulamaya ait notlar, Colleo o uygulamada çalışırken veya o uygulama öndeyken isteklerle birlikte {0} konumuna gider.
+Bellek açık: istekleriniz son görevlerinizin ve belirttiğiniz tercihlerin kısa bir listesini de taşır; bunlar yalnızca bu Mac'te ~/.colleo içinde tutulur.
+Bellek açık: son görevleriniz ve belirttiğiniz tercihler bu Mac'te ~/.colleo içinde kalır.
+Son onayınızdan bu yana yeni: {0}.
+Özel mod yalnızca seçtiğiniz tek bir uygulamanın pencerelerini gönderir.
+Özel: uygulama seçilmedi
+Bu Mac'te kalır
+Siz sorduğunuzda {0} ile paylaşılır
+Ekranınız, sesiniz ve uygulama metniniz bu Mac'te kalır
+Ekranınız ve uygulama metniniz {0} konumuna gönderiliyor{1}
+Siz sorduğunuzda {0} ile paylaşılır: ekranınız ve uygulama metniniz{1}
+Ekranınız, sesiniz ve uygulama metniniz {0} konumuna gönderiliyor
+Siz sorduğunuzda {0} ile paylaşılır: ekranınız, sesiniz ve uygulama metniniz
+#1121
+Özel mod: Ayarlar'da paylaşılacak bir uygulama seçin
+Özel: yalnızca {0} ve bu Mac'te kalır
+Özel: yalnızca {0}, {1} konumuna gönderiliyor{2}
+Özel: yalnızca {0}, siz sorduğunuzda {1} ile paylaşılır{2}
+Colleo için Ekran Kaydı'na izin verin
+Sistem Ayarları'nda Colleo için zaten açık mı? macOS bir güncelleme veya yeniden derlemeden sonra eski bir kopyanın kaydını tutabilir. {0} içinde Colleo'yu seçin, - ile kaldırın, + ile bu kopyayı ekleyin, ardından Colleo'dan çıkıp yeniden açın.
+Colleo için Erişilebilirlik'e izin verin
+Koruma Geçersiz Kılma'da Colleo'ya izin verin
+Colleo için mikrofona izin verin
+Mikrofon burada engellenmiş
+Colleo sizi duyamıyor: mikrofon bu Mac'te kısıtlanmış (bir profil veya Ekran Süresi tarafından). Bunun yerine isteğinizi yazın.
+Anahtar denetlendi ve Anahtar Zinciri'ne kaydedildi.
+Anahtar kabul edildi ve kaydedildi, ancak şirket limitinin dolduğunu veya kredisinin bittiğini belirtiyor.
+Şirket bu anahtarı reddetti. Denetleyip tekrar yapıştırın.
+Anahtar denetlenemedi (bağlantı yok mu?). Yine de kaydedin veya tekrar deneyin.
+Anahtar Zinciri'ne kaydedildi, doğrulanmadı: özel temel URL'niz anahtarı onaylayamadı.
+Bu Mac
+Belirtilen tercihler:
+Son görevler (en yeniden eskiye):
+Bu Demo modelidir. Senaryolu bir demodur: bir plan ve nerede işlem yapacağını gösterir, ancak asla tıklamaz veya yazmaz. İş yaptırmak için gerçek bir model seçin.
+#1141
+Hesabınızda şu anda dahil edilmiş yapay zeka yok.
+{0} çalışabilmesi için bir anahtara ihtiyaç duyuyor.
+Colleo AI kullan
+Gerçek bir model seç
+görevlerin %{0}'i
+tüm güvenlik denetimleri geçti
+güvenlik denetimlerinin %{0}'i geçti
+{0}: planlayıcı kıyaslamasında başka bir sağlayıcı ({2}) üzerinden {1} ölçüldü.{3}
+{0}: planlayıcı kıyaslamasında henüz ölçülmedi, bu yüzden olağan varsayılanı kullanılıyor.
+{0}: henüz ölçülmedi.
+Genel olarak en iyi
+En iyi değer
+En iyi yerel
+Ajan
+Gönderilenler
+İzinler
+Ekip
+Alıştırma
+Alıştırma, isteğe bağlı
+Adım {0} / {1}
+#1161
+Esc tuşuna iki kez basıldı
+Hassas
+Standart
+Yardımcı
+En küçük imleç hareketi görevi durdurur.
+Kısa bir imleç hareketi görevi durdurur.
+Oyun kumandası, kafa ve diğer yardımcı imleçler için: sapma yok sayılır, kasıtlı bir hareket yine de görevi durdurur.
+Option
+Shift
+Command
+Boşluk
+Return
+Tab
+Sil
+Esc
+İleri Sil
+Home
+End
+Page Up
+Page Down
+#1181
+Tuş {0}
+Klavye Dışı Giriş Yöntemi
+{0} bu Mac'te klavye giriş kaynağını da değiştirir. Başka bir kestirme seçin, örneğin {1}.
+Finder araması
+Emoji ve Semboller
+uygulama değiştirici
+pencereler arası geçiş
+Çıkış
+Oturumu Kapat
+Ekranı Kilitle
+Çıkmaya Zorla
+Pencereyi Kapat
+Gizle
+Diğerlerini Gizle
+Simge Durumuna Küçült
+Her uygulamada Ayarlar
+Tam Ekran
+Yazdır
+Bul
+Yeni Sekme
+#1201
+Ekran Resmi
+Yardım
+Uygulama Exposé
+Alanlar arası geçiş
+Önceki giriş kaynağını seç (yalnızca birden fazla klavye giriş kaynağı varsa)
+Sonraki giriş kaynağını seç (yalnızca birden fazla klavye giriş kaynağı varsa)
+Esc durdurma için ayrılmıştır: iki kez Esc her zaman her şeyi durdurur.
+Konuşma ve durdurma için farklı kestirmeler gerekir.
+Normal yazmanın bunu asla tetiklememesi için ⌃, ⌥ veya ⌘ ekleyin.
+{0}, macOS tarafından {1} için kullanılıyor.
+{0} zaten bir Colleo kestirmesi. Her birinin kendi tuşları olmalı.
+İndirme durdu. Tekrar deneyin.
+Siz
+Colleo güncelleme denetiminin yanıtını okuyamadı. Daha sonra tekrar deneyin.
+Colleo güncel.
+Bu derleme güncellemeleri doğrulayamıyor.
+Bu Mac için bir derleme yok.
+Güncelleme {0} sürümünden daha yeni olmayacağı için reddedildi.
+Önce geçerli görevi durdurun. Güncellemeyi yüklemek için Colleo yeniden başlatılır.
+Güncelleme denetimi tamamlanamadı. Daha sonra tekrar deneyin.
+#1221
+İndirme tamamlanamadı. Daha sonra tekrar deneyin.
+Bu derleme noter onaylı değil. Colleo bunun yerine imzalı güncelleme bildirimini ve indirmenin SHA-256 değerini denetledi. Yeniden başlatmanın ardından macOS sizden Ekran Kaydı, Erişilebilirlik ve Mikrofon izinlerini tekrar isteyecektir.
+Yüklü Colleo'nuzun imzası doğrulanamıyor; sürümler sayfasından yeniden yükleyin.
+İndirilen uygulamanın kod imzası bozuk, bu yüzden yüklenmedi.
+İndirilen uygulama farklı bir geliştirici ({0}) tarafından imzalanmış, bu yüzden yüklenmedi.
+İmzalı bildirim başka bir geliştirici ({0}) belirtiyor, bu yüzden güncelleme yüklenmedi.
+İndirilen disk görüntüsü açılamadı (hdiutil {0}).
+Disk görüntüsünde Colleo.app yok, bu yüzden hiçbir şey yüklenmedi.
+Disk görüntüsündeki Colleo.app bir uygulama değil, bir bağlantı veya dosya, bu yüzden hiçbir şey yüklenmedi.
+Yeni sürüm Colleo'nun yanına kopyalanamadı: {0}
+İndirilen uygulama Colleo değil ({0}), bu yüzden yüklenmedi.
+İndirilen uygulama {1} değil {0} sürümü, bu yüzden yüklenmedi.
+Güncelleme daha eski bir sürüme dönecekti, bu yüzden yüklenmedi.
+Colleo değiştirilemedi ({0}). Hiçbir şey değiştirilmedi.
+Önceki sürüm artık bu Mac'te değil.
+Geri dönülemedi ({0}). Hiçbir şey değiştirilmedi.
+{0} için bir anahtar gerekiyor. Ayarlar > Modeller bölümüne yapıştırın.
+Ayarlar > Beyin bölümünde geçerli bir ws:// veya wss:// adresi girin.
+İlk bakış için Colleo'nun bu Mac'te kendi beynini başlatması gerekir (Ayarlar > Beyin).
+Fare kontrolünü devralma, fareye dokunulduğunda Colleo'yu duraklatabilmek için Giriş İzleme gerektirir. Sistem Ayarları > Gizlilik ve Güvenlik bölümünden açın, ardından tekrar deneyin.
+#1241
+Dil
+Colleo'yu Yeniden Başlat
+Bu Mac ile aynı
+Şimdi değil mi? Devam edin ve bunları daha sonra Ayarlar > Gizlilik bölümünden açın. macOS çıkıp yeniden açmanızı isterse, kurulum buraya geri döner.
+Gizlilik ve Güvenlik > {0} bölümünü açar. Oradan Colleo'yu açın.
+Gizlilik ve Güvenlik > Mikrofon bölümünden Colleo'yu açın.
+Otomatik mod açık: sormadan çalışır. Gönderme, silme ve ödemeleri önce onaylamak için Ayarlar > Güvenlik bölümünden İzin'i seçin.
+Herhangi bir uygulamada konuşmak için {0} tuşunu basılı tutun. Bunu Ayarlar > Kestirmeler bölümünden değiştirin.
+Aygıt içi konuşma için bu beyinde Python 3.12 veya 3.13 gerekir. Yine de bulutu kullanabilir veya daha sonra Ayarlar > Ses bölümünden ayarlayabilirsiniz.
+Apple Speech kullanıma hazır. Başka bir model seçmediğiniz sürece hiçbir şey indirilmez. Bir model olmadan devam edip daha sonra Ayarlar > Ses bölümünden seçebilirsiniz.
+Colleo'nun parola alanlarını gizlemek için Erişilebilirlik erişimine ihtiyacı var; bu yüzden Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik bölümünden izin verilene kadar ekran gönderilmez.
+Sistem Ayarları > Genel > Oturum Açma Öğeleri bölümünden Colleo'yu onaylayın.
+Konuşma ayarınız çalışana kadar Apple'ın aygıt içi konuşma özelliği kullanılıyor (Ayarlar > Ses).
+Bu uygulamanın başlatmadığı bir Colleo beyni {0} kullanıyor, bu yüzden Colleo ona bağlanmadı. O beyinden çıkın veya kendi başlattığınız bir beyni kullanmak için Ayarlar > Beyin bölümünden Beyni otomatik başlat seçeneğini kapatın.
+{0} kapısı ve sonraki {1} kapı başka programlar (Colleo beyni değil) tarafından kullanılıyor, bu yüzden Colleo'nun beyni başlatılamadı. Bunlardan birinden çıkın (hangisi olduğunu görmek için: lsof -nP -iTCP:{2} -sTCP:LISTEN) veya Ayarlar > Beyin bölümünden başka bir kapı ayarlayın.
+Colleo'nun başlattığı beyin çalışmıyor, bu yüzden Colleo bağlanmadı. Yeniden deneyin veya kendi başlattığınız bir beyni kullanmak için Ayarlar > Beyin bölümünden Beyni otomatik başlat seçeneğini kapatın.
+Ayarlar > Kestirmeler > Komut kutusunu aç bölümünden başka bir tane seçin.
+Anahtarı Ayarlar > Modeller bölümüne yeniden girin.
+Canlı'yı kullanmak için Ayarlar > Ses bölümünde Konuşma tanıma için Bulut'u seçin ve Ses bu Mac'te kalır seçeneğini kapatın.
+Canlı'yı kullanmak için Ayarlar > Ses > Konuşma tanıma bölümünde {0} yerine Bulut'u seçin.
+#1261
+Canlı'yı kullanmak için Ayarlar > Ses bölümünde Ses bu Mac'te kalır seçeneğini kapatın.
+Canlı'yı kullanmak için beyni bir bulut --stt ile başlatın veya ~/.config/colleo/config.toml içinde stt ayarlayın. Ayarlar > Ses bölümünü az önce değiştirdiyseniz, birazdan tekrar deneyin.
+Sistem Ayarları > Gizlilik ve Güvenlik
+Colleo ekranı göremiyor: Colleo için Ekran Kaydı kapalı. {0} > Ekran ve Sistem Sesi Kaydı'nı açın, Colleo'yu (terminalinizi değil) açın, ardından Colleo'dan çıkıp yeniden açın. Zaten açıksa Colleo'yu - ile kaldırın ve + ile bu kopyayı ekleyin.
+Colleo diğer uygulamaları okuyamıyor veya kullanamıyor: Colleo için {0} kapalı, bu yüzden ekran gönderilmiyor ve hiçbir şeye tıklanmıyor veya yazılmıyor. {1} > {2} bölümünü açın, Colleo'yu (terminalinizi değil) açın. Zaten açıksa kapatıp tekrar açın veya Colleo'yu - ile kaldırın ve + ile bu kopyayı ekleyin.
+Colleo sizi duyamıyor: Colleo için mikrofon kapalı. {0} > Mikrofon'u açın ve Colleo'yu açın veya bunun yerine isteğinizi yazın.
+Doğru ve hızlı, 25 Avrupa dili.
+En hızlısı, ancak daha fazla kelime kaçırır. İngilizce, Fransızca, Almanca veya İspanyolca. Varsayılan olarak Mac'inizin dilini kullanır.
+En küçüğü, 99 dil. Intel Mac'te cümle başına yaklaşık 2 sn; tek kelimelerde zayıftır.
+Doğru, 99 dil. Güncel bir Mac olmadan yavaştır: Intel'de cümle başına yaklaşık 10 sn. 4 GB'a kadar bellek kullanır.
+Apple Speech
+Yerleşik
+macOS'un bir parçası, her Mac'te hafif çalışır. Sizin diliniz ve İngilizce, anahtar gerekmez.
+Konuşma modeli yüklenemedi.
+Konuşma modeli kaldırılamadı.
+Konuşma kestirmeniz artık {0}. macOS bu Mac'te klavye giriş kaynağını değiştirmek için {1} kullanır. Ayarlar > Kestirmeler bölümünden değiştirin.
+Sakin
+Canlı
+Gösterişli
+Veya geri dönüp Demo modelini seçin.
+#1281
+{0} ms içinde
+Buradan veya daha sonra Ayarlar > Gizlilik bölümünden açın.
+macOS size bir kez sorar
+Ayda $4. Google ile giriş yapın, bir kod tarayın, bitti. Her şey bu Mac'te mühürlenir, böylece sunucu okuyamaz.
+1. Bunu telefonunuzla veya iPad'inizle tarayın
+2. Sorarsa bu kodu girin
+2. Bu kodu girin
+macOS izinleri
+okuyor…
+okuyorlar…
+O zamana kadar Ayarlar'dan ChatGPT planınızı veya kendi anahtarınızı seçin.
+macOS, Colleo'yu geçici bir kopyadan çalıştırıyor. Colleo'yu Uygulamalar'a taşıyın, oradan açın, ardından tekrar denetleyin.
+Yazmak için {0} tuşuna basın,
+{0} anahtarınız Colleo'da kayıtlı, ancak bu beyin uygulamanın dışında başlatıldı ve kendi ortamını ({1}) kullanıyor.
+Canlı, sesinizi modeline aktarır.
+Codex CLI'da ChatGPT oturumunuz açık, bu yüzden Colleo o planı API anahtarı olmadan kullanabilir.
+Colleo planınıza dahildir.
+{0} anahtarınız zaten kayıtlı.
+Ayarlar > Modeller bölümünden başka bir model seçin.
+Ayarlar > Modeller bölümüne yapıştırın veya başka bir model seçin.
+#1301
+Bir güvenlik denetiminden geçemedi, bu yüzden asla varsayılan olmaz.
+Return da bunu yapar.
+Devam eden projeler: {0}
+Sizi bekliyor: {0}
+İncelemeye hazır: {0}
+{0}, {1} içinde yanıtınızı bekliyor
+{0} okuyor…
+{0} okuyorlar…
+Yanıtınızı bekliyor
+Bildirimleri alır
+Mac'iniz
+Bağlantı yok. Birazdan tekrar deneyin.
+Mac'iniz yanıt vermedi.
+Mac'iniz çevrimdışı. Geri döndüğünde bunu alacak.
+Dosya gönderilemedi.
+Bağlantı kesildi.
+Mac sonlandırdı.
+Mac'iniz bekleniyor
+Mac'inizde Colleo'yu açın. Ne yaptığı burada görünür.
+{0} yeni
+#1321
+Kanallar
+Mac'iniz çevrimdışı. Önceki durumu görüyorsunuz.
+Bağlantı yok. Yeniden deneniyor…
+Ekibinizin size ne zaman ihtiyacı olduğunu bilin
+Colleo kapalıyken de sorular ve sonuçlar size ulaşır.
+Bildirimleri aç
+Görseller, bağlantılar ve notlar
+Arama çubuğundaki gibi her şeyi sorun
+Yanıtınız
+Mac'iniz çevrimdışı
+Ekranı gör
+Mac'iniz ne yapsın?
+Arama çubuğuna yazar gibi yazın.
+Mac'inize sorun
+Çiz
+Mac'iniz bir plan yapar. Kimse başlamadan önce size sorulur.
+Sizin ve çalışma arkadaşlarınızın görselleri, bağlantıları ve notları.
+Bir not yazın veya bağlantı yapıştırın
+{0} adlı kişiyi izle
+{0} adlı kişiye söyle
+#1341
+Merhaba de
+Çalışma arkadaşlarınız çalışırken buraya yazar.
+Mesaj, birini etiketlemek için @
+PDF'yi aç
+{0} öğesini panodan kaldır
+Bu panodan kaldırılsın mı?
+Kaldır
+Plan
+Yapma
+Henüz plan yok
+Ne yapılması gerektiğini aşağıya yazın.
+{0} dosya değişti. Siz birleştirene kadar klasörünüz değişmez.
+Tamamlanan iş klasörünüzle birleştirilsin mi?
+Birleştir
+Çözüldü olarak işaretle
+Proje durdurulsun mu? Tamamlanan adımlar kalır.
+Konuşmak için basılı tutun
+Çizim, fotoğraf veya not
+Gönderiliyor…
+Panoda görseller, videolar ve PDF dosyaları görünür.
+#1361
+Telefondan fotoğraf
+Hem panoda hem sohbette.
+Ekibe göster
+Hızlı çizim
+Parmağınızla veya Pencil ile
+Hızlı not
+Panoda bir yapışkan not
+Pano için bir not
+Yaz
+Panoya as
+Fotoğraf veya dosya
+Görsel, video veya PDF
+Sizin için hazır
+{0} değiştir
+Mac'iniz çevrimdışı. Geri geldiğinde yeniden deneyin.
+Web sitesi, tez, gezi…
+Üzerinde kim çalışacak
+En az bir çalışma arkadaşı seçin.
+{0} kaldırılsın mı? Kendi klasörünüz olduğu gibi kalır.
+Projeyi kaldır
+#1381
+İlk görev
+Ne yapsınlar? Bunu daha sonra da söyleyebilirsiniz.
+Dosyaların gideceği yer
+Yeni bir klasör
+{0} ile aynı
+Oluştur
+Projeye bir ad verin.
+Mia gibi tek bir sözcük
+Tasarım, araştırma, test…
+Tüm ekranı kullan
+Önce size sorar
+Sormadan
+Yeni çalışma arkadaşı
+Çalışma arkadaşınıza bir ad verin.
+{0} ekibinizden çıkarılsın mı?
+Çalışma arkadaşını çıkar
+Mac'inizde Colleo açıldığında Mac ayarlarınız burada görünür.
+Bu aygıt
+Bildirimler
+Önemli olan her şey
+#1401
+Yalnızca gerektiğinde
+Animasyonlar
+Hareketi Azalt açık olduğundan yalnızca solma efektleri gösterilir
+Colleo'nun gerçek farenizi kullanmasına izin verme, sorularını kapatma, tuşlar ve macOS izinleri yalnızca Mac'inizdedir.
+Küçük ve hızlı
+Hafif bir sekme
+Zıplama, esneme ve daha fazla sekme
+Sorular, sonuçlar ve ilerleme
+Yalnızca bana ihtiyaç duyulduğunda
+Sorular ve izinler
+Colleo'yu açtığınızda görürsünüz
+iPhone ve iPad'de Colleo'yu Ana Ekran'a ekleyin ve oradan açın. O zaman bildirimler çalışır.
+Bu, Mac'inizde “{0}”. Orada Ayarlar > Telefon ve iPad bölümünden kaldırabilirsiniz.
+Telefonunuzun ayarlarında Colleo için bildirimler engellenmiş.
+Önemli olan her şeyden haberiniz olur.
+Size ihtiyaç duyulduğunda Colleo'dan haber alırsınız.
+Bildirimler açılamadı. {0}
+Yanıt yazın
+Mac'inizin ekranı
+{0} penceresi
+#1421
+Görüntü alınıyor…
+Duraklatıldı, bağlantı yavaş. İzlemek için dokunun.
+İzle
+Üzerine çiz
+Henüz görüntü yok.
+Sol
+Sağ
+Yukarı
+Aşağı
+Mac'inizin ekranı kontrolünüz altında
+Caps Lock
+İmleç
+Dokunma
+İzleme Dörtgeni
+Klavye
+Telefon tuşları
+Bilgisayar tuşları
+Yazma
+Alan
+Klavyeyi kapat
+#1441
+Mac'inizde yazın
+Yazdıklarınız doğrudan Mac'inize gider
+Önce yazın, sonra Mac'inize gönderin
+Ekibin görebilmesi için önce bir proje oluşturun.
+Bu görselin üzerine çizilemez.
+Çizim alanı
+Siyah
+Kırmızı
+Mavi
+Yeşil
+Bir şey söyleyin, birini etiketlemek için @
+Bununla ilgili birkaç sözcük
+{0} üzerine notlar
+Taslak
+Görselin üzerine çizin
+Dinleniyor… göndermek için bırakın
+Telefonunuzun ayarlarından Colleo için mikrofona izin verin.
+Konuşurken düğmeyi basılı tutun.
+Gönderildi
+Bu kayıt okunamadı. Yeniden deneyin.
+#1461
+Colleo'yu Ana Ekran'ınıza ekleyin
+Ana Ekran'a Ekle
+Size yalnızca oradan bildirim gönderebilir.
+Bunun yerine tarayıcıda kullan
+Android telefon
+Mac'inizdeki kod
+Bağlantı yok. Yeniden deneyin.
+Mac'inize bağlanın
+Mac'inizde Colleo'yu, ardından Ayarlar > Telefon ve iPad'i açın. Orada gördüğünüz kodu girin.
+Dosya boş.
+Dosya {0} MB sınırından büyük.
+Bu dosya artık yok.
+Bu adres canlı bağlantılar içindir.
+Cloudflare Access henüz bu adresi korumuyor veya giriş yapmadınız. O zamana kadar Colleo kapalı kalır.
+Böyle bir dosya yok.
+Burada hiçbir şey yok.
+Bu uygulamadan değil.
+Bu telefon eşleştirilmemiş.
+Olmadı. Yeniden deneyin.
+Bu kod artık geçerli değil. Mac'inizden yeni bir kod alın.
+#1481
+Çok fazla deneme. Mac'inizden yeni bir kod alın.
+Kod bu değil. Mac'inizden kontrol edin.
+Telefon
+Mac'in yapabileceği bir şey değil.
+Mac'iniz için zaten çok fazla şey bekliyor.
+Bu sunucu Mac'inize bağlı değil. Kullanmayın ve Mac'inizde Colleo'yu güncelleyin.
+Bir mesaj açılamadı.
+Bu ayki canlı ekran süresi doldu. Gelecek ay yeniden başlar.
+Böyle bir parça yok.
+Bu ayki sınıra ulaşıldı.
+Bu hesabın sunucu planı sona erdi.
+Önce giriş yapın.
+Bu hesabın sunucu planı yok.
+Şu anda Mac'inizde kod yok. Oradan yeni bir kod alın.
+Çok fazla deneme. Bir dakika bekleyin.
+Planınız sona erdi. Devam etmek için yenileyin.
+Bu böyle çalışmaz.
+Bu Mac'te giriş yapılmamış.
+Colleo verileriniz yakında silinecek
+Bu hesapta {0} aygıt var. Önce Mac'inizden birini kaldırın.
+#1501
+Başka bir aygıt bağlanıyor. Birazdan yeniden deneyin.
+Mac'iniz yanıt vermedi. Açık ve çevrimiçi olduğundan emin olun.
+Dosyalar için ayrılan 5 GB doldu. Bir panodan bir şeyler kaldırın.
+Hesabınızda yeni bir Mac var
+Bu ayki sınıra ulaşıldı. Gelecek ay yeniden başlar.
+Yeni adres henüz yanıt vermiyor. Bir dakika bekleyip Yeniden dene'ye basın.
+Cloudflare yanıtı: {0}
+Bu belirteç hiçbir hesaba erişmiyor. Account Resources altında hesabınızı seçin, ardından yeni belirteci yapıştırın.
+Hangi Cloudflare hesabında olmalı?
+Telefonunuzda hangi e-posta adresiyle giriş yapmak istiyorsunuz?
+Cloudflare bu belirteci kabul etmiyor. Yeni bir tane oluşturup tamamını yapıştırın.
+Belirteç “{0}” kullanamıyor olabilir. Cloudflare belirteç sayfasında Düzenle ile “{1}” ekleyin, ardından yeni belirteci yapıştırın.
+Bu belirteç, telefon sunucusundan farklı bir Cloudflare hesabı için. Kurulum yaptığınız hesabı kullanın.
+Cloudflare'e ulaşılamadı ({0}). İnternet bağlantınızı kontrol edip yeniden deneyin.
+Cloudflare'de Zero Trust'ı bir kez açın ve ücretsiz planı seçin. Ardından Yeniden dene'ye basın.
+Cloudflare'de R2 depolamayı bir kez açın. Ücretsiz kotası vardır ancak Cloudflare bir ödeme yöntemi ister. Ardından Yeniden dene'ye basın.
+Giriş adresi korumadı, bu yüzden yeniden kapatıldı. Yeniden dene'ye basın.
+telefonların ve verilerinin kaldırılabilmesi için önce internete bağlanın
+Zaten bu Mac'tesiniz.
+Ekranı görme kapalı. Mac'inizde Ayarlar > Telefon ve iPad bölümünden açın.
+#1521
+Mac'inizi kontrol etme kapalı. Mac'inizde Ayarlar > Telefon ve iPad bölümünden açın.
+Şu anda Mac'inizi başka bir aygıt kontrol ediyor.
+Mac'iniz buna izin vermedi.
+Bu dosya telefonunuzdan değil.
+Bu proje artık yok.
+Önce bir proje seçin.
+Bu yalnızca Mac'inizde değiştirilebilir.
+Bu, seçeneklerden biri değil.
+Mac'iniz çalışıyor. Bittiğinde değiştirin veya önce durdurun.
+Hiçbir şey duyulmadı. Konuşurken düğmeyi basılı tutun.
+Buna zaten yanıt verildi.
+Yanıtlardan birini seçin.
+{0} şu anda bir uygulama kullanmıyor.
+Şu anda canlı görüntü yok.
+Dosya ulaşmadı. Yeniden gönderin.
+Mac'iniz soruyor
+Farenizi ve klavyenizi kullanmak istiyor. Mac'inizde yanıtlayın. {0}
+Mac'iniz tamamladı
+Bu, Mac'inizde çalışmadı.
+Mac'iniz bunu metne dönüştüremedi. Yazın veya Colleo ayarlarından konuşmayı ayarlayın.
+#1541
+Önce bir yanıt yazın.
+Çizim ulaşmadı. Tekrar gönderin.
+Dosya çok büyük.
+Dosya tam olarak ulaşmadı. Tekrar gönderin.
+{0} soruyor
+O iş arkadaşı artık yok.
+Bir iş arkadaşının sormadan tüm ekranı kullanmasına yalnızca Mac'inizde izin verebilirsiniz.
+Plan değişti. Tekrar göz atın.
+Mac'inizin ne yapması gerektiğini söyleyin.
+{0} bu Mac'te yüklü değil
+uygulama ekranı göndermeyi durdurdu: {0}
+ses bu Mac'te kaldığı sürece canlı mod kapalıdır
+{0}: Canlı mod sesinizi modeline aktarır
+Konuşma duyulmadı
+Hiçbir şey yapılmadı: uygulama ekranı göndermeyi durdurdu ({0}).
+Henüz ekran görüntüsü yok: Colleo'nun işlem yapabilmesi için Ekran Kaydı izni gerekiyor.
+Hâlâ yazıya dönüştürülüyor, tekrar deneyin
+Ses yok: konuşma tuşlarını basılı tutun
+“{0}” çalışmadı: {1}
+bu proje için en az bir iş arkadaşı seçin
+#1561
+önce projeyi durdurun veya çalışmasını birleştirin
+uygulama bağlı değil
+henüz üzerinde konuşulacak bir proje yok
+toplantı için devam eden bir proje gerekir
+o proje artık yok
+ekibinizin ne yapması gerektiğini söyleyin
+bu iş arkadaşının {0} içinde hâlâ işi var
+Apple konuşma özelliği için Colleo uygulaması gerekir.
+Apple konuşma özelliği yanıt vermedi
+Son adım hâlâ tamamlanıyor. Tekrar söyleyin.
+Bu duyulamadı: {0}
+plan düzenlemesi için adımlar gerekir
+neyin değişeceğini söyleyin
+adım zaman aşımına uğradı
+Model bir plan yazamadı. Tekrar deneyin veya başka bir model seçin.
+pano resimleri (png, jpg, gif, webp, heic), videoları (mp4, mov) ve PDF dosyalarını gösterir
+{0} klasörü yok
+{0} henüz bir git projesi değil, bu yüzden iş arkadaşları bir kopyası üzerinde çalışamaz
+git birleştiremedi: {0}
+birleştirilen çalışma bu kopyayla çakışıyor
+#1581
+aynı satırlar her iki tarafta da değiştirilmiş:
+{0} yanıt vermeyi durdurdu
+{0}, Colleo'nun okuyabileceğinden fazlasını gönderdi
+ekip hâlâ bu proje üzerinde çalışıyor
+“{0}” için kimse atanmadı
+bir proje için en az bir iş arkadaşı gerekir
+{0} bu projede hâlâ çalışıyor
+birleştirilecek tamamlanmış bir şey yok
+kullanıcı çalışmayı duraklattı
+bir ekipte en fazla {0} iş arkadaşı olabilir
+ad, Mia gibi tek bir sözcük olmalıdır
+{0} adında bir iş arkadaşı zaten var
+Colleo, Mac'inizde açık değil.
+Safari'de Paylaş'a dokunun.
+“Ana Ekrana Ekle”yi seçin.
+Oradan Colleo'yu açın ve Mac'inizdeki kodu girin.
+Bu aygıtla aynı
+Hesaplar henüz açılmadı. Uygulamanın kendisi ücretsizdir ve hesap gerektirmez.
+Bu oturum açma işlemi başka bir yerde başlatıldı veya çok uzun sürdü.
+Google oturum açmayı onaylamadı.
+#1601
+Google'ın yanıtı bu oturum açma işlemi için değildi.
+Bu Google hesabının onaylı bir e-posta adresi yok.
+Hesabınızı koruyun
+Uygulamadaki 6 hane
+Bu hesap bilgisayarınıza bağlandığı için Colleo ikinci bir adım gerektirir. Bunu Google Authenticator veya başka bir kimlik doğrulama uygulamasıyla tarayın.
+Tarayamıyorum
+Bu anahtarı uygulamaya girin:
+Kodunuzu girin
+Kod
+Kimlik doğrulama uygulamanızı açın ve Colleo için 6 haneyi girin. Uygulamayı kaybettiyseniz kurtarma kodlarınızdan birini kullanın.
+Çok fazla yanlış kod. 15 dakika bekleyip tekrar deneyin.
+Kod bu değil. Telefonunuzun saatinin doğru olduğundan emin olun ve en yeni kodu kullanın.
+Bu kodları saklayın
+Kimlik doğrulama uygulamanızı kaybederseniz her biri tek seferlik giriş sağlar. Bunları bir yere yazın veya bir parola yöneticisine kaydedin. Bir daha görmeyeceksiniz.
+Kaydettim
+Sunucumuz
+Telefonunuz ve iPad'iniz bağlı ve korumalı. Ayda 200 saat canlı ekran, dosyalar için 5 GB.
+Sunucuyu seç
+Yapay zeka dahil
+Colleo'ya yerleşik GLM 5.3 Flash. Modelin resmi fiyatından hesaplanan en az 7,50 $, en fazla 15 $ değerinde yapay zeka kullanımı.
+#1621
+Yapay zekayı seç
+İkisi de
+Sunucu ve yapay zeka tek ödemede.
+İkisini de seç
+Bu aygıtta oturumu kapat
+DELETE yazın
+Hesabımı sil
+Ayrıl
+Bu işlem planınızı hemen sonlandırır, hesabı ve sunucumuzda saklanan her şeyi siler. Mac'inize ve projelerinize dokunulmaz.
+Ödemeniz yolda
+Bir plan seçin
+Polar henüz onaylamadı. Bu genellikle birkaç saniye sürer.
+Ödeme yakında açılacak.
+Hesabınız kaydedildi.
+{0} olarak oturum açıldı. Bir plan ödendiğinde hesabınız hazır olur. İstediğiniz zaman iptal edebilirsiniz.
+Merhaba {0}
+Sunucu, {0} tarihine kadar ödendi
+Sunucu planı sona erdi. Verilerinizi {0} tarihine kadar okuyabilirsiniz.
+Değiştirin, iptal edin veya makbuzları görün
+{0} olarak oturum açıldı.
+#1641
+Planınız
+Bağlan
+Mac'inizde Colleo'yu, ardından Ayarlar, Telefon ve iPad'i açın ve Colleo'nun sunucusunu kullan'ı seçin.
+Telefonunuzda Mac'inizin gösterdiği kodu tarayın veya şunu açın
+Mac'inizde başlayın
+Colleo'da Ayarlar, Telefon ve iPad'i açın ve Colleo'nun sunucusunu kullan'ı seçin.
+Bu Mac bağlansın mı?
+Evet, bağla
+Mac'iniz bir numara gösteriyor. Bu mu?
+Yalnızca kendi Mac'inizdeki Colleo'da düğmeye az önce bastıysanız devam edin. Şu anda bu hesaba bağlı olan bir Mac'in bağlantısı kesilecektir.
+Mac'iniz bağlandı
+Mac'inizdeki Colleo'ya geri dönün. Telefonunuz için gereken kodu orada gösterir.
+Bu siteden değil
+Geri dönün ve tekrar deneyin.
+Colleo'ya giriş yapın
+Yalnızca sunucumuz veya dahil edilen yapay zeka için bir hesaba ihtiyacınız var. Yeni misiniz? Aynı düğme hesabınızı oluşturur.
+Google ile devam et
+Hiçbir şey silinmedi
+Hesabı silmek için büyük harflerle DELETE yazın.
+Hesabınız silindi
+#1661
+Plan sona erdi ve saklanan veriler silindi. Mac'inizdeki uygulama çalışmaya devam eder.
+Ödeme sistemine ulaşılamıyor
+Hiçbir şey değişmedi. Birkaç dakika sonra tekrar deneyin.
+Burada hiçbir şey yok
+Hesabınıza gidin
+Gizlilik
+Koşullar
+Kimlik doğrulama uygulamanız için kod
+%{0} tamamlandı
+Genişletildi
+Daraltıldı

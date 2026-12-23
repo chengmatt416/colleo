@@ -1,6 +1,6 @@
 // Notifications, sealed files, and the app's shell while there is no connection.
 importScripts("/link.js");
-const SHELL = ["/app", "/app.css", "/app.js", "/link.js"];
+const SHELL = ["/app", "/app.css", "/app.js", "/link.js", "/words.txt"];
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 

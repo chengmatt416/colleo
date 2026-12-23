@@ -1,0 +1,1755 @@
+#1
+Hindi naka-install ang Antigravity CLI (agy). I-install ito mula sa antigravity.google/docs/install, pagkatapos ay mag-sign in dito.
+Kinansela ang pag-sign in.
+Gamitin ang AGY bilang pangunahing modelo
+SOBRANG MAPANGANIB
+Gamitin ang aking Antigravity plan
+Auto Router
+Custom ({0})
+Suriin muli
+Antigravity Gemini Quota
+I-refresh
+Lingguhang window
+{0}: {1} porsyento ang natitira
+Tapusin ang pag-sign in sa page na binuksan ng Antigravity sa iyong browser.
+Kanselahin
+Walang nagbukas na page? Buksan ang page ng pag-sign in
+Subukan muli
+Mag-sign in gamit ang Antigravity
+Pinapatakbo ang agy login para sa iyo, pagkatapos ay inililipat ang Colleo sa iyong Antigravity plan. Pinapanatili ng Antigravity ang sarili nitong pag-sign in; hindi ito nakikita ng Colleo.
+Hindi sumagot ang brain. Subukan muli pagkalipas ng ilang sandali.
+Lokal
+#21
+hindi maabot ({0})
+{0} sa {1}
+Nakopya ang ulat
+Hindi makopya
+Huminto: nagbago ang mode.
+Hi, ako si Colleo. Pindutin nang matagal ang mga talk key at sabihin sa akin ang gagawin.
+Maghanap ng mga Update…
+Walang audio ng mikropono
+Sinisimulan ang brain
+Walang brain na makakausap: Naka-off ang Live
+Demo
+{0} · {1} fps
+Hanapin ang pinakahalatang button sa screen at sabihin kung ano ang ginagawa nito. Dry run: huwag baguhin ang anuman.
+mag-scroll pababa
+Huminto ang unang pagtingin bago ito matapos.
+Huminto ang dry run bago ito matapos.
+Huminto
+Huminto bago ito matapos.
+Huminto ang mikropono: Naka-off ang Live
+Huminto ang mikropono: walang tunog
+#41
+Hindi magamit ang mikropono
+Sinisimulan
+Susunod: {0}
+Nakuha ko: {0}
+Gumagana ang takeover sa Background mode
+Ginagamit na ng Drive mode ang iyong mouse.
+Lumipat muna sa Background mode: hindi kailanman kumikilos ang mode na ito.
+Payagan muna ang Pagsubaybay sa Input
+Nakopya
+Hindi nakakonekta sa brain.
+Inilalagay
+Walang ilalagay
+Hindi tumakbo ang paglalagay
+Dry run: nakaplano, walang nai-type
+Nailagay
+Huminto ang gawain bago ito matapos.
+Nabigo: {0}
+Nai-type ang "{0}"
+Nag-click
+Nag-double-click
+#61
+Pinindot ang {0}
+Nag-scroll
+Nag-drag
+Gumuhit ng linya
+Naglaro nang mag-isa nang hanggang {0} s
+Gumalaw
+Naghintay ng {0} ms
+Sinabi ang "{0}"
+Tapos na
+Tumingin nang mas malapitan
+Pinindot
+Naka-focus
+Binuksan ang {0}
+Itinuro
+Itinuro ang "{0}"
+Nilinis ang mga guhit
+Hindi naka-install ang Codex CLI. I-install ito (github.com/openai/codex), pagkatapos ay mag-sign in dito.
+Gamitin ang aking ChatGPT plan
+Tapusin ang pag-sign in sa page na binuksan ng Codex sa iyong browser.
+Mag-sign in gamit ang ChatGPT
+#81
+Pinapatakbo ang codex login para sa iyo, pagkatapos ay inililipat ang Colleo sa iyong ChatGPT plan. Binubuksan ng Codex ang page ng pag-sign in nito at pinapanatili ang sarili nitong pag-sign in; hindi ito nakikita ng Colleo.
+Ilipat ang {0} pataas
+Ilipat ang {0} pababa
+Alisin ang {0}
+Mag-sign in sa AGY o Claude Code, o mag-save ng API key, para hayaang pumalit ang isa pa.
+Gumagana ang una. Papalit ang susunod kapag naubos ang isang plan.
+Magdagdag ng isa pang plan o key na papalit kapag naubos ito.
+Magdagdag
+Bago gumamit ng may bayad na key
+Tanungin ako
+Gamitin lang
+MAPANGANIB
+Mapanganib na koneksyon
+Matatag na koneksyon
+Naka-on
+I-on muna ang Payagan ang Drive mode sa Mga Setting
+Dry-run
+Background
+Drive
+Gabay
+#101
+Ipinapakita kung ano ang gagawin nito. Walang kini-click.
+Kumikilos sa iyong mga app habang patuloy kang nagtatrabaho. Nananatili sa puwesto ang iyong pointer.
+Ginagamit ang iyong totoong mouse at keyboard. Igalaw para pumalit.
+Nagpapaliwanag, nagtuturo at gumuguhit. Ikaw ang nagki-click; hindi ito kailanman kumikilos.
+Kinokontrol ng {0} ang Mac na ito
+Ihinto
+Ngayong Araw
+Kahapon
+Mas Maaga
+Maghanap ng mga gawain
+Wala pang gawain
+Walang gawaing tumutugma sa iyong paghahanap
+I-replay sa Dry-run
+Kopyahin ang log
+{0} {1} · {2} · {3} pagkilos · {4}
+Tingnan
+Ipadala
+Mag-isip
+Kumilos
+App
+#121
+Suriin
+Naghintay para sa iyo
+{0} {1} ms
+Pagkilos {0}, {1}, {2} segundo: mag-isip {3} millisecond, kumilos {4}
+Ollama, sa Mac na ito
+Nananatili ang data sa Mac na ito
+Pumupunta ang data sa {0}
+Tumatakbo ang Demo sa Mac na ito at hindi kailanman kumikilos. Nagpapakita ito ng plan at kung saan ito kikilos. Pumili ng totoong modelo para makapagtrabaho.
+Isang dry run na walang modelo, walang key at walang pahintulot: ginagawang scroll ng Colleo ang mga salita at ipinapakita ito. Walang gumagalaw, walang nakukuha at walang umaalis sa Mac na ito.
+Sinisimulan ang Colleo sa Mac na ito
+Tapos na{0}: ang “{1}” ay naging scroll, nang walang modelo. Dry run, walang gumalaw.
+Tingnan muna kung paano ito gumagana: subukan ang “{0}”
+Subukan muli ang “{0}”
+Tingnan muna kung paano ito gumagana: subukan ang {0}
+Walang key · dry run
+Modelong Demo
+Tumitingin lang? Gamitin ang modelong Demo
+Isang naka-script na modelo na walang key at walang network, para sa unang pagtingin
+Naka-sign in sa Mac na ito
+Tinatanong muli ang Codex kung naka-sign in ka
+#141
+Naghahanap ng mga agent na naka-sign in sa Mac na ito
+Wala pang ChatGPT plan na naka-sign in sa Mac na ito.
+Nasa Mac na ito ang Codex pero hindi naka-sign in gamit ang ChatGPT. Mag-sign in para magamit ang iyong ChatGPT plan, nang walang API key.
+May ChatGPT plan? Magagamit ito ng Colleo sa pamamagitan ng Codex, sariling tool ng OpenAI, nang walang API key.
+Tinatanong lang ng Colleo ang bawat tool kung naka-sign in ito. Hindi nito kailanman binubuksan ang kanilang mga file ng pag-sign in.
+Lingguhang {0}% ang natitira
+Kasama ang AGY Live Voice
+Napili
+{0}: napili
+I-configure nang mano-mano
+Isang API key, nakatago sa Keychain, o isang modelong tumatakbo sa Mac na ito
+Buksan
+ChatGPT plan: {0}
+Serbisyo
+Pumili ng serbisyo
+Ang kumpanya o router na may-ari ng API key na ginagamit mo
+Kumuha ng key
+Binubuksan ang {0} sa iyong browser
+Na-save ang key, hindi na-verify
+Na-save ang key sa Keychain
+#161
+Palitan
+Palitan ang key
+I-paste ang bagong {0} key
+I-paste ang iyong {0} key
+{0} API key
+Sinusuri sa {0}, pagkatapos ay sina-save sa login Keychain, hindi kailanman sa isang file. Ginagawa ito ng Return.
+Sinusuri
+Suriin at i-save
+Suriin at i-save ang key
+Tinatanong ang {0} kung gumagana ang key (isang libreng kahilingan, walang screenshot), pagkatapos ay sina-save ito sa login Keychain
+I-save nang hindi sinusuri
+Sina-save ang key sa login Keychain nang hindi tinatanong ang {0}
+Hindi ma-save sa Keychain. Subukan muli.
+Nakatago bilang {0} sa iyong login Keychain.
+Modelo
+Pangalan ng modelo
+Ang model id para sa {0}
+{0} lang
+Buong screen
+Sa Mac na ito lang
+#181
+Pakinggan
+Mga resulta para sa Jev: Jev Lindqvist
+Wala pang paghahanap
+Pagsasanay: Direktoryo
+Maghanap ng mga tao
+Maghanap
+“Hanapin sa direktoryo si Jev”
+Nakapahingang orb · i-tap o mag-type
+text ng button
+Hindi napili
+Piliin ang {0} para sa {1}
+Naka-off
+Naiintindihan ko
+Magpatuloy
+Sumasang-ayon sa kung ano ang ipinapadala at kanino, pagkatapos ay magpapatuloy. Walang ipinapadala bago ito.
+Tinatapos ang setup. Mababago mo ang lahat ng ito sa Mga Setting.
+Pumupunta sa Boses
+Pumupunta sa {0}
+Pumupunta sa susunod na hakbang
+Tapos na ang lahat ng apat na hakbang. Pagsasanay, opsyonal.
+#201
+Hakbang {0} ng {1}: {2}
+Bumalik
+Pumupunta sa nakaraang hakbang. Bumabalik din ang Esc.
+Laktawan
+Pinapanatili ang mga default at pumupunta sa {0}
+Pinapanatili ang mga default at tinatapos ang setup
+{0} sa 3 ang pinayagan
+Sumang-ayon muna sa kung ano ang ipinapadala
+Piliin ang iyong agent
+Pinaplano nito ang bawat hakbang. Gumamit ng account na nasa Mac na ito, o mag-set up ng isa.
+Ano ang ipinapadala, at kanino
+Walang umaalis sa iyong Mac hangga't hindi ka sumasang-ayon.
+Pinayagan lahat
+Nakikita, naririnig at nakakakilos na ang Colleo. Wala nang ibang gagawin dito.
+Hayaang makita, marinig at kumilos ang Colleo
+Naitatago ang mga pinayagan. Binubuksan ng bawat button ang tamang page sa Mga Setting ng System.
+Kausapin ito
+Pumili ng speech model para mapanatili ang iyong boses sa Mac na ito. Lumalabas ang mga sagot na nakasulat sa screen.
+Kilalanin ang iyong team
+Mga katrabaho ang gumagawa ng totoong trabaho sa proyekto. Isa-isang i-set up sila; sapat na ang isa para magsimula.
+#221
+Subukan nang ligtas
+Opsyonal. Isang practice app, dito mismo; walang gagalawin sa iyong Mac.
+Ibahagi
+Private mode: isang app
+Mga default ng Confidential Vault
+Maaaring i-bulk-trust ang mga signed app mamaya. Nananatiling naka-exclude bilang default ang mga unsigned o ad-hoc binary, terminal, shell, script host, at password manager.
+App na ibabahagi
+Pumili ng app
+App na ibabahagi sa Private mode
+Mga window lang ng app na ito ang ipinapadala. Tinatakpan ng itim ang iba.
+Pindutin ang mga button at mag-type para sa iyo. Hihinto sa sandaling galawin mo ang mouse.
+Pag-record ng Screen
+Tingnan ang screen mo, para alam nito kung saan mag-click.
+Mikropono
+Marinig ka habang pinipindot mo ang mga talk key.
+Pinayagan
+{0}: pinayagan
+Payagan
+Buksan ang Mga Setting
+Susunod
+#241
+Hindi pa
+{0}: hindi pa pinapayagan
+Payagan ang {0}
+Buksan ang Mga Setting ng System para sa {0}
+Nililimitahan ng iyong Mac ang access sa mikropono.
+Ipakita sa akin
+Patakbuhin muli
+Naghahanap ang Colleo sa isang practice directory sa larawan sa itaas. Walang gagalawin sa iyong Mac.
+Practice: {0}
+O subukan ang dry run sa sarili mong screen
+O subukan ang “{0}” sa iyong screen
+Subukan ang dry run sa sarili mong screen
+Subukan ang {0} sa iyong screen
+Dry run: Tinitingnan at pinaplano ng Colleo sa totoong screen mo, at walang iki-click. Ginagamit ang modelong pinili mo.
+Mode
+Background: kumikilos para sa iyo
+Guide: nagtuturo, ikaw ang mag-click
+Pindutin ang Esc nang dalawang beses para ihinto ang lahat, anumang oras.
+Pindutin ang Escape nang dalawang beses para ihinto ang lahat, anumang oras.
+Magtatanong muna ito bago magpadala, mag-delete, bumili, magbayad, at maglagay ng password.
+#261
+Para sa malabong layunin, nagtatanong o nag-aalok ng mga pagpipilian ang Colleo sa Colleo bar.
+Buksan ang Colleo sa pag-login
+Sinisimulan ang Colleo kapag nag-login ka
+Tandaan ang mga kamakailang gawain ko
+Pinapanatili sa Mac na ito. May kasamang maikling buod sa bawat kahilingan.
+Memorya ng mga kamakailang gawain at sinabing kagustuhan mo
+Buksan ang Colleo anumang oras mula sa icon nito sa menu bar, o buksan muli ang app mula sa Finder.
+nagbubukas ng Colleo mula sa anumang app, kahit nakatago ang icon nito sa menu bar.
+Pindutin ang {0} para buksan ang Colleo mula sa anumang app, kahit nakatago ang icon nito sa menu bar.
+Nagpaplano sa iyong screen
+Agad na tumakbo. Dry run, walang gumalaw.
+Nagplano ng {0} hakbang. Walang na-click.
+May nakitang isang resulta: Jev Lindqvist.
+Isang app
+Panoorin itong maghanap sa isang practice app.
+Sinabi mo: hanapin si Jev sa directory.
+Kini-click ang field ng paghahanap
+Tina-type ang Jev
+Pinipindot ang Search
+Tapos na. Hindi gumalaw ang pointer mo.
+#281
+Pindutin nang matagal
+para magsalita, sa anumang app.
+O pindutin
+para mag-type mula sa anumang app — hindi kailangan ng mikropono.
+O pindutin ang {0} para mag-type mula sa anumang app, hindi kailangan ng mikropono.
+Handa na ang AGY Live Voice Mode
+Ginagamit ang iyong subscription sa Antigravity (antigravity-live:auto) na may barge-in at walang API key.
+Walang key
+Bigkasin din ang mga sagot
+Naka-off bilang default. Palaging nakasulat sa screen ang mga sagot; binabasa rin ito nang malakas.
+Ino-on o ino-off ang binibigkas na sagot. Nananatiling nakasulat sa screen ang mga sagot sa alinmang paraan.
+Boses ng sagot
+Sa Mac na ito
+Mag-play ng test na sagot
+Binibigkas ang isang sample na linya gamit ang napiling boses. Hindi kailangan ng mikropono.
+Binigkas sa Mac na ito. Walang lumalabas dito.
+Ipinapadala sa OpenAI ang text ng bawat sagot.
+Kailangan ng OpenAI key. Hanggang noon, sa Mac na ito ito magsasalita.
+Boses sa text
+Hindi bahagi ng brain na ito ang on-device speech. Kasama ito sa Colleo.dmg. Magagamit mo pa rin ang cloud.
+#301
+Nananatili sa Mac na ito ang boses mo, kaya naka-off ang Live mode. Ipinapadala pa rin sa modelo mo ang text ng sinabi mo.
+Inirerekomenda · {0}
+Dina-download {0}%
+I-download
+I-download ang {0}
+Dina-download ang {0} nang isang beses mula sa Hugging Face, sinusuri ang bawat file, at pinapanatili sa Mac na ito ang boses mo
+Kanselahin ang pag-download
+Inihihinto ang pag-download ng {0}. Walang itatabing kalahating na-download.
+Ginagamit
+{0}: ginagamit
+Gamitin
+Gamitin ang {0}
+Nasa Mac na ito na. Ginagawang text ang pananalita mo rito.
+Cloud
+Walang pag-download. Kasama sa kahilingan mo ang boses mo, patungo sa mga kumpanyang sinang-ayunan mo.
+Cloud speech to text: ginagamit
+Gamitin ang cloud speech to text
+Ipinapadala ang boses mo kasama ng kahilingan sa halip na panatilihin sa Mac na ito
+Progreso ng pag-download
+{0} porsyento
+#321
+Colleo · {0}
+I-click para i-toggle ang status dialogue
+Nakikinig…
+Ikaw naman. Ibalik kapag tapos ka na
+Naka-pause: ginalaw mo ang mouse
+Naka-pause
+Ginagamit ang mouse mo ·
+Nakikinig, magsalita anumang oras
+Nag-iisip…
+Gumagana…
+Naghihintay sa iyo
+May nangyaring mali
+Kumokonekta…
+Handa
+Hindi
+Aprubahan
+I-dismiss
+Plano · {0} ng {1}
+Ibalik
+Ipagpatuloy
+#341
+Galawin ang mouse para mag-pause · Esc nang dalawang beses para huminto
+I-click para buksan ang Colleo bar
+Ihinto ang gawain
+Sumagot…
+Nagsisimula ang Colleo. Mapupuno ang pahinang ito sa ilang sandali.
+May mas bagong phone app ang Colleo na ito. Nananatiling nakakonekta ang mga telepono mo.
+Tumatakbo ito sa sarili mong Cloudflare account, kung saan karaniwang sapat na ang libreng plan. Ikaw lang at ang mga miyembro ng account na iyon ang makakapag-sign in, at kailangan din ng bawat device ng code mula sa Mac na ito. Kinokopya roon ang mga plano, chat, at larawan sa board.
+Tingnan ang progreso ng team mo, sagutin ang mga tanong, makipag-chat, gumuhit, at magsalita mula sa iyong telepono o iPad.
+Server ng Colleo
+Gamitin ang server ng Colleo
+Sarili mong server
+Libre sa karamihan ng Cloudflare account. Tumatagal nang mga limang minuto para i-set up.
+I-set up ang sarili ko
+Hindi muna ngayon
+Gumawa ng key sa Cloudflare
+Napunan na ang pahina para sa iyo. Piliin ang Continue to summary, pagkatapos ay Create Token. Kung wala sa listahan ang “Access: Service Tokens”, idagdag ito gamit ang Edit.
+Buksan ang Cloudflare
+I-paste dito
+Isang beses lang ito ginagamit ng Colleo para sa setup at hindi ito itinatabi. Maaari mo itong i-delete sa Cloudflare pagkatapos.
+I-paste ang key
+#361
+I-update
+I-set up
+Mag-sign in sa iyong browser. Ipinapakita nito ang numerong ito:
+Numero {0}
+Kung iba ang ipinapakita nito, huwag magpatuloy roon.
+Buksan muli ang pahina
+Sine-set up
+Tumatagal ito nang mga isang minuto.
+May isang bagay pang kailangan.
+Hindi nakakonekta sa phone server mo ang Mac na ito sa ngayon. Susubukan nitong muli nang kusa.
+Ikonekta ang telepono o iPad
+Ikonekta ang isa pa
+I-update ang phone app…
+Browser
+Buksan ngayon
+Huling nakita {0}
+Alisin
+Maaaring makita ng mga telepono ang screen ng Mac na ito
+Habang tinitingnan mo lang ito. Palaging mapapanood ang sariling mga window ng mga katrabaho mo.
+Maaaring kontrolin ng mga telepono ang Mac na ito
+#381
+Sarili mong mouse at keyboard, mula sa naka-pair na telepono o iPad, pagkatapos mong i-tap ang Control doon. Magagawa ng sinumang may hawak ng naka-unlock na device na iyon ang magagawa mo rito.
+Ginagamit mo ang server ng Colleo bilang {0}. Naka-seal muna sa Mac na ito ang nakikita ng mga telepono mo.
+Buksan ang pahina ng account ko
+Nag-sign in ka sa {0} bilang {1}. Makakapag-sign in din ang lahat sa iyong Cloudflare account gamit ang kanilang Cloudflare login, at kailangan ng code mula sa Mac na ito para ikonekta ang isang device.
+I-off…
+I-off ang app sa telepono at iPad?
+I-off
+Nadiskonekta ang lahat ng telepono at na-delete sa server ang nakita nila. Magpapatuloy ang plan mo hanggang sa kanselahin mo ito sa pahina ng account mo.
+Nadiskonekta ang lahat ng telepono at na-delete sa server ang nakita nila. Mananatili sa Cloudflare account mo ang bakanteng server na “{0}” hanggang sa i-delete mo ito roon.
+Code na may address na {0}
+Mag-sign in bilang {0}. Sa iPhone o iPad, idagdag ang pahina sa Home Screen at buksan ito roon.
+Mag-sign in gamit ang {0}, o gamit ang Cloudflare kung miyembro ka ng account. Sa iPhone o iPad, idagdag ang pahina sa Home Screen at buksan ito roon.
+Gumagana ito nang isang beses, sa loob ng sampung minuto.
+Pinoprotektahan ito gamit ang sign-in mo
+Sa aling account ito dapat tumakbo?
+Guide lang
+Mouse mo
+Dry run
+Paano ito gumagana
+Input mode
+#401
+Bilis
+Maingat
+Normal
+Mabilis
+Kaligtasan
+Hintayin ang sagot ko
+Smart safety check
+Off: simpleng panuntunan sa salita ang magpapasya kung ano ang kailangan ng OK mo.
+Mga plano sa trabaho
+Simulan ang mga plano nang mag-isa
+Magtatanong pa rin ang mga mapanganib na hakbang.
+Oras para mag-review
+{0} segundo
+Sa screen ng Mac
+Tala ng progreso
+Island sa itaas
+Live preview
+Mga animation sa Dashboard
+Tunog para sa mahahalagang sandali
+Kapag tapos na ang proyekto o kailangan ka.
+#421
+Gumuhit ng gabay
+Boses at memorya
+Bigkasin nang malakas ang mga sagot sa Mac
+Tandaan ang mahalaga sa iyo
+Colleo live preview
+NAKA-PAUSE
+GUMAGANA
+Progreso ng plano sa Colleo
+Ginagawa na
+Hindi gumana
+Nilaktawan
+Hindi pa nasisimulan
+Iminungkahing plano
+Plano
+I-drop ang planong ito (Esc)
+Isara ang plano
+I-drop ang planong ito
+Binabago ang plano…
+{0} sa {1} ang tapos na
+Inakala ko:
+#441
+Ipinapakita ang mga detalye
+Hakbang
+Alisin ang hakbang na ito
+Ilipat pataas
+Ilipat pababa
+Ibigay ang hakbang na ito sa iba
+Ginagawa ni {1} ang {0}. Palitan
+I-drag para ayusin
+Humiling ng pagbabago…
+Magdagdag…
+I-pause
+Simulan
+Magsisimula sa {0} s
+Naghahanap ng ibang paraan
+Tapos na lahat
+{0} sa {1}
+{0} mas maaga
+{0} pa
+Usad ng plano: {0}, {1}
+Sabihin ang babaguhin, o “tuloy”…
+#461
+Idagdag sa plano, o magtanong…
+Tanungin si Colleo…
+Tanungin si Colleo
+Magsimula ng tawag{0}
+Magsimula ng tawag
+May plano muna ang susunod na hiling. I-click para i-off.
+Gumawa ng plano para sa susunod na hiling
+Gumawa muna ng plano
+Ginagamit ni Colleo ang mouse mo para rito. I-click para itigil.
+Hayaang gamitin ni Colleo ang mouse at keyboard mo para rito
+Hayaang gamitin ni Colleo ang mouse at keyboard ko
+Oras ng tawag
+I-unmute
+I-mute
+Ibaba
+Pangkalahatan
+Modelo at Boses
+Kaligtasan at Privacy
+Mga Kasamahan
+Telepono at iPad
+#481
+Memorya
+Mga Screen
+Mga Shortcut
+Paano gumagana si Colleo para sa iyo.
+Ano ang nag-iisip, nakikinig, at nagsasalita.
+Kailan nagtatanong si Colleo, at ano ang pinapayagan ng macOS.
+Sino ang nagtatrabaho sa mga proyekto mo, at gamit ang aling tool.
+Ang team mo sa bulsa mo, nasaan ka man.
+Ano ang naaalala ni Colleo tungkol sa iyo.
+Para saan ang bawat screen mo.
+Mga global key para tumawag, magsalita, o huminto.
+Higit pa
+Setup wizard…
+Bersyon {0}
+Nakakonekta
+Offline
+Walang ginagawa
+Palitan…
+Kontrol
+Gumuhit ng gabay sa screen
+#501
+Mga arrow, highlight, at tala. Esc para burahin.
+Ibalik ang focus pagkatapos ipadala
+Naka-off: naghihintay sa iyo ang plano. Nagtatanong pa rin ang mga mapanganib na hakbang.
+Ipakita ang tala ng usad
+Isang sticky note sa kanang itaas habang tumatakbo ang plano.
+Preview, mga update at tulong
+Magpakita ng live na preview
+Maliit na window ng app na ginagamit ni Colleo.
+Mga Update
+Bumalik sa {0}…
+Mga nakaraang hiling mo
+Buksan ang history
+Diagnostics
+Kopyahin ang ulat
+Nabigo
+Provider at modelo
+{0} (NAPAKAMAPANGANIB)
+Status
+Subukan muli
+Kasama sa plano mo sa Colleo.
+#521
+Sino ang gumagawa ng mga gawain
+Handa na ang boses ng AGY
+Magsalita kahit kailan, kahit habang gumagana ito. Plano mo, walang API key.
+Boses
+Default ng system
+Basahin nang malakas ang mga sagot
+Gawing text ang pananalita
+Ipadala sa provider
+Panatilihin ang boses sa Mac na ito
+Subukan
+Mas mabilis na koneksyon sa Claude Code
+Direktang koneksyon sa AGY
+API key (Keychain)
+Key
+Naka-save
+I-paste ang key…
+I-paste ang key
+I-save
+Mode ng pag-apruba
+Mode ng pagkilos
+#541
+Pahintulot (nagtatanong)
+Auto (tumatakbo)
+Nagpapasya ang Apple Intelligence sa Mac na ito kung aling mga hakbang ang kailangan ng OK mo. I-off ito sa mas mabagal na Mac; mga simpleng panuntunan sa salita ang magpapasya.
+Payagan ang Drive mode
+Ginagamit ang totoong pointer at keyboard mo. Pindutin nang dalawang beses ang Esc para ihinto.
+Pagbabahagi ng screen at memorya
+Tandaan ang mga kamakailang gawain
+{0} naka-save na gawain
+Burahin
+Pindutin para magsalita (hawakan)
+Buksan ang Colleo bar
+Wala
+Emergency stop
+Simulan o tapusin ang tawag
+Walkie-talkie sa team mo (hawakan)
+Alternatibong paghinto
+Palaging hinihinto ng dobleng Esc ang lahat. Awtomatikong nilalaktawan ang mga nakalaang shortcut ng macOS.
+Ibalik ang ⌃Space
+Mas kaunting opsyon
+Higit pang opsyon
+#561
+I-on muna ang Payagan ang Drive mode sa Kaligtasan at Privacy
+Gamitin ang Private mode sa halip
+Ibahagi ang buong screen
+Bago magsimula si Colleo
+Pindutin ang mga key
+Palitan
+Unawain ang pananalita gamit ang
+Hindi bahagi ng brain na ito ang on-device speech. Kasama ito sa Colleo.dmg.
+Kailangan ng on-device speech ng Python 3.12 o 3.13.
+Inirerekomenda para sa Mac na ito
+Napupunta ang boses mo sa cloud service. Piliin ang Apple Speech, o mag-download ng modelo sa ibaba (mula sa Hugging Face), para mag-transcribe sa Mac na ito nang walang key.
+Ginagamit para sa mga talk key, usapang boses, at telepono mo. Nananatili sa Mac na ito ang boses mo; ipinapadala pa rin sa modelo mo ang text ng sinabi mo. Naka-off ang Live mode habang ginagamit ang modelo rito, dahil ini-stream nito ang boses mo sa modelo nito.
+I-on ang Apple Intelligence sa Mga Setting ng System para magamit ito.
+Naghahanda pa ang Apple Intelligence. Subukan ulit mamaya.
+Hindi kayang patakbuhin ng Mac na ito ang Apple Intelligence.
+Kailangan nito ng macOS 26 at Apple Intelligence.
+Gawain: {0}\nHakbang: {1}
+Ang ginagawa mismo ng hakbang, batay sa kontrol na ginagamit nito, hindi sa buong gawain
+Wala pa sa board
+Naglalagay rito ang mga kasamahan mo ng mga larawan, video, link, at tala habang nagtatrabaho.\nMaghulog ng file dito o magsulat ng tala sa ibaba, at mababasa nila itong lahat.
+#581
+Ilipat sa harap
+Bumalik sa board
+Buksan ang {0}
+Tanungin si {0} tungkol dito
+Alisin sa board
+Nasa
+Live sa {0}
+Presentasyon ni {0}
+Walang laman ang stage
+Kapag nagtatrabaho ang isang kasamahan sa isang app, makikita mo nang live ang window dito.\nLalabas din dito ang mga presentasyong ginagawa nila para sa iyo.
+Hakbang {0} sa {1}, {2}
+Ipakita ang {0}, {1}
+{0}, {1} sa {2}
+Nakaraang slide
+Susunod na slide
+Hayaang mag-present si {0}
+Lumalabas dito ang usad, mga tanong, at problema. Sumulat sa lahat, o i-type ang @ para pumili ng kasamahan.
+Mensahe sa team, @ para sa isang tao
+Chat ng team
+Lumipat sa chat ng ibang proyekto
+#601
+Sumulat kay {0}
+Ikaw: {0}
+Problema:
+Kailangan ni {0} ng desisyon
+Sagutin
+Iba pa…
+Maglagay ng larawan, video, o PDF sa board
+Hawakan, sabihin ang pangalan at mensahe mo
+Hawakan para kausapin ang team
+Lahat
+Ang buong team
+Mensahe sa team
+Lahat ng proyekto
+Magsimula ng meeting
+Buksan ang meeting
+Chat
+Chat, {0} bago
+{0}, {1} bago
+Tapos na ang lahat ng hakbang. Tingnan ang mga pagbabago, pagkatapos ay i-merge.
+{0} sa {1} hakbang ang tapos.
+#621
+Nasa meeting
+Naipit
+Nagtatrabaho
+Libre
+Isa
+Dalawa
+Tatlo
+Apat
+Lima
+Anim
+Pito
+Walo
+Siyam
+Walang ginagawa sa ngayon
+{0} proyekto
+Isang proyekto, at kailangan ka nito
+{0}, {1} ang kailangan ka
+Isang proyekto, handa na para sa iyo
+{0}, {1} ang handa na para sa iyo
+Maayos ang takbo ng {0}
+#641
+Gumawa ng plano
+Hindi pa nakakonekta si Colleo. Subukan ulit maya-maya.
+Ilagay sa board
+Ano ang dapat gawin? Pangalanan ang kasamahan o ipaubaya kay Colleo
+Magsulat ng tala, mag-paste ng link, o mag-@ ng isang tao
+Ano ang dapat nilang gawin?
+Sabihin kay {0}
+Sabihin sa team, @ para sa isang tao
+Idagdag sa plano
+Bagong proyekto
+{0} sa {1} hakbang
+Tapos na ang lahat ng hakbang. Hindi nagbabago ang folder mo hanggang mag-merge ka.
+Tingnan ito
+Naghihintay ng unang gawain
+Tapos na
+Bigyan ng trabaho
+Tanong ni {0}: {1}
+Kailangan ko ng desisyon
+{0} sa {1} hakbang ang tapos
+Palitan ang pangalan o kung sino ang gagawa
+#661
+Nalutas
+Handa na ang team. Sabihin sa ibaba kung ano ang gagawin; makikita mo ang plano bago magsimula ang sinuman.
+Naka-pause. Walang gagawa hanggang ipagpatuloy mo.
+Tapos na, at na-merge na sa folder mo.
+Huminto pagkatapos ng {0} sa {1} hakbang.
+Panoorin si {0} nang live
+Tapos na ang lahat ng hakbang
+{0} file ang nabago: {1} linyang naidagdag, {2} ang tinanggal. Hindi magbabago ang folder mo hangga't hindi mo ito ime-merge.
+Hindi magbabago ang folder mo hangga't hindi mo ito ime-merge.
+I-merge sa folder ko
+Tingnan ang mga pagbabago
+Live
+Piliin kung sino ang gagawa.
+Pumili ng folder.
+Wala pa
+ay gumagawa sa
+ay gumagawa sa
+Bagong website
+Pangalan ng proyekto
+sa folder
+#681
+Pumili…
+Piliin ang folder
+Folder: {0}
+at una nilang
+magdagdag ng contact form
+Unang gagawin. Puwede mo itong iwang blangko.
+Wala pang version history (git) ang “{0}”. Gagawa ang Colleo ng isa para makapagtrabaho ang mga kasamahan mo sa mga kopya.
+Sino ang dapat gumawa nito?
+Gawin ang proyekto
+Gawin ang plano
+Makikita mo ang plano bago magsimula ang sinuman.
+Sigurado ka bang tatanggalin ito? Mananatili ang folder mo.
+Tanggalin ang proyekto
+Abala sa {0}
+Piliin ang folder ng proyekto, o gumawa ng bago
+Board
+Stage
+tungkol sa “{0}”:
+Kasamang AI
+Gamitin ang folder na ito
+#701
+Kailangan ka ng team mo
+May problema sa proyekto mo
+Ang team mo
+Wala pang proyekto. Bigyan muna ng gagawin ang team mo, saka sila kausapin dito.
+Sabihin ang pangalan, pagkatapos ang mensahe mo
+Hindi ko iyon narinig
+Hindi available ang mikropono.
+Disenyo at front end
+Server at data
+Pagsubok at pagsusuri
+Pananaliksik at pagsusulat
+Mga app para sa telepono
+Automation
+Data at mga chart
+Konti sa lahat
+Bigyan ng pangalan ang kasamahang ito.
+Gumagana ang mga kasamahan gamit ang sarili mong Claude, ChatGPT, o Google account. Mag-set up ng isa para makapagsimula. Puwede mong idagdag ang iba mamaya.
+Mag-set up ng coding tool para sa mga kasamahan mo
+Nasa team mo na si {0}
+Pakinggan si {0}
+#721
+Hi, ako si {0}. Ikinagagalak kitang makilala.
+Pinapatugtog ang boses ng kasamahang ito
+Pangalan
+Halimbawa Mia
+Isang salita. Gagamitin mo ito para kausapin ang kasamahang ito.
+Magaling sa
+Halimbawa disenyo at front end
+Ginagamit ito ng Colleo para magpasya kung sino ang gagawa ng ano.
+Kulay
+Kulay: {0}
+Binibigyan ng kulay na {0} ang kasamahang ito
+Gumagana gamit ang
+Binabasa ang folder ng proyekto at ipinapadala ang kailangan ng trabaho sa {0}, gamit ang sarili mong account.
+Idagdag si {0}
+Inilalagay ang kasamahang ito sa team mo at tutuloy sa susunod
+Ginagawa ng mga kasamahan ang totoong trabaho sa proyekto, bawat isa sa sarili nilang kopya. I-set up sila nang isa-isa; sapat na ang isa para magsimula.
+Tapos na ang meeting.
+Nagsasalita
+Nag-iisip
+Naka-pause ang trabaho
+#741
+Sandali lang…
+Tingnan ang mga tala. Pagkatapos, babalik na sa trabaho ang lahat.
+Magsalita lang. Sabihin ang pangalan para direktang magtanong.
+O mag-type…
+Tapusin ang meeting
+Napagdesisyunan sa ngayon
+Ang napagdesisyunan ninyo
+Isinusulat ang mga tala…
+Wala pa
+Wala
+Bukas pa
+Balik sa trabaho
+Kumpirmahin, balik sa trabaho
+Iwanan ang mga talang ito
+I-click para manood
+Progreso ng proyekto
+Kailangan ka
+Naghihintay si {0} ng sagot mo
+Mamaya
+Mananatili ito sa dashboard
+#761
+Dashboard
+Isara
+Sagutin si {0}…
+Buksan ang chat
+Mensahe mula kay {0}
+{0} tapos na dati
+kailangan ka
+Ikaw naman: tingnan, pagkatapos i-merge
+ang gumawa nito
+Bago
+Magdagdag ng kasamahan
+Mag-set up ng isa sa mga tool sa ibaba para makapagsimula.
+Wala pang mga kasamahan. Magdagdag ng isa para magpasa ng totoong trabaho sa proyekto.
+Ipakita ang proyekto sa island
+Tunog kapag tapos na ang proyekto o kailangan ka
+Hindi naka-install sa Mac na ito
+Binabasa ni {0} ang folder ng proyekto at ipinapadala ang kailangan ng trabaho sa {1}, gamit ang sarili mong account.
+Pinili ng Colleo
+Makinig
+Hi, ako si {0}.
+#781
+Puwedeng sakupin ang buong screen
+Palagi
+Hindi kailanman
+Nagtatanong sa bawat pagkakataon
+Sigurado ka bang tatanggalin si {0}?
+Tungkol sa iyo
+Kung paano mo gusto ang mga bagay
+Mga app at tool mo
+Ang trabaho mo
+Mga Proyekto
+Mga Tao
+Tandaan ako
+Mula lang sa sarili mong mga salita, nakatago sa Mac na ito. Nakikita ng Colleo ang mga pangalan at nagbubukas ng bahagi kapag kailangan ng gawain.
+Wala pa. Sabihin ang gaya ng “Mula ngayon, sumagot sa German” habang binibigyan mo ng gawain ang Colleo.
+Sigurado ka bang kalimutan ang lahat?
+Kalimutan ang lahat
+Sinabi mo: “{0}”
+I-edit
+Kalimutan
+Proyekto ng Colleo
+#801
+Walkie-talkie
+Mga mensahe mula sa team mo
+Ginagamit ang screen
+Naka-pause. Sa iyo na ang mouse.
+Ginagamit ni {0} ang screen mo. Galawin ang mouse para i-pause.
+Nagtatrabaho si {0}
+sa {0}
+Walang nagtatrabaho
+Lalabas dito ang mga window kung saan nagtatrabaho ang mga agent mo.
+Nakabahagi
+Puwedeng magtrabaho at magpakita ng mga tala ang Colleo rito.
+Akin lang
+Hindi kailanman magki-click, titingin, o magpapakita ng kahit ano ang mga agent dito.
+Pinupuno ng page at chat ng team mo ang screen na ito.
+Mga agent na nagtatrabaho
+Ang mga window kung saan nagtatrabaho ang mga agent, nang live at magkatabi.
+Ang iPad app, para sa touch at Pencil. Awtomatikong makukuha ito ng iPad na ikinonekta mo gamit ang Sidecar.
+Mayroon kang isang screen, kaya pinaghahatian ninyo ito ng Colleo. Magkonekta ng isa pa para mabigyan ng sariling layunin ang bawat isa. Opsyonal ang lahat ng ito.
+Bigyan ng layunin ang bawat screen, o hayaang nakabahagi. Matatandaan ng Colleo ang isang screen kapag ikinonekta mo itong muli.
+Walang nakabahaging screen, kaya sa {0} nagtatrabaho ang mga agent.
+#821
+Hindi maisulat ng Colleo ang setup file. Tingnan kung may bakanteng space pa sa disk mo.
+Hindi nagbukas ang Terminal. Buksan ito nang isang beses nang mag-isa, pagkatapos subukan muli.
+Claude account
+ChatGPT account
+Google account
+Tapusin sa Terminal window na nagbukas. Mapapansin ng Colleo kapag tapos na ito.
+Gumagana sa {0} mo. Wala pa sa Mac na ito.
+Mag-sign in gamit ang {0} mo.
+Gumagana sa {0} mo.
+Ihihinto ang paghihintay para sa {0}
+Mag-sign in
+I-set up ang {0}
+Mag-sign in sa {0}
+Binubuksan ang Terminal, kung saan ii-install ang {0} kung kailangan at magsa-sign in sa iyo
+Pumili
+Binabasa ang screen
+Mga Model
+Text lang, o hindi nakasaad
+Pumili ng model
+Mga model mula sa {0}
+#841
+Naghahanap ng mga Update…
+I-download ang Colleo {0}…
+Dina-download ang Colleo {0}… {1}%
+I-restart para I-install ang Colleo {0}…
+Ini-install…
+Available na ang Colleo {0} (ang sa iyo ay {1}).
+Available na ang Colleo {0} (ang sa iyo ay {1}). I-download?
+{0} mula sa GitHub. Sinusuri ng Colleo ang signature nito bago mag-install ng kahit ano.
+Mga tala sa release
+Na-download at na-verify na ang Colleo {0}. Magsasara at magbubukas muli ang Colleo.
+Handa na. I-restart at i-install?
+I-restart
+Bumalik sa Colleo {0}?
+Dalawang beses na hindi nag-start ang brain ng Colleo {0}. Ibabalik ng pagbalik ang bersyong gamit mo bago ang update.
+Bumalik sa {0}
+Panatilihin ang {0}
+Hindi ma-update ang Colleo
+OK
+Tingnan ang mga release
+Isara ang Colleo
+#861
+File
+Bagong Window
+I-undo
+I-redo
+I-cut
+Kopyahin
+I-paste
+Piliin Lahat
+Diyalogo ng Colleo
+Ginagamit na ng ibang app ang {0}. Pumili ng ibang shortcut.
+Auto mode
+Mode ng pahintulot
+Colleo · {0} — {1}.{2} pindutin nang matagal ang {3} para magsalita. I-right-click para sa menu.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} pindutin nang matagal ang {2} para magsalita. I-right-click para sa menu.
+Colleo, {0}{1}
+Tapusin ang pag-set up…
+Ang team mo…
+Mga Setting…
+Colleo bar
+#881
+Mga Setting
+Pagpupulong
+Kasaysayan
+Ano ang ipinapadala ng Colleo
+Lapad
+Taas
+Ginagamit ng ibang program ang port {0} (hindi brain ng Colleo), kaya sa {1} muna nakikinig ang brain ng Colleo ngayon.
+Hindi masimulan ang brain ({0}): {1}
+Kailangan ng app na ibabahagi sa Private mode; walang nire-record
+Hindi pa magamit ng Colleo ang mouse at keyboard. Sa iyong Mac, payagan ito sa Mga Setting, Mga Pahintulot.
+Naka-lock ang iyong Mac. I-unlock muna ito roon.
+Hindi pa ipinapadala ng iyong Mac ang screen nito. Subukan ulit maya-maya.
+Iyong telepono
+Naka-lock ang iyong Mac.
+Ihinto sa iyong Mac.
+Gamitin ang iyong mouse at keyboard para sa gawaing ito. {0}
+Kailangan ng Drive ang Input Monitoring
+Hindi sumagot ang brain sa tamang oras, kaya walang ipinadala rito.
+Ibang program ang sumagot bilang brain
+May ibang program na sumasagot sa port ng brain at hindi mapatunayang ito ang brain na sinimulan ng Colleo. Walang ipinadala rito.
+#901
+Payagan ang Accessibility para maibahagi ang screen
+Suriin ang pahintulot sa Screen Recording
+Pumili ng app na ibabahagi
+Ipakita ang window ng ibinabahaging app
+Nasa sarili mong screen ang app na ito. Ilipat ito sa iba.
+Nabigo ang pagkuha ng screen. Subukang kumonekta ulit.
+Nakikinig
+Na-block para sa kaligtasan
+Huwag payagan
+Na-block ng ibang app
+Available kapag tumatakbo na ang Colleo bilang app mula sa bundle nito.
+Hindi ma-on ang pagbukas sa pag-login.
+Hindi ma-off ang pagbukas sa pag-login.
+Nabigo ang pag-verify ng code signing para sa {0}
+Na-block ng {0}
+Na-block ng ibang window
+ang target na app
+Aktibo ang lockdown ({0}) — pindutin ang {1} para kanselahin
+Ang Colleo ay {0}
+Tanggihan
+#921
+Hinihiling ng Colleo na {0}. Payagan ito sa loob ng {1} segundo?
+Tanong ng Colleo: {0}
+Colleo, {0}
+Kumpirmahin
+Hinihiling ng Colleo na {0}. {1} segundo na lang para payagan
+Gawin ngayon
+Isara nang hindi pumipili (Esc)
+Kanselahin ang pagpili
+Desisyon ng Colleo: {0}
+Opsyon {0}: {1}
+Direktoryo
+Sumusunod sa iyong cursor
+Sumusunod ang mga ring sa boses mo
+Bahagyang kislap
+Lumilipad, nag-iiwan ng bakas
+Amber at tahimik
+Hindi mahanap ang Search
+Isang uga, simpleng salita
+Lumapag, na-verify
+Error
+#941
+Tala ng Colleo: {0}
+Kopyahin ang sagot
+Isara ang sagot (Esc)
+Sagot ng Colleo
+Pagguhit
+Burahin ang guhit na ito
+Burahin ang mga guhit sa window na ito
+Burahin lahat ng guhit
+Gabayan / Ituro
+Gabayan ang surface
+Ipagpatuloy ang surface
+I-pause ang surface
+Ako na
+Mula rito, Colleo na ang magpapatuloy
+I-pause ang Colleo at ikaw muna ang gumamit ng window na ito
+Ibalik sa Colleo
+Ikaw na ang gumamit ng window
+Itago para sa gawaing ito
+Itago ang preview para sa gawaing ito
+Palakihin ang preview
+#961
+Paliitin ang preview
+Palakihin ang PiP preview
+Paliitin ang PiP preview
+I-click para paliitin
+I-click para palakihin
+Paliitin
+Palakihin
+Gabayan ang surface na ito…
+Kailangan ng pansin
+I-click para buksan ang Colleo
+Lumipat sa pagta-type
+Lumipat sa boses
+Ang iyong ChatGPT plan sa pamamagitan ng Codex CLI. Walang API key.
+Sa sarili nitong mga app lang pinapayagan ng Anthropic ang paggamit ng Claude plan. Magdagdag na lang ng Anthropic API key.
+Sa sarili nitong mga tool lang pinapayagan ng Google ang paggamit ng plan na ito. Magdagdag na lang ng Gemini API key.
+Gamitin ang ChatGPT
+Magdagdag ng Anthropic key
+Magdagdag ng Gemini key
+Sa sarili nitong mga tool lang pinapayagan ng Google ang Antigravity plan. Kapag ginamit ito rito, maaaring ma-suspend ang iyong Google account kasama ang lahat ng laman nito. Pareho lang ang nagagawa ng Gemini API key nang walang ganitong panganib.
+Antigravity plan
+#981
+Nagpaplano gamit ang iyong Antigravity subscription sa pamamagitan ng agy CLI, na may Quota-Smart Auto Routing sa Hydrogen, Helium, Carbon at Neon. Walang API key.
+Auto · Balanse (Inirerekomenda)
+Hydrogen/Helium Low para sa mabibilis na aksyon, Carbon Low para sa visual grounding, Neon Medium/High para sa malalim na pag-iisip at pag-recover; kusang nag-a-adjust habang bumababa ang 5h/lingguhang quota.
+Auto · Pinakamataas na Kakayahan
+Auto · Tipid sa Quota
+Pinapanatili ang karaniwang mga hakbang sa Hydrogen/Helium Low para mas tumagal ang quota, at lilipat lang sa Carbon Low kapag nahirapan.
+Naka-pin · Gemini Carbon (Low)
+Nangungunang visual na pag-unawa na may kaunting thinking-token overhead sa bawat hakbang.
+Naka-pin · Gemini Neon (Medium)
+Pangunahing reasoning model sa bawat hakbang; pinakamahusay ang katumpakan, mas malaki ang gamit sa quota.
+Naka-pin · Gemini Neon (High)
+Malalim na pangunahing pag-iisip sa bawat hakbang.
+Naka-pin · Gemini Helium (Low)
+Mabilis at matipid na execution model na available sa lahat ng Antigravity tier.
+Naka-pin · Gemini Hydrogen (Low)
+Pinakamabilis sumagot at pinakamababa ang gastos sa quota sa bawat hakbang.
+Naka-pin · Orchestrator (Neon)
+Built-in na Neon planner ng Antigravity na may kasamang mabilis na executor.
+Naka-pin sa Antigravity model na "{0}".
+Sinusuri ang Antigravity CLI (agy)
+#1001
+Hindi mahanap ang Antigravity CLI (agy). I-install ito, pagkatapos ay patakbuhin ang agy login sa Terminal.
+Nahanap ang Antigravity CLI, naka-sign in na.
+Nahanap ang Antigravity CLI pero hindi naka-sign in. Mag-sign in para magamit ang iyong Antigravity plan.
+Nahanap ang Antigravity CLI; hindi ma-verify ang status ng pag-sign in.
+Lingguhan: {0}% na lang
+Aktibo ang quota
+Gemini quota ·
+Lumampas sa 3 minuto ang pag-sign in kaya huminto ito. Subukan ulit.
+Hindi natapos ng Antigravity ang pag-sign in (exit {0}). Subukan ulit.
+Hindi nag-ulat ang Antigravity ng aktibong pag-sign in. Subukan ulit.
+Isang key para sa maraming model: openrouter.ai/keys
+Kasama sa iyong Colleo plan, walang API key
+Tumatakbo sa Mac na ito gamit ang Ollama, hindi kailangan ng key
+Ginagamit ang sarili mong Antigravity CLI (agy login) na may Auto Router, walang API key
+Ginagamit ang sarili mong Codex CLI (codex login), walang API key
+Isang scripted model para sa unang silip: walang key, walang network
+port {0}
+ang port ng brain
+Ginagamit ang brain na tumatakbo na sa {0}.
+Ollama sa Mac na ito. Walang key, walang cloud. I-install ang Ollama, pagkatapos ay patakbuhin ang ollama pull {0} nang isang beses sa Terminal{1}. Hindi ito dina-download ng Colleo para sa iyo.
+#1021
+Kusa nang tukuyin
+Ingles
+Espanyol
+Pranses
+Aleman
+Portuges (Brazil)
+Arabe
+Hindi
+Tsino
+Hapones
+Koreano
+Ruso
+Hindi mahanap ng Colleo ang brain nito. Sa folder ng Colleo, patakbuhin ang: make app
+Sira ang built-in na brain ng Colleo. I-download ulit ang Colleo at palitan ang app.
+Hindi kumpleto ang Python setup ng brain. Sa folder ng Colleo, patakbuhin ang: make app
+Ginagamit ng ibang program ang port {0}. Isara ito, o palitan ang URL ng brain sa Mga Setting.
+Nakabahagi sa ibang mga user ang folder na ~/.colleo. Patakbuhin ang: chmod 700 ~/.colleo
+Kailangan ng brain ang Python 3.11 o mas bago. Patakbuhin ang: make app
+Huminto ang brain: {0}
+Hindi nagsimula ang brain. Tingnan ang ~/Library/Logs/Colleo/brain.log
+#1041
+ChatGPT plan
+Nagpaplano gamit ang iyong ChatGPT plan sa pamamagitan ng Codex CLI kung saan ka naka-sign in. Walang API key; ang CLI lang ang pinapatakbo ng Colleo at hindi nito binabasa ang iyong Codex sign-in.
+Sinusuri ang Codex CLI
+Hindi mahanap ang Codex CLI. I-install ito, pagkatapos ay patakbuhin ang codex login sa Terminal.
+Nahanap ang Codex CLI, naka-sign in gamit ang ChatGPT.
+Naka-sign in ang Codex gamit ang API key, hindi ChatGPT plan. Mag-sign in gamit ang ChatGPT para magamit ang plan.
+Nahanap ang Codex CLI pero hindi naka-sign in. Mag-sign in gamit ang ChatGPT para magamit ang plan.
+Nahanap ang Codex CLI; hindi matukoy kung naka-sign in ito.
+Naka-sign in pa rin ang Codex gamit ang API key. Piliin ang "Sign in with ChatGPT" sa page.
+Hindi natapos ng Codex ang pag-sign in (exit {0}). Subukan ulit.
+Hindi nag-ulat ang Codex ng ChatGPT sign-in. Subukan ulit.
+Para sa mga power user lang. Kusang hinihiling ng Colleo ang iyong Claude plan sa bawat hakbang, na halos isang katlo na mas mabilis. Hindi ito malinaw na pinapayagan ng Anthropic at maaaring limitahan o isara ang iyong account. Sarili mong panganib ang paggamit nito. Naka-off: ang STABLE na koneksyon.
+Para sa mga power user lang. Kusang hinihiling ng Colleo ang iyong Google plan sa bawat hakbang. Hindi ito pinapayagan ng mga tuntunin ng Google at maaaring ma-suspend ang iyong Google account. Halos hindi ito mas mabilis kaysa sa STABLE. Sarili mong panganib ang paggamit nito. Naka-off: ang STABLE na koneksyon.
+API key, may bayad
+Kasama sa iyong plan
+STABLE
+Colleo AI
+May darating pang dagdag sa {0}.
+May darating pang dagdag sa susunod mong bayad.
+Ubos na ang AI ngayong linggo. {0}
+#1061
+{0}% na lang ang natitira sa AI ngayong linggo. {1}
+Ang {0} ang shortcut mo sa pagsasalita, kaya hindi rin nito mabubuksan ang command box. {1}
+Ang {0} ang shortcut mo sa paghinto, kaya hindi rin nito mabubuksan ang command box. {1}
+Pinapalitan ng {0} ang keyboard input source sa Mac na ito. {1}
+Ginagamit na ng ibang app ang {0}. {1}
+Hindi nakakonekta, ginagamit ang default ng system
+Masyadong natagalan, kaya huminto ako
+Na-stuck sa parehong hakbang, kaya huminto ako
+Naubusan ng hakbang bago matapos
+Tapos na, pero hindi ko makumpirma
+Hindi tumakbo ang command na iyon
+May ibang agent na kumikilos
+Hindi magawa ang acting lock
+Huminto ang pagkuha ng screen
+Hindi gumana iyon
+Maghintay ng isang minuto o pumili ng ibang model.
+Subukan ulit, o pumili ng mas mabilis na model.
+Suriin ang iyong koneksyon o proxy, pagkatapos ay subukan ulit.
+Tinanggihan ng model ang key
+Abala ang model o ubos na ang quota
+#1081
+Masyadong natagalan ang model
+Hindi maabot ang model
+Ilagay ulit ang key
+Maghintay ng isang minuto
+Subukan ulit pagkalipas ng isang minuto
+Suriin ang iyong koneksyon
+Nawala ang brain. Kumokonekta ulit
+Nawala ang koneksyon ng Colleo sa brain
+Online na ulit
+Nakakonekta na ulit ang Colleo sa brain. Ang gawaing tumatakbo nang maputol ang koneksyon ay nahinto; magtanong ulit para patakbuhin ito.
+Hindi maabot ang brain
+Hindi naabot ng Colleo ang brain pagkatapos ng {0} pagsubok
+Napili ang {0}: naka-off ang Live
+Nananatili sa Mac na ito ang boses: naka-off ang Live
+Pinapanatiling lokal ng brain ang boses: naka-off ang Live
+System & App Protection Override
+Accessibility
+Sa macOS na ito, ang Accessibility para sa mga app tulad ng Colleo ay tinatawag na {0}. Maaari mong piliin lang ang mga app na puwedeng kontrolin ng Colleo (Ask First o At Any Time) sa halip na Bypass System Protections.
+Colleo at OpenRouter
+{0} (modelong {1})
+#1101
+isang hindi kilalang serbisyo ng speech-to-text
+ang server ng {0} sa {1}
+Binabasa ng Colleo ang iyong screen, boses, at ang text ng app na ginagamit mo sa Mac na ito lang, habang tumatakbo ito.
+Ipinapadala ng Colleo ang iyong screen at ang text ng app na ginagamit mo sa {0}, habang tumatakbo ito. Nananatili sa Mac na ito ang iyong boses.
+Ipinapadala ng Colleo ang iyong screen, boses, at ang text ng app na ginagamit mo sa {0}, habang tumatakbo ito.
+Kung hindi magawang text ng setting mo sa pagsasalita ang push to talk, gagawin ito ng speech recognition ng Apple sa Mac na ito. Walang ipinapadala para doon.
+Nananatili sa Mac na ito ang mga tala para sa isang app: dito tumatakbo ang pinili mong modelo.
+Pumupunta sa {0} ang mga tala para sa isang app kasama ng mga request habang ang app na iyon ang ginagamit ng Colleo o ang nasa harap.
+Naka-on ang Memory: may kasamang maikling listahan ng mga kamakailan mong gawain at sinabing kagustuhan ang mga request mo, na nakatago lang sa Mac na ito sa ~/.colleo.
+Naka-on ang Memory: nananatili sa Mac na ito sa ~/.colleo ang mga kamakailan mong gawain at sinabing kagustuhan.
+Bago mula noong huli kang sumang-ayon: {0}.
+Ipinapadala lang ng Private mode ang mga window ng isang app na pipiliin mo.
+Private: walang napiling app
+Nananatili sa Mac na ito
+Ibinabahagi sa {0} kapag nagtanong ka
+Nananatili sa Mac na ito ang iyong screen, boses, at text ng app
+Ipinapadala ang iyong screen at text ng app sa {0}{1}
+Ibinabahagi sa {0} kapag nagtanong ka: ang iyong screen at text ng app{1}
+Ipinapadala ang iyong screen, boses, at text ng app sa {0}
+Ibinabahagi sa {0} kapag nagtanong ka: ang iyong screen, boses, at text ng app
+#1121
+Private mode: pumili ng app na ibabahagi sa Mga Setting
+Private: {0} lang, at nananatili ito sa Mac na ito
+Private: ipinapadala lang ang {0} sa {1}{2}
+Private: {0} lang, ibinabahagi sa {1} kapag nagtanong ka{2}
+Payagan ang Screen Recording para sa Colleo
+Naka-on na ba para sa Colleo sa Mga Setting ng System? Maaaring mapanatili ng macOS ang entry ng mas lumang kopya pagkatapos ng update o rebuild. Sa {0}, piliin ang Colleo, alisin ito gamit ang -, idagdag ang kopyang ito gamit ang +, pagkatapos ay isara at buksan ulit ang Colleo.
+Payagan ang Accessibility para sa Colleo
+Payagan ang Colleo sa Protection Override
+Payagan ang mikropono para sa Colleo
+Naka-block dito ang mikropono
+Hindi ka marinig ng Colleo: pinaghihigpitan ang mikropono sa Mac na ito (ng isang profile o Screen Time). I-type na lang ang iyong request.
+Nasuri at na-save ang key sa Keychain.
+Tinanggap at na-save ang key, pero sinasabi ng kumpanya na lagpas na ito sa limit o wala nang credit.
+Tinanggihan ng kumpanya ang key na ito. Suriin ito at i-paste ulit.
+Hindi masuri ang key (walang koneksyon?). I-save pa rin, o subukan ulit.
+Na-save sa Keychain, hindi na-verify: hindi makumpirma ng custom base URL mo ang key.
+Itong Mac
+Mga sinabing kagustuhan:
+Mga kamakailang gawain (pinakabago muna):
+Ito ang modelong Demo. Isa itong scripted demo: nagpapakita ito ng plano at kung saan ito kikilos, pero hindi ito nagki-click o nagta-type. Pumili ng totoong modelo para makagawa ng trabaho.
+#1141
+Walang kasamang AI ang account mo ngayon.
+Kailangan ng {0} ng key bago ito gumana.
+Gamitin ang Colleo AI
+Pumili ng totoong modelo
+{0}% ng mga gawain
+pumasa sa lahat ng pagsusuri sa kaligtasan
+pumasa sa {0}% ng mga pagsusuri sa kaligtasan
+{0}: {1} ang nasukat sa planner benchmark sa pamamagitan ng ibang provider ({2}).{3}
+{0}: hindi pa nasusukat sa planner benchmark, kaya ginagamit ang karaniwang default nito.
+{0}: hindi pa nasusukat.
+Pinakamahusay sa lahat
+Pinakasulit
+Pinakamahusay na lokal
+Agent
+Ano ang ipinapadala
+Mga Pahintulot
+Team
+Practice
+Practice, opsyonal
+Hakbang {0} ng {1}
+#1161
+Dalawang beses pinindot ang Esc
+Sensitibo
+Karaniwan
+Assistive
+Pinapahinto ng pinakamaliit na galaw ng pointer ang isang gawain.
+Pinapahinto ng maikling galaw ng pointer ang isang gawain.
+Para sa gamepad, head, at iba pang assistive pointer: binabalewala ang drift, pero pinapahinto pa rin ng sinadyang galaw ang isang gawain.
+Option
+Shift
+Command
+Space
+Return
+Tab
+Delete
+Esc
+Fwd Delete
+Home
+End
+Page Up
+Page Down
+#1181
+Key {0}
+Non Keyboard Input Method
+Pinapalitan din ng {0} ang keyboard input source sa Mac na ito. Pumili ng ibang shortcut, halimbawa {1}.
+Paghahanap sa Finder
+Emoji & Mga Simbolo
+ang app switcher
+pagpapalit ng mga window
+Isara
+Mag-log Out
+I-lock ang Screen
+Sapilitang Isara
+Isara ang Window
+Itago
+Itago ang Iba
+I-minimize
+Mga Setting sa bawat app
+Full Screen
+I-print
+Hanapin
+Bagong Tab
+#1201
+Screenshot
+Tulong
+App Exposé
+pagpapalit ng mga Space
+Piliin ang nakaraang input source (kapag may higit sa isang keyboard input source lang)
+Piliin ang susunod na input source (kapag may higit sa isang keyboard input source lang)
+Nakalaan ang Esc para sa paghinto: palaging hinihinto ng dalawang Esc ang lahat.
+Kailangan ng magkaibang shortcut para sa pagsasalita at paghinto.
+Magdagdag ng ⌃, ⌥ o ⌘ para hindi ito ma-trigger ng normal na pagta-type.
+Ginagamit ng macOS ang {0} para sa {1}.
+Shortcut na ng Colleo ang {0}. Kailangan ng kanya-kanyang key para sa bawat isa.
+Huminto ang pag-download. Subukan ulit.
+Ikaw
+Hindi mabasa ng Colleo ang sagot ng pagsusuri ng update. Subukan ulit mamaya.
+Napapanahon ang Colleo.
+Hindi ma-verify ng build na ito ang mga update.
+Walang build para sa Mac na ito.
+Hindi mas bago sa {0} ang update, kaya tinanggihan ito.
+Ihinto muna ang kasalukuyang gawain. Magre-restart ang Colleo para i-install ang update.
+Hindi natapos ang pagsusuri ng update. Subukan ulit mamaya.
+#1221
+Hindi natapos ang pag-download. Subukan ulit mamaya.
+Hindi notarized ang build na ito. Sinuri na lang ng Colleo ang signed update manifest at ang SHA-256 ng download. Pagkatapos mag-restart, hihilingin ulit ng macOS na payagan mo ang Screen Recording, Accessibility, at Mikropono.
+Hindi ma-verify ang signature ng naka-install mong Colleo; i-install ulit mula sa releases page.
+Sira ang code signature ng na-download na app, kaya hindi ito na-install.
+Ibang developer ({0}) ang nag-sign sa na-download na app, kaya hindi ito na-install.
+Ibang developer ({0}) ang nakalagay sa signed manifest, kaya hindi na-install ang update.
+Hindi mabuksan ang na-download na disk image (hdiutil {0}).
+Walang Colleo.app sa disk image, kaya walang na-install.
+Isang link o file ang Colleo.app sa disk image, hindi app, kaya walang na-install.
+Hindi makopya ang bagong bersyon sa tabi ng Colleo: {0}
+Hindi Colleo ang na-download na app ({0}), kaya hindi ito na-install.
+Bersyon {0} ang na-download na app, hindi {1}, kaya hindi ito na-install.
+Babalik sa mas lumang bersyon ang update, kaya hindi ito na-install.
+Hindi mapalitan ang Colleo ({0}). Walang binago.
+Wala na sa Mac na ito ang nakaraang bersyon.
+Hindi makabalik ({0}). Walang binago.
+Kailangan ng {0} ng key. I-paste ito sa Mga Setting > Mga Modelo.
+Maglagay ng valid na ws:// o wss:// address sa Mga Setting > Brain.
+Kailangan sa unang tingin na simulan ng Colleo ang sarili nitong brain sa Mac na ito (Mga Setting > Brain).
+Kailangan ng pagkuha ng mouse ng Input Monitoring, para mapahinto ng paghawak sa mouse ang Colleo. I-on ito sa Mga Setting ng System > Privacy at Seguridad, pagkatapos ay subukan ulit.
+#1241
+Wika
+I-restart ang Colleo
+Kapareho ng Mac na ito
+Hindi muna ngayon? Magpatuloy, at i-on ang mga ito mamaya sa Mga Setting > Privacy. Kung hilingin ng macOS na isara at buksan ulit, babalik dito ang setup.
+Binubuksan ang Privacy at Seguridad > {0}. I-on doon ang Colleo.
+I-on ang Colleo sa Privacy at Seguridad > Mikropono.
+Naka-on ang Auto mode: gumagana ito nang hindi nagtatanong. Para aprubahan muna ang pagpapadala, pagtanggal, at pagbabayad, piliin ang Pahintulot sa Mga Setting > Kaligtasan.
+Pindutin nang matagal ang {0} para magsalita, sa kahit anong app. Palitan ito sa Mga Setting > Mga Shortcut.
+Kailangan ng on-device speech ng Python 3.12 o 3.13 sa brain na ito. Magagamit mo pa rin ang cloud, o i-set up ito mamaya sa Mga Setting > Boses.
+Handa nang gamitin ang Apple Speech. Walang ida-download hangga't hindi ka pumipili ng ibang modelo. Maaari kang magpatuloy nang wala nito at pumili mamaya sa Mga Setting > Boses.
+Kailangan ng Colleo ng access sa Accessibility para itago ang mga field ng password, kaya walang ipapadalang screen hangga't hindi ito pinapayagan sa Mga Setting ng System > Privacy at Seguridad > Accessibility.
+Aprubahan ang Colleo sa Mga Setting ng System > Pangkalahatan > Mga Item sa Pag-login.
+Ginagamit ang on-device speech ng Apple hanggang gumana ang setting mo sa pagsasalita (Mga Setting > Boses).
+Ginagamit ng isang Colleo brain na hindi sinimulan ng app na ito ang {0}, kaya hindi kumonekta ang Colleo dito. Isara ang brain na iyon, o para gumamit ng brain na ikaw mismo ang nagsimula, i-off ang Awtomatikong simulan ang brain sa Mga Setting > Brain.
+Ginagamit ng ibang program (hindi isang Colleo brain) ang port {0} at ang susunod na {1}, kaya hindi makapagsimula ang brain ng Colleo. Isara ang isa sa mga ito (para makita kung alin: lsof -nP -iTCP:{2} -sTCP:LISTEN), o magtakda ng ibang port sa Mga Setting > Brain.
+Hindi tumatakbo ang brain na sinimulan ng Colleo, kaya hindi kumonekta ang Colleo. Subukan ulit, o para gumamit ng brain na ikaw mismo ang nagsimula, i-off ang Awtomatikong simulan ang brain sa Mga Setting > Brain.
+Pumili ng iba sa Mga Setting > Mga Shortcut > Buksan ang command box.
+Ilagay ulit ang key sa Mga Setting > Mga Modelo.
+Para magamit ang Live, sa Mga Setting > Boses piliin ang Cloud para sa Speech recognition at i-off ang Nananatili sa Mac na ito ang boses.
+Para magamit ang Live, piliin ang Cloud sa halip na {0} sa Mga Setting > Boses > Speech recognition.
+#1261
+Para magamit ang Live, i-off ang Nananatili sa Mac na ito ang boses sa Mga Setting > Boses.
+Para magamit ang Live, simulan ang brain gamit ang cloud --stt, o itakda ang stt sa ~/.config/colleo/config.toml. Kung kakapalit mo lang ng Mga Setting > Boses, subukan ulit maya-maya.
+Mga Setting ng System > Privacy at Seguridad
+Hindi makita ng Colleo ang screen: naka-off ang Screen Recording para sa Colleo. Buksan ang {0} > Pagre-record ng Screen at Audio ng System, i-on ang Colleo (hindi ang iyong terminal), pagkatapos ay isara at buksan ulit ang Colleo. Kung naka-on na ito, alisin ang Colleo gamit ang - at idagdag ang kopyang ito gamit ang +.
+Hindi mabasa o magamit ng Colleo ang ibang app: naka-off ang {0} para sa Colleo, kaya walang ipinapadalang screen at walang naki-click o nata-type. Buksan ang {1} > {2}, i-on ang Colleo (hindi ang iyong terminal). Kung naka-on na ito, i-off at i-on ulit, o alisin ang Colleo gamit ang - at idagdag ang kopyang ito gamit ang +.
+Hindi ka marinig ng Colleo: naka-off ang mikropono para sa Colleo. Buksan ang {0} > Mikropono at i-on ang Colleo, o i-type na lang ang iyong request.
+Tumpak at mabilis, 25 wika sa Europe.
+Pinakamabilis, pero mas maraming nalalaktawang salita. English, French, German o Spanish. Ginagamit ang wika ng iyong Mac bilang default.
+Pinakamaliit, 99 wika. Mga 2 s bawat pangungusap sa Intel Mac; mahina sa iisang salita.
+Tumpak, 99 wika. Mabagal kung walang bagong Mac: mga 10 s bawat pangungusap sa Intel. Gumagamit ng hanggang 4 GB na memory.
+Apple Speech
+Nakapaloob
+Bahagi ng macOS, magaan sa kahit anong Mac. Ang wika mo at English, walang key.
+Hindi ma-install ang modelo ng pagsasalita.
+Hindi maalis ang modelo ng pagsasalita.
+{0} na ang iyong shortcut sa pagsasalita. Ginagamit ng macOS ang {1} para palitan ang keyboard input source sa Mac na ito. Palitan ito sa Mga Setting > Mga Shortcut.
+Kalmado
+Masigla
+Kapansin-pansin
+O bumalik at piliin ang modelong Demo.
+#1281
+sa loob ng {0} ms
+I-on ito rito o mamaya sa Mga Setting > Privacy.
+Isang beses lang magtatanong ang macOS
+$4 bawat buwan. Mag-sign in gamit ang Google, mag-scan ng code, tapos na. Naka-seal ang lahat sa Mac na ito, kaya hindi ito mababasa ng server.
+1. I-scan ito gamit ang iyong telepono o iPad
+2. Kung magtanong ito, ilagay ang code na ito
+2. Ilagay ang code na ito
+mga pahintulot sa macOS
+ay nagbabasa nito…
+ay nagbabasa nito…
+Hanggang noon, piliin ang iyong ChatGPT plan o sarili mong key sa Mga Setting.
+Pinapatakbo ng macOS ang Colleo mula sa isang pansamantalang kopya. Ilipat ang Colleo sa Mga Application, buksan ito mula roon, pagkatapos ay suriin ulit.
+Pindutin ang {0} para mag-type,
+Naka-save sa Colleo ang iyong {0} key, pero sinimulan sa labas ng app ang brain na ito at ginagamit nito ang sariling environment ({1}).
+Ini-stream ng Live ang iyong boses sa modelo nito.
+Naka-sign in ka sa ChatGPT sa Codex CLI, kaya magagamit ng Colleo ang plan na iyon nang walang API key.
+Kasama ito sa iyong Colleo plan.
+Naka-save na ang iyong {0} key.
+Pumili ng ibang modelo sa Mga Setting > Mga Modelo.
+I-paste ito sa Mga Setting > Mga Modelo, o pumili ng ibang modelo.
+#1301
+Hindi ito pumasa sa pagsusuri sa kaligtasan, kaya hindi ito kailanman magiging default.
+Ginagawa rin ito ng Return.
+Mga proyektong ginagawa: {0}
+Naghihintay sa iyo: {0}
+Handa nang tingnan: {0}
+Naghihintay ang {0} sa sagot mo sa {1}
+Binabasa ito ng {0}…
+Binabasa ito ng {0}…
+Naghihintay sa sagot mo
+Nakakatanggap ng mga abiso
+Iyong Mac
+Walang koneksyon. Subukan ulit maya-maya.
+Hindi sumagot ang iyong Mac.
+Offline ang iyong Mac. Makukuha nito ito kapag bumalik na.
+Hindi maipadala ang file.
+Nawala ang koneksyon.
+Tinapos ito ng Mac.
+Naghihintay sa iyong Mac
+Buksan ang Colleo sa iyong Mac. Lalabas dito ang ginagawa nito.
+{0} bago
+#1321
+Mga Channel
+Offline ang Mac mo. Nakikita mo ang huling lagay.
+Walang koneksyon. Sinusubukan ulit…
+Alamin kung kailan ka kailangan ng team
+Makakarating sa iyo ang mga tanong at resulta kahit sarado ang Colleo.
+I-on ang mga notification
+Mga larawan, link, at tala
+Humingi ng kahit ano, parang sa search bar
+Sagot mo
+Offline ang Mac mo
+Tingnan ang screen
+Ano ang dapat gawin ng Mac mo?
+Isulat ito tulad ng sa search bar.
+Magtanong sa Mac
+Gumuhit
+Gagawa ng plano ang Mac mo. Tatanungin ka muna bago may magsimula.
+Mga larawan, link, at tala mula sa iyo at sa mga kasamahan mo.
+Sumulat ng tala o mag-paste ng link
+Panoorin si {0}
+Sabihan si {0}
+#1341
+Bumati
+Dito nagsusulat ang mga kasamahan mo habang nagtatrabaho.
+Mensahe, @ para sa isang tao
+Buksan ang PDF
+Alisin ang {0} sa board
+Alisin ito sa board?
+Alisin
+Ang plano
+Huwag gawin
+Wala pang plano
+Isulat sa ibaba kung ano ang dapat gawin.
+{0} file ang nabago. Hindi magbabago ang folder mo hangga't hindi ka nagme-merge.
+I-merge ang natapos na gawa sa folder mo?
+I-merge
+Markahan bilang nalutas
+Ihinto ang proyekto? Mananatili ang mga natapos na hakbang.
+Pindutin nang matagal para magsalita
+Guhit, litrato, o tala
+Ipinapadala…
+Nagpapakita ang board ng mga larawan, video, at PDF file.
+#1361
+Litrato mula sa telepono
+Nasa board at nasa chat na ito.
+Ipakita sa team
+Mabilisang guhit
+Gamit ang daliri o Pencil
+Mabilisang tala
+Isang sticky note sa board
+Isang tala para sa board
+Isulat ito
+Ipaskil
+Litrato o file
+Larawan, video, o PDF
+Handa na para sa iyo
+Baguhin ang {0}
+Offline ang Mac mo. Subukan ulit kapag nakabalik na.
+Website, thesis, biyahe…
+Sino ang gagawa
+Pumili ng kahit isang kasamahan.
+Alisin ang {0}? Mananatili ang sarili mong folder.
+Alisin ang proyekto
+#1381
+Unang gawain
+Ano ang dapat nilang gawin? Puwede mo rin itong sabihin mamaya.
+Kung saan mapupunta ang mga file
+Bagong folder
+Pareho sa {0}
+Gumawa
+Bigyan ng pangalan ang proyekto.
+Isang salita, gaya ng Mia
+Disenyo, pananaliksik, pagsusuri…
+Gamitin ang buong screen
+Magtatanong muna sa iyo
+Nang hindi nagtatanong
+Bagong kasamahan
+Bigyan ng pangalan ang kasamahan mo.
+Alisin si {0} sa team mo?
+Alisin ang kasamahan
+Lalabas dito ang mga setting ng Mac mo kapag bukas na roon ang Colleo.
+Device na ito
+Mga Notification
+Lahat ng mahalaga
+#1401
+Kapag kailangan lang
+Mga Animation
+Naka-on ang Bawasan ang Paggalaw, kaya mga fade lang ang ipinapakita
+Sa Mac mo lang puwedeng payagan ang Colleo na gamitin ang totoong mouse mo, i-off ang mga tanong nito, mga key, at mga pahintulot sa macOS.
+Maliit at mabilis
+Kaunting talbog
+Mga talon, banat, at mas matinding talbog
+Mga tanong, resulta, at pag-usad
+Kapag kailangan lang ako
+Mga tanong at pahintulot
+Makikita mo ito kapag binuksan mo ang Colleo
+Sa iPhone at iPad, idagdag ang Colleo sa Home Screen mo at buksan ito roon. Pagkatapos, gagana na ang mga notification.
+Ito ay “{0}” sa Mac mo. Puwede mo itong alisin doon sa Mga Setting, Telepono at iPad.
+Naka-block ang mga notification para sa Colleo sa mga setting ng telepono mo.
+Maririnig mo ang lahat ng mahalaga.
+Maririnig mo ang Colleo kapag kailangan ka.
+Hindi ma-on ang mga notification. {0}
+Sumulat ng sagot
+Screen ng Mac mo
+Window ni {0}
+#1421
+Kinukuha ang larawan…
+Naka-pause, mabagal ang koneksyon. I-tap para manood.
+Panoorin
+Guhitan ito
+Wala pang larawan.
+Kaliwa
+Kanan
+Taas
+Baba
+Screen ng Mac mo, nasa kontrol mo
+Caps lock
+Pointer
+Pindot
+Trackpad
+Keyboard
+Mga key ng telepono
+Mga key ng computer
+Nagta-type
+Field
+Isara ang keyboard
+#1441
+Mag-type sa Mac mo
+Diretso sa Mac mo ang tina-type
+Isulat muna, saka ipadala sa Mac mo
+Gumawa muna ng proyekto, para makita ito ng team.
+Hindi puwedeng guhitan ang larawang ito.
+Lugar ng pagguhit
+Itim
+Pula
+Asul
+Berde
+Magsabi ng kahit ano, @ para sa isang tao
+Ilang salita tungkol dito
+Mga tala tungkol sa {0}
+Sketch
+Guhitan ang larawan
+Nakikinig… bitawan para ipadala
+Payagan ang mikropono para sa Colleo sa mga setting ng telepono mo.
+Pindutin nang matagal ang button habang nagsasalita.
+Naipadala
+Hindi mabasa ang recording na iyon. Subukan ulit.
+#1461
+Ilagay ang Colleo sa Home Screen mo
+Idagdag sa Home Screen
+Doon lang ito makakapagpadala ng mga notification sa iyo.
+Gamitin na lang sa browser
+Teleponong Android
+Code mula sa Mac mo
+Walang koneksyon. Subukan ulit.
+Kumonekta sa Mac mo
+Sa Mac mo, buksan ang Colleo, pagkatapos ay Mga Setting, Telepono at iPad. Ilagay ang code na nakikita mo roon.
+Walang laman ang file.
+Mas malaki sa {0} MB ang file.
+Wala na ang file na ito.
+Para sa mga live na koneksyon ang address na ito.
+Hindi pa pinoprotektahan ng Cloudflare Access ang address na ito, o hindi ka naka-sign in. Mananatiling sarado ang Colleo hanggang noon.
+Walang ganyang file.
+Walang laman dito.
+Hindi mula sa app na ito.
+Hindi naka-pair ang teleponong ito.
+Hindi iyon gumana. Subukan ulit.
+Hindi na valid ang code na ito. Kumuha ng bago sa Mac mo.
+#1481
+Masyadong maraming subok. Kumuha ng bagong code sa Mac mo.
+Hindi iyon ang code. Tingnan ito sa Mac mo.
+Telepono
+Hindi iyon kayang gawin ng Mac.
+Masyado nang maraming naghihintay para sa Mac mo.
+Hindi nakakonekta sa Mac mo ang server na ito. Huwag itong gamitin, at i-update ang Colleo sa Mac mo.
+Hindi mabuksan ang isang mensahe.
+Ubos na ang oras ng live screen ngayong buwan. Magsisimula ito ulit sa susunod na buwan.
+Walang ganyang bahagi.
+Naabot na ang limitasyon ngayong buwan.
+Natapos na ang server plan ng account na ito.
+Mag-sign in muna.
+Walang server plan ang account na ito.
+Walang code sa Mac mo ngayon. Kumuha ng bago roon.
+Masyadong maraming subok. Maghintay ng isang minuto.
+Natapos na ang plan mo. I-renew ito para magpatuloy.
+Hindi ganyan gumagana ito.
+Hindi naka-sign in ang Mac na ito.
+Malapit nang mabura ang data mo sa Colleo
+May {0} device ang account na ito. Mag-alis muna ng isa sa Mac mo.
+#1501
+May isa pang device na ikinokonekta. Subukan ulit maya-maya.
+Hindi sumagot ang Mac mo. Tiyaking naka-on ito at online.
+Puno na ang 5 GB para sa mga file. Mag-alis ng kahit ano sa isang board.
+May bagong Mac ang account mo
+Naabot na ang limitasyon ngayong buwan. Magsisimula ito ulit sa susunod na buwan.
+Hindi pa sumasagot ang bagong address. Maghintay ng isang minuto at pindutin ang Subukan ulit.
+Sabi ng Cloudflare: {0}
+Walang naaabot na account ang token na ito. Sa ilalim ng Account Resources, piliin ang account mo, saka i-paste ang bagong token.
+Saang Cloudflare account ito dapat ilagay?
+Anong email address ang gusto mong gamitin sa pag-sign in sa telepono mo?
+Hindi tinatanggap ng Cloudflare ang token na ito. Gumawa ng bago at i-paste ang lahat ng ito.
+Maaaring hindi magamit ng token ang “{0}”. Sa pahina ng token ng Cloudflare, idagdag ang “{1}” na may Edit, saka i-paste ang bagong token.
+Para sa ibang Cloudflare account ang token na ito kaysa sa server ng telepono. Gamitin ang account na ipinang-set up mo nito.
+Hindi maabot ang Cloudflare ({0}). Tingnan ang koneksyon mo sa internet at subukan ulit.
+Buksan nang isang beses ang Zero Trust sa Cloudflare at piliin ang libreng plan. Saka pindutin ang Subukan ulit.
+I-on nang isang beses ang R2 storage sa Cloudflare. May libreng bahagi ito, pero humihingi ang Cloudflare ng paraan ng pagbabayad. Saka pindutin ang Subukan ulit.
+Hindi naprotektahan ng pag-sign in ang address, kaya isinara ito ulit. Pindutin ang Subukan ulit.
+kumonekta muna sa internet, para maalis ang mga telepono at ang data nila
+Nasa Mac na ito ka na.
+Naka-off ang pagtingin sa screen. Sa Mac mo, i-on ito sa Mga Setting, Telepono at iPad.
+#1521
+Naka-off ang pagkontrol sa Mac mo. Sa Mac mo, i-on ito sa Mga Setting, Telepono at iPad.
+May ibang device na kumokontrol sa Mac mo ngayon.
+Hindi ito pinayagan ng Mac mo.
+Hindi mula sa telepono mo ang file na iyon.
+Wala na ang proyektong iyon.
+Pumili muna ng proyekto.
+Sa Mac mo lang ito puwedeng baguhin.
+Hindi iyon isa sa mga pagpipilian.
+Nagtatrabaho ang Mac mo. Baguhin ito kapag tapos na, o ihinto muna ito.
+Walang narinig. Pindutin nang matagal ang button habang nagsasalita.
+Nasagot na iyon.
+Pumili ng isa sa mga sagot.
+Hindi gumagamit ng app si {0} ngayon.
+Walang live na larawan sa ngayon.
+Hindi dumating ang file. Ipadala ito ulit.
+Nagtatanong ang Mac mo
+Gusto nitong gamitin ang mouse at keyboard mo. Sumagot sa Mac mo. {0}
+Tapos na ang Mac mo
+Hindi iyon gumana sa Mac mo.
+Hindi iyon nagawang text ng Mac mo. I-type ito, o i-set up ang speech sa mga setting ng Colleo.
+#1541
+Magsulat muna ng sagot.
+Hindi dumating ang drawing. Ipadala ito ulit.
+Masyadong malaki ang file.
+Hindi dumating nang buo ang file. Ipadala ito ulit.
+Nagtanong si {0}
+Wala na ang kasamang iyon.
+Sa Mac mo lang puwedeng hayaan ang isang kasama na gamitin ang buong screen nang hindi nagtatanong.
+Nagbago ang plano. Tingnan ito ulit.
+Sabihin kung ano ang dapat gawin ng Mac mo.
+Hindi naka-install ang {0} sa Mac na ito
+tumigil ang app sa pagpapadala ng screen: {0}
+naka-off ang live mode habang nananatili sa Mac na ito ang boses
+{0}: I-stream ng live mode ang boses mo sa model nito
+Walang narinig na salita
+Walang nagawa: tumigil ang app sa pagpapadala ng screen ({0}).
+Wala pang frame ng screen: kailangan ng Colleo ng Pagre-record ng Screen para kumilos.
+Tina-transcribe pa, subukan ulit
+Walang audio: pindutin nang matagal ang mga talk key
+Hindi tumakbo ang “{0}”: {1}
+pumili ng kahit isang kasama para sa proyektong ito
+#1561
+ihinto muna ang proyekto, o i-merge ang gawa nito
+hindi nakakonekta ang app
+wala pang proyektong pag-uusapan
+kailangan ng meeting ng proyektong ginagawa na
+wala na ang proyektong iyon
+sabihin kung ano ang dapat gawin ng team mo
+may gawa pa ang kasamang ito sa {0}
+Kailangan ng Apple speech ang Colleo app.
+Hindi sumagot ang Apple speech
+Tinatapos pa ang huling hakbang. Sabihin ulit iyon.
+Hindi iyon marinig: {0}
+kailangan ng mga hakbang para sa pag-edit ng plano
+sabihin kung ano ang babaguhin
+naubusan ng oras ang hakbang
+Hindi nakagawa ng plano ang model. Subukan ulit, o pumili ng ibang model.
+ipinapakita ng board ang mga larawan (png, jpg, gif, webp, heic), video (mp4, mov), at PDF file
+walang folder na {0}
+hindi pa git project ang {0}, kaya hindi makakagawa ang mga kasama sa kopya nito
+hindi ma-merge ng git: {0}
+sumasalungat ang na-merge na gawa sa kopyang ito
+#1581
+binago ang parehong mga linya sa magkabilang panig:
+tumigil sa pagsagot ang {0}
+nagpadala ang {0} ng higit sa kayang basahin ng Colleo
+ginagawa pa ng team ang proyektong ito
+walang nakatalaga sa “{0}”
+kailangan ng isang proyekto ng kahit isang kasama
+may gawa pa si {0} sa proyektong ito
+walang natapos na ime-merge
+ihinto ng user ang gawa
+hanggang {0} kasama lang ang puwede sa isang team
+isang salita lang ang pangalan, gaya ng Mia
+may kasama nang {0} ang pangalan
+Hindi nakabukas ang Colleo sa Mac mo.
+I-tap ang Ibahagi sa Safari.
+Piliin ang “Idagdag sa Home Screen”.
+Buksan doon ang Colleo at ilagay ang code mula sa Mac mo.
+Kapareho ng device na ito
+Hindi pa bukas ang mga account. Libre ang app mismo at hindi nangangailangan nito.
+Sinimulan ang pag-sign in na ito sa ibang lugar, o masyado itong natagalan.
+Hindi kinumpirma ng Google ang pag-sign in.
+#1601
+Hindi para sa pag-sign in na ito ang sagot ng Google.
+Walang nakumpirmang email address ang Google account na ito.
+Protektahan ang account mo
+Ang 6 na digit mula sa app
+Kailangan ng Colleo ng pangalawang hakbang, dahil papunta sa computer mo ang account na ito. I-scan ito gamit ang Google Authenticator o iba pang authenticator app.
+Hindi ko ito ma-scan
+Ilagay ang key na ito sa app:
+Ilagay ang code mo
+Code
+Buksan ang authenticator app mo at ilagay ang 6 na digit para sa Colleo. Kung nawala mo ang app, gamitin ang isa sa mga recovery code mo.
+Masyadong maraming maling code. Maghintay ng 15 minuto at subukan ulit.
+Hindi iyon ang code. Tingnan kung tama ang oras ng telepono mo, at gamitin ang pinakabagong code.
+Itago ang mga code na ito
+Bawat isa ay magpapapasok sa iyo nang isang beses kung mawala mo ang authenticator app mo. Isulat ang mga ito o i-save sa password manager. Hindi mo na ulit makikita ang mga ito.
+Na-save ko na ang mga ito
+Aming server
+Nakakonekta at selyado ang telepono at iPad mo. 200 oras ng live screen bawat buwan, 5 GB para sa mga file.
+Piliin ang server
+Kasama ang AI
+Naka-built in ang GLM 5.3 Flash sa Colleo. Hanggang $15 ng paggamit ng AI, hindi bababa sa $7.50, binibilang sa opisyal na presyo ng model.
+#1621
+Piliin ang AI
+Pareho
+Ang server at ang AI sa isang bayaran.
+Piliin ang pareho
+Mag-sign out sa device na ito
+I-type ang DELETE
+Burahin ang account ko
+Umalis
+Tatapusin nito ang plan mo ngayon, at buburahin ang account at lahat ng nakaimbak sa aming server. Hindi gagalawin ang Mac at mga proyekto mo.
+Paparating na ang bayad mo
+Pumili ng plan
+Hindi pa ito nakukumpirma ng Polar. Karaniwan itong tumatagal ng ilang segundo.
+Magbubukas na ang pagbabayad.
+Na-save na ang account mo.
+Naka-sign in bilang {0}. Handa na ang account mo kapag nabayaran ang isang plan. Puwede kang magkansela anumang oras.
+Kumusta {0}
+Server, bayad hanggang {0}
+Natapos na ang server plan. Mababasa mo ang data mo hanggang {0}.
+Baguhin, kanselahin o tingnan ang mga resibo
+Naka-sign in bilang {0}.
+#1641
+Ang plan mo
+Ikonekta
+Sa Mac mo, buksan ang Colleo, tapos Mga Setting, Telepono at iPad, at piliin ang Gamitin ang server ng Colleo.
+Sa telepono mo, i-scan ang code na ipinapakita ng Mac mo, o buksan ang
+Magsimula sa Mac mo
+Sa Colleo, buksan ang Mga Setting, Telepono at iPad, at piliin ang Gamitin ang server ng Colleo.
+Ikonekta ang Mac na ito?
+Oo, ikonekta ito
+May ipinapakitang numero ang Mac mo. Ito ba iyon?
+Magpatuloy lang kung kakapindot mo lang ng button sa Colleo sa sarili mong Mac. Madidiskonekta ang Mac na kasalukuyang nakakonekta sa account na ito.
+Nakakonekta na ang Mac mo
+Bumalik sa Colleo sa Mac mo. Ipinapakita roon ang code para sa telepono mo.
+Hindi mula sa site na ito
+Bumalik at subukan ulit.
+Mag-sign in sa Colleo
+Kailangan mo lang ng account para sa aming server o sa kasamang AI. Bago rito? Ang parehong button ang gagawa ng account mo.
+Magpatuloy gamit ang Google
+Walang nabura
+I-type ang DELETE sa malalaking titik para burahin ang account.
+Nabura na ang account mo
+#1661
+Natapos na ang plan at wala na ang nakaimbak na data. Patuloy na gagana ang app sa Mac mo.
+Hindi maabot ang pagbabayad
+Walang nagbago. Subukan ulit pagkalipas ng ilang minuto.
+Walang laman dito
+Pumunta sa account mo
+Privacy
+Mga Tuntunin
+Code para sa authenticator app mo
+{0}% tapos na
+Nakabukas
+Nakatiklop

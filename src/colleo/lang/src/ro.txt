@@ -1,0 +1,1755 @@
+#1
+Antigravity CLI (agy) nu este instalat. Instalează-l de pe antigravity.google/docs/install, apoi autentifică-te aici.
+Autentificare anulată.
+Folosește AGY ca model principal
+FOARTE RISCANT
+Folosește planul meu Antigravity
+Router automat
+Personalizat ({0})
+Verifică din nou
+Cotă Antigravity Gemini
+Reîmprospătează
+Fereastră săptămânală
+{0}: {1} la sută rămas
+Finalizează autentificarea pe pagina deschisă de Antigravity în browser.
+Anulează
+Nu s-a deschis nicio pagină? Deschide pagina de autentificare
+Încearcă din nou
+Autentifică-te cu Antigravity
+Rulează agy login pentru tine, apoi trece Colleo pe planul tău Antigravity. Antigravity își păstrează propria autentificare; Colleo nu o vede niciodată.
+Brain nu a răspuns. Încearcă din nou într-un moment.
+Local
+#21
+inaccesibil ({0})
+{0} la {1}
+Raport copiat
+Nu s-a putut copia
+Oprit: modul s-a schimbat.
+Salut, sunt Colleo. Ține apăsate tastele de vorbire și spune-mi ce să fac.
+Caută actualizări…
+Fără sunet de la microfon
+Se pornește Brain
+Niciun Brain cu care să vorbesc: Live este dezactivat
+Demo
+{0} · {1} fps
+Găsește cel mai evident buton de pe ecran și spune ce face. Simulare: nu schimba nimic.
+derulează în jos
+Prima privire s-a oprit înainte să se termine.
+Simularea s-a oprit înainte să se termine.
+Oprit
+Oprit înainte să se termine.
+Microfon oprit: Live este dezactivat
+Microfon oprit: fără sunet
+#41
+Microfon indisponibil
+Se pornește
+Urmează: {0}
+Am înțeles: {0}
+Preluarea funcționează în modul Fundal
+Modul Drive îți folosește deja mouse-ul.
+Treci mai întâi în modul Fundal: acest mod nu acționează niciodată.
+Permite mai întâi Monitorizare introducere
+Copiat
+Neconectat la Brain.
+Se inserează
+Nimic de inserat
+Inserarea nu a rulat
+Simulare: planificat, nimic tastat
+Inserat
+Sarcina s-a oprit înainte să se poată termina.
+Eșuat: {0}
+Tastat „{0}”
+Clic
+Dublu clic
+#61
+Apăsat {0}
+Derulat
+Tras
+Desenat o linie
+A rulat singur până la {0} s
+Mutat
+Așteptat {0} ms
+Spus „{0}”
+Gata
+Privit mai atent
+Apăsat
+Focalizat
+Deschis {0}
+Indicat
+Indicat spre „{0}”
+Desenele au fost șterse
+Codex CLI nu este instalat. Instalează-l (github.com/openai/codex), apoi autentifică-te aici.
+Folosește planul meu ChatGPT
+Finalizează autentificarea pe pagina deschisă de Codex în browser.
+Autentifică-te cu ChatGPT
+#81
+Rulează codex login pentru tine, apoi trece Colleo pe planul tău ChatGPT. Codex își deschide pagina de autentificare și o păstrează; Colleo nu o vede niciodată.
+Mută {0} în sus
+Mută {0} în jos
+Elimină {0}
+Autentifică-te în AGY sau Claude Code, ori salvează o cheie API, ca altul să poată prelua.
+Primul lucrează. Următorul preia când un plan se epuizează.
+Adaugă alt plan sau altă cheie care să preia când acesta se epuizează.
+Adaugă
+Înainte de a folosi o cheie plătită
+Întreabă-mă
+Folosește-o direct
+RISCANT
+Conexiune riscantă
+Conexiune stabilă
+Activat
+Activează mai întâi Permite modul Drive în Configurări
+Simulare
+Fundal
+Drive
+Ghid
+#101
+Arată ce ar face. Nu dă clic pe nimic.
+Acționează în aplicațiile tale în timp ce tu continui să lucrezi. Cursorul tău rămâne pe loc.
+Folosește mouse-ul și tastatura ta reale. Mișcă pentru a prelua.
+Explică, indică și desenează. Tu dai clic; nu acționează niciodată.
+{0} controlează acest Mac
+Oprește
+Astăzi
+Ieri
+Mai demult
+Caută sarcini
+Încă nu sunt sarcini
+Nicio sarcină nu se potrivește căutării
+Rulează din nou în Simulare
+Copiază jurnalul
+{0} {1} · {2} · {3} acțiuni · {4}
+Vezi
+Trimite
+Gândește
+Acționează
+Aplicație
+#121
+Verifică
+A așteptat după tine
+{0} {1} ms
+Acțiunea {0}, {1}, {2} secunde: gândire {3} milisecunde, acțiune {4}
+Ollama, pe acest Mac
+Datele rămân pe acest Mac
+Datele merg la {0}
+Demo rulează pe acest Mac și nu acționează niciodată. Arată un plan și unde ar acționa. Alege un model real ca să faci treabă.
+O simulare fără model, fără cheie și fără permisiune: Colleo transformă cuvintele într-o derulare și o arată. Nimic nu se mișcă, nimic nu se capturează și nimic nu pleacă de pe acest Mac.
+Se pornește Colleo pe acest Mac
+Gata{0}: „{1}” a devenit o derulare, fără model. Simulare, nimic nu s-a mișcat.
+Vezi mai întâi cum funcționează: încearcă „{0}”
+Încearcă „{0}” din nou
+Vezi mai întâi cum funcționează: încearcă {0}
+Fără cheie · simulare
+Model Demo
+Doar te uiți? Folosește modelul Demo
+Un model prestabilit, fără cheie și fără rețea, pentru o primă privire
+Autentificat pe acest Mac
+Întreabă din nou Codex dacă ești autentificat
+#141
+Se caută agenți autentificați pe acest Mac
+Niciun plan ChatGPT nu este autentificat încă pe acest Mac.
+Codex este pe acest Mac, dar nu este autentificat cu ChatGPT. Autentifică-te ca să folosești planul tău ChatGPT, fără cheie API.
+Ai un plan ChatGPT? Colleo îl poate folosi prin Codex, instrumentul oficial OpenAI, fără cheie API.
+Colleo întreabă fiecare instrument doar dacă este autentificat. Nu îi deschide niciodată fișierele de autentificare.
+Săptămânal {0}% rămas
+Include AGY Live Voice
+Selectat
+{0}: selectat
+Configurează manual
+O cheie API, păstrată în Portchei, sau un model care rulează pe acest Mac
+Deschide
+Plan ChatGPT: {0}
+Serviciu
+Alege un serviciu
+Compania sau routerul a cărui cheie API o folosești
+Obține o cheie
+Deschide {0} în browser
+Cheie salvată, neverificată
+Cheie salvată în Portchei
+#161
+Înlocuiește
+Înlocuiește cheia
+Lipește o nouă cheie {0}
+Lipește cheia ta {0}
+Cheie API {0}
+Verificată cu {0}, apoi salvată în Portchei de autentificare, niciodată într-un fișier. Return face asta.
+Se verifică
+Verifică și salvează
+Verifică și salvează cheia
+Întreabă {0} dacă cheia funcționează (o cerere gratuită, fără captură de ecran), apoi o salvează în Portchei de autentificare
+Salvează fără verificare
+Salvează cheia în Portchei de autentificare fără să întrebe {0}
+Nu s-a putut salva în Portchei. Încearcă din nou.
+Păstrată ca {0} în Portchei de autentificare.
+Model
+Nume model
+ID-ul modelului pentru {0}
+Doar {0}
+Tot ecranul
+Doar acest Mac
+#181
+Aude
+Rezultate pentru Jev: Jev Lindqvist
+Nicio căutare încă
+Exercițiu: Director
+Caută persoane
+Caută
+„Caută în director după Jev”
+Sferă inactivă · atinge sau tastează
+text buton
+Neselectat
+Alege {0} pentru {1}
+Dezactivat
+Am înțeles
+Continuă
+Acceptă ce se trimite și către cine, apoi merge mai departe. Nimic nu se trimite înainte de asta.
+Finalizează configurarea. Poți schimba toate acestea în Configurări.
+Merge la Voce
+Merge la {0}
+Merge la pasul următor
+Toți cei patru pași sunt gata. Exercițiu, opțional.
+#201
+Pasul {0} din {1}: {2}
+Înapoi
+Merge la pasul anterior. Esc merge și el înapoi.
+Omite
+Păstrează valorile implicite și merge la {0}
+Păstrează valorile implicite și finalizează configurarea
+{0} din 3 permise
+Acceptă mai întâi ce se trimite
+Alege-ți agentul
+Planifică fiecare pas. Folosește un cont deja pe acest Mac sau configurează unul.
+Ce se trimite și către cine
+Nimic nu pleacă de pe Mac-ul tău până nu ești de acord.
+Toate permise
+Colleo poate vedea, auzi și acționa. Nimic altceva de făcut aici.
+Lasă Colleo să vadă, să audă și să acționeze
+Cele permise se restrâng. Fiecare buton deschide pagina potrivită în Configurări sistem.
+Vorbește cu el
+Alege un model vocal ca să păstrezi vocea pe acest Mac. Răspunsurile apar scrise pe ecran.
+Cunoaște-ți echipa
+Colegii fac munca reală la proiecte. Configurează-i pe rând; unul singur e de ajuns ca să începi.
+#221
+Încearcă în siguranță
+Opțional. O aplicație de test, chiar aici; nimic de pe Mac nu este atins.
+Partajează
+Mod privat: o singură aplicație
+Valori implicite Seif confidențial
+Aplicațiile semnate pot fi aprobate în bloc mai târziu. Binarele nesemnate sau ad-hoc, terminalele, shell-urile, gazdele de scripturi și managerii de parole rămân excluși implicit.
+Aplicația de partajat
+Alege o aplicație
+Aplicația de partajat în modul privat
+Se trimit doar ferestrele acestei aplicații. Restul este înnegrit.
+Apasă butoane și tastează pentru tine. Se oprește în clipa în care atingi mouse-ul.
+Înregistrare ecran
+Vede ecranul ca să știe unde să facă clic.
+Microfon
+Te aude cât timp ții apăsate tastele de vorbire.
+Permis
+{0}: permis
+Permite
+Deschide Configurări
+Înainte
+#241
+Încă nu
+{0}: încă nepermis
+Permite {0}
+Deschide Configurări sistem pentru {0}
+Mac-ul tău restricționează accesul la microfon.
+Arată-mi
+Rulează din nou
+Colleo caută într-un director de test din imaginea de mai sus. Nimic de pe Mac nu este atins.
+Test: {0}
+Sau încearcă o simulare pe propriul ecran
+Sau încearcă „{0}” pe ecranul tău
+Încearcă o simulare pe propriul ecran
+Încearcă {0} pe ecranul tău
+Simulare: Colleo se uită și planifică pe ecranul tău real, fără să facă clic. Folosește modelul ales de tine.
+Mod
+Fundal: acționează pentru tine
+Ghid: indică, tu faci clic
+Apasă Esc de două ori pentru a opri totul, oricând.
+Apasă Escape de două ori pentru a opri totul, oricând.
+Întreabă mai întâi înainte de trimiteri, ștergeri, achiziții, plăți și parole.
+#261
+Pentru obiective vagi, Colleo întreabă sau oferă opțiuni în bara Colleo.
+Deschide Colleo la autentificare
+Pornește Colleo când te autentifici
+Ține minte sarcinile mele recente
+Păstrate pe acest Mac. Un scurt rezumat este trimis cu fiecare solicitare.
+Memoria sarcinilor recente și a preferințelor exprimate
+Deschide Colleo oricând din pictograma din bara de meniu sau deschide din nou aplicația din Finder.
+deschide Colleo din orice aplicație, chiar și când pictograma din bara de meniu este ascunsă.
+Apasă {0} pentru a deschide Colleo din orice aplicație, chiar și când pictograma din bara de meniu este ascunsă.
+Se planifică pe ecranul tău
+A rulat instantaneu. Simulare, nimic nu s-a mișcat.
+Au fost planificați {0} pași. Nu s-a făcut niciun clic.
+S-a găsit un rezultat: Jev Lindqvist.
+O aplicație
+Urmărește cum caută într-o aplicație de test.
+Ai spus: caută Jev în director.
+Se face clic în câmpul de căutare
+Se tastează Jev
+Se apasă Căutare
+Gata. Cursorul tău nu s-a mișcat deloc.
+#281
+Ține apăsat
+pentru a vorbi, în orice aplicație.
+Sau apasă
+pentru a tasta din orice aplicație — fără microfon.
+Sau apasă {0} pentru a tasta din orice aplicație, fără microfon.
+Modul vocal live AGY este gata
+Folosește abonamentul tău Antigravity (antigravity-live:auto) cu întrerupere instantanee și fără chei API.
+Fără cheie
+Rostește și răspunsurile
+Dezactivat implicit. Răspunsurile sunt mereu scrise pe ecran; această opțiune le citește și cu voce tare.
+Activează sau dezactivează răspunsurile rostite. Răspunsurile rămân scrise pe ecran în ambele cazuri.
+Voce răspuns
+Pe acest Mac
+Redă un răspuns de test
+Rostește o frază de probă cu vocea aleasă. Nu necesită microfon.
+Rostit pe acest Mac. Nimic nu pleacă de pe el.
+Textul fiecărui răspuns merge la OpenAI.
+Necesită o cheie OpenAI. Până atunci, vorbește pe acest Mac.
+Vorbire în text
+Vorbirea pe dispozitiv nu face parte din acest Brain. Colleo.dmg o include. Poți folosi în continuare cloudul.
+#301
+Vocea ta rămâne pe acest Mac, așa că modul Live rămâne oprit. Textul a ceea ce spui merge în continuare la modelul tău.
+Recomandat · {0}
+Se descarcă {0}%
+Descarcă
+Descarcă {0}
+Descarcă {0} o singură dată de pe Hugging Face, verifică fiecare fișier, apoi îți păstrează vocea pe acest Mac
+Anulează descărcarea
+Oprește descărcarea {0}. Nimic descărcat parțial nu este păstrat.
+În uz
+{0}: în uz
+Folosește
+Folosește {0}
+Este deja pe acest Mac. Transformă vocea în text aici.
+Cloud
+Fără descărcare. Vocea ta merge cu solicitarea ta, către companiile cu care ai fost de acord.
+Vorbire în text în cloud: în uz
+Folosește vorbire în text în cloud
+Trimite vocea ta cu solicitarea în loc să o păstreze pe acest Mac
+Progres descărcare
+{0} la sută
+#321
+Colleo · {0}
+Fă clic pentru a comuta dialogul de stare
+Ascult…
+Rândul tău. Predă controlul când ai terminat
+În pauză: ai mișcat mouse-ul
+În pauză
+Folosești mouse-ul ·
+Ascult, vorbește oricând
+Mă gândesc…
+Lucrez…
+Te aștept
+Ceva nu a mers bine
+Se conectează…
+Gata
+Nu
+Aprobă
+Închide
+Plan · {0} din {1}
+Predă controlul
+Reia
+#341
+Mișcă mouse-ul pentru pauză · Esc de două ori oprește
+Fă clic pentru a deschide bara Colleo
+Oprește sarcina
+Răspunde…
+Colleo pornește. Această pagină se completează într-o clipă.
+Acest Colleo aduce o aplicație de telefon mai nouă. Telefoanele tale rămân conectate.
+Rulează în propriul tău cont Cloudflare, unde un plan gratuit este de obicei suficient. Doar tu și membrii acelui cont vă puteți autentifica, iar fiecare dispozitiv are nevoie și de un cod de pe acest Mac. Planurile, chatul și imaginile de pe panou sunt copiate acolo.
+Vezi progresul echipei, răspunde la întrebări, discută, desenează și vorbește de pe telefon sau iPad.
+Serverul Colleo
+Folosește serverul Colleo
+Propriul tău server
+Gratuit cu majoritatea conturilor Cloudflare. Configurarea durează cam cinci minute.
+Configurează-l pe al meu
+Nu acum
+Creează o cheie la Cloudflare
+Pagina este completată pentru tine. Alege Continue to summary, apoi Create Token. Dacă „Access: Service Tokens” nu este în listă, adaugă-l cu Edit.
+Deschide Cloudflare
+Lipește-o aici
+Colleo o folosește o singură dată pentru configurare și nu o păstrează. O poți șterge de la Cloudflare după aceea.
+Lipește cheia
+#361
+Actualizează
+Configurează
+Autentifică-te în browser. Afișează acest număr:
+Numărul {0}
+Dacă arată altul, nu continua acolo.
+Deschide pagina din nou
+Se configurează
+Durează aproximativ un minut.
+Mai este nevoie de un lucru.
+Acest Mac nu este conectat la serverul tău de telefon în acest moment. Încearcă din nou singur.
+Conectează un telefon sau iPad
+Conectează altul
+Actualizează aplicația de telefon…
+Browser
+Deschide acum
+Văzut ultima dată {0}
+Elimină
+Telefoanele pot vedea ecranul acestui Mac
+Doar cât timp te uiți la el. Ferestrele colegilor tăi pot fi urmărite oricând.
+Telefoanele pot controla acest Mac
+#381
+Propriul tău mouse și tastatură, de pe un telefon sau iPad asociat, după ce apeși Control acolo. Oricine ține acel dispozitiv deblocat poate face atunci ce poți face tu aici.
+Folosești serverul Colleo ca {0}. Ce văd telefoanele tale este sigilat mai întâi pe acest Mac.
+Deschide pagina contului meu
+Te autentifici la {0} ca {1}. Toți cei din contul tău Cloudflare se pot autentifica și ei, cu datele lor Cloudflare, și au nevoie de un cod de pe acest Mac pentru a conecta un dispozitiv.
+Dezactivează…
+Dezactivezi aplicația pentru telefon și iPad?
+Dezactivează
+Toate telefoanele sunt deconectate și ce au văzut este șters de pe server. Planul tău continuă până îl anulezi din pagina contului tău.
+Toate telefoanele sunt deconectate și ce au văzut este șters de pe server. Serverul gol „{0}” rămâne în contul tău Cloudflare până îl ștergi de acolo.
+Cod cu adresa {0}
+Autentifică-te ca {0}. Pe un iPhone sau iPad, adaugă pagina pe Ecranul principal și deschide-o de acolo.
+Autentifică-te cu {0} sau cu Cloudflare dacă ești membru al contului. Pe un iPhone sau iPad, adaugă pagina pe Ecranul principal și deschide-o de acolo.
+Funcționează o singură dată, timp de zece minute.
+Se protejează cu autentificarea ta
+În ce cont ar trebui să ruleze?
+Doar ghid
+Mouse-ul tău
+Simulare
+Cum funcționează
+Mod de introducere
+#401
+Viteză
+Prudent
+Normal
+Rapid
+Siguranță
+Așteaptă răspunsul meu
+Verificare inteligentă de siguranță
+Oprit: reguli simple de cuvinte decid ce are nevoie de acordul tău.
+Planuri de lucru
+Pornește planurile singur
+Pașii riscanți întreabă oricum.
+Timp de revizuire
+{0} secunde
+Pe ecranul Mac-ului
+Notă de progres
+Insulă în partea de sus
+Previzualizare live
+Animații Tablou de bord
+Sunet pentru momente importante
+Când un proiect este gata sau are nevoie de tine.
+#421
+Desenează ghidaj
+Voce și memorie
+Rostește răspunsurile pe Mac
+Ține minte ce contează pentru tine
+Previzualizare live Colleo
+ÎN PAUZĂ
+LUCREAZĂ
+Progres plan Colleo
+Se lucrează
+Nu a funcționat
+Omis
+Neînceput
+Plan propus
+Plan
+Renunță la acest plan (Esc)
+Închide planul
+Renunță la acest plan
+Se schimbă planul…
+{0} din {1} gata
+Am presupus:
+#441
+Afișează detaliile
+Pas
+Elimină acest pas
+Mută mai sus
+Mută mai jos
+Dă acest pas altcuiva
+{0} este făcut de {1}. Schimbă
+Trage pentru a reordona
+Cere o modificare…
+Adaugă ceva…
+Pauză
+Pornește
+Pornește în {0} s
+Se caută altă cale
+Gata
+{0} din {1}
+{0} mai devreme
+Încă {0}
+Progres plan: {0}, {1}
+Spune ce să schimbe sau „continuă”…
+#461
+Adaugă la plan sau întreabă…
+Întreabă Colleo…
+Întreabă Colleo
+Începe un apel{0}
+Începe un apel
+Următoarea cerere primește mai întâi un plan. Clic pentru a dezactiva.
+Fă un plan pentru următoarea cerere
+Fă un plan mai întâi
+Colleo îți folosește mouse-ul pentru această sarcină. Clic pentru a opri.
+Lasă Colleo să îți folosească mouse-ul și tastatura pentru această sarcină
+Lasă Colleo să îmi folosească mouse-ul și tastatura
+Durată apel
+Reactivează microfonul
+Dezactivează microfonul
+Închide
+General
+Model și voce
+Siguranță și intimitate
+Colegi
+Telefon și iPad
+#481
+Memorie
+Ecrane
+Scurtături
+Cum lucrează Colleo pentru tine.
+Ce gândește, ascultă și vorbește.
+Când te întreabă Colleo și ce îi permite macOS să facă.
+Cine lucrează la proiectele tale și cu ce instrument.
+Echipa ta în buzunar, oriunde te-ai afla.
+Ce își amintește Colleo despre tine.
+Pentru ce este fiecare ecran al tău.
+Taste globale pentru a chema, vorbi sau opri.
+Mai multe
+Asistent de configurare…
+Versiunea {0}
+Conectat
+Offline
+Inactiv
+Schimbă…
+Control
+Desenează indicații pe ecran
+#501
+Săgeți, evidențieri și notițe. Esc le șterge.
+Revino la fereastră după trimitere
+Dezactivat: un plan te așteaptă. Pașii riscanți întreabă oricum.
+Afișează notița de progres
+O notiță lipicioasă în dreapta sus cât timp rulează un plan.
+Previzualizare, actualizări și ajutor
+Afișează o previzualizare live
+O fereastră mică cu aplicația în care lucrează Colleo.
+Actualizări
+Înapoi la {0}…
+Ce ai întrebat înainte
+Deschide istoricul
+Diagnosticare
+Copiază raportul
+Eșuat
+Furnizor și model
+{0} (FOARTE RISCANT)
+Stare
+Reîncearcă
+Inclus în planul tău Colleo.
+#521
+Cine face treburile mărunte
+Voce AGY pregătită
+Vorbește oricând, chiar și în timp ce lucrează. Planul tău, fără cheie API.
+Voce
+Implicit sistem
+Rostește răspunsurile cu voce tare
+Transformă vorbirea în text
+Trimite la furnizor
+Păstrează vocea pe acest Mac
+Testează
+Conexiune mai rapidă la Claude Code
+Conexiune directă la AGY
+Cheie API (Portchei)
+Cheie
+Salvată
+Lipește cheia…
+Lipește cheia
+Salvează
+Mod aprobare
+Mod acțiune
+#541
+Permisiune (întreabă)
+Automat (rulează)
+Apple Intelligence de pe acest Mac decide ce pași au nevoie de acordul tău. Dezactivează pe un Mac mai lent; atunci decid reguli simple de cuvinte.
+Permite modul Drive
+Folosește cursorul și tastatura ta reală. Apasă Esc de două ori pentru a opri.
+Partajare ecran și memorie
+Ține minte sarcinile recente
+{0} sarcini salvate
+Șterge
+Apasă pentru a vorbi (ține apăsat)
+Deschide bara Colleo
+Niciuna
+Oprire de urgență
+Începe sau încheie un apel
+Walkie-talkie cu echipa (ține apăsat)
+Oprire alternativă
+Apăsarea dublă a tastei Esc oprește întotdeauna totul. Scurtăturile rezervate macOS sunt omise automat.
+Restabilește ⌃Space
+Mai puține opțiuni
+Mai multe opțiuni
+#561
+Activează mai întâi Permite modul Drive în Siguranță și intimitate
+Folosește modul Privat în schimb
+Partajează tot ecranul
+Înainte să pornească Colleo
+Apasă tastele
+Schimbă
+Înțelege vorbirea cu
+Vorbirea pe dispozitiv nu face parte din acest Brain. Colleo.dmg o include.
+Vorbirea pe dispozitiv necesită Python 3.12 sau 3.13.
+Recomandat pentru acest Mac
+Vocea ta merge la un serviciu cloud. Alege Apple Speech sau descarcă un model mai jos (de pe Hugging Face) pentru a transcrie pe acest Mac, fără cheie.
+Folosit pentru tastele de vorbire, conversația vocală și telefonul tău. Vocea ta rămâne pe acest Mac; textul a ceea ce spui merge totuși la modelul tău. Modul live rămâne oprit cât timp este folosit un model de aici, deoarece transmite vocea către modelul său.
+Activează Apple Intelligence în Configurări sistem pentru a folosi asta.
+Apple Intelligence încă se pregătește. Încearcă din nou mai târziu.
+Acest Mac nu poate rula Apple Intelligence.
+Aceasta necesită macOS 26 și Apple Intelligence.
+Sarcină: {0}\nPas: {1}
+Ce face pasul în sine, judecat după controlul folosit, nu după întreaga sarcină
+Nimic pe tablă încă
+Colegii tăi pun aici poze, clipuri video, linkuri și notițe pe măsură ce lucrează.\nTrage un fișier aici sau scrie o notiță mai jos, iar toți o vor putea citi.
+#581
+Adu în față
+Înapoi pe tablă
+Deschide {0}
+Întreabă {0} despre asta
+Scoate de pe tablă
+De asemenea pe
+Live în {0}
+Prezentare de {0}
+Scena este goală
+Când un coleg lucrează într-o aplicație, vezi fereastra aici, în direct.\nPrezentările pe care le face pentru tine apar și ele aici.
+Pasul {0} din {1}, {2}
+Afișează {0}, {1}
+{0}, {1} din {2}
+Diapozitivul anterior
+Diapozitivul următor
+Lasă {0} să prezinte
+Progresul, întrebările și problemele apar aici. Scrie tuturor sau tastează @ pentru a alege un coleg.
+Scrie echipei, @ pentru cineva
+Chat de echipă
+Comută la chatul altui proiect
+#601
+Scrie lui {0}
+Tu: {0}
+Problemă:
+{0} are nevoie de o decizie
+Răspunde
+Altceva…
+Pune o poză, un video sau un PDF pe tablă
+Ține apăsat, spune un nume și mesajul tău
+Ține apăsat pentru a vorbi cu echipa
+Toți
+Toată echipa
+Mesaj pentru echipă
+Toate proiectele
+Începe o ședință
+Deschide ședința
+Chat
+Chat, {0} noi
+{0}, {1} noi
+Toți pașii sunt gata. Uită-te la modificări, apoi îmbină-le.
+{0} din {1} pași gata.
+#621
+Într-o ședință
+Blocat
+Lucrează
+Liber
+Unu
+Doi
+Trei
+Patru
+Cinci
+Șase
+Șapte
+Opt
+Nouă
+Nimic în curs
+{0} proiecte
+Un proiect, și are nevoie de tine
+{0}, {1} au nevoie de tine
+Un proiect, gata pentru tine
+{0}, {1} gata pentru tine
+{0} merg bine
+#641
+Fă un plan
+Colleo nu este conectat încă. Încearcă din nou într-o clipă.
+Pune pe tablă
+Ce trebuie făcut? Numește un coleg sau lasă în seama Colleo
+Scrie o notiță, lipește un link sau @ pe cineva
+Ce ar trebui să facă?
+Spune ceva lui {0}
+Spune echipei, @ pentru cineva
+Adaugă la plan
+Proiect nou
+{0} din {1} pași
+Toți pașii sunt gata. Dosarul tău rămâne neschimbat până când îmbini.
+Uită-te la el
+Așteaptă prima sarcină
+Finalizat
+Dă-i de lucru
+{0} întreabă: {1}
+Am nevoie de o decizie
+{0} din {1} pași gata
+Schimbă numele sau cine lucrează la el
+#661
+Rezolvat
+Echipa e gata. Spune-le mai jos ce să facă; vei vedea un plan înainte ca cineva să înceapă.
+În pauză. Nimeni nu lucrează până nu reiei.
+Finalizat și îmbinat în dosarul tău.
+Oprit după {0} din {1} pași.
+Urmărește {0} live
+Toți pașii sunt gata
+{0} fișiere modificate: {1} linii adăugate, {2} șterse. Dosarul tău rămâne neschimbat până la îmbinare.
+Dosarul tău rămâne neschimbat până la îmbinare.
+Îmbină în dosarul meu
+Vezi modificările
+Live
+Alege cine lucrează la el.
+Alege un dosar.
+Nimeni încă
+lucrează la
+lucrează la
+Site web nou
+Numele proiectului
+în dosarul
+#681
+Alege…
+Alege dosarul
+Dosar: {0}
+și mai întâi
+adaugă un formular de contact
+Ce fac mai întâi. Poți lăsa necompletat.
+„{0}” nu are încă istoric de versiuni (git). Colleo va porni unul, ca colegii tăi să poată lucra pe copii.
+Cine să lucreze la el?
+Creează proiectul
+Fă planul
+Vei vedea planul înainte ca cineva să înceapă.
+Sigur îl elimini? Dosarul tău rămâne.
+Elimină proiectul
+Ocupat cu {0}
+Alege dosarul proiectului sau creează unul nou
+Panou
+Scenă
+despre „{0}”:
+AI inclus
+Folosește acest dosar
+#701
+Echipa ta are nevoie de tine
+O problemă în proiectul tău
+Echipa ta
+Nu există niciun proiect încă. Dă-i echipei ceva de lucru mai întâi, apoi vorbește cu ei aici.
+Spune un nume, apoi mesajul tău
+Nu am putut auzi asta
+Microfonul nu este disponibil.
+Design și front-end
+Server și date
+Testare și verificare
+Cercetare și redactare
+Aplicații pentru telefon
+Automatizare
+Date și grafice
+Câte puțin din toate
+Dă-i un nume acestui coleg.
+Colegii lucrează prin propriul tău cont Claude, ChatGPT sau Google. Configurează unul pentru a începe. Pe celelalte le poți adăuga mai târziu.
+Configurează un instrument de programare pentru colegii tăi
+{0} este în echipa ta
+Ascultă {0}
+#721
+Salut, sunt {0}. Îmi pare bine să ne cunoaștem.
+Redă vocea acestui coleg
+Nume
+De exemplu, Mia
+Un singur cuvânt. Îl folosești ca să vorbești cu acest coleg.
+Bun la
+De exemplu, design și front-end
+Colleo folosește asta pentru a decide cine ce face.
+Culoare
+Culoare: {0}
+Îi dă acestui coleg culoarea {0}
+Lucrează cu
+Citește dosarul proiectului și trimite ce necesită munca către {0}, prin contul tău.
+Adaugă {0}
+Adaugă acest coleg în echipa ta și trece la următorul
+Colegii fac munca propriu-zisă a proiectului, fiecare în propria copie. Configurează-i pe rând; unul este de ajuns ca să începi.
+Ședința s-a încheiat.
+Vorbește
+Gândește
+Lucru în pauză
+#741
+Un moment…
+Verifică notițele. Apoi toată lumea se întoarce la lucru.
+Vorbește pur și simplu. Spune un nume ca să întrebi pe cineva direct.
+Sau scrie…
+Încheie ședința
+Decis până acum
+Ce ați decis
+Se scriu notițele…
+Nimic încă
+Nimic
+Încă deschis
+Înapoi la lucru
+Confirmă, înapoi la lucru
+Renunță la aceste notițe
+Clic pentru a urmări
+Progresul proiectului
+Are nevoie de tine
+{0} așteaptă răspunsul tău
+Mai târziu
+Rămâne pe panoul de bord
+#761
+Panou de bord
+Închide
+Răspunde-i lui {0}…
+Deschide chatul
+Mesaj de la {0}
+{0} finalizate anterior
+are nevoie de tine
+Rândul tău: verifică, apoi îmbină
+creatorul său
+Nou
+Adaugă un coleg
+Configurează unul dintre instrumentele de mai jos pentru a începe.
+Niciun coleg încă. Adaugă unul pentru a-i preda munca propriu-zisă a proiectului.
+Afișează proiectul în insulă
+Sunet când un proiect este gata sau are nevoie de tine
+Neinstalat pe acest Mac
+{0} citește dosarul proiectului și trimite ce necesită munca către {1}, prin contul tău.
+Ales de Colleo
+Ascultă
+Salut, sunt {0}.
+#781
+Poate ocupa tot ecranul
+Întotdeauna
+Niciodată
+Întreabă de fiecare dată
+Sigur elimini {0}?
+Despre tine
+Cum îți place să lucrezi
+Aplicațiile și instrumentele tale
+Munca ta
+Proiecte
+Oameni
+Ține-mă minte
+Doar din propriile tale cuvinte, păstrate pe acest Mac. Colleo vede numele și deschide o parte când o sarcină are nevoie.
+Nimic încă. Spune ceva precum „De acum înainte, răspunde în germană” când îi dai o sarcină lui Colleo.
+Sigur uiți totul?
+Uită totul
+Ai spus: „{0}”
+Editează
+Uită
+Proiect Colleo
+#801
+Walkie-talkie
+Mesaje de la echipa ta
+Ecran în uz
+În pauză. Mouse-ul este al tău.
+{0} îți folosește ecranul. Mișcă mouse-ul pentru a pune pauză.
+{0} la lucru
+în {0}
+Nimeni nu lucrează
+Ferestrele în care lucrează agenții tăi apar aici.
+Partajat
+Colleo poate lucra și își poate afișa notițele aici.
+Doar al meu
+Agenții nu fac clic, nu se uită și nu afișează nimic aici.
+Pagina și chatul echipei tale ocupă acest ecran.
+Agenți la lucru
+Ferestrele în care lucrează agenții, live și alăturat.
+Aplicația pentru iPad, pentru atingere și Pencil. Un iPad conectat cu Sidecar o primește automat.
+Ai un singur ecran, așa că tu și Colleo îl împărțiți. Conectează altul pentru a-i da fiecăruia propriul rol. Totul este opțional.
+Dă-i fiecărui ecran un rol sau lasă-le partajate. Colleo ține minte un ecran când îl conectezi din nou.
+Niciun ecran nu este partajat, așa că agenții lucrează pe {0}.
+#821
+Colleo nu a putut scrie fișierul de configurare. Verifică dacă discul are spațiu liber.
+Terminal nu s-a deschis. Deschide-l o dată manual, apoi încearcă din nou.
+Cont Claude
+Cont ChatGPT
+Cont Google
+Finalizează în fereastra Terminal care s-a deschis. Colleo observă când este gata.
+Funcționează cu {0}. Nu este încă pe acest Mac.
+Autentifică-te cu {0}.
+Funcționează cu {0}.
+Nu mai așteaptă după {0}
+Autentifică-te
+Configurează {0}
+Autentifică-te în {0}
+Deschide Terminal, unde {0} este instalat dacă e nevoie, și te autentifică
+Alege
+Citește ecranul
+Modele
+Doar text sau nespecificat
+Alege un model
+Modele de la {0}
+#841
+Se caută actualizări…
+Descarcă Colleo {0}…
+Se descarcă Colleo {0}… {1}%
+Repornește pentru a instala Colleo {0}…
+Se instalează…
+Colleo {0} este disponibil (ai {1}).
+Colleo {0} este disponibil (ai {1}). Descarci?
+{0} de pe GitHub. Colleo îi verifică semnătura înainte de instalare.
+Note de lansare
+Colleo {0} este descărcat și verificat. Colleo se închide și se redeschide.
+Gata. Repornești și instalezi?
+Repornește
+Revii la Colleo {0}?
+Creierul Colleo {0} nu a pornit de două ori la rând. Revenirea restaurează versiunea pe care o aveai înainte de actualizare.
+Revino la {0}
+Păstrează {0}
+Colleo nu s-a putut actualiza
+OK
+Vezi lansările
+Închide Colleo
+#861
+Fișier
+Fereastră nouă
+Anulează
+Refă
+Taie
+Copiază
+Lipește
+Selectează tot
+Dialog Colleo
+{0} este deja folosit de altă aplicație. Alege altă scurtătură.
+Mod automat
+Mod permisiuni
+Colleo · {0} — {1}.{2} ține apăsat {3} ca să vorbești. Clic dreapta pentru meniu.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} ține apăsat {2} ca să vorbești. Clic dreapta pentru meniu.
+Colleo, {0}{1}
+Finalizează configurarea…
+Echipa ta…
+Configurări…
+Bara Colleo
+#881
+Configurări
+Întâlnire
+Istoric
+Ce trimite Colleo
+Lățime
+Înălțime
+Portul {0} este folosit de alt program (nu de un brain Colleo), așa că brain-ul Colleo ascultă pe {1} de data aceasta.
+Nu s-a putut porni brain-ul ({0}): {1}
+Modul privat necesită o aplicație de partajat; nu se capturează nimic
+Colleo nu poate folosi încă mouse-ul și tastatura. Pe Mac, permite-i din Configurări, Permisiuni.
+Mac-ul tău este blocat. Deblochează-l mai întâi acolo.
+Mac-ul tău nu își trimite încă ecranul. Încearcă din nou într-un moment.
+Telefonul tău
+Mac-ul tău este blocat.
+Oprit pe Mac-ul tău.
+Folosește mouse-ul și tastatura pentru această sarcină. {0}
+Modul Drive necesită Monitorizare intrare
+Brain-ul nu a răspuns la timp, așa că nu i s-a trimis nimic.
+Alt program a răspuns ca brain
+Alt program răspunde pe portul brain-ului și nu a putut dovedi că este brain-ul pornit de Colleo. Nu i s-a trimis nimic.
+#901
+Permite Accesibilitate pentru a partaja ecranul
+Verifică permisiunea Înregistrare ecran
+Alege o aplicație de partajat
+Afișează fereastra aplicației partajate
+Această aplicație este pe propriul tău ecran. Mut-o pe altul.
+Captura de ecran a eșuat. Încearcă să te reconectezi.
+Ascultă
+Blocat pentru siguranță
+Nu permite
+Blocat de altă aplicație
+Disponibil după ce Colleo rulează ca aplicație din pachetul său.
+Nu s-a putut activa lansarea la login.
+Nu s-a putut dezactiva lansarea la login.
+Verificarea semnăturii de cod a eșuat pentru {0}
+Blocat de {0}
+Blocat de altă fereastră
+aplicația țintă
+Blocare activă ({0}) — apasă {1} pentru a anula
+Colleo este {0}
+Refuză
+#921
+Colleo cere să {0}. Permiți în {1} secunde?
+Colleo întreabă: {0}
+Colleo, {0}
+Confirmă
+Colleo cere să {0}. Au mai rămas {1} secunde pentru a permite
+Fă-o acum
+Închide fără să alegi (Esc)
+Anulează alegerea
+Decizie Colleo: {0}
+Opțiunea {0}: {1}
+Director
+Urmărește cursorul
+Inelele urmează vocea ta
+O strălucire ușoară
+Zboară, lasă o urmă
+Chihlimbar și nemișcat
+Nu găsesc Căutarea
+O scuturare, cuvinte simple
+Aterizat, verificat
+Eroare
+#941
+Notă Colleo: {0}
+Copiază răspunsul
+Închide răspunsul (Esc)
+Răspunsul Colleo
+Desen
+Șterge acest desen
+Șterge desenele din această fereastră
+Șterge toate desenele
+Îndrumă / Direcționează
+Îndrumă suprafața
+Reia suprafața
+Pune suprafața pe pauză
+Preia controlul
+Colleo continuă de aici
+Pune Colleo pe pauză și folosește tu fereastra
+Predă înapoi la Colleo
+Preia fereastra
+Ascunde pentru această sarcină
+Ascunde previzualizarea pentru această sarcină
+Extinde previzualizarea
+#961
+Restrânge previzualizarea
+Extinde previzualizarea PiP
+Restrânge previzualizarea PiP
+Clic pentru a micșora
+Clic pentru a mări
+Micșorează
+Mărește
+Îndrumă această suprafață…
+Necesită atenție
+Clic pentru a deschide Colleo
+Treci la tastare
+Treci la voce
+Planul tău ChatGPT prin Codex CLI. Fără cheie API.
+Anthropic permite doar propriilor aplicații să folosească un plan Claude. Adaugă o cheie API Anthropic în schimb.
+Google permite doar propriilor instrumente să folosească acest plan. Adaugă o cheie API Gemini în schimb.
+Folosește ChatGPT
+Adaugă cheia Anthropic
+Adaugă cheia Gemini
+Google permite un plan Antigravity doar în propriile instrumente. Folosirea lui aici îți poate suspenda contul Google, cu tot ce conține. O cheie API Gemini face același lucru fără acest risc.
+Plan Antigravity
+#981
+Planuri cu abonamentul tău Antigravity prin agy CLI, cu rutare automată inteligentă a cotei între Hydrogen, Helium, Carbon și Neon. Fără cheie API.
+Auto · Echilibrat (Recomandat)
+Hydrogen/Helium Low pentru acțiuni rapide, Carbon Low pentru înțelegere vizuală, Neon Medium/High pentru raționament profund și recuperare; se adaptează automat pe măsură ce scade cota de 5h/săptămânală.
+Auto · Capacitate maximă
+Auto · Economisire cotă
+Păstrează pașii de rutină și standard pe Hydrogen/Helium Low pentru a întinde cota cât mai mult, trecând la Carbon Low doar la dificultăți.
+Fixat · Gemini Carbon (Low)
+Înțelegere vizuală de vârf cu consum minim de tokeni de gândire la fiecare pas.
+Fixat · Gemini Neon (Medium)
+Modelul principal de raționament la fiecare pas; acuratețe maximă, consum mai mare de cotă.
+Fixat · Gemini Neon (High)
+Raționament profund de vârf la fiecare pas.
+Fixat · Gemini Helium (Low)
+Model rapid și eficient de execuție disponibil pe orice nivel Antigravity.
+Fixat · Gemini Hydrogen (Low)
+Cel mai rapid răspuns și cel mai mic cost de cotă per pas.
+Fixat · Orchestrator (Neon)
+Planificatorul Neon integrat în Antigravity, asociat cu un executor rapid.
+Fixat la modelul Antigravity „{0}”.
+Se verifică Antigravity CLI (agy)
+#1001
+Antigravity CLI (agy) nu a fost găsit. Instalează-l, apoi rulează agy login în Terminal.
+Antigravity CLI găsit, autentificat.
+Antigravity CLI găsit, dar neautentificat. Autentifică-te pentru a folosi planul Antigravity.
+Antigravity CLI găsit; nu s-a putut verifica starea autentificării.
+Săptămânal: {0}% rămas
+Cotă activă
+Cotă Gemini ·
+Autentificarea a durat mai mult de 3 minute, așa că s-a oprit. Încearcă din nou.
+Antigravity nu a putut finaliza autentificarea (ieșire {0}). Încearcă din nou.
+Antigravity nu a raportat o autentificare activă. Încearcă din nou.
+O cheie pentru multe modele: openrouter.ai/keys
+Inclus în planul tău Colleo, fără cheie API
+Rulează pe acest Mac cu Ollama, fără cheie
+Folosește propriul tău Antigravity CLI (agy login) cu Auto Router, fără cheie API
+Folosește propriul tău Codex CLI (codex login), fără cheie API
+Un model predefinit pentru o primă impresie: fără cheie, fără rețea
+portul {0}
+portul brain-ului
+Se folosește brain-ul care rulează deja la {0}.
+Ollama pe acest Mac. Fără cheie, fără cloud. Instalează Ollama, apoi rulează ollama pull {0} o singură dată în Terminal{1}. Colleo nu îl descarcă niciodată pentru tine.
+#1021
+Detectează automat
+Engleză
+Spaniolă
+Franceză
+Germană
+Portugheză (Brazilia)
+Arabă
+Hindi
+Chineză
+Japoneză
+Coreeană
+Rusă
+Colleo nu și-a găsit brain-ul. În dosarul Colleo, rulează: make app
+Brain-ul integrat în Colleo este deteriorat. Descarcă Colleo din nou și înlocuiește aplicația.
+Configurarea Python a brain-ului este incompletă. În dosarul Colleo, rulează: make app
+Portul {0} este ocupat de alt program. Închide-l sau schimbă URL-ul brain-ului în Configurări.
+Dosarul ~/.colleo este partajat cu alți utilizatori. Rulează: chmod 700 ~/.colleo
+Brain-ul necesită Python 3.11 sau mai nou. Rulează: make app
+Brain-ul s-a oprit: {0}
+Brain-ul nu a pornit. Vezi ~/Library/Logs/Colleo/brain.log
+#1041
+Plan ChatGPT
+Planifică cu planul tău ChatGPT prin Codex CLI cu care te-ai autentificat. Fără cheie API; Colleo doar rulează CLI-ul și nu îți citește niciodată autentificarea Codex.
+Se verifică Codex CLI
+Codex CLI nu a fost găsit. Instalează-l, apoi rulează codex login în Terminal.
+Codex CLI găsit, autentificat cu ChatGPT.
+Codex este autentificat cu o cheie API, nu cu un plan ChatGPT. Autentifică-te cu ChatGPT pentru a folosi planul.
+Codex CLI găsit, dar neautentificat. Autentifică-te cu ChatGPT pentru a folosi planul.
+Codex CLI găsit; nu s-a putut determina dacă este autentificat.
+Codex este încă autentificat cu o cheie API. Alege „Sign in with ChatGPT” pe pagină.
+Codex nu a putut finaliza autentificarea (ieșire {0}). Încearcă din nou.
+Codex nu a raportat o autentificare ChatGPT. Încearcă din nou.
+Doar pentru utilizatori avansați. Colleo cere planului tău Claude fiecare pas în parte, ceea ce este cu aproximativ o treime mai rapid. Anthropic nu permite clar acest lucru și îți poate limita sau închide contul. Îl folosești pe propriul risc. Dezactivat: conexiunea STABLE.
+Doar pentru utilizatori avansați. Colleo cere planului tău Google fiecare pas în parte. Termenii Google nu permit acest lucru și îți poate suspenda contul Google. Este cu greu mai rapid decât STABLE. Îl folosești pe propriul risc. Dezactivat: conexiunea STABLE.
+Cheie API, costă bani
+Inclus în planul tău
+STABLE
+Colleo AI
+Mai mult vine pe {0}.
+Mai mult vine la următoarea plată.
+AI-ul din această săptămână s-a epuizat. {0}
+#1061
+A mai rămas {0}% din AI-ul acestei săptămâni. {1}
+{0} este scurtătura ta pentru vorbit, așa că nu poate deschide și caseta de comenzi. {1}
+{0} este scurtătura ta de oprire, așa că nu poate deschide și caseta de comenzi. {1}
+{0} schimbă sursa de introducere a tastaturii pe acest Mac. {1}
+{0} este deja folosit de altă aplicație. {1}
+Neconectat, se folosește implicitul sistemului
+A durat prea mult, așa că m-am oprit
+Blocat la același pas, așa că m-am oprit
+Am rămas fără pași înainte să termin
+Gata, dar nu am putut confirma
+Acea comandă nu a rulat
+Un alt agent acționează
+Nu se poate crea blocajul de acțiune
+Captura de ecran s-a oprit
+Nu a funcționat
+Așteaptă un minut sau alege alt model.
+Încearcă din nou sau alege un model mai rapid.
+Verifică conexiunea sau proxy-ul, apoi încearcă din nou.
+Modelul a refuzat cheia
+Modelul este ocupat sau fără cotă
+#1081
+Modelul a durat prea mult
+Nu s-a putut contacta modelul
+Reintrodu cheia
+Așteaptă un minut
+Încearcă din nou într-un minut
+Verifică conexiunea
+Am pierdut brain-ul. Se reconectează
+Colleo a pierdut conexiunea cu brain-ul
+Din nou online
+Colleo este din nou conectat la brain. O sarcină care rula când a căzut conexiunea a fost oprită; cere din nou să o ruleze.
+Nu pot contacta brain-ul
+Colleo nu a putut contacta brain-ul după {0} încercări
+{0} este ales: Live este oprit
+Vocea rămâne pe acest Mac: Live este oprit
+Brain-ul păstrează vocea local: Live este oprit
+Ignorare protecție sistem și aplicații
+Accesibilitate
+Pe acest macOS, Accesibilitatea pentru aplicații ca Colleo se numește {0}. Poți alege doar aplicațiile pe care Colleo le poate controla (Întreabă mai întâi sau Oricând) în loc de Ignorare protecții sistem.
+Colleo și OpenRouter
+{0} (model {1})
+#1101
+un serviciu necunoscut de dictare
+serverul {0} la {1}
+Colleo citește ecranul, vocea și textul aplicației pe care o folosești doar pe acest Mac, cât timp rulează.
+Colleo trimite ecranul și textul aplicației pe care o folosești către {0}, cât timp rulează. Vocea ta rămâne pe acest Mac.
+Colleo trimite ecranul, vocea și textul aplicației pe care o folosești către {0}, cât timp rulează.
+Dacă configurarea de voce nu poate transforma apăsarea pentru vorbire în text, recunoașterea vocală Apple o face pe acest Mac. Nimic nu este trimis pentru asta.
+Notițele pentru o aplicație rămân pe acest Mac: modelul ales rulează aici.
+Notițele pentru o aplicație merg la {0} cu solicitările cât timp acea aplicație este cea în care lucrează Colleo sau cea din față.
+Memoria este activată: solicitările tale includ și o listă scurtă cu sarcinile recente și preferințele declarate, păstrate doar pe acest Mac în ~/.colleo.
+Memoria este activată: sarcinile tale recente și preferințele declarate rămân pe acest Mac în ~/.colleo.
+Nou de la ultimul tău acord: {0}.
+Modul privat trimite doar ferestrele unei aplicații alese de tine.
+Privat: nicio aplicație aleasă
+Rămâne pe acest Mac
+Partajat cu {0} când întrebi
+Ecranul, vocea și textul aplicației rămân pe acest Mac
+Se trimit ecranul și textul aplicației către {0}{1}
+Partajat cu {0} când întrebi: ecranul și textul aplicației{1}
+Se trimit ecranul, vocea și textul aplicației către {0}
+Partajat cu {0} când întrebi: ecranul, vocea și textul aplicației
+#1121
+Mod privat: alege o aplicație de partajat în Configurări
+Privat: doar {0}, și rămâne pe acest Mac
+Privat: se trimite doar {0} către {1}{2}
+Privat: doar {0}, partajat cu {1} când întrebi{2}
+Permite Înregistrare ecran pentru Colleo
+Este deja activat pentru Colleo în Configurări sistem? macOS poate păstra intrarea unei copii mai vechi după o actualizare sau reconstruire. În {0}, selectează Colleo, elimină-l cu -, adaugă această copie cu +, apoi termină și redeschide Colleo.
+Permite Accesibilitate pentru Colleo
+Permite Colleo în Protection Override
+Permite microfonul pentru Colleo
+Microfonul este blocat aici
+Colleo nu te poate auzi: microfonul este restricționat pe acest Mac (de un profil sau de Timp de utilizare). Scrie solicitarea în schimb.
+Cheie verificată și salvată în Portchei.
+Cheie acceptată și salvată, dar compania spune că a depășit limita sau nu mai are credit.
+Compania a refuzat această cheie. Verific-o și lipește-o din nou.
+Nu s-a putut verifica cheia (fără conexiune?). Salveaz-o oricum sau încearcă din nou.
+Salvată în Portchei, neverificată: URL-ul tău de bază personalizat nu a putut confirma cheia.
+Acest Mac
+Preferințe declarate:
+Sarcini recente (cele mai noi primele):
+Acesta este modelul Demo. Este un demo scriptat: arată un plan și unde ar acționa, dar nu face niciodată clic și nu tastează. Alege un model real pentru a lucra.
+#1141
+Contul tău nu are AI inclus acum.
+{0} are nevoie de o cheie înainte de a putea funcționa.
+Folosește Colleo AI
+Alege un model real
+{0}% din sarcini
+toate verificările de siguranță au trecut
+{0}% din verificările de siguranță au trecut
+{0}: {1} măsurat în testul de planificare printr-un alt furnizor ({2}).{3}
+{0}: nemăsurat încă în testul de planificare, așa că se folosește valoarea implicită.
+{0}: nemăsurat încă.
+Cel mai bun per total
+Cel mai bun raport calitate-preț
+Cel mai bun local
+Agent
+Ce se trimite
+Permisiuni
+Echipă
+Exersare
+Exersare, opțional
+Pasul {0} din {1}
+#1161
+Esc apăsat de două ori
+Sensibil
+Standard
+Asistiv
+Cea mai mică mișcare a cursorului oprește o sarcină.
+O mișcare scurtă a cursorului oprește o sarcină.
+Pentru gamepad, cap și alte dispozitive asistive: deviația este ignorată, o mișcare intenționată oprește în continuare o sarcină.
+Option
+Shift
+Command
+Spațiu
+Return
+Tab
+Delete
+Esc
+Fwd Delete
+Home
+End
+Page Up
+Page Down
+#1181
+Tasta {0}
+Metodă de introducere fără tastatură
+{0} schimbă și sursa de introducere a tastaturii pe acest Mac. Alege o altă scurtătură, de exemplu {1}.
+căutare Finder
+Emoji și simboluri
+comutatorul de aplicații
+comutarea ferestrelor
+Termină
+Ieșire
+Blochează ecranul
+Terminare forțată
+Închide fereastra
+Ascunde
+Ascunde celelalte
+Minimizează
+Configurări în fiecare aplicație
+Pe tot ecranul
+Tipărește
+Caută
+Filă nouă
+#1201
+Captură de ecran
+Ajutor
+Exposé aplicație
+comutarea Spaces
+Selectează sursa de introducere anterioară (doar cu mai mult de o sursă de introducere)
+Selectează sursa de introducere următoare (doar cu mai mult de o sursă de introducere)
+Esc este păstrat pentru oprire: Esc de două ori oprește întotdeauna totul.
+Vorbirea și oprirea au nevoie de scurtături diferite.
+Adaugă ⌃, ⌥ sau ⌘ ca tastarea normală să nu o declanșeze niciodată.
+{0} este folosit de macOS pentru {1}.
+{0} este deja o scurtătură Colleo. Fiecare are nevoie de propriile taste.
+Descărcarea s-a oprit. Încearcă din nou.
+Tu
+Colleo nu a putut citi răspunsul verificării actualizării. Încearcă din nou mai târziu.
+Colleo este la zi.
+Această versiune nu poate verifica actualizările.
+Nu există nicio versiune pentru acest Mac.
+Actualizarea nu ar fi mai nouă decât {0}, așa că a fost refuzată.
+Oprește mai întâi sarcina curentă. Colleo repornește pentru a instala actualizarea.
+Verificarea actualizării nu s-a terminat. Încearcă din nou mai târziu.
+#1221
+Descărcarea nu s-a terminat. Încearcă din nou mai târziu.
+Această versiune nu este notarizată. Colleo a verificat în schimb manifestul semnat al actualizării și SHA-256 al descărcării. După repornire, macOS îți va cere să permiți din nou Înregistrare ecran, Accesibilitate și Microfon.
+Semnătura aplicației Colleo instalate nu se verifică; reinstalează de pe pagina de lansări.
+Semnătura de cod a aplicației descărcate este deteriorată, așa că nu a fost instalată.
+Aplicația descărcată este semnată de un alt dezvoltator ({0}), așa că nu a fost instalată.
+Manifestul semnat numește un alt dezvoltator ({0}), așa că actualizarea nu a fost instalată.
+Imaginea de disc descărcată nu a putut fi deschisă (hdiutil {0}).
+Imaginea de disc nu conține Colleo.app, așa că nu s-a instalat nimic.
+Colleo.app din imaginea de disc este un link sau un fișier, nu o aplicație, așa că nu s-a instalat nimic.
+Nu s-a putut copia noua versiune lângă Colleo: {0}
+Aplicația descărcată nu este Colleo ({0}), așa că nu a fost instalată.
+Aplicația descărcată este versiunea {0}, nu {1}, așa că nu a fost instalată.
+Actualizarea ar reveni la o versiune mai veche, așa că nu a fost instalată.
+Nu s-a putut înlocui Colleo ({0}). Nimic nu a fost schimbat.
+Versiunea anterioară nu mai este pe acest Mac.
+Nu s-a putut reveni ({0}). Nimic nu a fost schimbat.
+{0} are nevoie de o cheie. Lipește-o în Configurări > Modele.
+Introdu o adresă ws:// sau wss:// validă în Configurări > Brain.
+Prima privire necesită ca Colleo să pornească propriul Brain pe acest Mac (Configurări > Brain).
+Preluarea mouse-ului necesită Monitorizare intrări, astfel încât atingerea mouse-ului să poată pune Colleo în pauză. Activeaz-o în Configurări sistem > Intimitate și securitate, apoi încearcă din nou.
+#1241
+Limbă
+Repornește Colleo
+La fel ca acest Mac
+Nu acum? Continuă și activează-le mai târziu în Configurări > Intimitate. Dacă macOS cere să termini și să redeschizi, configurarea revine aici.
+Deschide Intimitate și securitate > {0}. Activează Colleo acolo.
+Activează Colleo în Intimitate și securitate > Microfon.
+Modul automat este activat: funcționează fără să întrebe. Pentru a aproba mai întâi trimiterile, ștergerile și plățile, alege Permisiune în Configurări > Siguranță.
+Ține apăsat {0} pentru a vorbi, în orice aplicație. Schimbă în Configurări > Scurtături.
+Vorbirea pe dispozitiv necesită Python 3.12 sau 3.13 în acest Brain. Poți folosi în continuare cloudul sau o poți configura mai târziu în Configurări > Voce.
+Apple Speech este gata de utilizare. Nu se descarcă nimic până nu alegi alt model. Poți continua fără unul și să alegi mai târziu în Configurări > Voce.
+Colleo are nevoie de acces la Accesibilitate pentru a ascunde câmpurile de parolă, așa că niciun ecran nu este trimis până nu este permis în Configurări sistem > Intimitate și securitate > Accesibilitate.
+Aprobă Colleo în Configurări sistem > General > Articole de login.
+Se folosește vorbirea pe dispozitiv de la Apple până când configurarea ta de voce funcționează (Configurări > Voce).
+Un Brain Colleo pe care această aplicație nu l-a pornit folosește {0}, așa că Colleo nu s-a conectat la el. Termină acel Brain sau, pentru a folosi un Brain pornit de tine, dezactivează Pornește Brain automat în Configurări > Brain.
+Portul {0} și următoarele {1} sunt folosite de alte programe (nu de un Brain Colleo), așa că Brain-ul Colleo nu a putut porni. Termină unul dintre ele (pentru a vedea care: lsof -nP -iTCP:{2} -sTCP:LISTEN) sau setează alt port în Configurări > Brain.
+Brain-ul pornit de Colleo nu rulează, așa că Colleo nu s-a conectat. Încearcă din nou sau, pentru a folosi un Brain pornit de tine, dezactivează Pornește Brain automat în Configurări > Brain.
+Alege alta în Configurări > Scurtături > Deschide caseta de comenzi.
+Reintrodu cheia în Configurări > Modele.
+Pentru a folosi Live, în Configurări > Voce alege Cloud pentru Recunoaștere vocală și dezactivează Vocea rămâne pe acest Mac.
+Pentru a folosi Live, alege Cloud în loc de {0} în Configurări > Voce > Recunoaștere vocală.
+#1261
+Pentru a folosi Live, dezactivează Vocea rămâne pe acest Mac în Configurări > Voce.
+Pentru a folosi Live, pornește Brain-ul cu un --stt cloud sau setează stt în ~/.config/colleo/config.toml. Dacă tocmai ai schimbat Configurări > Voce, încearcă din nou într-un moment.
+Configurări sistem > Intimitate și securitate
+Colleo nu poate vedea ecranul: Înregistrare ecran este dezactivată pentru Colleo. Deschide {0} > Înregistrare ecran și audio sistem, activează Colleo (nu terminalul), apoi termină și redeschide Colleo. Dacă este deja activat, elimină Colleo cu - și adaugă această copie cu +.
+Colleo nu poate citi sau folosi alte aplicații: {0} este dezactivată pentru Colleo, așa că niciun ecran nu este trimis și nimic nu este apăsat sau tastat. Deschide {1} > {2}, activează Colleo (nu terminalul). Dacă este deja activat, dezactivează-l și activează-l din nou, sau elimină Colleo cu - și adaugă această copie cu +.
+Colleo nu te poate auzi: microfonul este dezactivat pentru Colleo. Deschide {0} > Microfon și activează Colleo, sau scrie solicitarea în schimb.
+Precis și rapid, 25 de limbi europene.
+Cel mai rapid, dar ratează mai multe cuvinte. Engleză, franceză, germană sau spaniolă. Folosește implicit limba Mac-ului tău.
+Cel mai mic, 99 de limbi. Aproximativ 2 s pe propoziție pe un Mac Intel; slab la cuvinte izolate.
+Precis, 99 de limbi. Lent fără un Mac recent: aproximativ 10 s pe propoziție pe Intel. Folosește până la 4 GB de memorie.
+Apple Speech
+Integrat
+Parte din macOS, ușor pe orice Mac. Limba ta și engleză, fără cheie.
+Modelul vocal nu a putut fi instalat.
+Modelul vocal nu a putut fi eliminat.
+Scurtătura ta de vorbire este acum {0}. macOS folosește {1} pentru a schimba sursa de introducere a tastaturii pe acest Mac. Schimbă în Configurări > Scurtături.
+Calm
+Vioi
+Expresiv
+Sau întoarce-te și alege modelul Demo.
+#1281
+în {0} ms
+Activează aici sau mai târziu în Configurări > Intimitate.
+macOS te întreabă o singură dată
+4 $ pe lună. Conectează-te cu Google, scanează un cod, gata. Totul este sigilat pe acest Mac, așa că serverul nu îl poate citi.
+1. Scanează asta cu telefonul sau iPad-ul
+2. Dacă cere, introdu acest cod
+2. Introdu acest cod
+Permisiuni macOS
+îl citește…
+îl citesc…
+Până atunci, alege planul tău ChatGPT sau propria cheie în Configurări.
+macOS rulează Colleo dintr-o copie temporară. Mută Colleo în Aplicații, deschide-l de acolo, apoi verifică din nou.
+Apasă {0} pentru a tasta,
+Cheia ta {0} este salvată în Colleo, dar acest Brain a fost pornit în afara aplicației și folosește propriul mediu ({1}).
+Live transmite vocea ta către modelul său.
+Ești conectat la ChatGPT în Codex CLI, așa că Colleo poate folosi acel plan fără cheie API.
+Este inclus în planul tău Colleo.
+Cheia ta {0} este deja salvată.
+Alege alt model în Configurări > Modele.
+Lipește-o în Configurări > Modele sau alege alt model.
+#1301
+A eșuat o verificare de siguranță, așa că nu este niciodată implicit.
+Return face și asta.
+Proiecte în curs: {0}
+Așteaptă după tine: {0}
+Gata de verificat: {0}
+{0} așteaptă răspunsul tău în {1}
+{0} îl citește…
+{0} îl citesc…
+Așteaptă răspunsul tău
+Primește notificări
+Mac-ul tău
+Fără conexiune. Încearcă din nou într-un moment.
+Mac-ul tău nu a răspuns.
+Mac-ul tău este offline. Primește asta când revine.
+Fișierul nu a putut fi trimis.
+Conexiunea s-a pierdut.
+Mac-ul a încheiat-o.
+Se așteaptă Mac-ul tău
+Deschide Colleo pe Mac. Ce face apare aici.
+{0} noi
+#1321
+Canale
+Mac-ul tău este offline. Vezi cum erau lucrurile.
+Fără conexiune. Se reîncearcă…
+Află când echipa are nevoie de tine
+Întrebările și rezultatele ajung la tine și când Colleo este închis.
+Activează notificările
+Imagini, linkuri și notițe
+Cere orice, ca în bara de căutare
+Răspunsul tău
+Mac-ul tău este offline
+Vezi ecranul
+Ce ar trebui să facă Mac-ul tău?
+Scrie ca în bara de căutare.
+Întreabă Mac-ul
+Desenează
+Mac-ul tău face un plan. Ești întrebat înainte ca cineva să înceapă.
+Imagini, linkuri și notițe de la tine și colegii tăi.
+Scrie o notiță sau lipește un link
+Urmărește {0}
+Spune-i lui {0}
+#1341
+Salută
+Colegii tăi scriu aici în timp ce lucrează.
+Mesaj, @ pentru cineva
+Deschide PDF-ul
+Scoate {0} de pe panou
+Scoți asta de pe panou?
+Scoate
+Planul
+Nu face asta
+Niciun plan încă
+Scrie mai jos ce trebuie făcut.
+{0} fișiere modificate. Dosarul tău rămâne neschimbat până când îmbini.
+Îmbini munca finalizată în dosarul tău?
+Îmbină
+Marchează ca rezolvat
+Oprești proiectul? Pașii finalizați rămân.
+Ține apăsat pentru a vorbi
+Desen, poză sau notiță
+Se trimite…
+Panoul afișează imagini, videoclipuri și fișiere PDF.
+#1361
+Poză de pe telefon
+Este pe panou și în chat.
+Arată echipei
+Desen rapid
+Cu degetul sau Pencil
+Notiță rapidă
+O notiță adezivă pe panou
+O notiță pentru panou
+Scrie
+Pune pe panou
+Poză sau fișier
+Imagine, video sau PDF
+Gata pentru tine
+Schimbă {0}
+Mac-ul tău este offline. Încearcă din nou când revine.
+Site web, teză, călătorie…
+Cine lucrează la el
+Alege cel puțin un coleg.
+Elimini {0}? Dosarul tău rămâne așa cum este.
+Elimină proiectul
+#1381
+Prima sarcină
+Ce ar trebui să facă? Poți spune și mai târziu.
+Unde merg fișierele
+Un dosar nou
+La fel ca {0}
+Creează
+Dă un nume proiectului.
+Un cuvânt, de ex. Mia
+Design, cercetare, testare…
+Folosește tot ecranul
+Te întreabă mai întâi
+Fără să întrebe
+Coleg nou
+Dă un nume colegului tău.
+Elimini {0} din echipa ta?
+Elimină colegul
+Configurările Mac-ului apar aici după ce Colleo este deschis acolo.
+Acest dispozitiv
+Notificări
+Tot ce este important
+#1401
+Doar când este nevoie
+Animații
+Reducere mișcare este activată, deci se afișează doar estompări
+Permiterea folosirii mausului real de către Colleo, dezactivarea întrebărilor, tastele și permisiunile macOS sunt doar pe Mac.
+Mic și rapid
+Puțină săritură
+Sărituri, întindere și mai multă săritură
+Întrebări, rezultate și progres
+Doar când este nevoie de mine
+Întrebări și permisiuni
+Le vezi când deschizi Colleo
+Pe iPhone și iPad, adaugă Colleo pe ecranul principal și deschide-l de acolo. Apoi notificările vor funcționa.
+Acesta este „{0}” pe Mac-ul tău. Îl poți elimina de acolo din Configurări, Telefon și iPad.
+Notificările sunt blocate pentru Colleo în configurările telefonului.
+Primești vești despre tot ce este important.
+Colleo te anunță când este nevoie de tine.
+Notificările nu au putut fi activate. {0}
+Scrie un răspuns
+Ecranul Mac-ului tău
+Fereastra lui {0}
+#1421
+Se obține imaginea…
+În pauză, conexiunea este lentă. Apasă pentru a urmări.
+Urmărește
+Desenează pe ea
+Nu există încă o imagine.
+Stânga
+Dreapta
+Sus
+Jos
+Ecranul Mac-ului tău, sub controlul tău
+Caps Lock
+Indicator
+Atingere
+Trackpad
+Tastatură
+Taste telefon
+Taste computer
+Tastare
+Câmp
+Închide tastatura
+#1441
+Tastează pe Mac
+Tastarea merge direct pe Mac-ul tău
+Scrie mai întâi, apoi trimite pe Mac
+Creează mai întâi un proiect, ca să îl vadă echipa.
+Nu se poate desena pe această imagine.
+Zonă de desen
+Negru
+Roșu
+Albastru
+Verde
+Spune ceva, @ pentru cineva
+Câteva cuvinte despre asta
+Notițe despre {0}
+Schiță
+Desenează pe imagine
+Se ascultă… eliberează pentru a trimite
+Permite microfonul pentru Colleo în configurările telefonului.
+Ține butonul apăsat în timp ce vorbești.
+Trimis
+Înregistrarea nu a putut fi citită. Încearcă din nou.
+#1461
+Pune Colleo pe ecranul principal
+Adaugă la ecranul principal
+Doar de acolo îți poate trimite notificări.
+Folosește în browser în schimb
+Telefon Android
+Cod de pe Mac
+Fără conexiune. Încearcă din nou.
+Conectează-te la Mac
+Pe Mac, deschide Colleo, apoi Configurări, Telefon și iPad. Introdu codul afișat acolo.
+Fișierul este gol.
+Fișierul este mai mare de {0} MB.
+Acest fișier nu mai există.
+Această adresă este pentru conexiuni live.
+Cloudflare Access nu protejează încă această adresă sau nu ești autentificat. Colleo rămâne închis până atunci.
+Nu există un astfel de fișier.
+Nu este nimic aici.
+Nu este din această aplicație.
+Acest telefon nu este asociat.
+Nu a funcționat. Încearcă din nou.
+Acest cod nu mai este valabil. Obține unul nou pe Mac.
+#1481
+Prea multe încercări. Obține un cod nou pe Mac.
+Nu acesta este codul. Verifică-l pe Mac.
+Telefon
+Mac-ul nu poate face asta.
+Prea multe așteaptă deja pentru Mac-ul tău.
+Acest server nu este conectat la Mac-ul tău. Nu îl folosi și actualizează Colleo pe Mac.
+Un mesaj nu a putut fi deschis.
+Timpul de ecran live din această lună s-a epuizat. Reîncepe luna viitoare.
+Nu există o astfel de parte.
+Limita acestei luni a fost atinsă.
+Planul de server al acestui cont s-a încheiat.
+Autentifică-te mai întâi.
+Acest cont nu are un plan de server.
+Nu există niciun cod pe Mac acum. Obține unul nou acolo.
+Prea multe încercări. Așteaptă un minut.
+Planul tău s-a încheiat. Reînnoiește-l pentru a continua.
+Nu așa funcționează.
+Acest Mac nu este autentificat.
+Datele tale Colleo vor fi șterse în curând
+Acest cont are {0} dispozitive. Elimină unul pe Mac mai întâi.
+#1501
+Alt dispozitiv se conectează acum. Încearcă din nou într-un moment.
+Mac-ul tău nu a răspuns. Verifică dacă este pornit și online.
+Cei 5 GB pentru fișiere sunt plini. Elimină ceva de pe un panou.
+Contul tău are un Mac nou
+Limita acestei luni a fost atinsă. Reîncepe luna viitoare.
+Noua adresă nu răspunde încă. Așteaptă un minut și apasă Încearcă din nou.
+Cloudflare a spus: {0}
+Acest token nu ajunge la niciun cont. Sub Account Resources alege contul tău, apoi lipește noul token.
+În ce cont Cloudflare ar trebui să fie?
+Cu ce adresă de e-mail vrei să te autentifici pe telefon?
+Cloudflare nu acceptă acest token. Creează unul nou și lipește-l pe tot.
+Este posibil ca tokenul să nu folosească „{0}”. Pe pagina de tokenuri Cloudflare, adaugă „{1}” cu Edit, apoi lipește noul token.
+Acest token este pentru alt cont Cloudflare decât serverul telefonului. Folosește contul cu care l-ai configurat.
+Cloudflare nu a putut fi contactat ({0}). Verifică conexiunea la internet și încearcă din nou.
+Deschide Zero Trust în Cloudflare o dată și alege planul gratuit. Apoi apasă Încearcă din nou.
+Activează stocarea R2 în Cloudflare o dată. Are o cotă gratuită, dar Cloudflare cere o metodă de plată. Apoi apasă Încearcă din nou.
+Autentificarea nu a protejat adresa, așa că a fost închisă din nou. Apasă Încearcă din nou.
+conectează-te la internet mai întâi, ca telefoanele și datele lor să poată fi eliminate
+Ești deja la acest Mac.
+Vizualizarea ecranului este dezactivată. Pe Mac, activeaz-o din Configurări, Telefon și iPad.
+#1521
+Controlul Mac-ului este dezactivat. Pe Mac, activează-l din Configurări, Telefon și iPad.
+Alt dispozitiv controlează Mac-ul tău acum.
+Mac-ul tău nu a permis asta.
+Acel fișier nu este de pe telefonul tău.
+Acel proiect nu mai există.
+Alege un proiect mai întâi.
+Asta se poate schimba doar pe Mac.
+Aceasta nu este una dintre opțiuni.
+Mac-ul tău lucrează. Schimbă asta când termină sau oprește-l mai întâi.
+Nu s-a auzit nimic. Ține butonul apăsat în timp ce vorbești.
+S-a răspuns deja la asta.
+Alege unul dintre răspunsuri.
+{0} nu folosește nicio aplicație acum.
+Nu există nicio imagine live în acest moment.
+Fișierul nu a ajuns. Trimite-l din nou.
+Mac-ul tău întreabă
+Vrea să folosească mausul și tastatura ta. Răspunde pe Mac. {0}
+Mac-ul tău a terminat
+Nu a funcționat pe Mac-ul tău.
+Mac-ul nu a putut transforma asta în text. Scrie tu sau configurează dictarea în configurările Colleo.
+#1541
+Scrie mai întâi un răspuns.
+Desenul nu a ajuns. Trimite-l din nou.
+Fișierul este prea mare.
+Fișierul nu a ajuns complet. Trimite-l din nou.
+{0} întreabă
+Acel coleg nu mai este.
+Permiterea unui coleg să folosească întregul ecran fără să întrebe este posibilă doar pe Mac.
+Planul s-a schimbat. Verifică-l din nou.
+Spune ce ar trebui să facă Mac-ul tău.
+{0} nu este instalat pe acest Mac
+aplicația a oprit trimiterea ecranului: {0}
+modul live este oprit cât timp vocea rămâne pe acest Mac
+{0}: Modul live ar transmite vocea ta către modelul său
+Nu s-a auzit nicio voce
+Nu s-a făcut nimic: aplicația a oprit trimiterea ecranului ({0}).
+Niciun cadru de ecran încă: Colleo are nevoie de Înregistrare ecran pentru a acționa.
+Încă se transcrie, încearcă din nou
+Fără audio: ține apăsate tastele de vorbire
+„{0}” nu a rulat: {1}
+alege cel puțin un coleg pentru acest proiect
+#1561
+oprește mai întâi proiectul sau îmbină-i modificările
+aplicația nu este conectată
+nu există încă niciun proiect despre care să vorbim
+o ședință are nevoie de un proiect în desfășurare
+acel proiect nu mai este
+spune ce ar trebui să facă echipa ta
+acest coleg mai are de lucru în {0}
+Dictarea Apple are nevoie de aplicația Colleo.
+Dictarea Apple nu a răspuns
+Încă se finalizează ultimul pas. Spune din nou.
+Nu s-a putut auzi asta: {0}
+editarea unui plan are nevoie de pași
+spune ce să schimb
+pasul a expirat
+Modelul nu a putut scrie un plan. Încearcă din nou sau alege alt model.
+panoul afișează imagini (png, jpg, gif, webp, heic), clipuri video (mp4, mov) și fișiere PDF
+nu există dosarul {0}
+{0} nu este încă un proiect git, așa că colegii nu pot lucra pe o copie a lui
+git nu a putut îmbina: {0}
+modificările îmbinate intră în conflict cu această copie
+#1581
+aceleași linii au fost modificate pe ambele părți:
+{0} nu mai răspunde
+{0} a trimis mai mult decât poate citi Colleo
+echipa încă lucrează la acest proiect
+nimeni nu este asignat la „{0}”
+un proiect are nevoie de cel puțin un coleg
+{0} încă are de lucru în acest proiect
+nu este nimic finalizat de îmbinat
+utilizatorul a pus lucrul pe pauză
+o echipă are cel mult {0} colegi
+un nume este un singur cuvânt, cum ar fi Mia
+există deja un coleg numit {0}
+Colleo nu este deschis pe Mac.
+Atinge Partajează în Safari.
+Alege „Adaugă pe ecranul principal”.
+Deschide Colleo acolo și introdu codul de pe Mac.
+La fel ca acest dispozitiv
+Conturile nu sunt deschise încă. Aplicația în sine este gratuită și nu are nevoie de cont.
+Această autentificare a fost pornită în altă parte sau a durat prea mult.
+Google nu a confirmat autentificarea.
+#1601
+Răspunsul Google nu a fost pentru această autentificare.
+Acest cont Google nu are o adresă de e-mail confirmată.
+Protejează-ți contul
+Cele 6 cifre din aplicație
+Colleo are nevoie de un al doilea pas, deoarece acest cont duce la computerul tău. Scanează asta cu Google Authenticator sau orice altă aplicație de autentificare.
+Nu pot scana
+Introdu această cheie în aplicație:
+Introdu codul
+Cod
+Deschide aplicația de autentificare și introdu cele 6 cifre pentru Colleo. Dacă ai pierdut aplicația, folosește unul dintre codurile de recuperare.
+Prea multe coduri greșite. Așteaptă 15 minute și încearcă din nou.
+Acesta nu este codul. Verifică dacă ceasul telefonului este corect și folosește cel mai nou cod.
+Păstrează aceste coduri
+Fiecare te lasă să intri o dată dacă pierzi aplicația de autentificare. Notează-le sau salvează-le într-un manager de parole. Nu le vei mai vedea.
+Le-am salvat
+Serverul nostru
+Telefonul și iPad-ul tău, conectate și securizate. 200 de ore de ecran live pe lună, 5 GB pentru fișiere.
+Alege serverul
+AI inclus
+GLM 5.3 Flash integrat în Colleo. Până la 15 $ utilizare AI, cel puțin 7,50 $, calculați la prețul oficial al modelului.
+#1621
+Alege AI
+Ambele
+Serverul și AI-ul într-o singură plată.
+Alege ambele
+Ieși din cont pe acest dispozitiv
+Scrie DELETE
+Șterge contul meu
+Ieși
+Asta îți încheie planul acum și șterge contul și tot ce este stocat pe serverul nostru. Mac-ul și proiectele tale nu sunt atinse.
+Plata ta este pe drum
+Alege un plan
+Polar nu a confirmat-o încă. De obicei durează câteva secunde.
+Plata se deschide în curând.
+Contul tău este salvat.
+Autentificat ca {0}. Contul tău este gata odată ce un plan este plătit. Poți anula oricând.
+Salut, {0}
+Server, plătit până la {0}
+Planul pentru server s-a încheiat. Îți poți citi datele până la {0}.
+Schimbă, anulează sau vezi chitanțele
+Autentificat ca {0}.
+#1641
+Planul tău
+Conectează
+Pe Mac, deschide Colleo, apoi Configurări, Telefon și iPad, și alege Folosește serverul Colleo.
+Pe telefon, scanează codul afișat de Mac sau deschide
+Începe pe Mac
+În Colleo, deschide Configurări, Telefon și iPad, și alege Folosește serverul Colleo.
+Conectezi acest Mac?
+Da, conectează-l
+Mac-ul tău afișează un număr. Este acesta?
+Continuă doar dacă tocmai ai apăsat butonul în Colleo pe propriul tău Mac. Un Mac conectat acum la acest cont va fi deconectat.
+Mac-ul tău este conectat
+Întoarce-te la Colleo pe Mac. Acolo este afișat codul pentru telefon.
+Nu de pe acest site
+Întoarce-te și încearcă din nou.
+Autentifică-te în Colleo
+Ai nevoie de un cont doar pentru serverul nostru sau pentru AI-ul inclus. Ești nou aici? Același buton îți creează contul.
+Continuă cu Google
+Nu s-a șters nimic
+Scrie DELETE cu majuscule pentru a șterge contul.
+Contul tău este șters
+#1661
+Planul s-a încheiat, iar datele stocate au fost șterse. Aplicația de pe Mac continuă să funcționeze.
+Plata nu este disponibilă
+Nu s-a schimbat nimic. Încearcă din nou în câteva minute.
+Nu este nimic aici
+Mergi la contul tău
+Confidențialitate
+Termeni
+Cod pentru aplicația de autentificare
+{0}% gata
+Extins
+Restrâns

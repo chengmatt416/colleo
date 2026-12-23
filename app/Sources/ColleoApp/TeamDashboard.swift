@@ -174,6 +174,10 @@ struct DashboardView: View {
             return n < words.count ? words[n] : "\(n)"
         }
         if underWay == 0 { return "Nothing under way" }
+        // "two need you" is English grammar. Other languages get plain counts, which are right for every number.
+        if Words.shared.code != "en" {
+            return "Projects under way: \(underWay)" + (asks > 0 ? " · Waiting for you: \(asks)" : ready > 0 ? " · Ready to look at: \(ready)" : "")
+        }
         let all = "\(count(underWay)) project\(underWay == 1 ? "" : "s")"
         if asks > 0 { return underWay == 1 ? "One project, and it needs you" : "\(all), \(count(asks).lowercased()) need\(asks == 1 ? "s" : "") you" }
         if ready > 0 { return underWay == 1 ? "One project, ready for you" : "\(all), \(count(ready).lowercased()) ready for you" }
@@ -608,7 +612,7 @@ struct ProjectForm: View {
     }
 
     var body: some View {
-        let who = chosen.isEmpty ? "Nobody yet" : chosen.map(\.name).formatted(.list(type: .and).locale(Locale(identifier: "en_GB")))
+        let who = chosen.isEmpty ? "Nobody yet" : chosen.map(\.name).formatted(.list(type: .and).locale(Words.shared.code == "en" ? Locale(identifier: "en_GB") : Words.shared.locale))
         VStack(alignment: .leading, spacing: 38) {
             VStack(alignment: .leading, spacing: 16) {
                 line {

@@ -39,7 +39,7 @@ PART, OVER = 1 << 20, 28
 FRESH = 300  # seconds a command may be on its way
 LATER = {"say", "board.add"}  # these may wait on the server for a Mac that is off
 CSP = "script-src 'self';"
-SERVED = ("/app", "/app.js", "/link.js", "/sw.js", "/app.css")
+SERVED = ("/app", "/app.js", "/link.js", "/sw.js", "/app.css", "/words.txt")
 
 
 def b64(b: bytes) -> str:

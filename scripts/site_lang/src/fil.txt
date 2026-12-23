@@ -1,0 +1,407 @@
+#1
+I-download
+Ikaw muna ang boss saglit
+Pumili ng gawain. Dito mismo gagawin ng team mo, at ikaw ang magpapasya.
+Libre para sa Mac. Gumagana sa ChatGPT, Claude, o Google plan na meron ka na.
+I-download para sa Mac
+Libre. Hindi kailangan ng account.
+May tunog
+Walang tunog
+Plano
+Board
+Stage
+Magsimula ng meeting
+Chat
+Napagdesisyunan na
+Ipasa
+Trabaho
+Meeting
+Telepono
+Tawag
+Tapusin
+#21
+Sige. Susundin namin 'yan.
+{n} sa {m} hakbang
+Kailangan ka
+Naghihintay si {who} sa sagot mo
+Sumagot
+Tapos na lahat ng hakbang
+Magandang ideya. Gagamitin ko 'yan.
+Nakuha. Meron na rin nito ang iba.
+Naintindihan.
+Ipasa ang hakbang sa iba, o pindutin ang Simulan
+Alisin ang hakbang na ito
+Simulan
+Buksan ang Stage at panoorin silang magtrabaho
+Itsura nito ngayon
+May iniwan sila sa'yo sa Board
+Mag-iwan ng note para sa team, o maglipat ng card
+Sabi sa island, may nangangailangan sa'yo
+Mas madaling pag-usapan ang dalawang bagay. Magsimula ng meeting
+Sumagot kahit kailan mo gusto. Titigil sila sa pagsasalita kapag nagsalita ka
+Tingnan ang mga note. Pagkatapos, balik sa trabaho ang lahat.
+#41
+Tapusin ang meeting
+Kumpirmahin, balik sa trabaho
+Ang Mac mo, live
+Pindutin nang matagal para kausapin ang team
+Mensahe, @ para sa isang tao
+Nagtanong si {who}
+Nasa bus ka. Nagpatuloy sila sa pagtatrabaho.
+Nag-buzz ang telepono mo. Buksan ito
+Magpasya gamit ang hinlalaki mo
+Salamat! Balik sa trabaho.
+Sige.
+Pindutin nang matagal ang button at magsalita
+Tumingin sa paligid, tapos kunin ang iPad
+Susunod: ang iPad
+Pulang panulat
+Asul na panulat
+Itim na panulat
+Ipadala sa team
+I-undo
+Bilugan ang dapat baguhin, tapos ipadala
+#61
+Gets ko ang ibig mong sabihin. Mas ok na?
+I-tap ang gusto mo
+Isang drawing
+Mabilisang tawag
+Magsimula ng mabilisang tawag. Mananatiling bukas ang linya
+I-mute
+Ibaba
+Nandito ako. Magsalita ka lang, aayusin ko.
+Binabago na ngayon
+Gagawin sa susunod
+Sumasagot sa'yo
+Iyon lang, paalam!
+Ibinababa ang tawag
+Magsabi ng kahit ano. Pwede mo silang putulin kahit kailan
+Ngayon, ang isa pang bagay
+Isama sa folder ko
+Hindi magbabago ang folder mo hangga't hindi mo isinasama.
+Handa na!
+Tingnan
+Nasuri na lahat
+#81
+Ikaw ang may huling salita
+Magsulat ng note, mag-paste ng link, o mag-@ ng tao
+{n} desisyon, lahat sa'yo.
+Madali lang, kami ang magho-host
+Mag-sign in gamit ang Google, mag-type ng isang code, tapos na.
+kada buwan
+Maaabot ng telepono at iPad mo ang Mac mo kahit saan
+Naka-lock sa sarili mong mga device. Hindi namin mabasa
+200 oras ng live screen at 5 GB ng mga file kada buwan
+Itigil kahit kailan
+I-set up
+Sa sarili mong Cloudflare
+Isang click lang, nasa sarili mong account na.
+sa amin
+Ang parehong app sa telepono at iPad
+Mga taong pinapayagan mo lang ang makakapasok
+May sariling limitasyon at presyo ang Cloudflare
+Ipakita sa akin kung paano
+Mac lang muna sa ngayon
+Idagdag ang telepono mo mamaya, kahit kailan mo gusto.
+#101
+Lahat ng nakita mo lang sa Mac
+Handa na ako
+Buksan Pa Rin
+Hindi pa kilala ng Apple ang Colleo, kaya magtatanong nang isang beses ang Mac mo. Subukan muna rito:
+Pagkapribado at Seguridad
+Na-block ang “Colleo” para protektahan ang Mac mo.
+Iyon lang
+Ipadala sa Mac mo
+Papunta na ang Colleo
+Ibahagi ang link
+Dapat bang maabot din ng telepono mo ang Mac mo?
+Mananatiling libre ang app mismo.
+Ilagay online ang panaderya ni Anna
+Panaderya ni Anna, online
+Nagpasya ka. Ginawa nila.
+Isang website, ginawa ayon sa gusto mo. Sa app, nagtatrabaho sila sa isang kopya, at walang isinasama hangga't hindi mo sinasabi.
+Idisenyo ang page
+Hanapin ang mga larawan
+Magdagdag ng mga presyo at order
+Tingnan sa telepono
+#121
+Isulat ang pambungad na post
+Ipinagpalagay ko: dolyar ang presyo. Walang mapupunta online bago mo sabihin.
+Magdagdag ng page tungkol kay Anna
+Mga bagong larawan
+Paano naman ito?
+Ang mga presyo ay nasa
+Ano dapat ang pakiramdam nito?
+Mainit
+Matapang
+Tahimik
+Gabi
+Ginagawa na
+Dapat bang makapag-order online ang mga tao?
+Oo, hayaan sila
+Hindi, bisita lang
+Tapos na
+Kapag nauubos na ang tinda ng panaderya
+Karamihan ng sourdough ay ubos na pagsapit ng alas-diyes.
+Mga note ni Theo
+Magiliw at maikli, pakisuyo
+#141
+Karamihan sa mga tao ay bubuksan ito sa telepono. Ilalagay ko muna ang oras ng pagbubukas.
+Oras muna
+Tinapay muna
+Mauuna ang oras ng pagbubukas
+Mauuna ang tinapay
+At isang bagay sa page ay pwedeng magbago araw-araw, para bumalik ang mga tao.
+Espesyal ngayong araw
+Panatilihing simple
+Isang espesyal para sa bawat araw
+Walang pang-araw-araw na espesyal
+May customer na nagtatanong tungkol sa delivery. Iaalok ba?
+Oo, sa malapit
+Pickup lang
+Lakihan ang button
+Mas malaki na. Tingnan ngayon.
+Aling larawan ang panalo?
+Ilipat ang larawan sa kaliwa
+Nailipat na. Mabilis lang.
+Pagkatapos nito, magdagdag ng French na bersyon
+Gagawin ko 'yan sa susunod.
+#161
+Tama ba ang mga presyo?
+Oo. Pito, tatlo at limang dolyar, gaya ng nasa listahan ni Anna.
+Mainit na tinapay mula alas-sais
+Mainit pa. Halika na.
+Hinurno habang natutulog ka
+Panaderya ni Anna
+Tinapay
+Bisitahin kami
+Mag-order
+Bukas ngayon, 6 hanggang 2
+Libreng delivery sa malapit
+Ngayon: fig bread
+Sourdough
+Butter roll
+Apple cake
+Linisin ang inbox ko
+Walang lamang inbox
+Nagpasya ka. Walang laman ang inbox.
+Sa app, gumagana ito sa sarili mong Mail, sa background, habang may ibang ginagawa ka.
+Basahin lahat
+#181
+Ayusin ang mga newsletter
+Sagutin si Ben
+I-file ang natitira
+Tiyaking walang nakaligtaan
+Ipinagpalagay ko: walang ipapadala o tatanggalin bago mo sabihin.
+Isulat ang lahat ng bukas na pangako
+Walong mail
+Mga newsletter
+Nasimulan na ang sagot
+Limang newsletter na hindi mo binubuksan. Ano na ngayon?
+Mag-unsubscribe
+I-archive
+Isang digest kada linggo
+Nagtanong si Ben tungkol sa tanghalian. Aling araw?
+Biyernes
+Sabado
+Tumanggi nang maayos
+Ano ang kailangan ka
+Si Ben at ang bangko lang. Makakapaghintay ang iba.
+Huwag maging pormal sa mga kaibigan ko
+#201
+May isang bayad sa bank statement na hindi ko maipaliwanag. Apatnapu't siyam na dolyar. I-flag ko ba?
+I-flag
+Ayos lang 'yan
+I-flag ang $49 na bayad
+Ayos lang ang $49 na bayad
+At nagpadala ang nanay mo ng mga larawan mula noong Linggo. Pwede ko ilagay sa family album.
+I-save
+Iwanan
+I-save ang mga larawan ni Nanay
+Iwanan ang mga larawan ni Nanay
+Handa na ang sagot kay Ben. Ipadala na?
+Ipadala
+Panatilihin bilang draft
+Idagdag na magdadala ako ng panghimagas
+Naidagdag na. Magugustuhan ni Ben 'yan.
+Alin ang parang ikaw?
+Paikliin ang sagot
+Mas maikli na. Mas maganda na ngayon.
+Pagkatapos nito, gawin ito tuwing Biyernes
+Ise-set up ko 'yan sa susunod.
+#221
+May nakaligtaan ba ako?
+Ang bank statement lang. Puwede nang maghintay ang iba.
+Ben
+Tanghalian ngayong linggo?
+Naipadala
+Handa na ang sagot
+Balita sa tindahan, mga tip sa biyahe at tatlo pa
+Nag-unsubscribe
+Naka-archive
+Lingguhang buod
+Bangko
+Iyong statement
+Naka-flag
+Nasuri
+Nanay
+Mga larawan mula noong Linggo
+Nasa album
+Itinabi
+Ang sarap makarinig mula sa iyo!
+Kumusta Ben, salamat sa mensahe mo.
+#241
+Tanghalian! Oo!
+Ayos ang Biyernes. Magkita tayo ng tanghali.
+Ayos ang Sabado. Magkita tayo ng tanghali.
+Puno na ang linggong ito. Subukan natin sa susunod?
+Anong araw ang gusto mo?
+Magdadala ako ng panghimagas.
+Walang natira
+Ulit tuwing Biyernes
+Para kay Ben
+Ihanap mo ako ng magandang laptop
+Ang tamang laptop
+Ikaw ang nagpasya. Binasa nila ang lahat.
+Sa app, nagbabasa sila ng totoong mga pahina, nilalagay ang mga detalye sa isang talahanayan at sinasabi sa iyo ang hindi nila nasuri.
+Basahin ang mga review
+Tingnan ang mga presyo ngayon
+Buuin ang talahanayan
+Hanapin ang sabit
+Sumulat ng isang pahina
+Ipinagpalagay ko: bago, pangbiyahe, presyo sa dolyar. Walang binili.
+Magtanong sa dalawang tindahan para sa mas magandang presyo
+#261
+Nagbasa ng 40 review
+Mga presyo mula ngayon
+Apat ang natira
+Ano ang pinakamahalaga?
+Presyo
+Baterya
+Timbang
+Inayos para sa iyo
+$1,200 ba ang hangganan?
+Oo, ni isang sentimo ay hindi hihigit
+Kaya kong dagdagan
+Ang sabit
+Dalawa sa apat ang may isang port lang.
+Kailangang magkasya sa maliit kong bag
+May gamit nang Cedar ang isang tindahan, halos tatlong daang dolyar ang mura. Isasama ko ba ang mga gamit na?
+Ayos lang ang gamit na
+Bago lang
+Kasama rin ang mga gamit na
+Mga bago lang
+Idaragdag ko kung gaano kadaling ayusin ang bawat isa. Matagal mong ginagamit ang mga laptop mo.
+#281
+Idagdag ang pag-aayos
+Laktawan
+Ipakita kung gaano kadaling ayusin
+Hindi mahalaga ang pag-aayos
+Ibahagi ang talahanayan kay Sam?
+Ibahagi
+Para sa akin lang
+Ipakita ang mga presyo sa euro
+Sa euro na ngayon, sa palitan ngayon.
+Mga numero o bar?
+Markahan ang pinakamagaan
+Minarkahan. Ito ay ang Delta.
+Pagkatapos nito, gumawa ng pahinang mai-print ko
+Alin ang kukunin mo?
+Ang Cedar. Pinakamatagal ito, at pasok sa budget mo.
+Pag-aayos
+Pinakamagaan
+Gamit na
+Ibinahagi kay Sam
+Handa na ang pahina para i-print
+#301
+Tingnan lahat ng ginagawa nito
+Ang ginagawa nito buong araw
+Sa iyong mga app
+Nagki-click at nagta-type ito sa mga app mo, sa isang window sa likod ng iyo. Malaya ang sarili mong pointer.
+Invoice
+Iyong trabaho
+Isang pindot lang ay magbubukas ng linyang mananatiling bukas. Magsalita, sumingit, magbago ng isip. Aayusin ito ng Colleo hanggang sa ibaba mo.
+Gawing asul ang pamagat
+Pagkatapos nito, i-print ito
+Anong oras na sa Paris?
+Iyong team
+Hanggang walong katrabaho, bawat isa ay may pangalan, papel at boses. Nagtatrabaho ang lahat sa hiwalay na kopya hanggang sa i-merge mo.
+Na-merge
+Mga Tanong
+Nagtatanong ito nang isang beses, sa malaking letra. Pumindot ng numero, mag-click, o sabihin ito. Return ang papayag, Esc ang tatanggi.
+Mula sa telepono mo
+Panoorin nang live ang Mac mo, sumagot, makipag-usap sa team, o kunin ang mouse. Isa itong web app, kaya walang app store.
+Sa bawat screen
+Bigyan ng trabaho ang bawat screen. Sa screen na para sa iyo lang, hindi kailanman magki-click, magta-type o titingin ang Colleo.
+Sa akin lang
+#321
+Dashboard
+Mga agent na nagtatrabaho
+I-tap ang isang screen para baguhin ang trabaho nito
+Memorya
+Naaalala nito ang sinasabi mo tungkol sa sarili mo, nang paisa-isa. Tingnan ang bawat bahagi, itama o burahin ito.
+Estilo
+Mga Tool
+Maiikli at magiliw na mail
+Mapupunta kay Anna ang mga invoice
+Mananatili sa Notes ang mga draft
+Kalimutan ito
+Pagguhit at mga laro
+Kaya ng isang hagod na sundan ang buong kurba, na may sariling bilis at diin. Sa mga simpleng laro, tumutugon ito nang hindi nagtatanong sa modelo.
+Isang API key
+Isang modelo sa Mac na ito
+ChatGPT plan
+Iyong key
+Sarili mong modelo
+Magdagdag ng ChatGPT, Claude o Google plan para makapagbigay ng mga proyekto sa team.
+ang papalit kapag naubos na ang nasa itaas
+#341
+ang mauuna
+Magsimula sa demo. Hindi ito nangangailangan ng plan o key.
+Maliliit na trabaho
+Mga Proyekto
+Sinisimulan ng Colleo ang opisyal na Claude Code gamit ang sarili mong sign-in. Hindi pa sinasabi ng Anthropic kung maaari itong gawin ng isang app.
+Nagtatanong muna ang Colleo bago lumipat sa may bayad na key.
+Walang lumalabas sa Mac mo.
+Ano na ang binabayaran mo?
+Iyon ang gagamitin ng Colleo. Ikaw ang pipili ng pagkakasunod-sunod.
+Dalawang Esc para ihinto ang lahat
+Subukan mo. Pindutin ang key nang dalawang beses.
+Nakuhinto lahat. Pindutin nang isang beses pa para magpatuloy.
+Laging naghihintay sa iyo ang pag-merge
+Sa mga kopya nagtatrabaho ang mga katrabaho. Magbabago lang ang folder mo kapag pinindot mo ang Merge.
+Ikaw ang pipili kung gaano kadalas ito magtatanong
+Nagtatanong ang Permission mode bago magpadala, magbura, magbayad o mag-sign in. Hindi nagtatanong ang Auto mode, na siyang default.
+Hindi kami nanonood
+Walang telemetry at walang account. Napupunta lang ang screen mo sa AI na pinili mo.
+Bersyon
+Libre at open source (MIT)
+#361
+macOS 14 o mas bago, Apple silicon
+iPhone at iPad
+Web app sa Home Screen, na may mga notification at Apple Pencil
+Pangalawang screen
+iPad sa pamamagitan ng Sidecar, hindi kailangan ng server
+Windows at Linux
+Preview na may mas kaunting feature, sa GitHub
+Mga AI plan
+ChatGPT, Claude, Google AI
+Mga AI key
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek at iba pa
+Sa sarili mong Mac
+Ollama, LM Studio, vLLM
+Boses tungo sa teksto
+Built-in sa macOS, o na-download na modelo. Hanggang 99 na wika
+Team
+Hanggang 8 katrabaho, kahit ilang proyekto ang gusto mo
+Gumagana kasama ng ibang agent
+MCP server para sa Claude Code, Codex at Cursor
+Pagkapribado
+#381
+Mga Tuntunin
+Ano ang lumalabas sa computer mo
+Source code
+Lahat ng download
+Ang maliliit na letra, sa malalaking letra
+Account
+Hindi kaanib ang Colleo sa OpenAI, Anthropic, Google, Apple o Cloudflare.

@@ -3,15 +3,21 @@
   "c03af19a41c8e57b717d04e731ac71d6b7a9b1d26722c95af28ab9f616aeb0d4"
  ],
  "/app.js": [
+  "da3ac717596d7de84b671e4e64346e2bbc2bde3c4d089a2e6a0ec9f58b5bd308",
   "0ed73b5d9f6e79db62cf617cb19b18c83288e7acf52b56ae3a6dc7c0bd10c8ba"
  ],
  "/link.js": [
   "01ab790737f3be5ae4186c713011da64a93dbfb3c6f86ad52fcb93ad15c59e84"
  ],
  "/sw.js": [
+  "a393ed9aade2d1fc9c3c5148609e3cedfcddc0e3fe56f54a2ee9ab7cb83be1c1",
   "cb36166ad0fd27aa418c829e798503b3a71a6f05133ea9ecf351870b0102093c"
  ],
  "/app.css": [
+  "30216f572aa1d72fbc639b3ef7792c2e8540e9fe019028ca50ed9fc5ff2bcb87",
   "94129384c8ed70fa39b73bd2b01a595ecd3cfd05c8d996054982dac9fc801714"
+ ],
+ "/words.txt": [
+  "39fbb808a7998c102e417dd2c90c30213d2c3cba634671de68cee2efb933ffac"
  ]
 }

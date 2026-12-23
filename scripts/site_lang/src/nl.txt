@@ -1,0 +1,407 @@
+#1
+Download
+Wees even de baas
+Kies een klus. Je team doet het werk, jij hakt de knopen door.
+Gratis voor Mac. Werkt met je bestaande ChatGPT-, Claude- of Google-abonnement.
+Download voor Mac
+Gratis. Geen account nodig.
+Geluid aan
+Geluid uit
+Plan
+Bord
+Podium
+Start vergadering
+Chat
+Tot nu toe besloten
+Draag over
+Werk
+Vergader
+Telefoon
+Bel
+Rond af
+#21
+Begrepen. We volgen dat.
+{n} van {m} stappen
+Heeft je nodig
+{who} wacht op je antwoord
+Antwoord
+Alle stappen zijn klaar
+Goed idee. Dat gebruik ik.
+Genoteerd. De anderen hebben het ook.
+Begrepen.
+Geef een stap aan iemand anders, of druk op Start
+Verwijder deze stap
+Start
+Open het Podium en kijk hoe ze werken
+Hoe het er nu uitziet
+Ze hebben iets voor je op het Bord gezet
+Laat een notitie achter voor het team, of schuif een kaart rond
+Het eiland geeft aan dat iemand je nodig heeft
+Twee dingen zijn makkelijker te bespreken. Start een vergadering
+Antwoord wanneer je wilt. Ze stoppen met praten zodra jij begint
+Bekijk de notities. Daarna gaat iedereen weer aan het werk.
+#41
+Beëindig vergadering
+Bevestig, weer aan het werk
+Je Mac, live
+Houd ingedrukt om met het team te praten
+Bericht, @ voor iemand
+{who} vraagt
+Je zit in de bus. Zij werkten door.
+Je telefoon trilt. Open hem
+Beslis met je duim
+Bedankt! Weer aan het werk.
+Prima.
+Houd de knop ingedrukt en praat
+Kijk rond en pak dan de iPad
+Volgende: de iPad
+Rode pen
+Blauwe pen
+Zwarte pen
+Stuur naar het team
+Herstel
+Omcirkel wat anders moet en stuur het op
+#61
+Ik snap wat je bedoelt. Beter?
+Tik op degene die je wilt
+Een tekening
+Snel gesprek
+Start een snel gesprek. De lijn blijft open
+Dempen
+Hang op
+Ik ben er. Zeg het maar, ik regel het.
+Past het nu aan
+Doet het hierna
+Geeft je antwoord
+Dat was het, doei!
+Hangt op
+Zeg iets. Je kunt ze altijd onderbreken
+Nu het andere punt
+Voeg samen met mijn map
+Je map blijft ongewijzigd tot je samenvoegt.
+Klaar!
+Kijk maar eens
+Alles gecontroleerd
+#81
+Het laatste woord is aan jou
+Schrijf een notitie, plak een link of @ iemand
+{n} beslissingen, helemaal van jou.
+Makkelijk, wij hosten het
+Log in met Google, typ één code, klaar.
+per maand
+Je telefoon en iPad bereiken je Mac overal
+Vergrendeld op je eigen apparaten. Wij kunnen het niet lezen
+200 uur live scherm en 5 GB aan bestanden per maand
+Stop wanneer je wilt
+Stel in
+Op je eigen Cloudflare
+Met één klik zet je het in je eigen account.
+voor ons
+Dezelfde telefoon- en iPad-app
+Alleen mensen die jij toelaat komen binnen
+De limieten en prijzen van Cloudflare zijn van toepassing
+Laat zien hoe
+Nu alleen de Mac
+Voeg je telefoon later toe, wanneer je wilt.
+#101
+Alles wat je net op de Mac zag
+Ik ben klaar
+Open toch
+Apple kent Colleo nog niet, dus je Mac vraagt het één keer. Probeer het hier eerst:
+Privacy en beveiliging
+‘Colleo’ is geblokkeerd om je Mac te beschermen.
+Dat is alles
+Stuur naar je Mac
+Colleo is onderweg
+Deel de link
+Moet je telefoon je Mac ook kunnen bereiken?
+De app zelf blijft gratis.
+Zet Anna’s bakkerij online
+Anna’s Bakkerij, online
+Jij besloot. Zij bouwden het.
+Een website, precies zoals jij wilt. In de app werken ze in een kopie en wordt niets samengevoegd totdat jij het zegt.
+Ontwerp de pagina
+Zoek de foto’s
+Voeg prijzen en bestellingen toe
+Controleer op een telefoon
+#121
+Schrijf het openingsbericht
+Ik ging uit van: prijzen in dollars. Er gaat niets online voordat jij het zegt.
+Voeg een pagina over Anna toe
+Verse foto’s
+Wat vind je hiervan?
+Prijzen zijn in
+Welke sfeer moet het hebben?
+Warm
+Krachtig
+Rustig
+Nacht
+Komt goed
+Moeten mensen online kunnen bestellen?
+Ja, laat maar doen
+Nee, alleen langskomen
+Klaar
+Wanneer bakkerijen uitverkocht zijn
+Het meeste zuurdesembrood is om tien uur op.
+Theo’s notities
+Vriendelijk en kort, graag
+#141
+De meeste mensen openen dit op een telefoon. Ik zou de openingstijden bovenaan zetten.
+Tijden eerst
+Brood eerst
+Openingstijden komen eerst
+Brood komt eerst
+En één ding op de pagina kan elke dag veranderen, zodat mensen terugkomen.
+Dagspecial
+Houd het simpel
+Elke dag een special
+Geen dagspecial
+Een klant vraagt naar bezorging. Aanbieden?
+Ja, in de buurt
+Alleen afhalen
+Maak de knop groter
+Hij is groter. Kijk maar.
+Welke foto wint?
+Zet de foto links
+Verplaatst. Dat ging snel.
+Voeg daarna een Franse versie toe
+Dat doe ik hierna.
+#161
+Kloppen de prijzen?
+Ja. Zeven, drie en vijf dollar, zoals op Anna’s lijst.
+Warm brood vanaf zes uur
+Nog heet. Kom snel.
+Gebakken terwijl je sliep
+Anna’s Bakkerij
+Brood
+Kom langs
+Bestel
+Vandaag open, 6 tot 2
+Gratis bezorging in de buurt
+Vandaag: vijgenbrood
+Zuurdesem
+Boterbroodje
+Appeltaart
+Ruim mijn inbox op
+Een lege inbox
+Jij besloot. De inbox is leeg.
+In de app werkt het op de achtergrond in je eigen Mail, terwijl jij iets anders doet.
+Lees alles
+#181
+Sorteer de nieuwsbrieven
+Antwoord Ben
+Archiveer de rest
+Controleer of niets is gemist
+Ik ging uit van: niets wordt verstuurd of verwijderd voordat jij het zegt.
+Noteer elke openstaande belofte
+Acht mails
+Nieuwsbrieven
+Antwoord is gestart
+Vijf nieuwsbrieven die je nooit opent. Wat nu?
+Uitschrijven
+Archiveer ze
+Eén overzicht per week
+Ben vraagt om te lunchen. Welke dag?
+Vrijdag
+Zaterdag
+Zeg vriendelijk nee
+Wat je nodig heeft
+Alleen Ben en de bank. De rest kan wachten.
+Wees nooit stijf tegen mijn vrienden
+#201
+Het bankafschrift heeft één betaling die ik niet kan verklaren. Negenenveertig dollar. Zal ik hem markeren?
+Markeer
+Is goed
+Markeer de betaling van $49
+De betaling van $49 is goed
+En je moeder stuurde foto’s van zondag. Ik kan ze in het familiealbum zetten.
+Bewaar ze
+Laat maar
+Bewaar mama’s foto’s
+Laat mama’s foto’s staan
+Het antwoord aan Ben is klaar. Versturen?
+Verstuur
+Bewaar als concept
+Zet erbij dat ik het toetje meeneem
+Toegevoegd. Dat vindt Ben leuk.
+Welke klinkt als jij?
+Maak het antwoord korter
+Korter. Nu is het beter.
+Doe dit daarna elke vrijdag
+Dat stel ik hierna in.
+#221
+Heb ik iets gemist?
+Alleen het bankafschrift. De rest kan wachten.
+Ben
+Deze week lunchen?
+Verstuurd
+Antwoord klaar
+Winkelnieuws, reistips en nog drie
+Afgemeld
+Gearchiveerd
+Weekoverzicht
+Bank
+Je afschrift
+Gemarkeerd
+Gecontroleerd
+Mam
+Foto's van zondag
+In het album
+Bewaard
+Wat fijn om van je te horen!
+Hallo Ben, bedankt voor je bericht.
+#241
+Lunchen! Ja!
+Vrijdag kan ik. Tot twaalf uur.
+Zaterdag kan ik. Tot twaalf uur.
+Deze week zit vol. Volgende week proberen?
+Welke dag komt je uit?
+Ik neem het toetje mee.
+Niets meer over
+Elke vrijdag opnieuw
+Aan Ben
+Zoek een goede laptop voor me
+De juiste laptop
+Jij beslist. Zij lezen alles.
+In de app lezen ze echte pagina's, zetten ze de feiten in één tabel en vertellen ze wat ze niet konden checken.
+Reviews lezen
+Prijzen van vandaag checken
+Tabel maken
+Het addertje zoeken
+Eén pagina schrijven
+Mijn aanname: nieuw, voor onderweg, prijzen in dollars. Er wordt niets gekocht.
+Twee winkels om een betere prijs vragen
+#261
+40 reviews gelezen
+Prijzen van vandaag
+Nog vier over
+Wat is het belangrijkst?
+Prijs
+Batterij
+Gewicht
+Voor je gesorteerd
+Is $ 1.200 de limiet?
+Ja, geen cent meer
+Er is wat speling
+Het addertje
+Twee van de vier hebben maar één poort.
+Hij moet in mijn kleine tas passen
+Eén winkel heeft de Cedar tweedehands, bijna driehonderd dollar goedkoper. Zal ik tweedehands meetellen?
+Tweedehands is prima
+Alleen nieuw
+Tweedehands telt ook mee
+Alleen nieuwe
+Ik zou toevoegen hoe makkelijk elke laptop te repareren is. Je doet jaren met je laptops.
+#281
+Reparaties toevoegen
+Overslaan
+Laat zien hoe makkelijk reparaties zijn
+Reparaties doen er niet toe
+De tabel delen met Sam?
+Delen
+Alleen voor mij
+Zet de prijzen in euro's
+Nu in euro's, tegen de koers van vandaag.
+Cijfers of balkjes?
+Markeer de lichtste
+Gemarkeerd. Dat is de Delta.
+Maak daarna een pagina die ik kan printen
+Welke zou jij nemen?
+De Cedar. Die gaat het langst mee en blijft onder je limiet.
+Reparaties
+Lichtste
+Tweedehands
+Gedeeld met Sam
+Printpagina klaar
+#301
+Zie alles wat hij doet
+Wat hij de hele dag doet
+In je apps
+Hij klikt en typt in je eigen apps, in een venster achter dat van jou. Je eigen aanwijzer blijft vrij.
+Factuur
+Jouw werk
+Eén druk opent een lijn die open blijft. Praat, onderbreek, verander van gedachten. Colleo regelt het tot je ophangt.
+Maak de titel blauw
+Print het daarna
+Hoe laat is het in Parijs?
+Je team
+Tot acht collega's, elk met een naam, rol en stem. Iedereen werkt in een eigen kopie tot je samenvoegt.
+Samengevoegd
+Vragen
+Hij vraagt het één keer, in grote letters. Druk op een cijfer, klik of zeg het. Return staat toe, Esc weigert.
+Vanaf je telefoon
+Kijk live mee op je Mac, antwoord, praat met het team of neem de muis over. Het is een webapp, dus geen App Store nodig.
+Op elk scherm
+Geef elk scherm een taak. Op een scherm dat alleen van jou is, klikt, typt of kijkt Colleo nooit.
+Alleen van mij
+#321
+Dashboard
+Agents aan het werk
+Tik op een scherm om de taak te wijzigen
+Geheugen
+Hij onthoudt wat je over jezelf vertelt, in kleine stukjes. Bekijk elk stukje, pas het aan of verwijder het.
+Stijl
+Tools
+Korte en vriendelijke mails
+Facturen gaan naar Anna
+Concepten blijven in Notities
+Vergeet dit
+Tekenen en games
+Eén streek kan een hele curve volgen, met eigen snelheid en druk. In simpele games reageert hij zonder een model te vragen.
+Een API-sleutel
+Een model op deze Mac
+ChatGPT-abonnement
+Jouw sleutel
+Jouw eigen model
+Voeg een ChatGPT-, Claude- of Google-abonnement toe om projecten aan een team te geven.
+neemt het over als de bovenstaande op is
+#341
+gaat eerst
+Begin met de demo. Daarvoor heb je geen abonnement en geen sleutel nodig.
+Kleine klusjes
+Projecten
+Colleo start de officiële Claude Code met je eigen login. Anthropic heeft nog niet gezegd of een app dat mag doen.
+Colleo vraagt het eerst voordat hij overschakelt naar een betaalde sleutel.
+Niets verlaat je Mac.
+Waar betaal je al voor?
+Colleo gebruikt dat. Jij kiest de volgorde.
+Twee keer Esc stopt alles
+Probeer het. Druk twee keer op de toets.
+Alles gestopt. Druk nog één keer om verder te gaan.
+Samenvoegen wacht altijd op jou
+Collega's werken in kopieën. Je map verandert pas als je op Samenvoegen drukt.
+Jij kiest hoeveel hij vraagt
+De toestemmingsmodus vraagt eerst voordat hij iets verstuurt, verwijdert, betaalt of inlogt. De automatische modus, de standaard, doet dat niet.
+Wij kijken niet mee
+Geen telemetrie en geen account. Je scherm gaat alleen naar de AI die jij hebt gekozen.
+Versie
+Gratis en open source (MIT)
+#361
+macOS 14 of nieuwer, Apple silicon
+iPhone en iPad
+Webapp op het beginscherm, met meldingen en Apple Pencil
+Tweede scherm
+iPad via Sidecar, geen server nodig
+Windows en Linux
+Preview met minder functies, op GitHub
+AI-abonnementen
+ChatGPT, Claude, Google AI
+AI-sleutels
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek en meer
+Op je eigen Mac
+Ollama, LM Studio, vLLM
+Spraak naar tekst
+Ingebouwd in macOS, of een gedownload model. Tot 99 talen
+Team
+Tot 8 collega's, zoveel projecten als je wilt
+Werkt met andere agents
+MCP-server voor Claude Code, Codex en Cursor
+Privacy
+#381
+Voorwaarden
+Wat je computer verlaat
+Broncode
+Alle downloads
+De kleine lettertjes, in grote letters
+Account
+Colleo is niet gelieerd aan OpenAI, Anthropic, Google, Apple of Cloudflare.

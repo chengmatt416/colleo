@@ -1,0 +1,1755 @@
+#1
+Antigravity CLI (agy) není nainstalované. Nainstalujte ho z antigravity.google/docs/install a pak se tu přihlaste.
+Přihlášení zrušeno.
+Použít AGY jako hlavní model
+VELMI RIZIKOVÉ
+Použít můj tarif Antigravity
+Auto Router
+Vlastní ({0})
+Zkontrolovat znovu
+Kvóta Antigravity Gemini
+Obnovit
+Týdenní okno
+{0}: zbývá {1} procent
+Dokončete přihlášení na stránce, kterou Antigravity otevřelo v prohlížeči.
+Zrušit
+Neotevřela se žádná stránka? Otevřít přihlašovací stránku
+Zkusit znovu
+Přihlásit se přes Antigravity
+Spustí za vás agy login a pak přepne Colleo na váš tarif Antigravity. Antigravity si přihlášení drží u sebe; Colleo ho nikdy nevidí.
+Mozek neodpověděl. Zkuste to za chvíli znovu.
+Místní
+#21
+nedostupné ({0})
+{0} v {1}
+Hlášení zkopírováno
+Nepodařilo se zkopírovat
+Zastaveno: změnil se režim.
+Ahoj, já jsem Colleo. Podržte klávesy pro mluvení a řekněte mi, co mám udělat.
+Vyhledat aktualizace…
+Žádný zvuk z mikrofonu
+Spouštění mozku
+Není s kým mluvit: Živě je vypnuté
+Demo
+{0} · {1} fps
+Najdi na obrazovce nejnápadnější tlačítko a řekni, co dělá. Nanečisto: nic neměň.
+posuň dolů
+První pohled se zastavil před dokončením.
+Spuštění nanečisto se zastavilo před dokončením.
+Zastaveno
+Zastaveno před dokončením.
+Mikrofon zastaven: Živě je vypnuté
+Mikrofon zastaven: žádný zvuk
+#41
+Mikrofon není dostupný
+Spouštění
+Další: {0}
+Rozumím: {0}
+Převzetí funguje v režimu Na pozadí
+Režim Řízení už vaši myš používá.
+Nejdřív přepněte do režimu Na pozadí: tento režim nikdy nezasahuje.
+Nejdřív povolte Monitorování vstupu
+Zkopírováno
+Nepřipojeno k mozku.
+Vkládání
+Není co vložit
+Vložení se nespustilo
+Nanečisto: naplánováno, nic nezadáno
+Vloženo
+Úloha se zastavila před dokončením.
+Selhalo: {0}
+Napsáno „{0}“
+Kliknuto
+Dvojkliknuto
+#61
+Stisknuto {0}
+Posunuto
+Přetaženo
+Nakreslen tah
+Přehrálo se samo po dobu až {0} s
+Přesunuto
+Čekání {0} ms
+Řečeno „{0}“
+Hotovo
+Prohlédnuto blíž
+Stisknuto
+Zaměřeno
+Otevřeno {0}
+Ukázáno
+Ukázáno na „{0}“
+Kresby vymazány
+Codex CLI není nainstalované. Nainstalujte ho (github.com/openai/codex) a pak se tu přihlaste.
+Použít můj tarif ChatGPT
+Dokončete přihlášení na stránce, kterou Codex otevřel v prohlížeči.
+Přihlásit se přes ChatGPT
+#81
+Spustí za vás codex login a pak přepne Colleo na váš tarif ChatGPT. Codex otevře přihlašovací stránku a přihlášení si drží u sebe; Colleo ho nikdy nevidí.
+Posunout {0} nahoru
+Posunout {0} dolů
+Odstranit {0}
+Přihlaste se do AGY nebo Claude Code, případně uložte klíč API, aby mohl převzít práci další.
+První pracuje. Další převezme práci, až se tarif vyčerpá.
+Přidejte další tarif nebo klíč, který převezme práci, až se tento vyčerpá.
+Přidat
+Před použitím placeného klíče
+Zeptat se mě
+Rovnou použít
+RIZIKOVÉ
+Rizikové připojení
+Stabilní připojení
+Zapnuto
+Nejdřív zapněte Povolit režim Řízení v Nastavení
+Nanečisto
+Na pozadí
+Řízení
+Průvodce
+#101
+Ukáže, co by udělal. Na nic nekliká.
+Pracuje ve vašich aplikacích, zatímco vy pokračujete v práci. Ukazatel zůstává na místě.
+Používá vaši skutečnou myš a klávesnici. Pohnutím převezmete řízení.
+Vysvětluje, ukazuje a kreslí. Klikáte vy; nikdy sám nezasahuje.
+{0} ovládá tento Mac
+Zastavit
+Dnes
+Včera
+Dříve
+Hledat úlohy
+Zatím žádné úlohy
+Hledání neodpovídá žádná úloha
+Přehrát nanečisto
+Kopírovat záznam
+{0} {1} · {2} · {3} akcí · {4}
+Vidět
+Odeslat
+Myslet
+Jednat
+Aplikace
+#121
+Zkontrolovat
+Čekalo se na vás
+{0} {1} ms
+Akce {0}, {1}, {2} s: myšlení {3} ms, akce {4}
+Ollama na tomto Macu
+Data zůstávají na tomto Macu
+Data se odesílají do {0}
+Demo běží na tomto Macu a nikdy nezasahuje. Ukáže plán a kde by zasáhlo. Pro skutečnou práci vyberte reálný model.
+Spuštění nanečisto bez modelu, klíče a oprávnění: Colleo převede slova na posun a ukáže ho. Nic se nehýbe, nic se nesnímá a nic neopouští tento Mac.
+Spouštím Colleo na tomto Macu
+Hotovo{0}: „{1}“ se změnilo na posun, bez modelu. Nanečisto, nic se nepohnulo.
+Podívejte se, jak to funguje: zkuste „{0}“
+Zkusit „{0}“ znovu
+Podívejte se, jak to funguje: zkuste {0}
+Bez klíče · nanečisto
+Demo model
+Jen se rozhlížíte? Použijte Demo model
+Skriptovaný model bez klíče a sítě pro první pohled
+Přihlášeno na tomto Macu
+Znovu se zeptá Codexu, jestli jste přihlášeni
+#141
+Hledání agentů přihlášených na tomto Macu
+Na tomto Macu zatím není přihlášen žádný tarif ChatGPT.
+Codex je na tomto Macu, ale není přihlášen přes ChatGPT. Přihlaste se, abyste mohli používat svůj tarif ChatGPT bez klíče API.
+Máte tarif ChatGPT? Colleo ho umí používat přes Codex, vlastní nástroj OpenAI, bez klíče API.
+Colleo se každého nástroje jen zeptá, jestli je přihlášen. Nikdy neotevírá jejich přihlašovací soubory.
+Týdně zbývá {0} %
+Zahrnuje AGY Live Voice
+Vybráno
+{0}: vybráno
+Nastavit ručně
+Klíč API uložený ve Svazku klíčů nebo model běžící na tomto Macu
+Otevřít
+Tarif ChatGPT: {0}
+Služba
+Vyberte službu
+Společnost nebo router, jehož klíč API používáte
+Získat klíč
+Otevře {0} v prohlížeči
+Klíč uložen, neověřen
+Klíč uložen ve Svazku klíčů
+#161
+Nahradit
+Nahradit klíč
+Vložte nový klíč {0}
+Vložte svůj klíč {0}
+Klíč API {0}
+Ověří se u {0} a pak uloží do svazku klíčů Přihlášení, nikdy do souboru. Return provede totéž.
+Ověřování
+Ověřit a uložit
+Ověřit a uložit klíč
+Zeptá se {0}, jestli klíč funguje (bezplatný požadavek, žádný snímek obrazovky), a pak ho uloží do svazku klíčů Přihlášení
+Uložit bez ověření
+Uloží klíč do svazku klíčů Přihlášení bez dotazu na {0}
+Nepodařilo se uložit do Svazku klíčů. Zkuste to znovu.
+Uloženo jako {0} ve svazku klíčů Přihlášení.
+Model
+Název modelu
+ID modelu pro {0}
+Jen {0}
+Celá obrazovka
+Jen tento Mac
+#181
+Slyšet
+Výsledky pro Jev: Jev Lindqvist
+Zatím žádné hledání
+Cvičení: Adresář
+Hledat lidi
+Hledat
+„Vyhledej v adresáři Jev“
+Nečinná koule · klepněte nebo pište
+text tlačítka
+Nevybráno
+Vybrat {0} pro {1}
+Vypnuto
+Rozumím
+Pokračovat
+Souhlasí s tím, co a komu se odesílá, a pokračuje. Předtím se nic neodesílá.
+Dokončí nastavení. Všechno můžete změnit v Nastavení.
+Přejde na Hlas
+Přejde na {0}
+Přejde na další krok
+Všechny čtyři kroky hotové. Cvičení je volitelné.
+#201
+Krok {0} z {1}: {2}
+Zpět
+Přejde na předchozí krok. Esc také vrací zpět.
+Přeskočit
+Ponechá výchozí a přejde na {0}
+Ponechá výchozí a dokončí nastavení
+Povoleno {0} ze 3
+Nejdřív odsouhlaste, co se odesílá
+Vyberte si agenta
+Plánuje každý krok. Použijte účet, který už na tomto Macu máte, nebo si nastavte nový.
+Co se odesílá a komu
+Nic neopustí váš Mac, dokud nebudete souhlasit.
+Vše povoleno
+Colleo vidí, slyší a může jednat. Tady už není nic potřeba.
+Nechte Colleo vidět, slyšet a jednat
+Povolené položky se sbalí. Každé tlačítko otevře správnou stránku v Nastavení systému.
+Mluvte s ním
+Vyberte model řeči, aby váš hlas zůstal na tomto Macu. Odpovědi se zobrazí napsané na obrazovce.
+Poznejte svůj tým
+Kolegové dělají skutečnou práci na projektech. Nastavte si je postupně – pro začátek stačí jeden.
+#221
+Vyzkoušejte to bezpečně
+Volitelné. Cvičná aplikace přímo tady; ničeho na vašem Macu se nedotkne.
+Sdílet
+Soukromý režim: jedna aplikace
+Výchozí nastavení Důvěrného trezoru
+Podepsané aplikace můžete hromadně označit jako důvěryhodné později. Nepodepsané nebo ad-hoc binární soubory, terminály, shelly, hostitelé skriptů a správci hesel zůstávají ve výchozím nastavení vyloučeny.
+Aplikace ke sdílení
+Vybrat aplikaci
+Aplikace ke sdílení v soukromém režimu
+Odesílají se jen okna této aplikace. Zbytek je začerněný.
+Kliká na tlačítka a píše za vás. Zastaví se v okamžiku, kdy pohnete myší.
+Záznam obrazovky
+Vidí vaši obrazovku, aby vědělo, kam kliknout.
+Mikrofon
+Slyší vás, když držíte klávesy pro mluvení.
+Povoleno
+{0}: povoleno
+Povolit
+Otevřít Nastavení
+Další
+#241
+Zatím ne
+{0}: zatím nepovoleno
+Povolit: {0}
+Otevřít Nastavení systému pro {0}
+Váš Mac omezuje přístup k mikrofonu.
+Ukázat
+Spustit znovu
+Colleo na obrázku výše prohledává cvičný adresář. Ničeho na vašem Macu se nedotkne.
+Cvičení: {0}
+Nebo vyzkoušejte zkušební běh na své obrazovce
+Nebo vyzkoušejte „{0}“ na své obrazovce
+Vyzkoušet zkušební běh na své obrazovce
+Vyzkoušet {0} na své obrazovce
+Zkušební běh: Colleo se dívá a plánuje na vaší skutečné obrazovce, ale na nic nekliká. Použije vybraný model.
+Režim
+Na pozadí: jedná za vás
+Průvodce: ukazuje, klikáte vy
+Stisknutím Esc dvakrát vše kdykoli zastavíte.
+Dvojitým stisknutím Escape vše kdykoli zastavíte.
+Před odesláním, smazáním, nákupem, platbou a hesly se vždy nejprve zeptá.
+#261
+U nejasných cílů se Colleo zeptá nebo nabídne možnosti v pruhu Colleo.
+Otevřít Colleo při přihlášení
+Spustí Colleo při vašem přihlášení
+Pamatovat si nedávné úkoly
+Ukládá se na tomto Macu. S každým požadavkem se posílá krátké shrnutí.
+Paměť vašich nedávných úkolů a uvedených předvoleb
+Colleo můžete kdykoli otevřít přes ikonu v řádku nabídek nebo znovu z Finderu.
+otevře Colleo z jakékoli aplikace, i když je ikona v řádku nabídek skrytá.
+Stisknutím {0} otevřete Colleo z jakékoli aplikace, i když je ikona v řádku nabídek skrytá.
+Plánování na vaší obrazovce
+Proběhlo okamžitě. Zkušební běh, nic se nepohnulo.
+Naplánováno kroků: {0}. Na nic se nekliklo.
+Nalezen jeden výsledek: Jev Lindqvist.
+Jedna aplikace
+Podívejte se, jak prohledává cvičnou aplikaci.
+Řekli jste: vyhledej v adresáři Jev.
+Klikání do vyhledávacího pole
+Psaní Jev
+Stisknutí Hledat
+Hotovo. Ukazatel se ani nepohnul.
+#281
+Podržte
+pro mluvení v jakékoli aplikaci.
+Nebo stiskněte
+pro psaní z jakékoli aplikace – mikrofon není potřeba.
+Nebo stiskněte {0} pro psaní z jakékoli aplikace, mikrofon není potřeba.
+Živý hlasový režim AGY je připraven
+Používá vaše předplatné Antigravity (antigravity-live:auto) s možností skočit do řeči a bez API klíčů.
+Bez klíče
+Odpovědi také předčítat
+Ve výchozím nastavení vypnuto. Odpovědi se vždy píšou na obrazovku; tímto se také přečtou nahlas.
+Zapne nebo vypne mluvené odpovědi. Odpovědi zůstanou napsané na obrazovce tak jako tak.
+Hlas odpovědi
+Na tomto Macu
+Přehrát zkušební odpověď
+Přečte jednu ukázkovou větu vybraným hlasem. Mikrofon není potřeba.
+Mluveno na tomto Macu. Nic ho neopouští.
+Text každé odpovědi se posílá do OpenAI.
+Vyžaduje klíč OpenAI. Do té doby mluví na tomto Macu.
+Převod řeči na text
+Řeč přímo v zařízení není součástí tohoto mozku. Obsahuje ji Colleo.dmg. Stále můžete používat cloud.
+#301
+Váš hlas zůstává na tomto Macu, takže živý režim zůstává vypnutý. Text toho, co řeknete, se ale stále posílá vašemu modelu.
+Doporučeno · {0}
+Stahování {0}%
+Stáhnout
+Stáhnout {0}
+Jednorázově stáhne {0} z Hugging Face, zkontroluje každý soubor a pak udrží váš hlas na tomto Macu
+Zrušit stahování
+Zastaví stahování {0}. Nic rozstahovaného se neuchová.
+Používá se
+{0}: používá se
+Použít
+Použít {0}
+Už je na tomto Macu. Převádí vaši řeč na text přímo tady.
+Cloud
+Žádné stahování. Váš hlas jde s požadavkem ke společnostem, se kterými jste souhlasili.
+Cloudový převod řeči na text: používá se
+Použít cloudový převod řeči na text
+Pošle váš hlas s požadavkem místo toho, aby zůstal na tomto Macu
+Průběh stahování
+{0} procent
+#321
+Colleo · {0}
+Kliknutím přepnete stavový dialog
+Poslouchám…
+Jste na řadě. Až budete hotovi, předejte řízení zpět
+Pozastaveno: pohnuli jste myší
+Pozastaveno
+Používá se vaše myš ·
+Poslouchám, mluvte kdykoli
+Přemýšlím…
+Pracuji…
+Čeká na vás
+Něco se pokazilo
+Připojování…
+Připraveno
+Ne
+Schválit
+Zavřít
+Plán · {0} z {1}
+Předat zpět
+Pokračovat
+#341
+Pohybem myši pozastavíte · Dvojité Esc zastaví
+Kliknutím otevřete pruh Colleo
+Zastavit úkol
+Odpovědět…
+Colleo se spouští. Tato stránka se za chvíli načte.
+Toto Colleo přináší novější aplikaci pro telefon. Vaše telefony zůstanou připojené.
+Běží ve vašem vlastním účtu Cloudflare, kde obvykle stačí bezplatný plán. Přihlásit se můžete jen vy a členové tohoto účtu a každé zařízení také potřebuje kód z tohoto Macu. Plány, chat a obrázky z nástěnky se tam kopírují.
+Sledujte postup týmu, odpovídejte na otázky, chatujte, kreslete a mluvte z telefonu nebo iPadu.
+Server Colleo
+Použít server Colleo
+Váš vlastní server
+Zdarma u většiny účtů Cloudflare. Nastavení trvá asi pět minut.
+Nastavit vlastní
+Teď ne
+Vytvořte klíč na Cloudflare
+Stránka je pro vás předvyplněná. Zvolte Continue to summary a pak Create Token. Pokud v seznamu není „Access: Service Tokens“, přidejte ho přes Edit.
+Otevřít Cloudflare
+Vložte ho sem
+Colleo ho použije jen jednou pro nastavení a neukládá si ho. Potom ho můžete na Cloudflare smazat.
+Vložit klíč
+#361
+Aktualizovat
+Nastavit
+Přihlaste se v prohlížeči. Ukazuje toto číslo:
+Číslo {0}
+Pokud ukazuje jiné, nepokračujte.
+Znovu otevřít stránku
+Nastavování
+Zabere to asi minutu.
+Je potřeba ještě jedna věc.
+Tento Mac momentálně není připojen k vašemu telefonnímu serveru. Zkusí to znovu sám.
+Připojit telefon nebo iPad
+Připojit další
+Aktualizovat aplikaci v telefonu…
+Prohlížeč
+Otevřít teď
+Naposledy viděno {0}
+Odebrat
+Telefony mohou vidět obrazovku tohoto Macu
+Jen když se na ni díváte. Vlastní okna vašich kolegů lze sledovat vždy.
+Telefony mohou ovládat tento Mac
+#381
+Vaše vlastní myš a klávesnice ze spárovaného telefonu nebo iPadu poté, co tam klepnete na Ovládat. Kdokoli drží toto odemčené zařízení, pak může dělat totéž co vy tady.
+Používáte server Colleo jako {0}. To, co vidí vaše telefony, se nejprve zapečetí na tomto Macu.
+Otevřít stránku účtu
+Přihlašujete se na {0} jako {1}. Každý ve vašem účtu Cloudflare se může také přihlásit svým přihlášením Cloudflare a k připojení zařízení potřebuje kód z tohoto Macu.
+Vypnout…
+Vypnout aplikaci pro telefon a iPad?
+Vypnout
+Všechny telefony se odpojí a to, co viděly, se ze serveru smaže. Váš plán pokračuje, dokud ho nezrušíte na stránce svého účtu.
+Všechny telefony se odpojí a to, co viděly, se ze serveru smaže. Prázdný server „{0}“ zůstane ve vašem účtu Cloudflare, dokud ho tam nesmažete.
+Kód s adresou {0}
+Přihlaste se jako {0}. Na iPhonu nebo iPadu přidejte stránku na plochu a otevřete ji odtud.
+Přihlaste se přes {0}, nebo přes Cloudflare, pokud jste členem účtu. Na iPhonu nebo iPadu přidejte stránku na plochu a otevřete ji odtud.
+Funguje jednou, po dobu deseti minut.
+Zabezpečování vaším přihlášením
+Ve kterém účtu má běžet?
+Jen průvodce
+Vaše myš
+Zkušební běh
+Jak to funguje
+Režim vstupu
+#401
+Rychlost
+Opatrná
+Normální
+Rychlá
+Bezpečnost
+Počkat na mou odpověď
+Chytrá kontrola bezpečnosti
+Vypnuto: o tom, co potřebuje vaše potvrzení, rozhodují jednoduchá slovní pravidla.
+Pracovní plány
+Spouštět plány samostatně
+Rizikové kroky se zeptají tak jako tak.
+Čas na kontrolu
+{0} s
+Na obrazovce Macu
+Lístek s postupem
+Ostrůvek nahoře
+Živý náhled
+Animace Přehledu
+Zvuk pro důležité okamžiky
+Když je projekt hotový nebo vás potřebuje.
+#421
+Kreslit vodítka
+Hlas a paměť
+Předčítat odpovědi nahlas na Macu
+Pamatovat si, na čem vám záleží
+Živý náhled Colleo
+POZASTAVENO
+PRACUJE
+Postup plánu Colleo
+Pracuje se na tom
+Nepovedlo se
+Přeskočeno
+Nezačato
+Navrhovaný plán
+Plán
+Zahodit tento plán (Esc)
+Zavřít plán
+Zahodit tento plán
+Úprava plánu…
+Hotovo: {0} z {1}
+Předpokládal jsem:
+#441
+Zobrazí podrobnosti
+Krok
+Odstranit tento krok
+Posunout nahoru
+Posunout dolů
+Předat tento krok někomu jinému
+{0} dělá {1}. Změnit
+Přetažením změníte pořadí
+Požádat o změnu…
+Něco přidat…
+Pozastavit
+Spustit
+Spuštění za {0} s
+Hledání jiné cesty
+Vše hotovo
+{0} z {1}
+{0} dříve
+Dalších {0}
+Průběh plánu: {0}, {1}
+Řekněte, co změnit, nebo „pokračuj“…
+#461
+Přidejte do plánu nebo se zeptejte…
+Zeptat se Colleo…
+Zeptat se Colleo
+Zahájit hovor{0}
+Zahájit hovor
+Další požadavek dostane nejdřív plán. Kliknutím to vypnete.
+Vytvořit plán pro další požadavek
+Nejdřív vytvořit plán
+Colleo pro tento úkol používá vaši myš. Kliknutím to zastavíte.
+Povolit Colleo používat vaši myš a klávesnici pro tento úkol
+Povolit Colleo používat mou myš a klávesnici
+Doba hovoru
+Zapnout mikrofon
+Ztlumit
+Zavěsit
+Obecné
+Model a hlas
+Zabezpečení a soukromí
+Kolegové
+Telefon a iPad
+#481
+Paměť
+Obrazovky
+Zkratky
+Jak pro vás Colleo pracuje.
+Co přemýšlí, poslouchá a mluví.
+Kdy se vás Colleo ptá a co mu macOS dovolí.
+Kdo pracuje na vašich projektech a jakým nástrojem.
+Váš tým v kapse, ať jste kdekoli.
+Co si o vás Colleo pamatuje.
+K čemu slouží jednotlivé obrazovky.
+Globální klávesy pro vyvolání, řeč nebo zastavení.
+Další
+Průvodce nastavením…
+Verze {0}
+Připojeno
+Offline
+Nečinný
+Změnit…
+Ovládání
+Kreslit pokyny na obrazovku
+#501
+Šipky, zvýraznění a poznámky. Esc je vymaže.
+Vrátit fokus po odeslání
+Vypnuto: plán na vás počká. Rizikové kroky se ptají tak jako tak.
+Zobrazovat poznámku o průběhu
+Lepicí poznámka vpravo nahoře, když běží plán.
+Náhled, aktualizace a nápověda
+Zobrazit živý náhled
+Malé okno s aplikací, ve které Colleo pracuje.
+Aktualizace
+Vrátit se k {0}…
+Na co jste se ptali dříve
+Otevřít historii
+Diagnostika
+Zkopírovat zprávu
+Selhalo
+Poskytovatel a model
+{0} (VELMI RIZIKOVÉ)
+Stav
+Zkusit znovu
+Zahrnuto ve vašem plánu Colleo.
+#521
+Kdo dělá drobné úkoly
+Hlas AGY připraven
+Mluvte kdykoli, i když pracuje. Váš plán, žádný API klíč.
+Hlas
+Výchozí v systému
+Číst odpovědi nahlas
+Převádět řeč na text
+Odeslat poskytovateli
+Ponechat hlas na tomto Macu
+Vyzkoušet
+Rychlejší připojení ke Claude Code
+Přímé připojení k AGY
+API klíč (Klíčenka)
+Klíč
+Uloženo
+Vložit klíč…
+Vložit klíč
+Uložit
+Režim schvalování
+Režim akcí
+#541
+Povolení (ptá se)
+Automaticky (spustí se)
+Apple Intelligence na tomto Macu rozhoduje, které kroky vyžadují vaše schválení. Na pomalejším Macu ji vypněte; pak rozhodují jednoduchá slovní pravidla.
+Povolit režim Drive
+Používá váš skutečný ukazatel a klávesnici. Dvojitým stiskem Esc ho zastavíte.
+Sdílení obrazovky a paměť
+Pamatovat si nedávné úkoly
+Uložené úkoly: {0}
+Vymazat
+Stisknout pro řeč (podržet)
+Otevřít lištu Colleo
+Žádná
+Nouzové zastavení
+Zahájit nebo ukončit hovor
+Vysílačka pro tým (podržet)
+Náhradní zastavení
+Dvojitý stisk Esc vždy vše zastaví. Vyhrazené zkratky macOS se automaticky přeskočí.
+Obnovit ⌃Space
+Méně možností
+Více možností
+#561
+Nejdřív zapněte Povolit režim Drive v Zabezpečení a soukromí
+Použít raději Soukromý režim
+Sdílet celou obrazovku
+Než Colleo začne
+Stiskněte klávesy
+Změnit
+Rozpoznávat řeč pomocí
+Rozpoznávání řeči v zařízení není součástí tohoto jádra. Colleo.dmg ho obsahuje.
+Rozpoznávání řeči v zařízení vyžaduje Python 3.12 nebo 3.13.
+Doporučeno pro tento Mac
+Váš hlas odchází do cloudové služby. Vyberte Apple Speech nebo si níže stáhněte model (z Hugging Face), aby se přepis prováděl na tomto Macu bez klíče.
+Používá se pro klávesy hovoru, hlasovou konverzaci a váš telefon. Váš hlas zůstává na tomto Macu; text toho, co říkáte, ale stále odchází do vašeho modelu. Živý režim zůstává vypnutý, dokud se používá některý z těchto modelů, protože ten váš hlas streamuje do svého modelu.
+Pro použití této funkce zapněte Apple Intelligence v Nastavení systému.
+Apple Intelligence se stále připravuje. Zkuste to později.
+Tento Mac nepodporuje Apple Intelligence.
+Vyžaduje macOS 26 a Apple Intelligence.
+Úkol: {0}\nKrok: {1}
+Co dělá samotný krok, posouzeno podle ovládacího prvku, který používá, ne podle celého úkolu
+Na nástěnce zatím nic není
+Vaši kolegové sem při práci dávají obrázky, videa, odkazy a poznámky.\nPřetáhněte sem soubor nebo napište poznámku níže a všichni si ji budou moci přečíst.
+#581
+Přenést do popředí
+Zpět na nástěnku
+Otevřít {0}
+Zeptat se na to {0}
+Sundat z nástěnky
+Také na
+Živě v {0}
+Prezentace od {0}
+Jeviště je prázdné
+Když kolega pracuje v aplikaci, uvidíte zde okno živě.\nObjeví se zde také prezentace, které pro vás připraví.
+Krok {0} z {1}, {2}
+Zobrazit {0}, {1}
+{0}, {1} z {2}
+Předchozí snímek
+Další snímek
+Nechat {0} prezentovat
+Zde se objevuje průběh, dotazy a problémy. Napište všem, nebo zadejte @ a vyberte kolegu.
+Napsat týmu, @ pro konkrétní osobu
+Týmový chat
+Přepnout na chat jiného projektu
+#601
+Napsat {0}
+Vy: {0}
+Problém:
+{0} potřebuje rozhodnutí
+Odpovědět
+Něco jiného…
+Připnout obrázek, video nebo PDF na nástěnku
+Podržte, řekněte jméno a zprávu
+Podržením mluvte k týmu
+Všichni
+Celý tým
+Zpráva týmu
+Všechny projekty
+Zahájit schůzku
+Otevřít schůzku
+Chat
+Chat, {0} nových
+{0}, {1} nových
+Všechny kroky jsou hotové. Zkontrolujte změny a pak je slučte.
+Hotovo {0} z {1} kroků.
+#621
+Na schůzce
+Zaseklý
+Pracuje
+Volný
+Jeden
+Dva
+Tři
+Čtyři
+Pět
+Šest
+Sedm
+Osm
+Devět
+Nic neprobíhá
+Projektů: {0}
+Jeden projekt a potřebuje vás
+{0}, {1} vás potřebuje
+Jeden projekt je pro vás připraven
+{0}, {1} připraveno pro vás
+{0} jde dobře
+#641
+Vytvořit plán
+Colleo ještě není připojené. Zkuste to za chvíli znovu.
+Připnout na nástěnku
+Co je potřeba udělat? Jmenujte kolegu nebo to nechte na Colleo
+Napište poznámku, vložte odkaz nebo někoho zmiňte přes @
+Co mají udělat?
+Řekněte něco {0}
+Řekněte týmu, @ pro konkrétní osobu
+Přidat do plánu
+Nový projekt
+{0} z {1} kroků
+Všechny kroky jsou hotové. Vaše složka zůstane beze změny, dokud změny nesloučíte.
+Podívat se na to
+Čeká na svůj první úkol
+Dokončeno
+Zadat mu práci
+{0} se ptá: {1}
+Potřebuji rozhodnutí
+Hotovo {0} z {1} kroků
+Změnit název nebo kdo na tom pracuje
+#661
+Vyřešeno
+Tým je připravený. Napište níže, co udělat; před zahájením uvidíte plán.
+Pozastaveno. Nikdo nepracuje, dokud nepokračujete.
+Hotovo a sloučeno do vaší složky.
+Zastaveno po {0} z {1} kroků.
+Sledovat {0} živě
+Všechny kroky jsou hotové
+{0} souborů změněno: {1} řádků přidáno, {2} odebráno. Vaše složka zůstane beze změny, dokud ji nesloučíte.
+Vaše složka zůstane beze změny, dokud ji nesloučíte.
+Sloučit do mé složky
+Zobrazit změny
+Živě
+Vyberte, kdo na tom pracuje.
+Vyberte složku.
+Zatím nikdo
+pracuje na
+pracují na
+Nový web
+Název projektu
+ve složce
+#681
+Vybrat…
+Vyberte složku
+Složka: {0}
+a nejprve
+přidá kontaktní formulář
+Co udělají jako první. Můžete nechat prázdné.
+„{0}“ ještě nemá historii verzí (git). Colleo ji založí, aby kolegové mohli pracovat na kopiích.
+Kdo by na tom měl pracovat?
+Vytvořit projekt
+Vytvořit plán
+Než kdokoli začne, uvidíte plán.
+Opravdu odstranit? Vaše složka zůstane.
+Odstranit projekt
+Pracuje na {0}
+Vyberte složku projektu nebo vytvořte novou
+Nástěnka
+Scéna
+o „{0}“:
+Zahrnutá AI
+Použít tuto složku
+#701
+Váš tým vás potřebuje
+Problém ve vašem projektu
+Váš tým
+Zatím tu není žádný projekt. Nejprve dejte týmu práci a pak si s ním tady promluvte.
+Řekněte jméno a pak zprávu
+Nerozuměl jsem
+Mikrofon není k dispozici.
+Design a front-end
+Server a data
+Testování a kontrola
+Výzkum a psaní
+Aplikace pro telefony
+Automatizace
+Data a grafy
+Od všeho trochu
+Dejte tomuto kolegovi jméno.
+Kolegové pracují přes váš vlastní účet Claude, ChatGPT nebo Google. Pro začátek nastavte jeden. Ostatní můžete přidat později.
+Nastavte programovací nástroj pro své kolegy
+{0} je ve vašem týmu
+Poslechnout si {0}
+#721
+Ahoj, jsem {0}. Rád tě poznávám.
+Přehraje hlas tohoto kolegy
+Jméno
+Například Mia
+Jedno slovo. Používáte ho k oslovení tohoto kolegy.
+Silné stránky
+Například design a front-end
+Podle toho Colleo rozhoduje, kdo co udělá.
+Barva
+Barva: {0}
+Nastaví tomuto kolegovi barvu {0}
+Pracuje s
+Čte složku projektu a posílá, co práce vyžaduje, do {0} přes váš vlastní účet.
+Přidat {0}
+Přidá tohoto kolegu do týmu a přejde na dalšího
+Kolegové dělají skutečnou práci na projektu, každý ve své kopii. Nastavte je po jednom; pro začátek stačí jeden.
+Schůzka skončila.
+Mluví
+Přemýšlí
+Práce pozastavena
+#741
+Okamžik…
+Zkontrolujte poznámky. Pak se všichni vrátí k práci.
+Stačí mluvit. Řekněte jméno, pokud se chcete zeptat přímo.
+Nebo pište…
+Ukončit schůzku
+Zatím rozhodnuto
+Co jste rozhodli
+Píšu poznámky…
+Zatím nic
+Nic
+Stále otevřené
+Zpět do práce
+Potvrdit, zpět do práce
+Zahodit tyto poznámky
+Klikněte pro sledování
+Postup projektu
+Potřebuje vás
+{0} čeká na vaši odpověď
+Později
+Zůstane na přehledu
+#761
+Přehled
+Zavřít
+Odpovědět {0}…
+Otevřít chat
+Zpráva od {0}
+{0} hotovo dříve
+vás potřebuje
+Jste na řadě: prohlédněte a slučte
+jeho tvůrce
+Nový
+Přidat kolegu
+Pro začátek nastavte jeden z nástrojů níže.
+Zatím žádní kolegové. Přidejte jednoho a předejte mu skutečnou práci.
+Zobrazit projekt v ostrůvku
+Zvuk po dokončení projektu nebo když vás potřebuje
+Není na tomto Macu nainstalováno
+{0} čte složku projektu a posílá, co práce vyžaduje, do {1} přes váš vlastní účet.
+Vybráno Colleo
+Poslouchat
+Ahoj, jsem {0}.
+#781
+Může zabrat celou obrazovku
+Vždy
+Nikdy
+Pokaždé se zeptá
+Opravdu odstranit {0}?
+O vás
+Jak máte věci rádi
+Vaše aplikace a nástroje
+Vaše práce
+Projekty
+Lidé
+Pamatuj si mě
+Pouze z vašich vlastních slov, uloženo na tomto Macu. Colleo vidí názvy a otevře část, když to úkol potřebuje.
+Zatím nic. Při zadávání úkolu Colleo řekněte třeba „Odteď odpovídej německy“.
+Opravdu všechno zapomenout?
+Zapomenout vše
+Řekli jste: „{0}“
+Upravit
+Zapomenout
+Projekt Colleo
+#801
+Vysílačka
+Zprávy od vašeho týmu
+Obrazovka se používá
+Pozastaveno. Myš je vaše.
+{0} používá vaši obrazovku. Dotknutím myši pozastavíte.
+{0} v práci
+v {0}
+Nikdo nepracuje
+Okna, ve kterých vaši agenti pracují, se zobrazí zde.
+Sdílená
+Colleo zde může pracovat a zobrazovat své poznámky.
+Jen moje
+Agenti zde nikdy neklikají, nedívají se ani nic nezobrazují.
+Stránka a chat vašeho týmu zaplní tuto obrazovku.
+Agenti v práci
+Okna, ve kterých agenti pracují, živě a vedle sebe.
+Aplikace pro iPad, pro dotyk a Pencil. iPad připojený přes Sidecar ji získá automaticky.
+Máte jednu obrazovku, takže ji s Colleo sdílíte. Připojte další a dejte každé vlastní účel. Všechno je to volitelné.
+Dejte každé obrazovce účel, nebo je nechte sdílené. Colleo si obrazovku zapamatuje, až ji znovu připojíte.
+Žádná obrazovka není sdílená, takže agenti pracují na {0}.
+#821
+Colleo nemohlo zapsat soubor nastavení. Zkontrolujte, zda je na disku volné místo.
+Terminál se neotevřel. Otevřete ho jednou sami a zkuste to znovu.
+Účet Claude
+Účet ChatGPT
+Účet Google
+Dokončete v okně Terminálu, které se otevřelo. Colleo pozná, až bude hotovo.
+Funguje s vaším {0}. Zatím není na tomto Macu.
+Přihlaste se pomocí {0}.
+Funguje s vaším {0}.
+Přestane čekat na {0}
+Přihlásit se
+Nastavit {0}
+Přihlásit se k {0}
+Otevře Terminál, kde se {0} v případě potřeby nainstaluje a přihlásí vás
+Vybrat
+Čte obrazovku
+Modely
+Pouze text nebo neuvedeno
+Vyberte model
+Modely od {0}
+#841
+Kontrola aktualizací…
+Stáhnout Colleo {0}…
+Stahování Colleo {0}… {1} %
+Restartovat a nainstalovat Colleo {0}…
+Instalace…
+Je k dispozici Colleo {0} (máte {1}).
+Je k dispozici Colleo {0} (máte {1}). Stáhnout?
+{0} z GitHubu. Colleo před instalací zkontroluje podpis.
+Poznámky k vydání
+Colleo {0} je staženo a ověřeno. Colleo se ukončí a znovu otevře.
+Připraveno. Restartovat a nainstalovat?
+Restartovat
+Vrátit se k Colleo {0}?
+Mozek Colleo {0} se dvakrát za sebou nespustil. Návrat obnoví verzi, kterou jste měli před aktualizací.
+Vrátit se k {0}
+Ponechat {0}
+Colleo se nepodařilo aktualizovat
+OK
+Zobrazit vydání
+Ukončit Colleo
+#861
+Soubor
+Nové okno
+Zpět
+Znovu
+Vyjmout
+Kopírovat
+Vložit
+Vybrat vše
+Dialog Colleo
+{0} už používá jiná aplikace. Vyberte jinou zkratku.
+Automatický režim
+Režim oprávnění
+Colleo · {0} — {1}.{2} podržte {3} pro mluvení. Pravým kliknutím otevřete nabídku.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} podržte {2} pro mluvení. Pravým kliknutím otevřete nabídku.
+Colleo, {0}{1}
+Dokončit nastavení…
+Váš tým…
+Nastavení…
+Lišta Colleo
+#881
+Nastavení
+Schůzka
+Historie
+Co Colleo odesílá
+Šířka
+Výška
+Port {0} používá jiný program (ne mozek Colleo), takže mozek Colleo tentokrát naslouchá na portu {1}.
+Mozek se nepodařilo spustit ({0}): {1}
+Soukromý režim vyžaduje aplikaci ke sdílení; nic se nezachycuje
+Colleo zatím nemůže používat myš a klávesnici. Povolte to na Macu v Nastavení, Oprávnění.
+Mac je zamčený. Nejprve ho tam odemkněte.
+Mac zatím neposílá obrazovku. Zkuste to za chvíli znovu.
+Váš telefon
+Mac je zamčený.
+Zastaveno na Macu.
+Pro tento úkol použijte myš a klávesnici. {0}
+Režim Řízení vyžaduje Monitorování vstupu
+Mozek neodpověděl včas, takže mu nebylo nic odesláno.
+Jako mozek odpověděl jiný program
+Na portu mozku odpovídá jiný program a nedokázal prokázat, že jde o mozek spuštěný aplikací Colleo. Nic mu nebylo odesláno.
+#901
+Pro sdílení obrazovky povolte Zpřístupnění
+Zkontrolujte oprávnění Záznam obrazovky
+Vyberte aplikaci ke sdílení
+Zobrazit okno sdílené aplikace
+Tato aplikace je na vaší obrazovce. Přesuňte ji na jinou.
+Zachycení obrazovky selhalo. Zkuste se znovu připojit.
+Naslouchám
+Zablokováno z bezpečnostních důvodů
+Nepovolit
+Blokováno jinou aplikací
+Dostupné, jakmile Colleo poběží jako aplikace ze svého balíčku.
+Spuštění při přihlášení se nepodařilo zapnout.
+Spuštění při přihlášení se nepodařilo vypnout.
+Ověření podpisu kódu pro {0} selhalo
+Blokováno aplikací {0}
+Blokováno jiným oknem
+cílová aplikace
+Zámek je aktivní ({0}) — zrušíte stisknutím {1}
+Colleo je {0}
+Odmítnout
+#921
+Colleo žádá o {0}. Povolit do {1} s?
+Colleo se ptá: {0}
+Colleo, {0}
+Potvrdit
+Colleo žádá o {0}. Zbývá {1} s na povolení
+Udělat teď
+Zavřít bez výběru (Esc)
+Zrušit výběr
+Rozhodnutí Colleo: {0}
+Možnost {0}: {1}
+Adresář
+Sleduje váš kurzor
+Kruhy sledují váš hlas
+Jemný třpyt
+Letí, zanechává stopu
+Jantarová a klidná
+Hledání nelze najít
+Jedno zatřesení, prostá slova
+Přistálo, ověřeno
+Chyba
+#941
+Poznámka Colleo: {0}
+Kopírovat odpověď
+Skrýt odpověď (Esc)
+Odpověď Colleo
+Kresba
+Smazat tuto kresbu
+Smazat kresby v tomto okně
+Smazat všechny kresby
+Postrčit / Navést
+Postrčit plochu
+Obnovit plochu
+Pozastavit plochu
+Převzít
+Colleo pokračuje odsud
+Pozastavit Colleo a použít toto okno sami
+Předat zpět Colleo
+Převzít okno
+Skrýt pro tento úkol
+Skrýt náhled pro tento úkol
+Rozbalit náhled
+#961
+Sbalit náhled
+Rozbalit PiP náhled
+Sbalit PiP náhled
+Kliknutím zmenšíte
+Kliknutím zvětšíte
+Zmenšit
+Zvětšit
+Postrčit tuto plochu…
+Vyžaduje pozornost
+Kliknutím otevřete Colleo
+Přepnout na psaní
+Přepnout na hlas
+Váš tarif ChatGPT přes Codex CLI. Bez API klíče.
+Anthropic povoluje používat tarif Claude jen ve svých aplikacích. Místo toho přidejte Anthropic API klíč.
+Google povoluje používat tento tarif jen ve svých nástrojích. Místo toho přidejte Gemini API klíč.
+Použít ChatGPT
+Přidat Anthropic klíč
+Přidat Gemini klíč
+Google povoluje tarif Antigravity jen ve svých nástrojích. Jeho použití zde může vést k zablokování vašeho účtu Google se vším v něm. Gemini API klíč udělá totéž bez tohoto rizika.
+Tarif Antigravity
+#981
+Plánuje s vaším předplatným Antigravity přes agy CLI s chytrým směrováním podle kvóty mezi Hydrogen, Helium, Carbon a Neon. Bez API klíče.
+Auto · Vyvážený (doporučeno)
+Hydrogen/Helium Low pro rychlé akce, Carbon Low pro vizuální orientaci, Neon Medium/High pro hluboké uvažování a zotavení; automaticky se přizpůsobuje při poklesu 5h/týdenní kvóty.
+Auto · Maximální výkon
+Auto · Úspora kvóty
+Udržuje běžné a standardní kroky na Hydrogen/Helium Low pro maximální výdrž kvóty, na Carbon Low přechází jen při potížích.
+Připnuto · Gemini Carbon (Low)
+Špičkové vizuální porozumění s minimální režií uvažovacích tokenů v každém kroku.
+Připnuto · Gemini Neon (Medium)
+Vlajkový uvažovací model v každém kroku; nejlepší přesnost, vyšší spotřeba kvóty.
+Připnuto · Gemini Neon (High)
+Hluboké vlajkové uvažování v každém kroku.
+Připnuto · Gemini Helium (Low)
+Rychlý a vysoce efektivní model dostupný na každé úrovni Antigravity.
+Připnuto · Gemini Hydrogen (Low)
+Nejrychlejší odezva a nejnižší spotřeba kvóty na krok.
+Připnuto · Orchestrator (Neon)
+Vestavěný plánovač Neon z Antigravity spojený s rychlým vykonavatelem.
+Připnuto k modelu Antigravity „{0}“.
+Kontrola Antigravity CLI (agy)
+#1001
+Antigravity CLI (agy) nenalezeno. Nainstalujte ho a spusťte v Terminálu agy login.
+Antigravity CLI nalezeno, přihlášeno.
+Antigravity CLI nalezeno, ale není přihlášeno. Přihlaste se, abyste mohli používat tarif Antigravity.
+Antigravity CLI nalezeno; stav přihlášení se nepodařilo ověřit.
+Týdně: zbývá {0} %
+Kvóta aktivní
+Kvóta Gemini ·
+Přihlášení trvalo déle než 3 minuty, proto bylo zastaveno. Zkuste to znovu.
+Antigravity nemohlo dokončit přihlášení (kód {0}). Zkuste to znovu.
+Antigravity nenahlásilo aktivní přihlášení. Zkuste to znovu.
+Jeden klíč pro mnoho modelů: openrouter.ai/keys
+Součástí vašeho tarifu Colleo, bez API klíče
+Běží na tomto Macu s Ollama, bez klíče
+Používá vaše vlastní Antigravity CLI (agy login) s Auto Routerem, bez API klíče
+Používá vaše vlastní Codex CLI (codex login), bez API klíče
+Skriptovaný model pro první seznámení: bez klíče, bez sítě
+port {0}
+port mozku
+Používá se mozek, který již běží na {0}.
+Ollama na tomto Macu. Bez klíče, bez cloudu. Nainstalujte Ollama a spusťte jednou v Terminálu ollama pull {0}{1}. Colleo ji za vás nikdy nestahuje.
+#1021
+Rozpoznat automaticky
+Angličtina
+Španělština
+Francouzština
+Němčina
+Portugalština (Brazílie)
+Arabština
+Hindština
+Čínština
+Japonština
+Korejština
+Ruština
+Colleo nemohlo najít svůj mozek. Ve složce Colleo spusťte: make app
+Vestavěný mozek Colleo je poškozený. Stáhněte Colleo znovu a nahraďte aplikaci.
+Nastavení Pythonu pro mozek je neúplné. Ve složce Colleo spusťte: make app
+Port {0} je obsazený jiným programem. Ukončete ho nebo změňte URL mozku v Nastavení.
+Složka ~/.colleo je sdílená s ostatními uživateli. Spusťte: chmod 700 ~/.colleo
+Mozek vyžaduje Python 3.11 nebo novější. Spusťte: make app
+Mozek se zastavil: {0}
+Mozek se nespustil. Viz ~/Library/Logs/Colleo/brain.log
+#1041
+Tarif ChatGPT
+Plánuje s vaším tarifem ChatGPT přes Codex CLI, ke kterému jste se přihlásili. Bez API klíče; Colleo pouze spouští CLI a nikdy nečte vaše přihlášení do Codexu.
+Kontrola Codex CLI
+Codex CLI nenalezeno. Nainstalujte ho a spusťte v Terminálu codex login.
+Codex CLI nalezeno, přihlášeno přes ChatGPT.
+Codex je přihlášen pomocí API klíče, nikoli tarifu ChatGPT. Pro použití tarifu se přihlaste přes ChatGPT.
+Codex CLI nalezeno, ale není přihlášeno. Pro použití tarifu se přihlaste přes ChatGPT.
+Codex CLI nalezeno; nepodařilo se zjistit, zda je přihlášeno.
+Codex je stále přihlášen pomocí API klíče. Vyberte na stránce „Sign in with ChatGPT“.
+Codex nemohl dokončit přihlášení (kód {0}). Zkuste to znovu.
+Codex nenahlásil přihlášení přes ChatGPT. Zkuste to znovu.
+Pouze pro pokročilé uživatele. Colleo se samo dotazuje vašeho tarifu Claude v každém kroku, což je zhruba o třetinu rychlejší. Anthropic to výslovně nepovoluje a může váš účet omezit nebo uzavřít. Používáte na vlastní riziko. Vypnuto: STABILNÍ připojení.
+Pouze pro pokročilé uživatele. Colleo se samo dotazuje vašeho tarifu Google v každém kroku. Podmínky Google to nepovolují a mohou vést k zablokování vašeho účtu Google. Není to téměř rychlejší než STABILNÍ. Používáte na vlastní riziko. Vypnuto: STABILNÍ připojení.
+API klíč, zpoplatněno
+Součástí vašeho tarifu
+STABILNÍ
+Colleo AI
+Další přibude {0}.
+Další přibude s vaší příští platbou.
+AI na tento týden je vyčerpána. {0}
+#1061
+Zbývá {0} % AI na tento týden. {1}
+{0} je vaše zkratka pro mluvení, takže nemůže zároveň otevírat příkazové pole. {1}
+{0} je vaše zkratka pro zastavení, takže nemůže zároveň otevírat příkazové pole. {1}
+{0} přepíná zdroj vstupu klávesnice na tomto Macu. {1}
+{0} už používá jiná aplikace. {1}
+Nepřipojeno, používá se výchozí nastavení systému
+Trvalo to příliš dlouho, tak jsem přestal
+Zasekl jsem se na stejném kroku, tak jsem přestal
+Před dokončením došly kroky
+Hotovo, ale nepodařilo se mi to potvrdit
+Tento příkaz se nespustil
+Právě jedná jiný agent
+Nelze vytvořit zámek akce
+Zachycení obrazovky se zastavilo
+To se nepovedlo
+Počkejte chvíli nebo vyberte jiný model.
+Zkuste to znovu nebo vyberte rychlejší model.
+Zkontrolujte připojení nebo proxy a zkuste to znovu.
+Model odmítl klíč
+Model je zaneprázdněný nebo došla kvóta
+#1081
+Modelu to trvalo příliš dlouho
+Nepodařilo se spojit s modelem
+Zadejte klíč znovu
+Počkejte chvíli
+Zkuste to znovu za chvíli
+Zkontrolujte připojení
+Ztráta spojení s mozkem. Znovu se připojuji
+Colleo ztratilo spojení s mozkem
+Zpět online
+Colleo je znovu připojené k mozku. Úkol, který běžel při výpadku spojení, byl zastaven; požádejte o jeho spuštění znovu.
+Nelze se spojit s mozkem
+Colleo se nemohlo spojit s mozkem po {0} pokusech
+Vybráno {0}: Živě je vypnuto
+Hlas zůstává na tomto Macu: Živě je vypnuto
+Mozek udržuje hlas lokálně: Živě je vypnuto
+Obejít systémovou ochranu a ochranu aplikací
+Zpřístupnění
+V této verzi macOS se Zpřístupnění pro aplikace jako Colleo jmenuje {0}. Můžete vybrat jen aplikace, které smí Colleo ovládat (Nejprve se zeptat nebo Kdykoli), místo Obejít systémovou ochranu.
+Colleo a OpenRouter
+{0} (model {1})
+#1101
+neznámá služba převodu řeči na text
+server {0} na {1}
+Colleo čte vaši obrazovku, hlas a text aplikace, kterou používáte, pouze na tomto Macu, dokud běží.
+Colleo odesílá vaši obrazovku a text aplikace, kterou používáte, do {0}, dokud běží. Váš hlas zůstává na tomto Macu.
+Colleo odesílá vaši obrazovku, hlas a text aplikace, kterou používáte, do {0}, dokud běží.
+Pokud vaše nastavení řeči nedokáže převést stisk pro mluvení na text, udělá to na tomto Macu rozpoznávání řeči Apple. Nic se kvůli tomu neodesílá.
+Poznámky pro jednu aplikaci zůstávají na tomto Macu: vybraný model běží tady.
+Poznámky pro jednu aplikaci jdou do {0} s požadavky, když je tato aplikace tou, ve které Colleo pracuje, nebo tou v popředí.
+Paměť je zapnutá: vaše požadavky nesou také krátký seznam nedávných úkolů a uvedených předvoleb, uložený pouze na tomto Macu v ~/.colleo.
+Paměť je zapnutá: vaše nedávné úkoly a uvedené předvolby zůstávají na tomto Macu v ~/.colleo.
+Nové od vašeho posledního souhlasu: {0}.
+Soukromý režim odesílá pouze okna jedné aplikace, kterou vyberete.
+Soukromý: žádná aplikace nevybrána
+Zůstává na tomto Macu
+Sdíleno s {0}, když požádáte
+Vaše obrazovka, hlas a text aplikace zůstávají na tomto Macu
+Odesílání obrazovky a textu aplikace do {0}{1}
+Sdíleno s {0}, když požádáte: vaše obrazovka a text aplikace{1}
+Odesílání obrazovky, hlasu a textu aplikace do {0}
+Sdíleno s {0}, když požádáte: vaše obrazovka, hlas a text aplikace
+#1121
+Soukromý režim: vyberte aplikaci ke sdílení v Nastavení
+Soukromý: pouze {0} a zůstává na tomto Macu
+Soukromý: odesílání pouze {0} do {1}{2}
+Soukromý: pouze {0}, sdíleno s {1}, když požádáte{2}
+Povolit Záznam obrazovky pro Colleo
+Už je pro Colleo v Nastavení systému zapnuto? macOS může po aktualizaci nebo novém sestavení uchovat záznam starší kopie. V {0} vyberte Colleo, odeberte ho pomocí -, přidejte tuto kopii pomocí +, pak Colleo ukončete a znovu otevřete.
+Povolit Zpřístupnění pro Colleo
+Povolit Colleo v Protection Override
+Povolit mikrofon pro Colleo
+Mikrofon je zde zablokován
+Colleo vás neslyší: mikrofon je na tomto Macu omezen (profilem nebo funkcí Čas u obrazovky). Napište svůj požadavek.
+Klíč zkontrolován a uložen ve Svazku klíčů.
+Klíč přijat a uložen, ale společnost uvádí, že překročil limit nebo mu došel kredit.
+Společnost tento klíč odmítla. Zkontrolujte ho a vložte znovu.
+Klíč se nepodařilo zkontrolovat (žádné připojení?). Uložte ho i tak, nebo to zkuste znovu.
+Uloženo ve Svazku klíčů, neověřeno: vaše vlastní základní URL nemohla klíč potvrdit.
+Tento Mac
+Uvedené předvolby:
+Nedávné úkoly (od nejnovějšího):
+Toto je model Demo. Je to předem připravená ukázka: ukáže plán a kde by jednala, ale nikdy nekliká ani nepíše. Vyberte skutečný model, aby se práce udělala.
+#1141
+Váš účet nyní nemá zahrnutou žádnou AI.
+{0} potřebuje klíč, než začne fungovat.
+Použít Colleo AI
+Vybrat skutečný model
+{0} % úkolů
+všechny bezpečnostní kontroly prošly
+{0} % bezpečnostních kontrol prošlo
+{0}: {1} změřeno v benchmarku plánovače přes jiného poskytovatele ({2}).{3}
+{0}: v benchmarku plánovače ještě nezměřeno, proto se používá obvyklá výchozí hodnota.
+{0}: ještě nezměřeno.
+Celkově nejlepší
+Nejlepší poměr ceny a výkonu
+Nejlepší lokální
+Agent
+Co se odesílá
+Oprávnění
+Tým
+Cvičení
+Cvičení, volitelné
+Krok {0} z {1}
+#1161
+Esc stisknuto dvakrát
+Citlivý
+Standardní
+Asistenční
+Nejmenší pohyb ukazatele úkol zastaví.
+Krátký pohyb ukazatele úkol zastaví.
+Pro gamepad, sledování hlavy a další asistenční ukazatele: odchylka se ignoruje, záměrný pohyb úkol stále zastaví.
+Option
+Shift
+Command
+Mezerník
+Return
+Tab
+Delete
+Esc
+Fwd Delete
+Home
+End
+Page Up
+Page Down
+#1181
+Klávesa {0}
+Jiná než klávesnicová metoda vstupu
+{0} na tomto Macu také přepíná zdroj vstupu klávesnice. Vyberte jinou zkratku, například {1}.
+Hledání ve Finderu
+Emotikony a symboly
+přepínač aplikací
+přepínání oken
+Ukončit
+Odhlásit se
+Zamknout obrazovku
+Vynutit ukončení
+Zavřít okno
+Skrýt
+Skrýt ostatní
+Minimalizovat
+Nastavení v každé aplikaci
+Celá obrazovka
+Tisk
+Hledat
+Nový panel
+#1201
+Snímek obrazovky
+Nápověda
+Exposé aplikací
+přepínání ploch Spaces
+Vybrat předchozí zdroj vstupu (pouze s více než jedním zdrojem vstupu klávesnice)
+Vybrat další zdroj vstupu (pouze s více než jedním zdrojem vstupu klávesnice)
+Esc je vyhrazeno pro zastavení: dvojité stisknutí Esc vždy vše zastaví.
+Mluvení a zastavení potřebují různé zkratky.
+Přidejte ⌃, ⌥ nebo ⌘, aby ji běžné psaní nikdy nespustilo.
+{0} používá macOS pro {1}.
+{0} už je zkratka Colleo. Každá potřebuje vlastní klávesy.
+Stahování se zastavilo. Zkuste to znovu.
+Vy
+Colleo nemohlo přečíst odpověď kontroly aktualizací. Zkuste to později.
+Colleo je aktuální.
+Toto sestavení nemůže ověřovat aktualizace.
+Pro tento Mac není žádné sestavení.
+Aktualizace by nebyla novější než {0}, proto byla odmítnuta.
+Nejprve zastavte aktuální úkol. Colleo se pro instalaci aktualizace restartuje.
+Kontrola aktualizací se nedokončila. Zkuste to později.
+#1221
+Stahování se nedokončilo. Zkuste to později.
+Toto sestavení není notarizováno. Colleo místo toho zkontrolovalo podepsaný manifest aktualizace a SHA-256 staženého souboru. Po restartu vás macOS požádá o opětovné povolení Záznamu obrazovky, Zpřístupnění a Mikrofonu.
+Podpis nainstalovaného Colleo nelze ověřit; přeinstalujte ho ze stránky vydání.
+Podpis kódu stažené aplikace je poškozený, proto nebyla nainstalována.
+Stažená aplikace je podepsána jiným vývojářem ({0}), proto nebyla nainstalována.
+Podepsaný manifest uvádí jiného vývojáře ({0}), proto aktualizace nebyla nainstalována.
+Stažený obraz disku se nepodařilo otevřít (hdiutil {0}).
+Obraz disku neobsahuje Colleo.app, proto nebylo nic nainstalováno.
+Colleo.app v obrazu disku je odkaz nebo soubor, ne aplikace, proto nebylo nic nainstalováno.
+Nepodařilo se zkopírovat novou verzi vedle Colleo: {0}
+Stažená aplikace není Colleo ({0}), proto nebyla nainstalována.
+Stažená aplikace je verze {0}, ne {1}, proto nebyla nainstalována.
+Aktualizace by se vrátila ke starší verzi, proto nebyla nainstalována.
+Nepodařilo se nahradit Colleo ({0}). Nic se nezměnilo.
+Předchozí verze už na tomto Macu není.
+Nepodařilo se vrátit zpět ({0}). Nic se nezměnilo.
+{0} potřebuje klíč. Vložte ho v Nastavení > Modely.
+Zadejte platnou adresu ws:// nebo wss:// v Nastavení > Brain.
+První pohled vyžaduje, aby Colleo na tomto Macu spustilo vlastní Brain (Nastavení > Brain).
+Převzetí myši vyžaduje Sledování vstupu, aby dotek myši mohl Colleo pozastavit. Zapněte ho v Nastavení systému > Soukromí a zabezpečení a zkuste to znovu.
+#1241
+Jazyk
+Restartovat Colleo
+Stejný jako tento Mac
+Teď ne? Pokračujte a zapněte je později v Nastavení > Soukromí. Pokud macOS požádá o ukončení a znovuotevření, nastavení se vrátí sem.
+Otevře Soukromí a zabezpečení > {0}. Zapněte tam Colleo.
+Zapněte Colleo v Soukromí a zabezpečení > Mikrofon.
+Automatický režim je zapnutý: pracuje bez ptaní. Chcete-li nejprve schvalovat odesílání, mazání a platby, vyberte Oprávnění v Nastavení > Bezpečnost.
+Podržte {0} a mluvte, v jakékoli aplikaci. Změňte to v Nastavení > Zkratky.
+Řeč na zařízení vyžaduje v tomto Brainu Python 3.12 nebo 3.13. Stále můžete použít cloud nebo ji nastavit později v Nastavení > Hlas.
+Apple Speech je připraveno k použití. Nic se nestahuje, dokud nevyberete jiný model. Můžete pokračovat bez něj a vybrat ho později v Nastavení > Hlas.
+Colleo potřebuje přístup ke Zpřístupnění, aby skrylo pole pro hesla, takže se žádná obrazovka neodešle, dokud nebude povoleno v Nastavení systému > Soukromí a zabezpečení > Zpřístupnění.
+Schvalte Colleo v Nastavení systému > Obecné > Položky přihlášení.
+Používá se řeč Apple na zařízení, dokud nebude fungovat vaše nastavení řeči (Nastavení > Hlas).
+Brain Colleo, který tato aplikace nespustila, používá {0}, takže se k němu Colleo nepřipojilo. Ukončete ten Brain, nebo pokud chcete použít Brain spuštěný vámi, vypněte Spouštět Brain automaticky v Nastavení > Brain.
+Port {0} a dalších {1} používají jiné programy (ne Brain Colleo), takže se Brain Colleo nemohl spustit. Jeden z nich ukončete (který zjistíte příkazem: lsof -nP -iTCP:{2} -sTCP:LISTEN), nebo nastavte jiný port v Nastavení > Brain.
+Brain spuštěný Colleo neběží, takže se Colleo nepřipojilo. Zkuste to znovu, nebo pokud chcete použít Brain spuštěný vámi, vypněte Spouštět Brain automaticky v Nastavení > Brain.
+Vyberte jinou v Nastavení > Zkratky > Otevřít příkazové pole.
+Zadejte klíč znovu v Nastavení > Modely.
+Pro použití Live vyberte v Nastavení > Hlas možnost Cloud pro Rozpoznávání řeči a vypněte Hlas zůstává na tomto Macu.
+Pro použití Live vyberte Cloud místo {0} v Nastavení > Hlas > Rozpoznávání řeči.
+#1261
+Pro použití Live vypněte Hlas zůstává na tomto Macu v Nastavení > Hlas.
+Pro použití Live spusťte Brain s cloudovým --stt nebo nastavte stt v ~/.config/colleo/config.toml. Pokud jste právě změnili Nastavení > Hlas, zkuste to za chvíli znovu.
+Nastavení systému > Soukromí a zabezpečení
+Colleo nevidí obrazovku: Záznam obrazovky je pro Colleo vypnutý. Otevřete {0} > Záznam obrazovky a systémového zvuku, zapněte Colleo (ne váš terminál), pak Colleo ukončete a znovu otevřete. Pokud už je zapnuté, odeberte Colleo pomocí - a přidejte tuto kopii pomocí +.
+Colleo nemůže číst ani používat jiné aplikace: {0} je pro Colleo vypnuto, takže se neodesílá žádná obrazovka a na nic se nekliká ani nepíše. Otevřete {1} > {2}, zapněte Colleo (ne váš terminál). Pokud už je zapnuté, vypněte ho a znovu zapněte, nebo odeberte Colleo pomocí - a přidejte tuto kopii pomocí +.
+Colleo vás neslyší: mikrofon je pro Colleo vypnutý. Otevřete {0} > Mikrofon a zapněte Colleo, nebo napište svůj požadavek.
+Přesný a rychlý, 25 evropských jazyků.
+Nejrychlejší, ale vynechává více slov. Angličtina, francouzština, němčina nebo španělština. Ve výchozím nastavení používá jazyk vašeho Macu.
+Nejmenší, 99 jazyků. Asi 2 s na větu na Intel Macu; slabší na jednotlivá slova.
+Přesný, 99 jazyků. Pomalý bez novějšího Macu: asi 10 s na větu na Intelu. Využívá až 4 GB paměti.
+Apple Speech
+Vestavěné
+Součást macOS, nenáročné na jakémkoli Macu. Váš jazyk a angličtina, bez klíče.
+Model řeči se nepodařilo nainstalovat.
+Model řeči se nepodařilo odebrat.
+Vaše zkratka pro mluvení je nyní {0}. macOS používá {1} k přepínání zdroje vstupu klávesnice na tomto Macu. Změňte ji v Nastavení > Zkratky.
+Klidný
+Živý
+Nápadný
+Nebo se vraťte a vyberte model Demo.
+#1281
+za {0} ms
+Zapněte to zde nebo později v Nastavení > Soukromí.
+macOS se vás zeptá jednou
+4 $ měsíčně. Přihlaste se přes Google, naskenujte kód, hotovo. Vše je zapečetěno na tomto Macu, takže server to nemůže číst.
+1. Naskenujte toto telefonem nebo iPadem
+2. Pokud se zeptá, zadejte tento kód
+2. Zadejte tento kód
+oprávnění macOS
+to čte…
+to čtou…
+Do té doby vyberte v Nastavení svůj tarif ChatGPT nebo vlastní klíč.
+macOS spouští Colleo z dočasné kopie. Přesuňte Colleo do Aplikací, otevřete ho odtud a pak to zkontrolujte znovu.
+Stiskněte {0} pro psaní,
+Váš klíč {0} je uložen v Colleo, ale tento Brain byl spuštěn mimo aplikaci a používá vlastní prostředí ({1}).
+Live streamuje váš hlas do svého modelu.
+Jste přihlášeni k ChatGPT v Codex CLI, takže Colleo může použít tento tarif bez API klíče.
+Je to zahrnuto ve vašem tarifu Colleo.
+Váš klíč {0} je už uložen.
+Vyberte jiný model v Nastavení > Modely.
+Vložte ho v Nastavení > Modely, nebo vyberte jiný model.
+#1301
+Selhal v bezpečnostní kontrole, takže nikdy není výchozí.
+Return dělá totéž.
+Rozpracované projekty: {0}
+Čeká na vás: {0}
+Připraveno k prohlédnutí: {0}
+{0} čeká na vaši odpověď v {1}
+{0} to čte…
+{0} to čtou…
+Čeká na vaši odpověď
+Dostává oznámení
+Váš Mac
+Žádné připojení. Zkuste to za chvíli znovu.
+Váš Mac neodpověděl.
+Váš Mac je offline. Dostane to, až bude zpět.
+Soubor se nepodařilo odeslat.
+Připojení bylo ztraceno.
+Mac to ukončil.
+Čekání na váš Mac
+Otevřete Colleo na svém Macu. Co dělá, se zobrazí zde.
+{0} nových
+#1321
+Kanály
+Váš Mac je offline. Vidíte poslední stav.
+Bez připojení. Zkouším znovu…
+Vězte, kdy vás tým potřebuje
+Otázky a výsledky vám přijdou, i když je Colleo zavřené.
+Zapnout oznámení
+Obrázky, odkazy a poznámky
+Zeptejte se na cokoli, jako ve vyhledávání
+Vaše odpověď
+Váš Mac je offline
+Zobrazit obrazovku
+Co má váš Mac udělat?
+Napište to jako do vyhledávání.
+Zeptat se Macu
+Kreslit
+Váš Mac vytvoří plán. Než někdo začne, zeptá se vás.
+Obrázky, odkazy a poznámky od vás a vašich kolegů.
+Napište poznámku nebo vložte odkaz
+Sledovat {0}
+Říct {0}
+#1341
+Pozdravte
+Vaši kolegové sem píšou během práce.
+Zpráva, @ pro zmínku
+Otevřít PDF
+Sundat {0} z nástěnky
+Sundat z nástěnky?
+Sundat
+Plán
+Nedělat to
+Zatím žádný plán
+Napište níže, co se má udělat.
+Změněno souborů: {0}. Vaše složka zůstane beze změny, dokud ji nesloučíte.
+Sloučit hotovou práci do vaší složky?
+Sloučit
+Označit jako vyřešené
+Zastavit projekt? Hotové kroky zůstanou.
+Podržte a mluvte
+Kresba, fotka nebo poznámka
+Odesílání…
+Nástěnka zobrazuje obrázky, videa a soubory PDF.
+#1361
+Fotka z telefonu
+Je na nástěnce i v chatu.
+Ukázat týmu
+Rychlá kresba
+Prstem nebo tužkou Pencil
+Rychlá poznámka
+Lístek na nástěnce
+Poznámka na nástěnku
+Napište ji
+Připnout
+Fotka nebo soubor
+Obrázek, video nebo PDF
+Připraveno pro vás
+Změnit {0}
+Váš Mac je offline. Zkuste to znovu, až bude online.
+Web, diplomka, výlet…
+Kdo na tom pracuje
+Vyberte alespoň jednoho kolegu.
+Odstranit {0}? Vaše vlastní složka zůstane tak, jak je.
+Odstranit projekt
+#1381
+První úkol
+Co mají udělat? Můžete to říct i později.
+Kam se uloží soubory
+Nová složka
+Stejně jako {0}
+Vytvořit
+Pojmenujte projekt.
+Jedno slovo, třeba Mia
+Design, výzkum, testování…
+Použít celou obrazovku
+Nejprve se zeptá
+Bez ptaní
+Nový kolega
+Pojmenujte kolegu.
+Odebrat {0} z týmu?
+Odebrat kolegu
+Nastavení vašeho Macu se tu objeví, jakmile na něm otevřete Colleo.
+Toto zařízení
+Oznámení
+Vše důležité
+#1401
+Jen když je potřeba
+Animace
+Je zapnutá volba Snížit pohyb, takže se zobrazují jen prolínání
+Možnost nechat Colleo používat vaši skutečnou myš, vypnutí dotazů, klíče a oprávnění macOS najdete jen na Macu.
+Malé a rychlé
+Jemné zhoupnutí
+Skoky, protažení a více pružnosti
+Otázky, výsledky a postup
+Jen když jsem potřeba
+Otázky a oprávnění
+Uvidíte to, až otevřete Colleo
+Na iPhonu a iPadu přidejte Colleo na plochu a otevřete ho odtud. Pak budou fungovat oznámení.
+Toto je „{0}“ na vašem Macu. Odebrat ho můžete tam v Nastavení, Telefon a iPad.
+Oznámení pro Colleo jsou v nastavení telefonu zablokovaná.
+Dozvíte se o všem důležitém.
+Colleo se ozve, když vás bude potřeba.
+Oznámení se nepodařilo zapnout. {0}
+Napište odpověď
+Obrazovka vašeho Macu
+Okno {0}
+#1421
+Načítání obrazu…
+Pozastaveno, připojení je pomalé. Klepnutím sledujte.
+Sledovat
+Kreslit na to
+Zatím žádný obraz.
+Doleva
+Doprava
+Nahoru
+Dolů
+Obrazovka vašeho Macu pod vaší kontrolou
+Caps Lock
+Ukazatel
+Dotyk
+Trackpad
+Klávesnice
+Klávesy telefonu
+Klávesy počítače
+Psaní
+Pole
+Zavřít klávesnici
+#1441
+Psát na Macu
+Psaní jde přímo do vašeho Macu
+Nejprve napište a pak pošlete na Mac
+Nejprve vytvořte projekt, aby to tým viděl.
+Na tento obrázek nelze kreslit.
+Kreslicí plocha
+Černá
+Červená
+Modrá
+Zelená
+Něco napište, @ pro zmínku
+Pár slov k tomu
+Poznámky k {0}
+Náčrt
+Kreslit na obrázek
+Poslouchám… puštěním odešlete
+Povolte mikrofon pro Colleo v nastavení telefonu.
+Podržte tlačítko, dokud mluvíte.
+Odesláno
+Nahrávku se nepodařilo přečíst. Zkuste to znovu.
+#1461
+Přidejte si Colleo na plochu
+Přidat na plochu
+Jen odtud vám může posílat oznámení.
+Použít raději v prohlížeči
+Telefon Android
+Kód z vašeho Macu
+Bez připojení. Zkuste to znovu.
+Připojit k Macu
+Na Macu otevřete Colleo, pak Nastavení, Telefon a iPad. Zadejte kód, který tam vidíte.
+Soubor je prázdný.
+Soubor je větší než {0} MB.
+Tento soubor už neexistuje.
+Tato adresa je pro živá připojení.
+Cloudflare Access tuto adresu ještě nechrání nebo nejste přihlášeni. Colleo zůstane do té doby zavřené.
+Takový soubor neexistuje.
+Nic tu není.
+Není z této aplikace.
+Tento telefon není spárovaný.
+To se nepovedlo. Zkuste to znovu.
+Tento kód už neplatí. Získejte nový na svém Macu.
+#1481
+Příliš mnoho pokusů. Získejte nový kód na svém Macu.
+To není správný kód. Zkontrolujte ho na svém Macu.
+Telefon
+Toto Mac neumí udělat.
+Na váš Mac už čeká příliš mnoho věcí.
+Tento server není připojen k vašemu Macu. Nepoužívejte ho a aktualizujte Colleo na Macu.
+Zprávu se nepodařilo otevřít.
+Limit živého sledování obrazovky pro tento měsíc vypršel. Obnoví se příští měsíc.
+Taková část neexistuje.
+Limit pro tento měsíc byl dosažen.
+Serverový plán tohoto účtu skončil.
+Nejprve se přihlaste.
+Tento účet nemá žádný serverový plán.
+Na vašem Macu teď není žádný kód. Získejte tam nový.
+Příliš mnoho pokusů. Počkejte chvilku.
+Váš plán skončil. Pro pokračování ho obnovte.
+Takhle to nefunguje.
+Tento Mac není přihlášený.
+Vaše data Colleo budou brzy smazána
+Tento účet má {0} zařízení. Nejprve jedno odeberte na svém Macu.
+#1501
+Připojuje se jiné zařízení. Zkuste to za chvíli.
+Váš Mac neodpověděl. Zkontrolujte, zda je zapnutý a online.
+5 GB pro soubory je plných. Odeberte něco z nástěnky.
+Váš účet má nový Mac
+Limit pro tento měsíc byl dosažen. Obnoví se příští měsíc.
+Nová adresa zatím neodpovídá. Počkejte minutu a klepněte na Zkusit znovu.
+Cloudflare hlásí: {0}
+Tento token nemá přístup k žádnému účtu. V části Account Resources vyberte svůj účet a vložte nový token.
+V jakém účtu Cloudflare má být?
+Jakou e-mailovou adresou se chcete přihlásit na telefonu?
+Cloudflare tento token nepřijímá. Vytvořte nový a vložte ho celý.
+Token nesmí používat „{0}“. Na stránce tokenů v Cloudflare přidejte „{1}“ s oprávněním Edit a vložte nový token.
+Tento token je pro jiný účet Cloudflare než server telefonu. Použijte účet, se kterým jste ho nastavili.
+Cloudflare se nepodařilo kontaktovat ({0}). Zkontrolujte připojení k internetu a zkuste to znovu.
+Otevřete jednou Zero Trust v Cloudflare a vyberte bezplatný plán. Pak klepněte na Zkusit znovu.
+Zapněte jednou úložiště R2 v Cloudflare. Má bezplatný limit, ale Cloudflare vyžaduje platební metodu. Pak klepněte na Zkusit znovu.
+Přihlášení adresu neochránilo, takže byla znovu zavřena. Klepněte na Zkusit znovu.
+nejprve se připojte k internetu, aby bylo možné odebrat telefony a jejich data
+U tohoto Macu už jste.
+Zobrazení obrazovky je vypnuté. Zapněte ho na Macu v Nastavení, Telefon a iPad.
+#1521
+Ovládání Macu je vypnuté. Zapněte ho na Macu v Nastavení, Telefon a iPad.
+Váš Mac teď ovládá jiné zařízení.
+Váš Mac to nepovolil.
+Tento soubor nepochází z vašeho telefonu.
+Tento projekt už neexistuje.
+Nejprve vyberte projekt.
+Toto lze změnit jen na vašem Macu.
+To není jedna z možností.
+Váš Mac pracuje. Změňte to, až bude hotovo, nebo ho nejprve zastavte.
+Nic nebylo slyšet. Podržte tlačítko, dokud mluvíte.
+Na to už bylo odpovězeno.
+Vyberte jednu z odpovědí.
+{0} teď nepoužívá žádnou aplikaci.
+Momentálně není k dispozici žádný živý obraz.
+Soubor nedorazil. Pošlete ho znovu.
+Váš Mac se ptá
+Chce použít vaši myš a klávesnici. Odpovězte na svém Macu. {0}
+Váš Mac je hotový
+Na vašem Macu se to nepovedlo.
+Mac to nedokázal převést na text. Napište to, nebo nastavte řeč v nastavení Colleo.
+#1541
+Nejdřív napište odpověď.
+Kresba nedorazila. Pošlete ji znovu.
+Soubor je příliš velký.
+Soubor nedorazil celý. Pošlete ho znovu.
+{0} se ptá
+Tento kolega už tu není.
+Povolit kolegovi používat celou obrazovku bez ptaní lze jen na vašem Macu.
+Plán se změnil. Podívejte se na něj znovu.
+Řekněte, co má Mac udělat.
+{0} není na tomto Macu nainstalován
+aplikace přestala posílat obrazovku: {0}
+živý režim je vypnutý, dokud hlas zůstává na tomto Macu
+{0}: Živý režim by streamoval váš hlas do jeho modelu
+Žádná řeč nebyla slyšet
+Nic se nestalo: aplikace přestala posílat obrazovku ({0}).
+Zatím žádný snímek obrazovky: Colleo potřebuje oprávnění Záznam obrazovky.
+Stále přepisuji, zkuste to znovu
+Žádný zvuk: podržte klávesy pro mluvení
+„{0}“ se nespustilo: {1}
+vyberte pro tento projekt alespoň jednoho kolegu
+#1561
+nejdřív projekt zastavte, nebo jeho práci slučte
+aplikace není připojená
+zatím není o jakém projektu mluvit
+schůzka vyžaduje rozpracovaný projekt
+tento projekt už neexistuje
+řekněte, co má váš tým udělat
+tento kolega má stále práci v {0}
+Řeč Apple vyžaduje aplikaci Colleo.
+Řeč Apple neodpověděla
+Ještě dokončuji poslední krok. Řekněte to znovu.
+Nebylo to slyšet: {0}
+úprava plánu vyžaduje kroky
+řekněte, co změnit
+krok vypršel
+Model nedokázal napsat plán. Zkuste to znovu, nebo vyberte jiný model.
+nástěnka zobrazuje obrázky (png, jpg, gif, webp, heic), videa (mp4, mov) a soubory PDF
+složka {0} neexistuje
+{0} ještě není git projekt, takže kolegové nemohou pracovat na jeho kopii
+git nemohl sloučit: {0}
+sloučená práce je v konfliktu s touto kopií
+#1581
+stejné řádky byly změněny na obou stranách:
+{0} přestal odpovídat
+{0} poslal víc, než Colleo dokáže přečíst
+tým na tomto projektu stále pracuje
+k „{0}“ není nikdo přiřazen
+projekt potřebuje alespoň jednoho kolegu
+{0} má v tomto projektu stále práci
+není nic hotového ke sloučení
+uživatel pozastavil práci
+tým má nejvýše {0} kolegů
+jméno je jedno slovo, například Mia
+kolega se jménem {0} už existuje
+Colleo není na vašem Macu otevřené.
+Klepněte na Sdílet v Safari.
+Vyberte „Přidat na plochu“.
+Otevřete tam Colleo a zadejte kód z Macu.
+Stejně jako toto zařízení
+Účty ještě nejsou otevřené. Samotná aplikace je zdarma a žádný nepotřebuje.
+Toto přihlášení bylo zahájeno jinde, nebo trvalo příliš dlouho.
+Google přihlášení nepotvrdil.
+#1601
+Odpověď Googlu nebyla pro toto přihlášení.
+Tento účet Google nemá potvrzenou e-mailovou adresu.
+Chraňte svůj účet
+6 číslic z aplikace
+Colleo vyžaduje druhý krok, protože tento účet vede k vašemu počítači. Naskenujte toto pomocí Google Authenticator nebo jiné ověřovací aplikace.
+Nemohu to naskenovat
+Zadejte tento klíč do aplikace:
+Zadejte svůj kód
+Kód
+Otevřete svou ověřovací aplikaci a zadejte 6 číslic pro Colleo. Pokud jste aplikaci ztratili, použijte jeden ze svých záložních kódů.
+Příliš mnoho chybných kódů. Počkejte 15 minut a zkuste to znovu.
+To není správný kód. Zkontrolujte, zda má telefon správný čas, a použijte nejnovější kód.
+Uschovejte si tyto kódy
+Každý z nich vás pustí dovnitř jednou, pokud ztratíte ověřovací aplikaci. Zapište si je nebo je uložte do správce hesel. Znovu je neuvidíte.
+Mám je uložené
+Náš server
+Váš telefon a iPad, připojené a zabezpečené. 200 hodin živé obrazovky měsíčně, 5 GB pro soubory.
+Vybrat server
+AI v ceně
+GLM 5.3 Flash integrovaný v Colleo. Až $15 na využití AI, minimálně $7.50, počítáno podle oficiální ceny modelu.
+#1621
+Vybrat AI
+Obojí
+Server i AI v jedné platbě.
+Vybrat obojí
+Odhlásit se na tomto zařízení
+Napište DELETE
+Smazat můj účet
+Odejít
+Tímto okamžitě ukončíte svůj tarif a smažete účet i vše uložené na našem serveru. Vašeho Macu a projektů se to nedotkne.
+Vaše platba je na cestě
+Vybrat tarif
+Polar ji ještě nepotvrdil. Obvykle to trvá pár sekund.
+Platba se brzy otevře.
+Váš účet je uložen.
+Přihlášeno jako {0}. Váš účet bude připraven po zaplacení tarifu. Můžete ho kdykoli zrušit.
+Ahoj {0}
+Server, zaplaceno do {0}
+Tarif serveru skončil. Svá data si můžete přečíst do {0}.
+Změnit, zrušit nebo zobrazit účtenky
+Přihlášeno jako {0}.
+#1641
+Váš tarif
+Připojit
+Na Macu otevřete Colleo, pak Nastavení, Telefon a iPad a vyberte Použít server Collea.
+Na telefonu naskenujte kód, který ukazuje Mac, nebo otevřete
+Začněte na Macu
+V Colleo otevřete Nastavení, Telefon a iPad a vyberte Použít server Colleo.
+Připojit tento Mac?
+Ano, připojit
+Váš Mac ukazuje číslo. Je to toto?
+Pokračujte jen tehdy, pokud jste právě stiskli tlačítko v Colleo na svém Macu. Mac, který je k tomuto účtu připojen nyní, bude odpojen.
+Váš Mac je připojen
+Vraťte se do Colleo na svém Macu. Zobrazí se tam kód pro váš telefon.
+Nezpochybňujte z tohoto webu
+Vraťte se a zkuste to znovu.
+Přihlásit se do Colleo
+Účet potřebujete jen pro náš server nebo integrovanou AI. Jste tu poprvé? Stejné tlačítko vám účet vytvoří.
+Pokračovat přes Google
+Nic nebylo smazáno
+Pro smazání účtu napište DELETE velkými písmeny.
+Váš účet je smazán
+#1661
+Tarif skončil a uložená data jsou pryč. Aplikace na vašem Macu funguje dál.
+Platba není dostupná
+Nic se nezměnilo. Zkuste to znovu za pár minut.
+Tady nic není
+Přejít na účet
+Soukromí
+Podmínky
+Kód pro vaši ověřovací aplikaci
+{0} % hotovo
+Rozbaleno
+Sbaleno

@@ -118,9 +118,17 @@ make_app() {
     # The benchmark's model picks (best overall, best value, best local per
     # provider), read by the app for its defaults and the Models page.
     cp ../src/colleo/model_picks.json "$app/Contents/Resources/model_picks.json"
+    # The app's words in every language (Words.swift).
+    mkdir -p "$app/Contents/Resources/lang"
+    cp ../src/colleo/lang/*.json "$app/Contents/Resources/lang/"
+    # macOS shows a language for the app only when the app really has it.
+    plutil -replace CFBundleLocalizations -json '["en"]' "$app/Contents/Info.plist"
+    for f in ../src/colleo/lang/*.json; do
+      plutil -insert CFBundleLocalizations -string "$(basename "$f" .json)" -append "$app/Contents/Info.plist"
+    done
     # The iPad app, shown on an iPad that is a second screen (Sidecar).
     mkdir -p "$app/Contents/Resources/phone"
-    cp ../src/colleo/phone/worker/{app.html,app.css,app.js.txt,icon.png} "$app/Contents/Resources/phone/"
+    cp ../src/colleo/phone/worker/{app.html,app.css,app.js.txt,words.txt,icon.png} "$app/Contents/Resources/phone/"
     # Embed the local Python brain manifest inside the bundle so full app-data
     # wipes (`rm -rf ~/Library/Application Support/Colleo`) never break brain discovery.
     local_root="$(cd .. && pwd)"

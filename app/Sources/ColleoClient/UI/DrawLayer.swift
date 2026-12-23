@@ -216,6 +216,7 @@ struct DrawLayerContent: View {
             }
         }
         .coordinateSpace(name: "draw")
+        .exactPlaces()
         .frame(width: bounds.width, height: bounds.height, alignment: .topLeading)
     }
 }

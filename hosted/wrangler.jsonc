@@ -14,7 +14,7 @@
   "preview_urls": false,
   "assets": {
     "directory": "../docs", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page",
-    "run_worker_first": ["/account", "/account/*", "/auth/*", "/mac", "/mac/*", "/app", "/app/*", "/app.css", "/app.js", "/link.js", "/sw.js", "/public/*", "/api/*", "/ai/*", "/polar/*", "/download/*"]
+    "run_worker_first": ["/account", "/account/*", "/auth/*", "/mac", "/mac/*", "/app", "/app/*", "/app.css", "/app.js", "/link.js", "/sw.js", "/words.txt", "/public/*", "/api/*", "/ai/*", "/polar/*", "/download/*"]
   },
   "rules": [
     { "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.txt"], "fallthrough": true },

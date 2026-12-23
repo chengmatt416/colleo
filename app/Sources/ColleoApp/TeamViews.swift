@@ -298,7 +298,7 @@ struct IslandView: View {
 
     private func question(_ a: TeamProject.Ask) -> some View {
         HStack(spacing: 10) {
-            text(a.prompt, "\(team.name(a.who)) waits for your answer" + (team.underWay.count > 1 ? team.followed.map { " in \($0.title)" } ?? "" : "")).padding(.trailing, -20)
+            text(a.prompt, team.underWay.count > 1 && team.followed != nil ? "\(team.name(a.who)) waits for your answer in \(team.followed!.title)" : "\(team.name(a.who)) waits for your answer").padding(.trailing, -20)
             Button { team.putAside.insert(a.id) } label: {
                 Text("Later").font(.system(size: 13, weight: .medium)).foregroundStyle(Self.soft).padding(.horizontal, 8).frame(height: 32).contentShape(Rectangle())
             }

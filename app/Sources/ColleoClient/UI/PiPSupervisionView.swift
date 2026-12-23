@@ -247,6 +247,7 @@ public struct PiPSurfaceCardView: View {
                     }
                 }
                 .frame(width: w, height: h)
+                .exactPlaces()
                 .contentShape(Rectangle())
                 .onTapGesture(perform: onExpand)
                 .help(feed == nil ? "" : expanded ? "Click to shrink" : "Click to enlarge")

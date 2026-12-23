@@ -1,0 +1,407 @@
+#1
+Lataa
+Ole pomona hetken
+Valitse työ. Tiimisi hoitaa sen tässä, ja sinä päätät.
+Ilmainen Macille. Toimii jo omistamallasi ChatGPT-, Claude- tai Google-tilauksella.
+Lataa Macille
+Ilmainen. Tiliä ei tarvita.
+Ääni päällä
+Ääni pois
+Suunnitelma
+Taulu
+Lava
+Aloita kokous
+Keskustelu
+Päätetty tähän mennessä
+Siirrä
+Työ
+Kokous
+Puhelin
+Puhelu
+Valmis
+#21
+Selvä. Noudatamme sitä.
+{n}/{m} vaihetta
+Tarvitsee sinua
+{who} odottaa vastaustasi
+Vastaa
+Kaikki vaiheet on tehty
+Hyvä idea. Käytän sitä.
+Selvä. Muillakin on se nyt.
+Ymmärretty.
+Anna vaihe jollekin toiselle tai paina Aloita
+Poista tämä vaihe
+Aloita
+Avaa Lava ja seuraa heidän työtään
+Miltä se näyttää nyt
+He jättivät sinulle jotain Taululle
+Jätä tiimille viesti tai heittele kortteja
+Saareke kertoo, että joku tarvitsee sinua
+Kaksi asiaa on helpompi puhua läpi. Aloita kokous
+Vastaa milloin haluat. He lopettavat puhumisen, kun vastaat
+Tarkista muistiinpanot. Sitten kaikki palaavat töihin.
+#41
+Lopeta kokous
+Vahvista, takaisin töihin
+Macisi suorana
+Pidä painettuna puhuaksesi tiimille
+Viesti, @ jollekin
+{who} kysyy
+Olet bussissa. He jatkoivat töitä.
+Puhelimesi värisee. Avaa se
+Päätä peukalolla
+Kiitos! Takaisin töihin.
+Selvä.
+Pidä painike pohjassa ja puhu
+Katso ympärillesi ja ota sitten iPad
+Seuraavaksi: iPad
+Punainen kynä
+Sininen kynä
+Musta kynä
+Lähetä tiimille
+Kumoa
+Ympyröi, mikä pitää muuttaa, ja lähetä se
+#61
+Ymmärrän mitä tarkoitat. Parempi?
+Napauta haluamaasi
+Piirros
+Pikapuhelu
+Aloita pikapuhelu. Linja pysyy auki
+Mykistä
+Lopeta
+Olen tässä. Puhu vain, niin hoidan sen.
+Muuttaa sen nyt
+Tekee sen seuraavaksi
+Vastaa sinulle
+Siinä kaikki, moi!
+Lopettaa puhelun
+Sano jotain. Voit keskeyttää heidät milloin tahansa
+Nyt se toinen asia
+Yhdistä kansiooni
+Kansiosi pysyy muuttumattomana, kunnes yhdistät.
+Valmis!
+Katso
+Kaikki tarkistettu
+#81
+Viimeinen sana on sinun
+Kirjoita muistiinpano, liitä linkki tai @ joku
+{n} päätöstä, kaikki sinun.
+Helppoa, me isännöimme sen
+Kirjaudu Googlella, syötä yksi koodi, valmis.
+kuukaudessa
+Puhelimesi ja iPadisi tavoittavat Macisi mistä tahansa
+Lukittu omille laitteillesi. Me emme voi lukea sitä
+200 tuntia suoraa näyttöä ja 5 Gt tiedostoja kuukaudessa
+Lopeta milloin tahansa
+Ota käyttöön
+Omassa Cloudflaressasi
+Yhdellä klikkauksella omalle tilillesi.
+meille
+Sama puhelin- ja iPad-appi
+Vain sallimasi ihmiset pääsevät sisään
+Cloudflaren omat rajoitukset ja hinnat ovat voimassa
+Näytä miten
+Vain Mac nyt
+Lisää puhelimesi myöhemmin, milloin haluat.
+#101
+Kaikki mitä juuri näit Macilla
+Olen valmis
+Avaa silti
+Apple ei vielä tunne Colleo-appia, joten Macisi kysyy kerran. Kokeile ensin tässä:
+Tietosuoja ja suojaus
+”Colleo” estettiin Macisi suojaamiseksi.
+Siinä kaikki
+Lähetä Macillesi
+Colleo on matkalla
+Jaa linkki
+Pitäisikö puhelimesikin tavoittaa Macisi?
+Itse appi pysyy ilmaisena.
+Vie Annan leipomo verkkoon
+Annan leipomo verkossa
+Sinä päätit. He rakensivat sen.
+Verkkosivu, tehty juuri haluamallasi tavalla. Apissa he työskentelevät kopiossa, eikä mitään yhdistetä ennen kuin sanot niin.
+Suunnittele sivu
+Etsi kuvat
+Lisää hinnat ja tilaukset
+Tarkista puhelimella
+#121
+Kirjoita avausjulkaisu
+Oletin: hinnat dollareissa. Mikään ei mene verkkoon ennen kuin sanot niin.
+Lisää sivu Annasta
+Tuoreita kuvia
+Entä tämä?
+Hinnat ovat valuutassa
+Millainen tunnelma?
+Lämmin
+Rohkea
+Rauhallinen
+Yö
+Hoidossa
+Pitäisikö ihmisten tilata verkossa?
+Kyllä, annetaan tilata
+Ei, vain käynti
+Valmis
+Kun leipomot myyvät loppuun
+Suurin osa hapanjuurileivistä on mennyt kymmeneen mennessä.
+Theon muistiinpanot
+Ystävällinen ja lyhyt, kiitos
+#141
+Useimmat avaavat tämän puhelimella. Laittaisin aukioloajat ensin.
+Aukioloajat ensin
+Leipä ensin
+Aukioloajat tulevat ensin
+Leipä tulee ensin
+Ja yksi asia sivulla voisi vaihtua joka päivä, jotta ihmiset palaavat.
+Päivän erikoisuus
+Pidä yksinkertaisena
+Erikoisuus joka päivälle
+Ei päivän erikoisuutta
+Asiakas kysyy toimituksesta. Tarjotaanko sitä?
+Kyllä, lähialueelle
+Vain nouto
+Tee painikkeesta isompi
+Isompi on. Katso nyt.
+Kumpi kuva voittaa?
+Siirrä kuva vasemmalle
+Siirretty. Se kävi nopeasti.
+Lisää sen jälkeen ranskankielinen versio
+Teen sen seuraavaksi.
+#161
+Ovatko hinnat oikein?
+Kyllä. Seitsemän, kolme ja viisi dollaria, kuten Annan listassa.
+Lämmintä leipää kuudesta alkaen
+Vielä kuumaa. Tule nopeasti.
+Leivottu kun nukuit
+Annan leipomo
+Leipä
+Käy meillä
+Tilaa
+Avoinna tänään 6–14
+Ilmainen toimitus lähialueelle
+Tänään: viikunaleipä
+Hapanjuurileipä
+Voisämpylä
+Omenakakku
+Tyhjennä saapuneet
+Tyhjä saapuneet-kansio
+Sinä päätit. Saapuneet on tyhjä.
+Apissa se toimii omassa Mailissasi taustalla, kun teet jotain muuta.
+Lue kaikki
+#181
+Lajittele uutiskirjeet
+Vastaa Benille
+Arkistoi loput
+Tarkista, ettei mitään jää huomaamatta
+Oletin: mitään ei lähetetä tai poisteta ennen kuin sanot niin.
+Kirjoita muistiin kaikki avoimet lupaukset
+Kahdeksan viestiä
+Uutiskirjeet
+Vastaus on aloitettu
+Viisi uutiskirjettä, joita et koskaan avaa. Mitä nyt?
+Peru tilaus
+Arkistoi ne
+Yksi kooste viikossa
+Ben kysyy lounaasta. Mikä päivä?
+Perjantai
+Lauantai
+Kieltäydy ystävällisesti
+Mikä tarvitsee sinua
+Vain Ben ja pankki. Loput voivat odottaa.
+Älä koskaan ole jäykkä ystävilleni
+#201
+Tiliotteessa on yksi maksu, jota en osaa selittää. Neljäkymmentäyhdeksän dollaria. Merkitäänkö se?
+Merkitse
+Se on kunnossa
+Merkitse 49 $ maksu
+49 $ maksu on kunnossa
+Ja äitisi lähetti kuvia sunnuntailta. Voisin laittaa ne perhealbumiin.
+Tallenna ne
+Jätä ne
+Tallenna äidin kuvat
+Jätä äidin kuvat
+Vastaus Benille on valmis. Lähetetäänkö se?
+Lähetä
+Pidä luonnoksena
+Lisää, että tuon jälkiruoan
+Lisätty. Ben pitää siitä.
+Kumpi kuulostaa sinulta?
+Lyhennä vastausta
+Lyhyempi. Se on nyt parempi.
+Tee tämä sen jälkeen joka perjantai
+Laitan sen kuntoon seuraavaksi.
+#221
+Jäikö jotain huomaamatta?
+Vain tiliote. Muu voi odottaa.
+Ben
+Lounas tällä viikolla?
+Lähetetty
+Vastaus valmis
+Kauppauutisia, matkavinkkejä ja kolme muuta
+Tilaus peruttu
+Arkistoitu
+Viikkokooste
+Pankki
+Tiliotteesi
+Liputettu
+Tarkistettu
+Äiti
+Kuvia sunnuntailta
+Albumissa
+Säilytetty
+Ihana kuulla sinusta!
+Hei Ben, kiitos viestistäsi.
+#241
+Lounas! Joo!
+Perjantai sopii. Nähdään puoliltapäivin.
+Lauantai sopii. Nähdään puoliltapäivin.
+Tämä viikko on täynnä. Kokeillaanko ensi viikkoa?
+Mikä päivä sinulle sopii?
+Tuon jälkiruoan.
+Ei mitään jäljellä
+Joka perjantai
+Benille
+Etsi minulle hyvä kannettava
+Juuri sopiva kannettava
+Sinä päätit. He lukivat kaiken.
+Apissa he lukevat oikeita sivuja, kokoavat tiedot yhteen taulukkoon ja kertovat, mitä eivät voineet tarkistaa.
+Lue arvostelut
+Tarkista päivän hinnat
+Kokoa taulukko
+Etsi sudenkuopat
+Kirjoita yksi sivu
+Oletin: uusi, matkakäyttöön, hinnat dollareissa. Mitään ei ole ostettu.
+Kysy kahdelta kaupalta parempaa hintaa
+#261
+Lue 40 arvostelua
+Tämän päivän hinnat
+Neljä jäljellä
+Mikä on tärkeintä?
+Hinta
+Akku
+Paino
+Järjestetty sinulle
+Onko 1 200 $ yläraja?
+Kyllä, ei senttiäkään enempää
+Voin joustaa
+Sudenkuoppa
+Kahdessa neljästä on vain yksi portti.
+Sen on mahduttava pieneen laukkuuni
+Yhdessä kaupassa on käytetty Cedar lähes kolmesataa dollaria halvemmalla. Otanko käytetyt mukaan?
+Käytetty käy
+Vain uusi
+Käytetytkin käyvät
+Vain uudet
+Lisäisin, kuinka helppo kukin on korjata. Pidät kannettaviasi vuosia.
+#281
+Lisää korjattavuus
+Ohita
+Näytä korjattavuus
+Korjattavuudella ei ole väliä
+Jaetaanko taulukko Samille?
+Jaa
+Vain minulle
+Näytä hinnat euroina
+Nyt euroina päivän kurssilla.
+Numerot vai palkit?
+Merkitse kevyin
+Merkitty. Se on Delta.
+Tee sen jälkeen tulostettava sivu
+Minkä näistä valitsisit?
+Cedarin. Se kestää pisimpään ja jää alle ylärajasi.
+Korjattavuus
+Kevyin
+Käytetty
+Jaettu Samille
+Tulostussivu valmis
+#301
+Katso kaikki, mitä se tekee
+Mitä se tekee koko päivän
+Apeissasi
+Se klikkaa ja kirjoittaa apeissasi, ikkunassa omasi takana. Oma osoittimesi pysyy vapaana.
+Lasku
+Sinun työsi
+Yksi painallus avaa linjan, joka pysyy auki. Puhu, keskeytä, muuta mieltäsi. Colleo hoitaa, kunnes suljet.
+Tee otsikosta sininen
+Tulosta se sen jälkeen
+Paljonko kello on Pariisissa?
+Tiimisi
+Jopa kahdeksan kollegaa, jokaisella nimi, rooli ja ääni. Jokainen työskentelee omassa kopiossaan, kunnes yhdistät.
+Yhdistetty
+Kysymykset
+Se kysyy kerran, isolla tekstillä. Paina numeroa, klikkaa tai sano se. Rivinvaihto sallii, Esc estää.
+Puhelimestasi
+Seuraa Maciasi livenä, vastaa, puhu tiimille tai ota hiiri haltuun. Se on verkkoappi, joten sovelluskauppaa ei tarvita.
+Jokaisella näytöllä
+Anna jokaiselle näytölle tehtävä. Näytöllä, joka on vain sinun, Colleo ei koskaan klikkaa, kirjoita tai katso.
+Vain minun
+#321
+Koontinäyttö
+Agentit työssä
+Vaihda näytön tehtävää napauttamalla
+Muisti
+Se muistaa pieninä palasina, mitä kerrot itsestäsi. Näe jokainen pala, korjaa tai poista.
+Tyyli
+Työkalut
+Lyhyet ja ystävälliset sähköpostit
+Laskut menevät Annalle
+Luonnokset jäävät Muistiinpanoihin
+Unohda tämä
+Piirtäminen ja pelit
+Yksi veto voi seurata koko kaarta omalla nopeudellaan ja paineellaan. Yksinkertaisissa peleissä se reagoi kysymättä mallilta.
+API-avain
+Malli tällä Macilla
+ChatGPT-tilaus
+Oma avaimesi
+Oma mallisi
+Lisää ChatGPT-, Claude- tai Google-tilaus, jotta voit antaa projekteja tiimille.
+ottaa ohjat, kun ylempi on käytetty
+#341
+menee ensin
+Aloita demolla. Se ei vaadi tilausta eikä avainta.
+Pienet työt
+Projektit
+Colleo käynnistää virallisen Claude Coden omalla kirjautumisellasi. Anthropic ei ole vielä kertonut, saako appi tehdä niin.
+Colleo kysyy ennen kuin vaihtaa maksulliseen avaimeen.
+Mikään ei poistu Maciltasi.
+Mistä jo maksat?
+Colleo käyttää sitä. Sinä päätät järjestyksen.
+Esc kahdesti pysäyttää kaiken
+Kokeile. Paina näppäintä kahdesti.
+Kaikki pysäytetty. Jatka painamalla vielä kerran.
+Yhdistäminen odottaa aina sinua
+Kollegat työskentelevät kopioissa. Kansiosi muuttuu vasta, kun painat Yhdistä.
+Sinä päätät, kuinka paljon se kysyy
+Lupatila kysyy ennen lähettämistä, poistamista, maksamista tai kirjautumista. Oletuksena oleva automaattitila ei.
+Emme katso
+Ei telemetriaa eikä tiliä. Näyttösi menee vain valitsemallesi tekoälylle.
+Versio
+Ilmainen ja avoin lähdekoodi (MIT)
+#361
+macOS 14 tai uudempi, Apple-siru
+iPhone ja iPad
+Verkkoappi Koti-valikossa, ilmoitukset ja Apple Pencil
+Toinen näyttö
+iPad Sidecarilla, palvelinta ei tarvita
+Windows ja Linux
+Esiversio vähemmillä ominaisuuksilla GitHubissa
+Tekoälytilaukset
+ChatGPT, Claude, Google AI
+Tekoälyavaimet
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek ja muita
+Omalla Macillasi
+Ollama, LM Studio, vLLM
+Puhe tekstiksi
+Sisäänrakennettu macOS:ään tai ladattu malli. Jopa 99 kieltä
+Tiimi
+Jopa 8 kollegaa, niin monta projektia kuin haluat
+Toimii muiden agenttien kanssa
+MCP-palvelin Claude Codelle, Codexille ja Cursorille
+Tietosuoja
+#381
+Ehdot
+Mikä lähtee tietokoneeltasi
+Lähdekoodi
+Kaikki lataukset
+Pieni präntti isolla
+Tili
+Colleo ei ole sidoksissa OpenAI:hin, Anthropiciin, Googleen, Appleen tai Cloudflareen.

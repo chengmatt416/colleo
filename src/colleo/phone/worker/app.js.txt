@@ -14,7 +14,78 @@ const linked = () => (LOCAL ? live : ws?.readyState === 1);
 const desk = matchMedia("(min-width: 760px)");
 const seen = JSON.parse(localStorage.seen || "{}");
 
+// ---------------------------------------------------------------- the person's language
+// The source is English. A sentence is looked up when it is drawn; words.txt has one line per language:
+// first the English sentences, then the same places in every other language. What people wrote is never
+// looked up: it goes through raw(). (The Mac app does the same: ColleoCore/Words.swift.)
+const tongue = { code: "en", exact: new Map(), seen: new Map(), patterns: [], list: [] };
+const LANGUAGES = { en: "English", "zh-Hant": "繁體中文", "zh-Hans": "简体中文", ja: "日本語", ko: "한국어", es: "Español", "pt-BR": "Português (Brasil)", fr: "Français", de: "Deutsch", it: "Italiano", nl: "Nederlands", sv: "Svenska", da: "Dansk", nb: "Norsk", fi: "Suomi", pl: "Polski", cs: "Čeština", hu: "Magyar", ro: "Română", el: "Ελληνικά", tr: "Türkçe", ru: "Русский", uk: "Українська", ar: "العربية", he: "עברית", fa: "فارسی", hi: "हिन्दी", bn: "বাংলা", id: "Bahasa Indonesia", ms: "Bahasa Melayu", vi: "Tiếng Việt", th: "ไทย", fil: "Filipino" };
+function known(tag, have) {
+  const t = tag.toLowerCase(), base = t.split("-")[0];
+  if (base === "zh") return /hant|tw|hk|mo/.test(t) ? "zh-Hant" : "zh-Hans";
+  const code = { pt: "pt-BR", no: "nb", nn: "nb", tl: "fil", iw: "he", in: "id" }[base] || base;
+  return have.includes(code) ? code : null;
+}
+async function learn() {
+  const wish = localStorage.lang ? [localStorage.lang] : navigator.languages || [navigator.language];
+  if (/^en\b/i.test(wish[0] || "en")) return;
+  let code = null;
+  for (const w of wish) if (/^en\b/i.test(w)) return; else if ((code = known(w, Object.keys(LANGUAGES)))) break;
+  if (!code) return;
+  // The server sends English and this language only; the whole list is at /words.txt.
+  const text = await fetch(`/words.txt?${code}`).then((r) => (r.ok ? r.text() : "")).catch(() => ""), lines = new Map(text.split("\n").map((l) => l.split("\t")).filter((l) => l[1]));
+  if (!lines.has(code)) return;
+  const en = JSON.parse(lines.get("en")), to = JSON.parse(lines.get(code));
+  en.forEach((k, i) => {
+    if (!/\{0\}/.test(k)) return tongue.exact.set(k, to[i]);
+    const parts = k.split(/\{\d+\}/), letters = parts.join("").replace(/[^A-Za-z]/g, "").length;
+    if (letters > 1) tongue.patterns.push({ parts, to: to[i], short: letters < 8, size: parts.join("").length });
+  });
+  tongue.patterns.sort((a, b) => b.size - a.size);
+  tongue.code = code; document.documentElement.lang = code; document.documentElement.dir = ["ar", "he", "fa"].includes(code) ? "rtl" : "ltr";
+}
+function fill({ parts, to, short }, text, loose) {
+  if (!text.startsWith(parts[0]) || !text.endsWith(parts.at(-1)) || text.length < parts[0].length + parts.at(-1).length) return null;
+  const last = parts.at(-1), values = []; let rest = text.slice(parts[0].length, text.length - last.length);
+  for (const part of parts.slice(1, -1)) { const i = rest.indexOf(part); if (i < 1) return null; values.push(rest.slice(0, i)); rest = rest.slice(i + part.length); }
+  if (!rest && !values.length) return null;
+  values.push(rest);
+  if (short && values.some((v) => v.split(" ").length > 3)) return null;
+  if (!loose && values.some((v) => / · |\. /.test(v))) return null;
+  return to.replace(/\{(\d+)\}/g, (m, n) => (values[n] == null ? m : tongue.exact.get(values[n]) ?? apart(values[n])));
+}
+function whole1(text, loose) {
+  if (tongue.exact.has(text)) return tongue.exact.get(text);
+  if (text.length <= 600) for (const p of tongue.patterns) { const made = fill(p, text, loose); if (made != null) return made; }
+  return null;
+}
+/** Several sentences that the code put together: all of them, or none. */
+function pieces(text) {
+  const bits = text.split(/(?<=[.?!:]) /); if (bits.length < 2 || bits.length > 12) return null;
+  const out = [];
+  for (let i = 0; i < bits.length;) {
+    let j = bits.length, made = null;
+    for (; j > i && made == null; j--) made = whole1(bits.slice(i, j).join(" "));
+    if (made == null) return null;
+    out.push(made); i = j + 1;
+  }
+  return out.join(/^(zh|ja)/.test(tongue.code) ? "" : " ");
+}
+function tr(text) {
+  if (tongue.code === "en" || typeof text !== "string" || !/[A-Za-z]/.test(text)) return text;
+  const kept = tongue.seen.get(text); if (kept != null) return kept;
+  const [, before, core, after] = text.match(/^(\s*)([\s\S]*?)(\s*)$/), made = before + (whole1(core) ?? pieces(core) ?? whole1(core, true) ?? core) + after;
+  if (tongue.seen.size > 2000) tongue.seen.clear();
+  tongue.seen.set(text, made);
+  return made;
+}
+/** Somebody's own words: shown as they are. */
+// In a right-to-left page it keeps its own direction, so "Ready?" does not become "?Ready".
+const apart = (text) => (document.documentElement.dir === "rtl" ? `\u2068${text}\u2069` : text);
+const raw = (text) => (text == null || text === false ? text : document.createTextNode(apart(text)));
+
 // ---------------------------------------------------------------- building the page
+const SPOKEN = ["aria-label", "placeholder", "title", "alt"];
 function h(tag, props, ...kids) {
   const [name, ...cls] = tag.split(".");
   const e = document.createElement(name || "div");
@@ -22,10 +93,10 @@ function h(tag, props, ...kids) {
   for (const [k, v] of Object.entries(props || {})) {
     if (v == null || v === false) continue;
     if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
-    else if (k in e && k !== "list") e[k] = v;
-    else e.setAttribute(k, v === true ? "" : v);
+    else if (k in e && k !== "list") e[k] = SPOKEN.includes(k) ? tr(v) : v;
+    else e.setAttribute(k, v === true ? "" : SPOKEN.includes(k) ? tr(v) : v);
   }
-  e.append(...kids.flat(3).filter((x) => x != null && x !== false));
+  e.append(...kids.flat(3).filter((x) => x != null && x !== false).map(tr));
   return e;
 }
 const PATHS = {
@@ -40,13 +111,13 @@ const PATHS = {
 };
 function svg(name) {
   const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path");
-  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", PATHS[name]); s.append(p);
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); if (name === "back" || name === "next") s.classList.add("way"); p.setAttribute("d", PATHS[name]); s.append(p);
   return s;
 }
 const icon = (name, label, onclick, cls = "") => h(`button.icon${cls}`, { type: "button", "aria-label": label, onclick }, svg(name));
 function toast(text) {
   const t = $("#toast");
-  t.textContent = text; t.classList.add("on");
+  t.textContent = tr(text); t.classList.add("on");
   clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("on"), 4200);
 }
 
@@ -68,11 +139,13 @@ function orb(id, size = 36, mood = "") {
 }
 const moodOf = (d) => (d?.state === "stuck" || project()?.asks.some((a) => a.who === d?.id) ? "stuck" : d?.state === "working" ? "busy" : "");
 const doing = (d) => ({ meeting: "In a meeting", paused: "Paused", stuck: d.doing || "Stuck", working: d.doing || "Working" })[d.state] || "Free";
-const clock = (t) => new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+const clock = (t) => new Date(t * 1000).toLocaleTimeString(localStorage.lang || [], { hour: "2-digit", minute: "2-digit" });
 function day(t) {
   const d = new Date(t * 1000), now = new Date(), days = Math.round((new Date(now).setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
-  return days === 0 ? "Today" : days === 1 ? "Yesterday" : d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
+  return days === 0 ? "Today" : days === 1 ? "Yesterday" : d.toLocaleDateString(tongue.code === "en" ? localStorage.lang || [] : tongue.code, { weekday: "long", day: "numeric", month: "long" });
 }
+/** The same inside a line: "today". Only English writes that word small. */
+const near = (t) => (tongue.code === "en" ? day(t).toLowerCase() : tr(day(t)));
 function see(key, last) {
   if (last != null && seen[key] !== last) { seen[key] = last; localStorage.seen = JSON.stringify(seen); }
 }
@@ -615,7 +688,7 @@ function list() {
   const chat = posts(p?.id), last = chat.at(-1), board = pins(p?.id);
   return h("section.side", { "aria-label": "Channels" },
     h("header.bar", {},
-      h(".grow", {}, h("button.team", { type: "button", onclick: teams, "aria-haspopup": "dialog" }, h("span", {}, p?.title || "Colleo"), svg("down"))),
+      h(".grow", {}, h("button.team", { type: "button", onclick: teams, "aria-haspopup": "dialog" }, h("span", {}, raw(p?.title || "Colleo")), svg("down"))),
       icon("set", "Settings", () => open("settings"))),
     !live || !mac ? h("p.off", {}, live ? "Your Mac is offline. You see how things were." : "No connection. Trying again…") : null,
     h(".scroll", {},
@@ -636,9 +709,9 @@ function askCard(a, _, mark = tag) {
   const say = () => ask(a.prompt, "Your answer", "Send", (text) => act({ ...a.cmd, text }));
   const whole = () => { if ($("#over").firstChild) return; later.delete(a.id); decide(true); };
   return sits(h(".ask", {},
-    h("button.top", { type: "button", onclick: whole }, a.who ? mark(orb(a.who, 40, "stuck"), "face", `face:${a.who}`) : null, h("div", {}, h("small", {}, a.from), h("p", {}, a.prompt))),
+    h("button.top", { type: "button", onclick: whole }, a.who ? mark(orb(a.who, 40, "stuck"), "face", `face:${a.who}`) : null, h("div", {}, h("small", {}, a.from), h("p", {}, a.project ? raw(a.prompt) : a.prompt))),
     h(".options", {},
-      a.options.map((o, i) => h(`button.go.wide${i ? ".quiet" : ""}`, { type: "button", onclick: (e) => answer({ choice: i, text: o }, e) }, o)),
+      a.options.map((o, i) => h(`button.go.wide${i ? ".quiet" : ""}`, { type: "button", onclick: (e) => answer({ choice: i, text: o }, e) }, a.project ? raw(o) : o)),
       a.free === false ? null : h(a.options.length ? "button.text" : "button.go", { type: "button", onclick: say }, a.options.length ? "Something else…" : "Answer"))), `ask:${a.id}`);
 }
 
@@ -675,7 +748,7 @@ function channel() {
 
 function words(text) {
   const names = [...team().colleagues.map((c) => c.name), "everyone", "You"].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  return text.split(new RegExp(`(@(?:${names.join("|")}))`, "i")).map((t, i) => (i % 2 ? h("mark", {}, t) : t));
+  return text.split(new RegExp(`(@(?:${names.join("|")}))`, "i")).map((t, i) => (i % 2 ? h("mark", {}, raw(t)) : raw(t)));
 }
 function media(file, title) {
   const kind = file.split(".")[1], src = own.files.get(file) || `/file/${file}`;
@@ -691,19 +764,19 @@ function talkList(items) {
     if (x.who === "you") { by = ""; return [head, sits(h(".post.me", {}, h(".say", {}, words(x.text), picture)), `post:${x.id ?? x.at}`)]; }
     by = x.who;
     const o = tag(orb(x.who, 36), "face", `face:${x.who}`); o.dataset.k2 = "last"; // everyone stands at the last thing they said
-    return [head, sits(h(".post", {}, o, h(".say", {}, h(".by", {}, h("b", {}, nameOf(x.who)), x.at ? clock(x.at) : ""), x.kind === "error" ? h("span.bad", {}, "Problem: ") : null, words(x.text), picture)), `post:${x.id ?? x.at}`)];
+    return [head, sits(h(".post", {}, o, h(".say", {}, h(".by", {}, h("b", {}, x.who === "you" ? "You" : raw(nameOf(x.who))), x.at ? clock(x.at) : ""), x.kind === "error" ? h("span.bad", {}, "Problem: ") : null, words(x.text), picture)), `post:${x.id ?? x.at}`)];
   });
 }
 function pin(x) {
   const mine = x.who === "you" && x.kind === "text";
-  return sits(h(`div.pin${mine ? ".mine" : ""}`, {}, x.file ? media(x.file, x.title) : null, mine ? null : h("b", {}, x.title), x.text && (mine || x.text !== x.title) ? h("p", {}, words(x.text)) : null,
+  return sits(h(`div.pin${mine ? ".mine" : ""}`, {}, x.file ? media(x.file, x.title) : null, mine ? null : h("b", {}, raw(x.title)), x.text && (mine || x.text !== x.title) ? h("p", {}, words(x.text)) : null,
     x.slides?.length ? h("p", {}, x.slides.map((s) => s.title).filter(Boolean).join("\n")) : null,
     /^https?:\/\//i.test(x.link || "") ? h("a", { href: x.link, target: "_blank", rel: "noopener noreferrer" }, new URL(x.link).hostname) : null,
-    x.file?.endsWith(".pdf") ? h("a", { href: `/file/${x.file}`, target: "_blank" }, "Open the PDF") : null, h("small", {}, mine || !person(x.who) ? null : tag(orb(x.who, 20), "face", `face:${x.who}`), mine ? null : `${nameOf(x.who)}, ${day(x.at).toLowerCase()} ${clock(x.at)}`, h("button.take", { type: "button", "aria-label": `Take ${x.title || "this note"} off the board`, onclick: () => ask("Take this off the board?", null, "Take it off", () => act({ action: "board.remove", project: at.team, id: x.id })) }, "Remove"))), `pin:${x.id}`);
+    x.file?.endsWith(".pdf") ? h("a", { href: `/file/${x.file}`, target: "_blank" }, "Open the PDF") : null, h("small", {}, mine || !person(x.who) ? null : tag(orb(x.who, 20), "face", `face:${x.who}`), mine ? null : `${nameOf(x.who)}, ${near(x.at)} ${clock(x.at)}`, h("button.take", { type: "button", "aria-label": `Take ${x.title || "this note"} off the board`, onclick: () => ask("Take this off the board?", null, "Take it off", () => act({ action: "board.remove", project: at.team, id: x.id })) }, "Remove"))), `pin:${x.id}`);
 }
 function planCard(w) {
   if (!w || w.state !== "review") return null;
-  return h(".ask", {}, h("small", {}, "The plan"), h("p", {}, w.title), h("ol", {}, w.steps.map((s) => h("li", {}, s.title + (s.who ? ` (${nameOf(s.who)})` : "")))),
+  return h(".ask", {}, h("small", {}, "The plan"), h("p", {}, raw(w.title)), h("ol", {}, w.steps.map((s) => h("li", {}, raw(s.title + (s.who ? ` (${nameOf(s.who)})` : ""))))),
     h(".options", {}, h("button.go.wide", { type: "button", onclick: () => act({ action: "plan", go: true, rev: w.rev }) }, "Start"), h("button.go.wide.quiet", { type: "button", onclick: () => act({ action: "plan", go: false, rev: w.rev }) }, "Do not do it")));
 }
 function plan(p, s) {
@@ -717,12 +790,12 @@ function plan(p, s) {
     mark1(h(".steps", {}, s.steps.map((x, i) => {
       const d = s.colleagues.find((c) => c.step === x.id), ok = x.status === "done";
       const e = h(`div.step${ok ? ".done" : d ? ".now" : ""}`, {}, h("span.mark", {}, tag(...dot(x, i, 20, d)), d && !ok ? tag(orb(d.id, 44, moodOf(d)), "face", `face:${d.id}`) : null),
-        h(".what", {}, h("b", {}, x.title), h("p", {}, d && !ok ? `${nameOf(d.id)}: ${doing(d)}` : nameOf(x.who)), d && !ok && x.details.length ? h("ul", {}, x.details.map((t) => h(`li${t.done ? ".ok" : ""}`, {}, t.text))) : null,
+        h(".what", {}, h("b", {}, raw(x.title)), h("p", {}, d && !ok ? `${nameOf(d.id)}: ${doing(d)}` : nameOf(x.who)), d && !ok && x.details.length ? h("ul", {}, x.details.map((t) => h(`li${t.done ? ".ok" : ""}`, {}, raw(t.text)))) : null,
           d && !ok && !desk.matches && atWork(d.id) && small.push(d.id) <= 2 ? tile(person(d.id)) : null));
       e.style.setProperty("--i", i);
       return sits(mark1(e, `${p.id}/${x.id}`), `step:${x.id}`);
     })), `${p.id}!`, 2800),
-    (s.problems || []).filter((x) => x.open).map((x) => h(".post", {}, orb(x.who, 36, "stuck"), h(".say", {}, h("span.bad", {}, "Problem: "), x.text, h("div", {}, h("button.take", { type: "button", onclick: () => act({ action: "problem.close", project: p.id, id: x.id }) }, "Mark as solved"))))),
+    (s.problems || []).filter((x) => x.open).map((x) => h(".post", {}, orb(x.who, 36, "stuck"), h(".say", {}, h("span.bad", {}, "Problem: "), raw(x.text), h("div", {}, h("button.take", { type: "button", onclick: () => act({ action: "problem.close", project: p.id, id: x.id }) }, "Mark as solved"))))),
     ["running", "paused"].includes(s.state) ? h(".acts", {}, h("button.go.quiet", { type: "button", onclick: () => act({ action: s.state === "paused" ? "resume" : "pause", project: p.id }) }, s.state === "paused" ? "Resume" : "Pause"), h("button.text", { type: "button", onclick: () => ask("Stop the project? Finished steps stay.", null, "Stop", () => act({ action: "stop", project: p.id })) }, "Stop")) : null,
   ];
 }
@@ -793,7 +866,7 @@ function ask(title, hint, verb, done) {
   field?.focus();
 }
 function teams() {
-  sheet(h("h1", {}, "Projects"), team().projects.map((p) => h("button.row", { type: "button", onclick: () => { close(); go(p.id); } }, h("span.what", {}, h("b", {}, p.title),
+  sheet(h("h1", {}, "Projects"), team().projects.map((p) => h("button.row", { type: "button", onclick: () => { close(); go(p.id); } }, h("span.what", {}, h("b", {}, raw(p.title)),
     h("i", {}, project(p.id)?.asks.length ? "Needs you" : { running: `${Math.round(p.progress * 100)}% done`, paused: "Paused", ready: "Ready for you", merged: "Finished", stopped: "Stopped", new: "Waits for its first task" }[p.state])), p.members.slice(0, 4).map((c) => orb(c, 26)))),
     h("button.row", { type: "button", onclick: () => projectForm() }, h("span.sign", {}, svg("plus")), h("span.what", {}, h("b", {}, "New project"))),
     listed() ? h("button.row", { type: "button", onclick: () => projectForm(listed()) }, h("span.sign", {}, svg("set")), h("span.what", {}, h("b", {}, `Change ${listed().title}`))) : null);
@@ -819,7 +892,7 @@ function form(title, verb, parts, send, extra) {
   const why = h("p.error", { role: "alert" }), button = h("button.go.wide", { type: "button", onclick: async () => {
     button.disabled = true; why.textContent = "";
     const r = await send();
-    if (r?.error) { why.textContent = r.error; button.disabled = false; } else { close(); draw(); }
+    if (r?.error) { why.textContent = tr(r.error); button.disabled = false; } else { close(); draw(); }
   } }, verb);
   sheet(h("h1", {}, title), parts.map((p) => p?.node), why, button, extra);
 }
@@ -868,9 +941,15 @@ function settings() {
       : row(x.title, null, h("span.now", {}, x.options.find((o) => o.value === x.value)?.title || x.value, svg("next")), () => pick(x)))))),
     card("Colleagues", team().colleagues.map((c) => h("button.row", { type: "button", onclick: () => colleagueForm(c) }, orb(c.id, 34), h("span.what", {}, h("b", {}, c.name), h("i", {}, c.role || ENGINES.find((e) => e.value === c.engine)?.title)), h("span.now", {}, svg("next")))),
       team().colleagues.length < 8 ? h("button.row", { type: "button", onclick: () => colleagueForm() }, h("span.sign", {}, svg("plus")), h("span.what", {}, h("b", {}, "Add a colleague"))) : null),
+    card("Language", row("Language", null, h("span.now", {}, localStorage.lang ? raw(LANGUAGES[localStorage.lang]) : "Same as this device", svg("next")), languages)),
     LOCAL ? null : card("This device", row("Notifications", null, h("span.now", {}, !pushOn ? "Off" : every ? "Everything important" : "Only when needed", svg("next")), notifications),
       row("Animations", reduced.matches ? "Reduce Motion is on, so only fades are shown" : null, h("span.now", {}, FEEL_NAMES[feelName()], svg("next")), animations)),
     h("p.hint", {}, "Letting Colleo use your real mouse, turning off its questions, keys and macOS permissions are only on your Mac."));
+}
+function languages() {
+  const pick = (code) => { if (code) localStorage.lang = code; else delete localStorage.lang; location.reload(); };
+  const option = (code, name) => h("button.row", { type: "button", "aria-pressed": String((localStorage.lang || "") === code), onclick: () => pick(code) }, h("span.what", {}, h("b", {}, name)), (localStorage.lang || "") === code ? h("span.sign", {}, svg("check")) : null);
+  sheet(h("h1", {}, "Language"), option("", "Same as this device"), Object.entries(LANGUAGES).map(([code, name]) => option(code, raw(name))));
 }
 function animations() {
   const say = { calm: "Small and quick", lively: "A little bounce", showy: "Jumps, stretch and more bounce" };
@@ -910,8 +989,8 @@ function decide(asked) {
   const box = h(".decide", { role: "alertdialog", "aria-modal": "true", "aria-label": a.prompt, tabIndex: -1,
     onkeydown: (e) => { const n = Number(e.key) - 1; if (e.key === "Escape") over(); else if (a.options[n]) answer({ choice: n, text: a.options[n] }, box.querySelectorAll(".answers button")[n]); } },
     h("header.bar", {}, h(".grow"), h("button.text", { type: "button", onclick: over }, "Later")),
-    h(".question", {}, a.who ? tag(orb(a.who, 76, "stuck"), "face", `face:${a.who}`) : null, h("small", {}, a.from), h("h1", {}, a.prompt)),
-    h(".answers", {}, a.options.map((o, i) => h("button", { type: "button", onclick: (e) => answer({ choice: i, text: o }, e.currentTarget) }, h("kbd", {}, String(i + 1)), h("span", {}, o))),
+    h(".question", {}, a.who ? tag(orb(a.who, 76, "stuck"), "face", `face:${a.who}`) : null, h("small", {}, a.from), h("h1", {}, a.project ? raw(a.prompt) : a.prompt)),
+    h(".answers", {}, a.options.map((o, i) => h("button", { type: "button", onclick: (e) => answer({ choice: i, text: o }, e.currentTarget) }, h("kbd", {}, String(i + 1)), h("span", {}, a.project ? raw(o) : o))),
       a.free === false ? null : h("button.other", { type: "button", onclick: () => { over(); ask(a.prompt, "Your answer", "Send", (text) => act({ ...a.cmd, text })); } }, a.options.length ? "Something else…" : "Write an answer")));
   // A tap meant for what was there a moment ago must not decide anything.
   box.inert = true; setTimeout(() => { box.inert = false; box.focus({ preventScroll: true }); }, 500);
@@ -939,13 +1018,13 @@ function camera(who, big) {
 }
 async function film(c) {
   if (c.on) return;
-  c.on = true; c.n = 0; c.note.textContent = c.img.src ? "" : "Getting the picture…";
+  c.on = true; c.n = 0; c.note.textContent = c.img.src ? "" : tr("Getting the picture…");
   let bad = 0;
   const showing = () => c.img.isConnected && (c.big || !$("#over").firstChild);
   while (showing() && linked()) {
     if (c.fast) { await new Promise((f) => setTimeout(f, 300)); continue; }
     if (document.visibilityState !== "visible" || (slow && !c.big && [...cams.values()].find((x) => x.on && !x.big) !== c)) {
-      if (slow) c.note.textContent = "Paused, the connection is slow. Tap to watch.";
+      if (slow) c.note.textContent = tr("Paused, the connection is slow. Tap to watch.");
       await new Promise((f) => setTimeout(f, 1000)); continue;
     }
     const n = c.n++, began = performance.now();
@@ -955,7 +1034,7 @@ async function film(c) {
       post({ t: "frame", who: c.who, n, edge: c.edge });
     });
     pictures.delete(`${c.who}/${n}`);
-    if (r.error) { c.note.textContent = r.error; await new Promise((f) => setTimeout(f, 3000)); c.n = 0; continue; }
+    if (r.error) { c.note.textContent = tr(r.error); await new Promise((f) => setTimeout(f, 3000)); c.n = 0; continue; }
     const took = performance.now() - began - (r.waited || 0);
     if (r.blob) {
       const old = c.img.src;
@@ -1335,7 +1414,7 @@ async function flow(c) {
       post({ t: "frame", who: c.who, n, edge: c.edge });
     });
     pictures.delete(`${c.who}/${n}`);
-    if (r.error) { c.note.textContent = r.error; await new Promise((f) => setTimeout(f, 1500)); continue; }
+    if (r.error) { c.note.textContent = tr(r.error); await new Promise((f) => setTimeout(f, 1500)); continue; }
     const took = performance.now() - began - (r.waited || 0);
     if (r.blob && n > (c.shown ?? -1)) {
       c.shown = n; const old = c.img.src;
@@ -1404,7 +1483,7 @@ async function sketch(id, source, title) {
 // ---------------------------------------------------------------- walkie-talkie
 function talkButton(text, done) {
   const label = h("span", {}, text), b = h("button.talk", { type: "button" }, svg("mic"), label);
-  hold(b, done, (on, mic) => { label.textContent = on ? "Listening… let go to send" : text; gather(on); if (on && mic) hear(mic); });
+  hold(b, done, (on, mic) => { label.textContent = tr(on ? "Listening… let go to send" : text); gather(on); if (on && mic) hear(mic); });
   return b;
 }
 function hold(b, done, show) {
@@ -1464,7 +1543,7 @@ function pairing(browser) {
   const ios = /iP(hone|ad|od)/.test(navigator.platform) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const home = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   if (ios && !home && !browser) {
-    return $("#app").replaceChildren(h(".start", {}, h("h1", {}, "Put Colleo on your Home Screen"), h("ol", {}, h("li", {}, "Tap the ", h("b", {}, "Share"), " button in Safari."), h("li", {}, "Choose ", h("b", {}, "Add to Home Screen"), "."), h("li", {}, "Open ", h("b", {}, "Colleo"), " there and enter the code from your Mac.")),
+    return $("#app").replaceChildren(h(".start", {}, h("h1", {}, "Put Colleo on your Home Screen"), h("ol", {}, h("li", {}, "Tap Share in Safari."), h("li", {}, "Choose “Add to Home Screen”."), h("li", {}, "Open Colleo there and enter the code from your Mac.")),
       h("p", {}, "Only there can it send you notifications."), h("button.text", { type: "button", onclick: () => pairing(true) }, "Use it in the browser instead")));
   }
   const kind = ios ? (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) > 700 ? "iPad" : "iPhone") : /Android/.test(navigator.userAgent) ? "Android phone" : "Browser";
@@ -1477,7 +1556,7 @@ function pairing(browser) {
     field.disabled = true; why.textContent = "";
     const r = await fetch("/api/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: field.value, name: kind }) }).catch(() => null);
     if (r?.ok) { history.replaceState(null, "", location.pathname); $("#app").replaceChildren(h(".empty", {}, h("b", {}, "Connecting…"))); return connect(); }
-    why.textContent = (await r?.json().catch(() => null))?.error || "No connection. Try again.";
+    why.textContent = tr((await r?.json().catch(() => null))?.error || "No connection. Try again.");
     field.disabled = false; field.value = ""; field.focus();
   };
   $("#app").replaceChildren(h(".start", {}, h("h1", {}, "Connect to your Mac"), h("p", {}, "On your Mac, open Colleo, then Settings, Phone & iPad. Enter the code you see there."), field, why));
@@ -1495,5 +1574,4 @@ desk.addEventListener("change", () => { settle(); if (me) draw(); });
 document.addEventListener("visibilitychange", () => document.hidden && settle());
 document.documentElement.classList.toggle("quiet", LOCAL);
 edge();
-draw();
-connect();
+learn().catch(() => {}).then(() => { draw(); connect(); });

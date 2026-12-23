@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Colleo: colleagues for your computer</title>
 <meta name="description" content="Colleo does small tasks in your Mac apps and gives real projects to a team of AI colleagues you can talk to, from your Mac, phone or iPad. The app is free and open source.">
 <link rel="canonical" href="https://colleo.ideastone.tech/">
@@ -15,220 +15,68 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12151f" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="try.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/play.css">
+<script src="/lang/list.js" defer></script>
+<script src="/sound.js" defer></script>
+<script src="/jobs.js" defer></script>
+<script src="/play.js" defer></script>
+<script src="/inside.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://colleo.ideastone.tech/#app","name":"Colleo","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","url":"https://colleo.ideastone.tech/","license":"https://opensource.org/license/mit","description":"A desktop assistant that works in your apps and gives projects to a team of AI colleagues."}
 </script>
-<script src="day.js" type="module"></script>
-<script src="try.js" type="module"></script>
 </head>
-<body>
-<header class="sky">
-  <a class="name" href="./">Colleo</a>
-  <div class="day" hidden><input type="range" min="500" max="1260" step="1" value="500" aria-label="Time of day. Drag the marble to move through the page"><output>8:20</output></div>
-  <nav aria-label="Main"><a href="#pricing">Pricing</a><a href="#security">Security</a><a href="/account">Account</a><a class="get-it" href="#download">Download</a></nav>
+<body data-at="home">
+<i class="flood" aria-hidden="true"></i>
+<header>
+  <a class="name" href="#">Colleo</a>
+  <button class="mute" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="cross" d="m16.5 9.5 5 5m0-5-5 5"/></svg><span></span></button>
+  <select class="lang" aria-label="Language"><option value="en">English</option></select>
+  <button class="get" type="button" data-t>Download</button>
 </header>
-
 <main>
-<section class="hero" data-at="500">
-  <svg class="marble" xmlns="http://www.w3.org/2000/svg" viewBox="88 82 336 336" aria-hidden="true"><defs><radialGradient id="gi1" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#d8ecff"/><stop offset=".5" stop-color="#5fa0ff"/><stop offset="1" stop-color="#2358cf"/></radialGradient><clipPath id="ci1"><circle cx="256" cy="250" r="168"/></clipPath></defs><circle cx="256" cy="250" r="168" fill="url(#gi1)"/><g clip-path="url(#ci1)"><path d="M70 330C150 200 230 420 300 280S420 170 470 230L470 300C420 250 380 300 330 370S170 430 70 400Z" fill="#fb6b45" opacity=".95"/><path d="M60 380C160 300 240 470 320 350S430 260 480 300L480 350C430 320 390 350 340 420S180 480 80 440Z" fill="#ffd25e" opacity=".95"/></g><ellipse cx="205.6" cy="152.56" rx="57.120000000000005" ry="28.560000000000002" fill="#fff" opacity=".62" transform="rotate(-24 205.6 152.56)"/><path d="M151.84 350.8 A146.16 146.16 0 0 0 360.15999999999997 350.8" fill="none" stroke="#fff" stroke-width="8.4" stroke-linecap="round" opacity=".45"/><g class="lids"><rect x="201.4" y="199.6" width="28.560000000000002" height="60.48" rx="14.280000000000001" fill="#14151b"/><rect x="282.03999999999996" y="199.6" width="28.560000000000002" height="60.48" rx="14.280000000000001" fill="#14151b"/></g></svg>
-  <div>
-    <h1>Your Mac has colleagues now</h1>
-    <p>Say what you need in the morning. Colleo does the small things in your apps and gives real projects to a team you can talk to all day.</p>
-    <div class="acts"><a class="btn" href="#try">Try it right here</a><a class="btn quiet" href="/download/Colleo.dmg">Download for Mac</a></div>
-    <p class="state">Free and open source. For macOS 14 or later on Apple silicon.</p>
-  </div>
-</section>
+  <section class="home">
+    <h1 data-t>Be the boss for a minute</h1>
+    <p data-t>Pick a job. Your team does it right here, and you make the calls.</p>
+    <div class="jobs"></div>
+    <p class="free" data-t>Free for Mac. Works with the ChatGPT, Claude or Google plan you already have.</p>
+    <button class="all" type="button" data-t>See everything it does</button>
+  </section>
 
-<section class="try" id="try" data-at="508" aria-label="Try Colleo">
-  <div class="top rise">
-    <h2>Your turn. Nothing to install</h2>
-    <p>This is a small Mac with a sample project. Press the buttons, or use Return and the number keys. The whole day takes a minute.</p>
-  </div>
-  <div class="desk" data-ui data-scene="ask">
-    <noscript><img src="img/dashboard.webp" alt="The dashboard with two projects" width="1800" height="1143"></noscript>
-    <div class="folders" aria-hidden="true"><i data-f="Work"></i><i data-f="Personal"></i><i data-f="Archive"></i><i data-f="Taxes"></i></div>
-    <div class="paper" aria-hidden="true"><b>Invoice</b><span>Studio North</span><span>New logo, one round</span><strong>$240</strong></div>
-    <div class="site" aria-hidden="true">
-      <div class="web"><b>Anna’s Bakery</b><span>Bread from six in the morning</span></div>
-      <div class="form"><i data-p="0">Name</i><i data-p="0">Email</i><i data-p="2" class="tel">Phone</i><i data-p="1" class="msg">Message</i><u data-p="1">Send</u></div>
+  <section class="play">
+    <div class="mac"><div class="screen">
+      <div class="wind">
+        <div class="top"><i></i><i></i><i></i><nav><button data-v="plan" data-t>Plan</button><button data-v="board" data-t>Board</button><button data-v="stage" data-t>Stage</button></nav><button class="meetbtn" data-t>Start a meeting</button><button class="chatbtn" data-t>Chat</button></div>
+        <div class="view" data-v="plan"><h3 class="title"></h3><p class="count"></p><ol class="track"></ol><div class="merge" hidden></div></div>
+        <div class="view" data-v="board"><div class="cards"></div><form class="field"><input maxlength="90" autocomplete="off"><button aria-label="Send">↑</button></form></div>
+        <div class="view" data-v="stage"><div class="frame"><div class="art"></div></div></div>
+        <div class="view" data-v="meet"><div class="seats"><div></div><div></div><div></div></div><p class="cap" aria-live="polite"></p><div class="answers"></div><aside><h4 data-t>Decided so far</h4><ul></ul></aside></div>
+        <div class="chat" inert><div class="lines"></div><form class="field"><input maxlength="90" autocomplete="off"><button aria-label="Send">↑</button></form></div>
+        <i class="spot" data-i="0"></i><i class="spot" data-i="1"></i><i class="spot" data-i="2"></i>
+      </div>
+      <button class="note" type="button"></button>
+      <div class="glass"></div>
+      <button class="island" type="button"></button>
     </div>
-    <div class="team" aria-hidden="true"><s></s><i class="orb coral" data-w="Mia"></i><i class="orb blue" data-w="Theo"></i><i class="orb sun" data-w="Ines"></i></div>
-    <div class="slip" aria-hidden="true"><b>Contact form</b><ol><li>Draw the form</li><li>Send it by email</li><li>Check the answers</li><li>Try it on a phone</li></ol></div>
-    <div class="card" role="group" aria-label="The plan">
-      <h3>A contact form for your site</h3>
-      <ul></ul>
-      <p>Tap a face to give the step to somebody else.</p>
-      <button type="button" class="do" data-go="work">Start</button>
-    </div>
-    <div class="hand" role="group" aria-label="Your phone">
-      <i class="orb sun" aria-hidden="true"></i>
-      <h3>Should the phone number be required?</h3>
-      <button type="button" data-tel="always">Yes, always</button>
-      <button type="button" data-tel="optional">No, optional</button>
-      <small>Ines asks</small>
-    </div>
-    <div class="fin" role="group" aria-label="The end">
-      <h3></h3><p></p>
-      <a class="do" href="/download/Colleo.dmg">Download for Mac</a>
-      <button type="button" class="again">Play it again</button>
-    </div>
-    <div class="ask"><div class="bar"><i class="orb me" aria-hidden="true"></i><span class="line" aria-live="polite"></span><button type="button" class="go">Go</button></div><div class="picks" role="group" aria-label="Choices"></div></div>
-    <svg class="point" viewBox="0 0 24 30" aria-hidden="true"><path d="M2 2v22l6-5.4 4 9 4.6-2-4-8.9h8z" fill="#14151b" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
-  </div>
-</section>
+    <div class="team" aria-hidden="true"><div class="who"><b class="orb coral"></b><s></s></div><div class="who"><b class="orb blue"></b><s></s></div><div class="who"><b class="orb green"></b><s></s></div></div></div>
+    <div class="phone"><div class="scr"></div></div>
+    <div class="pad"><div class="scr"></div></div>
+    <div class="foot"><button class="coach" type="button"><span></span></button><ol class="rail"></ol></div>
+  </section>
 
-<section class="early" id="morning" data-at="520">
-  <div class="two">
-    <div class="say rise">
-      <h2>Small things, just said</h2>
-      <p>At <time>8:40</time> you press a key and say “save this invoice and tell Anna it is paid”. Colleo sees your screen, then clicks and types in your apps, in the background or with your own pointer.</p>
-      <p>When it needs to know something, it asks once, in large type. Press 1, 2, 3 or 4, click, or say it.</p>
-    </div>
-    <div class="stage rise-one"><img src="img/choice.webp" alt="Colleo asks: Where should I save this? Work, Personal, Archive or Desktop" width="1281" height="650" loading=lazy></div>
-  </div>
-</section>
+  <section class="end"><div class="finale">
+    <h2></h2>
+    <p></p>
+    <button class="btn get" type="button" data-t>Download for Mac</button>
+    <p class="free" data-t>Free. No account needed.</p>
+    <div class="jobs more"></div>
+    <button class="cue" type="button" data-t>See everything it does</button>
+  </div><div class="inside"></div></section>
 
-<section class="plan" data-at="555">
-  <div class="two flip">
-    <div class="say rise">
-      <h2>Real work gets a plan</h2>
-      <p>At <time>9:15</time> you ask for something bigger. Colleo writes a short plan and suggests who does what. Change a step, swap a colleague, then press Start.</p>
-      <p>You set the team up yourself. Each colleague has a name, a role and a voice, and works through Claude Code, Codex or AGY on your own account.</p>
-    </div>
-    <img src="img/plan.webp" alt="A plan called Compare three laptops, with four steps given to Mia, Theo and Ines, and a Start button" width="881" height="709" class="rise-one" loading=lazy>
-  </div>
-</section>
-
-<section class="noon" data-at="720">
-  <div class="top rise">
-    <h2>Noon, and you can see it all</h2>
-    <p>The dashboard shows every project as a line, with each colleague standing at the step they are on. A sticky note in the corner of your screen keeps the short version while you do something else.</p>
-  </div>
-  <div class="shot"><img src="img/dashboard.webp" alt="The dashboard: two projects, one needs you. Mia is connecting a form, Ines needs a decision" width="1800" height="1143" loading=lazy><img src="img/note.webp" alt="A handwritten sticky note listing the steps of the contact form project, two of them crossed out" width="560" height="650" class="note" loading=lazy></div>
-</section>
-
-<section class="bus" data-at="785">
-  <div class="two">
-    <div class="say rise">
-      <h2>Decide from the bus</h2>
-      <p>At <time>13:05</time> Ines is stuck on a question and you are not at your desk. It fills your phone. One tap, and the work goes on.</p>
-      <p>The phone app also has the plan, the team chat, the board and your Mac’s screen. Hold one button to talk to the whole team. It is a web app, so there is no app store in between.</p>
-    </div>
-    <div class="phones"><img src="img/phone-ask.webp" alt="On the phone, Ines asks: Should the phone number be required? Yes, always, or No, optional" width="780" height="1688" loading=lazy><img src="img/phone-home.webp" alt="The phone app with the plan, chat, board, your Mac and the colleagues" width="780" height="1688" loading=lazy></div>
-  </div>
-</section>
-
-<section class="pencil" data-at="930">
-  <div class="two flip">
-    <div class="say rise">
-      <h2>Draw what you mean</h2>
-      <p>At <time>15:30</time> the iPad is your control desk. Draw on a picture a colleague posted, or sketch a new one, and send it to the team.</p>
-      <p>On the Mac, hold a key, say “Mia, use the darker blue”, and let go. Mia answers in one sentence.</p>
-      <img src="img/walkie.webp" alt="Mia answers: Sure. The form uses the blue from your logo now." width="1281" height="116" class="walkie" loading=lazy>
-    </div>
-    <img src="img/ipad.webp" alt="A form drawn by hand on the iPad, ready to send to the team" width="1700" height="1181" class="round rise-one" loading=lazy>
-  </div>
-</section>
-
-<section class="dusk" data-at="1040">
-  <div class="top rise">
-    <h2>Five minutes together</h2>
-    <p>At <time>17:20</time> you open a meeting and simply talk. One colleague answers at a time, in their own voice. What you decide is written down, and what is still open stays on the list.</p>
-  </div>
-  <img src="img/meeting.webp" alt="A meeting with Mia, Theo and Ines. Theo is speaking. On the right: decided so far, and still open" width="1600" height="980" class="shot rise-one" loading=lazy>
-</section>
-
-<section class="night" data-at="1260">
-  <div class="two">
-    <div class="say rise">
-      <h2>You have the last word</h2>
-      <p>By <time>21:00</time> the steps are done. Everyone worked in a separate copy of the project, so your own folder has not changed. Look at the result, then merge it, or do not.</p>
-      <p>Pressing Esc twice stops everything, at any hour.</p>
-      <a class="btn" href="#pricing">See what it costs</a>
-    </div>
-    <div class="phones"><img src="img/phone-plan.webp" alt="The plan on the phone at night, with finished steps and one in progress" width="780" height="1688" loading=lazy><img src="img/phone-chat.webp" alt="The team chat on the phone at night" width="780" height="1688" loading=lazy></div>
-  </div>
-</section>
-
-<section class="prices" id="pricing" aria-label="Pricing">
-  <div class="own rise">
-    <h2>The app</h2>
-    <p>Everything on this page, on your computer. Use your ChatGPT plan, an API key from a service you choose, or a model that runs on your own computer.</p>
-    <p>The phone and iPad app is included if you host it on your own Cloudflare account. Colleo sets that up for you.</p>
-    <p class="sum">$0</p>
-  </div>
-  <div class="server rise">
-    <h2>Our server</h2>
-    <p>Your phone and iPad connected without a Cloudflare account. Sign in, scan a code, done. End-to-end encrypted.</p>
-    <p>200 hours of live screen a month and 5&nbsp;GB for files.</p>
-    <p class="sum">$4<small>a month</small></p>
-  </div>
-  <div class="ai rise">
-    <h2>AI included</h2>
-    <p>No API key needed. GLM 5.3 Flash is built into Colleo, with up to $15 of AI use for $10.</p>
-    <p>AI use is counted at the model’s official price. How much you get depends on what the hosts charge us that week: $7.50 at the official price, up to about $15 when hosts charge half. It is released in weekly parts, and what is left at the end of a month does not carry over.</p>
-    <p class="sum">$10<small>a month</small></p>
-  </div>
-</section>
-<section class="both"><p>Our server and AI together cost $14 a month. Neither plan can be bought yet. Tax may be added at checkout, and you can cancel at any time.</p></section>
-
-<section class="safe" id="security">
-  <h2>What we can and cannot see</h2>
-  <div class="lists rise">
-    <div>
-      <h3>Sealed before it leaves you</h3>
-      <p>On our server, your devices hold the keys and we do not. We cannot read:</p>
-      <ul><li>Plans, chat, the board and your files</li><li>The live picture of your screen</li><li>What you say, type or draw from your phone or iPad</li><li>The text of notifications</li></ul>
-    </div>
-    <div class="seen">
-      <h3>Not sealed, and we say so</h3>
-      <p>We do know, or have to handle:</p>
-      <ul><li>Your Google name and email address, and whether you have paid</li><li>When your devices connect, and how much they send</li><li>With AI included: each request passes through our server to a model host, unsealed. We do not store it</li></ul>
-    </div>
-  </div>
-  <div class="more say">
-    <p>Signing in needs Google and a code from an authenticator app, every time a new device joins. The phone app is a web page, so you trust us to send you the right page. Your Mac compares that page with the published source code and stops sending if it finds a different one.</p>
-    <p>Would you rather trust nobody? Host it yourself, for free. <a href="what-leaves-your-computer/">Everything that leaves your computer, listed</a>.</p>
-  </div>
-</section>
-
-<section class="get" id="download">
-  <div class="now">
-    <h2>Take it home</h2>
-    <div><a class="btn" href="/download/Colleo.dmg">Download for Mac</a><p class="state" id="build">Free. macOS 14 or later, Apple silicon.</p></div>
-  </div>
-  <ol class="first rise">
-    <li><b>Open the file</b><span>Drag Colleo into Applications.</span></li>
-    <li><b>Say yes once</b><span>Apple has not checked this first version, so macOS stops it. Open System Settings, Privacy &amp; Security, and choose Open Anyway.</span></li>
-    <li><b>Meet your team</b><span>Colleo helps you sign in to your AI plan and set up your first colleague.</span></li>
-  </ol>
-  <dl class="rise">
-    <div><dt>Mac</dt><dd>macOS 14 or later, Apple silicon. This is the full app.</dd></div>
-    <div><dt>Windows and Linux</dt><dd>Previews with fewer features. You find them with each <a href="https://github.com/chengmatt416/colleo/releases">release on GitHub</a> when they are ready.</dd></div>
-    <div><dt>iPhone and iPad</dt><dd>A web app you add to the Home Screen. It connects to your Mac.</dd></div>
-  </dl>
-</section>
-
-<section class="faq">
-  <h2>Before you ask</h2>
-  <div>
-    <details name="q" open><summary>Does it do things without asking?</summary><p>You choose. In Permission mode it asks before it sends, deletes, buys or enters a password. In Auto mode, which new installs start with, it does not ask. A merge into your project always waits for you.</p></details>
-    <details name="q"><summary>Do I need Claude, ChatGPT or Google plans?</summary><p>For the team, at least one: colleagues work through Claude Code, Codex or AGY, signed in to your own account. For small tasks you need a ChatGPT plan, AGY, an API key or a local model.</p></details>
-    <details name="q"><summary>What happens when the included AI is used up?</summary><p>Colleo tells you before it runs out. After that you can continue with your ChatGPT plan or your own key until the next month starts. You never get an extra bill.</p></details>
-    <details name="q"><summary>What if I stop paying for the server?</summary><p>Everything works for 7 more days, then you can still read it for 30 days. The app on your Mac keeps working, and your projects were always on your Mac.</p></details>
-    <details name="q"><summary>Does my screen go to an AI company?</summary><p>The picture Colleo works from goes to the model you picked. With a model on your own computer it stays there. Private mode limits the picture to one app.</p></details>
-    <details name="q"><summary>Is it really open source?</summary><p>Yes, under the MIT license, including the server. <a href="https://github.com/chengmatt416/colleo">Read the code on GitHub</a>.</p></details>
-  </div>
-</section>
+  <section class="setup"></section>
 </main>
-
-<footer>
-  <div class="big" role="img" aria-label="Colleo"><span>C</span><img src="img/marble.svg" alt=""><span>lle</span><img src="img/marble.svg" alt=""></div>
-  <div class="links"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="what-leaves-your-computer/">What leaves your computer</a><a href="#pricing">Pricing</a><a href="#download">Download</a><a href="https://github.com/chengmatt416/colleo">Source code</a><a href="/account">Your account</a></div>
-  <p>Open source under the MIT license. Colleo is not affiliated with OpenAI, Anthropic, Google, Z.ai, Cloudflare or any other company named here. The pictures show the app with sample projects.</p>
-</footer>
+<noscript><style>body { overflow: auto; } .home, .marble, .play, .end, .setup, header button, header select { display: none; } .plain { position: relative; z-index: 9; max-width: 640px; margin: 24px auto; padding: 0 24px; } .plain a { margin-right: 14px; }</style><p class="plain">Colleo does small jobs in your Mac apps and gives real projects to a team of AI colleagues. It is free and open source.
+<a href="/download/Colleo.dmg">Download for Mac</a> <a href="https://github.com/chengmatt416/colleo">Source code</a> <a href="/account">Account</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/what-leaves-your-computer/">What leaves your computer</a></p></noscript>
+<div class="marble" aria-hidden="true"><img src="/body.svg" alt=""><i></i><i></i></div>
 </body>
 </html>

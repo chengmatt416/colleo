@@ -1,0 +1,387 @@
+Download
+Be the boss for a minute
+Pick a job. Your team does it right here, and you make the calls.
+Free for Mac. Works with the ChatGPT, Claude or Google plan you already have.
+Download for Mac
+Free. No account needed.
+Sound on
+Sound off
+Plan
+Board
+Stage
+Start a meeting
+Chat
+Decided so far
+Hand over
+Work
+Meet
+Phone
+Call
+Finish
+Got it. We’ll follow that.
+{n} of {m} steps
+Needs you
+{who} waits for your answer
+Answer
+Every step is done
+Good idea. I’ll use that.
+Noted. The others have it too.
+Understood.
+Give a step to somebody else, or press Start
+Remove this step
+Start
+Open the Stage and watch them work
+How it looks now
+They left you something on the Board
+Leave a note for the team, or throw a card around
+The island says somebody needs you
+Two things are easier to talk about. Start a meeting
+Answer whenever you like. They stop talking when you do
+Check the notes. Then everyone goes back to work.
+End the meeting
+Confirm, back to work
+Your Mac, live
+Hold to talk to the team
+Message, @ for someone
+{who} asks
+You are on the bus. They kept working.
+Your phone buzzes. Open it
+Decide with your thumb
+Thank you! Back to work.
+All right.
+Hold the button and talk
+Look around, then take the iPad
+Next: the iPad
+Red pen
+Blue pen
+Black pen
+Send to the team
+Undo
+Circle what should be different, then send it
+I see what you mean. Better?
+Tap the one you want
+A drawing
+Quick call
+Start a quick call. The line stays open
+Mute
+Hang up
+I’m here. Just talk, I’ll sort it out.
+Changes it now
+Does it next
+Answers you
+That’s all, bye!
+Hangs up
+Say something. You can interrupt them at any time
+Now the other thing
+Merge into my folder
+Your folder is unchanged until you merge.
+Ready!
+Have a look
+All checked
+The last word is yours
+Write a note, paste a link, or @ someone
+{n} decisions, all yours.
+Easy, we host it
+Sign in with Google, type one code, done.
+a month
+Your phone and iPad reach your Mac from anywhere
+Locked on your own devices. We can’t read it
+200 hours of live screen and 5 GB of files a month
+Stop any time
+Set it up
+On your own Cloudflare
+One click puts it in your own account.
+to us
+The same phone and iPad app
+Only people you allow get in
+Cloudflare’s own limits and prices apply
+Show me how
+Just the Mac for now
+Add your phone later, whenever you like.
+Everything you just saw on the Mac
+I’m ready
+Open Anyway
+Apple doesn’t know Colleo yet, so your Mac asks once. Try it here first:
+Privacy & Security
+“Colleo” was blocked to protect your Mac.
+That’s all
+Send it to your Mac
+Colleo is on its way
+Share the link
+Should your phone reach your Mac too?
+The app itself stays free.
+Put Anna’s bakery online
+Anna’s Bakery, online
+You decided. They built it.
+A website, made the way you like it. In the app they work in a copy, and nothing is merged until you say so.
+Design the page
+Find the photos
+Add prices and orders
+Check it on a phone
+Write the opening post
+I assumed: prices in dollars. Nothing goes online before you say so.
+Add a page about Anna
+Fresh photos
+How about this?
+Prices are in
+How should it feel?
+Warm
+Bold
+Quiet
+Night
+On it
+Should people order online?
+Yes, let them
+No, just visit
+Done
+When bakeries sell out
+Most sourdough is gone by ten.
+Theo’s notes
+Friendly and short, please
+Most people will open this on a phone. I would put the opening hours first.
+Hours first
+Bread first
+Opening hours come first
+Bread comes first
+And one thing on the page could change every day, so people come back.
+Today’s special
+Keep it simple
+A special for every day
+No daily special
+A customer asks about delivery. Offer it?
+Yes, nearby
+Pickup only
+Make the button bigger
+Bigger it is. Look now.
+Which picture wins?
+Move the picture to the left
+Moved. It was quick.
+After that, add a French version
+I will do that next.
+Are the prices right?
+Yes. Seven, three and five dollars, as on Anna’s list.
+Warm bread from six
+Still hot. Come quick.
+Baked while you slept
+Anna’s Bakery
+Bread
+Visit us
+Order
+Open today, 6 to 2
+Free delivery nearby
+Today: fig bread
+Sourdough
+Butter roll
+Apple cake
+Clear my inbox
+An empty inbox
+You decided. The inbox is empty.
+In the app it works in your own Mail, in the background, while you do something else.
+Read everything
+Sort the newsletters
+Answer Ben
+File the rest
+Check nothing is missed
+I assumed: nothing is sent or deleted before you say so.
+Write down every open promise
+Eight mails
+Newsletters
+Reply is started
+Five newsletters you never open. What now?
+Unsubscribe
+Archive them
+One digest a week
+Ben asks about lunch. Which day?
+Friday
+Saturday
+Say no kindly
+What needs you
+Only Ben and the bank. The rest can wait.
+Never be stiff with my friends
+The bank statement has one payment I can’t explain. Forty-nine dollars. Shall I flag it?
+Flag it
+It’s fine
+Flag the $49 payment
+The $49 payment is fine
+And your mum sent photos from Sunday. I could put them in the family album.
+Save them
+Leave them
+Save Mum’s photos
+Leave Mum’s photos
+The reply to Ben is ready. Send it?
+Send
+Keep as a draft
+Add that I’ll bring dessert
+Added. Ben will like that.
+Which one sounds like you?
+Make the reply shorter
+Shorter. It is better now.
+After that, do this every Friday
+I will set that up next.
+Did I miss anything?
+Only the bank statement. Everything else can wait.
+Ben
+Lunch this week?
+Sent
+Reply ready
+Shop news, travel tips and three more
+Unsubscribed
+Archived
+Weekly digest
+Bank
+Your statement
+Flagged
+Checked
+Mum
+Photos from Sunday
+In the album
+Kept
+So good to hear from you!
+Hello Ben, thank you for your message.
+Lunch! Yes!
+Friday works. See you at noon.
+Saturday works. See you at noon.
+This week is full. Shall we try the next one?
+Which day do you like?
+I’ll bring dessert.
+Nothing left
+Again every Friday
+To Ben
+Find me a good laptop
+The right laptop
+You decided. They read everything.
+In the app they read real pages, put the facts in one table and tell you what they could not check.
+Read the reviews
+Check today’s prices
+Build the table
+Find the catch
+Write one page
+I assumed: new, for travel, prices in dollars. Nothing is bought.
+Ask two shops for a better price
+Read 40 reviews
+Prices from today
+Four are left
+What matters most?
+Price
+Battery
+Weight
+Sorted for you
+Is $1,200 the limit?
+Yes, not a cent more
+I can stretch
+The catch
+Two of the four have one port only.
+It has to fit my small bag
+One shop has the Cedar used, almost three hundred dollars cheaper. Shall I count used ones?
+Used is fine
+New only
+Used ones count too
+Only new ones
+I would add how easy each one is to repair. You keep your laptops for years.
+Add repairs
+Skip it
+Show how easy repairs are
+Repairs don’t matter
+Share the table with Sam?
+Share it
+Just for me
+Show the prices in euros
+Euros now, at today’s rate.
+Numbers or bars?
+Mark the lightest one
+Marked. It is the Delta.
+After that, make a page I can print
+Which one would you take?
+The Cedar. It lasts longest, and it is under your limit.
+Repairs
+Lightest
+Used
+Shared with Sam
+Print page ready
+See everything it does
+What it does all day
+In your apps
+It clicks and types in the apps you have, in a window behind yours. Your own pointer stays free.
+Invoice
+Your work
+One press opens a line that stays open. Talk, interrupt, change your mind. Colleo sorts it out until you hang up.
+Make the title blue
+After that, print it
+What time is it in Paris?
+Your team
+Up to eight colleagues, each with a name, a role and a voice. Everyone works in a separate copy until you merge.
+Merged
+Questions
+It asks once, in large type. Press a number, click, or say it. Return allows, Esc denies.
+From your phone
+Watch your Mac live, answer, talk to the team, or take the mouse. It is a web app, so there is no app store.
+On every screen
+Give each screen a job. On one that is only yours, Colleo never clicks, types or looks.
+Only mine
+Dashboard
+Agents at work
+Tap a screen to change its job
+Memory
+It remembers what you tell it about yourself, in small parts. See every part, correct it or delete it.
+Style
+Tools
+Short and friendly mails
+Invoices go to Anna
+Drafts stay in Notes
+Forget this
+Drawing and games
+One stroke can follow a whole curve, with its own speed and pressure. In simple games it reacts without asking a model.
+An API key
+A model on this Mac
+ChatGPT plan
+Your key
+Your own model
+Add a ChatGPT, Claude or Google plan to give projects to a team.
+takes over when the one above is used up
+goes first
+Start with the demo. It needs no plan and no key.
+Small jobs
+Projects
+Colleo starts the official Claude Code with your own sign-in. Anthropic has not said yet whether an app may do that.
+Colleo asks before it switches to a paid key.
+Nothing leaves your Mac.
+What do you already pay for?
+Colleo uses that. You choose the order.
+Esc twice stops everything
+Try it. Press the key twice.
+All stopped. Press once more to go on.
+A merge always waits for you
+Colleagues work in copies. Your folder changes only when you press Merge.
+You choose how much it asks
+Permission mode asks before it sends, deletes, pays or signs in. Auto mode, the default, does not.
+We don’t watch
+No telemetry and no account. Your screen goes only to the AI you picked.
+Version
+Free and open source (MIT)
+macOS 14 or later, Apple silicon
+iPhone and iPad
+Web app on the Home Screen, with notifications and Apple Pencil
+Second screen
+iPad over Sidecar, no server needed
+Windows and Linux
+Preview with fewer features, on GitHub
+AI plans
+ChatGPT, Claude, Google AI
+AI keys
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek and more
+On your own Mac
+Ollama, LM Studio, vLLM
+Voice to text
+Built into macOS, or a downloaded model. Up to 99 languages
+Team
+Up to 8 colleagues, as many projects as you like
+Works with other agents
+MCP server for Claude Code, Codex and Cursor
+Privacy
+Terms
+What leaves your computer
+Source code
+All downloads
+The small print, in large print
+Account
+Colleo is not affiliated with OpenAI, Anthropic, Google, Apple or Cloudflare.

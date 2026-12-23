@@ -1,0 +1,1755 @@
+#1
+De Antigravity CLI (agy) is niet geïnstalleerd. Installeer deze via antigravity.google/docs/install en log hier in.
+Inloggen geannuleerd.
+Gebruik AGY als hoofdmodel
+ZEER RISICOVOL
+Gebruik mijn Antigravity-abonnement
+Auto Router
+Aangepast ({0})
+Opnieuw controleren
+Antigravity Gemini-quotum
+Vernieuwen
+Wekelijks venster
+{0}: {1} procent over
+Voltooi het inloggen op de pagina die Antigravity in je browser heeft geopend.
+Annuleer
+Geen pagina geopend? Open de inlogpagina
+Probeer opnieuw
+Log in met Antigravity
+Voert agy login voor je uit en schakelt Colleo over naar je Antigravity-abonnement. Antigravity bewaart zijn eigen inloggegevens; Colleo ziet ze nooit.
+Het brein antwoordde niet. Probeer het zo nog eens.
+Lokaal
+#21
+onbereikbaar ({0})
+{0} om {1}
+Rapport gekopieerd
+Kopiëren mislukt
+Gestopt: de modus is gewijzigd.
+Hoi, ik ben Colleo. Houd de spreektoetsen ingedrukt en zeg wat ik moet doen.
+Zoek naar updates…
+Geen microfoongeluid
+Brein starten
+Geen brein om mee te praten: Live staat uit
+Demo
+{0} · {1} fps
+Zoek de duidelijkste knop op het scherm en zeg wat deze doet. Proefrit: wijzig niets.
+omlaag scrollen
+De eerste blik is gestopt voordat deze klaar was.
+De proefrit is gestopt voordat deze klaar was.
+Gestopt
+Gestopt voordat het klaar was.
+Microfoon gestopt: Live staat uit
+Microfoon gestopt: geen geluid
+#41
+Microfoon niet beschikbaar
+Starten
+Volgende: {0}
+Begrepen: {0}
+Overname werkt in Achtergrond-modus
+Bestuur-modus gebruikt je muis al.
+Schakel eerst naar Achtergrond-modus: deze modus voert niets uit.
+Sta eerst Invoerbewaking toe
+Gekopieerd
+Niet verbonden met het brein.
+Invoegen
+Niets om in te voegen
+Invoegen is niet uitgevoerd
+Proefrit: gepland, niets getypt
+Ingevoegd
+De taak is gestopt voordat deze kon worden voltooid.
+Mislukt: {0}
+Getypt: "{0}"
+Geklikt
+Dubbelgeklikt
+#61
+Ingedrukt: {0}
+Gescrolld
+Gesleept
+Lijn getekend
+Zelfstandig gewerkt tot {0} s
+Verplaatst
+{0} ms gewacht
+Zei "{0}"
+Gereed
+Nader bekeken
+Ingedrukt
+Gefocust
+{0} geopend
+Gewezen
+Gewezen naar "{0}"
+Tekeningen gewist
+De Codex CLI is niet geïnstalleerd. Installeer deze (github.com/openai/codex) en log hier in.
+Gebruik mijn ChatGPT-abonnement
+Voltooi het inloggen op de pagina die Codex in je browser heeft geopend.
+Log in met ChatGPT
+#81
+Voert codex login voor je uit en schakelt Colleo over naar je ChatGPT-abonnement. Codex opent zijn inlogpagina en bewaart zijn eigen inloggegevens; Colleo ziet ze nooit.
+Verplaats {0} omhoog
+Verplaats {0} omlaag
+Verwijder {0}
+Log in bij AGY of Claude Code, of bewaar een API-sleutel, zodat een ander het kan overnemen.
+De eerste werkt. De volgende neemt het over als een abonnement op is.
+Voeg nog een abonnement of sleutel toe om het over te nemen als deze op is.
+Voeg toe
+Vóór gebruik van een betaalde sleutel
+Vraag het mij
+Gewoon gebruiken
+RISICOVOL
+Risicovolle verbinding
+Stabiele verbinding
+Aan
+Schakel eerst 'Sta Bestuur-modus toe' in bij Instellingen
+Proefrit
+Achtergrond
+Bestuur
+Gids
+#101
+Laat zien wat het zou doen. Er wordt nergens geklikt.
+Werkt in je apps terwijl jij doorwerkt. Je aanwijzer blijft staan.
+Gebruikt je echte muis en toetsenbord. Beweeg om over te nemen.
+Legt uit, wijst aan en tekent. Jij klikt; het voert nooit iets uit.
+{0} bedient deze Mac
+Stop
+Vandaag
+Gisteren
+Eerder
+Zoek taken
+Nog geen taken
+Geen taken gevonden
+Speel opnieuw af in Proefrit
+Kopieer logboek
+{0} {1} · {2} · {3} acties · {4}
+Zien
+Sturen
+Denken
+Doen
+App
+#121
+Controleren
+Op jou gewacht
+{0} {1} ms
+Actie {0}, {1}, {2} seconden: denk {3} milliseconden, doe {4}
+Ollama, op deze Mac
+Gegevens blijven op deze Mac
+Gegevens gaan naar {0}
+Demo draait op deze Mac en voert niets uit. Het toont een plan en waar het zou klikken. Kies een echt model om werk gedaan te krijgen.
+Een proefrit zonder model, sleutel of bevoegdheid: Colleo zet de woorden om in een scroll en toont dat. Niets beweegt, niets wordt vastgelegd en niets verlaat deze Mac.
+Colleo starten op deze Mac
+Gereed{0}: “{1}” werd een scroll, zonder model. Proefrit, er bewoog niets.
+Zie het eerst werken: probeer “{0}”
+Probeer “{0}” opnieuw
+Zie het eerst werken: probeer {0}
+Geen sleutel · proefrit
+Demomodel
+Alleen kijken? Gebruik het Demomodel
+Een vastgelegd model zonder sleutel en zonder netwerk, voor een eerste blik
+Ingelogd op deze Mac
+Vraagt Codex opnieuw of je bent ingelogd
+#141
+Zoeken naar ingelogde agents op deze Mac
+Er is nog geen ChatGPT-abonnement ingelogd op deze Mac.
+Codex staat op deze Mac, maar is niet ingelogd met ChatGPT. Log in om je ChatGPT-abonnement te gebruiken, zonder API-sleutel.
+Heb je een ChatGPT-abonnement? Colleo kan het gebruiken via Codex, de eigen tool van OpenAI, zonder API-sleutel.
+Colleo vraagt elke tool alleen of je bent ingelogd. Het opent nooit hun inlogbestanden.
+Wekelijks {0}% over
+Inclusief AGY Live-stem
+Geselecteerd
+{0}: geselecteerd
+Handmatig configureren
+Een API-sleutel, bewaard in de Sleutelhanger, of een model op deze Mac
+Open
+ChatGPT-abonnement: {0}
+Dienst
+Kies een dienst
+Het bedrijf of de router waarvan je de API-sleutel gebruikt
+Sleutel ophalen
+Opent {0} in je browser
+Sleutel bewaard, niet gecontroleerd
+Sleutel bewaard in Sleutelhanger
+#161
+Vervang
+Vervang sleutel
+Plak een nieuwe {0}-sleutel
+Plak je {0}-sleutel
+{0} API-sleutel
+Gecontroleerd bij {0} en daarna bewaard in de inlogsleutelhanger, nooit in een bestand. Return doet dit.
+Controleren
+Controleer en bewaar
+Controleer en bewaar sleutel
+Vraagt {0} of de sleutel werkt (een gratis verzoek, zonder schermafbeelding) en bewaart deze in de inlogsleutelhanger
+Bewaar zonder te controleren
+Bewaart de sleutel in de inlogsleutelhanger zonder {0} te vragen
+Kon niet bewaren in Sleutelhanger. Probeer het opnieuw.
+Bewaard als {0} in je inlogsleutelhanger.
+Model
+Modelnaam
+De model-ID voor {0}
+Alleen {0}
+Hele scherm
+Alleen deze Mac
+#181
+Horen
+Resultaten voor Jev: Jev Lindqvist
+Nog geen zoekopdracht
+Oefening: Adresboek
+Zoek personen
+Zoek
+“Zoek in het adresboek naar Jev”
+Inactieve bol · tik of typ
+knoptekst
+Niet geselecteerd
+Kies {0} voor {1}
+Uit
+Ik begrijp het
+Ga door
+Gaat akkoord met wat er wordt verstuurd en naar wie, en gaat verder. Hiervoor wordt niets verstuurd.
+Voltooit de configuratie. Je kunt dit alles wijzigen in Instellingen.
+Gaat naar Stem
+Gaat naar {0}
+Gaat naar de volgende stap
+Alle vier de stappen voltooid. Oefening, optioneel.
+#201
+Stap {0} van {1}: {2}
+Vorige
+Gaat naar de vorige stap. Esc gaat ook terug.
+Sla over
+Behoudt de standaardwaarden en gaat naar {0}
+Behoudt de standaardwaarden en voltooit de configuratie
+{0} van 3 toegestaan
+Ga eerst akkoord met wat er wordt verstuurd
+Kies je agent
+Die plant elke stap. Gebruik een account dat al op deze Mac staat, of stel er een in.
+Wat er wordt verstuurd, en naar wie
+Niets verlaat je Mac totdat jij akkoord gaat.
+Alles toegestaan
+Colleo kan zien, horen en handelen. Hier is niets meer te doen.
+Laat Colleo zien, horen en handelen
+Toegestane onderdelen klappen in. Elke knop opent de juiste pagina in Systeeminstellingen.
+Praat ertegen
+Kies een spraakmodel om je stem op deze Mac te houden. Antwoorden verschijnen op het scherm.
+Maak kennis met je team
+Collega's doen het echte projectwerk. Stel ze een voor een in; één is genoeg om te beginnen.
+#221
+Veilig uitproberen
+Optioneel. Een oefen-app, gewoon hier; er wordt niets op je Mac aangeraakt.
+Deel
+Privémodus: één app
+Standaardwaarden Vertrouwelijke kluis
+Ondertekende apps kun je later in één keer vertrouwen. Niet-ondertekende of ad-hoc binaire bestanden, terminals, shells, scripthosts en wachtwoordbeheerders blijven standaard uitgesloten.
+App om te delen
+Kies een app
+App om te delen in privémodus
+Alleen vensters van deze app worden verstuurd. De rest wordt zwart gemaakt.
+Klikt op knoppen en typt voor je. Stopt zodra je de muis aanraakt.
+Schermopname
+Ziet je scherm, zodat het weet waar het moet klikken.
+Microfoon
+Hoort je zolang je de spreektoetsen ingedrukt houdt.
+Toegestaan
+{0}: toegestaan
+Sta toe
+Open Instellingen
+Volgende
+#241
+Nog niet
+{0}: nog niet toegestaan
+Sta {0} toe
+Open Systeeminstellingen voor {0}
+Je Mac beperkt de toegang tot de microfoon.
+Laat zien
+Opnieuw uitvoeren
+Colleo doorzoekt een oefenmap in de afbeelding hierboven. Er wordt niets op je Mac aangeraakt.
+Oefening: {0}
+Of probeer een proefrit op je eigen scherm
+Of probeer “{0}” op je scherm
+Probeer een proefrit op je eigen scherm
+Probeer {0} op je scherm
+Proefrit: Colleo kijkt en plant op je echte scherm en klikt nergens op. Gebruikt het gekozen model.
+Modus
+Achtergrond: doet het voor je
+Gids: wijst aan, jij klikt
+Druk twee keer op Esc om alles te stoppen, op elk moment.
+Druk twee keer op Escape om alles te stoppen, op elk moment.
+Vraagt eerst om bevestiging vóór verzenden, verwijderen, aankopen, betalingen en wachtwoorden.
+#261
+Bij vage doelen vraagt Colleo door of geeft keuzes in de Colleo-balk.
+Open Colleo bij inloggen
+Start Colleo wanneer je inlogt
+Onthoud mijn recente taken
+Bewaard op deze Mac. Bij elk verzoek gaat een korte samenvatting mee.
+Geheugen van je recente taken en opgegeven voorkeuren
+Open Colleo altijd via het menubalksymbool, of open de app opnieuw vanuit Finder.
+opent Colleo vanuit elke app, zelfs als het menubalksymbool verborgen is.
+Druk op {0} om Colleo vanuit elke app te openen, zelfs als het menubalksymbool verborgen is.
+Plannen op je scherm
+Direct uitgevoerd. Proefrit, niets verplaatst.
+{0} stappen gepland. Er is nergens op geklikt.
+Eén resultaat gevonden: Jev Lindqvist.
+Eén app
+Kijk hoe het een oefen-app doorzoekt.
+Je zei: zoek Jev in de map.
+Klikt op het zoekveld
+Typt Jev
+Drukt op Zoek
+Klaar. Je aanwijzer is niet bewogen.
+#281
+Houd ingedrukt
+om te praten, in elke app.
+Of druk op
+om vanuit elke app te typen — geen microfoon nodig.
+Of druk op {0} om vanuit elke app te typen, geen microfoon nodig.
+AGY Live Voice-modus gereed
+Gebruikt je Antigravity-abonnement (antigravity-live:auto) met onderbreken en zonder API-sleutels.
+Geen sleutel
+Antwoorden ook uitspreken
+Standaard uit. Antwoorden staan altijd op het scherm; hiermee worden ze ook voorgelezen.
+Zet gesproken antwoorden aan of uit. Antwoorden blijven hoe dan ook op het scherm staan.
+Antwoordstem
+Op deze Mac
+Speel een testantwoord af
+Spreekt één voorbeeldzin uit met de gekozen stem. Geen microfoon nodig.
+Uitgesproken op deze Mac. Niets verlaat je Mac.
+De tekst van elk antwoord gaat naar OpenAI.
+Vereist een OpenAI-sleutel. Tot die tijd spreekt het op deze Mac.
+Spraak naar tekst
+Spraak op het apparaat maakt geen deel uit van dit brein. Colleo.dmg bevat het wel. Je kunt nog steeds de cloud gebruiken.
+#301
+Je stem blijft op deze Mac, dus Live-modus blijft uit. De tekst van wat je zegt gaat nog steeds naar je model.
+Aanbevolen · {0}
+Downloaden {0}%
+Download
+Download {0}
+Downloadt {0} eenmalig van Hugging Face, controleert elk bestand en houdt je stem op deze Mac
+Annuleer download
+Stopt de download van {0}. Niets dat half is gedownload wordt bewaard.
+In gebruik
+{0}: in gebruik
+Gebruik
+Gebruik {0}
+Al op deze Mac. Zet je spraak hier om in tekst.
+Cloud
+Geen download. Je stem gaat met je verzoek mee naar de bedrijven waarmee je akkoord ging.
+Spraak naar tekst in de cloud: in gebruik
+Gebruik spraak naar tekst in de cloud
+Stuurt je stem mee met je verzoek in plaats van deze op je Mac te houden
+Downloadvoortgang
+{0} procent
+#321
+Colleo · {0}
+Klik om statusvenster te tonen of verbergen
+Luisteren…
+Jouw beurt. Geef terug als je klaar bent
+Gepauzeerd: je bewoog de muis
+Gepauzeerd
+Je muis wordt gebruikt ·
+Luisteren, praat wanneer je wilt
+Nadenken…
+Bezig…
+Wacht op jou
+Er is iets misgegaan
+Verbinden…
+Gereed
+Nee
+Keur goed
+Sluit
+Plan · {0} van {1}
+Geef terug
+Hervat
+#341
+Beweeg de muis om te pauzeren · Esc twee keer stopt
+Klik om de Colleo-balk te openen
+Stop taak
+Antwoord…
+Colleo start op. Deze pagina wordt zo gevuld.
+Deze Colleo brengt een nieuwere telefoon-app. Je telefoons blijven verbonden.
+Het draait in je eigen Cloudflare-account, waar een gratis abonnement meestal genoeg is. Alleen jij en leden van dat account kunnen inloggen, en elk apparaat heeft ook een code van deze Mac nodig. Plannen, chats en bordafbeeldingen worden daarheen gekopieerd.
+Bekijk de voortgang van je team, beantwoord vragen, chat, teken en praat vanaf je telefoon of iPad.
+Server van Colleo
+Gebruik server van Colleo
+Je eigen server
+Gratis bij de meeste Cloudflare-accounts. Duurt ongeveer vijf minuten om in te stellen.
+Zelf instellen
+Niet nu
+Maak een sleutel aan bij Cloudflare
+De pagina is al voor je ingevuld. Kies Continue to summary en dan Create Token. Als “Access: Service Tokens” niet in de lijst staat, voeg het dan toe via Edit.
+Open Cloudflare
+Plak hem hier
+Colleo gebruikt hem eenmalig voor de installatie en bewaart hem niet. Je kunt hem daarna bij Cloudflare verwijderen.
+Plak de sleutel
+#361
+Werk bij
+Stel in
+Log in in je browser. Dit nummer wordt getoond:
+Nummer {0}
+Als er een ander nummer staat, ga daar dan niet verder.
+Open de pagina opnieuw
+Instellen
+Dit duurt ongeveer een minuut.
+Er is nog één ding nodig.
+Deze Mac is momenteel niet verbonden met je telefoonserver. Hij probeert het vanzelf opnieuw.
+Verbind een telefoon of iPad
+Verbind er nog een
+Werk de telefoon-app bij…
+Browser
+Open nu
+Laatst gezien {0}
+Verwijder
+Telefoons mogen het scherm van deze Mac zien
+Alleen terwijl je ernaar kijkt. De eigen vensters van je collega's zijn altijd te bekijken.
+Telefoons mogen deze Mac bedienen
+#381
+Je eigen muis en toetsenbord, vanaf een gekoppelde telefoon of iPad, nadat je daar op Bedien tikt. Iedereen met dat ontgrendelde apparaat kan dan doen wat jij hier kunt.
+Je gebruikt de server van Colleo als {0}. Wat je telefoons zien wordt eerst op deze Mac verzegeld.
+Open mijn accountpagina
+Je logt in op {0} als {1}. Iedereen in je Cloudflare-account kan ook inloggen met hun Cloudflare-login en heeft een code van deze Mac nodig om een apparaat te verbinden.
+Schakel uit…
+Telefoon- en iPad-app uitschakelen?
+Schakel uit
+Alle telefoons worden losgekoppeld en wat ze zagen wordt van de server verwijderd. Je abonnement loopt door totdat je het opzegt op je accountpagina.
+Alle telefoons worden losgekoppeld en wat ze zagen wordt van de server verwijderd. De lege server “{0}” blijft in je Cloudflare-account totdat je hem daar verwijdert.
+Code met het adres {0}
+Log in als {0}. Voeg op een iPhone of iPad de pagina toe aan het beginscherm en open hem daar.
+Log in met {0}, of met Cloudflare als je lid bent van het account. Voeg op een iPhone of iPad de pagina toe aan het beginscherm en open hem daar.
+Deze werkt één keer, gedurende tien minuten.
+Beveiligen met je login
+In welk account moet het draaien?
+Alleen gids
+Jouw muis
+Proefrit
+Hoe het werkt
+Invoermodus
+#401
+Snelheid
+Voorzichtig
+Normaal
+Snel
+Veiligheid
+Wacht op mijn antwoord
+Slimme veiligheidscontrole
+Uit: eenvoudige woordregels bepalen waarvoor je akkoord nodig is.
+Werkplannen
+Start plannen vanzelf
+Risicovolle stappen vragen het hoe dan ook.
+Tijd om te bekijken
+{0} seconden
+Op het scherm van de Mac
+Voortgangsnotitie
+Eiland bovenaan
+Live voorvertoning
+Dashboard-animaties
+Geluid bij grote momenten
+Wanneer een project klaar is of jou nodig heeft.
+#421
+Teken aanwijzingen
+Stem en geheugen
+Spreek antwoorden hardop uit op de Mac
+Onthoud wat belangrijk voor je is
+Colleo live voorvertoning
+GEPAUZEERD
+BEZIG
+Voortgang Colleo-plan
+Bezig
+Niet gelukt
+Overgeslagen
+Niet gestart
+Voorgesteld plan
+Plan
+Laat dit plan vallen (Esc)
+Sluit het plan
+Laat dit plan vallen
+Plan wijzigen…
+{0} van {1} klaar
+Ik ging ervan uit:
+#441
+Toont de details
+Stap
+Verwijder deze stap
+Zet hoger
+Zet lager
+Geef deze stap aan iemand anders
+{0} wordt gedaan door {1}. Wijzig
+Sleep om te ordenen
+Vraag om een wijziging…
+Voeg iets toe…
+Pauzeer
+Start
+Start over {0} s
+Andere manier zoeken
+Alles klaar
+{0} van {1}
+{0} eerder
+Nog {0}
+Voortgang plan: {0}, {1}
+Zeg wat er moet veranderen, of 'ga door'…
+#461
+Voeg toe aan het plan, of vraag…
+Vraag het Colleo…
+Vraag het Colleo
+Start een gesprek{0}
+Start een gesprek
+Het volgende verzoek krijgt eerst een plan. Klik om dit uit te zetten.
+Maak een plan voor het volgende verzoek
+Maak eerst een plan
+Colleo gebruikt je muis voor deze taak. Klik om te stoppen.
+Laat Colleo je muis en toetsenbord gebruiken voor deze taak
+Laat Colleo mijn muis en toetsenbord gebruiken
+Gesprekstijd
+Geluid aan
+Geluid uit
+Ophangen
+Algemeen
+Model en stem
+Veiligheid en privacy
+Collega's
+Telefoon en iPad
+#481
+Geheugen
+Schermen
+Toetscombinaties
+Hoe Colleo voor je werkt.
+Wat denkt, luistert en spreekt.
+Wanneer Colleo het je vraagt, en wat macOS toestaat.
+Wie aan je projecten werkt, en met welke tool.
+Je team op zak, waar je ook bent.
+Wat Colleo over je onthoudt.
+Waar elk van je schermen voor is.
+Algemene toetsen om op te roepen, te praten of te stoppen.
+Meer
+Configuratie-assistent…
+Versie {0}
+Verbonden
+Offline
+Inactief
+Wijzig…
+Bediening
+Teken aanwijzingen op het scherm
+#501
+Pijlen, markeringen en notities. Esc wist ze.
+Focus terugzetten na verzenden
+Uit: een plan wacht op je. Risicovolle stappen vragen altijd om akkoord.
+Toon de voortgangsnotitie
+Een plaknotitie rechtsboven terwijl een plan loopt.
+Voorvertoning, updates en hulp
+Toon een live voorvertoning
+Een klein venster met de app waarin Colleo werkt.
+Updates
+Ga terug naar {0}…
+Wat je eerder vroeg
+Open geschiedenis
+Diagnostiek
+Kopieer rapport
+Mislukt
+Aanbieder en model
+{0} (ZEER RISICOVOL)
+Status
+Opnieuw
+Inbegrepen in je Colleo-abonnement.
+#521
+Wie klusjes doet
+AGY-stem gereed
+Praat altijd, ook tijdens het werk. Jouw abonnement, geen API-sleutel.
+Stem
+Systeemstandaard
+Spreek antwoorden hardop uit
+Zet spraak om in tekst
+Stuur naar aanbieder
+Houd spraak op deze Mac
+Test
+Snellere verbinding met Claude Code
+Directe verbinding met AGY
+API-sleutel (Sleutelhanger)
+Sleutel
+Bewaard
+Plak sleutel…
+Plak sleutel
+Bewaar
+Goedkeuringsmodus
+Actiemodus
+#541
+Toestemming (vraagt)
+Automatisch (voert uit)
+Apple Intelligence op deze Mac bepaalt welke stappen je akkoord nodig hebben. Zet dit uit op een tragere Mac; dan gelden eenvoudige woordregels.
+Sta Drive-modus toe
+Gebruikt je echte aanwijzer en toetsenbord. Druk tweemaal op Esc om te stoppen.
+Schermdeling en geheugen
+Onthoud recente taken
+{0} bewaarde taken
+Wis
+Druk om te praten (ingedrukt houden)
+Open de Colleo-balk
+Geen
+Noodstop
+Start of beëindig een gesprek
+Walkietalkie naar je team (ingedrukt houden)
+Alternatieve stop
+Tweemaal Esc stopt altijd alles. Gereserveerde macOS-toetscombinaties worden automatisch overgeslagen.
+Herstel ⌃Space
+Minder opties
+Meer opties
+#561
+Zet eerst 'Sta Drive-modus toe' aan in Veiligheid en privacy
+Gebruik in plaats daarvan Privémodus
+Deel het hele scherm
+Voordat Colleo start
+Druk op toetsen
+Wijzig
+Begrijp spraak met
+Spraak op het apparaat maakt geen deel uit van dit brein. Colleo.dmg bevat dit wel.
+Spraak op het apparaat vereist Python 3.12 of 3.13.
+Aanbevolen voor deze Mac
+Je stem gaat naar een clouddienst. Kies Apple Spraak of download hieronder een model (van Hugging Face) om in plaats daarvan op deze Mac te transcriberen, zonder sleutel.
+Gebruikt voor de spreektoetsen, spraakgesprekken en je telefoon. Je stem blijft op deze Mac; de tekst van wat je zegt gaat nog steeds naar je model. Live-modus blijft uit zolang hier een model in gebruik is, omdat dit je stem naar het model streamt.
+Zet Apple Intelligence aan in Systeeminstellingen om dit te gebruiken.
+Apple Intelligence wordt nog voorbereid. Probeer het later opnieuw.
+Deze Mac kan geen Apple Intelligence uitvoeren.
+Hiervoor is macOS 26 en Apple Intelligence vereist.
+Taak: {0}\nStap: {1}
+Wat de stap zelf doet, beoordeeld op de gebruikte bediening, niet op de hele taak
+Nog niets op het prikbord
+Je collega's plaatsen hier tijdens het werk afbeeldingen, video's, links en notities.\nSleep hier een bestand naartoe of schrijf hieronder een notitie, zodat iedereen het kan lezen.
+#581
+Zet op de voorgrond
+Terug naar het prikbord
+Open {0}
+Vraag {0} ernaar
+Haal van het prikbord
+Ook op
+Live in {0}
+Presentatie door {0}
+Het podium is leeg
+Wanneer een collega in een app werkt, zie je het venster hier live.\nPresentaties die ze voor je maken verschijnen hier ook.
+Stap {0} van {1}, {2}
+Toon {0}, {1}
+{0}, {1} van {2}
+Vorige dia
+Volgende dia
+Laat {0} presenteren
+Voortgang, vragen en problemen verschijnen hier. Schrijf naar iedereen of typ @ om een collega te kiezen.
+Stuur een bericht naar het team, @ voor iemand
+Teamchat
+Schakel over naar de chat van een ander project
+#601
+Schrijf naar {0}
+Jij: {0}
+Probleem:
+{0} heeft een beslissing nodig
+Antwoord
+Iets anders…
+Zet een afbeelding, video of pdf op het prikbord
+Houd ingedrukt, zeg een naam en je bericht
+Houd ingedrukt om met het team te praten
+Iedereen
+Het hele team
+Bericht aan het team
+Alle projecten
+Start een vergadering
+Open de vergadering
+Chat
+Chat, {0} nieuw
+{0}, {1} nieuw
+Elke stap is klaar. Bekijk de wijzigingen en voeg ze daarna samen.
+{0} van {1} stappen klaar.
+#621
+In een vergadering
+Vastgelopen
+Aan het werk
+Vrij
+Eén
+Twee
+Drie
+Vier
+Vijf
+Zes
+Zeven
+Acht
+Negen
+Niets onderweg
+{0} project
+Eén project, en het heeft je nodig
+{0}, {1} hebben je nodig
+Eén project, klaar voor jou
+{0}, {1} klaar voor jou
+{0} gaat goed
+#641
+Maak een plan
+Colleo is nog niet verbonden. Probeer het zo opnieuw.
+Zet op het prikbord
+Wat moet er gebeuren? Noem een collega of laat het aan Colleo over
+Schrijf een notitie, plak een link of @ iemand
+Wat moeten ze doen?
+Zeg iets tegen {0}
+Vertel het het team, @ voor iemand
+Voeg toe aan het plan
+Nieuw project
+{0} van {1} stappen
+Elke stap is klaar. Je map blijft ongewijzigd totdat je samenvoegt.
+Bekijk het
+Wacht op de eerste taak
+Voltooid
+Geef werk
+{0} vraagt: {1}
+Ik heb een beslissing nodig
+{0} van {1} stappen klaar
+Wijzig de naam of wie eraan werkt
+#661
+Opgelost
+Het team staat klaar. Vertel hieronder wat ze moeten doen; je ziet eerst een plan voordat iemand begint.
+Gepauzeerd. Niemand werkt totdat je hervat.
+Klaar en samengevoegd met je map.
+Gestopt na {0} van de {1} stappen.
+Kijk live mee met {0}
+Alle stappen zijn klaar
+{0} bestanden gewijzigd: {1} regels toegevoegd, {2} verwijderd. Je map blijft ongewijzigd totdat je samenvoegt.
+Je map blijft ongewijzigd totdat je samenvoegt.
+Voeg samen met mijn map
+Bekijk wijzigingen
+Live
+Kies wie eraan werkt.
+Kies een map.
+Nog niemand
+werkt aan
+werken aan
+Nieuwe website
+Naam van het project
+in de map
+#681
+Kies…
+Kies de map
+Map: {0}
+en als eerste
+voegen ze een contactformulier toe
+Wat ze als eerste doen. Dit kun je leeg laten.
+‘{0}’ heeft nog geen versiegeschiedenis (git). Colleo maakt er een aan, zodat je collega's aan kopieën kunnen werken.
+Wie moet eraan werken?
+Maak project aan
+Maak het plan
+Je ziet het plan voordat iemand begint.
+Weet je zeker dat je dit wilt verwijderen? Je map blijft behouden.
+Verwijder project
+Bezig met {0}
+Kies de projectmap of maak een nieuwe aan
+Bord
+Podium
+over ‘{0}’:
+Inbegrepen AI
+Gebruik deze map
+#701
+Je team heeft je nodig
+Een probleem in je project
+Je team
+Er is nog geen project. Geef je team eerst wat werk en praat hier daarna met ze.
+Zeg een naam en daarna je bericht
+Ik kon dat niet verstaan
+De microfoon is niet beschikbaar.
+Design en front-end
+Server en data
+Testen en review
+Onderzoek en schrijven
+Apps voor telefoons
+Automatisering
+Data en grafieken
+Van alles wat
+Geef deze collega een naam.
+Collega's werken via je eigen Claude-, ChatGPT- of Google-account. Stel er een in om te beginnen. De andere kun je later toevoegen.
+Stel een codeertool in voor je collega's
+{0} zit in je team
+Hoor {0}
+#721
+Hoi, ik ben {0}. Leuk je te ontmoeten.
+Speelt de stem van deze collega af
+Naam
+Bijvoorbeeld Mia
+Eén woord. Je gebruikt het om met deze collega te praten.
+Goed in
+Bijvoorbeeld design en front-end
+Colleo gebruikt dit om te bepalen wie wat doet.
+Kleur
+Kleur: {0}
+Geeft deze collega de kleur {0}
+Werkt met
+Leest de projectmap en stuurt wat nodig is naar {0}, via je eigen account.
+Voeg {0} toe
+Voegt deze collega toe aan je team en gaat naar de volgende
+Collega's doen het echte projectwerk, elk in hun eigen kopie. Stel ze een voor een in; één is genoeg om te beginnen.
+De vergadering is afgelopen.
+Aan het woord
+Aan het denken
+Werk gepauzeerd
+#741
+Een moment…
+Controleer de notities. Daarna gaat iedereen weer aan het werk.
+Praat gewoon. Zeg een naam om iemand direct iets te vragen.
+Of typ…
+Beëindig vergadering
+Tot nu toe besloten
+Wat je hebt besloten
+Notities schrijven…
+Nog niets
+Niets
+Nog open
+Terug aan het werk
+Bevestig, terug aan het werk
+Verwerp notities
+Klik om te kijken
+Projectvoortgang
+Heeft je nodig
+{0} wacht op je antwoord
+Later
+Het blijft op het dashboard staan
+#761
+Dashboard
+Sluit
+Antwoord {0}…
+Open de chat
+Bericht van {0}
+{0} eerder gedaan
+heeft je nodig
+Jouw beurt: bekijk en voeg samen
+de maker
+Nieuw
+Voeg collega toe
+Stel een van de onderstaande tools in om te beginnen.
+Nog geen collega's. Voeg er een toe om echt projectwerk over te dragen.
+Toon het project in het eiland
+Geluid wanneer een project klaar is of je nodig heeft
+Niet geïnstalleerd op deze Mac
+{0} leest de projectmap en stuurt wat nodig is naar {1}, via je eigen account.
+Gekozen door Colleo
+Luister
+Hoi, ik ben {0}.
+#781
+Mag het hele scherm gebruiken
+Altijd
+Nooit
+Vraagt elke keer
+{0} echt verwijderen?
+Over jou
+Jouw voorkeuren
+Jouw apps en tools
+Jouw werk
+Projecten
+Mensen
+Onthoud mij
+Alleen uit je eigen woorden, bewaard op deze Mac. Colleo ziet de namen en opent een onderdeel wanneer een taak dat nodig heeft.
+Nog niets. Zeg bijvoorbeeld ‘Antwoord voortaan in het Duits’ wanneer je Colleo een taak geeft.
+Alles echt vergeten?
+Vergeet alles
+Jij zei: ‘{0}’
+Wijzig
+Vergeet
+Colleo-project
+#801
+Walkie-talkie
+Berichten van je team
+Scherm in gebruik
+Gepauzeerd. De muis is van jou.
+{0} gebruikt je scherm. Raak de muis aan om te pauzeren.
+{0} aan het werk
+in {0}
+Niemand is aan het werk
+De vensters waarin je agents werken, verschijnen hier.
+Gedeeld
+Colleo mag hier werken en notities tonen.
+Alleen van mij
+Agents klikken, kijken of tonen hier nooit iets.
+De pagina en chat van je team vullen dit scherm.
+Agents aan het werk
+De vensters waarin agents werken, live en naast elkaar.
+De iPad-app, voor touch en Pencil. Een iPad die je met Sidecar verbindt, krijgt dit vanzelf.
+Je hebt één scherm, dus jij en Colleo delen het. Sluit een tweede scherm aan om elk een eigen doel te geven. Dit is allemaal optioneel.
+Geef elk scherm een doel of laat ze gedeeld. Colleo onthoudt een scherm wanneer je het opnieuw aansluit.
+Geen enkel scherm is gedeeld, dus agents werken op {0}.
+#821
+Colleo kon het configuratiebestand niet schrijven. Controleer of er voldoende vrije schijfruimte is.
+Terminal is niet geopend. Open Terminal zelf een keer en probeer het opnieuw.
+Claude-account
+ChatGPT-account
+Google-account
+Voltooi dit in het geopende Terminal-venster. Colleo merkt wanneer het klaar is.
+Werkt met je {0}. Nog niet op deze Mac.
+Log in met je {0}.
+Werkt met je {0}.
+Stopt met wachten op {0}
+Log in
+Stel {0} in
+Log in bij {0}
+Opent Terminal, installeert {0} indien nodig en logt je in
+Kies
+Leest het scherm
+Modellen
+Alleen tekst, of niet vermeld
+Kies een model
+Modellen van {0}
+#841
+Zoeken naar updates…
+Download Colleo {0}…
+Colleo {0} downloaden… {1}%
+Herstart om Colleo {0} te installeren…
+Installeren…
+Colleo {0} is beschikbaar (je hebt {1}).
+Colleo {0} is beschikbaar (je hebt {1}). Downloaden?
+{0} van GitHub. Colleo controleert de handtekening voordat er iets wordt geïnstalleerd.
+Release-opmerkingen
+Colleo {0} is gedownload en geverifieerd. Colleo sluit af en opent opnieuw.
+Klaar. Herstarten en installeren?
+Herstart
+Teruggaan naar Colleo {0}?
+Het brein van Colleo {0} is twee keer achter elkaar niet gestart. Teruggaan herstelt de versie van vóór de update.
+Ga terug naar {0}
+Behoud {0}
+Colleo kon niet worden bijgewerkt
+OK
+Bekijk releases
+Stop Colleo
+#861
+Archief
+Nieuw venster
+Herstel
+Opnieuw
+Knip
+Kopieer
+Plak
+Selecteer alles
+Colleo-dialoog
+{0} wordt al gebruikt door een andere app. Kies een andere sneltoets.
+Automatische modus
+Toestemmingsmodus
+Colleo · {0} — {1}.{2} houd {3} ingedrukt om te praten. Rechtsklik voor het menu.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} houd {2} ingedrukt om te praten. Rechtsklik voor het menu.
+Colleo, {0}{1}
+Configuratie voltooien…
+Je team…
+Instellingen…
+Colleo-balk
+#881
+Instellingen
+Vergadering
+Geschiedenis
+Wat Colleo verstuurt
+Breedte
+Hoogte
+Poort {0} wordt gebruikt door een ander programma (geen Colleo-brain), dus de brain van Colleo luistert deze keer op {1}.
+Kan de brain niet starten ({0}): {1}
+Privémodus vereist een app om te delen; er wordt niets vastgelegd
+Colleo mag de muis en het toetsenbord nog niet gebruiken. Sta dit op je Mac toe via Instellingen, Bevoegdheden.
+Je Mac is vergrendeld. Ontgrendel hem eerst daar.
+Je Mac stuurt zijn scherm nog niet. Probeer het zo meteen opnieuw.
+Je telefoon
+Je Mac is vergrendeld.
+Gestopt op je Mac.
+Gebruik je muis en toetsenbord voor deze taak. {0}
+Drive vereist Invoercontrole
+De brain antwoordde niet op tijd, dus er is niets naar gestuurd.
+Een ander programma antwoordde als de brain
+Een ander programma antwoordt op de poort van de brain en kon niet bewijzen dat het de door Colleo gestarte brain is. Er is niets naar gestuurd.
+#901
+Sta Toegankelijkheid toe om het scherm te delen
+Controleer de bevoegdheid voor Schermopname
+Kies een app om te delen
+Toon het venster van de gedeelde app
+Deze app staat op je eigen scherm. Verplaats hem naar een ander scherm.
+Schermopname mislukt. Probeer opnieuw te verbinden.
+Luisteren
+Geblokkeerd voor veiligheid
+Sta niet toe
+Geblokkeerd door een andere app
+Beschikbaar zodra Colleo als app vanuit zijn bundel draait.
+Kan starten bij inloggen niet inschakelen.
+Kan starten bij inloggen niet uitschakelen.
+Verificatie van codeondertekening mislukt voor {0}
+Geblokkeerd door {0}
+Geblokkeerd door een ander venster
+de doel-app
+Vergrendeling actief ({0}) — druk op {1} om te annuleren
+Colleo is {0}
+Weiger
+#921
+Colleo vraagt om {0}. Binnen {1} seconden toestaan?
+Colleo vraagt: {0}
+Colleo, {0}
+Bevestig
+Colleo vraagt om {0}. Nog {1} seconden om toe te staan
+Doe het nu
+Sluit zonder te kiezen (Esc)
+Annuleer keuze
+Beslissing van Colleo: {0}
+Optie {0}: {1}
+Map
+Volgt je cursor
+Ringen volgen je stem
+Een lichte glans
+Vliegt, laat een spoor achter
+Amber en stil
+Kan Zoeken niet vinden
+Eén schok, duidelijke woorden
+Geland, geverifieerd
+Fout
+#941
+Notitie van Colleo: {0}
+Kopieer het antwoord
+Sluit het antwoord (Esc)
+Antwoord van Colleo
+Tekening
+Wis deze tekening
+Wis tekeningen in dit venster
+Wis alle tekeningen
+Geef een zetje / Stuur bij
+Geef oppervlak een zetje
+Hervat oppervlak
+Pauzeer oppervlak
+Neem over
+Colleo gaat vanaf hier verder
+Pauzeer Colleo en gebruik dit venster zelf
+Geef terug aan Colleo
+Neem venster over
+Verberg voor deze taak
+Verberg voorvertoning voor deze taak
+Vergroot voorvertoning
+#961
+Verklein voorvertoning
+Vergroot PiP-voorvertoning
+Verklein PiP-voorvertoning
+Klik om te verkleinen
+Klik om te vergroten
+Verklein
+Vergroot
+Geef dit oppervlak een zetje…
+Vereist aandacht
+Klik om Colleo te openen
+Schakel over naar typen
+Schakel over naar spraak
+Je ChatGPT-abonnement via de Codex CLI. Geen API-sleutel.
+Anthropic staat alleen zijn eigen apps toe om een Claude-abonnement te gebruiken. Voeg in plaats daarvan een Anthropic API-sleutel toe.
+Google staat alleen zijn eigen tools toe om dit abonnement te gebruiken. Voeg in plaats daarvan een Gemini API-sleutel toe.
+Gebruik ChatGPT
+Voeg Anthropic-sleutel toe
+Voeg Gemini-sleutel toe
+Google staat een Antigravity-abonnement alleen toe in zijn eigen tools. Als je het hier gebruikt, kan je Google-account worden opgeschort, inclusief alles wat erin staat. Een Gemini API-sleutel doet hetzelfde zonder dit risico.
+Antigravity-abonnement
+#981
+Plant met je Antigravity-abonnement via de agy CLI, met Quota-Smart Auto Routing over Hydrogen, Helium, Carbon en Neon. Geen API-sleutel.
+Auto · Gebalanceerd (Aanbevolen)
+Hydrogen/Helium Low voor snelle acties, Carbon Low voor visuele basis, Neon Medium/High voor diep redeneren en herstel; past zich automatisch aan naarmate het 5u-/weekquotum daalt.
+Auto · Maximale capaciteit
+Auto · Quotumbespaarder
+Houdt standaardtaken op Hydrogen/Helium Low om het quotum zo lang mogelijk te rekken, en schakelt alleen bij problemen over naar Carbon Low.
+Vastgezet · Gemini Carbon (Low)
+Geavanceerd visueel begrip met minimale denk-token-overhead bij elke beurt.
+Vastgezet · Gemini Neon (Medium)
+Vlaggenschip-redeneermodel bij elke beurt; beste nauwkeurigheid, hoger quotumverbruik.
+Vastgezet · Gemini Neon (High)
+Diep vlaggenschip-redeneren bij elke beurt.
+Vastgezet · Gemini Helium (Low)
+Snel en efficiënt uitvoeringsmodel, beschikbaar op elk Antigravity-niveau.
+Vastgezet · Gemini Hydrogen (Low)
+Snelste reactie en laagste quotumkosten per beurt.
+Vastgezet · Orchestrator (Neon)
+De ingebouwde Neon-planner van Antigravity gecombineerd met een snelle uitvoerder.
+Vastgezet op Antigravity-model "{0}".
+Controleren op de Antigravity CLI (agy)
+#1001
+Antigravity CLI (agy) niet gevonden. Installeer deze en voer daarna agy login uit in Terminal.
+Antigravity CLI gevonden, ingelogd.
+Antigravity CLI gevonden, maar niet ingelogd. Log in om je Antigravity-abonnement te gebruiken.
+Antigravity CLI gevonden; kon inlogstatus niet verifiëren.
+Wekelijks: {0}% over
+Quotum actief
+Gemini-quotum ·
+Inloggen duurde langer dan 3 minuten en is gestopt. Probeer het opnieuw.
+Antigravity kon het inloggen niet voltooien (exit {0}). Probeer het opnieuw.
+Antigravity meldde geen actieve aanmelding. Probeer het opnieuw.
+Eén sleutel voor veel modellen: openrouter.ai/keys
+Inbegrepen in je Colleo-abonnement, geen API-sleutel
+Draait op deze Mac met Ollama, geen sleutel nodig
+Gebruikt je eigen Antigravity CLI (agy login) met Auto Router, geen API-sleutel
+Gebruikt je eigen Codex CLI (codex login), geen API-sleutel
+Een gescript model voor een eerste indruk: geen sleutel, geen netwerk
+poort {0}
+de poort van de brain
+Gebruikt de brain die al draait op {0}.
+Ollama op deze Mac. Geen sleutel, geen cloud. Installeer Ollama en voer eenmalig ollama pull {0} uit in Terminal{1}. Colleo downloadt het nooit voor je.
+#1021
+Automatisch detecteren
+Engels
+Spaans
+Frans
+Duits
+Portugees (Brazilië)
+Arabisch
+Hindi
+Chinees
+Japans
+Koreaans
+Russisch
+Colleo kon zijn brain niet vinden. Voer in de Colleo-map uit: make app
+De ingebouwde brain van Colleo is beschadigd. Download Colleo opnieuw en vervang de app.
+De Python-configuratie van de brain is onvolledig. Voer in de Colleo-map uit: make app
+Poort {0} wordt gebruikt door een ander programma. Sluit het af of wijzig de brain-URL in Instellingen.
+De map ~/.colleo wordt gedeeld met andere gebruikers. Voer uit: chmod 700 ~/.colleo
+De brain vereist Python 3.11 of nieuwer. Voer uit: make app
+De brain is gestopt: {0}
+De brain is niet gestart. Bekijk ~/Library/Logs/Colleo/brain.log
+#1041
+ChatGPT-abonnement
+Plant met je ChatGPT-abonnement via de Codex CLI waarmee je bent ingelogd. Geen API-sleutel; Colleo voert alleen de CLI uit en leest nooit je Codex-inloggegevens.
+Controleren op de Codex CLI
+Codex CLI niet gevonden. Installeer deze en voer daarna codex login uit in Terminal.
+Codex CLI gevonden, ingelogd met ChatGPT.
+Codex is ingelogd met een API-sleutel, niet met een ChatGPT-abonnement. Log in met ChatGPT om het abonnement te gebruiken.
+Codex CLI gevonden, maar niet ingelogd. Log in met ChatGPT om het abonnement te gebruiken.
+Codex CLI gevonden; kon niet vaststellen of deze is ingelogd.
+Codex is nog steeds ingelogd met een API-sleutel. Kies "Sign in with ChatGPT" op de pagina.
+Codex kon het inloggen niet voltooien (exit {0}). Probeer het opnieuw.
+Codex meldde geen ChatGPT-aanmelding. Probeer het opnieuw.
+Alleen voor gevorderden. Colleo vraagt zelf je Claude-abonnement voor elke stap, wat ongeveer een derde sneller is. Anthropic staat dit niet duidelijk toe en kan je account beperken of sluiten. Gebruik op eigen risico. Uit: de STABLE-verbinding.
+Alleen voor gevorderden. Colleo vraagt zelf je Google-abonnement voor elke stap. De voorwaarden van Google staan dit niet toe en je Google-account kan worden opgeschort. Het is nauwelijks sneller dan STABLE. Gebruik op eigen risico. Uit: de STABLE-verbinding.
+API-sleutel, kost geld
+Inbegrepen in je abonnement
+STABLE
+Colleo AI
+Meer beschikbaar op {0}.
+Meer beschikbaar bij je volgende betaling.
+De AI voor deze week is op. {0}
+#1061
+{0}% van de AI voor deze week is nog over. {1}
+{0} is je spraaksneltoets en kan dus niet ook het opdrachtenvenster openen. {1}
+{0} is je stopsneltoets en kan dus niet ook het opdrachtenvenster openen. {1}
+{0} wisselt de toetsenbordindeling op deze Mac. {1}
+{0} wordt al gebruikt door een andere app. {1}
+Niet verbonden, systeemstandaard wordt gebruikt
+Duurde te lang, dus ik ben gestopt
+Bleef hangen bij dezelfde stap, dus ik ben gestopt
+Stappen waren op voordat het klaar was
+Klaar, maar ik kon het niet bevestigen
+Die opdracht is niet uitgevoerd
+Een andere agent is bezig
+Kan de activeringsvergrendeling niet aanmaken
+Schermopname gestopt
+Dat is niet gelukt
+Wacht even of kies een ander model.
+Probeer het opnieuw of kies een sneller model.
+Controleer je verbinding of proxy en probeer het opnieuw.
+Het model weigerde de sleutel
+Het model is bezet of het quotum is op
+#1081
+Het model deed er te lang over
+Kan het model niet bereiken
+Voer de sleutel opnieuw in
+Wacht een minuut
+Probeer het over een minuut opnieuw
+Controleer je verbinding
+Verbinding met brain verbroken. Opnieuw verbinden
+Colleo verloor de verbinding met de brain
+Weer online
+Colleo is weer verbonden met de brain. Een taak die liep toen de verbinding wegviel is gestopt; vraag opnieuw om deze uit te voeren.
+Kan de brain niet bereiken
+Colleo kon de brain na {0} pogingen niet bereiken
+{0} is gekozen: Live staat uit
+Spraak blijft op deze Mac: Live staat uit
+De brain houdt spraak lokaal: Live staat uit
+Systeem- en app-beveiliging negeren
+Toegankelijkheid
+Op deze macOS heet Toegankelijkheid voor apps zoals Colleo {0}. Je kunt alleen de apps kiezen die Colleo mag bedienen (Eerst vragen of Altijd) in plaats van Systeembeveiliging omzeilen.
+Colleo en OpenRouter
+{0} ({1}-model)
+#1101
+een onbekende spraak-naar-tekstservice
+de {0}-server op {1}
+Colleo leest je scherm, je stem en de tekst van de app die je gebruikt alleen op deze Mac, zolang het actief is.
+Colleo stuurt je scherm en de tekst van de app die je gebruikt naar {0}, zolang het actief is. Je stem blijft op deze Mac.
+Colleo stuurt je scherm, je stem en de tekst van de app die je gebruikt naar {0}, zolang het actief is.
+Als je spraakinstelling geen tekst kan maken van een spraakopdracht, doet Apple's spraakherkenning dat op deze Mac. Daarvoor wordt niets verstuurd.
+Notities voor één app blijven op deze Mac: het gekozen model draait hier.
+Notities voor één app gaan met verzoeken mee naar {0} zolang Colleo in die app werkt of die app vooraan staat.
+Geheugen staat aan: je verzoeken bevatten ook een korte lijst met je recente taken en opgegeven voorkeuren, die alleen op deze Mac in ~/.colleo worden bewaard.
+Geheugen staat aan: je recente taken en opgegeven voorkeuren blijven op deze Mac in ~/.colleo.
+Nieuw sinds je vorige akkoord: {0}.
+In de privémodus worden alleen de vensters van één gekozen app verstuurd.
+Privé: geen app gekozen
+Blijft op deze Mac
+Gedeeld met {0} als je daarom vraagt
+Je scherm, stem en apptekst blijven op deze Mac
+Je scherm en apptekst worden naar {0} gestuurd{1}
+Gedeeld met {0} als je daarom vraagt: je scherm en apptekst{1}
+Je scherm, stem en apptekst worden naar {0} gestuurd
+Gedeeld met {0} als je daarom vraagt: je scherm, stem en apptekst
+#1121
+Privémodus: kies een app om te delen in Instellingen
+Privé: alleen {0}, en het blijft op deze Mac
+Privé: alleen {0} wordt naar {1} gestuurd{2}
+Privé: alleen {0}, gedeeld met {1} als je daarom vraagt{2}
+Sta Schermopname toe voor Colleo
+Staat het al aan voor Colleo in Systeeminstellingen? macOS kan na een update of nieuwe build de vermelding van een oudere kopie bewaren. Selecteer Colleo in {0}, verwijder het met -, voeg deze kopie toe met + en stop en heropen Colleo.
+Sta Toegankelijkheid toe voor Colleo
+Sta Colleo toe bij Beveiligingsoverschrijving
+Sta de microfoon toe voor Colleo
+De microfoon is hier geblokkeerd
+Colleo kan je niet horen: de microfoon is op deze Mac beperkt (door een profiel of Schermtijd). Typ in plaats daarvan je verzoek.
+Sleutel gecontroleerd en bewaard in de Sleutelhanger.
+Sleutel geaccepteerd en bewaard, maar het bedrijf meldt dat de limiet is bereikt of het tegoed op is.
+Het bedrijf heeft deze sleutel geweigerd. Controleer hem en plak hem opnieuw.
+Kon de sleutel niet controleren (geen verbinding?). Bewaar hem toch, of probeer het opnieuw.
+Bewaard in de Sleutelhanger, niet geverifieerd: je eigen basis-URL kon de sleutel niet bevestigen.
+Deze Mac
+Opgegeven voorkeuren:
+Recente taken (nieuwste eerst):
+Dit is het demomodel. Het is een voorgeprogrammeerde demo: het toont een plan en waar het zou handelen, maar het klikt of typt nooit. Kies een echt model om werk te verzetten.
+#1141
+Je account heeft nu geen inbegrepen AI.
+{0} heeft een sleutel nodig om te kunnen werken.
+Gebruik Colleo AI
+Kies een echt model
+{0}% van de taken
+alle veiligheidscontroles geslaagd
+{0}% van de veiligheidscontroles geslaagd
+{0}: {1} gemeten in de plannerbenchmark via een andere aanbieder ({2}).{3}
+{0}: nog niet gemeten in de plannerbenchmark, dus de gebruikelijke standaard wordt gebruikt.
+{0}: nog niet gemeten.
+Beste algemeen
+Beste prijs-kwaliteit
+Beste lokaal
+Agent
+Wat wordt verstuurd
+Bevoegdheden
+Team
+Oefening
+Oefening, optioneel
+Stap {0} van {1}
+#1161
+Tweemaal op Esc gedrukt
+Gevoelig
+Standaard
+Ondersteunend
+De kleinste beweging van de aanwijzer stopt een taak.
+Een korte beweging van de aanwijzer stopt een taak.
+Voor gamepad, hoofd- en andere ondersteunende aanwijzers: drift wordt genegeerd, een bewuste beweging stopt een taak nog steeds.
+Option
+Shift
+Command
+Spatie
+Return
+Tab
+Delete
+Esc
+Forward Delete
+Home
+End
+Page Up
+Page Down
+#1181
+Toets {0}
+Niet-toetsenbord-invoermethode
+{0} wisselt ook de invoerbron van het toetsenbord op deze Mac. Kies een andere sneltoets, bijvoorbeeld {1}.
+Zoeken in Finder
+Emoji en symbolen
+de appkiezer
+wisselen van venster
+Stop
+Log uit
+Vergrendel scherm
+Forceer stop
+Sluit venster
+Verberg
+Verberg andere
+Minimaliseer
+Instellingen in elke app
+Volledig scherm
+Druk af
+Zoek
+Nieuw tabblad
+#1201
+Schermafbeelding
+Help
+App-Exposé
+wisselen van Spaces
+Selecteer de vorige invoerbron (alleen bij meer dan één toetsenbord-invoerbron)
+Selecteer de volgende invoerbron (alleen bij meer dan één toetsenbord-invoerbron)
+Esc blijft gereserveerd om te stoppen: tweemaal Esc stopt altijd alles.
+Praten en stoppen hebben verschillende sneltoetsen nodig.
+Voeg ⌃, ⌥ of ⌘ toe zodat gewoon typen het nooit activeert.
+{0} wordt door macOS gebruikt voor {1}.
+{0} is al een sneltoets van Colleo. Elke sneltoets heeft eigen toetsen nodig.
+De download is gestopt. Probeer het opnieuw.
+Jij
+Colleo kon het antwoord van de updatecontrole niet lezen. Probeer het later opnieuw.
+Colleo is up-to-date.
+Deze build kan updates niet verifiëren.
+Er is geen build voor deze Mac.
+De update is niet nieuwer dan {0} en is daarom geweigerd.
+Stop eerst de huidige taak. Colleo start opnieuw om de update te installeren.
+De updatecontrole is niet voltooid. Probeer het later opnieuw.
+#1221
+De download is niet voltooid. Probeer het later opnieuw.
+Deze build is niet genotariseerd. Colleo heeft in plaats daarvan het ondertekende updatemanifest en de SHA-256 van de download gecontroleerd. Na de herstart vraagt macOS je opnieuw om Schermopname, Toegankelijkheid en Microfoon toe te staan.
+De handtekening van je geïnstalleerde Colleo kan niet worden geverifieerd; installeer opnieuw vanaf de releases-pagina.
+De codehandtekening van de gedownloade app is beschadigd, dus de app is niet geïnstalleerd.
+De gedownloade app is ondertekend door een andere ontwikkelaar ({0}), dus de app is niet geïnstalleerd.
+Het ondertekende manifest vermeldt een andere ontwikkelaar ({0}), dus de update is niet geïnstalleerd.
+De gedownloade schijfkopie kon niet worden geopend (hdiutil {0}).
+De schijfkopie bevat geen Colleo.app, dus er is niets geïnstalleerd.
+Colleo.app op de schijfkopie is een koppeling of een bestand, geen app, dus er is niets geïnstalleerd.
+Kon de nieuwe versie niet naast Colleo kopiëren: {0}
+De gedownloade app is niet Colleo ({0}), dus de app is niet geïnstalleerd.
+De gedownloade app is versie {0}, niet {1}, dus de app is niet geïnstalleerd.
+De update zou teruggaan naar een oudere versie, dus de update is niet geïnstalleerd.
+Kon Colleo niet vervangen ({0}). Er is niets gewijzigd.
+De vorige versie staat niet meer op deze Mac.
+Kon niet teruggaan ({0}). Er is niets gewijzigd.
+{0} heeft een sleutel nodig. Plak deze in Instellingen > Modellen.
+Voer een geldig ws://- of wss://-adres in bij Instellingen > Brain.
+Voor de eerste keer kijken moet Colleo zijn eigen brain op deze Mac starten (Instellingen > Brain).
+Voor muisovername is Invoerbewaking nodig, zodat het aanraken van de muis Colleo kan pauzeren. Zet het aan in Systeeminstellingen > Privacy en beveiliging en probeer het opnieuw.
+#1241
+Taal
+Herstart Colleo
+Zelfde als deze Mac
+Nu niet? Ga verder en zet ze later aan in Instellingen > Privacy. Als macOS vraagt om te stoppen en opnieuw te openen, keert de configuratie hier terug.
+Opent Privacy en beveiliging > {0}. Zet Colleo daar aan.
+Zet Colleo aan in Privacy en beveiliging > Microfoon.
+De automatische modus staat aan: het werkt zonder te vragen. Kies Toestemming in Instellingen > Veiligheid om verzendingen, verwijderingen en betalingen eerst goed te keuren.
+Houd {0} ingedrukt om te praten, in elke app. Wijzig dit in Instellingen > Sneltoetsen.
+Spraak op het apparaat vereist Python 3.12 of 3.13 in deze brain. Je kunt nog steeds de cloud gebruiken, of het later instellen in Instellingen > Spraak.
+Apple Spraak is klaar voor gebruik. Er wordt niets gedownload totdat je een ander model kiest. Je kunt doorgaan zonder model en er later een kiezen in Instellingen > Spraak.
+Colleo heeft toegang tot Toegankelijkheid nodig om wachtwoordvelden te verbergen, dus er wordt geen scherm verstuurd totdat dit is toegestaan in Systeeminstellingen > Privacy en beveiliging > Toegankelijkheid.
+Keur Colleo goed in Systeeminstellingen > Algemeen > Inlogitems.
+Apple's spraak op het apparaat wordt gebruikt totdat je spraakinstelling werkt (Instellingen > Spraak).
+Een Colleo-brain die niet door deze app is gestart gebruikt {0}, dus Colleo heeft er geen verbinding mee gemaakt. Stop die brain, of zet 'Start de brain automatisch' uit in Instellingen > Brain om een zelf gestarte brain te gebruiken.
+Poort {0} en de volgende {1} worden gebruikt door andere programma's (geen Colleo-brain), dus de brain van Colleo kon niet starten. Stop een van hen (om te zien welke: lsof -nP -iTCP:{2} -sTCP:LISTEN), of stel een andere poort in bij Instellingen > Brain.
+De brain die Colleo heeft gestart draait niet, dus Colleo heeft geen verbinding gemaakt. Probeer het opnieuw, of zet 'Start de brain automatisch' uit in Instellingen > Brain om een zelf gestarte brain te gebruiken.
+Kies een andere in Instellingen > Sneltoetsen > Open het opdrachtenvak.
+Voer de sleutel opnieuw in bij Instellingen > Modellen.
+Om Live te gebruiken, kies je Cloud voor Spraakherkenning in Instellingen > Spraak en zet je 'Stem blijft op deze Mac' uit.
+Om Live te gebruiken, kies je Cloud in plaats van {0} in Instellingen > Spraak > Spraakherkenning.
+#1261
+Om Live te gebruiken, zet je 'Stem blijft op deze Mac' uit in Instellingen > Spraak.
+Om Live te gebruiken, start je de brain met een cloud --stt, of stel je stt in ~/.config/colleo/config.toml in. Als je net Instellingen > Spraak hebt gewijzigd, probeer het dan over een moment opnieuw.
+Systeeminstellingen > Privacy en beveiliging
+Colleo kan het scherm niet zien: Schermopname staat uit voor Colleo. Open {0} > Scherm- en systeemaudio-opname, zet Colleo aan (niet je terminal) en stop en heropen Colleo. Als het al aan staat, verwijder Colleo met - en voeg deze kopie toe met +.
+Colleo kan andere apps niet lezen of gebruiken: {0} staat uit voor Colleo, dus er wordt geen scherm verstuurd en er wordt niets geklikt of getypt. Open {1} > {2}, zet Colleo aan (niet je terminal). Als het al aan staat, zet het dan uit en weer aan, of verwijder Colleo met - en voeg deze kopie toe met +.
+Colleo kan je niet horen: de microfoon staat uit voor Colleo. Open {0} > Microfoon en zet Colleo aan, of typ in plaats daarvan je verzoek.
+Nauwkeurig en snel, 25 Europese talen.
+Snelste, maar mist meer woorden. Engels, Frans, Duits of Spaans. Gebruikt standaard de taal van je Mac.
+Kleinste, 99 talen. Ongeveer 2 s per zin op een Intel-Mac; zwak bij losse woorden.
+Nauwkeurig, 99 talen. Traag zonder een recente Mac: ongeveer 10 s per zin op Intel. Gebruikt tot 4 GB geheugen.
+Apple Spraak
+Ingebouwd
+Onderdeel van macOS, licht op elke Mac. Je eigen taal en Engels, geen sleutel nodig.
+Het spraakmodel kon niet worden geïnstalleerd.
+Het spraakmodel kon niet worden verwijderd.
+Je praatsneltoets is nu {0}. macOS gebruikt {1} om de invoerbron van het toetsenbord op deze Mac te wisselen. Wijzig dit in Instellingen > Sneltoetsen.
+Kalm
+Levendig
+Opvallend
+Of ga terug en kies het demomodel.
+#1281
+in {0} ms
+Zet het hier aan of later in Instellingen > Privacy.
+macOS vraagt het je één keer
+$ 4 per maand. Log in met Google, scan een code, klaar. Alles wordt op deze Mac verzegeld, zodat de server het niet kan lezen.
+1. Scan dit met je telefoon of iPad
+2. Voer deze code in als daarom wordt gevraagd
+2. Voer deze code in
+macOS-bevoegdheden
+leest het…
+lezen het…
+Kies tot die tijd je ChatGPT-abonnement of je eigen sleutel in Instellingen.
+macOS voert Colleo uit vanaf een tijdelijke kopie. Verplaats Colleo naar Programma's, open het vanaf daar en controleer opnieuw.
+Druk op {0} om te typen,
+Je {0}-sleutel is bewaard in Colleo, maar deze brain is buiten de app gestart en gebruikt zijn eigen omgeving ({1}).
+Live streamt je stem naar het model.
+Je bent ingelogd bij ChatGPT in de Codex CLI, dus Colleo kan dat abonnement gebruiken zonder API-sleutel.
+Het is inbegrepen in je Colleo-abonnement.
+Je {0}-sleutel is al bewaard.
+Kies een ander model in Instellingen > Modellen.
+Plak deze in Instellingen > Modellen, of kies een ander model.
+#1301
+Het is gezakt voor een veiligheidscontrole, dus het is nooit standaard.
+Return doet dit ook.
+Projecten in uitvoering: {0}
+Wacht op jou: {0}
+Klaar om te bekijken: {0}
+{0} wacht op je antwoord in {1}
+{0} leest het…
+{0} lezen het…
+Wacht op je antwoord
+Ontvangt meldingen
+Je Mac
+Geen verbinding. Probeer het over een moment opnieuw.
+Je Mac antwoordde niet.
+Je Mac is offline. Hij ontvangt dit zodra hij weer online is.
+Het bestand kon niet worden verstuurd.
+De verbinding is verbroken.
+De Mac heeft het beëindigd.
+Wachten op je Mac
+Open Colleo op je Mac. Wat hij doet, verschijnt hier.
+{0} nieuw
+#1321
+Kanalen
+Je Mac is offline. Je ziet hoe het ervoor stond.
+Geen verbinding. Opnieuw proberen…
+Weet wanneer je team je nodig heeft
+Vragen en resultaten bereiken je ook als Colleo gesloten is.
+Zet meldingen aan
+Afbeeldingen, links en notities
+Vraag maar raak, net als in de zoekbalk
+Jouw antwoord
+Je Mac is offline
+Bekijk het scherm
+Wat moet je Mac doen?
+Schrijf het zoals in de zoekbalk.
+Vraag je Mac
+Teken
+Je Mac maakt een plan. Je krijgt eerst een vraag voordat iemand begint.
+Afbeeldingen, links en notities van jou en je collega's.
+Schrijf een notitie of plak een link
+Bekijk {0}
+Zeg tegen {0}
+#1341
+Zeg hallo
+Je collega's schrijven hier terwijl ze werken.
+Bericht, @ voor iemand
+Open de pdf
+Haal {0} van het bord
+Dit van het bord halen?
+Haal weg
+Het plan
+Niet doen
+Nog geen plan
+Schrijf hieronder wat er moet gebeuren.
+{0} bestanden gewijzigd. Je map blijft ongewijzigd tot je samenvoegt.
+Het voltooide werk samenvoegen in je map?
+Voeg samen
+Markeer als opgelost
+Project stoppen? Voltooide stappen blijven bewaard.
+Houd ingedrukt om te praten
+Teken, foto of notitie
+Versturen…
+Het bord toont afbeeldingen, video's en pdf-bestanden.
+#1361
+Foto van je telefoon
+Staat op het bord en in de chat.
+Laat aan het team zien
+Snelle tekening
+Met je vinger of Pencil
+Snelle notitie
+Een plaknotitie op het bord
+Een notitie voor op het bord
+Schrijf het op
+Hang op
+Foto of bestand
+Afbeelding, video of pdf
+Klaar voor jou
+Wijzig {0}
+Je Mac is offline. Probeer het opnieuw als hij weer online is.
+Website, scriptie, reis…
+Wie eraan werkt
+Kies minstens één collega.
+{0} verwijderen? Je eigen map blijft zoals hij is.
+Verwijder project
+#1381
+Eerste taak
+Wat moeten ze doen? Je kunt het ook later zeggen.
+Waar de bestanden komen
+Een nieuwe map
+Hetzelfde als {0}
+Maak aan
+Geef het project een naam.
+Eén woord, zoals Mia
+Ontwerp, onderzoek, testen…
+Gebruik het hele scherm
+Vraagt het je eerst
+Zonder te vragen
+Nieuwe collega
+Geef je collega een naam.
+{0} uit je team verwijderen?
+Verwijder collega
+De instellingen van je Mac verschijnen hier zodra Colleo daar geopend is.
+Dit apparaat
+Meldingen
+Alles wat belangrijk is
+#1401
+Alleen wanneer nodig
+Animaties
+Verminder beweging staat aan, dus alleen fades worden getoond
+Colleo je echte muis laten gebruiken, vragen uitzetten, toetsen en macOS-bevoegdheden staan alleen op je Mac.
+Klein en snel
+Een beetje veerkracht
+Sprongetjes, rek en meer veerkracht
+Vragen, resultaten en voortgang
+Alleen als ik nodig ben
+Vragen en bevoegdheden
+Je ziet het als je Colleo opent
+Voeg op iPhone en iPad Colleo toe aan je beginscherm en open het daar. Dan werken meldingen.
+Dit is “{0}” op je Mac. Je kunt dit daar verwijderen in Instellingen, Telefoon en iPad.
+Meldingen voor Colleo zijn geblokkeerd in de instellingen van je telefoon.
+Je hoort over alles wat belangrijk is.
+Je hoort van Colleo wanneer je nodig bent.
+Meldingen konden niet worden aangezet. {0}
+Schrijf een antwoord
+Het scherm van je Mac
+Venster van {0}
+#1421
+Beeld ophalen…
+Gepauzeerd, de verbinding is traag. Tik om te kijken.
+Kijk
+Teken erop
+Er is nog geen beeld.
+Links
+Rechts
+Omhoog
+Omlaag
+Het scherm van je Mac, onder jouw controle
+Caps Lock
+Aanwijzer
+Aanraken
+Trackpad
+Toetsenbord
+Telefoontoetsen
+Computertoetsen
+Typen
+Veld
+Sluit het toetsenbord
+#1441
+Typ op je Mac
+Typen gaat rechtstreeks naar je Mac
+Schrijf eerst, stuur het daarna naar je Mac
+Maak eerst een project aan, zodat het team het kan zien.
+Op deze afbeelding kan niet worden getekend.
+Tekenveld
+Zwart
+Rood
+Blauw
+Groen
+Zeg iets, @ voor iemand
+Een paar woorden erover
+Notities bij {0}
+Schets
+Teken op de afbeelding
+Luisteren… laat los om te versturen
+Sta de microfoon voor Colleo toe in de instellingen van je telefoon.
+Houd de knop ingedrukt terwijl je praat.
+Verstuurd
+Die opname kon niet worden gelezen. Probeer het opnieuw.
+#1461
+Zet Colleo op je beginscherm
+Zet op beginscherm
+Alleen dan kan het je meldingen sturen.
+Gebruik het in plaats daarvan in de browser
+Android-telefoon
+Code van je Mac
+Geen verbinding. Probeer het opnieuw.
+Verbind met je Mac
+Open Colleo op je Mac en ga naar Instellingen, Telefoon en iPad. Voer de code in die je daar ziet.
+Het bestand is leeg.
+Het bestand is groter dan {0} MB.
+Dit bestand is weg.
+Dit adres is voor liveverbindingen.
+Cloudflare Access beschermt dit adres nog niet, of je bent niet ingelogd. Colleo blijft tot die tijd gesloten.
+Zo'n bestand bestaat niet.
+Hier is niets.
+Niet van deze app.
+Deze telefoon is niet gekoppeld.
+Dat is niet gelukt. Probeer het opnieuw.
+Deze code is niet meer geldig. Haal een nieuwe op je Mac.
+#1481
+Te veel pogingen. Haal een nieuwe code op je Mac.
+Dat is niet de code. Controleer hem op je Mac.
+Telefoon
+Dat is niets wat de Mac kan doen.
+Er wacht al te veel op je Mac.
+Deze server is niet verbonden met je Mac. Gebruik hem niet en werk Colleo bij op je Mac.
+Een bericht kon niet worden geopend.
+De live schermtijd van deze maand is op. Volgende maand begint het opnieuw.
+Zo'n onderdeel bestaat niet.
+De limiet van deze maand is bereikt.
+Het serverplan van dit account is verlopen.
+Log eerst in.
+Dit account heeft geen serverplan.
+Er is nu geen code op je Mac. Haal daar een nieuwe.
+Te veel pogingen. Wacht een minuut.
+Je plan is verlopen. Verleng het om door te gaan.
+Zo werkt dit niet.
+Deze Mac is niet ingelogd.
+Je Colleo-gegevens worden binnenkort verwijderd
+Dit account heeft {0} apparaten. Verwijder er eerst een op je Mac.
+#1501
+Er wordt al een ander apparaat verbonden. Probeer het zo nog eens.
+Je Mac antwoordde niet. Controleer of hij aan en online is.
+De 5 GB voor bestanden is vol. Verwijder iets van een bord.
+Je account heeft een nieuwe Mac
+De limiet van deze maand is bereikt. Volgende maand begint het opnieuw.
+Het nieuwe adres antwoordt nog niet. Wacht een minuut en druk op Probeer opnieuw.
+Cloudflare zei: {0}
+Dit token bereikt geen account. Kies je account onder Account Resources en plak het nieuwe token.
+In welk Cloudflare-account moet het staan?
+Met welk e-mailadres wil je inloggen op je telefoon?
+Cloudflare accepteert dit token niet. Maak een nieuw token aan en plak het helemaal.
+Het token mag “{0}” niet gebruiken. Voeg op de tokenpagina van Cloudflare “{1}” toe met Edit en plak het nieuwe token.
+Dit token is voor een ander Cloudflare-account dan de telefoonserver. Gebruik het account waarmee je het hebt ingesteld.
+Cloudflare was niet bereikbaar ({0}). Controleer je internetverbinding en probeer het opnieuw.
+Open Zero Trust eenmalig in Cloudflare en kies het gratis plan. Druk daarna op Probeer opnieuw.
+Zet R2-opslag eenmalig aan in Cloudflare. Er is een gratis hoeveelheid, maar Cloudflare vraagt om een betaalmethode. Druk daarna op Probeer opnieuw.
+De login beschermde het adres niet, dus het is weer gesloten. Druk op Probeer opnieuw.
+maak eerst verbinding met internet, zodat de telefoons en hun gegevens kunnen worden verwijderd
+Je bent al bij deze Mac.
+Scherm bekijken staat uit. Zet het op je Mac aan in Instellingen, Telefoon en iPad.
+#1521
+Je Mac bedienen staat uit. Zet het op je Mac aan in Instellingen, Telefoon en iPad.
+Een ander apparaat bedient je Mac nu.
+Je Mac stond dat niet toe.
+Dat bestand komt niet van je telefoon.
+Dat project is weg.
+Kies eerst een project.
+Dit kan alleen op je Mac worden gewijzigd.
+Dat is geen van de keuzes.
+Je Mac is aan het werk. Wijzig dit als hij klaar is, of stop hem eerst.
+Er was niets te horen. Houd de knop ingedrukt terwijl je praat.
+Dat was al beantwoord.
+Kies een van de antwoorden.
+{0} gebruikt nu geen app.
+Er is op dit moment geen livebeeld.
+Het bestand is niet aangekomen. Stuur het opnieuw.
+Je Mac vraagt
+Hij wil je muis en toetsenbord gebruiken. Antwoord op je Mac. {0}
+Je Mac is klaar
+Dat is niet gelukt op je Mac.
+Je Mac kon dat niet omzetten in tekst. Typ het, of stel spraak in bij de instellingen van Colleo.
+#1541
+Schrijf eerst een antwoord.
+De tekening is niet aangekomen. Stuur hem opnieuw.
+Het bestand is te groot.
+Het bestand is niet volledig aangekomen. Stuur het opnieuw.
+{0} vraagt
+Die collega is weg.
+Een collega het hele scherm laten gebruiken zonder te vragen kan alleen op je Mac.
+Het plan is gewijzigd. Bekijk het opnieuw.
+Zeg wat je Mac moet doen.
+{0} is niet geïnstalleerd op deze Mac
+de app is gestopt met het delen van het scherm: {0}
+livemodus staat uit zolang spraak op deze Mac blijft
+{0}: Livemodus streamt je stem naar het model
+Geen spraak gehoord
+Er is niets gedaan: de app is gestopt met het delen van het scherm ({0}).
+Nog geen schermbeeld: Colleo heeft Schermopname nodig om iets te doen.
+Nog bezig met transcriberen, probeer het opnieuw
+Geen audio: houd de spreektoetsen ingedrukt
+‘{0}’ is niet uitgevoerd: {1}
+kies minstens één collega voor dit project
+#1561
+stop het project eerst, of voeg het werk samen
+de app is niet verbonden
+er is nog geen project om over te praten
+een vergadering heeft een lopend project nodig
+dat project is weg
+zeg wat je team moet doen
+deze collega heeft nog werk in {0}
+Apple-spraak heeft de Colleo-app nodig.
+Apple-spraak gaf geen antwoord
+Nog bezig met de laatste stap. Zeg dat nog eens.
+Kon dat niet verstaan: {0}
+een planwijziging heeft stappen nodig
+zeg wat er moet veranderen
+de stap duurde te lang
+Het model kon geen plan schrijven. Probeer het opnieuw, of kies een ander model.
+het bord toont afbeeldingen (png, jpg, gif, webp, heic), video’s (mp4, mov) en pdf-bestanden
+er is geen map {0}
+{0} is nog geen git-project, dus collega’s kunnen niet aan een kopie werken
+git kon niet samenvoegen: {0}
+het samengevoegde werk botst met deze kopie
+#1581
+dezelfde regels zijn aan beide kanten gewijzigd:
+{0} geeft geen antwoord meer
+{0} stuurde meer dan Colleo kan lezen
+het team werkt nog aan dit project
+niemand is toegewezen aan ‘{0}’
+een project heeft minstens één collega nodig
+{0} heeft nog werk in dit project
+er is niets af om samen te voegen
+de gebruiker heeft het werk gepauzeerd
+een team heeft maximaal {0} collega’s
+een naam is één woord, zoals Mia
+er is al een collega die {0} heet
+Colleo is niet geopend op je Mac.
+Tik op Deel in Safari.
+Kies ‘Zet op beginscherm’.
+Open Colleo daar en voer de code van je Mac in.
+Zelfde als dit apparaat
+Accounts zijn nog niet beschikbaar. De app zelf is gratis en heeft er geen nodig.
+Deze aanmelding is ergens anders gestart of duurde te lang.
+Google heeft de aanmelding niet bevestigd.
+#1601
+Het antwoord van Google was niet voor deze aanmelding.
+Dit Google-account heeft geen bevestigd e-mailadres.
+Beveilig je account
+De 6 cijfers uit de app
+Colleo heeft een tweede stap nodig, omdat dit account toegang geeft tot je computer. Scan dit met Google Authenticator of een andere authenticator-app.
+Ik kan het niet scannen
+Voer deze sleutel in de app in:
+Voer je code in
+Code
+Open je authenticator-app en voer de 6 cijfers voor Colleo in. Als je de app kwijt bent, gebruik dan een van je herstelcodes.
+Te veel foute codes. Wacht 15 minuten en probeer het opnieuw.
+Dat is niet de juiste code. Controleer of de klok van je telefoon goed staat en gebruik de nieuwste code.
+Bewaar deze codes
+Met elke code kun je één keer inloggen als je je authenticator-app kwijt bent. Schrijf ze op of bewaar ze in een wachtwoordmanager. Je ziet ze niet meer terug.
+Ik heb ze bewaard
+Onze server
+Je telefoon en iPad, verbonden en beveiligd. 200 uur live scherm per maand, 5 GB voor bestanden.
+Kies de server
+AI inbegrepen
+GLM 5.3 Flash ingebouwd in Colleo. Tot $15 aan AI-gebruik, minimaal $7,50, berekend tegen de officiële prijs van het model.
+#1621
+Kies de AI
+Allebei
+De server en de AI in één betaling.
+Kies allebei
+Log uit op dit apparaat
+Typ DELETE
+Verwijder mijn account
+Verlaat
+Dit beëindigt je abonnement direct en verwijdert het account en alles wat op onze server is opgeslagen. Je Mac en je projecten blijven onaangeroerd.
+Je betaling is onderweg
+Kies een abonnement
+Polar heeft het nog niet bevestigd. Dit duurt meestal een paar seconden.
+Betalen opent zo.
+Je account is opgeslagen.
+Ingelogd als {0}. Je account is klaar zodra een abonnement is betaald. Je kunt op elk moment opzeggen.
+Hallo {0}
+Server, betaald tot {0}
+Het serverabonnement is afgelopen. Je kunt je gegevens lezen tot {0}.
+Wijzigen, opzeggen of bonnen bekijken
+Ingelogd als {0}.
+#1641
+Je abonnement
+Verbind
+Open Colleo op je Mac, ga naar Instellingen, Telefoon & iPad, en kies Gebruik de server van Colleo.
+Scan op je telefoon de code die je Mac toont, of open
+Start op je Mac
+Open in Colleo Instellingen, Telefoon & iPad, en kies Gebruik de server van Colleo.
+Deze Mac verbinden?
+Ja, verbind
+Je Mac toont een nummer. Is dit het?
+Ga alleen verder als je net op de knop in Colleo op je eigen Mac hebt gedrukt. Een Mac die nu met dit account is verbonden, wordt losgekoppeld.
+Je Mac is verbonden
+Ga terug naar Colleo op je Mac. Daar staat de code voor je telefoon.
+Niet van deze site
+Ga terug en probeer het opnieuw.
+Log in bij Colleo
+Je hebt alleen een account nodig voor onze server of de inbegrepen AI. Nieuw hier? Dezelfde knop maakt je account aan.
+Ga door met Google
+Er is niets verwijderd
+Typ DELETE in hoofdletters om het account te verwijderen.
+Je account is verwijderd
+#1661
+Het abonnement is afgelopen en de opgeslagen gegevens zijn weg. De app op je Mac blijft werken.
+Betalen is niet bereikbaar
+Er is niets veranderd. Probeer het over een paar minuten opnieuw.
+Hier is niets
+Ga naar je account
+Privacy
+Voorwaarden
+Code voor je authenticator-app
+{0}% klaar
+Uitgeklapt
+Ingeklapt

@@ -177,7 +177,7 @@ struct PhonePane: View {
                             Image(systemName: d.name == "iPad" ? "ipad" : d.name == "Browser" ? "globe" : "iphone").font(.system(size: 17)).foregroundStyle(OB.ink2).frame(width: 22).accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text("\(d.name) \(d.id.prefix(4).uppercased())").font(.system(size: 13, weight: .medium)).foregroundStyle(OB.ink)
-                                Text((d.online ? "Open now" : "Last seen \(Date(timeIntervalSince1970: d.seen).formatted(.relative(presentation: .named).locale(Locale(identifier: "en"))))") + (d.push ? ", gets notifications" : ""))
+                                Text((d.online ? "Open now" : "Last seen \(Date(timeIntervalSince1970: d.seen).formatted(.relative(presentation: .named).locale(Words.shared.locale)))") + (d.push ? " · Gets notifications" : ""))
                                     .font(.system(size: 12)).foregroundStyle(OB.ink2)
                             }
                             Spacer()

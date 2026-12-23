@@ -217,7 +217,7 @@ final class TeamWindows {
 
     private func updateFilled() {
         var wanted: [String: (NSScreen, AnyView)] = [:]
-        for s in screens.screens(.dashboard) { wanted["d\(Self.id(s))"] = (s, AnyView(DashboardView(team: team, openSettings: openSettings, withChat: true))) }
+        for s in screens.screens(.dashboard) { wanted["d\(Self.id(s))"] = (s, AnyView(DashboardView(team: team, openSettings: openSettings, withChat: true).exactPlaces())) }
         for s in screens.screens(.wall) { wanted["w\(Self.id(s))"] = (s, AnyView(WallView(team: team, state: state))) }
         for s in screens.screens(.control) { wanted["c\(Self.id(s))"] = (s, AnyView(ControlCenterView(team: team))) }
         for (k, w) in filled where wanted[k] == nil {

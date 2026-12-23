@@ -32,6 +32,7 @@ FILES = {
     "/": ("app.html", "text/html"),
     "/app.css": ("app.css", "text/css"),
     "/app.js": ("app.js.txt", "text/javascript"),
+    "/words.txt": ("words.txt", "text/plain"),
 }
 POLICY = re.search(r'"Content-Security-Policy": "([^"]+)"', (W / "index.js").read_text())[1]
 
@@ -708,4 +709,5 @@ async def main():
     sys.exit(bool(errors))
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

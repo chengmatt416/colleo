@@ -1,0 +1,407 @@
+#1
+Unduh
+Jadi bos sebentar
+Pilih tugas. Tim Anda mengerjakannya di sini, dan Anda yang memutuskan.
+Gratis untuk Mac. Berfungsi dengan paket ChatGPT, Claude, atau Google yang sudah Anda miliki.
+Unduh untuk Mac
+Gratis. Tanpa perlu akun.
+Suara nyala
+Suara mati
+Rencana
+Papan
+Panggung
+Mulai rapat
+Obrolan
+Keputusan sejauh ini
+Serahkan
+Kerja
+Rapat
+Ponsel
+Panggil
+Selesai
+#21
+Mengerti. Kami ikuti itu.
+{n} dari {m} langkah
+Butuh Anda
+{who} menunggu jawaban Anda
+Jawab
+Semua langkah selesai
+Ide bagus. Saya pakai itu.
+Dicatat. Yang lain juga sudah tahu.
+Mengerti.
+Berikan langkah ke orang lain, atau tekan Mulai
+Hapus langkah ini
+Mulai
+Buka Panggung dan lihat mereka bekerja
+Tampilannya sekarang
+Mereka meninggalkan sesuatu di Papan
+Tinggalkan catatan untuk tim, atau lempar kartu
+Island menunjukkan ada yang butuh Anda
+Dua hal lebih mudah dibicarakan. Mulai rapat
+Jawab kapan pun Anda mau. Mereka berhenti bicara saat Anda bicara
+Periksa catatan. Lalu semua kembali bekerja.
+#41
+Akhiri rapat
+Konfirmasi, kembali bekerja
+Mac Anda, langsung
+Tahan untuk bicara dengan tim
+Pesan, @ untuk menyebut seseorang
+{who} bertanya
+Anda di bus. Mereka tetap bekerja.
+Ponsel Anda bergetar. Buka
+Putuskan dengan jempol
+Terima kasih! Kembali bekerja.
+Baiklah.
+Tahan tombol dan bicara
+Lihat sekitar, lalu ambil iPad
+Berikutnya: iPad
+Pena merah
+Pena biru
+Pena hitam
+Kirim ke tim
+Urungkan
+Lingkari yang perlu diubah, lalu kirim
+#61
+Saya mengerti maksud Anda. Lebih baik?
+Ketuk yang Anda mau
+Gambar
+Panggilan cepat
+Mulai panggilan cepat. Saluran tetap terbuka
+Bisukan
+Tutup
+Saya di sini. Bicara saja, saya urus.
+Mengubahnya sekarang
+Melakukannya berikutnya
+Menjawab Anda
+Itu saja, sampai jumpa!
+Menutup telepon
+Katakan sesuatu. Anda bisa menyela kapan saja
+Sekarang hal lainnya
+Gabungkan ke folder saya
+Folder Anda tidak berubah sampai Anda menggabungkannya.
+Siap!
+Lihat dulu
+Semua diperiksa
+#81
+Keputusan akhir di tangan Anda
+Tulis catatan, tempel tautan, atau @ seseorang
+{n} keputusan, semua milik Anda.
+Mudah, kami yang hosting
+Masuk dengan Google, ketik satu kode, selesai.
+per bulan
+Ponsel dan iPad Anda terhubung ke Mac dari mana saja
+Terkunci di perangkat Anda sendiri. Kami tidak bisa membacanya
+200 jam layar langsung dan 5 GB file per bulan
+Berhenti kapan saja
+Atur sekarang
+Di Cloudflare Anda sendiri
+Satu klik langsung masuk ke akun Anda sendiri.
+untuk kami
+Aplikasi ponsel dan iPad yang sama
+Hanya orang yang Anda izinkan yang bisa masuk
+Berlaku batas dan harga Cloudflare sendiri
+Tunjukkan caranya
+Untuk Mac saja dulu
+Tambahkan ponsel nanti, kapan pun Anda mau.
+#101
+Semua yang baru Anda lihat di Mac
+Saya siap
+Tetap Buka
+Apple belum mengenal Colleo, jadi Mac Anda bertanya sekali. Coba di sini dulu:
+Privasi & Keamanan
+“Colleo” diblokir untuk melindungi Mac Anda.
+Itu saja
+Kirim ke Mac Anda
+Colleo sedang dikirim
+Bagikan tautan
+Ponsel Anda juga perlu terhubung ke Mac?
+Aplikasinya tetap gratis.
+Buat situs web toko roti Anna
+Toko Roti Anna, online
+Anda yang memutuskan. Mereka yang membangun.
+Situs web sesuai keinginan Anda. Di aplikasi mereka bekerja di salinan, dan tidak ada yang digabungkan sebelum Anda setuju.
+Desain halaman
+Cari foto
+Tambahkan harga dan pesanan
+Periksa di ponsel
+#121
+Tulis pengumuman pembukaan
+Asumsi saya: harga dalam dolar. Tidak ada yang tayang sebelum Anda setuju.
+Tambahkan halaman tentang Anna
+Foto terbaru
+Bagaimana dengan ini?
+Harga dalam
+Bagaimana kesannya?
+Hangat
+Berani
+Tenang
+Malam
+Siap dikerjakan
+Orang bisa pesan online?
+Ya, silakan
+Tidak, hanya kunjungan
+Selesai
+Saat roti habis terjual
+Sebagian besar sourdough habis jam sepuluh.
+Catatan Theo
+Ramah dan singkat, ya
+#141
+Kebanyakan orang akan membukanya di ponsel. Saya sarankan jam buka di paling atas.
+Jam buka dulu
+Roti dulu
+Jam buka di urutan pertama
+Roti di urutan pertama
+Dan satu bagian di halaman bisa berubah tiap hari, supaya orang kembali lagi.
+Spesial hari ini
+Buat sederhana
+Menu spesial setiap hari
+Tanpa spesial harian
+Pelanggan bertanya soal pengiriman. Tawarkan?
+Ya, area terdekat
+Ambil di toko saja
+Perbesar tombolnya
+Sudah lebih besar. Lihat sekarang.
+Gambar mana yang menang?
+Pindahkan gambar ke kiri
+Sudah dipindah. Cepat sekali.
+Setelah itu, tambahkan versi bahasa Prancis
+Akan saya kerjakan berikutnya.
+#161
+Apakah harganya sudah benar?
+Ya. Tujuh, tiga, dan lima dolar, sesuai daftar Anna.
+Roti hangat mulai jam enam
+Masih panas. Cepat datang.
+Dipanggang saat Anda tidur
+Toko Roti Anna
+Roti
+Kunjungi kami
+Pesan
+Buka hari ini, 6 sampai 2
+Gratis antar area terdekat
+Hari ini: roti ara
+Sourdough
+Roti mentega
+Kue apel
+Kosongkan kotak masuk
+Kotak masuk kosong
+Anda yang memutuskan. Kotak masuk kosong.
+Di aplikasi ini bekerja di Mail Anda sendiri, di latar belakang, selagi Anda melakukan hal lain.
+Baca semua
+#181
+Urutkan buletin
+Balas Ben
+Arsipkan sisanya
+Pastikan tidak ada yang terlewat
+Asumsi saya: tidak ada yang dikirim atau dihapus sebelum Anda setuju.
+Catat semua janji yang belum selesai
+Delapan email
+Buletin
+Balasan sudah dimulai
+Lima buletin yang tidak pernah Anda buka. Bagaimana?
+Berhenti berlangganan
+Arsipkan
+Satu ringkasan seminggu
+Ben mengajak makan siang. Hari apa?
+Jumat
+Sabtu
+Tolak dengan ramah
+Yang butuh Anda
+Hanya Ben dan bank. Sisanya bisa menunggu.
+Jangan pernah kaku dengan teman saya
+#201
+Rekening koran ada satu pembayaran yang tidak jelas. Empat puluh sembilan dolar. Tandai?
+Tandai
+Tidak apa-apa
+Tandai pembayaran $49
+Pembayaran $49 aman
+Dan ibu Anda mengirim foto hari Minggu. Bisa saya masukkan ke album keluarga.
+Simpan
+Biarkan
+Simpan foto Ibu
+Biarkan foto Ibu
+Balasan untuk Ben sudah siap. Kirim?
+Kirim
+Simpan sebagai draf
+Tambahkan saya akan bawa makanan penutup
+Ditambahkan. Ben pasti suka.
+Mana yang terdengar seperti Anda?
+Persingkat balasannya
+Lebih singkat. Sekarang lebih baik.
+Setelah itu, lakukan ini setiap Jumat
+Akan saya atur berikutnya.
+#221
+Ada yang terlewat?
+Cuma rekening koran. Yang lain bisa tunggu.
+Ben
+Makan siang minggu ini?
+Terkirim
+Balasan siap
+Info toko, tips perjalanan, dan tiga lainnya
+Berhenti berlangganan
+Diarsipkan
+Ringkasan mingguan
+Bank
+Rekening koran Anda
+Ditandai
+Diperiksa
+Ibu
+Foto dari hari Minggu
+Di album
+Disimpan
+Senang sekali mendengar kabarmu!
+Halo Ben, terima kasih atas pesanmu.
+#241
+Makan siang! Boleh!
+Jumat bisa. Sampai jumpa jam 12 siang.
+Sabtu bisa. Sampai jumpa jam 12 siang.
+Minggu ini penuh. Bagaimana kalau minggu depan?
+Hari apa yang kamu suka?
+Aku bawa hidangan penutup.
+Tidak ada yang tersisa
+Lagi setiap Jumat
+Untuk Ben
+Carikan aku laptop yang bagus
+Laptop yang tepat
+Kamu yang memutuskan. Mereka yang membaca semuanya.
+Di aplikasi ini mereka membaca halaman asli, merangkum faktanya dalam satu tabel, dan memberi tahu apa yang tidak bisa diperiksa.
+Baca ulasan
+Cek harga hari ini
+Buat tabel
+Cari kekurangannya
+Tulis satu halaman
+Asumsiku: baru, untuk bepergian, harga dalam dolar. Belum ada yang dibeli.
+Minta harga lebih baik ke dua toko
+#261
+Baca 40 ulasan
+Harga hari ini
+Tersisa empat
+Apa yang paling penting?
+Harga
+Baterai
+Berat
+Sudah diurutkan untukmu
+Batasnya $1.200?
+Ya, tidak boleh lebih
+Bisa sedikit lebih
+Kekurangannya
+Dua dari empat hanya punya satu port.
+Harus muat di tas kecilku
+Satu toko punya Cedar bekas, hampir tiga ratus dolar lebih murah. Yang bekas ikut dihitung?
+Bekas boleh
+Baru saja
+Yang bekas juga dihitung
+Hanya yang baru
+Aku akan tambahkan seberapa mudah perbaikannya. Kamu pakai laptop bertahun-tahun.
+#281
+Tambahkan perbaikan
+Lewati
+Tampilkan kemudahan perbaikan
+Perbaikan tidak penting
+Bagikan tabel dengan Sam?
+Bagikan
+Untukku saja
+Tampilkan harga dalam euro
+Sekarang dalam euro, sesuai kurs hari ini.
+Angka atau batang?
+Tandai yang paling ringan
+Ditandai. Yaitu Delta.
+Setelah itu, buat halaman yang bisa dicetak
+Mana yang akan kamu pilih?
+Cedar. Paling awet, dan masih di bawah batasmu.
+Perbaikan
+Paling ringan
+Bekas
+Dibagikan dengan Sam
+Halaman cetak siap
+#301
+Lihat semua yang dilakukannya
+Apa yang dilakukannya sepanjang hari
+Di aplikasimu
+Ia mengeklik dan mengetik di aplikasi yang kamu punya, di jendela belakang. Kursor milikmu tetap bebas.
+Faktur
+Pekerjaanmu
+Satu tekanan membuka jalur yang tetap terbuka. Bicara, sela, ubah pikiran. Colleo mengaturnya sampai kamu menutup panggilan.
+Buat judulnya biru
+Setelah itu, cetak
+Jam berapa sekarang di Paris?
+Timmu
+Hingga delapan rekan, masing-masing dengan nama, peran, dan suara. Semua bekerja di salinan terpisah sampai kamu menggabungkannya.
+Digabungkan
+Pertanyaan
+Ia bertanya sekali, dengan huruf besar. Tekan angka, klik, atau ucapkan. Return mengizinkan, Esc menolak.
+Dari ponselmu
+Pantau Mac secara langsung, jawab, bicara dengan tim, atau ambil alih tetikus. Ini aplikasi web, jadi tidak perlu app store.
+Di setiap layar
+Beri setiap layar tugas. Di layar yang hanya milikmu, Colleo tidak pernah mengeklik, mengetik, atau melihat.
+Hanya milikku
+#321
+Dasbor
+Agen sedang bekerja
+Ketuk layar untuk mengubah tugasnya
+Memori
+Ia mengingat apa yang kamu ceritakan tentang dirimu, dalam bagian-bagian kecil. Lihat setiap bagian, perbaiki, atau hapus.
+Gaya
+Alat
+Email singkat dan ramah
+Faktur dikirim ke Anna
+Draf tetap di Catatan
+Lupakan ini
+Menggambar dan game
+Satu goresan bisa mengikuti seluruh kurva, dengan kecepatan dan tekanannya sendiri. Di game sederhana ia bereaksi tanpa bertanya ke model.
+Kunci API
+Model di Mac ini
+Paket ChatGPT
+Kuncimu
+Modelmu sendiri
+Tambahkan paket ChatGPT, Claude, atau Google untuk memberi proyek ke tim.
+mengambil alih saat yang di atas habis
+#341
+jalan duluan
+Mulai dengan demo. Tidak perlu paket dan tidak perlu kunci.
+Tugas kecil
+Proyek
+Colleo menjalankan Claude Code resmi dengan akunmu sendiri. Anthropic belum menyatakan apakah aplikasi boleh melakukan itu.
+Colleo bertanya sebelum beralih ke kunci berbayar.
+Tidak ada yang keluar dari Mac kamu.
+Apa yang sudah kamu bayar?
+Colleo memakai itu. Kamu yang pilih urutannya.
+Tekan Esc dua kali untuk hentikan semua
+Cobalah. Tekan tombol itu dua kali.
+Semua berhenti. Tekan sekali lagi untuk lanjut.
+Penggabungan selalu menunggumu
+Rekan bekerja di salinan. Foldermu hanya berubah saat kamu menekan Gabung.
+Kamu pilih seberapa sering ia bertanya
+Mode Izin bertanya sebelum mengirim, menghapus, membayar, atau masuk. Mode Otomatis, bawaannya, tidak.
+Kami tidak mengawasi
+Tanpa telemetri dan tanpa akun. Layarmu hanya dikirim ke AI yang kamu pilih.
+Versi
+Gratis dan sumber terbuka (MIT)
+#361
+macOS 14 atau lebih baru, Apple silicon
+iPhone dan iPad
+Aplikasi web di Layar Utama, dengan notifikasi dan Apple Pencil
+Layar kedua
+iPad lewat Sidecar, tanpa perlu server
+Windows dan Linux
+Pratinjau dengan fitur lebih sedikit, di GitHub
+Paket AI
+ChatGPT, Claude, Google AI
+Kunci AI
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, dan lainnya
+Di Mac milikmu
+Ollama, LM Studio, vLLM
+Suara ke teks
+Bawaan macOS, atau model yang diunduh. Hingga 99 bahasa
+Tim
+Hingga 8 rekan, proyek sebanyak yang kamu mau
+Bekerja dengan agen lain
+Server MCP untuk Claude Code, Codex, dan Cursor
+Privasi
+#381
+Ketentuan
+Apa yang keluar dari komputermu
+Kode sumber
+Semua unduhan
+Ketentuan kecil, dalam huruf besar
+Akun
+Colleo tidak berafiliasi dengan OpenAI, Anthropic, Google, Apple, atau Cloudflare.

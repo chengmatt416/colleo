@@ -1,0 +1,1755 @@
+#1
+Antigravity CLI (agy) är inte installerat. Installera det från antigravity.google/docs/install och logga sedan in här.
+Inloggningen avbröts.
+Använd AGY som huvudmodell
+MYCKET RISKABELT
+Använd mitt Antigravity-abonnemang
+Autorouter
+Anpassad ({0})
+Kontrollera igen
+Antigravity Gemini-kvot
+Uppdatera
+Veckofönster
+{0}: {1} procent kvar
+Slutför inloggningen på sidan som Antigravity öppnade i din webbläsare.
+Avbryt
+Öppnades ingen sida? Öppna inloggningssidan
+Försök igen
+Logga in med Antigravity
+Kör agy login åt dig och växlar sedan Colleo till ditt Antigravity-abonnemang. Antigravity behåller sin egen inloggning; Colleo ser den aldrig.
+Hjärnan svarade inte. Försök igen om en stund.
+Lokalt
+#21
+onåbar ({0})
+{0} kl. {1}
+Rapport kopierad
+Kunde inte kopiera
+Stoppad: läget ändrades.
+Hej, jag är Colleo. Håll in taltangenterna och berätta vad jag ska göra.
+Sök efter uppdateringar…
+Inget mikrofonljud
+Startar hjärnan
+Ingen hjärna att prata med: Live är av
+Demo
+{0} · {1} fps
+Hitta den tydligaste knappen på skärmen och säg vad den gör. Testkörning: ändra ingenting.
+rulla nedåt
+Den första titten stoppades innan den var klar.
+Testkörningen stoppades innan den var klar.
+Stoppad
+Stoppad innan den var klar.
+Mikrofonen stoppades: Live är av
+Mikrofonen stoppades: inget ljud
+#41
+Mikrofonen är inte tillgänglig
+Startar
+Nästa: {0}
+Uppfattat: {0}
+Övertagande fungerar i bakgrundsläget
+Körläget använder redan din mus.
+Byt till bakgrundsläget först: det här läget gör aldrig något.
+Tillåt Inmatningsövervakning först
+Kopierad
+Inte ansluten till hjärnan.
+Infogar
+Inget att infoga
+Infogning kördes inte
+Testkörning: planerad, inget skrevs
+Infogad
+Uppgiften stoppades innan den hann slutföras.
+Misslyckades: {0}
+Skrev ”{0}”
+Klickade
+Dubbelklickade
+#61
+Tryckte på {0}
+Rullade
+Drog
+Ritade ett streck
+Spelade upp av sig själv i upp till {0} s
+Flyttade
+Väntade {0} ms
+Sa ”{0}”
+Klar
+Tittade närmare
+Tryckte
+Fokuserade
+Öppnade {0}
+Pekade
+Pekade på ”{0}”
+Rensade ritningarna
+Codex CLI är inte installerat. Installera det (github.com/openai/codex) och logga sedan in här.
+Använd mitt ChatGPT-abonnemang
+Slutför inloggningen på sidan som Codex öppnade i din webbläsare.
+Logga in med ChatGPT
+#81
+Kör codex login åt dig och växlar sedan Colleo till ditt ChatGPT-abonnemang. Codex öppnar sin inloggningssida och behåller sin egen inloggning; Colleo ser den aldrig.
+Flytta upp {0}
+Flytta ned {0}
+Ta bort {0}
+Logga in på AGY eller Claude Code, eller spara en API-nyckel, så att en annan kan ta över.
+Den första arbetar. Nästa tar över när ett abonnemang är slut.
+Lägg till ett annat abonnemang eller en nyckel som tar över när den här är slut.
+Lägg till
+Innan en betald nyckel används
+Fråga mig
+Använd den bara
+RISKABELT
+Osäker anslutning
+Stabil anslutning
+På
+Slå på Tillåt körläge i Inställningar först
+Testkörning
+Bakgrund
+Körläge
+Guide
+#101
+Visar vad den skulle göra. Inget klickas.
+Arbetar i dina appar medan du fortsätter jobba. Pekaren står stilla.
+Använder din riktiga mus och ditt tangentbord. Rör på musen för att ta över.
+Förklarar, pekar och ritar. Du klickar; den gör aldrig något.
+{0} styr den här Mac-datorn
+Stoppa
+I dag
+I går
+Tidigare
+Sök uppgifter
+Inga uppgifter ännu
+Inga uppgifter matchar din sökning
+Spela upp igen i Testkörning
+Kopiera logg
+{0} {1} · {2} · {3} åtgärder · {4}
+Se
+Skicka
+Tänk
+Agera
+App
+#121
+Kontrollera
+Väntade på dig
+{0} {1} ms
+Åtgärd {0}, {1}, {2} sekunder: tänk {3} millisekunder, agera {4}
+Ollama, på den här Mac-datorn
+Data stannar på den här Mac-datorn
+Data skickas till {0}
+Demo körs på den här Mac-datorn och gör aldrig något. Den visar en plan och var den skulle agera. Välj en riktig modell för att få arbete gjort.
+En testkörning utan modell, utan nyckel och utan behörighet: Colleo gör om orden till en rullning och visar den. Inget rör sig, inget spelas in och inget lämnar den här Mac-datorn.
+Startar Colleo på den här Mac-datorn
+Klar{0}: ”{1}” blev en rullning, utan modell. Testkörning, inget rörde sig.
+Se hur det fungerar först: testa ”{0}”
+Testa ”{0}” igen
+Se hur det fungerar först: testa {0}
+Ingen nyckel · testkörning
+Demomodell
+Tittar du bara? Använd demomodellen
+En skriptad modell utan nyckel och utan nätverk, för en första titt
+Inloggad på den här Mac-datorn
+Frågar Codex igen om du är inloggad
+#141
+Letar efter agenter som är inloggade på den här Mac-datorn
+Inget ChatGPT-abonnemang är inloggat på den här Mac-datorn ännu.
+Codex finns på den här Mac-datorn men är inte inloggat med ChatGPT. Logga in för att använda ditt ChatGPT-abonnemang, utan API-nyckel.
+Har du ett ChatGPT-abonnemang? Colleo kan använda det via Codex, OpenAI:s eget verktyg, utan API-nyckel.
+Colleo frågar bara varje verktyg om det är inloggat. Den öppnar aldrig deras inloggningsfiler.
+Veckokvot {0}% kvar
+Inkluderar AGY Live Voice
+Vald
+{0}: vald
+Ställ in manuellt
+En API-nyckel, sparad i Nyckelhanteraren, eller en modell som körs på den här Mac-datorn
+Öppna
+ChatGPT-abonnemang: {0}
+Tjänst
+Välj en tjänst
+Företaget eller routern vars API-nyckel du använder
+Skaffa en nyckel
+Öppnar {0} i din webbläsare
+Nyckel sparad, inte verifierad
+Nyckel sparad i Nyckelhanteraren
+#161
+Ersätt
+Ersätt nyckel
+Klistra in en ny {0}-nyckel
+Klistra in din {0}-nyckel
+{0} API-nyckel
+Kontrolleras med {0} och sparas sedan i nyckelringen Inloggning, aldrig i en fil. Retur gör detta.
+Kontrollerar
+Kontrollera och spara
+Kontrollera och spara nyckel
+Frågar {0} om nyckeln fungerar (en kostnadsfri begäran, ingen skärmbild) och sparar den sedan i nyckelringen Inloggning
+Spara utan att kontrollera
+Sparar nyckeln i nyckelringen Inloggning utan att fråga {0}
+Kunde inte spara i Nyckelhanteraren. Försök igen.
+Sparad som {0} i din nyckelring Inloggning.
+Modell
+Modellnamn
+Modell-ID för {0}
+Endast {0}
+Hela skärmen
+Endast den här Mac-datorn
+#181
+Hör
+Resultat för Jev: Jev Lindqvist
+Ingen sökning ännu
+Övning: Katalog
+Sök personer
+Sök
+”Sök i katalogen efter Jev”
+Vilande sfär · tryck eller skriv
+knapptext
+Inte vald
+Välj {0} för {1}
+Av
+Jag förstår
+Fortsätt
+Godkänner vad som skickas och till vem, och går sedan vidare. Inget skickas före detta.
+Slutför inställningen. Du kan ändra allt detta i Inställningar.
+Går till Röst
+Går till {0}
+Går till nästa steg
+Alla fyra steg klara. Övning, valfritt.
+#201
+Steg {0} av {1}: {2}
+Tillbaka
+Går till föregående steg. Esc går också tillbaka.
+Hoppa över
+Behåller förvalen och går till {0}
+Behåller förvalen och slutför inställningen
+{0} av 3 tillåtna
+Godkänn vad som skickas först
+Välj din agent
+Den planerar varje steg. Använd ett konto som redan finns på den här Mac-datorn, eller ställ in ett.
+Vad som skickas och till vem
+Inget lämnar din Mac förrän du godkänner det.
+Alla tillåtna
+Colleo kan se, höra och agera. Inget mer att göra här.
+Låt Colleo se, höra och agera
+Tillåtna fälls ihop. Varje knapp öppnar rätt sida i Systeminställningar.
+Prata med den
+Välj en talmodell för att behålla din röst på den här Mac-datorn. Svar visas skrivna på skärmen.
+Träffa ditt team
+Kollegor gör det riktiga projektarbetet. Ställ in dem en i taget; en räcker för att börja.
+#221
+Testa tryggt
+Valfritt. En övningsapp, precis här; inget på din Mac rörs.
+Dela
+Privat läge: en app
+Standarder för konfidentiellt valv
+Signerade appar kan godkännas i grupp senare. Osignerade eller ad hoc-binärer, terminaler, skal, skriptvärdar och lösenordshanterare förblir exkluderade som standard.
+App att dela
+Välj en app
+App att dela i privat läge
+Endast den här appens fönster skickas. Resten är svart.
+Trycker på knappar och skriver åt dig. Stannar så fort du rör musen.
+Skärminspelning
+Se din skärm, så den vet var den ska klicka.
+Mikrofon
+Hör dig medan du håller nere pratknapparna.
+Tillåten
+{0}: tillåten
+Tillåt
+Öppna Inställningar
+Nästa
+#241
+Inte än
+{0}: inte tillåten än
+Tillåt {0}
+Öppna Systeminställningar för {0}
+Din Mac begränsar mikrofonåtkomst.
+Visa mig
+Kör igen
+Colleo söker i en övningskatalog i bilden ovan. Inget på din Mac rörs.
+Övning: {0}
+Eller gör en torrkörning på din egen skärm
+Eller testa ”{0}” på din skärm
+Gör en torrkörning på din egen skärm
+Testa {0} på din skärm
+Torrkörning: Colleo tittar och planerar på din riktiga skärm, och klickar inte på något. Använder modellen du valde.
+Läge
+Bakgrund: agerar åt dig
+Guide: pekar, du klickar
+Tryck på Esc två gånger för att stoppa allt, när som helst.
+Tryck på Escape två gånger för att stoppa allt, när som helst.
+Den frågar alltid innan den skickar, raderar, köper, betalar eller hanterar lösenord.
+#261
+För vaga mål frågar Colleo eller ger val i Colleo-listen.
+Öppna Colleo vid inloggning
+Startar Colleo när du loggar in
+Kom ihåg mina senaste uppgifter
+Sparas på den här Macen. En kort sammanfattning följer med varje förfrågan.
+Minne av dina senaste uppgifter och angivna inställningar
+Öppna Colleo när som helst från menyradssymbolen, eller öppna appen igen från Finder.
+öppnar Colleo från vilken app som helst, även när menyradssymbolen är dold.
+Tryck på {0} för att öppna Colleo från vilken app som helst, även när menyradssymbolen är dold.
+Planerar på din skärm
+Kördes direkt. Torrkörning, inget flyttades.
+Planerade {0} steg. Inget klickades.
+Hittade ett resultat: Jev Lindqvist.
+En app
+Se den söka i en övningsapp.
+Du sa: sök efter Jev i katalogen.
+Klickar på sökfältet
+Skriver Jev
+Trycker på Sök
+Klart. Din pekare rörde sig aldrig.
+#281
+Håll nere
+för att prata, i vilken app som helst.
+Eller tryck på
+för att skriva från vilken app som helst — ingen mikrofon behövs.
+Eller tryck på {0} för att skriva från vilken app som helst, ingen mikrofon behövs.
+AGY Live Voice Mode redo
+Använder din Antigravity-prenumeration (antigravity-live:auto) med avbrott och utan API-nycklar.
+Ingen nyckel
+Läs även upp svar
+Av som standard. Svar skrivs alltid på skärmen; detta läser upp dem också.
+Slår på eller av upplästa svar. Svar skrivs på skärmen oavsett.
+Svarsröst
+På den här Macen
+Spela ett testsvar
+Läser upp en exempelfras med den valda rösten. Ingen mikrofon behövs.
+Uppläst på den här Macen. Inget lämnar den.
+Varje svars text skickas till OpenAI.
+Kräver en OpenAI-nyckel. Tills dess läses det upp på den här Macen.
+Tal till text
+Tal på enheten ingår inte i denna hjärna. Colleo.dmg innehåller det. Du kan fortfarande använda molnet.
+#301
+Din röst stannar på den här Macen, så Live-läget förblir av. Texten av det du säger skickas fortfarande till din modell.
+Rekommenderad · {0}
+Hämtar {0} %
+Hämta
+Hämta {0}
+Hämtar {0} en gång från Hugging Face, kontrollerar varje fil och behåller sedan din röst på den här Macen
+Avbryt hämtning
+Stoppar hämtningen av {0}. Inget halvhämtat sparas.
+Används
+{0}: används
+Använd
+Använd {0}
+Redan på den här Macen. Gör om ditt tal till text här.
+Molnet
+Ingen hämtning. Din röst följer med din förfrågan, till de företag du godkänt.
+Tal till text i molnet: används
+Använd tal till text i molnet
+Skickar din röst med din förfrågan istället för att behålla den på den här Macen
+Hämtningsförlopp
+{0} procent
+#321
+Colleo · {0}
+Klicka för att visa eller dölja statusdialogen
+Lyssnar…
+Din tur. Lämna tillbaka när du är klar
+Pausad: du flyttade musen
+Pausad
+Använder din mus ·
+Lyssnar, prata när som helst
+Tänker…
+Arbetar…
+Väntar på dig
+Något gick fel
+Ansluter…
+Redo
+Nej
+Godkänn
+Avfärda
+Plan · {0} av {1}
+Lämna tillbaka
+Återuppta
+#341
+Flytta musen för att pausa · Esc två gånger stoppar
+Klicka för att öppna Colleo-listen
+Stoppa uppgift
+Svara…
+Colleo startar. Den här sidan fylls i om ett ögonblick.
+Den här versionen av Colleo har en nyare mobilapp. Dina telefoner förblir anslutna.
+Den körs i ditt eget Cloudflare-konto, där en gratisplan normalt räcker. Endast du och medlemmarna i det kontot kan logga in, och varje enhet behöver också en kod från den här Macen. Planer, chatt och anslagstavlebilder kopieras dit.
+Se ditt teams framsteg, svara på frågor, chatta, rita och prata från din telefon eller iPad.
+Colleos server
+Använd Colleos server
+Din egen server
+Gratis med de flesta Cloudflare-konton. Tar cirka fem minuter att ställa in.
+Ställ in min egen
+Inte nu
+Skapa en nyckel hos Cloudflare
+Sidan är ifylld åt dig. Välj Continue to summary, sedan Create Token. Om ”Access: Service Tokens” inte finns i listan lägger du till den med Edit.
+Öppna Cloudflare
+Klistra in den här
+Colleo använder den en gång för inställningen och sparar den inte. Du kan radera den hos Cloudflare efteråt.
+Klistra in nyckeln
+#361
+Uppdatera
+Ställ in
+Logga in i din webbläsare. Den visar det här numret:
+Nummer {0}
+Om den visar ett annat ska du inte fortsätta där.
+Öppna sidan igen
+Ställer in
+Det här tar ungefär en minut.
+En sak till behövs.
+Den här Macen är inte ansluten till din telefonserver just nu. Den försöker igen av sig själv.
+Anslut en telefon eller iPad
+Anslut en till
+Uppdatera mobilappen…
+Webbläsare
+Öppna nu
+Sågs senast {0}
+Ta bort
+Telefoner får se den här Macens skärm
+Endast medan du tittar på den. Dina kollegors egna fönster kan alltid ses.
+Telefoner får styra den här Macen
+#381
+Din egen mus och ditt tangentbord, från en parkopplad telefon eller iPad, efter att du tryckt på Styr där. Den som håller i den upplåsta enheten kan då göra det du kan göra här.
+Du använder Colleos server som {0}. Det dina telefoner ser förseglas på den här Macen först.
+Öppna min kontosida
+Du loggar in på {0} som {1}. Alla i ditt Cloudflare-konto kan också logga in, med sin Cloudflare-inloggning, och behöver en kod från den här Macen för att ansluta en enhet.
+Stäng av…
+Stänga av appen för telefon och iPad?
+Stäng av
+Alla telefoner kopplas bort och det de såg raderas från servern. Din plan fortsätter tills du säger upp den på din kontosida.
+Alla telefoner kopplas bort och det de såg raderas från servern. Den tomma servern ”{0}” finns kvar i ditt Cloudflare-konto tills du raderar den där.
+Kod med adressen {0}
+Logga in som {0}. På en iPhone eller iPad lägger du till sidan på hemskärmen och öppnar den där.
+Logga in med {0}, eller med Cloudflare om du är medlem i kontot. På en iPhone eller iPad lägger du till sidan på hemskärmen och öppnar den där.
+Den fungerar en gång, i tio minuter.
+Skyddar den med din inloggning
+Vilket konto ska den köras i?
+Endast guide
+Din mus
+Torrkörning
+Hur det fungerar
+Inmatningsläge
+#401
+Hastighet
+Försiktig
+Normal
+Snabb
+Säkerhet
+Vänta på mitt svar
+Smart säkerhetskontroll
+Av: enkla ordregler avgör vad som kräver ditt OK.
+Arbetsplaner
+Starta planer av sig själva
+Riskfyllda steg frågar oavsett.
+Tid att granska
+{0} sekunder
+På Macens skärm
+Förloppsnotis
+Ön längst upp
+Liveförhandsvisning
+Översiktsanimationer
+Ljud vid viktiga ögonblick
+När ett projekt är klart eller behöver dig.
+#421
+Rita vägledning
+Röst och minne
+Läs upp svar på Macen
+Kom ihåg det som är viktigt för dig
+Colleo liveförhandsvisning
+PAUSAD
+ARBETAR
+Colleo planförlopp
+Arbetar på det
+Fungerade inte
+Hoppades över
+Inte påbörjad
+Föreslagen plan
+Plan
+Släpp den här planen (Esc)
+Stäng planen
+Släpp den här planen
+Ändrar planen…
+{0} av {1} klara
+Jag antog:
+#441
+Visar detaljerna
+Steg
+Ta bort det här steget
+Flytta upp
+Flytta ned
+Ge det här steget till någon annan
+{0} görs av {1}. Ändra
+Dra för att ändra ordning
+Be om en ändring…
+Lägg till något…
+Pausa
+Starta
+Startar om {0} s
+Hittar ett annat sätt
+Allt klart
+{0} av {1}
+{0} tidigare
+{0} till
+Planens förlopp: {0}, {1}
+Säg vad som ska ändras, eller ”kör på”…
+#461
+Lägg till i planen, eller fråga…
+Fråga Colleo…
+Fråga Colleo
+Starta ett samtal{0}
+Starta ett samtal
+Nästa begäran får en plan först. Klicka för att stänga av.
+Gör en plan för nästa begäran
+Gör en plan först
+Colleo använder din mus för den här uppgiften. Klicka för att stoppa.
+Låt Colleo använda din mus och ditt tangentbord för den här uppgiften
+Låt Colleo använda min mus och mitt tangentbord
+Samtalstid
+Slå på ljudet
+Stäng av ljudet
+Lägg på
+Allmänt
+Modell och röst
+Säkerhet och integritet
+Kollegor
+Telefon och iPad
+#481
+Minne
+Skärmar
+Kortkommandon
+Hur Colleo arbetar för dig.
+Vad som tänker, lyssnar och talar.
+När Colleo frågar dig och vad macOS låter den göra.
+Vem som arbetar med dina projekt och med vilket verktyg.
+Ditt team i fickan, var du än är.
+Vad Colleo kommer ihåg om dig.
+Vad var och en av dina skärmar är till för.
+Globala tangenter för att kalla in, prata eller stoppa.
+Mer
+Inställningsguide…
+Version {0}
+Ansluten
+Offline
+Inaktiv
+Ändra…
+Styrning
+Rita vägledning på skärmen
+#501
+Pilar, markeringar och anteckningar. Esc rensar dem.
+Återgå till fokus efter sändning
+Av: en plan väntar på dig. Riskfyllda steg frågar oavsett.
+Visa förloppsanteckningen
+En kom-ihåg-lapp uppe till höger medan en plan körs.
+Förhandsvisning, uppdateringar och hjälp
+Visa en direktsänd förhandsvisning
+Ett litet fönster med appen som Colleo arbetar i.
+Uppdateringar
+Gå tillbaka till {0}…
+Vad du frågade tidigare
+Öppna historik
+Diagnostik
+Kopiera rapport
+Misslyckades
+Leverantör och modell
+{0} (MYCKET RISKFYLLT)
+Status
+Försök igen
+Ingår i din Colleo-plan.
+#521
+Vem som gör småsysslor
+AGY-röst redo
+Prata när som helst, även medan den arbetar. Din plan, ingen API-nyckel.
+Röst
+Systemstandard
+Läs upp svar högt
+Omvandla tal till text
+Skicka till leverantör
+Behåll rösten på den här Mac-datorn
+Testa
+Snabbare anslutning till Claude Code
+Direktanslutning till AGY
+API-nyckel (Nyckelhanterare)
+Nyckel
+Sparad
+Klistra in nyckel…
+Klistra in nyckel
+Spara
+Godkännandeläge
+Åtgärdsläge
+#541
+Tillåtelse (frågar)
+Auto (kör)
+Apple Intelligence på den här Mac-datorn avgör vilka steg som behöver ditt OK. Stäng av på en långsammare Mac; då avgör enkla ordregler.
+Tillåt Drive-läge
+Använder din riktiga pekare och ditt tangentbord. Tryck på Esc två gånger för att stoppa.
+Skärmdelning och minne
+Kom ihåg senaste uppgifter
+{0} sparade uppgifter
+Rensa
+Tryck för att prata (håll ned)
+Öppna Colleo-fältet
+Ingen
+Nödstopp
+Starta eller avsluta ett samtal
+Walkie-talkie till ditt team (håll ned)
+Alternativt stopp
+Dubbel-Esc stoppar alltid allt. Reserverade macOS-kortkommandon hoppas över automatiskt.
+Återställ ⌃Space
+Färre alternativ
+Fler alternativ
+#561
+Slå på Tillåt Drive-läge i Säkerhet och integritet först
+Använd privat läge i stället
+Dela hela skärmen
+Innan Colleo startar
+Tryck på tangenter
+Ändra
+Förstå tal med
+Tal på enheten ingår inte i den här hjärnan. Colleo.dmg innehåller det.
+Tal på enheten kräver Python 3.12 eller 3.13.
+Rekommenderas för den här Mac-datorn
+Din röst skickas till en molntjänst. Välj Apple Speech, eller hämta en modell nedan (från Hugging Face), för att transkribera på den här Mac-datorn i stället, utan nyckel.
+Används för samtalsknapparna, röstsamtal och din telefon. Din röst stannar på den här Mac-datorn; texten av det du säger skickas fortfarande till din modell. Direktläget förblir av medan en modell här används, eftersom det strömmar din röst till sin modell.
+Slå på Apple Intelligence i Systeminställningar för att använda detta.
+Apple Intelligence förbereds fortfarande. Försök igen senare.
+Den här Mac-datorn kan inte köra Apple Intelligence.
+Detta kräver macOS 26 och Apple Intelligence.
+Uppgift: {0}\nSteg: {1}
+Vad steget i sig gör, bedömt efter kontrollen det använder, inte efter hela uppgiften
+Inget på anslagstavlan än
+Dina kollegor lägger bilder, videor, länkar och anteckningar här medan de jobbar.\nSläpp en fil här eller skriv en anteckning nedan så kan alla läsa den.
+#581
+Flytta längst fram
+Tillbaka till anslagstavlan
+Öppna {0}
+Fråga {0} om det
+Ta bort från anslagstavlan
+Även på
+Live i {0}
+Presentation av {0}
+Scenen är tom
+När en kollega jobbar i en app ser du fönstret här i realtid.\nPresentationer de gör åt dig visas också här.
+Steg {0} av {1}, {2}
+Visa {0}, {1}
+{0}, {1} av {2}
+Föregående bild
+Nästa bild
+Låt {0} presentera
+Framsteg, frågor och problem visas här. Skriv till alla, eller skriv @ för att välja en kollega.
+Meddela teamet, @ för någon
+Teamchatt
+Byt till ett annat projekts chatt
+#601
+Skriv till {0}
+Du: {0}
+Problem:
+{0} behöver ett beslut
+Svara
+Något annat…
+Lägg en bild, video eller PDF på anslagstavlan
+Håll ned, säg ett namn och ditt meddelande
+Håll ned för att prata med teamet
+Alla
+Hela teamet
+Meddelande till teamet
+Alla projekt
+Starta ett möte
+Öppna mötet
+Chatt
+Chatt, {0} nya
+{0}, {1} nya
+Alla steg är klara. Titta på ändringarna och slå sedan ihop dem.
+{0} av {1} steg klara.
+#621
+I ett möte
+Fastnat
+Arbetar
+Ledig
+Ett
+Två
+Tre
+Fyra
+Fem
+Sex
+Sju
+Åtta
+Nio
+Inget pågår
+{0} projekt
+Ett projekt, och det behöver dig
+{0}, {1} behöver dig
+Ett projekt, redo för dig
+{0}, {1} redo för dig
+{0} går bra
+#641
+Gör en plan
+Colleo är inte ansluten än. Försök igen om en stund.
+Lägg på anslagstavlan
+Vad ska göras? Nämn en kollega eller överlåt det till Colleo
+Skriv en anteckning, klistra in en länk eller @ någon
+Vad ska de göra?
+Säg något till {0}
+Berätta för teamet, @ för någon
+Lägg till i planen
+Nytt projekt
+{0} av {1} steg
+Alla steg är klara. Din mapp är oförändrad tills du slår ihop.
+Titta på det
+Väntar på sin första uppgift
+Klar
+Ge den arbete
+{0} frågar: {1}
+Jag behöver ett beslut
+{0} av {1} steg klara
+Ändra namnet eller vem som jobbar med det
+#661
+Löst
+Teamet är redo. Berätta nedan vad de ska göra; du ser en plan innan någon börjar.
+Pausad. Ingen jobbar förrän du återupptar.
+Klart och sammanslaget i din mapp.
+Stoppad efter {0} av {1} steg.
+Se {0} live
+Alla steg är klara
+{0} filer ändrade: {1} rader tillagda, {2} borttagna. Din mapp är oförändrad tills du slår samman.
+Din mapp är oförändrad tills du slår samman.
+Slå samman i min mapp
+Visa ändringarna
+Live
+Välj vem som jobbar med det.
+Välj en mapp.
+Ingen än
+jobbar med
+jobbar med
+Ny webbplats
+Projektets namn
+i mappen
+#681
+Välj…
+Välj mappen
+Mapp: {0}
+och först ska de
+lägga till ett kontaktformulär
+Vad de gör först. Du kan lämna detta tomt.
+”{0}” har ingen versionshistorik (git) än. Colleo startar en så att dina kollegor kan jobba på kopior.
+Vem ska jobba med det?
+Skapa projektet
+Gör planen
+Du ser planen innan någon börjar.
+Vill du verkligen ta bort det? Din mapp finns kvar.
+Ta bort projektet
+Upptagen med {0}
+Välj projektets mapp, eller skapa en ny
+Anslagstavla
+Scen
+om ”{0}”:
+Inkluderad AI
+Använd denna mapp
+#701
+Ditt team behöver dig
+Ett problem i ditt projekt
+Ditt team
+Det finns inget projekt än. Ge ditt team något att göra först, och prata med dem här.
+Säg ett namn och sedan ditt meddelande
+Jag hörde inte det
+Mikrofonen är inte tillgänglig.
+Design och frontend
+Server och data
+Testning och granskning
+Research och skrivande
+Appar för telefoner
+Automatisering
+Data och diagram
+Lite av varje
+Ge den här kollegan ett namn.
+Kollegor jobbar via ditt eget Claude-, ChatGPT- eller Google-konto. Ställ in ett för att börja. Du kan lägga till de andra senare.
+Ställ in ett kodverktyg för dina kollegor
+{0} är i ditt team
+Hör {0}
+#721
+Hej, jag heter {0}. Trevligt att träffas.
+Spelar upp den här kollegans röst
+Namn
+Till exempel Mia
+Ett ord. Du använder det för att prata med den här kollegan.
+Bra på
+Till exempel design och frontend
+Colleo använder detta för att avgöra vem som gör vad.
+Färg
+Färg: {0}
+Ger den här kollegan färgen {0}
+Jobbar med
+Läser projektmappen och skickar det arbetet behöver till {0}, via ditt eget konto.
+Lägg till {0}
+Lägger till den här kollegan i ditt team och går vidare till nästa
+Kollegor gör det riktiga projektarbetet, var och en i sin egen kopia. Ställ in dem en i taget; en räcker för att börja.
+Mötet är slut.
+Pratar
+Tänker
+Arbetet pausat
+#741
+Ett ögonblick…
+Kolla anteckningarna. Sedan återgår alla till jobbet.
+Bara prata. Säg ett namn för att fråga någon direkt.
+Eller skriv…
+Avsluta möte
+Beslutat hittills
+Vad ni beslutade
+Skriver anteckningarna…
+Inget än
+Inget
+Fortfarande öppet
+Tillbaka till jobbet
+Bekräfta, tillbaka till jobbet
+Släng dessa anteckningar
+Klicka för att se
+Projektets förlopp
+Behöver dig
+{0} väntar på ditt svar
+Senare
+Det stannar på översikten
+#761
+Översikt
+Stäng
+Svara {0}…
+Öppna chatten
+Meddelande från {0}
+{0} klar sedan tidigare
+behöver dig
+Din tur: titta och slå sedan samman
+dess skapare
+Nytt
+Lägg till en kollega
+Ställ in ett av verktygen nedan för att börja.
+Inga kollegor än. Lägg till en för att lämna över riktigt projektarbete.
+Visa projektet i ön
+Ljud när ett projekt är klart eller behöver dig
+Inte installerat på den här Mac-datorn
+{0} läser projektmappen och skickar det arbetet behöver till {1}, via ditt eget konto.
+Vald av Colleo
+Lyssna
+Hej, jag heter {0}.
+#781
+Får ta hela skärmen
+Alltid
+Aldrig
+Frågar varje gång
+Vill du verkligen ta bort {0}?
+Om dig
+Hur du vill ha det
+Dina appar och verktyg
+Ditt arbete
+Projekt
+Personer
+Kom ihåg mig
+Bara från dina egna ord, sparade på den här Mac-datorn. Colleo ser namnen och öppnar en del när en uppgift behöver det.
+Inget än. Säg något som ”Svara på tyska från och med nu” när du ger Colleo en uppgift.
+Vill du verkligen glömma allt?
+Glöm allt
+Du sa: ”{0}”
+Redigera
+Glöm
+Colleo-projekt
+#801
+Walkie-talkie
+Meddelanden från ditt team
+Skärmen används
+Pausad. Musen är din.
+{0} använder din skärm. Rör musen för att pausa.
+{0} i arbete
+i {0}
+Ingen jobbar
+Fönstren som dina agenter jobbar i visas här.
+Delad
+Colleo får jobba och visa sina anteckningar här.
+Bara min
+Agenter klickar, tittar eller visar aldrig något här.
+Ditt teams sida och chatt fyller den här skärmen.
+Agenter i arbete
+Fönstren som agenter jobbar i, live och sida vid sida.
+iPad-appen, för touch och Pencil. En iPad du ansluter med Sidecar får den automatiskt.
+Du har en skärm, så du och Colleo delar på den. Anslut en till för att ge varje skärm sitt eget syfte. Allt detta är valfritt.
+Ge varje skärm ett syfte, eller låt dem vara delade. Colleo kommer ihåg en skärm när du ansluter den igen.
+Ingen skärm är delad, så agenter jobbar på {0}.
+#821
+Colleo kunde inte skriva inställningsfilen. Kontrollera att det finns ledigt utrymme på skivan.
+Terminal öppnades inte. Öppna den en gång själv och försök igen.
+Claude-konto
+ChatGPT-konto
+Google-konto
+Slutför i Terminal-fönstret som öppnades. Colleo märker när det är klart.
+Fungerar med ditt {0}. Inte på den här Mac-datorn än.
+Logga in med ditt {0}.
+Funkar med ditt {0}.
+Slutar vänta på {0}
+Logga in
+Ställ in {0}
+Logga in på {0}
+Öppnar Terminal, där {0} installeras vid behov och loggar in dig
+Välj
+Läser skärmen
+Modeller
+Endast text, eller ej angivet
+Välj en modell
+Modeller från {0}
+#841
+Söker efter uppdateringar…
+Hämta Colleo {0}…
+Hämtar Colleo {0}… {1} %
+Starta om för att installera Colleo {0}…
+Installerar…
+Colleo {0} är tillgänglig (du har {1}).
+Colleo {0} är tillgänglig (du har {1}). Hämta?
+{0} från GitHub. Colleo kontrollerar signaturen innan något installeras.
+Versionsinformation
+Colleo {0} har hämtats och verifierats. Colleo avslutas och öppnas igen.
+Redo. Starta om och installera?
+Starta om
+Gå tillbaka till Colleo {0}?
+Colleo {0}s hjärna startade inte två gånger i rad. Att gå tillbaka återställer versionen du hade före uppdateringen.
+Gå tillbaka till {0}
+Behåll {0}
+Colleo kunde inte uppdatera
+OK
+Visa versioner
+Avsluta Colleo
+#861
+Arkiv
+Nytt fönster
+Ångra
+Gör om
+Klipp ut
+Kopiera
+Klistra in
+Markera allt
+Colleo-dialog
+{0} används redan av en annan app. Välj ett annat kortkommando.
+Autoläge
+Behörighetsläge
+Colleo · {0} — {1}.{2} håll ned {3} för att prata. Högerklicka för menyn.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} håll ned {2} för att prata. Högerklicka för menyn.
+Colleo, {0}{1}
+Slutför inställningen…
+Ditt team…
+Inställningar…
+Colleo-fältet
+#881
+Inställningar
+Möte
+Historik
+Vad Colleo skickar
+Bredd
+Höjd
+Port {0} används av ett annat program (inte en Colleo-hjärna), så Colleos hjärna lyssnar på {1} den här gången.
+Kunde inte starta hjärnan ({0}): {1}
+Privat läge kräver en app att dela; spelar inte in något
+Colleo får inte använda musen och tangentbordet ännu. Tillåt det på din Mac i Inställningar, Behörigheter.
+Din Mac är låst. Lås upp den där först.
+Din Mac skickar inte sin skärm ännu. Försök igen om en stund.
+Din telefon
+Din Mac är låst.
+Stoppad på din Mac.
+Använd musen och tangentbordet för den här uppgiften. {0}
+Körning kräver Inmatningsövervakning
+Hjärnan svarade inte i tid, så inget skickades till den.
+Ett annat program svarade som hjärnan
+Ett annat program svarar på hjärnans port och kunde inte bevisa att det är hjärnan som Colleo startade. Inget skickades till den.
+#901
+Tillåt Hjälpmedel för att dela skärmen
+Kontrollera behörigheten för Skärminspelning
+Välj en app att dela
+Visa den delade appens fönster
+Den här appen är på din egen skärm. Flytta den till en annan.
+Skärminspelningen misslyckades. Försök att ansluta igen.
+Lyssnar
+Blockerad av säkerhetsskäl
+Tillåt inte
+Blockerad av en annan app
+Tillgänglig när Colleo körs som en app från sitt paket.
+Kunde inte slå på Öppna vid inloggning.
+Kunde inte slå av Öppna vid inloggning.
+Kodsigneringsverifiering misslyckades för {0}
+Blockerad av {0}
+Blockerad av ett annat fönster
+målappen
+Nedstängning aktiv ({0}) — tryck {1} för att avbryta
+Colleo är {0}
+Neka
+#921
+Colleo ber om att få {0}. Tillåt inom {1} sekunder?
+Colleo frågar: {0}
+Colleo, {0}
+Bekräfta
+Colleo ber om att få {0}. {1} sekunder kvar att tillåta
+Gör det nu
+Stäng utan att välja (Esc)
+Avbryt val
+Colleo-beslut: {0}
+Alternativ {0}: {1}
+Katalog
+Följer din markör
+Ringar följer din röst
+Ett lätt skimmer
+Flyger, lämnar ett spår
+Bärnsten och stilla
+Hittar inte Sök
+En skakning, klara ord
+Landad, verifierad
+Fel
+#941
+Colleo-anteckning: {0}
+Kopiera svaret
+Stäng svaret (Esc)
+Colleos svar
+Teckning
+Radera den här teckningen
+Radera teckningar i det här fönstret
+Radera alla teckningar
+Puffa / Styr
+Puffa yta
+Återuppta yta
+Pausa yta
+Ta över
+Colleo fortsätter härifrån
+Pausa Colleo och använd det här fönstret själv
+Lämna tillbaka till Colleo
+Ta över fönster
+Dölj för den här uppgiften
+Dölj förhandsvisning för den här uppgiften
+Expandera förhandsvisning
+#961
+Minimera förhandsvisning
+Expandera PiP-förhandsvisning
+Minimera PiP-förhandsvisning
+Klicka för att förminska
+Klicka för att förstora
+Förminska
+Förstora
+Puffa den här ytan…
+Kräver uppmärksamhet
+Klicka för att öppna Colleo
+Byt till att skriva
+Byt till röst
+Din ChatGPT-plan via Codex CLI. Ingen API-nyckel.
+Anthropic låter bara sina egna appar använda en Claude-plan. Lägg till en Anthropic API-nyckel istället.
+Google låter bara sina egna verktyg använda den här planen. Lägg till en Gemini API-nyckel istället.
+Använd ChatGPT
+Lägg till Anthropic-nyckel
+Lägg till Gemini-nyckel
+Google tillåter endast en Antigravity-plan i sina egna verktyg. Att använda den här kan leda till att ditt Google-konto stängs av, med allt i det. En Gemini API-nyckel gör samma jobb utan den här risken.
+Antigravity-plan
+#981
+Planer med din Antigravity-prenumeration via agy CLI, med Quota-Smart Auto Routing mellan Hydrogen, Helium, Carbon och Neon. Ingen API-nyckel.
+Auto · Balanserad (rekommenderas)
+Hydrogen/Helium Low för snabba åtgärder, Carbon Low för visuell förankring, Neon Medium/High för djupt resonemang och återhämtning; anpassas automatiskt när 5h-/veckokvoten sjunker.
+Auto · Maxkapacitet
+Auto · Kvotsparare
+Håller rutin- och standardsteg på Hydrogen/Helium Low för att spara kvoten längst, och eskalerar till Carbon Low endast vid friktion.
+Fäst · Gemini Carbon (Low)
+Avancerad visuell förståelse med minimal overhead för tanketokens i varje steg.
+Fäst · Gemini Neon (Medium)
+Flaggskeppsmodell för resonemang i varje steg; bäst precision, högre kvotanvändning.
+Fäst · Gemini Neon (High)
+Djupt flaggskeppsresonemang i varje steg.
+Fäst · Gemini Helium (Low)
+Snabb och effektiv exekveringsmodell tillgänglig på alla Antigravity-nivåer.
+Fäst · Gemini Hydrogen (Low)
+Snabbaste svaret och lägsta kvotkostnaden per steg.
+Fäst · Orchestrator (Neon)
+Antigravitys inbyggda Neon-planerare parad med en snabb exekverare.
+Fäst vid Antigravity-modellen "{0}".
+Letar efter Antigravity CLI (agy)
+#1001
+Antigravity CLI (agy) hittades inte. Installera det och kör sedan agy login i Terminal.
+Antigravity CLI hittades, inloggad.
+Antigravity CLI hittades men är inte inloggad. Logga in för att använda din Antigravity-plan.
+Antigravity CLI hittades; kunde inte verifiera inloggningsstatus.
+Veckovis: {0}% kvar
+Kvot aktiv
+Gemini-kvot ·
+Inloggningen tog längre tid än 3 minuter, så den stoppades. Försök igen.
+Antigravity kunde inte slutföra inloggningen (exit {0}). Försök igen.
+Antigravity rapporterade ingen aktiv inloggning. Försök igen.
+En nyckel för många modeller: openrouter.ai/keys
+Ingår i din Colleo-plan, ingen API-nyckel
+Körs på den här Mac-datorn med Ollama, ingen nyckel behövs
+Använder ditt eget Antigravity CLI (agy login) med Auto Router, ingen API-nyckel
+Använder ditt eget Codex CLI (codex login), ingen API-nyckel
+En skriptad modell för en första titt: ingen nyckel, inget nätverk
+port {0}
+hjärnans port
+Använder hjärnan som redan körs på {0}.
+Ollama på den här Mac-datorn. Ingen nyckel, inget moln. Installera Ollama och kör sedan ollama pull {0} en gång i Terminal{1}. Colleo laddar aldrig ner det åt dig.
+#1021
+Upptäck automatiskt
+Engelska
+Spanska
+Franska
+Tyska
+Portugisiska (Brasilien)
+Arabiska
+Hindi
+Kinesiska
+Japanska
+Koreanska
+Ryska
+Colleo kunde inte hitta sin hjärna. I Colleo-mappen, kör: make app
+Colleos inbyggda hjärna är skadad. Ladda ner Colleo igen och ersätt appen.
+Hjärnans Python-konfiguration är ofullständig. I Colleo-mappen, kör: make app
+Port {0} används av ett annat program. Avsluta det, eller ändra hjärnans URL i Inställningar.
+Mappen ~/.colleo delas med andra användare. Kör: chmod 700 ~/.colleo
+Hjärnan kräver Python 3.11 eller senare. Kör: make app
+Hjärnan stoppades: {0}
+Hjärnan startade inte. Se ~/Library/Logs/Colleo/brain.log
+#1041
+ChatGPT-plan
+Planerar med din ChatGPT-plan via det Codex CLI du loggade in med. Ingen API-nyckel; Colleo kör bara CLI:t och läser aldrig din Codex-inloggning.
+Letar efter Codex CLI
+Codex CLI hittades inte. Installera det och kör sedan codex login i Terminal.
+Codex CLI hittades, inloggad med ChatGPT.
+Codex är inloggad med en API-nyckel, inte en ChatGPT-plan. Logga in med ChatGPT för att använda planen.
+Codex CLI hittades men är inte inloggad. Logga in med ChatGPT för att använda planen.
+Codex CLI hittades; kunde inte avgöra om det är inloggat.
+Codex är fortfarande inloggad med en API-nyckel. Välj "Sign in with ChatGPT" på sidan.
+Codex kunde inte slutföra inloggningen (exit {0}). Försök igen.
+Codex rapporterade ingen ChatGPT-inloggning. Försök igen.
+Endast för avancerade användare. Colleo frågar själv din Claude-plan för varje steg, vilket är ungefär en tredjedel snabbare. Anthropic tillåter inte detta tydligt och kan begränsa eller stänga ditt konto. Du använder det på egen risk. Av: STABLE-anslutningen.
+Endast för avancerade användare. Colleo frågar själv din Google-plan för varje steg. Googles villkor tillåter inte detta och det kan stänga av ditt Google-konto. Det är knappt snabbare än STABLE. Du använder det på egen risk. Av: STABLE-anslutningen.
+API-nyckel, kostar pengar
+Ingår i din plan
+STABLE
+Colleo AI
+Mer kommer den {0}.
+Mer kommer med din nästa betalning.
+Veckans AI är slut. {0}
+#1061
+{0}% av veckans AI är kvar. {1}
+{0} är ditt kortkommando för att prata, så det kan inte också öppna kommandorutan. {1}
+{0} är ditt kortkommando för att stoppa, så det kan inte också öppna kommandorutan. {1}
+{0} byter inmatningskälla för tangentbordet på den här Mac-datorn. {1}
+{0} används redan av en annan app. {1}
+Inte ansluten, använder systemets standard
+Tog för lång tid, så jag slutade
+Fastnade på samma steg, så jag slutade
+Fick slut på steg innan det blev klart
+Klart, men jag kunde inte bekräfta det
+Det kommandot kördes inte
+En annan agent agerar
+Kan inte skapa agerandelåset
+Skärminspelningen stoppades
+Det fungerade inte
+Vänta en minut eller välj en annan modell.
+Försök igen, eller välj en snabbare modell.
+Kontrollera din anslutning eller proxy och försök igen.
+Modellen nekade nyckeln
+Modellen är upptagen eller har slut på kvot
+#1081
+Modellen tog för lång tid
+Kunde inte nå modellen
+Ange nyckeln igen
+Vänta en minut
+Försök igen om en minut
+Kontrollera din anslutning
+Tappade hjärnan. Återansluter
+Colleo tappade anslutningen till hjärnan
+Tillbaka online
+Colleo är ansluten till hjärnan igen. En uppgift som kördes när anslutningen bröts stoppades; fråga igen för att köra den.
+Kan inte nå hjärnan
+Colleo kunde inte nå hjärnan efter {0} försök
+{0} är vald: Live är av
+Rösten stannar på den här Mac-datorn: Live är av
+Hjärnan håller rösten lokal: Live är av
+Åsidosättning av system- och appskydd
+Hjälpmedel
+På den här macOS-versionen kallas Hjälpmedel för appar som Colleo för {0}. Du kan välja bara de appar som Colleo får styra (Fråga först eller När som helst) istället för att kringgå systemskydd.
+Colleo och OpenRouter
+{0} ({1}-modell)
+#1101
+en okänd tal-till-text-tjänst
+{0}-servern på {1}
+Colleo läser din skärm, din röst och texten i appen du använder endast på den här Mac-datorn medan den körs.
+Colleo skickar din skärm och texten i appen du använder till {0} medan den körs. Din röst stannar på den här Mac-datorn.
+Colleo skickar din skärm, din röst och texten i appen du använder till {0} medan den körs.
+Om din röstinställning inte kan omvandla tryck-för-att-tala till text gör Apples röstigenkänning det på den här Mac-datorn. Inget skickas för det.
+Anteckningar för en app stannar på den här Mac-datorn: modellen du valde körs här.
+Anteckningar för en app skickas till {0} med förfrågningar medan Colleo arbetar i den appen eller när den är främst.
+Minne är på: dina förfrågningar innehåller också en kort lista med dina senaste uppgifter och angivna inställningar, som endast sparas på den här Mac-datorn i ~/.colleo.
+Minne är på: dina senaste uppgifter och angivna inställningar stannar på den här Mac-datorn i ~/.colleo.
+Nytt sedan du senast godkände: {0}.
+Privat läge skickar bara fönstren för en app som du väljer.
+Privat: ingen app vald
+Stannar på den här Mac-datorn
+Delas med {0} när du frågar
+Din skärm, röst och apptext stannar på den här Mac-datorn
+Skickar din skärm och apptext till {0}{1}
+Delas med {0} när du frågar: din skärm och apptext{1}
+Skickar din skärm, röst och apptext till {0}
+Delas med {0} när du frågar: din skärm, röst och apptext
+#1121
+Privat läge: välj en app att dela i Inställningar
+Privat: bara {0}, och den stannar på den här Mac-datorn
+Privat: skickar bara {0} till {1}{2}
+Privat: bara {0}, delas med {1} när du frågar{2}
+Tillåt Skärminspelning för Colleo
+Redan på för Colleo i Systeminställningar? macOS kan behålla posten för en äldre kopia efter en uppdatering eller nybyggnation. I {0} markerar du Colleo, tar bort den med -, lägger till den här kopian med + och avslutar sedan och öppnar Colleo igen.
+Tillåt Hjälpmedel för Colleo
+Tillåt Colleo i Åsidosätt skydd
+Tillåt mikrofonen för Colleo
+Mikrofonen är blockerad här
+Colleo kan inte höra dig: mikrofonen är begränsad på den här Mac-datorn (av en profil eller Skärmtid). Skriv din förfrågan istället.
+Nyckeln kontrollerad och sparad i Nyckelhanteraren.
+Nyckeln godkänd och sparad, men företaget säger att gränsen är nådd eller att saldot är slut.
+Företaget nekade den här nyckeln. Kontrollera den och klistra in den igen.
+Kunde inte kontrollera nyckeln (ingen anslutning?). Spara den ändå eller försök igen.
+Sparad i Nyckelhanteraren, inte verifierad: din anpassade bas-URL kunde inte bekräfta nyckeln.
+Den här Mac-datorn
+Angivna inställningar:
+Senaste uppgifter (nyast först):
+Det här är demomodellen. Det är en förinspelad demo: den visar en plan och var den skulle agera, men den klickar eller skriver aldrig. Välj en riktig modell för att få arbete gjort.
+#1141
+Ditt konto har ingen inkluderad AI just nu.
+{0} behöver en nyckel innan den kan fungera.
+Använd Colleo AI
+Välj en riktig modell
+{0} % av uppgifterna
+alla säkerhetskontroller godkända
+{0} % av säkerhetskontrollerna godkända
+{0}: {1} uppmätt i planeringsbenchmarken via en annan leverantör ({2}).{3}
+{0}: inte uppmätt än i planeringsbenchmarken, så dess vanliga standardvärde används.
+{0}: inte uppmätt än.
+Bäst totalt
+Mest prisvärd
+Bäst lokalt
+Agent
+Vad som skickas
+Behörigheter
+Team
+Övning
+Övning, valfritt
+Steg {0} av {1}
+#1161
+Esc tryckt två gånger
+Känslig
+Standard
+Hjälpmedel
+Minsta pekarrörelse stoppar en uppgift.
+En kort pekarrörelse stoppar en uppgift.
+För spelkontroll, huvud- och andra hjälpmedel: drift ignoreras, en avsiktlig rörelse stoppar fortfarande en uppgift.
+Alternativ
+Skift
+Kommando
+Mellanslag
+Retur
+Tabb
+Backsteg
+Esc
+Framåt-radering
+Home
+End
+Page Up
+Page Down
+#1181
+Tangent {0}
+Icke-tangentbordsinmatningsmetod
+{0} växlar också tangentbordets inmatningskälla på den här Mac-datorn. Välj ett annat kortkommando, till exempel {1}.
+Finder-sökning
+Emoji och symboler
+appväxlaren
+växla fönster
+Avsluta
+Logga ut
+Lås skärm
+Tvångsavsluta
+Stäng fönster
+Göm
+Göm övriga
+Minimera
+Inställningar i alla appar
+Helskärm
+Skriv ut
+Sök
+Ny flik
+#1201
+Skärmavbildning
+Hjälp
+App-Exposé
+växla Spaces
+Välj föregående inmatningskälla (endast med fler än en tangentbordsinmatningskälla)
+Välj nästa inmatningskälla (endast med fler än en tangentbordsinmatningskälla)
+Esc sparas för att stoppa: Esc två gånger stoppar alltid allt.
+Tala och stoppa behöver olika kortkommandon.
+Lägg till ⌃, ⌥ eller ⌘ så att vanlig skrivning aldrig utlöser det.
+{0} används av macOS för {1}.
+{0} är redan ett Colleo-kortkommando. Varje funktion behöver sina egna tangenter.
+Hämtningen stoppades. Försök igen.
+Du
+Colleo kunde inte läsa svaret från uppdateringskontrollen. Försök igen senare.
+Colleo är uppdaterat.
+Den här versionen kan inte verifiera uppdateringar.
+Det finns ingen version för den här Mac-datorn.
+Uppdateringen skulle inte vara nyare än {0}, så den nekades.
+Stoppa den aktuella uppgiften först. Colleo startar om för att installera uppdateringen.
+Uppdateringskontrollen slutfördes inte. Försök igen senare.
+#1221
+Hämtningen slutfördes inte. Försök igen senare.
+Den här versionen är inte notariserad. Colleo kontrollerade det signerade uppdateringsmanifestet och hämtningens SHA-256 istället. Efter omstarten kommer macOS att be dig tillåta Skärminspelning, Hjälpmedel och Mikrofon igen.
+Signaturen för din installerade Colleo kan inte verifieras; installera om från releasesidan.
+Den hämtade appens kodsignatur är trasig, så den installerades inte.
+Den hämtade appen är signerad av en annan utvecklare ({0}), så den installerades inte.
+Det signerade manifestet anger en annan utvecklare ({0}), så uppdateringen installerades inte.
+Den hämtade skivavbilden kunde inte öppnas (hdiutil {0}).
+Skivavbilden saknar Colleo.app, så inget installerades.
+Skivavbildens Colleo.app är en länk eller en fil, inte en app, så inget installerades.
+Kunde inte kopiera den nya versionen bredvid Colleo: {0}
+Den hämtade appen är inte Colleo ({0}), så den installerades inte.
+Den hämtade appen är version {0}, inte {1}, så den installerades inte.
+Uppdateringen skulle gå tillbaka till en äldre version, så den installerades inte.
+Kunde inte ersätta Colleo ({0}). Inget ändrades.
+Den föregående versionen finns inte längre på den här Mac-datorn.
+Kunde inte gå tillbaka ({0}). Inget ändrades.
+{0} behöver en nyckel. Klistra in den i Inställningar > Modeller.
+Ange en giltig ws://- eller wss://-adress i Inställningar > Brain.
+Den första titten kräver att Colleo startar sin egen Brain på den här Mac-datorn (Inställningar > Brain).
+Musövertagande kräver Inmatningsövervakning, så att röra musen kan pausa Colleo. Slå på det i Systeminställningar > Integritet och säkerhet och försök igen.
+#1241
+Språk
+Starta om Colleo
+Samma som den här Mac-datorn
+Inte nu? Fortsätt och slå på dem senare i Inställningar > Integritet. Om macOS ber dig avsluta och öppna igen kommer inställningen tillbaka hit.
+Öppnar Integritet och säkerhet > {0}. Slå på Colleo där.
+Slå på Colleo i Integritet och säkerhet > Mikrofon.
+Autoläge är på: det arbetar utan att fråga. För att godkänna sändningar, raderingar och betalningar först väljer du Tillåtelse i Inställningar > Säkerhet.
+Håll nere {0} för att tala, i valfri app. Ändra det i Inställningar > Kortkommandon.
+Röst på enheten kräver Python 3.12 eller 3.13 i den här Brain. Du kan fortfarande använda molnet eller ställa in det senare i Inställningar > Röst.
+Apple Speech är redo att användas. Inget hämtas förrän du väljer en annan modell. Du kan fortsätta utan och välja den senare i Inställningar > Röst.
+Colleo behöver åtkomst till Hjälpmedel för att dölja lösenordsfält, så ingen skärm skickas förrän det tillåts i Systeminställningar > Integritet och säkerhet > Hjälpmedel.
+Godkänn Colleo i Systeminställningar > Allmänt > Inloggningsobjekt.
+Använder Apples röst på enheten tills din röstinställning fungerar (Inställningar > Röst).
+En Colleo Brain som den här appen inte startade använder {0}, så Colleo anslöt inte till den. Avsluta den Brain, eller stäng av Starta Brain automatiskt i Inställningar > Brain för att använda en du startat själv.
+Port {0} och de nästa {1} används av andra program (inte en Colleo Brain), så Colleos Brain kunde inte starta. Avsluta ett av dem (för att se vilket: lsof -nP -iTCP:{2} -sTCP:LISTEN), eller ange en annan port i Inställningar > Brain.
+Den Brain som Colleo startade körs inte, så Colleo anslöt inte. Försök igen, eller stäng av Starta Brain automatiskt i Inställningar > Brain för att använda en du startat själv.
+Välj ett annat i Inställningar > Kortkommandon > Öppna kommandorutan.
+Ange nyckeln igen i Inställningar > Modeller.
+För att använda Live väljer du Moln för Röstigenkänning i Inställningar > Röst och stänger av Rösten stannar på den här Mac-datorn.
+För att använda Live väljer du Moln istället för {0} i Inställningar > Röst > Röstigenkänning.
+#1261
+För att använda Live stänger du av Rösten stannar på den här Mac-datorn i Inställningar > Röst.
+För att använda Live startar du Brain med ett moln-stt (--stt), eller anger stt i ~/.config/colleo/config.toml. Om du nyss ändrade Inställningar > Röst, försök igen om en stund.
+Systeminställningar > Integritet och säkerhet
+Colleo kan inte se skärmen: Skärminspelning är av för Colleo. Öppna {0} > Skärm- och systemljudinspelning, slå på Colleo (inte din terminal) och avsluta sedan och öppna Colleo igen. Om det redan är på tar du bort Colleo med - och lägger till den här kopian med +.
+Colleo kan inte läsa eller använda andra appar: {0} är av för Colleo, så ingen skärm skickas och inget klickas eller skrivs. Öppna {1} > {2}, slå på Colleo (inte din terminal). Om det redan är på slår du av och på det igen, eller tar bort Colleo med - och lägger till den här kopian med +.
+Colleo kan inte höra dig: mikrofonen är av för Colleo. Öppna {0} > Mikrofon och slå på Colleo, eller skriv din förfrågan istället.
+Exakt och snabb, 25 europeiska språk.
+Snabbast, men missar fler ord. Engelska, franska, tyska eller spanska. Använder din Macs språk som standard.
+Minst, 99 språk. Cirka 2 s per mening på en Intel-Mac; svag på enstaka ord.
+Exakt, 99 språk. Långsam utan en nyare Mac: cirka 10 s per mening på Intel. Använder upp till 4 GB minne.
+Apple Speech
+Inbyggd
+En del av macOS, lätt på alla Mac-datorer. Ditt språk och engelska, ingen nyckel.
+Röstmodellen kunde inte installeras.
+Röstmodellen kunde inte tas bort.
+Ditt kortkommando för att tala är nu {0}. macOS använder {1} för att växla tangentbordets inmatningskälla på den här Mac-datorn. Ändra det i Inställningar > Kortkommandon.
+Lugn
+Livlig
+Uttrycksfull
+Eller gå tillbaka och välj demomodellen.
+#1281
+om {0} ms
+Slå på det här eller senare i Inställningar > Integritet.
+macOS frågar dig en gång
+4 $/månad. Logga in med Google, skanna en kod, klart. Allt förseglas på den här Mac-datorn så servern inte kan läsa det.
+1. Skanna den här med din telefon eller iPad
+2. Om den frågar, ange den här koden
+2. Ange den här koden
+macOS-behörigheter
+läser den…
+läser den…
+Tills dess väljer du ditt ChatGPT-abonnemang eller din egen nyckel i Inställningar.
+macOS kör Colleo från en tillfällig kopia. Flytta Colleo till Appar, öppna den därifrån och kontrollera igen.
+Tryck på {0} för att skriva,
+Din {0}-nyckel är sparad i Colleo, men den här Brain startades utanför appen och använder sin egen miljö ({1}).
+Live strömmar din röst till sin modell.
+Du är inloggad på ChatGPT i Codex CLI, så Colleo kan använda det abonnemanget utan API-nyckel.
+Det ingår i ditt Colleo-abonnemang.
+Din {0}-nyckel är redan sparad.
+Välj en annan modell i Inställningar > Modeller.
+Klistra in den i Inställningar > Modeller, eller välj en annan modell.
+#1301
+Den misslyckades med en säkerhetskontroll, så den är aldrig standard.
+Retur gör också detta.
+Pågående projekt: {0}
+Väntar på dig: {0}
+Redo att titta på: {0}
+{0} väntar på ditt svar i {1}
+{0} läser den…
+{0} läser den…
+Väntar på ditt svar
+Får notiser
+Din Mac
+Ingen anslutning. Försök igen om en stund.
+Din Mac svarade inte.
+Din Mac är offline. Den får detta när den är tillbaka.
+Filen kunde inte skickas.
+Anslutningen bröts.
+Mac-datorn avslutade den.
+Väntar på din Mac
+Öppna Colleo på din Mac. Det den gör visas här.
+{0} nya
+#1321
+Kanaler
+Din Mac är offline. Du ser hur det såg ut.
+Ingen anslutning. Försöker igen…
+Vet när ditt team behöver dig
+Frågor och resultat når dig även när Colleo är stängt.
+Slå på notiser
+Bilder, länkar och anteckningar
+Be om vad som helst, som i sökfältet
+Ditt svar
+Din Mac är offline
+Se skärmen
+Vad ska din Mac göra?
+Skriv som du skulle göra i sökfältet.
+Fråga din Mac
+Rita
+Din Mac gör en plan. Du tillfrågas innan någon börjar.
+Bilder, länkar och anteckningar från dig och dina kollegor.
+Skriv en anteckning eller klistra in en länk
+Se {0}
+Säg till {0}
+#1341
+Säg hej
+Dina kollegor skriver här medan de jobbar.
+Meddelande, @ för någon
+Öppna PDF:en
+Ta bort {0} från anslagstavlan
+Ta bort detta från anslagstavlan?
+Ta bort
+Planen
+Gör det inte
+Ingen plan ännu
+Skriv nedan vad som ska göras.
+{0} filer ändrade. Din mapp är oförändrad tills du slår ihop.
+Slå ihop det färdiga arbetet med din mapp?
+Slå ihop
+Markera som löst
+Stoppa projektet? Färdiga steg sparas.
+Håll in för att prata
+Rita, foto eller anteckning
+Skickar…
+Anslagstavlan visar bilder, videor och PDF-filer.
+#1361
+Foto från telefonen
+Det finns på anslagstavlan och i chatten.
+Visa teamet
+Snabbskiss
+Med fingret eller Pencil
+Snabbanteckning
+En lapp på anslagstavlan
+En anteckning till anslagstavlan
+Skriv den
+Sätt upp den
+Foto eller fil
+Bild, video eller PDF
+Klart för dig
+Ändra {0}
+Din Mac är offline. Försök igen när den är tillbaka.
+Webbplats, uppsats, resa…
+Vem jobbar med det
+Välj minst en kollega.
+Ta bort {0}? Din egen mapp förblir som den är.
+Ta bort projekt
+#1381
+Första uppgiften
+Vad ska de göra? Du kan också säga det senare.
+Var filerna hamnar
+En ny mapp
+Samma som {0}
+Skapa
+Ge projektet ett namn.
+Ett ord, till exempel Mia
+Design, research, testning…
+Använd hela skärmen
+Frågar dig först
+Utan att fråga
+Ny kollega
+Ge din kollega ett namn.
+Ta bort {0} från ditt team?
+Ta bort kollega
+Inställningarna för din Mac visas här när Colleo är öppet där.
+Den här enheten
+Notiser
+Allt viktigt
+#1401
+Bara vid behov
+Animeringar
+Minska rörelse är på, så bara toningar visas
+Att låta Colleo använda din riktiga mus, stänga av frågor, tangenter och macOS-behörigheter finns bara på din Mac.
+Liten och snabb
+Lite studs
+Hopp, töjning och mer studs
+Frågor, resultat och framsteg
+Bara när jag behövs
+Frågor och behörigheter
+Du ser det när du öppnar Colleo
+På iPhone och iPad: lägg till Colleo på hemskärmen och öppna den där. Då fungerar notiser.
+Detta är ”{0}” på din Mac. Du kan ta bort den där under Inställningar, Telefon och iPad.
+Notiser är blockerade för Colleo i telefonens inställningar.
+Du får veta allt viktigt.
+Colleo hör av sig när du behövs.
+Notiser kunde inte slås på. {0}
+Skriv ett svar
+Din Macs skärm
+{0}s fönster
+#1421
+Hämtar bilden…
+Pausad, anslutningen är långsam. Tryck för att titta.
+Titta
+Rita på den
+Det finns ingen bild ännu.
+Vänster
+Höger
+Upp
+Ner
+Din Macs skärm, under din kontroll
+Caps Lock
+Pekare
+Tryck
+Styrplatta
+Tangentbord
+Telefontangenter
+Datortangenter
+Skriver
+Fält
+Stäng tangentbordet
+#1441
+Skriv på din Mac
+Texten går direkt till din Mac
+Skriv först och skicka sedan till din Mac
+Skapa ett projekt först så att teamet kan se det.
+Det går inte att rita på den här bilden.
+Rityta
+Svart
+Röd
+Blå
+Grön
+Säg något, @ för någon
+Några ord om det
+Anteckningar om {0}
+Skiss
+Rita på bilden
+Lyssnar… släpp för att skicka
+Tillåt mikrofonen för Colleo i telefonens inställningar.
+Håll in knappen medan du pratar.
+Skickat
+Inspelningen kunde inte läsas. Försök igen.
+#1461
+Lägg Colleo på hemskärmen
+Lägg till på hemskärmen
+Bara där kan den skicka notiser.
+Använd i webbläsaren istället
+Android-telefon
+Kod från din Mac
+Ingen anslutning. Försök igen.
+Anslut till din Mac
+Öppna Colleo på din Mac och gå till Inställningar, Telefon och iPad. Ange koden du ser där.
+Filen är tom.
+Filen är större än {0} MB.
+Den här filen finns inte längre.
+Den här adressen är för direktanslutningar.
+Cloudflare Access skyddar inte den här adressen ännu, eller så är du inte inloggad. Colleo förblir stängt tills dess.
+Det finns ingen sådan fil.
+Det finns ingenting här.
+Inte från den här appen.
+Den här telefonen är inte parkopplad.
+Det fungerade inte. Försök igen.
+Den här koden gäller inte längre. Hämta en ny på din Mac.
+#1481
+För många försök. Hämta en ny kod på din Mac.
+Det är fel kod. Kontrollera den på din Mac.
+Telefon
+Det är inget som Macen kan göra.
+Det väntar redan för mycket på din Mac.
+Den här servern är inte ansluten till din Mac. Använd den inte, och uppdatera Colleo på din Mac.
+Ett meddelande kunde inte öppnas.
+Månadens skärmtid i realtid är slut. Den börjar om nästa månad.
+Det finns ingen sådan del.
+Månadens gräns är nådd.
+Det här kontots serverplan har gått ut.
+Logga in först.
+Det här kontot har ingen serverplan.
+Det finns ingen kod på din Mac just nu. Hämta en ny där.
+För många försök. Vänta en minut.
+Din plan har gått ut. Förnya den för att fortsätta.
+Så fungerar det inte.
+Den här Macen är inte inloggad.
+Dina Colleo-data raderas snart
+Det här kontot har {0} enheter. Ta bort en på din Mac först.
+#1501
+En annan enhet ansluts just nu. Försök igen om en stund.
+Din Mac svarade inte. Kontrollera att den är på och online.
+De 5 GB för filer är fulla. Ta bort något från en anslagstavla.
+Ditt konto har en ny Mac
+Månadens gräns är nådd. Den börjar om nästa månad.
+Den nya adressen svarar inte ännu. Vänta en minut och tryck på Försök igen.
+Cloudflare sa: {0}
+Den här token når inget konto. Välj ditt konto under Account Resources och klistra sedan in den nya token.
+Vilket Cloudflare-konto ska den ligga i?
+Vilken e-postadress vill du logga in med på telefonen?
+Cloudflare godkänner inte den här token. Skapa en ny och klistra in hela.
+Token får inte använda ”{0}”. På Cloudflares tokensida lägger du till ”{1}” med Edit och klistrar sedan in den nya token.
+Den här token tillhör ett annat Cloudflare-konto än telefonservern. Använd kontot du ställde in den med.
+Cloudflare kunde inte nås ({0}). Kontrollera internetanslutningen och försök igen.
+Öppna Zero Trust i Cloudflare en gång och välj gratisplanen. Tryck sedan på Försök igen.
+Slå på R2-lagring i Cloudflare en gång. Det finns en gratisnivå, men Cloudflare kräver en betalningsmetod. Tryck sedan på Försök igen.
+Inloggningen skyddade inte adressen, så den stängdes igen. Tryck på Försök igen.
+anslut till internet först så att telefonerna och deras data kan tas bort
+Du sitter redan vid den här Macen.
+Skärmvisning är avstängd. Slå på den på din Mac under Inställningar, Telefon och iPad.
+#1521
+Styrning av din Mac är avstängd. Slå på den på din Mac under Inställningar, Telefon och iPad.
+En annan enhet styr din Mac just nu.
+Din Mac tillät det inte.
+Den filen kommer inte från din telefon.
+Det projektet finns inte längre.
+Välj ett projekt först.
+Detta kan bara ändras på din Mac.
+Det är inte ett av alternativen.
+Din Mac jobbar. Ändra detta när den är klar, eller stoppa den först.
+Inget hördes. Håll in knappen medan du pratar.
+Det där har redan besvarats.
+Välj ett av svaren.
+{0} använder ingen app just nu.
+Det finns ingen direktsänd bild just nu.
+Filen kom inte fram. Skicka den igen.
+Din Mac frågar
+Den vill använda din mus och ditt tangentbord. Svara på din Mac. {0}
+Din Mac är klar
+Det fungerade inte på din Mac.
+Din Mac kunde inte omvandla det till text. Skriv det, eller ställ in tal i Colleos inställningar.
+#1541
+Skriv ett svar först.
+Teckningen kom inte fram. Skicka den igen.
+Filen är för stor.
+Filen kom inte fram helt. Skicka den igen.
+{0} frågar
+Den kollegan är borta.
+Att låta en kollega använda hela skärmen utan att fråga är bara möjligt på din Mac.
+Planen har ändrats. Titta på den igen.
+Säg vad din Mac ska göra.
+{0} är inte installerat på den här Macen
+appen slutade skicka skärmen: {0}
+liveläget är av medan rösten stannar på den här Macen
+{0}: Liveläget skulle strömma din röst till dess modell
+Inget tal hördes
+Inget gjordes: appen slutade skicka skärmen ({0}).
+Ingen skärmbild än: Colleo behöver Skärminspelning för att agera.
+Transkriberar fortfarande, försök igen
+Inget ljud: håll in talknapparna
+”{0}” kördes inte: {1}
+välj minst en kollega för det här projektet
+#1561
+stoppa projektet först, eller slå ihop dess arbete
+appen är inte ansluten
+det finns inget projekt att prata om än
+ett möte kräver ett pågående projekt
+det projektet är borta
+säg vad ditt team ska göra
+den här kollegan har fortfarande arbete i {0}
+Apple-tal kräver Colleo-appen.
+Apple-tal svarade inte
+Slutför fortfarande förra steget. Säg det igen.
+Kunde inte höra det: {0}
+en planändring kräver steg
+säg vad som ska ändras
+steget tog för lång tid
+Modellen kunde inte skriva en plan. Försök igen, eller välj en annan modell.
+tavlan visar bilder (png, jpg, gif, webp, heic), videor (mp4, mov) och PDF-filer
+det finns ingen mapp {0}
+{0} är inte ett git-projekt än, så kollegor kan inte arbeta på en kopia av det
+git kunde inte slå ihop: {0}
+det sammanslagna arbetet står i konflikt med den här kopian
+#1581
+samma rader ändrades på båda sidor:
+{0} slutade svara
+{0} skickade mer än Colleo kan läsa
+teamet arbetar fortfarande med det här projektet
+ingen är tilldelad ”{0}”
+ett projekt behöver minst en kollega
+{0} har fortfarande arbete i det här projektet
+det finns inget färdigt att slå ihop
+användaren pausade arbetet
+ett team har högst {0} kollegor
+ett namn är ett ord, som Mia
+det finns redan en kollega som heter {0}
+Colleo är inte öppet på din Mac.
+Tryck på Dela i Safari.
+Välj ”Lägg till på hemskärmen”.
+Öppna Colleo där och ange koden från din Mac.
+Samma som den här enheten
+Konton är inte öppna än. Själva appen är gratis och kräver inget.
+Den här inloggningen startades någon annanstans eller tog för lång tid.
+Google bekräftade inte inloggningen.
+#1601
+Googles svar gällde inte den här inloggningen.
+Det här Google-kontot har ingen bekräftad e-postadress.
+Skydda ditt konto
+De 6 siffrorna från appen
+Colleo kräver ett andra steg eftersom kontot leder till din dator. Skanna den här med Google Authenticator eller en annan autentiseringsapp.
+Jag kan inte skanna den
+Ange den här nyckeln i appen:
+Ange din kod
+Kod
+Öppna din autentiseringsapp och ange de 6 siffrorna för Colleo. Om du har tappat bort appen kan du använda en av dina återställningskoder.
+För många felaktiga koder. Vänta 15 minuter och försök igen.
+Det där är inte rätt kod. Kontrollera att telefonens klocka går rätt och använd den senaste koden.
+Spara de här koderna
+Varje kod släpper in dig en gång om du tappar bort din autentiseringsapp. Skriv ner dem eller spara dem i en lösenordshanterare. Du kommer inte att se dem igen.
+Jag har sparat dem
+Vår server
+Din telefon och iPad, anslutna och skyddade. 200 timmars liveskärm i månaden, 5 GB för filer.
+Välj servern
+AI ingår
+GLM 5.3 Flash inbyggd i Colleo. Upp till 15 $ AI-användning, minst 7,50 $, beräknat till modellens officiella pris.
+#1621
+Välj AI
+Båda
+Servern och AI:n i en enda betalning.
+Välj båda
+Logga ut på den här enheten
+Skriv DELETE
+Radera mitt konto
+Lämna
+Detta avslutar din plan nu och raderar kontot samt allt som lagras på vår server. Din Mac och dina projekt rörs inte.
+Din betalning är på väg
+Välj en plan
+Polar har inte bekräftat den än. Det tar normalt några sekunder.
+Betalningen öppnas snart.
+Ditt konto är sparat.
+Inloggad som {0}. Ditt konto är klart så snart en plan är betald. Du kan avsluta när som helst.
+Hej {0}
+Server, betald till {0}
+Serverplanen har avslutats. Du kan läsa dina data till {0}.
+Ändra, avsluta eller se kvitton
+Inloggad som {0}.
+#1641
+Din plan
+Anslut
+Öppna Colleo på din Mac, gå till Inställningar, Telefon och iPad, och välj Använd Colleos server.
+Skanna koden som din Mac visar på telefonen, eller öppna
+Börja på din Mac
+Öppna Inställningar i Colleo, gå till Telefon och iPad, och välj Använd Colleos server.
+Ansluta den här Macen?
+Ja, anslut den
+Din Mac visar ett nummer. Är det det här?
+Fortsätt bara om du precis har tryckt på knappen i Colleo på din egen Mac. En Mac som är ansluten till det här kontot nu kommer att kopplas från.
+Din Mac är ansluten
+Gå tillbaka till Colleo på din Mac. Där visas koden för din telefon.
+Inte från den här webbplatsen
+Gå tillbaka och försök igen.
+Logga in på Colleo
+Du behöver bara ett konto för vår server eller den inkluderade AI:n. Ny här? Samma knapp skapar ditt konto.
+Fortsätt med Google
+Inget raderades
+Skriv DELETE med stora bokstäver för att radera kontot.
+Ditt konto är raderat
+#1661
+Planen har avslutats och lagrade data är borta. Appen på din Mac fortsätter att fungera.
+Betalningen kan inte nås
+Inget har ändrats. Försök igen om några minuter.
+Det finns inget här
+Gå till ditt konto
+Integritet
+Villkor
+Kod för din autentiseringsapp
+{0} % klart
+Utfälld
+Ihopfälld

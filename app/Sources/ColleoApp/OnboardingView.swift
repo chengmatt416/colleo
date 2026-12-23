@@ -274,7 +274,7 @@ struct OnboardingView: View {
                 .buttonStyle(OBPrimaryButton())
                 .keyboardShortcut(.defaultAction)
                 .disabled(!primaryEnabled)
-                .obControl(primaryTitle, hint: primaryHint + ". Return also does this.")
+                .obControl(primaryTitle, hint: primaryHint + (primaryHint.last == "." ? "" : ".") + " Return also does this.")
         }
     }
 

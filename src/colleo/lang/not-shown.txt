@@ -1,0 +1,357 @@
+{0}/.nvm/versions/node/{1}/bin
+PATH
+Colleo
+AXTrustedCheckOptionPrompt
+Content-Type
+Content-Security-Policy
+Accept-Ranges
+Range
+Content-Range
+bytes {0}-{1}/{2}
+Content-Length
+Jev
+ink on surface
+ink on card
+ink on selected card
+accent on surface
+accent on card
+accent on selected card
+ok on card
+ok on surface
+K7QMXW2PTRND
+Personal
+Studio North
+BradleyHandITCTT-Bold
+HanziPenTC-W5
+HanziPenSC-W5
+Klee-Demibold
+Mac
+Pop
+dashboard page
+Mia
+Theo
+Ines
+Noah
+Lena
+Kai
+Ada
+Sam
+Claude Code
+AGY
+Codex
+Anthropic
+Google
+NSScreenNumber
+Set up {0}.command
+CFBundleShortVersionString
+AXWindow
+AXApplication
+AXGroup
+AXScrollArea
+AXSplitGroup
+AXLayoutArea
+AXTextField
+AXTextArea
+AXSearchField
+AXComboBox
+AXButton
+AXCheckBox
+AXRadioButton
+AXMenuItem
+AXMenuButton
+AXPopUpButton
+AXLink
+AXDisclosureTriangle
+AXMenuBarItem
+AXTab
+send failed: {0}
+closed ({0}){1}
+expected /v1/session
+target app '{0}' has no capturable window; not capturing anything else
+no display to capture
+capture region {0}; windows: {1}
+capture stopped
+capture held: the shared app is on a screen kept for the user
+capture could not follow the shared app to another display; retrying, reconnect if it stays blank
+capture region {0} on display {1}
+capture windows: {0}
+{0},{1} {2}x{3}pt
+frames resumed: password fields can be hidden again
+capture stopped: {0}
+capture stopped: the target app exited
+{0}://example.com
+react needs the screen
+AXCell
+AXRow
+AXPlaceholderValue
+could not create {0} event
+no permission to post events (Accessibility)
+CGEventSetWindowLocation
+element gone
+the field refused AX focus; nothing was clicked or typed
+target app is not frontmost; keys would reach another app
+cannot create the input tap (grant Accessibility or Input Monitoring)
+AXStaticText
+AXImage
+AXSecureTextField
+the screen did not answer
+react could not watch the screen: {0}
+time is up
+react lost the screen: {0}
+another app came to the front
+stop rule {0} held
+rule {0} acted {1}x
+ran {0} s, ended: {1}; {2}; {3} looks/s
+CGSSessionScreenIsLocked
+POST
+Bearer {0}
+Authorization
+cloud voice failed: {0}; using the on-device voice
+HTTP {0}
+network error {0}
+accessibility action
+the event was posted by Colleo
+Colleo was posting input
+it came less than {0} s after the pill appeared
+confirmation {0}: approval by {1} ignored: {2}
+confirmation {0} approved ({1})
+clarify {0} answered ({1}, {2} chars)
+clarify {0} skipped ({1})
+decision {0}: choice {1} by {2} ignored: {3}
+decision {0} chose {1} ({2})
+COMPLETED
+Claude
+Antigravity
+Gemini
+{0}/.local/bin
+{0}/.gemini/antigravity-cli/bin
+Groq
+Mistral
+Qwen
+Moonshot
+Together
+Fireworks
+Cerebras
+Vercel
+PYTHONUNBUFFERED
+colleo owner app\n
+colleo owner brain\n
+{0}/.npm-global/bin
+{0}/.bun/bin
+{0}/.volta/bin
+{0}/.cargo/bin
+HOME
+USER
+LOGNAME
+SHELL
+TMPDIR
+LANG
+TERM
+type needs text
+type text longer than {0} chars
+open needs an app or folder name (1-{0} printable chars)
+react watches a place outside screenshot
+task {0} needs a numeric ID
+task needs add|activate|done
+press #N takes no options; use coordinates for right or multiple clicks
+focus #N takes no options
+type #N needs quoted text: type #N "text"
+type "{0}"
+Alibaba Cloud
+Moonshot AI
+Zhipu AI
+Together AI
+Fireworks AI
+Meta
+Amazon
+Microsoft
+Cohere
+Ollama
+LM Studio
+Nemotron
+card needs X Y "text" or #N "text"
+text needs X Y "text"
+stroke needs 2-48 points: X1 Y1 X2 Y2 ...
+pen needs X Y then moves DX DY
+marker needs X Y then moves DX DY
+step needs K X Y or K #N
+erase needs @id or X Y W H
+answer needs "text" (answer "...", answer #N "...", answer X Y "...")
+unterminated quoted string
+{0} takes coordinates, not #N
+{0} takes no text
+bad {0} line
+{0} needs X Y then 1-{1} moves DX DY
+{0} corner {1},{2} outside screenshot
+{0} needs positive W H
+{0} {1},{2} {3}x{4} runs outside screenshot
+circle centre {0},{1} outside screenshot
+circle needs a positive R
+circle R larger than the screenshot
+{0} point outside screenshot
+{0} needs two different points
+stroke point outside screenshot
+{0} start {1},{2} outside screenshot
+{0} runs outside screenshot at {1},{2}
+{0} {1},{2} outside screenshot
+AXSheet
+AXDialog
+AXSystemDialog
+AXApplicationDialog
+AXApplicationAlertDialog
+AXMenu
+AXPopover
+element in another process
+role changed
+label changed
+frame unknown
+frame changed
+Library/Application Support/Colleo/readiness.json
+not JSON
+GET
+i prefer
+i always
+i never
+i like
+i use
+call me
+always
+never
+my name is
+react is missing {0}
+react starts with how long it runs, 1s to 60s
+each react rule starts with when, or stop when
+MS
+react did not expect '{0}'
+bad react line
+Spotlight
+Mission Control
+drag needs X1 Y1 X2 Y2, then more X Y pairs
+drag takes at most {0} points
+unknown drag option '{0}'
+ease is none, in, out or both
+pressure is 0-100, or 2-8 such values joined by -
+button is left, right or middle
+claude auth login
+codex login
+agy login
+anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "{0}"
+CFBundleIdentifier
+NSForceRightToLeftWritingDirection
+while kill -0 "$1" 2>/dev/null; do sleep 0.2; done; /usr/bin/open "$2"
+Parakeet v3
+Canary 180M Flash
+Whisper Small
+Whisper Turbo
+next tab
+zoom in
+open Safari
+$1[redacted]
+{\n            let sub = rest.range(of: #
+{\n                if verb ==
+{ return ok(.releaseMouse) }\n                let b = tokens.count > 1 ? tokens[1].lowercased() :
+{ return ok(.release(key:
+else { throw Bad(why:
+Enter
+Escape
+X-Content-Type-Options
+Upgrade
+Origin
+Cookie
+SELECT id, name, email, seen, push IS NOT NULL AS push FROM devices ORDER BY seen DESC
+SELECT COUNT(*) AS n FROM mail
+another connection from the Mac
+SELECT name FROM files
+SELECT * FROM mail ORDER BY seq
+SELECT * FROM docs
+SELECT key FROM docs
+removed on the Mac
+turned off on the Mac
+DELETE FROM {0}
+SELECT id, push, every FROM devices WHERE push IS NOT NULL
+sealed with another key
+the file ended early
+CF-Connecting-IP
+SELECT id, seen, push IS NOT NULL AS push FROM devices ORDER BY seen DESC
+SELECT COALESCE(SUM(size), 0) AS n FROM files
+SELECT COUNT(*) AS n FROM devices
+the account was deleted
+the file was changed on its way
+unknown phone command
+control request failed
+connect only one app for MCP control
+Invalid event or busy session
+no screen frame
+lines must be a list of command lines
+{0} requests are already waiting
+mouse takeover needs Background mode
+mouse takeover is not available on this client
+need a frame and at least one command
+invalid command batch
+no element table
+named routines (this set has
+No screen frame for this routine
+{0}: expected exactly name and plan
+{0}: the name must be printable text with at least one word
+{0} ({1}): the name is already used by routine {2}
+instant commands never call a model
+mode unavailable on this client
+drive requires explicit app consent
+invalid session capabilities
+invalid colleague session
+invalid frame kind or sequence
+invalid event data
+invalid draw event
+invalid draw ids
+invalid live provider
+share the routine's target app in an acting mode or dry-run
+waiting for a fresh frame
+frame too large
+invalid frame metadata
+invalid replay flag
+invalid spoken flag
+invalid held keys
+invalid plan switch
+element tables need a client with a target app
+live session closed
+say what to show: a text, a link, or a file in your copy
+there is no file under that number
+no team on this client
+invalid team command
+you do not belong to this project any more
+a slide can only show a picture
+a presentation is a PDF file or a list of slides
+unknown team command
+invalid plan action
+invalid plan revision
+invalid plan steps
+a presentation needs at least one slide with a title, points, text or an image
+there is no file {0}
+only files in your own copy can go on the board
+{0} is not a plain file
+is too large for the board (
+{0} did not start in {1} s
+use the outside_action tool
+Español
+Français
+Deutsch
+Italiano
+Nederlands
+Svenska
+Dansk
+Norsk
+Suomi
+Polski
+Magyar
+Română
+Türkçe
+Bahasa Indonesia
+Bahasa Melayu
+Tiếng Việt
+Filipino
+Lax
+openid email profile
+{0} · Colleo
+Polar answered {0}
+no such plan
+not from Polar

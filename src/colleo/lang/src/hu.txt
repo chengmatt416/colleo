@@ -1,0 +1,1755 @@
+#1
+Az Antigravity CLI (agy) nincs telepítve. Telepítsd innen: antigravity.google/docs/install, majd jelentkezz be itt.
+Bejelentkezés megszakítva.
+AGY használata fő modellként
+NAGYON KOCKÁZATOS
+Saját Antigravity csomag használata
+Automatikus útválasztó
+Egyéni ({0})
+Ellenőrzés újra
+Antigravity Gemini kvóta
+Frissítés
+Heti keret
+{0}: {1} százalék maradt
+Fejezd be a bejelentkezést a böngészőben az Antigravity által megnyitott oldalon.
+Mégse
+Nem nyílt meg oldal? Nyisd meg a bejelentkezési oldalt
+Próbáld újra
+Bejelentkezés az Antigravityval
+Lefuttatja helyetted az agy login parancsot, majd átállítja a Colleo-t az Antigravity csomagodra. Az Antigravity megtartja a saját bejelentkezését; a Colleo sosem látja.
+Az agy nem válaszolt. Próbáld újra egy pillanat múlva.
+Helyi
+#21
+nem elérhető ({0})
+{0} ekkor: {1}
+Jelentés másolva
+Nem sikerült másolni
+Leállítva: a mód megváltozott.
+Szia, Colleo vagyok. Tartsd lenyomva a beszédgombokat, és mondd meg, mit csináljak.
+Frissítések keresése…
+Nincs mikrofonhang
+Az agy indítása
+Nincs agy, amihez beszélni lehetne: az Élő mód ki van kapcsolva
+Demó
+{0} · {1} fps
+Keresd meg a legnyilvánvalóbb gombot a képernyőn, és mondd el, mit csinál. Próba: ne változtass meg semmit.
+görgess le
+Az első megtekintés leállt, mielőtt befejeződött volna.
+A próba leállt, mielőtt befejeződött volna.
+Leállítva
+Leállt, mielőtt befejeződött volna.
+Mikrofon leállítva: az Élő mód ki van kapcsolva
+Mikrofon leállítva: nincs hang
+#41
+A mikrofon nem érhető el
+Indítás
+Következő: {0}
+Értettem: {0}
+Az átvétel Háttér módban működik
+A Vezetés mód már használja az egeredet.
+Előbb válts Háttér módba: ez a mód sosem cselekszik.
+Előbb engedélyezd a Bemenetfigyelést
+Másolva
+Nincs kapcsolat az aggyal.
+Beszúrás
+Nincs mit beszúrni
+A beszúrás nem futott le
+Próba: megtervezve, semmi sem lett begépelve
+Beszúrva
+A feladat leállt, mielőtt befejeződhetett volna.
+Sikertelen: {0}
+Begépelve: „{0}”
+Kattintva
+Duplán kattintva
+#61
+Megnyomva: {0}
+Görgetve
+Húzva
+Vonás rajzolva
+Önállóan működött legfeljebb {0} mp-ig
+Mozgatva
+Várt {0} ms-ot
+Mondta: „{0}”
+Kész
+Közelebbről megnézve
+Megnyomva
+Fókuszálva
+Megnyitva: {0}
+Rámutatva
+Rámutatva erre: „{0}”
+Rajzok törölve
+A Codex CLI nincs telepítve. Telepítsd (github.com/openai/codex), majd jelentkezz be itt.
+Saját ChatGPT csomag használata
+Fejezd be a bejelentkezést a böngészőben a Codex által megnyitott oldalon.
+Bejelentkezés ChatGPT-vel
+#81
+Lefuttatja helyetted a codex login parancsot, majd átállítja a Colleo-t a ChatGPT csomagodra. A Codex megnyitja a bejelentkezési oldalát, és megtartja a saját bejelentkezését; a Colleo sosem látja.
+{0} mozgatása felfelé
+{0} mozgatása lefelé
+{0} eltávolítása
+Jelentkezz be az AGY-ba vagy a Claude Code-ba, vagy ments egy API-kulcsot, hogy egy másik átvehesse a helyét.
+Az első dolgozik. A következő átveszi, ha egy csomag elfogy.
+Adj hozzá egy másik csomagot vagy kulcsot, hogy átvegye, ha ez elfogy.
+Hozzáadás
+Fizetős kulcs használata előtt
+Kérdezz meg
+Csak használd
+KOCKÁZATOS
+Kockázatos kapcsolat
+Stabil kapcsolat
+Be
+Előbb kapcsold be a Vezetés mód engedélyezését a Beállításokban
+Próba
+Háttér
+Vezetés
+Útmutató
+#101
+Megmutatja, mit tenne. Semmire sem kattint.
+Az appjaidban dolgozik, miközben te tovább dolgozol. A kurzorod a helyén marad.
+A valódi egeredet és billentyűzetedet használja. Mozgasd meg az átvételhez.
+Elmagyarázza, rámutat és rajzol. Te kattintasz; ő sosem cselekszik.
+{0} vezérli ezt a Macet
+Leállítás
+Ma
+Tegnap
+Korábban
+Feladatok keresése
+Még nincsenek feladatok
+Nincs a keresésnek megfelelő feladat
+Újrajátszás Próba módban
+Napló másolása
+{0} {1} · {2} · {3} művelet · {4}
+Lát
+Küld
+Gondolkodik
+Cselekszik
+App
+#121
+Ellenőrzés
+Rád várt
+{0} {1} ms
+{0}. művelet, {1}, {2} másodperc: gondolkodás {3} ezredmásodperc, cselekvés {4}
+Ollama, ezen a Macen
+Az adatok ezen a Macen maradnak
+Az adatok ide mennek: {0}
+A Demó ezen a Macen fut, és sosem cselekszik. Mutat egy tervet és azt, hol cselekedne. Válassz valódi modellt a munkához.
+Próba modell, kulcs és engedély nélkül: a Colleo görgetéssé alakítja a szavakat, és megmutatja. Semmi sem mozdul, semmi sem kerül rögzítésre, és semmi sem hagyja el ezt a Macet.
+Colleo indítása ezen a Macen
+Kész{0}: a(z) „{1}” görgetés lett, modell nélkül. Próba, semmi sem mozdult.
+Nézd meg működés közben először: próbáld ki ezt: „{0}”
+Próbáld újra ezt: „{0}”
+Nézd meg működés közben először: próbáld ki ezt: {0}
+Nincs kulcs · próba
+Demó modell
+Csak nézelődsz? Használd a Demó modellt
+Előre megírt modell kulcs és hálózat nélkül, az első benyomáshoz
+Bejelentkezve ezen a Macen
+Újra megkérdezi a Codexet, hogy be vagy-e jelentkezve
+#141
+Ezen a Macen bejelentkezett ügynökök keresése
+Még nincs bejelentkezett ChatGPT csomag ezen a Macen.
+A Codex rajta van ezen a Macen, de nincs bejelentkezve ChatGPT-vel. Jelentkezz be a ChatGPT csomagod használatához, API-kulcs nélkül.
+Van ChatGPT csomagod? A Colleo tudja használni a Codexen, az OpenAI saját eszközén keresztül, API-kulcs nélkül.
+A Colleo csak megkérdezi az egyes eszközöket, hogy be vannak-e jelentkezve. Sosem nyitja meg a bejelentkezési fájljaikat.
+Heti {0}% maradt
+Tartalmazza az AGY Live Voice-ot
+Kiválasztva
+{0}: kiválasztva
+Beállítás kézzel
+Egy API-kulcs, a Kulcskarikában tárolva, vagy egy ezen a Macen futó modell
+Megnyitás
+ChatGPT csomag: {0}
+Szolgáltatás
+Válassz szolgáltatást
+A cég vagy útválasztó, amelynek az API-kulcsát használod
+Kulcs beszerzése
+Megnyitja ezt a böngészőben: {0}
+Kulcs mentve, nincs ellenőrizve
+Kulcs mentve a Kulcskarikába
+#161
+Csere
+Kulcs cseréje
+Illessz be egy új {0} kulcsot
+Illeszd be a(z) {0} kulcsodat
+{0} API-kulcs
+Ellenőrizve ezzel: {0}, majd mentve a bejelentkezési Kulcskarikába, sosem fájlba. Az Return ezt teszi.
+Ellenőrzés
+Ellenőrzés és mentés
+Kulcs ellenőrzése és mentése
+Megkérdezi a(z) {0} szolgáltatást, hogy működik-e a kulcs (ingyenes kérés, képernyőkép nélkül), majd elmenti a bejelentkezési Kulcskarikába
+Mentés ellenőrzés nélkül
+Elmenti a kulcsot a bejelentkezési Kulcskarikába a(z) {0} megkérdezése nélkül
+Nem sikerült menteni a Kulcskarikába. Próbáld újra.
+Tárolva {0} néven a bejelentkezési Kulcskarikádban.
+Modell
+Modell neve
+A modell azonosítója ehhez: {0}
+Csak {0}
+Teljes képernyő
+Csak ez a Mac
+#181
+Hallás
+Találatok erre: Jev: Jev Lindqvist
+Még nincs keresés
+Gyakorlás: Címtár
+Emberek keresése
+Keresés
+„Keress rá Jev-re a címtárban”
+Tétlen gömb · koppints vagy gépelj
+gomb szövege
+Nincs kiválasztva
+{0} kiválasztása ehhez: {1}
+Ki
+Értem
+Folytatás
+Elfogadja, hogy mi és kinek kerül elküldésre, majd továbblép. Előtte semmi sem kerül elküldésre.
+Befejezi a beállítást. Mindezt módosíthatod a Beállításokban.
+Ugrás a Hanghoz
+Ugrás ide: {0}
+Ugrás a következő lépésre
+Mind a négy lépés kész. Gyakorlás, opcionális.
+#201
+{0}. lépés a(z) {1}-ből: {2}
+Vissza
+Visszalép az előző lépésre. Az Esc is visszalép.
+Kihagyás
+Megtartja az alapértelmezetteket, és ide ugrik: {0}
+Megtartja az alapértelmezetteket, és befejezi a beállítást
+{0} / 3 engedélyezve
+Előbb fogadd el, mi kerül elküldésre
+Válaszd ki az ügynöködet
+Minden lépést megtervez. Használj egy már ezen a Macen lévő fiókot, vagy állíts be egyet.
+Mi kerül elküldésre, és kinek
+Semmi sem hagyja el a Macedet, amíg bele nem egyezel.
+Mind engedélyezve
+A Colleo lát, hall és cselekszik. Itt nincs több teendő.
+Engedd, hogy a Colleo lásson, halljon és cselekedjen
+Az engedélyezettek összecsukódnak. Minden gomb a Rendszerbeállítások megfelelő oldalát nyitja meg.
+Beszélj hozzá
+Válassz egy beszédmodellt, hogy a hangod ezen a Macen maradjon. A válaszok írva jelennek meg a képernyőn.
+Ismerd meg a csapatodat
+A kollégák végzik a valódi projektmunkát. Állítsd be őket egyesével; egy is elég a kezdéshez.
+#221
+Próbáld ki biztonságosan
+Opcionális. Egy gyakorlóalkalmazás, itt helyben; semmihez sem nyúl a Macen.
+Megosztás
+Privát mód: egy alkalmazás
+Bizalmas széf alapbeállításai
+Az aláírt alkalmazások később egyszerre is megbízhatóvá tehetők. Az aláíratlan vagy ad-hoc binárisok, terminálok, shellek, szkriptfuttatók és jelszókezelők alapértelmezetten kizárva maradnak.
+Megosztandó alkalmazás
+Válassz egy alkalmazást
+Privát módban megosztandó alkalmazás
+Csak ennek az alkalmazásnak az ablakai kerülnek elküldésre. A többi ki van takarva.
+Gombokat nyom és gépel helyetted. Azonnal leáll, amint megmozdítod az egeret.
+Képernyőfelvétel
+Látja a képernyődet, így tudja, hova kattintson.
+Mikrofon
+Hall téged, amíg nyomva tartod a beszédgombokat.
+Engedélyezve
+{0}: engedélyezve
+Engedélyezés
+Beállítások megnyitása
+Következő
+#241
+Még nem
+{0}: még nincs engedélyezve
+{0} engedélyezése
+Rendszerbeállítások megnyitása ehhez: {0}
+A Mac korlátozza a mikrofonhozzáférést.
+Mutasd meg
+Futtatás újra
+A Colleo a fenti képen látható gyakorló címtárban keres. Semmihez sem nyúl a Macen.
+Gyakorlás: {0}
+Vagy próbálj ki egy próbakört a saját képernyődön
+Vagy próbáld ki a(z) „{0}” műveletet a képernyődön
+Próbakör a saját képernyődön
+{0} kipróbálása a képernyődön
+Próbakör: a Colleo a valódi képernyődet nézi és tervez, de nem kattint semmire. A választott modellt használja.
+Mód
+Háttér: cselekszik helyetted
+Útmutató: mutatja, te kattintasz
+Nyomd meg kétszer az Esc billentyűt, hogy bármikor mindent leállíts.
+Nyomd meg kétszer az Escape billentyűt, hogy bármikor mindent leállíts.
+Küldés, törlés, vásárlás, fizetés és jelszavak előtt mindig rákérdez.
+#261
+Bizonytalan céloknál a Colleo rákérdez vagy lehetőségeket ajánl a Colleo sávban.
+Colleo megnyitása bejelentkezéskor
+Elindítja a Colleo appot bejelentkezéskor
+Emlékezzen a legutóbbi feladataimra
+Ezen a Macen tárolva. Minden kéréssel egy rövid összegzés megy.
+A legutóbbi feladataid és megadott beállításaid emlékezete
+Nyissa meg a Colleo appot bármikor a menüsor ikonjáról, vagy indítsa el újra a Finderből.
+bármely appból megnyitja a Colleo appot, még akkor is, ha a menüsoros ikon rejtve van.
+Nyomd meg a(z) {0} billentyűt a Colleo megnyitásához bármelyik alkalmazásból, akkor is, ha a menüsor ikonja rejtve van.
+Tervezés a képernyődön
+Azonnal lefutott. Próbakör volt, semmi sem mozdult.
+{0} lépés megtervezve. Semmire sem kattintott.
+Egy találat: Jev Lindqvist.
+Egy alkalmazás
+Nézd meg, ahogy egy gyakorlóalkalmazásban keres.
+Ezt mondtad: keress rá a címtárban Jevre.
+Kattintás a keresőmezőre
+Jev beírása
+Keresés megnyomása
+Kész. A kurzorod meg sem mozdult.
+#281
+Tartsd nyomva
+a beszédhez, bármelyik alkalmazásban.
+Vagy nyomd meg:
+a gépeléshez bármelyik alkalmazásból — mikrofon nélkül.
+Vagy nyomd meg a(z) {0} billentyűt a gépeléshez bármelyik alkalmazásból, mikrofon nélkül.
+Az AGY Élő hangmód készen áll
+Az Antigravity-előfizetésedet (antigravity-live:auto) használja közbeszólással, API-kulcs nélkül.
+Kulcs nélkül
+A válaszok felolvasása is
+Alapértelmezetten ki van kapcsolva. A válaszok mindig megjelennek a képernyőn; ez hangosan is felolvassa őket.
+Ki- vagy bekapcsolja a felolvasott válaszokat. A válaszok mindkét esetben megjelennek a képernyőn.
+Válasz hangja
+Ezen a Macen
+Tesztválasz lejátszása
+Felolvas egy mintamondatot a választott hangon. Mikrofon nem szükséges.
+Ezen a Macen szólal meg. Semmi sem hagyja el az eszközt.
+Minden válasz szövege az OpenAI-hoz kerül.
+OpenAI-kulcs szükséges hozzá. Addig ezen a Macen szólal meg.
+Beszédfelismerés
+Az eszközön futó beszédfelismerés nem része ennek az agynak. A Colleo.dmg tartalmazza. A felhőt továbbra is használhatod.
+#301
+A hangod ezen a Macen marad, így az Élő mód kikapcsolva marad. A kimondott szöveg továbbra is eljut a modelledhez.
+Ajánlott · {0}
+Letöltés {0}%
+Letöltés
+{0} letöltése
+Egyszer letölti a(z) {0} fájlt a Hugging Face-ről, ellenőrzi minden fájlját, majd ezen a Macen tartja a hangodat
+Letöltés megszakítása
+Leállítja a(z) {0} letöltését. Nem marad meg félig letöltött fájl.
+Használatban
+{0}: használatban
+Használat
+{0} használata
+Már ezen a Macen van. Itt helyben alakítja szöveggé a beszédedet.
+Felhő
+Nincs letöltés. A hangod a kéréseddel együtt azokra a szolgáltatókra kerül, amelyekkel egyetértettél.
+Felhőalapú beszédfelismerés: használatban
+Felhőalapú beszédfelismerés használata
+A kéréseddel együtt elküldi a hangodat, ahelyett hogy ezen a Macen tartaná
+Letöltés állapota
+{0} százalék
+#321
+Colleo · {0}
+Kattints az állapotablak megnyitásához vagy bezárásához
+Figyelek…
+Te jössz. Add vissza, ha végeztél
+Szüneteltetve: megmozdítottad az egeret
+Szüneteltetve
+Az egeredet használod ·
+Figyelek, bármikor beszélhetsz
+Gondolkodom…
+Dolgozom…
+Rád várok
+Valami hiba történt
+Kapcsolódás…
+Kész
+Nem
+Jóváhagyás
+Elvetés
+Terv · {0} / {1}
+Visszaadás
+Folytatás
+#341
+Mozgasd az egeret a szüneteltetéshez · Dupla Esc leállítja
+Kattints a Colleo sáv megnyitásához
+Feladat leállítása
+Válasz…
+A Colleo indul. Ez az oldal egy pillanat múlva betöltődik.
+Ez a Colleo egy újabb telefonos alkalmazást hoz. A telefonjaid csatlakoztatva maradnak.
+A saját Cloudflare-fiókodban fut, ahol az ingyenes csomag általában elég. Csak te és a fiók tagjai tudtok bejelentkezni, és minden eszközhöz szükség van egy kódra erről a Macről. A tervek, a csevegés és a tábla képei oda másolódnak.
+Kövesd a csapatod haladását, válaszolj a kérdésekre, csevegj, rajzolj és beszélj a telefonodról vagy iPadedről.
+A Colleo szervere
+A Colleo szerverének használata
+Saját szerver
+A legtöbb Cloudflare-fiókkal ingyenes. Körülbelül öt perc a beállítása.
+Saját beállítása
+Most nem
+Kulcs létrehozása a Cloudflare-nél
+Az oldal előre ki van töltve. Válaszd a Continue to summary, majd a Create Token lehetőséget. Ha az „Access: Service Tokens” nincs a listában, add hozzá az Edit gombbal.
+Cloudflare megnyitása
+Illeszd be ide
+A Colleo csak egyszer használja a beállításhoz, és nem tárolja. Utána törölheted a Cloudflare-nél.
+Kulcs beillesztése
+#361
+Frissítés
+Beállítás
+Jelentkezz be a böngészőben. Ez a szám jelenik meg:
+{0}. szám
+Ha más számot mutat, ne folytasd ott.
+Oldal megnyitása újra
+Beállítás folyamatban
+Ez körülbelül egy percet vesz igénybe.
+Még egy dologra szükség van.
+Ez a Mac jelenleg nem kapcsolódik a telefonszerveredhez. Magától újra próbálkozik.
+Telefon vagy iPad csatlakoztatása
+Másik csatlakoztatása
+Telefonos alkalmazás frissítése…
+Böngésző
+Megnyitás most
+Utoljára látva: {0}
+Eltávolítás
+A telefonok láthatják ennek a Macnek a képernyőjét
+Csak amíg nézed. A kollégáid saját ablakai mindig megtekinthetők.
+A telefonok vezérelhetik ezt a Macet
+#381
+A saját egeredet és billentyűzetedet egy párosított telefonról vagy iPadről, miután ott a Vezérlés elemre koppintasz. Bárki, akinél ott van a feloldott eszköz, ugyanazt teheti, amit te itt.
+A Colleo szerverét {0} néven használod. Amit a telefonjaid látnak, az először ezen a Macen kerül lezárásra.
+Fiókom oldalának megnyitása
+Itt jelentkezel be: {0}, mint {1}. A Cloudflare-fiókodban mindenki más is bejelentkezhet a saját Cloudflare-belépésével, és az eszköz csatlakoztatásához kódra van szüksége erről a Macről.
+Kikapcsolás…
+Kikapcsolod a telefonos és iPades alkalmazást?
+Kikapcsolás
+Minden telefon lecsatlakozik, és amit láttak, törlődik a szerverről. A csomagod addig fut, amíg le nem mondod a fiókod oldalán.
+Minden telefon lecsatlakozik, és amit láttak, törlődik a szerverről. Az üres „{0}” szerver a Cloudflare-fiókodban marad, amíg ott nem törlöd.
+Kód a(z) {0} címmel
+Jelentkezz be {0} néven. iPhone-on vagy iPaden add hozzá az oldalt a Főképernyőhöz, és onnan nyisd meg.
+Jelentkezz be a(z) {0} segítségével, vagy Cloudflare-rel, ha a fiók tagja vagy. iPhone-on vagy iPaden add hozzá az oldalt a Főképernyőhöz, és onnan nyisd meg.
+Egyszer használható, tíz percig.
+Védelem a bejelentkezéseddel
+Melyik fiókban fusson?
+Csak útmutató
+A te egered
+Próbakör
+Hogyan működik
+Beviteli mód
+#401
+Sebesség
+Óvatos
+Normál
+Gyors
+Biztonság
+Várjon a válaszomra
+Okos biztonsági ellenőrzés
+Ki: egyszerű szószabályok döntik el, mihez kell a jóváhagyásod.
+Munkatervek
+Tervek indítása maguktól
+A kockázatos lépések így is rákérdeznek.
+Átnézési idő
+{0} másodperc
+A Mac képernyőjén
+Folyamatjegyzet
+Sziget felül
+Élő előnézet
+Irányítópult-animációk
+Hang a fontos pillanatokhoz
+Amikor egy projekt elkészül vagy rád vár.
+#421
+Útmutatás rajzolása
+Hang és memória
+Válaszok felolvasása a Macen
+Emlékezzen arra, ami fontos neked
+Colleo élő előnézet
+SZÜNETELTETVE
+DOLGOZIK
+Colleo terv haladása
+Dolgozik rajta
+Nem sikerült
+Kihagyva
+Nincs elkezdve
+Javasolt terv
+Terv
+Terv elvetése (Esc)
+Terv bezárása
+Terv elvetése
+Terv módosítása…
+{0} / {1} kész
+Feltételezésem:
+#441
+Részletek megjelenítése
+Lépés
+Lépés eltávolítása
+Feljebb
+Lejjebb
+Lépés átadása másnak
+{0} – végzi: {1}. Módosítás
+Húzd az átrendezéshez
+Módosítás kérése…
+Hozzáadás…
+Szünet
+Indítás
+Indulás {0} mp múlva
+Másik megoldás keresése
+Minden kész
+{0} / {1}
+{0} korábbi
+Még {0}
+Terv állapota: {0}, {1}
+Mondd meg, mi változzon, vagy írd: „mehet”…
+#461
+Adj hozzá a tervhez, vagy kérdezz…
+Kérdezze a Colleo-t…
+Colleo megkérdezése
+Hívás indítása{0}
+Hívás indítása
+A következő kéréshez előbb terv készül. Kattints a kikapcsoláshoz.
+Terv készítése a következő kéréshez
+Előbb terv készüljön
+A Colleo használja az egeredet ehhez a feladathoz. Kattints a leállításhoz.
+Engedd, hogy a Colleo használja az egeredet és a billentyűzetedet ehhez a feladathoz
+A Colleo használhatja az egeremet és a billentyűzetemet
+Hívásidő
+Némítás feloldása
+Némítás
+Bontás
+Általános
+Modell és hang
+Biztonság és adatvédelem
+Kollégák
+Telefon és iPad
+#481
+Memória
+Képernyők
+Billentyűparancsok
+Hogyan dolgozik neked a Colleo.
+Mi gondolkodik, hallgat és beszél.
+Mikor kérdez meg a Colleo, és mit enged neki a macOS.
+Ki dolgozik a projektjeiden, és milyen eszközzel.
+A csapatod a zsebedben, bárhol vagy.
+Mit jegyez meg rólad a Colleo.
+Mire való az egyes képernyőid.
+Globális billentyűk híváshoz, beszédhez vagy leállításhoz.
+Továbbiak
+Beállító varázsló…
+{0} verzió
+Csatlakozva
+Offline
+Tétlen
+Módosítás…
+Vezérlés
+Útmutatás rajzolása a képernyőre
+#501
+Nyilak, kiemelések és jegyzetek. Az Esc törli őket.
+Fókusz visszaadása küldés után
+Ki: a terv megvár téged. A kockázatos lépések így is rákérdeznek.
+Folyamatjegyzet megjelenítése
+Öntapadós jegyzet jobb felül, amíg egy terv fut.
+Előnézet, frissítések és súgó
+Élő előnézet megjelenítése
+Kis ablak azzal az appal, amelyben a Colleo dolgozik.
+Frissítések
+Vissza ehhez: {0}…
+Korábbi kéréseid
+Előzmények megnyitása
+Diagnosztika
+Jelentés másolása
+Sikertelen
+Szolgáltató és modell
+{0} (NAGYON KOCKÁZATOS)
+Állapot
+Újra
+A Colleo-előfizetésed része.
+#521
+Ki végzi a teendőket
+Az AGY hangja kész
+Beszélj bármikor, munka közben is. A te előfizetésed, API-kulcs nélkül.
+Hang
+Rendszer alapértelmezett
+Válaszok felolvasása
+Beszéd szöveggé alakítása
+Küldés a szolgáltatónak
+Hang megtartása ezen a Macen
+Próba
+Gyorsabb kapcsolat a Claude Code-hoz
+Közvetlen kapcsolat az AGY-hoz
+API-kulcs (Kulcskarika)
+Kulcs
+Mentve
+Kulcs beillesztése…
+Kulcs beillesztése
+Mentés
+Jóváhagyási mód
+Műveleti mód
+#541
+Engedély (rákérdez)
+Automatikus (fut)
+A Macen futó Apple Intelligence dönti el, mely lépésekhez kell a jóváhagyásod. Lassabb Macen kapcsold ki; ilyenkor egyszerű szószabályok döntenek.
+Vezérlés mód engedélyezése
+A valódi kurzorodat és billentyűzetedet használja. Nyomd meg kétszer az Esc-et a leállításhoz.
+Képernyőmegosztás és memória
+Legutóbbi feladatok megjegyzése
+{0} mentett feladat
+Törlés
+Nyomd meg a beszédhez (tartsd lenyomva)
+Colleo sáv megnyitása
+Nincs
+Vészleállítás
+Hívás indítása vagy befejezése
+Walkie-talkie a csapatodhoz (tartsd lenyomva)
+Másodlagos leállítás
+A dupla Esc mindig mindent leállít. A fenntartott macOS-billentyűparancsok automatikusan kimaradnak.
+⌃Space visszaállítása
+Kevesebb beállítás
+Több beállítás
+#561
+Előbb kapcsold be a Vezérlés mód engedélyezését a Biztonság és adatvédelem menüben
+Használd inkább a Privát módot
+Teljes képernyő megosztása
+Mielőtt a Colleo elindul
+Nyomd le a billentyűket
+Módosítás
+Beszédfelismerés ezzel:
+A helyi beszédfelismerés nem része ennek a Brainnek. A Colleo.dmg tartalmazza.
+A helyi beszédfelismeréshez Python 3.12 vagy 3.13 szükséges.
+Ehhez a Machez ajánlott
+A hangod egy felhőszolgáltatásba kerül. Válaszd az Apple Beszédet, vagy tölts le lent egy modellt (a Hugging Face-ről), hogy kulcs nélkül, ezen a Macen történjen az átírás.
+A beszédgombokhoz, a hangos beszélgetéshez és a telefonodhoz használatos. A hangod ezen a Macen marad; a kimondott szöveg továbbra is eljut a modelledhez. Az Élő mód kikapcsolva marad, amíg itt egy modell használatban van, mert az közvetíti a hangodat a modelljének.
+Ennek használatához kapcsold be az Apple Intelligence-t a Rendszerbeállításokban.
+Az Apple Intelligence még készülődik. Próbáld újra később.
+Ez a Mac nem tudja futtatni az Apple Intelligence-t.
+Ehhez macOS 26 és Apple Intelligence szükséges.
+Feladat: {0}\nLépés: {1}
+Amit maga a lépés tesz, a használt vezérlő alapján megítélve, nem a teljes feladat alapján
+Még semmi sincs a táblán
+A kollégáid munka közben képeket, videókat, linkeket és jegyzeteket tesznek ide.\nHúzz ide egy fájlt, vagy írj lent egy jegyzetet, és mindannyian látni fogják.
+#581
+Előrehozás
+Vissza a táblára
+{0} megnyitása
+Kérdezd meg erről: {0}
+Levétel a tábláról
+Még itt is:
+Élőben itt: {0}
+{0} bemutatója
+A színpad üres
+Amikor egy kolléga egy appban dolgozik, itt élőben látod az ablakot.\nAz általuk készített bemutatók is itt jelennek meg.
+{0} / {1} lépés, {2}
+{0} megjelenítése, {1}
+{0}, {1} / {2}
+Előző dia
+Következő dia
+Mutassa be {0}
+Itt jelenik meg a haladás, a kérdések és a problémák. Írj mindenkinek, vagy írj @ jelet egy kolléga kiválasztásához.
+Üzenj a csapatnak, @ valakinek
+Csapatcsevegés
+Váltás másik projekt csevegésére
+#601
+Írj neki: {0}
+Te: {0}
+Probléma:
+{0} döntésre vár
+Válasz
+Valami más…
+Kép, videó vagy PDF kitűzése a táblára
+Tartsd lenyomva, mondj egy nevet és az üzenetedet
+Tartsd lenyomva a csapathoz való beszédhez
+Mindenki
+Az egész csapat
+Üzenet a csapatnak
+Összes projekt
+Megbeszélés indítása
+Megbeszélés megnyitása
+Csevegés
+Csevegés, {0} új
+{0}, {1} új
+Minden lépés kész. Nézd át a változtatásokat, majd egyesítsd őket.
+{0} / {1} lépés kész.
+#621
+Megbeszélésen
+Elakadt
+Dolgozik
+Szabad
+Egy
+Kettő
+Három
+Négy
+Öt
+Hat
+Hét
+Nyolc
+Kilenc
+Semmi nincs folyamatban
+{0} projekt
+Egy projekt, és rád vár
+{0}, {1} rád vár
+Egy projekt, készen áll
+{0}, {1} készen áll
+{0} jól halad
+#641
+Terv készítése
+A Colleo még nem csatlakozott. Próbáld újra egy pillanat múlva.
+Kitűzés a táblára
+Mi a feladat? Nevezzen meg egy kollégát, vagy bízza a Colleo-ra
+Írj jegyzetet, illessz be linket, vagy @ valakit
+Mit csináljanak?
+Mondj valamit neki: {0}
+Szólj a csapatnak, @ valakinek
+Hozzáadás a tervhez
+Új projekt
+{0} / {1} lépés
+Minden lépés kész. A mappád változatlan marad az egyesítésig.
+Megnézem
+Első feladatára vár
+Befejezve
+Adj neki munkát
+{0} kérdezi: {1}
+Döntésre van szükségem
+{0} / {1} lépés kész
+Név vagy munkatárs módosítása
+#661
+Megoldva
+A csapat készen áll. Írd le alább a feladatot; mielőtt bárki elkezdene dolgozni, látni fogsz egy tervet.
+Szüneteltetve. Senki sem dolgozik, amíg nem folytatod.
+Kész, és egyesítve a mappáddal.
+Leállítva {0} / {1} lépés után.
+{0} követése élőben
+Minden lépés kész
+{0} fájl módosult: {1} sor hozzáadva, {2} eltávolítva. A mappád változatlan marad az egyesítésig.
+A mappád változatlan marad az egyesítésig.
+Egyesítés a mappámmal
+Módosítások megtekintése
+Élő
+Válaszd ki, ki dolgozzon rajta.
+Válassz egy mappát.
+Még senki
+dolgozik rajta:
+dolgoznak rajta:
+Új weboldal
+A projekt neve
+ebben a mappában:
+#681
+Kiválasztás…
+Mappa kiválasztása
+Mappa: {0}
+és először
+kapcsolati űrlapot adnak hozzá
+Mit csináljanak először. Ezt üresen is hagyhatod.
+A(z) „{0}” mappában még nincs verzióelőzmény (git). A Colleo létrehoz egyet, hogy a munkatársaid másolatokon dolgozhassanak.
+Ki dolgozzon rajta?
+Projekt létrehozása
+Terv készítése
+Mielőtt bárki elkezdene dolgozni, látni fogsz egy tervet.
+Biztosan eltávolítod? A mappád megmarad.
+Projekt eltávolítása
+Elfoglalt: {0}
+Válaszd ki a projekt mappáját, vagy hozz létre egy újat
+Tábla
+Színpad
+„{0}” kapcsán:
+Beépített AI
+Mappa használata
+#701
+A csapatodnak szüksége van rád
+Probléma a projektedben
+A csapatod
+Még nincs projekt. Előbb adj feladatot a csapatodnak, aztán beszélj velük itt.
+Mondj egy nevet, majd az üzeneted
+Nem hallottam tisztán
+A mikrofon nem érhető el.
+Dizájn és frontend
+Szerver és adatok
+Tesztelés és ellenőrzés
+Kutatás és szövegírás
+Mobilalkalmazások
+Automatizálás
+Adatok és diagramok
+Mindenből egy kicsi
+Adj nevet ennek a munkatársnak.
+A munkatársak a saját Claude-, ChatGPT- vagy Google-fiókodon keresztül dolgoznak. A kezdéshez állíts be egyet. A többieket később is hozzáadhatod.
+Kódolóeszköz beállítása a munkatársaidnak
+{0} a csapatod tagja
+{0} meghallgatása
+#721
+Szia, {0} vagyok. Örülök, hogy találkoztunk.
+Lejátssza a munkatárs hangját
+Név
+Például Mia
+Egy szó. Ezzel szólítod meg ezt a munkatársat.
+Amiben jó
+Például dizájn és frontend
+A Colleo ez alapján dönti el, ki mit csináljon.
+Szín
+Szín: {0}
+Beállítja a munkatárs színét: {0}
+Ezzel dolgozik
+Beolvassa a projekt mappáját, és a saját fiókodon keresztül elküldi a munkához szükséges adatokat a(z) {0} számára.
+{0} hozzáadása
+Felveszi ezt a munkatársat a csapatodba, és továbblép a következőre
+A munkatársak végzik a valódi projektmunkát, mindegyik a saját másolatában. Állítsd be őket egyesével; a kezdéshez egy is elég.
+A megbeszélés véget ért.
+Beszél
+Gondolkodik
+Munka szüneteltetve
+#741
+Egy pillanat…
+Ellenőrizd a jegyzeteket. Utána mindenki visszatér a munkához.
+Csak beszélj. Mondj egy nevet, ha közvetlenül valakitől kérdeznél.
+Vagy gépelj…
+Megbeszélés befejezése
+Eddigi döntések
+Amit eldöntöttetek
+Jegyzetek írása…
+Még semmi
+Semmi
+Még nyitott
+Vissza a munkához
+Jóváhagyás, vissza a munkához
+Jegyzetek elvetése
+Kattints a követéshez
+Projekt állapota
+Rád vár
+{0} a válaszodra vár
+Később
+Az irányítópulton marad
+#761
+Irányítópult
+Bezárás
+Válasz neki: {0}…
+Csevegés megnyitása
+Üzenet tőle: {0}
+{0} korábban elkészült
+rád vár
+Te jössz: nézd meg, aztán egyesítsd
+a készítője
+Új
+Munkatárs hozzáadása
+A kezdéshez állítsd be az alábbi eszközök egyikét.
+Még nincsenek munkatársak. Adj hozzá egyet, hogy átadhass valódi projektmunkát.
+Projekt megjelenítése a szigeten
+Hangjelzés, ha egy projekt elkészült vagy rád vár
+Nincs telepítve erre a Macre
+{0} beolvassa a projekt mappáját, és a saját fiókodon keresztül elküldi a munkához szükséges adatokat a(z) {1} számára.
+A Colleo választása
+Meghallgatás
+Szia, {0} vagyok.
+#781
+Használhatja a teljes képernyőt
+Mindig
+Soha
+Mindig rákérdez
+Biztosan eltávolítod őt: {0}?
+Rólad
+Ahogy szereted
+Alkalmazásaid és eszközeid
+A munkád
+Projektek
+Emberek
+Emlékezz rám
+Csak a saját szavaidból, ezen a Macen tárolva. A Colleo látja a neveket, és megnyit egy részt, amikor egy feladat igényli.
+Még semmi. Mondj például ilyet, amikor feladatot adsz a Colleónak: „Mostantól németül válaszolj”.
+Biztosan mindent elfelejtesz?
+Minden elfelejtése
+Ezt mondtad: „{0}”
+Szerkesztés
+Elfelejtés
+Colleo-projekt
+#801
+Walkie-talkie
+Üzenetek a csapatodtól
+Képernyő használatban
+Szüneteltetve. Tiéd az egér.
+{0} használja a képernyődet. Mozdítsd meg az egeret a szüneteltetéshez.
+{0} dolgozik
+itt: {0}
+Senki sem dolgozik
+Itt jelennek meg az ablakok, amelyekben az ügynökeid dolgoznak.
+Megosztott
+A Colleo dolgozhat és megjelenítheti a jegyzeteit itt.
+Csak az enyém
+Az ügynökök sosem kattintanak, néznek vagy jelenítenek meg itt semmit.
+A csapatod oldala és csevegése tölti ki ezt a képernyőt.
+Dolgozó ügynökök
+Az ablakok, amelyekben az ügynökök dolgoznak, élőben, egymás mellett.
+Az iPad-app érintéshez és Pencilhez. A Sidecarral csatlakoztatott iPad automatikusan megkapja.
+Egy képernyőd van, így te és a Colleo megosztjátok. Csatlakoztass egy másikat, hogy mindegyiknek saját szerepe legyen. Ez teljesen opcionális.
+Adj szerepet minden képernyőnek, vagy hagyd őket megosztva. A Colleo megjegyzi a képernyőt, amikor újra csatlakoztatod.
+Nincs megosztott képernyő, így az ügynökök itt dolgoznak: {0}.
+#821
+A Colleo nem tudta kiírni a beállítási fájlt. Ellenőrizd, hogy van-e szabad hely a lemezen.
+A Terminal nem nyílt meg. Nyisd meg egyszer saját magad, majd próbáld újra.
+Claude-fiók
+ChatGPT-fiók
+Google-fiók
+Fejezd be a megnyílt Terminal-ablakban. A Colleo észreveszi, ha kész.
+A(z) {0} fiókoddal működik. Még nincs ezen a Macen.
+Jelentkezz be a(z) {0} fiókoddal.
+A(z) {0} fiókoddal működik.
+Leállítja a várakozást erre: {0}
+Bejelentkezés
+{0} beállítása
+Bejelentkezés ide: {0}
+Megnyitja a Terminalt, ahol szükség esetén telepíti a(z) {0} eszközt, és bejelentkeztet
+Kiválasztás
+Olvassa a képernyőt
+Modellek
+Csak szöveg, vagy nincs megadva
+Modell kiválasztása
+Modellek innen: {0}
+#841
+Frissítések keresése…
+Colleo {0} letöltése…
+Colleo {0} letöltése… {1}%
+Újraindítás a(z) Colleo {0} telepítéséhez…
+Telepítés…
+Elérhető a(z) Colleo {0} (neked {1} van).
+Elérhető a(z) Colleo {0} (neked {1} van). Letöltöd?
+{0} a GitHubról. A Colleo telepítés előtt ellenőrzi az aláírását.
+Kiadási megjegyzések
+A(z) Colleo {0} letöltve és ellenőrizve. A Colleo kilép, majd újra megnyílik.
+Kész. Újraindítás és telepítés?
+Újraindítás
+Visszaállsz a(z) Colleo {0} verzióra?
+A(z) Colleo {0} agya kétszer egymás után nem indult el. A visszaállás helyreállítja a frissítés előtti verziót.
+Visszaállás erre: {0}
+{0} megtartása
+A Colleo nem tudott frissíteni
+OK
+Kiadások megtekintése
+Kilépés a Colleo appból
+#861
+Fájl
+Új ablak
+Visszavonás
+Ismétlés
+Kivágás
+Másolás
+Beillesztés
+Összes kijelölése
+Colleo-párbeszéd
+A(z) {0} billentyűparancsot már egy másik app használja. Válassz másikat.
+Automatikus mód
+Engedélyezési mód
+Colleo · {0} — {1}.{2} tartsd lenyomva a(z) {3} billentyűt a beszélgetéshez. Jobb kattintás a menühöz.
+Colleo, {0}{1}. {2}
+Colleo · {0}.{1} tartsd lenyomva a(z) {2} billentyűt a beszélgetéshez. Jobb kattintás a menühöz.
+Colleo, {0}{1}
+Beállítás befejezése…
+A csapatod…
+Beállítások…
+Colleo sáv
+#881
+Beállítások
+Megbeszélés
+Előzmények
+Mit küld a Colleo
+Szélesség
+Magasság
+A(z) {0} portot egy másik program használja (nem Colleo agy), így a Colleo agya most a(z) {1} porton figyel.
+Nem sikerült elindítani az agyat ({0}): {1}
+A privát módhoz meg kell osztani egy appot; most nem rögzít semmit
+A Colleo még nem használhatja az egeret és a billentyűzetet. A Macen engedélyezd a Beállítások, Engedélyek menüpontban.
+A Maced zárolva van. Előbb oldd fel ott.
+A Maced még nem küldi a képernyőjét. Próbáld meg újra egy pillanat múlva.
+A telefonod
+A Maced zárolva van.
+Leállítva a Macen.
+Használd az egered és a billentyűzeted ehhez a feladathoz. {0}
+A Vezetés módhoz Beviteli figyelés szükséges
+Az agy nem válaszolt időben, így semmi nem lett elküldve neki.
+Egy másik program válaszolt agyként
+Egy másik program válaszol az agy portján, és nem tudta igazolni, hogy ő a Colleo által indított agy. Semmi nem lett elküldve neki.
+#901
+Engedélyezd a Kisegítő lehetőségeket a képernyő megosztásához
+Ellenőrizd a Képernyőfelvétel engedélyt
+Válassz egy megosztandó appot
+A megosztott app ablakának megjelenítése
+Ez az app a saját képernyődön van. Húzd át egy másikra.
+A képernyőrögzítés nem sikerült. Próbálj újracsatlakozni.
+Figyelés
+Biztonsági okból blokkolva
+Ne engedélyezd
+Egy másik app blokkolta
+Akkor érhető el, ha a Colleo a saját appcsomagjából fut.
+Nem sikerült bekapcsolni az indítást bejelentkezéskor.
+Nem sikerült kikapcsolni az indítást bejelentkezéskor.
+A kódaláírás ellenőrzése nem sikerült ehhez: {0}
+Blokkolta: {0}
+Egy másik ablak blokkolta
+a célapp
+Zárolás aktív ({0}) — nyomd meg a(z) {1} billentyűt a megszakításhoz
+A Colleo állapota: {0}
+Elutasítás
+#921
+A Colleo ezt kéri: {0}. Engedélyezed {1} másodpercen belül?
+A Colleo kérése: {0}
+Colleo, {0}
+Megerősítés
+A Colleo ezt kéri: {0}. {1} másodperc maradt az engedélyezésre
+Tedd meg most
+Bezárás választás nélkül (Esc)
+Választás megszakítása
+Colleo döntés: {0}
+{0}. lehetőség: {1}
+Könyvtár
+Követi a kurzort
+A gyűrűk követik a hangod
+Finom csillogás
+Repül, nyomot hagy
+Borostyánsárga és nyugodt
+Nem található a Keresés
+Egy rázás, egyszerű szavak
+Megérkezett, ellenőrizve
+Hiba
+#941
+Colleo megjegyzés: {0}
+Válasz másolása
+Válasz elvetése (Esc)
+A Colleo válasza
+Rajz
+Rajz törlése
+Rajzok törlése ebben az ablakban
+Összes rajz törlése
+Bökés / Irányítás
+Felület bökése
+Felület folytatása
+Felület szüneteltetése
+Átvétel
+A Colleo innen folytatja
+Colleo szüneteltetése és az ablak átvétele
+Visszaadás a Colleo-nak
+Ablak átvétele
+Elrejtés ehhez a feladathoz
+Előnézet elrejtése ehhez a feladathoz
+Előnézet kibontása
+#961
+Előnézet összecsukása
+Kép a képben előnézet kibontása
+Kép a képben előnézet összecsukása
+Kattints a kicsinyítéshez
+Kattints a nagyításhoz
+Kicsinyítés
+Nagyítás
+Felület bökése…
+Figyelmet igényel
+Kattints a Colleo megnyitásához
+Váltás gépelésre
+Váltás hangra
+A ChatGPT előfizetésed a Codex CLI-n keresztül. Nincs API-kulcs.
+Az Anthropic csak a saját appjaiban engedi a Claude előfizetés használatát. Adj hozzá inkább egy Anthropic API-kulcsot.
+A Google csak a saját eszközeiben engedi ezt az előfizetést. Adj hozzá inkább egy Gemini API-kulcsot.
+ChatGPT használata
+Anthropic kulcs hozzáadása
+Gemini kulcs hozzáadása
+A Google csak a saját eszközeiben engedi az Antigravity előfizetést. Ha itt használod, felfüggeszthetik a Google-fiókodat minden adatoddal együtt. Egy Gemini API-kulcs ugyanezt tudja ekkora kockázat nélkül.
+Antigravity előfizetés
+#981
+Az Antigravity előfizetéseddel tervez az agy CLI-n keresztül, okos kvótafigyelő automatikus irányítással a Hydrogen, Helium, Carbon és Neon között. Nincs API-kulcs.
+Auto · Kiegyensúlyozott (Ajánlott)
+Hydrogen/Helium Low a gyors műveletekhez, Carbon Low a vizuális tájékozódáshoz, Neon Medium/High a mély gondolkodáshoz és hibajavításhoz; automatikusan alkalmazkodik az 5 órás/heti kvóta csökkenésével.
+Auto · Maximális képesség
+Auto · Kvótakímélő
+A rutin és átlagos lépéseket a Hydrogen/Helium Low modellen tartja, hogy a legtovább kitartson a kvóta, és csak elakadáskor vált Carbon Low-ra.
+Rögzített · Gemini Carbon (Low)
+Élvonalbeli vizuális megértés minimális gondolkodási token-többlettel minden lépésnél.
+Rögzített · Gemini Neon (Medium)
+Csúcskategóriás érvelő modell minden lépésnél; legjobb pontosság, magasabb kvótahasználat.
+Rögzített · Gemini Neon (High)
+Mély csúcskategóriás érvelés minden lépésnél.
+Rögzített · Gemini Helium (Low)
+Gyors, nagy hatékonyságú végrehajtó modell, minden Antigravity szinten elérhető.
+Rögzített · Gemini Hydrogen (Low)
+Leggyorsabb válasz és legalacsonyabb kvótaköltség lépésenként.
+Rögzített · Orchestrator (Neon)
+Az Antigravity beépített Neon tervezője egy gyors végrehajtóval párosítva.
+Rögzítve az Antigravity "{0}" modelljéhez.
+Az Antigravity CLI (agy) ellenőrzése
+#1001
+Az Antigravity CLI (agy) nem található. Telepítsd, majd futtasd az agy login parancsot a Terminalban.
+Az Antigravity CLI megtalálva, bejelentkezve.
+Az Antigravity CLI megtalálva, de nincs bejelentkezve. Jelentkezz be az Antigravity előfizetésed használatához.
+Az Antigravity CLI megtalálva; nem sikerült ellenőrizni a bejelentkezési állapotot.
+Heti: {0}% maradt
+Kvóta aktív
+Gemini kvóta ·
+A bejelentkezés 3 percnél tovább tartott, ezért leállt. Próbáld újra.
+Az Antigravity nem tudta befejezni a bejelentkezést (kilépési kód: {0}). Próbáld újra.
+Az Antigravity nem jelzett aktív bejelentkezést. Próbáld újra.
+Egy kulcs sok modellhez: openrouter.ai/keys
+A Colleo előfizetésed tartalmazza, nincs API-kulcs
+Ezen a Macen fut Ollamával, kulcs nélkül
+A saját Antigravity CLI-det (agy login) használja Auto Routerrel, nincs API-kulcs
+A saját Codex CLI-det (codex login) használja, nincs API-kulcs
+Előre megírt modell az első kipróbáláshoz: nincs kulcs, nincs hálózat
+{0} port
+az agy portja
+A(z) {0} címen már futó agy használata.
+Ollama ezen a Macen. Nincs kulcs, nincs felhő. Telepítsd az Ollamát, majd futtasd egyszer az ollama pull {0} parancsot a Terminalban{1}. A Colleo sosem tölti le helyetted.
+#1021
+Automatikus felismerés
+Angol
+Spanyol
+Francia
+Német
+Portugál (Brazília)
+Arab
+Hindi
+Kínai
+Japán
+Koreai
+Orosz
+A Colleo nem találta az agyát. A Colleo mappában futtasd: make app
+A Colleo beépített agya sérült. Töltsd le újra a Colleót, és cseréld le az appot.
+Az agy Python-beállítása hiányos. A Colleo mappában futtasd: make app
+A(z) {0} portot egy másik program foglalja. Lépj ki belőle, vagy módosítsd az agy URL-jét a Beállításokban.
+A ~/.colleo mappa meg van osztva más felhasználókkal. Futtasd: chmod 700 ~/.colleo
+Az agynak Python 3.11 vagy újabb verzió kell. Futtasd: make app
+Az agy leállt: {0}
+Az agy nem indult el. Lásd: ~/Library/Logs/Colleo/brain.log
+#1041
+ChatGPT előfizetés
+A ChatGPT előfizetéseddel tervez a Codex CLI-n keresztül, amivel bejelentkeztél. Nincs API-kulcs; a Colleo csak futtatja a CLI-t, és sosem olvassa ki a Codex bejelentkezésed.
+A Codex CLI ellenőrzése
+A Codex CLI nem található. Telepítsd, majd futtasd a codex login parancsot a Terminalban.
+Codex CLI megtalálva, bejelentkezve ChatGPT-vel.
+A Codex API-kulccsal van bejelentkezve, nem ChatGPT előfizetéssel. Jelentkezz be ChatGPT-vel az előfizetés használatához.
+A Codex CLI megtalálva, de nincs bejelentkezve. Jelentkezz be ChatGPT-vel az előfizetés használatához.
+A Codex CLI megtalálva; nem sikerült megállapítani, be van-e jelentkezve.
+A Codex még mindig API-kulccsal van bejelentkezve. Válaszd a "Sign in with ChatGPT" lehetőséget az oldalon.
+A Codex nem tudta befejezni a bejelentkezést (kilépési kód: {0}). Próbáld újra.
+A Codex nem jelzett ChatGPT-bejelentkezést. Próbáld újra.
+Csak haladóknak. A Colleo minden lépésnél közvetlenül a Claude előfizetésedet kérdezi, ami nagyjából harmadával gyorsabb. Az Anthropic ezt nem engedélyezi egyértelműen, és korlátozhatja vagy bezárhatja a fiókodat. Saját felelősségre használod. Ki: a STABLE kapcsolat.
+Csak haladóknak. A Colleo minden lépésnél közvetlenül a Google előfizetésedet kérdezi. A Google feltételei ezt nem engedélyezik, és felfüggesztheti a Google-fiókodat. Alig gyorsabb a STABLE-nél. Saját felelősségre használod. Ki: a STABLE kapcsolat.
+API-kulcs, fizetős
+Az előfizetésed tartalmazza
+STABLE
+Colleo AI
+Több érkezik ekkor: {0}.
+Több érkezik a következő fizetéskor.
+Az e heti AI elfogyott. {0}
+#1061
+Az e heti AI {0}%-a maradt. {1}
+A(z) {0} a beszéd billentyűparancsod, így nem nyithatja meg a parancssort is. {1}
+A(z) {0} a leállítás billentyűparancsod, így nem nyithatja meg a parancssort is. {1}
+A(z) {0} váltja a billentyűzetkiosztást ezen a Macen. {1}
+A(z) {0} már egy másik appnál használatban van. {1}
+Nincs csatlakoztatva, a rendszer alapértelmezése van használatban
+Túl sokáig tartott, ezért leálltam
+Elakadtam ugyanannál a lépésnél, ezért leálltam
+Elfogytak a lépések a befejezés előtt
+Kész, de nem tudtam megerősíteni
+Az a parancs nem futott le
+Egy másik ügynök dolgozik
+Nem sikerült létrehozni a műveleti zárolást
+A képernyőrögzítés leállt
+Ez nem működött
+Várj egy percet, vagy válassz másik modellt.
+Próbáld újra, vagy válassz gyorsabb modellt.
+Ellenőrizd a kapcsolatot vagy a proxyt, majd próbáld újra.
+A modell elutasította a kulcsot
+A modell foglalt vagy elfogyott a kvóta
+#1081
+A modell túl sokáig gondolkodott
+Nem sikerült elérni a modellt
+Add meg újra a kulcsot
+Várj egy percet
+Próbáld újra egy perc múlva
+Ellenőrizd a kapcsolatot
+Elveszett az agy. Újracsatlakozás
+A Colleo elvesztette a kapcsolatot az aggyal
+Újra online
+A Colleo újra csatlakozott az agyhoz. A kapcsolat megszakadásakor futó feladat leállt; kérd újra a futtatását.
+Nem érhető el az agy
+A Colleo {0} próbálkozás után sem érte el az agyat
+{0} kiválasztva: a Live ki van kapcsolva
+A hang ezen a Macen marad: a Live ki van kapcsolva
+Az agy helyben tartja a hangot: a Live ki van kapcsolva
+Rendszer- és appvédelem felülbírálása
+Kisegítő lehetőségek
+Ezen a macOS-en a Colleóhoz hasonló appok Kisegítő lehetőségek engedélyének neve {0}. Kiválaszthatod csak azokat az appokat, amelyeket a Colleo vezérelhet (Kérdezzen rá először vagy Bármikor) a Rendszervédelmek megkerülése helyett.
+Colleo és OpenRouter
+{0} ({1} modell)
+#1101
+ismeretlen beszédfelismerő szolgáltatás
+a(z) {0} szerver itt: {1}
+A Colleo csak ezen a Macen olvassa a képernyődet, a hangodat és a használt app szövegét, amíg fut.
+A Colleo elküldi a képernyődet és a használt app szövegét ide: {0}, amíg fut. A hangod ezen a Macen marad.
+A Colleo elküldi a képernyődet, a hangodat és a használt app szövegét ide: {0}, amíg fut.
+Ha a beszédbeállításod nem tudja szöveggé alakítani a gombnyomásos beszédet, az Apple beszédfelismerése végzi el ezen a Macen. Ehhez semmi nem kerül elküldésre.
+Az egy appra vonatkozó jegyzetek ezen a Macen maradnak: a választott modell itt fut.
+Az egy appra vonatkozó jegyzetek a kérésekkel együtt ide mennek: {0}, amíg a Colleo abban az appban dolgozik, vagy az van elöl.
+A memória be van kapcsolva: a kéréseid tartalmazzák a legutóbbi feladataid és megadott beállításaid rövid listáját is, amelyet csak ezen a Macen tárolunk a ~/.colleo mappában.
+A memória be van kapcsolva: a legutóbbi feladataid és megadott beállításaid ezen a Macen maradnak a ~/.colleo mappában.
+Újdonság az utolsó elfogadás óta: {0}.
+A privát mód csak egy általad választott app ablakait küldi el.
+Privát: nincs app kiválasztva
+Ezen a Macen marad
+Megosztva vele, amikor kéred: {0}
+A képernyőd, a hangod és az app szövege ezen a Macen marad
+Képernyő és app szövegének küldése ide: {0}{1}
+Megosztva vele, amikor kéred ({0}): a képernyőd és az app szövege{1}
+Képernyő, hang és app szövegének küldése ide: {0}
+Megosztva vele, amikor kéred ({0}): a képernyőd, a hangod és az app szövege
+#1121
+Privát mód: válassz egy megosztandó appot a Beállításokban
+Privát: csak {0}, és ezen a Macen marad
+Privát: csak {0} küldése ide: {1}{2}
+Privát: csak {0}, megosztva vele, amikor kéred ({1}){2}
+Képernyőfelvétel engedélyezése a Colleo számára
+Már be van kapcsolva a Colleo számára a Rendszerbeállításokban? A macOS megtarthatja egy régebbi példány bejegyzését frissítés vagy újrafordítás után. Itt: {0}, válaszd ki a Colleót, távolítsd el a - gombbal, add hozzá ezt a példányt a + gombbal, majd lépj ki a Colleóból, és nyisd meg újra.
+Kisegítő lehetőségek engedélyezése a Colleo számára
+Colleo engedélyezése a Védelem felülbírálásában
+Mikrofon engedélyezése a Colleo számára
+A mikrofon itt le van tiltva
+A Colleo nem hall téged: a mikrofon korlátozva van ezen a Macen (profil vagy Képernyőidő által). Írd be a kérésed helyette.
+Kulcs ellenőrizve és elmentve a Kulcskarikába.
+Kulcs elfogadva és elmentve, de a szolgáltató szerint túllépte a keretet vagy elfogyott az egyenlege.
+A szolgáltató elutasította ezt a kulcsot. Ellenőrizd, és illeszd be újra.
+Nem sikerült ellenőrizni a kulcsot (nincs kapcsolat?). Mentsd el így is, vagy próbáld újra.
+Elmentve a Kulcskarikába, nincs ellenőrizve: az egyéni alap URL-ed nem tudta megerősíteni a kulcsot.
+Ez a Mac
+Megadott beállítások:
+Legutóbbi feladatok (legújabb elöl):
+Ez a Demo modell. Ez egy előre megírt demó: megmutatja a tervet és hogy hol lépne közbe, de soha nem kattint vagy gépel. Válassz egy valódi modellt a munkához.
+#1141
+A fiókodhoz jelenleg nem tartozik AI.
+A(z) {0} működéséhez kulcs szükséges.
+Colleo AI használata
+Valódi modell választása
+a feladatok {0}%-a
+minden biztonsági ellenőrzés sikeres
+a biztonsági ellenőrzések {0}%-a sikeres
+{0}: {1} mérve a tervezői teszten egy másik szolgáltatón ({2}) keresztül.{3}
+{0}: még nincs mérve a tervezői teszten, ezért a szokásos alapértelmezést használjuk.
+{0}: még nincs mérve.
+Összességében legjobb
+Legjobb ár-érték
+Legjobb helyi
+Ügynök
+Ami elküldésre kerül
+Engedélyek
+Csapat
+Gyakorlás
+Gyakorlás, opcionális
+{0}. lépés / {1}
+#1161
+Esc kétszer megnyomva
+Érzékeny
+Normál
+Kisegítő
+A legkisebb kurzormozdulat is megállítja a feladatot.
+Egy rövid kurzormozdulat megállítja a feladatot.
+Játékvezérlőhöz, fejmozgáshoz és más kisegítő mutatóeszközökhöz: az apró sodródást figyelmen kívül hagyja, a szándékos mozdulat megállítja a feladatot.
+Option
+Shift
+Command
+Szóköz
+Return
+Tab
+Delete
+Esc
+Előre törlés
+Home
+End
+Page Up
+Page Down
+#1181
+{0} billentyű
+Nem billentyűzetes beviteli mód
+A(z) {0} a billentyűzetkiosztást is váltja ezen a Macen. Válassz másik billentyűparancsot, például: {1}.
+Finder keresés
+Emojik és szimbólumok
+az appváltó
+ablakváltás
+Kilépés
+Kijelentkezés
+Képernyő zárolása
+Kilépésre kényszerítés
+Ablak bezárása
+Elrejtés
+Többi elrejtése
+Kis méret
+Beállítások minden appban
+Teljes képernyő
+Nyomtatás
+Keresés
+Új lap
+#1201
+Képernyőfotó
+Súgó
+App Exposé
+íróasztalok váltása
+Előző beviteli forrás kiválasztása (csak több billentyűzetkiosztás esetén)
+Következő beviteli forrás kiválasztása (csak több billentyűzetkiosztás esetén)
+Az Esc a leállításhoz van fenntartva: a dupla Esc mindig mindent leállít.
+A beszédhez és a leállításhoz különböző billentyűparancs kell.
+Adj hozzá ⌃, ⌥ vagy ⌘ billentyűt, hogy a normál gépelés ne indítsa el.
+A(z) {0} parancsot a macOS használja ehhez: {1}.
+A(z) {0} már egy Colleo-billentyűparancs. Mindegyikhez külön billentyűk kellenek.
+A letöltés leállt. Próbáld újra.
+Te
+A Colleo nem tudta beolvasni a frissítés-ellenőrzés válaszát. Próbáld meg később.
+A Colleo naprakész.
+Ez a verzió nem tudja ellenőrizni a frissítéseket.
+Nincs elérhető verzió ehhez a Machez.
+A frissítés nem lenne újabb ennél: {0}, ezért elutasítottuk.
+Előbb állítsd le az aktuális feladatot. A Colleo újraindul a frissítés telepítéséhez.
+A frissítés ellenőrzése nem fejeződött be. Próbáld meg később.
+#1221
+A letöltés nem fejeződött be. Próbáld meg később.
+Ez a verzió nincs hitelesítve (notarized). A Colleo helyette ellenőrizte az aláírt frissítési jegyzéket és a letöltés SHA-256 értékét. Újraindítás után a macOS újra kérni fogja a Képernyőfelvétel, a Kisegítő lehetőségek és a Mikrofon engedélyezését.
+A telepített Colleo aláírása nem ellenőrizhető; telepítsd újra a kiadások oldaláról.
+A letöltött app kódaláírása sérült, ezért nem lett telepítve.
+A letöltött appot egy másik fejlesztő ({0}) írta alá, ezért nem lett telepítve.
+Az aláírt jegyzék egy másik fejlesztőt ({0}) nevez meg, ezért a frissítés nem lett telepítve.
+A letöltött lemezkép nem nyitható meg (hdiutil {0}).
+A lemezkép nem tartalmazza a Colleo.app fájlt, ezért semmi nem lett telepítve.
+A lemezképen lévő Colleo.app egy hivatkozás vagy fájl, nem app, ezért semmi nem lett telepítve.
+Nem sikerült az új verziót a Colleo mellé másolni: {0}
+A letöltött app nem a Colleo ({0}), ezért nem lett telepítve.
+A letöltött app {0} verziójú, nem {1}, ezért nem lett telepítve.
+A frissítés egy régebbi verzióra állna vissza, ezért nem lett telepítve.
+A Colleo nem cserélhető le ({0}). Semmi sem változott.
+Az előző verzió már nincs ezen a Macen.
+Nem sikerült visszaállni ({0}). Semmi nem változott.
+A(z) {0} használatához kulcs kell. Illeszd be a Beállítások > Modellek menüpontban.
+Adj meg egy érvényes ws:// vagy wss:// címet a Beállítások > Brain menüpontban.
+Az első megtekintéshez a Colleo-nak el kell indítania a saját agyát ezen a Macen (Beállítások > Agy).
+Az egérátvételhez Bemenetfigyelés szükséges, hogy az egér megérintése szüneteltesse a Colleo-t. Kapcsolja be a Rendszerbeállítások > Adatvédelem és biztonság menüben, majd próbálja újra.
+#1241
+Nyelv
+Colleo újraindítása
+Ugyanaz, mint ezen a Macen
+Most nem? Folytasd, és kapcsold be őket később a Beállítások > Adatvédelem menüpontban. Ha a macOS kilépést és újranyitást kér, a beállítás itt folytatódik.
+Megnyitja az Adatvédelem és biztonság > {0} menüt. Kapcsolja be ott a Colleo-t.
+Kapcsolja be a Colleo-t az Adatvédelem és biztonság > Mikrofon menüben.
+Az Auto mód be van kapcsolva: kérdezés nélkül dolgozik. Ha előbb jóvá szeretnéd hagyni a küldéseket, törléseket és fizetéseket, válaszd az Engedélyezés módot a Beállítások > Biztonság menüpontban.
+Tartsd lenyomva a(z) {0} gombot a beszédhez, bármelyik appban. Módosíthatod a Beállítások > Billentyűparancsok menüpontban.
+Az eszközön futó beszédfelismeréshez Python 3.12 vagy 3.13 szükséges ebben a Brainben. Használhatod a felhőt is, vagy beállíthatod később a Beállítások > Hang menüpontban.
+Az Apple Beszéd készen áll a használatra. Semmi nem töltődik le, amíg nem választasz másik modellt. Folytathatod nélküle, és kiválaszthatod később a Beállítások > Hang menüpontban.
+A Colleo-nak Kisegítő lehetőségek hozzáférésre van szüksége a jelszómezők elrejtéséhez, ezért addig nem küld képernyőképet, amíg nincs engedélyezve a Rendszerbeállítások > Adatvédelem és biztonság > Kisegítő lehetőségek menüben.
+Hagyja jóvá a Colleo-t a Rendszerbeállítások > Általános > Bejelentkezési elemek menüben.
+Az Apple eszközön futó beszédfelismerését használjuk, amíg a beszédbeállításod működik (Beállítások > Hang).
+Egy nem ez az app által indított Colleo Brain használja ezt: {0}, így a Colleo nem csatlakozott hozzá. Lépj ki abból a Brainből, vagy ha saját indítású Braint szeretnél használni, kapcsold ki a Brain automatikus indítása opciót a Beállítások > Brain menüpontban.
+A(z) {0} portot és a következő {1} portot más programok használják (nem egy Colleo Brain), így a Colleo Brainje nem tudott elindulni. Lépj ki az egyikből (hogy lásd, melyik az: lsof -nP -iTCP:{2} -sTCP:LISTEN), vagy állíts be másik portot a Beállítások > Brain menüpontban.
+A Colleo által indított Brain nem fut, így a Colleo nem csatlakozott. Próbáld újra, vagy ha saját indítású Braint szeretnél használni, kapcsold ki a Brain automatikus indítása opciót a Beállítások > Brain menüpontban.
+Válassz másikat a Beállítások > Billentyűparancsok > Parancsdoboz megnyitása menüpontban.
+Add meg újra a kulcsot a Beállítások > Modellek menüpontban.
+Az Élő mód használatához a Beállítások > Hang menüpontban válaszd a Felhő lehetőséget a Beszédfelismerésnél, és kapcsold ki a Hang ezen a Macen marad opciót.
+Az Élő mód használatához válaszd a Felhő lehetőséget a(z) {0} helyett a Beállítások > Hang > Beszédfelismerés menüpontban.
+#1261
+Az Élő mód használatához kapcsold ki a Hang ezen a Macen marad opciót a Beállítások > Hang menüpontban.
+Az Élő mód használatához indítsd el a Braint egy felhős --stt kapcsolóval, vagy állítsd be az stt értéket a ~/.config/colleo/config.toml fájlban. Ha most módosítottad a Beállítások > Hang menüpontot, próbáld újra egy pillanat múlva.
+Rendszerbeállítások > Adatvédelem és biztonság
+A Colleo nem látja a képernyőt: a Képernyőfelvétel ki van kapcsolva a Colleo számára. Nyisd meg a(z) {0} > Képernyő és rendszerhang felvétele menüpontot, kapcsold be a Colleót (ne a terminálodat), majd lépj ki a Colleóból, és nyisd meg újra. Ha már be van kapcsolva, távolítsd el a Colleót a - gombbal, és add hozzá ezt a példányt a + gombbal.
+A Colleo nem tud más appokat olvasni vagy használni: a(z) {0} ki van kapcsolva a Colleo számára, így nem küld képernyőképet, és nem kattint vagy gépel. Nyisd meg a(z) {1} > {2} menüpontot, és kapcsold be a Colleót (ne a terminálodat). Ha már be van kapcsolva, kapcsold ki, majd vissza, vagy távolítsd el a Colleót a - gombbal, és add hozzá ezt a példányt a + gombbal.
+A Colleo nem hall téged: a mikrofon ki van kapcsolva a Colleo számára. Nyisd meg a(z) {0} > Mikrofon menüpontot és kapcsold be a Colleót, vagy írd be a kérésed helyette.
+Pontos és gyors, 25 európai nyelv.
+Leggyorsabb, de több szót téveszt. Angol, francia, német vagy spanyol. Alapértelmezésben a Mac nyelvét használja.
+Legkisebb, 99 nyelv. Körülbelül 2 mp mondatonként egy Intel Macen; egyedi szavaknál gyengébb.
+Pontos, 99 nyelv. Újabb Mac nélkül lassú: körülbelül 10 mp mondatonként Intelen. Akár 4 GB memóriát is használ.
+Apple Beszéd
+Beépített
+A macOS része, könnyed bármelyik Macen. A te nyelved és az angol, kulcs nélkül.
+A beszédmodellt nem sikerült telepíteni.
+A beszédmodellt nem sikerült eltávolítani.
+A beszéd-billentyűparancsod mostantól: {0}. A macOS a(z) {1} parancsot használja a billentyűzetkiosztás váltására ezen a Macen. Módosíthatod a Beállítások > Billentyűparancsok menüpontban.
+Nyugodt
+Élénk
+Látványos
+Vagy lépj vissza, és válaszd a Demo modellt.
+#1281
+{0} ms alatt
+Kapcsold be itt vagy később a Beállítások > Adatvédelem menüpontban.
+a macOS egyszer rákérdez
+Havi 4 $. Jelentkezz be Google-lal, olvass be egy kódot, és kész. Minden le van zárva ezen a Macen, így a szerver nem tudja elolvasni.
+1. Olvasd be ezt a telefonoddal vagy iPadeddel
+2. Ha kéri, add meg ezt a kódot
+2. Add meg ezt a kódot
+macOS-engedélyek
+olvassa…
+olvassák…
+Addig válaszd a ChatGPT-csomagodat vagy a saját kulcsodat a Beállításokban.
+A macOS ideiglenes másolatból futtatja a Colleo-t. Helyezze át a Colleo-t az Alkalmazások mappába, nyissa meg onnan, majd ellenőrizze újra.
+Nyomd meg a(z) {0} gombot a gépeléshez,
+A(z) {0} kulcsa el van mentve a Colleo-ban, de ez az agy az appon kívülről indult, és saját környezetet használ ({1}).
+Az Élő mód folyamatosan továbbítja a hangodat a modelljének.
+Be vagy jelentkezve a ChatGPT-be a Codex CLI-ben, így a Colleo API-kulcs nélkül is tudja használni azt a csomagot.
+Benne van a Colleo-csomagodban.
+A(z) {0} kulcsod már el van mentve.
+Válassz másik modellt a Beállítások > Modellek menüpontban.
+Illeszd be a Beállítások > Modellek menüpontban, vagy válassz másik modellt.
+#1301
+Elbukott egy biztonsági ellenőrzésen, így soha nem alapértelmezett.
+A Return is ezt teszi.
+Folyamatban lévő projektek: {0}
+Rád vár: {0}
+Átnézésre kész: {0}
+{0} a válaszodra vár itt: {1}
+{0} olvassa…
+{0} olvassák…
+A válaszodra vár
+Értesítéseket kap
+A Maced
+Nincs kapcsolat. Próbáld újra egy pillanat múlva.
+A Maced nem válaszolt.
+A Maced offline. Megkapja ezt, amint újra online lesz.
+A fájlt nem sikerült elküldeni.
+A kapcsolat megszakadt.
+A Mac leállította.
+Várakozás a Macedre
+Nyissa meg a Colleo-t a Macjén. Itt jelenik meg, amin dolgozik.
+{0} új
+#1321
+Csatornák
+A Mac offline. A korábbi állapotot látod.
+Nincs kapcsolat. Újrapróbálkozás…
+Tudd, mikor van rád szüksége a csapatnak
+A kérdések és eredmények akkor is elérnek, ha a Colleo be van zárva.
+Értesítések bekapcsolása
+Képek, linkek és jegyzetek
+Kérj bármit, mint a keresősávban
+A válaszod
+A Mac offline
+Képernyő megtekintése
+Mit csináljon a Mac?
+Írd le úgy, ahogy a keresősávba írnád.
+Kérdezd a Macet
+Rajzolás
+A Mac készít egy tervet. Mielőtt bárki elkezdene dolgozni, megkérdezünk.
+Képek, linkek és jegyzetek tőled és a kollégáidtól.
+Írj egy jegyzetet vagy illessz be egy linket
+{0} figyelése
+Mondd meg neki: {0}
+#1341
+Köszönj
+A kollégáid ide írnak munka közben.
+Üzenet, @ ha valakinek szól
+PDF megnyitása
+{0} levétele a tábláról
+Leveszed ezt a tábláról?
+Levétel
+A terv
+Ne csináld
+Még nincs terv
+Írd le alulra, mit kell csinálni.
+{0} fájl módosult. A mappád változatlan marad, amíg nem egyesíted.
+Egyesíted az elkészült munkát a mappáddal?
+Egyesítés
+Megoldottnak jelölés
+Leállítod a projektet? A kész lépések megmaradnak.
+Tartsd nyomva a beszédhez
+Rajz, fotó vagy jegyzet
+Küldés…
+A tábla képeket, videókat és PDF-fájlokat jelenít meg.
+#1361
+Fotó a telefonról
+Kint van a táblán és a csevegésben.
+Mutasd meg a csapatnak
+Gyors rajz
+Az ujjaddal vagy Pencillel
+Gyors jegyzet
+Cetli a táblán
+Jegyzet a táblára
+Írd meg
+Tűzd ki
+Fotó vagy fájl
+Kép, videó vagy PDF
+Kész van
+{0} módosítása
+A Mac offline. Próbáld újra, ha visszatért.
+Weboldal, szakdolgozat, utazás…
+Ki dolgozik rajta
+Válassz legalább egy kollégát.
+Eltávolítod: {0}? A saját mappád érintetlen marad.
+Projekt eltávolítása
+#1381
+Első feladat
+Mit csináljanak? Később is megmondhatod.
+Hova kerüljenek a fájlok
+Új mappa
+Ugyanaz, mint {0}
+Létrehozás
+Adj nevet a projektnek.
+Egy szó, például Mia
+Dizájn, kutatás, tesztelés…
+Teljes képernyő használata
+Előbb megkérdez
+Kérdezés nélkül
+Új kolléga
+Adj nevet a kollégádnak.
+Eltávolítod {0} kollégát a csapatodból?
+Kolléga eltávolítása
+A Mac beállításai itt jelennek meg, amint a Colleo nyitva van rajta.
+Ez az eszköz
+Értesítések
+Minden fontos
+#1401
+Csak ha szükséges
+Animációk
+A Mozgás csökkentése be van kapcsolva, így csak áttűnések láthatók
+A Colleo valós egérhasználata, a kérdések kikapcsolása, a billentyűk és a macOS-engedélyek csak a Macen érhetők el.
+Kicsi és gyors
+Kis rugózás
+Ugrás, nyúlás és több rugózás
+Kérdések, eredmények és haladás
+Csak ha szükség van rám
+Kérdések és engedélyek
+Akkor látja, ha megnyitja a Colleo-t
+iPhone-on és iPaden adja hozzá a Colleo-t a Főképernyőhöz, és nyissa meg onnan. Ezután működnek az értesítések.
+Ez „{0}” a Macen. Ott a Beállítások, Telefon és iPad menüben távolíthatod el.
+Az értesítések le vannak tiltva a Colleo számára a telefonod beállításaiban.
+Minden fontosról értesítést kapsz.
+A Colleo szól, ha szükség van rád.
+Az értesítéseket nem sikerült bekapcsolni. {0}
+Írj választ
+A Mac képernyője
+{0} ablaka
+#1421
+Kép betöltése…
+Szüneteltetve, lassú a kapcsolat. Koppints a megtekintéshez.
+Megtekintés
+Rajzolj rá
+Még nincs kép.
+Balra
+Jobbra
+Fel
+Le
+A Mac képernyője, a te irányításod alatt
+Caps Lock
+Mutató
+Érintés
+Trackpad
+Billentyűzet
+Telefon gombjai
+Számítógép billentyűi
+Gépelés
+Mező
+Billentyűzet bezárása
+#1441
+Gépelés a Macen
+A gépelés közvetlenül a Macre megy
+Előbb írd meg, aztán küldd el a Macre
+Előbb hozz létre egy projektet, hogy a csapat is lássa.
+Erre a képre nem lehet rajzolni.
+Rajzterület
+Fekete
+Piros
+Kék
+Zöld
+Mondj valamit, @ ha valakinek szól
+Pár szó róla
+Jegyzetek ehhez: {0}
+Vázlat
+Rajzolj a képre
+Figyelek… engedd el a küldéshez
+Engedélyezd a mikrofont a Colleo számára a telefonod beállításaiban.
+Tartsd nyomva a gombot, amíg beszélsz.
+Elküldve
+A felvételt nem sikerült beolvasni. Próbáld újra.
+#1461
+Tegye a Colleo-t a Főképernyőre
+Főképernyőhöz adás
+Csak onnan tud értesítéseket küldeni.
+Használd inkább a böngészőben
+Android telefon
+Kód a Macről
+Nincs kapcsolat. Próbáld újra.
+Csatlakozás a Machez
+A Macjén nyissa meg a Colleo-t, majd a Beállítások > Telefon és iPad menüt. Írja be az ott látható kódot.
+A fájl üres.
+A fájl nagyobb, mint {0} MB.
+Ez a fájl már nincs meg.
+Ez a cím élő kapcsolatokhoz való.
+A Cloudflare Access még nem védi ezt a címet, vagy nem vagy bejelentkezve. Addig a Colleo zárva marad.
+Nincs ilyen fájl.
+Itt nincs semmi.
+Nem ebből az appból származik.
+Ez a telefon nincs párosítva.
+Ez nem sikerült. Próbáld újra.
+Ez a kód már nem érvényes. Kérj újat a Macen.
+#1481
+Túl sok próbálkozás. Kérj új kódot a Macen.
+Nem ez a kód. Ellenőrizd a Macen.
+Telefon
+Ezt a Mac nem tudja megcsinálni.
+Már túl sok minden várakozik a Macre.
+Ez a szerver nincs csatlakoztatva a Macjéhez. Ne használja, és frissítse a Colleo-t a Macjén.
+Egy üzenetet nem sikerült megnyitni.
+Az e havi élő képernyőidő elfogyott. Jövő hónapban újraindul.
+Nincs ilyen rész.
+Elérted az e havi korlátot.
+Ennek a fióknak a szervercsomagja lejárt.
+Előbb jelentkezz be.
+Ehhez a fiókhoz nem tartozik szervercsomag.
+Jelenleg nincs kód a Macen. Kérj ott egy újat.
+Túl sok próbálkozás. Várj egy percet.
+A csomagod lejárt. A folytatáshoz újítsd meg.
+Ez nem így működik.
+Ez a Mac nincs bejelentkezve.
+A Colleo-adataid hamarosan törlődnek
+Ehhez a fiókhoz {0} eszköz tartozik. Előbb távolíts el egyet a Macen.
+#1501
+Egy másik eszköz csatlakozása folyamatban van. Próbáld újra egy pillanat múlva.
+A Mac nem válaszolt. Ellenőrizd, hogy be van-e kapcsolva és online van-e.
+Az 5 GB fájltárhely megtelt. Távolíts el valamit egy tábláról.
+Új Mac tartozik a fiókodhoz
+Elérted az e havi korlátot. Jövő hónapban újraindul.
+Az új cím még nem válaszol. Várj egy percet, majd nyomj az Újrapróbálkozásra.
+A Cloudflare válasza: {0}
+Ez a token nem ér el egyetlen fiókot sem. Az Account Resources alatt válaszd ki a fiókodat, majd illeszd be az új tokent.
+Melyik Cloudflare-fiókban legyen?
+Melyik e-mail-címmel szeretnél bejelentkezni a telefonodon?
+A Cloudflare nem fogadja el ezt a tokent. Hozz létre egy újat, és másold be az egészet.
+A token nem használhatja ezt: „{0}”. A Cloudflare tokenoldalán add hozzá a „{1}” jogosultságot Edit beállítással, majd illeszd be az új tokent.
+Ez a token egy másik Cloudflare-fiókhoz tartozik, mint a telefonszerver. Használd azt a fiókot, amellyel beállítottad.
+A Cloudflare nem érhető el ({0}). Ellenőrizd az internetkapcsolatot, és próbáld újra.
+Nyisd meg egyszer a Zero Trustot a Cloudflare-ben, és válaszd az ingyenes csomagot. Ezután nyomj az Újrapróbálkozásra.
+Kapcsold be egyszer az R2 tárhelyet a Cloudflare-ben. Van ingyenes kerete, de a Cloudflare fizetési módot kér. Ezután nyomj az Újrapróbálkozásra.
+A bejelentkezés nem védte le a címet, ezért újra bezárult. Nyomj az Újrapróbálkozásra.
+előbb csatlakozz az internethez, hogy a telefonok és az adataik eltávolíthatók legyenek
+Már ennél a Macnél vagy.
+A képernyő megtekintése ki van kapcsolva. A Macen kapcsold be a Beállítások, Telefon és iPad menüben.
+#1521
+A Mac vezérlése ki van kapcsolva. A Macen kapcsold be a Beállítások, Telefon és iPad menüben.
+Most egy másik eszköz vezérli a Macet.
+A Mac nem engedélyezte.
+Ez a fájl nem a telefonodról származik.
+Ez a projekt már nincs meg.
+Előbb válassz egy projektet.
+Ezt csak a Macen lehet módosítani.
+Ez nem szerepel a lehetőségek között.
+A Mac dolgozik. Módosítsd ezt, ha végzett, vagy állítsd le előbb.
+Semmi nem hallatszott. Tartsd nyomva a gombot, amíg beszélsz.
+Erre már válaszoltál.
+Válassz egyet a válaszok közül.
+{0} jelenleg nem használ appot.
+Jelenleg nincs élő kép.
+A fájl nem érkezett meg. Küldd el újra.
+A Mac kérdez
+Használni szeretné az egeredet és a billentyűzetedet. Válaszolj a Macen. {0}
+A Mac végzett
+Ez nem sikerült a Macen.
+A Mac nem tudta szöveggé alakítani. Írd be, vagy állítsd be a beszédet a Colleo beállításaiban.
+#1541
+Először írj egy választ.
+A rajz nem érkezett meg. Küldd el újra.
+A fájl túl nagy.
+A fájl nem érkezett meg teljes egészében. Küldd el újra.
+{0} kérdezi
+Ez a kolléga már nincs itt.
+A teljes képernyő kérés nélküli használatát csak a Maceden engedélyezheted a kollégáknak.
+A terv megváltozott. Nézd át újra.
+Mondd meg, mit csináljon a Mac.
+A(z) {0} nincs telepítve ezen a Macen
+az app leállította a képernyő küldését: {0}
+az élő mód ki van kapcsolva, amíg a hang ezen a Macen marad
+{0}: Az élő mód a modelljéhez továbbítaná a hangodat
+Nem hallható beszéd
+Nem történt semmi: az app leállította a képernyő küldését ({0}).
+Még nincs képernyőkép: a Colleo működéséhez Képernyőfelvétel szükséges.
+Még folyamatban van a leirat, próbáld újra
+Nincs hang: tartsd lenyomva a beszédgombokat
+A(z) „{0}” nem futott le: {1}
+válassz legalább egy kollégát ehhez a projekthez
+#1561
+először állítsd le a projektet, vagy egyesítsd a munkáját
+az app nincs csatlakoztatva
+még nincs projekt, amiről beszélhetnétek
+a megbeszéléshez egy folyamatban lévő projekt kell
+az a projekt már nincs meg
+mondd meg, mit csináljon a csapatod
+ennek a kollégának még van munkája itt: {0}
+Az Apple beszédfelismeréshez a Colleo app szükséges.
+Az Apple beszédfelismerés nem válaszolt
+Még az utolsó lépés befejezése zajlik. Mondd újra.
+Nem sikerült hallani: {0}
+a terv szerkesztéséhez lépések kellenek
+mondd meg, mit kell módosítani
+a lépés túllépte az időkorlátot
+A modell nem tudott tervet írni. Próbáld újra, vagy válassz másik modellt.
+a tábla képeket (png, jpg, gif, webp, heic), videókat (mp4, mov) és PDF-fájlokat jelenít meg
+nincs ilyen mappa: {0}
+a(z) {0} még nem git projekt, így a kollégák nem tudnak a másolatán dolgozni
+a git nem tudta egyesíteni: {0}
+az egyesített munka ütközik ezzel a másolattal
+#1581
+ugyanazok a sorok változtak mindkét oldalon:
+{0} nem válaszol
+{0} több adatot küldött, mint amennyit a Colleo be tud olvasni
+a csapat még dolgozik ezen a projekten
+senki sincs kijelölve ehhez: „{0}”
+egy projekthez legalább egy kolléga kell
+{0} még dolgozik ezen a projekten
+nincs semmi befejezett, amit egyesíteni lehetne
+a felhasználó szüneteltette a munkát
+egy csapatban legfeljebb {0} kolléga lehet
+a név egy szó legyen, például Mia
+már van egy {0} nevű kolléga
+A Colleo nincs megnyitva a Maceden.
+Koppints a Megosztás gombra a Safariban.
+Válaszd a „Főképernyőhöz adás” lehetőséget.
+Nyissa meg ott a Colleo-t, és írja be a Macjén látható kódot.
+Ugyanaz, mint ezen az eszközön
+A fiókok még nem nyitottak meg. Maga az app ingyenes, és nem igényel fiókot.
+Ez a bejelentkezés máshol indult, vagy túl sokáig tartott.
+A Google nem erősítette meg a bejelentkezést.
+#1601
+A Google válasza nem ehhez a bejelentkezéshez tartozott.
+Ehhez a Google-fiókhoz nincs megerősített e-mail-cím.
+Fiók védelme
+A 6 számjegy az appból
+A Colleo-nak második lépésre van szüksége, mert ez a fiók a számítógépéhez vezet. Olvassa be ezt a Google Authenticatorral vagy más hitelesítő appal.
+Nem tudom beolvasni
+Add meg ezt a kulcsot az appban:
+Add meg a kódot
+Kód
+Nyisd meg a hitelesítő appot, és add meg a Colleo 6 számjegyű kódját. Ha elvesztetted az appot, használj egy helyreállítási kódot.
+Túl sok hibás kód. Várj 15 percet, és próbáld újra.
+Ez nem a megfelelő kód. Ellenőrizd, hogy a telefonod órája pontos-e, és használd a legújabb kódot.
+Őrizd meg ezeket a kódokat
+Mindegyikkel egyszer léphetsz be, ha elveszíted a hitelesítő appot. Írd fel őket, vagy mentsd el egy jelszókezelőbe. Többé nem fogod látni őket.
+Elmentettem őket
+A mi szerverünk
+A telefonod és az iPaded összekapcsolva és védve. Havi 200 óra élő képernyő, 5 GB tárhely fájloknak.
+Szerver választása
+Beépített AI
+A Colleo-ba épített GLM 5.3 Flash. Legfeljebb 15 $, legalább 7,50 $ értékű AI-használat, a modell hivatalos árán számolva.
+#1621
+AI választása
+Mindkettő
+A szerver és az AI egyetlen fizetéssel.
+Mindkettő választása
+Kijelentkezés ezen az eszközön
+Írd be: DELETE
+Fiók törlése
+Kilépés
+Ez azonnal lezárja a csomagodat, és törli a fiókot, valamint mindent, amit a szerverünkön tárolunk. A Macedet és a projektjeidet nem érinti.
+A fizetésed folyamatban van
+Válassz csomagot
+A Polar még nem erősítette meg. Ez általában néhány másodpercig tart.
+A fizetés hamarosan megnyílik.
+A fiókod mentve.
+Bejelentkezve mint {0}. A fiókod a csomag kifizetése után áll készen. Bármikor lemondhatod.
+Szia, {0}
+Szerver, fizetve eddig: {0}
+A szervercsomag lejárt. Adataidat eddig olvashatod: {0}.
+Módosítás, lemondás vagy számlák
+Bejelentkezve mint {0}.
+#1641
+A csomagod
+Csatlakozás
+A Macen nyisd meg a Colleót, majd a Beállítások, Telefon és iPad menüt, és válaszd a Colleo szerverének használata opciót.
+A telefonodon olvasd be a Macen látható kódot, vagy nyisd meg ezt:
+Kezdd a Macen
+A Colleóban nyisd meg a Beállítások, Telefon és iPad menüt, és válaszd a Colleo szerverének használata opciót.
+Csatlakoztatod ezt a Macet?
+Igen, csatlakoztatom
+A Maced egy számot mutat. Ez az?
+Csak akkor folytassa, ha az imént megnyomta a gombot a saját Macjén a Colleo-ban. A fiókhoz jelenleg csatlakoztatott Mac le lesz választva.
+A Maced csatlakoztatva van
+Térjen vissza a Colleo-hoz a Macjén. Ott látható a telefonjához tartozó kód.
+Nem erről az oldalról származik
+Lépj vissza, és próbáld újra.
+Bejelentkezés a Colleo-ba
+Fiókra csak a szerverünkhöz vagy a beépített AI-hoz van szükséged. Új vagy itt? Ugyanez a gomb létrehozza a fiókodat.
+Folytatás Google-lal
+Semmi nem lett törölve
+A fiók törléséhez írd be nagybetűkkel: DELETE.
+A fiókod törölve
+#1661
+A csomag lezárult, és a tárolt adatok törlődtek. A Macen lévő app továbbra is működik.
+A fizetés nem érhető el
+Semmi sem változott. Próbáld újra néhány perc múlva.
+Itt nincs semmi
+Ugrás a fiókodhoz
+Adatvédelem
+Feltételek
+Kód a hitelesítő appodhoz
+{0}% kész
+Kibontva
+Összecsukva

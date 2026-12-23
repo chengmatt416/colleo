@@ -117,6 +117,7 @@ final class ControlCenter: NSObject, WKScriptMessageHandler, WKURLSchemeHandler,
         case "", "/": return Self.resource("app.html")
         case "/app.css": return Self.resource("app.css")
         case "/app.js": return Self.resource("app.js.txt")
+        case "/words.txt": return Self.resource("words.txt")
         case "/public/icon.png": return Self.resource("icon.png")
         default: return url.path.hasPrefix("/file/") ? files[url.lastPathComponent] : nil
         }

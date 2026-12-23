@@ -1,4 +1,5 @@
 // Accounts: Google, then a code from an authenticator app, then a plan.
+import { tongue, translate } from "./words.js";
 import { b64, cookie, DAY, digest, enc, hex, random } from "./tools.js";
 import { esc, form, page, picture, wrong } from "./pages.js";
 import * as totp from "./totp.js";
@@ -133,7 +134,7 @@ async function home(env, url, a) {
 <h2>Your plan</h2><ul>${has === "on" ? `<li>Server, paid until ${when(a.server_until)}</li>` : has === "read" ? `<li>The server plan ended. You can read your data until ${when(a.server_until + 37 * DAY)}.</li>` : ""}
 ${purse ? `<li>AI, paid until ${when(a.ai_until)}. ${purse.left}% of this part is left${purse.next ? `, and the next part comes on ${when(purse.next)}` : ""}.</li>` : ""}</ul>
 ${form("/account/manage", "", "Change, cancel or see receipts", "plain")}
-<h2>Connect</h2><ol><li>On your Mac, open Colleo, then Settings, Phone &amp; iPad, and choose <b>Use Colleo’s server</b>.</li><li>On your phone, scan the code your Mac shows, or open <a href="/app">colleo.ideastone.tech/app</a>.</li></ol>
+<h2>Connect</h2><ol><li>On your Mac, open Colleo, then Settings, Phone &amp; iPad, and choose Use Colleo’s server.</li><li>On your phone, scan the code your Mac shows, or open <a href="/app">colleo.ideastone.tech/app</a>.</li></ol>
 ${leave}`);
 }
 
@@ -171,6 +172,9 @@ export async function erase(env, id) {
 }
 
 export async function pages(request, env, url) {
+  return translate(await answer(request, env, url), tongue(request));
+}
+async function answer(request, env, url) {
   const path = url.pathname, post = request.method === "POST";
   if (!post && request.method !== "GET") return new Response(null, { status: 405 });
   if (post && request.headers.get("Origin") !== url.origin) return page("Not from this site", "<p>Go back and try again.</p>", { status: 403 });

@@ -1,0 +1,407 @@
+#1
+Télécharger
+Soyez le patron une minute
+Choisissez une tâche. Votre équipe la fait ici même, et vous décidez.
+Gratuit pour Mac. Fonctionne avec votre abonnement ChatGPT, Claude ou Google.
+Télécharger pour Mac
+Gratuit. Sans compte.
+Son activé
+Son coupé
+Plan
+Tableau
+Scène
+Lancer une réunion
+Discussion
+Décidé jusqu’ici
+Confier
+Travail
+Réunion
+Téléphone
+Appel
+Fin
+#21
+Compris. On s’y tiendra.
+{n} étapes sur {m}
+Besoin de vous
+{who} attend votre réponse
+Répondre
+Toutes les étapes sont terminées
+Bonne idée. Je la prends.
+Noté. Les autres le savent aussi.
+Compris.
+Confiez une étape à quelqu’un d’autre ou appuyez sur Démarrer
+Retirer cette étape
+Démarrer
+Ouvrez la Scène et regardez-les travailler
+L’aperçu actuel
+Ils vous ont laissé quelque chose sur le Tableau
+Laissez un mot à l’équipe ou lancez une carte
+L’îlot indique que quelqu’un a besoin de vous
+Deux points se règlent mieux de vive voix. Lancez une réunion
+Répondez quand vous voulez. Ils se taisent dès que vous parlez
+Relisez les notes. Ensuite, tout le monde reprend.
+#41
+Terminer la réunion
+Confirmer et reprendre
+Votre Mac, en direct
+Maintenir pour parler à l’équipe
+Message, @ pour quelqu’un
+{who} demande
+Vous êtes dans le bus. Ils ont continué.
+Votre téléphone vibre. Ouvrez-le
+Décidez du pouce
+Merci ! On reprend.
+Très bien.
+Maintenez le bouton et parlez
+Regardez un peu, puis prenez l’iPad
+Ensuite : l’iPad
+Stylo rouge
+Stylo bleu
+Stylo noir
+Envoyer à l’équipe
+Annuler
+Entourez ce qui doit changer, puis envoyez
+#61
+Je vois. C’est mieux ?
+Touchez celle que vous voulez
+Un dessin
+Appel rapide
+Lancez un appel rapide. La ligne reste ouverte
+Couper le micro
+Raccrocher
+Je suis là. Parlez, je fais le tri.
+Modifie tout de suite
+Le fait ensuite
+Vous répond
+C’est tout, au revoir !
+Raccroche
+Dites quelque chose. Vous pouvez les interrompre à tout moment
+Maintenant, l’autre point
+Fusionner dans mon dossier
+Votre dossier ne change pas avant la fusion.
+Prêt !
+Jetez un œil
+Tout est vérifié
+#81
+Le dernier mot est à vous
+Écrivez un mot, collez un lien ou @ quelqu’un
+{n} décisions, toutes de vous.
+Facile, on l’héberge
+Connectez-vous avec Google, tapez un code, c’est fait.
+par mois
+Votre téléphone et votre iPad joignent votre Mac de partout
+Chiffré sur vos appareils. Nous ne pouvons rien lire
+200 heures d’écran en direct et 5 Go de fichiers par mois
+Arrêtez quand vous voulez
+Configurer
+Sur votre propre Cloudflare
+Un clic l’installe dans votre compte.
+pour nous
+La même app pour téléphone et iPad
+Seules les personnes autorisées entrent
+Limites et prix de Cloudflare applicables
+Montrez-moi
+Juste le Mac pour l’instant
+Ajoutez votre téléphone plus tard, quand vous voulez.
+#101
+Tout ce que vous venez de voir sur le Mac
+Je suis prêt
+Ouvrir quand même
+Apple ne connaît pas encore Colleo, votre Mac vous le demandera une fois. Essayez d’abord ici :
+Confidentialité et sécurité
+« Colleo » a été bloqué pour protéger votre Mac.
+C’est tout
+Envoyez-le à votre Mac
+Colleo arrive
+Partager le lien
+Joindre votre Mac depuis le téléphone ?
+L’app elle-même reste gratuite.
+Mets en ligne la boulangerie d’Anna
+La boulangerie d’Anna, en ligne
+Vous avez décidé. Ils l’ont fait.
+Un site fait à votre goût. Dans l’app, ils travaillent sur une copie et rien n’est fusionné sans votre accord.
+Dessiner la page
+Trouver les photos
+Ajouter prix et commandes
+Vérifier sur un téléphone
+#121
+Écrire l’annonce d’ouverture
+J’ai supposé : prix en dollars. Rien n’est en ligne sans votre accord.
+Ajouter une page sur Anna
+Photos toutes fraîches
+Et comme ça ?
+Les prix y sont
+Quelle ambiance ?
+Chaleureuse
+Audacieuse
+Calme
+Nuit
+Je m’y mets
+Peut-on commander en ligne ?
+Oui
+Non, sur place seulement
+C’est fait
+Quand le pain est épuisé
+Le pain au levain part presque tout avant dix heures.
+Notes de Theo
+Amical et court, s’il te plaît
+#141
+La plupart l’ouvriront sur un téléphone. Je mettrais les horaires en premier.
+Les horaires d’abord
+Le pain d’abord
+Les horaires passent en premier
+Le pain passe en premier
+Et un élément pourrait changer chaque jour, pour que les gens reviennent.
+La spécialité du jour
+Rester simple
+Une spécialité par jour
+Pas de spécialité du jour
+Un client demande la livraison. On la propose ?
+Oui, à proximité
+Retrait seulement
+Agrandis le bouton
+Voilà, plus grand. Regardez.
+Quelle photo gagne ?
+Mets la photo à gauche
+Déplacée. C’était rapide.
+Ensuite, ajoute une version anglaise
+Je le fais juste après.
+#161
+Les prix sont-ils justes ?
+Oui. Sept, trois et cinq dollars, comme sur la liste d’Anna.
+Pain chaud dès six heures
+Encore chaud. Venez vite.
+Cuit pendant votre sommeil
+Boulangerie d’Anna
+Pain
+Nous rendre visite
+Commander
+Ouvert aujourd’hui, de 6 h à 14 h
+Livraison gratuite à proximité
+Aujourd’hui : pain aux figues
+Pain au levain
+Petit pain au beurre
+Gâteau aux pommes
+Vide ma boîte de réception
+Une boîte vide
+Vous avez décidé. La boîte est vide.
+Dans l’app, il travaille dans votre propre Mail, en arrière-plan, pendant que vous faites autre chose.
+Tout lire
+#181
+Trier les newsletters
+Répondre à Ben
+Classer le reste
+Vérifier que rien ne manque
+J’ai supposé : rien n’est envoyé ni supprimé sans votre accord.
+Noter chaque promesse en cours
+Huit e-mails
+Newsletters
+La réponse est commencée
+Cinq newsletters jamais ouvertes. On fait quoi ?
+Se désabonner
+Les archiver
+Un résumé par semaine
+Ben propose un déjeuner. Quel jour ?
+Vendredi
+Samedi
+Refuser gentiment
+Ce qui vous attend
+Seulement Ben et la banque. Le reste peut attendre.
+Jamais guindé avec mes amis
+#201
+Le relevé bancaire contient un paiement que je ne comprends pas. Quarante-neuf dollars. Je le signale ?
+Signale-le
+C’est normal
+Signaler le paiement de 49 $
+Le paiement de 49 $ est normal
+Et votre mère a envoyé des photos de dimanche. Je peux les mettre dans l’album de famille.
+Garde-les
+Laisse-les
+Garder les photos de maman
+Laisser les photos de maman
+La réponse à Ben est prête. Je l’envoie ?
+Envoyer
+Garder en brouillon
+Ajoute que j’apporte le dessert
+Ajouté. Ben va aimer.
+Laquelle vous ressemble ?
+Raccourcis la réponse
+Plus courte. C’est mieux.
+Ensuite, fais ça chaque vendredi
+Je le mets en place juste après.
+#221
+J’ai oublié quelque chose ?
+Seulement le relevé bancaire. Le reste peut attendre.
+Ben
+On déjeune cette semaine ?
+Envoyé
+Réponse prête
+Boutiques, voyages et trois autres
+Désabonné
+Archivé
+Résumé hebdo
+Banque
+Votre relevé
+Signalé
+Vérifié
+Maman
+Photos de dimanche
+Dans l’album
+Conservé
+Quel plaisir de te lire !
+Bonjour Ben, merci pour ton message.
+#241
+Déjeuner ! Oui !
+Vendredi, ça marche. À midi.
+Samedi, ça marche. À midi.
+Cette semaine est pleine. On essaie la prochaine ?
+Quel jour te va ?
+J’apporte le dessert.
+Plus rien à faire
+De nouveau chaque vendredi
+À Ben
+Trouve-moi un bon portable
+Le bon portable
+Vous avez décidé. Ils ont tout lu.
+Dans l’app, ils lisent de vraies pages, réunissent les faits dans un tableau et disent ce qu’ils n’ont pas pu vérifier.
+Lire les tests
+Vérifier les prix du jour
+Faire le tableau
+Trouver le défaut
+Rédiger une page
+J’ai supposé : neuf, pour voyager, prix en dollars. Rien n’est acheté.
+Demander un meilleur prix à deux magasins
+#261
+40 tests lus
+Prix du jour
+Il en reste quatre
+Qu’est-ce qui compte le plus ?
+Prix
+Autonomie
+Poids
+Trié pour vous
+1 200 $, c’est la limite ?
+Oui, pas un sou de plus
+Je peux monter un peu
+Le défaut
+Deux sur quatre n’ont qu’un seul port.
+Il doit tenir dans mon petit sac
+Un magasin a le Cedar d’occasion, presque trois cents dollars de moins. Je compte l’occasion ?
+D’accord pour l’occasion
+Neuf seulement
+L’occasion compte aussi
+Neufs seulement
+J’ajouterais la facilité de réparation. Vous gardez vos portables des années.
+#281
+Ajouter la réparation
+Passer
+Montrer la facilité de réparation
+La réparation importe peu
+Partager le tableau avec Sam ?
+Partager
+Juste pour moi
+Affiche les prix en euros
+En euros, au taux du jour.
+Chiffres ou barres ?
+Marque le plus léger
+C’est marqué. C’est le Delta.
+Ensuite, fais une page à imprimer
+Lequel prendrais-tu ?
+Le Cedar. Il tient le plus longtemps et reste sous votre limite.
+Réparation
+Le plus léger
+Occasion
+Partagé avec Sam
+Page à imprimer prête
+#301
+Voir tout ce qu’il fait
+Ce qu’il fait toute la journée
+Dans vos apps
+Il clique et écrit dans vos apps, dans une fenêtre derrière la vôtre. Votre pointeur reste libre.
+Facture
+Votre travail
+Une touche ouvre une ligne qui reste ouverte. Parlez, interrompez, changez d’avis. Colleo fait le tri jusqu’à ce que vous raccrochiez.
+Mets le titre en bleu
+Ensuite, imprime-le
+Quelle heure est-il à Paris ?
+Votre équipe
+Jusqu’à huit collègues, chacun avec un nom, un rôle et une voix. Chacun travaille sur une copie séparée jusqu’à la fusion.
+Fusionné
+Questions
+Il demande une fois, en grand. Appuyez sur un chiffre, cliquez ou parlez. Entrée autorise, Échap refuse.
+Depuis le téléphone
+Voyez votre Mac en direct, répondez, parlez à l’équipe ou prenez la souris. C’est une app web, donc sans App Store.
+Sur chaque écran
+Donnez un rôle à chaque écran. Sur celui qui n’est qu’à vous, Colleo ne clique pas, n’écrit pas et ne regarde pas.
+À moi seul
+#321
+Tableau de bord
+Agents au travail
+Touchez un écran pour changer son rôle
+Mémoire
+Il retient ce que vous lui dites de vous, par petits morceaux. Voyez, corrigez ou supprimez chacun d’eux.
+Style
+Outils
+E-mails courts et amicaux
+Les factures vont à Anna
+Les brouillons restent dans Notes
+Oublier ceci
+Dessin et jeux
+Un seul trait peut suivre toute une courbe, avec sa vitesse et sa pression. Dans les jeux simples, il réagit sans consulter de modèle.
+Une clé API
+Un modèle sur ce Mac
+Abonnement ChatGPT
+Votre clé
+Votre propre modèle
+Ajoutez un abonnement ChatGPT, Claude ou Google pour confier des projets à une équipe.
+prend le relais quand le précédent est épuisé
+#341
+passe en premier
+Commencez par la démo. Sans abonnement ni clé.
+Petites tâches
+Projets
+Colleo lance le Claude Code officiel avec votre propre session. Anthropic n’a pas encore dit si une app peut le faire.
+Colleo demande avant de passer à une clé payante.
+Rien ne quitte votre Mac.
+Que payez-vous déjà ?
+Colleo s’en sert. Vous choisissez l’ordre.
+Deux fois Échap arrête tout
+Essayez. Appuyez deux fois.
+Tout est arrêté. Appuyez encore pour reprendre.
+Une fusion vous attend toujours
+Les collègues travaillent sur des copies. Votre dossier ne change que si vous appuyez sur Fusionner.
+Vous choisissez ce qu’il demande
+Le mode Autorisation demande avant d’envoyer, supprimer, payer ou se connecter. Le mode Auto, par défaut, ne demande pas.
+Nous ne regardons pas
+Ni télémétrie ni compte. Votre écran ne va qu’à l’IA que vous avez choisie.
+Version
+Gratuit et open source (MIT)
+#361
+macOS 14 ou ultérieur, puce Apple
+iPhone et iPad
+App web sur l’écran d’accueil, avec notifications et Apple Pencil
+Deuxième écran
+iPad via Sidecar, sans serveur
+Windows et Linux
+Aperçu avec moins de fonctions, sur GitHub
+Abonnements IA
+ChatGPT, Claude, Google AI
+Clés IA
+OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek et d’autres
+Sur votre propre Mac
+Ollama, LM Studio, vLLM
+Voix en texte
+Intégrée à macOS, ou modèle à télécharger. Jusqu’à 99 langues
+Équipe
+Jusqu’à 8 collègues, autant de projets que vous voulez
+Fonctionne avec d’autres agents
+Serveur MCP pour Claude Code, Codex et Cursor
+Confidentialité
+#381
+Conditions
+Ce qui quitte votre ordinateur
+Code source
+Tous les téléchargements
+Les petits caractères, en grand
+Compte
+Colleo n'est pas affilié à OpenAI, Anthropic, Google, Apple ou Cloudflare.
