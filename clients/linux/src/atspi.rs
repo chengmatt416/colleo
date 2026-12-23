@@ -12,8 +12,10 @@
 //! - Hidden subtrees (no SHOWING state) are skipped, and the walk is capped.
 
 use std::collections::HashMap;
+use std::time::Instant;
 
-use colleo_client_core::privacy::{AxNode, ProcessProbe, TargetBinding};
+use colleo_client_core::backend::Focus;
+use colleo_client_core::privacy::{self, AxNode, ProcessProbe, TargetBinding};
 
 /// AT-SPI role name (Accessible.GetRoleName) to a normalized role. The second
 /// value is true for protected text, which is never listed.
@@ -188,6 +190,13 @@ pub trait Source {
     fn is_password(&mut self, obj: &ObjRef) -> bool {
         self.info(obj).is_ok_and(|i| i.secure())
     }
+    /// What has the keyboard under `obj`, found by the app itself; None: it cannot search.
+    fn focused(&mut self, _obj: &ObjRef) -> Option<Vec<ObjRef>> {
+        None
+    }
+    fn parent(&mut self, _obj: &ObjRef) -> Option<ObjRef> {
+        None
+    }
     /// The visible password fields under `obj`, found by the app itself; None: it cannot search.
     fn passwords(&mut self, _obj: &ObjRef) -> Option<Vec<ObjRef>> {
         None
@@ -262,6 +271,7 @@ pub struct Listed {
     pub title: Option<String>,
     pub label: Option<String>,
     pub rect: [i64; 4],
+    pub focused: bool,
     pub obj: ObjRef,
 }
 
@@ -379,6 +389,7 @@ impl Walk<'_> {
             title: some(&a.name),
             label: some(&a.description),
             rect,
+            focused: has_state(&info.states, state::FOCUSED),
             obj: obj.clone(),
         });
         for child in self.src.children(obj).unwrap_or_default() {
@@ -427,6 +438,119 @@ pub fn read_tree(
         }
     }
     Ok((roots, w.listed))
+}
+
+/// Longest name of a focused element, in characters (as on macOS).
+const NAME_LIMIT: usize = 120;
+/// How far up its name and its dialog are looked for.
+const ANCESTORS: usize = 12;
+/// Nodes read under a dialog for its text.
+const DIALOG_NODES: usize = 80;
+
+/// What has the keyboard in the target: `known`, else what the app finds itself,
+/// else a walk that ends at `until`. A password field is only named as one.
+pub fn focus(
+    src: &mut dyn Source,
+    target: TargetBinding,
+    probe: &dyn ProcessProbe,
+    known: Option<ObjRef>,
+    until: Instant,
+) -> Option<Focus> {
+    let apps = target_apps(src, target, probe).ok()?;
+    let obj = known.or_else(|| apps.iter().find_map(|app| find_focused(src, app, until)))?;
+    let info = src.info(&obj).ok()?;
+    if info.secure() {
+        return Some(Focus {
+            role: "AXSecureTextField".into(),
+            ..Default::default()
+        });
+    }
+    let short = |s: &str| s.trim().chars().take(NAME_LIMIT).collect::<String>();
+    let own = |i: &NodeInfo| {
+        short(if i.name.trim().is_empty() {
+            &i.description
+        } else {
+            &i.name
+        })
+    };
+    let mut out = Focus {
+        role: role(&info.role_name).0.into(),
+        title: own(&info),
+        context: String::new(),
+    };
+    let mut at = obj;
+    for _ in 0..ANCESTORS {
+        let Some(up) = src.parent(&at).filter(|p| p.bus == at.bus) else {
+            break;
+        };
+        let Ok(info) = src.info(&up) else { break };
+        if info.role_name == "application" {
+            break;
+        }
+        let dialog = is_dialog(info.role, &info.role_name);
+        if out.title.is_empty() && !dialog && role(&info.role_name).0 != "window" {
+            out.title = own(&info);
+        }
+        if dialog && out.context.is_empty() {
+            let mut left = DIALOG_NODES;
+            if let Some(d) = dialog_nodes(src, &up, &mut left) {
+                out.context = privacy::dialog_text(&to_ax(&d, target), target);
+            }
+        }
+        if !out.title.is_empty() && !out.context.is_empty() {
+            break;
+        }
+        at = up;
+    }
+    Some(out)
+}
+
+/// A dialog and what is in it, for its text. Nothing of a password field.
+fn dialog_nodes(src: &mut dyn Source, obj: &ObjRef, left: &mut usize) -> Option<Accessible> {
+    *left = left.checked_sub(1)?;
+    let info = src.info(obj).ok()?;
+    if !has_state(&info.states, state::SHOWING) || info.secure() {
+        return None;
+    }
+    let kids = src.children(obj).unwrap_or_default();
+    Some(Accessible {
+        role_name: info.role_name,
+        name: info.name,
+        description: info.description,
+        children: kids
+            .iter()
+            .filter(|k| k.bus == obj.bus)
+            .filter_map(|k| dialog_nodes(src, k, left))
+            .collect(),
+        ..Default::default()
+    })
+}
+
+fn find_focused(src: &mut dyn Source, app: &ObjRef, until: Instant) -> Option<ObjRef> {
+    if let Some(found) = src.focused(app) {
+        return found.into_iter().next_back();
+    }
+    let mut stack = src.children(app).ok()?;
+    let mut found = None;
+    while let Some(o) = stack.pop() {
+        if Instant::now() > until {
+            break;
+        }
+        let Ok(states) = src.states(&o) else { continue };
+        if has_state(&states, state::FOCUSED) {
+            found = Some(o.clone()); // and maybe something in it
+            stack.clear();
+        }
+        if has_state(&states, state::SHOWING) {
+            stack.extend(
+                src.children(&o)
+                    .unwrap_or_default()
+                    .into_iter()
+                    .filter(|k| k.bus == o.bus),
+            );
+        }
+    }
+    found
 }
 
 /// The listed object an element of the table refers to (same role, title,
@@ -749,6 +873,12 @@ pub mod tests {
     }
 
     impl Source for FakeBus {
+        fn parent(&mut self, obj: &ObjRef) -> Option<ObjRef> {
+            self.nodes
+                .iter()
+                .find(|(_, (_, kids, _))| kids.contains(obj))
+                .map(|(o, _)| o.clone())
+        }
         fn passwords(&mut self, _obj: &ObjRef) -> Option<Vec<ObjRef>> {
             self.searches.then(|| {
                 let secret = |(_, (i, ..)): &(&ObjRef, &(NodeInfo, Vec<ObjRef>, Option<String>))| i.secure();
@@ -982,5 +1112,44 @@ pub mod tests {
             let go = table.iter().find(|e| e.title.as_deref() == Some("Go")).unwrap();
             assert_eq!([go.x, go.y, go.w, go.h], [20, 80, 80, 30]);
         }
+    }
+
+    #[test]
+    fn the_focused_element_has_its_name_and_the_dialog_around_it() {
+        let target = TargetBinding { pid: 10, start_time: 7 };
+        let alive = Alive(HashMap::from([(10, 7)]));
+        let look = |b: &mut FakeBus| {
+            focus(
+                b,
+                target,
+                &alive,
+                None,
+                Instant::now() + std::time::Duration::from_secs(1),
+            )
+        };
+        let mut b = FakeBus::fixture();
+        assert_eq!(look(&mut b), None, "nothing has the keyboard");
+        let own = |b: &mut FakeBus, path: &str| {
+            let states = &mut b.nodes.get_mut(&obj(":1.5", path)).unwrap().0.states;
+            states[0] ^= 1 << state::FOCUSED;
+        };
+        own(&mut b, "/go");
+        let go = look(&mut b).unwrap();
+        assert_eq!(
+            (go.role.as_str(), go.title.as_str(), go.context.as_str()),
+            ("button", "Go", "")
+        );
+        let window = &mut b.nodes.get_mut(&obj(":1.5", "/w")).unwrap().0;
+        (window.role, window.name) = (ROLE_DIALOG, "Delete the report?".into());
+        assert_eq!(look(&mut b).unwrap().context, "Delete the report?");
+        own(&mut b, "/go");
+        own(&mut b, "/pw");
+        let pw = look(&mut b).unwrap();
+        assert_eq!((pw.role.as_str(), pw.title.as_str()), ("AXSecureTextField", ""));
+        assert!(b.text_reads.is_empty());
+        // Another app's focused element is none of its business.
+        own(&mut b, "/pw");
+        b.nodes.get_mut(&obj(":1.9", "/b")).unwrap().0.states[0] |= 1 << state::FOCUSED;
+        assert_eq!(look(&mut b), None);
     }
 }

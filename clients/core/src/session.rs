@@ -74,6 +74,8 @@ pub enum Feed {
     },
     /// Esc once: be quiet and wipe the drawings.
     Escape,
+    /// A picture for the clipboard, base64; the interface answers `drawn`.
+    Copy { cmd_id: String, png: String },
     Done {
         cmd_id: String,
         ok: bool,
@@ -223,6 +225,9 @@ pub struct Client<T: Transport> {
     acting: Option<Acting>,
     /// What the app said about its last drawing: the command, and why it was refused.
     drawn: Option<(String, Option<String>)>,
+    /// The last command that ran, and what had the keyboard at the last frame.
+    last_ran: Option<String>,
+    focus: Option<brain::AxFocus>,
     /// Elements that drawings follow.
     followed: Vec<String>,
     /// Results not sent yet.
@@ -270,22 +275,30 @@ enum Acting {
         due: Instant,
     },
     React(Box<React>),
-    /// The app draws it and says so, or why not (`drawn`).
-    Drawing {
+    /// The app does it and says so, or why not (`drawn`).
+    Asked {
         cmd_id: String,
         due: Instant,
+        /// The outcome when it did, and when it did not answer in time.
+        done: Value,
+        late: Option<&'static str>,
     },
 }
 
 /// An app that does not answer holds nothing up for longer.
 const DRAWN_WITHIN: Duration = Duration::from_millis(700);
+const COPIED_WITHIN: Duration = Duration::from_secs(3);
+/// How long the shared app may take to come to the front after a click on it.
+const FRONT_WITHIN: Duration = Duration::from_millis(600);
+/// Longest picture for the clipboard, as base64.
+const MAX_COPY: usize = 16 * 1024 * 1024; // a PNG of 12 MiB
 
 impl Acting {
     fn due(&self) -> Instant {
         match self {
             Acting::Stroke { due, .. } => *due,
             Acting::React(r) => r.due,
-            Acting::Drawing { due, .. } => *due,
+            Acting::Asked { due, .. } => *due,
         }
     }
 }
@@ -348,6 +361,8 @@ impl<T: Transport> Client<T> {
             wake: None,
             acting: None,
             drawn: None,
+            last_ran: None,
+            focus: None,
             followed: Vec::new(),
             finished: Vec::new(),
             stopped: false,
@@ -666,18 +681,49 @@ impl<T: Transport> Client<T> {
             CaptureScope::FullScreen { .. } => name,
         };
         let held = self.b.input.held();
-        let mark = json!([held, named, coarse(pointer.x), coarse(pointer.y)]);
+        let mark = json!([held, named, coarse(pointer.x), coarse(pointer.y), self.focus]);
         if self.last_state.as_ref() == Some(&mark) {
             return Ok(());
         }
         self.last_state = Some(mark);
+        let ax_focus = self.focus.clone();
         let state = ClientState {
             held,
             frontmost_app: named,
             pointer,
             drive_consent: (self.cfg.mode == Mode::Drive).then_some(self.cfg.drive_consent),
+            ax_focus,
         };
         self.send(ev::CLIENT_STATE, &state)
+    }
+
+    /// The app whose elements may be read: the shared one, or, when the whole
+    /// screen is, the one in front (never this app's own windows).
+    fn app_to_read(&mut self) -> Option<(TargetBinding, Option<String>)> {
+        if let CaptureScope::Private { binding, name, .. } = &self.cfg.scope {
+            return Some((*binding, Some(name.clone())));
+        }
+        if self.cfg.ui.is_none() || self.own_focus {
+            return None;
+        }
+        let (_, front, name) = self.desktop.as_mut()?();
+        Some((front?, name))
+    }
+
+    /// For the safety gate: what a key would press. It counts only with the
+    /// last command that had run when it was read.
+    fn read_focus(&mut self) {
+        let Some((app, _)) = self.app_to_read() else {
+            self.focus = None;
+            return;
+        };
+        let after_cmd = self.last_ran.clone();
+        self.focus = self.b.ax.focus(app).map(|f| brain::AxFocus {
+            role: f.role,
+            title: f.title,
+            context: Some(f.context).filter(|c| !c.is_empty()),
+            after_cmd,
+        });
     }
 
     /// A picture of the shared app for the live preview: shown on this computer
@@ -904,6 +950,9 @@ impl<T: Transport> Client<T> {
         if let Some(target) = self.binding() {
             self.send_table(target, seq, plan.region, size)?;
         }
+        if self.cfg.ui.is_some() {
+            self.read_focus();
+        }
         Ok(true)
     }
 
@@ -1082,18 +1131,17 @@ impl<T: Transport> Client<T> {
                 )?;
             }
             BrainEvent::AxQuery(q) => {
-                // Only the bound target's elements; without one, nothing (no other app is read).
-                let (elements, frame) = match (self.binding(), self.frames.back().map(|(_, m)| *m)) {
-                    (Some(target), Some(m)) => {
+                // Only the shared app's elements, or those of the one in front when the whole
+                // screen is shared (`app_to_read`). No other app is read.
+                let app = self.app_to_read();
+                let (elements, frame) = match (&app, self.frames.back().map(|(_, m)| *m)) {
+                    (&Some((target, _)), Some(m)) => {
                         let tree = self.b.ax.tree(target, m.region, m.frame)?;
                         (privacy::element_table(&tree, target, m.frame).0, Some(m.frame))
                     }
                     _ => (Vec::new(), None),
                 };
-                let app = match &self.cfg.scope {
-                    CaptureScope::Private { name, .. } => Some(name.clone()),
-                    CaptureScope::FullScreen { .. } => None,
-                };
+                let app = app.and_then(|(_, name)| name);
                 self.send(
                     ev::AX_RESULT,
                     &AxResult {
@@ -1195,6 +1243,7 @@ impl<T: Transport> Client<T> {
 
     fn result(&mut self, c: &WireCommand, outcome: Result<Value, String>) -> CommandResult {
         let at = self.now();
+        self.last_ran = Some(c.cmd_id.clone());
         match outcome {
             Ok(observed) => CommandResult {
                 cmd_id: c.cmd_id.clone(),
@@ -1218,13 +1267,45 @@ impl<T: Transport> Client<T> {
             return Err("bad_command: stopped by the user".into());
         }
         if self.cfg.ui.is_some() && lines::is_drawing(&c.line) {
-            self.acting = Some(Acting::Drawing {
+            self.acting = Some(Acting::Asked {
                 cmd_id: c.cmd_id.clone(),
                 due: Instant::now() + DRAWN_WITHIN,
+                done: json!({ "via": "overlay" }),
+                late: None,
             });
             return Ok(Value::Null); // announced; the app draws it and answers
         }
         let line = lines::parse(&c.line).map_err(|e| format!("bad_command: {e}"))?;
+        self.run_line(c, line)
+    }
+
+    /// The picture goes to the interface, which has the clipboard.
+    fn copy(&mut self, c: &WireCommand) -> Result<Value, String> {
+        const PNG: &str = "iVBORw0KGgo";
+        let png = c.image.as_ref().map(|i| i.png.as_str());
+        let png = png
+            .filter(|p| p.starts_with(PNG) && p.len() <= MAX_COPY)
+            .ok_or("bad_command: copy came without a picture")?;
+        if self.mode() == Mode::DryRun {
+            return Ok(json!({ "via": "dry-run", "copied": "picture" }));
+        }
+        if self.cfg.ui.is_none() {
+            return Err("bad_command: this client has no clipboard".into());
+        }
+        self.feed.push(Feed::Copy {
+            cmd_id: c.cmd_id.clone(),
+            png: png.into(),
+        });
+        self.acting = Some(Acting::Asked {
+            cmd_id: c.cmd_id.clone(),
+            due: Instant::now() + COPIED_WITHIN,
+            done: json!({ "via": "clipboard", "copied": "picture" }),
+            late: Some("copy_failed"),
+        });
+        Ok(Value::Null)
+    }
+
+    fn run_line(&mut self, c: &WireCommand, line: Line) -> Result<Value, String> {
         if !line.posts_input() {
             return Ok(json!({ "via": "noop" }));
         }
@@ -1233,6 +1314,9 @@ impl<T: Transport> Client<T> {
         safety::check_mode(mode, c.mode, self.cfg.drive_consent || self.takeover, target.is_some())?;
         if line.is_element() {
             return self.run_element(c, &line);
+        }
+        if line == Line::Copy {
+            return self.copy(c);
         }
         if matches!(&line, Line::Release { key } if key == "all") {
             if mode == Mode::DryRun {
@@ -1354,13 +1438,25 @@ impl<T: Transport> Client<T> {
                 }
                 Ok(json!({ "via": "hid-events" }))
             }
-            Acting::Drawing { cmd_id, due } => match self.drawn.take_if(|(id, _)| *id == cmd_id) {
-                Some((_, Some(error))) => Err(error),
-                None if Instant::now() < due => {
-                    self.acting = Some(Acting::Drawing { cmd_id, due });
+            Acting::Asked {
+                cmd_id,
+                due,
+                done,
+                late,
+            } => match (self.drawn.take_if(|(id, _)| *id == cmd_id), late) {
+                (Some((_, Some(error))), _) => Err(error),
+                (Some(_), _) => Ok(done),
+                (None, _) if Instant::now() < due => {
+                    self.acting = Some(Acting::Asked {
+                        cmd_id,
+                        due,
+                        done,
+                        late,
+                    });
                     return None;
                 }
-                _ => Ok(json!({ "via": "overlay" })),
+                (None, Some(why)) => Err(why.into()),
+                (None, None) => Ok(done),
             },
             Acting::React(mut r) => {
                 let outcome = if Instant::now() >= r.due {
@@ -1629,7 +1725,11 @@ impl<T: Transport> Client<T> {
                 && (e.h - el.h).abs() <= 1
         };
         let current = now.into_iter().find(same).ok_or("stale_target")?;
+        let on_linux = self.cfg.platform.as_deref() == Some("linux");
+        let writes = matches!(current.role.as_str(), "field" | "document" | "terminal");
         let action = match line {
+            // An entry's own action is what Return does there: a press only goes into it.
+            Line::PressElement { .. } if on_linux && writes => AxAction::Focus,
             Line::PressElement { .. } => AxAction::Press,
             Line::FocusElement { .. } => AxAction::Focus,
             Line::TypeElement { text, .. } => AxAction::Insert(text.clone()),
@@ -1664,8 +1764,59 @@ impl<T: Transport> Client<T> {
         if self.typing_there() {
             return Err(USERS_SCREEN.into());
         }
-        let via = self.b.ax.act(target, &current, &action)?;
-        Ok(json!({ "via": via, "element": read_back }))
+        let mut outcome = match self.b.ax.act(target, &current, &action) {
+            Ok(via) => json!({ "via": via }),
+            Err(why) if why == "stale_target" || !on_linux => return Err(why),
+            Err(_) if c.ax_only == Some(true) => return Err("ax_focus_failed".into()),
+            // Pointer and keys need the whole screen here.
+            Err(why) if self.mode() != Mode::Drive => return Err(why),
+            Err(_) => self.by_hand(c, target, &current, action)?,
+        };
+        if let Some(o) = outcome.as_object_mut() {
+            o.insert("element".into(), read_back);
+        }
+        Ok(outcome)
+    }
+
+    /// An element without the accessibility action: a click in its middle, and
+    /// for `type` the keys, once the app is the one that gets them.
+    fn by_hand(
+        &mut self,
+        c: &WireCommand,
+        target: TargetBinding,
+        e: &AxElement,
+        action: AxAction,
+    ) -> Result<Value, String> {
+        let c = WireCommand {
+            element: None,
+            frame_seq: self.frames.back().map(|(seq, _)| *seq),
+            ..c.clone()
+        };
+        let click = Line::Click {
+            x: e.x + e.w / 2,
+            y: e.y + e.h / 2,
+            button: lines::Button::Left,
+            count: 1,
+        };
+        let AxAction::Insert(text) = action else {
+            return self.run_line(&c, click);
+        };
+        let focused = self.b.ax.act(target, e, &AxAction::Focus).is_ok();
+        if !focused || !self.in_front(target) {
+            self.run_line(&c, click)?;
+            let until = Instant::now() + FRONT_WITHIN;
+            while !self.in_front(target) {
+                if Instant::now() > until {
+                    return Err("off_target_element".into());
+                }
+                std::thread::sleep(Duration::from_millis(30));
+            }
+        }
+        self.run_line(&c, Line::Type { text })
+    }
+
+    fn in_front(&mut self, app: TargetBinding) -> bool {
+        self.desktop.as_mut().is_some_and(|d| d().1 == Some(app))
     }
 
     /// Feed one user input event from the OS monitor. Esc twice stops the
@@ -1737,6 +1888,7 @@ impl<T: Transport> Client<T> {
             frontmost_app: privacy::frontmost_for_wire(frontmost, &self.cfg.scope),
             pointer,
             drive_consent: (self.cfg.mode == Mode::Drive).then_some(self.cfg.drive_consent),
+            ax_focus: None,
         };
         self.send(ev::CLIENT_STATE, &state)
     }

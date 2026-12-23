@@ -345,6 +345,9 @@ pub struct ClientState {
     pub pointer: Point,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub drive_consent: Option<bool>,
+    /// What Space or Return would press, for the brain's safety gate.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ax_focus: Option<brain::AxFocus>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Default)]
@@ -456,6 +459,18 @@ pub struct WireCommand {
     pub target: Option<Target>,
     #[serde(default)]
     pub element: Option<ElementRef>,
+    /// Act on the element through accessibility or not at all (`ax_focus_failed`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ax_only: Option<bool>,
+    /// For `copy X Y W H`: that part of the frame, cut by the brain.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image: Option<Cutout>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct Cutout {
+    /// Base64.
+    pub png: String,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]

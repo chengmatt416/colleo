@@ -42,7 +42,7 @@ for name, version in (
 ):
     gi.require_version(name, version)
 import cairo  # noqa: E402
-from gi.repository import Atspi, Gdk, GdkX11, Gio, GLib, Gtk, Secret, Soup, WebKit2  # noqa: E402
+from gi.repository import Atspi, Gdk, GdkPixbuf, GdkX11, Gio, GLib, Gtk, Secret, Soup, WebKit2  # noqa: E402
 
 import computer  # noqa: E402
 import core  # noqa: E402
@@ -533,6 +533,18 @@ class Port(core.Port):
         board = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
         board.set_text(text, -1)
         board.store()
+
+    def copy_picture(self, png):
+        try:
+            loader = GdkPixbuf.PixbufLoader()
+            loader.write(png)
+            loader.close()
+        except GLib.Error:
+            return False
+        board = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        board.set_image(loader.get_pixbuf())
+        board.store()
+        return True
 
     def setting(self, key, value):
         self.ui.setting(key, value)

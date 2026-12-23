@@ -2,6 +2,7 @@
 send, how questions are answered, what is kept, where drawings go. A recorder
 stands in for the client, the brain and the windows."""
 
+import base64
 import importlib
 import json
 import os
@@ -102,6 +103,9 @@ class Port(app.core.Port):
         self.login = SimpleNamespace(cli=cli, page=page, done=done, cancelled=False)
         self.login.cancel = lambda: setattr(self.login, "cancelled", True)
         started(self.login if cli in self.tools else None)
+
+    def copy_picture(self, png):
+        return png.startswith(b"\x89PNG")
 
     def folder(self):
         return "/nowhere"
@@ -515,7 +519,14 @@ def test_a_task_the_app_did_not_see_end_is_stopped(tmp_path):
     assert [t["state"] for t in app.store.History(path).tasks] == ["stopped"]
 
 
-# ---- drawings
+# ---- drawings and pictures
+
+
+def test_a_copied_picture_reaches_the_clipboard_or_the_brain_hears_why(tmp_path):
+    a, port = connected(tmp_path)
+    for png, error in (b"\x89PNG\r\n\x1a\n", None), (b"GIF89a", "copy_failed"):
+        a.handle({"event": "copy", "cmd_id": "c1", "png": base64.b64encode(png).decode()})
+        assert port.ops[-1] == {"op": "drawn", "cmd_id": "c1", "error": error}
 
 
 def test_a_drawing_lands_where_its_frame_was():

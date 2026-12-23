@@ -1240,3 +1240,60 @@ fn off_target_window_hints_stay_gated_to_exact_windows_background_post_failures(
     assert_eq!(r[0]["error"], "no_target_app");
     assert!(c.refusal_hints().next().is_none());
 }
+
+#[test]
+fn an_element_without_an_action_is_clicked_in_its_middle_in_drive_mode() {
+    let (client_end, brain_end) = mem_pair();
+    let (backends, h) = fakes::backends(Some(APP));
+    let mut cfg = ClientConfig::new("colleo-linux/0.1");
+    cfg.mode = Mode::Drive;
+    cfg.drive_consent = true;
+    cfg.scope = CaptureScope::Private {
+        display: 1,
+        binding: APP,
+        name: "FixtureApp".into(),
+    };
+    let mut brain = Brain(brain_end);
+    brain.say("session.created", json!({"session": "s_1", "brain": "colleo/0.2"}));
+    let mut c = Client::new(cfg, client_end, backends);
+    c.start(Duration::from_secs(1)).unwrap();
+    let front = std::rc::Rc::new(std::cell::RefCell::new(Some(APP)));
+    let seen = front.clone();
+    c.set_desktop(Box::new(move || (Point { x: 0.0, y: 0.0 }, *seen.borrow(), None)));
+    brain.expect("session.create");
+    let mut field = button("Name", [300, 400, 200, 30], true);
+    field.role = "field".into();
+    h.tree
+        .borrow_mut()
+        .extend([button("Go", [600, 300, 80, 30], true), field]);
+    assert!(c.capture_once().unwrap());
+    for kind in ["media", "media.frame.meta", "ax.elements"] {
+        brain.expect(kind);
+    }
+    let send = |line: &str, n: u32, ax_only: bool| {
+        json!([{"cmd_id": "c1", "line": line, "frame_seq": 1, "mode": "drive", "ax_only": ax_only,
+                "element": {"table": "t1", "n": n}}])
+    };
+    // An entry is gone into; its own action would be Return.
+    let r = command(&mut brain, &mut c, send("press #2", 2, false));
+    assert_eq!(r[0]["observed"]["via"], "ax-focus", "{r:?}");
+    *h.ax_refuses.borrow_mut() = true;
+    let r = command(&mut brain, &mut c, send("press #1", 1, true));
+    assert_eq!(r[0]["error"], "ax_focus_failed");
+    assert!(h.posted.borrow().is_empty());
+    let r = command(&mut brain, &mut c, send("press #1", 1, false));
+    assert_eq!(r[0]["ok"], true, "{r:?}");
+    assert_eq!(r[0]["observed"]["element"]["title"], "Go");
+    let clicked = format!("{:?}", h.posted.borrow());
+    assert!(clicked.contains("Down"), "{clicked}");
+    h.posted.borrow_mut().clear();
+    let r = command(&mut brain, &mut c, send("type #2 \"Ada\"", 2, false));
+    assert_eq!(r[0]["ok"], true, "{r:?}");
+    assert!(format!("{:?}", h.posted.borrow()).contains("Ada"));
+    // The keys would reach another app: nothing is typed.
+    h.posted.borrow_mut().clear();
+    *front.borrow_mut() = None;
+    let r = command(&mut brain, &mut c, send("type #2 \"Ada\"", 2, false));
+    assert_eq!(r[0]["error"], "off_target_element");
+    assert!(!format!("{:?}", h.posted.borrow()).contains("Ada"));
+}

@@ -8,6 +8,7 @@ operations for the client. Everything that touches the computer comes in as a
 Behaviour follows app/Sources/ColleoApp/AppState.swift and BuddyModel.swift.
 """
 
+import base64
 import re
 import time
 
@@ -92,6 +93,7 @@ class Port:
     def folder(self): ...  # -> where the app keeps its files
     def come_forward(self): ...  # the app's own window
     def copy(self, text): ...
+    def copy_picture(self, png): ...  # -> whether the clipboard has it
     def setting(self, key, value): ...
     def now(self):
         return time.monotonic()
@@ -419,6 +421,10 @@ class App(Choosing, Teaming, Wizard):
             step["error"] = e.get("error")
             if (since := self.confirm_waits.pop(e["cmd_id"], None)) is not None:
                 step["waited"] = round((self.port.now() - since) * 1000)
+
+    def on_copy(self, e):
+        ok = self.port.copy_picture(base64.b64decode(e["png"]))
+        self.port.send({"op": "drawn", "cmd_id": e["cmd_id"], "error": None if ok else "copy_failed"})
 
     def on_followed(self, e):
         self.port.draw(e)

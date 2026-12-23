@@ -2,7 +2,9 @@
 //! act on its elements without the pointer (Action, Component.GrabFocus,
 //! EditableText). Generic over the D-Bus seam so it is tested on any OS.
 
-use colleo_client_core::backend::{Accessibility, AxAction};
+use std::time::{Duration, Instant};
+
+use colleo_client_core::backend::{Accessibility, AxAction, Focus};
 use colleo_client_core::privacy::{AxNode, ProcessProbe, TargetBinding};
 use colleo_client_core::protocol::AxElement;
 
@@ -19,8 +21,13 @@ pub struct AtspiAx<S: Source> {
     /// Objects behind the last tree read (the session re-reads right before acting).
     listed: Vec<Listed>,
     last_target: Option<TargetBinding>,
+    /// `listed` was just read, so it says what has the keyboard.
+    fresh: bool,
     held: Vec<Held>,
 }
+
+/// How long looking for the focused element may take.
+const FOCUS_LOOK: Duration = Duration::from_millis(250);
 
 /// An element that a drawing follows.
 struct Held {
@@ -42,6 +49,7 @@ impl<S: Source> AtspiAx<S> {
             places,
             listed: Vec::new(),
             last_target: None,
+            fresh: false,
             held: Vec::new(),
         }
     }
@@ -84,7 +92,20 @@ impl<S: Source> Accessibility for AtspiAx<S> {
         let (roots, listed) = atspi::read_tree(&mut self.src, target, self.probe.as_ref(), region, frame, placed)?;
         self.listed = listed;
         self.last_target = Some(target);
+        self.fresh = true;
         Ok(roots)
+    }
+
+    fn focus(&mut self, target: TargetBinding) -> Option<Focus> {
+        let read = std::mem::take(&mut self.fresh) && self.last_target == Some(target);
+        let known = self
+            .listed
+            .iter()
+            .rev()
+            .find(|l| read && l.focused)
+            .map(|l| l.obj.clone());
+        let until = Instant::now() + FOCUS_LOOK;
+        atspi::focus(&mut self.src, target, self.probe.as_ref(), known, until)
     }
 
     fn act(&mut self, target: TargetBinding, element: &AxElement, action: &AxAction) -> Result<&'static str, String> {

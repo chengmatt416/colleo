@@ -58,6 +58,8 @@ pub enum Line {
     /// Watch small boxes of the screen and act the moment a check holds
     /// (capability `react`).
     React(Reflex),
+    /// The part of the frame the brain sends along goes to the clipboard.
+    Copy,
     Scroll {
         x: i64,
         y: i64,
@@ -342,6 +344,7 @@ pub fn parse(line: &str) -> Result<Line, String> {
             }
         }
         "react" => Line::React(Reflex::parse(rest)?),
+        "copy" => Line::Copy,
         "scroll" => Line::Scroll {
             x: int(toks.next())?,
             y: int(toks.next())?,

@@ -641,6 +641,7 @@ fn wire(f: Feed) -> Value {
         Feed::Done { cmd_id, ok, error } => json!({ "event": "done", "cmd_id": cmd_id, "ok": ok, "error": error }),
         Feed::Hands { name } => json!({ "event": "hands", "name": name }),
         Feed::Voice(pcm) => json!({ "event": "voice", "pcm": base64(&pcm) }),
+        Feed::Copy { cmd_id, png } => json!({ "event": "copy", "cmd_id": cmd_id, "png": png }),
         Feed::Escape => json!({ "event": "user", "what": "escape" }),
         Feed::User(d) => {
             json!({ "event": "user", "what": if d == Decision::KillAll { "stop" } else { "interrupt" } })

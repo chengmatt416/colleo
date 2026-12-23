@@ -317,8 +317,16 @@ mod linux {
 
     /// The OS side of one app session.
     pub fn app_parts(hello: &colleo_client_core::app::Hello) -> Result<colleo_client_core::app::Parts, String> {
-        let real = build(hello.mode, hello.private.as_deref(), hello.takeover, hello.hands)?;
+        let mut real = build(hello.mode, hello.private.as_deref(), hello.takeover, hello.hands)?;
         let on_x11 = display::detect(&|k| std::env::var(k).ok()) == DisplayServer::X11;
+        if on_x11
+            && hello.private.is_none()
+            && let Ok(src) = atspi_dbus::DbusSource::connect()
+        {
+            // The whole screen is shared: the app in front can be asked about its controls.
+            let places = x11::X11::connect()?;
+            real.backends.ax = ax_backend(Some(src), Some(Box::new(move |pid| places.placed(pid))));
+        }
         let monitor = match real.monitor {
             // The app bound a system shortcut that stops the agent.
             None if hello.stop_key => ChannelMonitor::idle(),
@@ -391,8 +399,9 @@ mod linux {
         let probe = ProcProbe;
         let (monitor, tx) = ChannelMonitor::new();
         *RUNNING.lock().unwrap_or_else(|e| e.into_inner()) = Some(monitor.asked.clone());
-        // The elements of an app are read in Private mode only. Full screen asks
-        // the app in front for the places of its password fields, nothing else.
+        // The elements of an app are read in Private mode, and by the app for the one
+        // in front (`app_parts`). Else full screen asks that one for the places of its
+        // password fields, nothing else.
         let mut atspi = match private {
             Some(_) => Some(
                 atspi_dbus::DbusSource::connect()

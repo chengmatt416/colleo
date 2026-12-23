@@ -49,6 +49,13 @@ pub enum AxAction {
     Insert(String),
 }
 
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Focus {
+    pub role: String,
+    pub title: String,
+    pub context: String,
+}
+
 pub trait Accessibility {
     /// The bound target's accessibility tree, rects in pixels of the frame
     /// that shows `region` at `frame` size. Reads only that process.
@@ -57,6 +64,11 @@ pub trait Accessibility {
     /// Act on an element without the pointer (invoke, focus, set value).
     /// Returns the `observed.via` value: ax-press, ax-focus, ax-insert, ax-value.
     fn act(&mut self, target: TargetBinding, element: &AxElement, action: &AxAction) -> Result<&'static str, String>;
+    /// The element of the app that has the keyboard: its role, its name (else
+    /// that of what it is in) and the text of the dialog around it. Never a value.
+    fn focus(&mut self, _target: TargetBinding) -> Option<Focus> {
+        None
+    }
     /// Remember an element of the last tree, so that a drawing can follow it.
     /// `rect` is where it is now, in global points.
     fn hold(&mut self, _name: &str, _target: TargetBinding, _element: &AxElement, _rect: [f64; 4]) {}

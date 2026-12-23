@@ -47,7 +47,9 @@ fn rig(h: Value) -> Rig {
                 Err("open_not_found".into())
             }
         })),
-        desktop: None,
+        desktop: Some(Box::new(|| {
+            (crate::protocol::Point { x: 0.0, y: 0.0 }, Some(APP), None)
+        })),
         takeover: true,
         hands: None,
     };
@@ -396,4 +398,41 @@ fn base64_round_trips() {
     }
     assert_eq!(base64(b"hello"), "aGVsbG8=");
     assert_eq!(unbase64("*"), None);
+}
+
+#[test]
+fn a_copied_picture_goes_to_the_interface_which_has_the_clipboard() {
+    let copy = |png: &str| json!([{"cmd_id": "c1", "line": "copy 10 10 100 50", "frame_seq": 1, "mode": "drive", "image": {"png": png}}]);
+    let done = json!({"op": "drawn", "cmd_id": "c1"});
+    let (r, _) = drive(std::slice::from_ref(&done), copy("iVBORw0KGgoAAAA"));
+    assert_eq!(r[0]["observed"], json!({"via": "clipboard", "copied": "picture"}));
+    let refused = json!({"op": "drawn", "cmd_id": "c1", "error": "copy_failed"});
+    assert_eq!(drive(&[refused], copy("iVBORw0KGgoAAAA")).0[0]["error"], "copy_failed");
+    let (r, _) = drive(&[done], copy("R0lGODlh"));
+    assert_eq!(r[0]["error"], "bad_command: copy came without a picture");
+}
+
+#[test]
+fn the_brain_hears_what_a_key_would_press_and_after_which_command() {
+    let mut r = rig(json!({"op": "hello", "mode": "background", "private": "FixtureApp"}));
+    *r.handles.focus.borrow_mut() = Some(crate::backend::Focus {
+        role: "button".into(),
+        title: "Delete".into(),
+        context: "Delete the report?".into(),
+    });
+    r.ops.send(op(json!({"op": "consent", "ok": true}))).unwrap();
+    r.ops.send(op(json!({"op": "text", "text": "go"}))).unwrap();
+    let ops = r.ops.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(400));
+        let _ = ops.send(op(json!({"op": "quit"})));
+    });
+    (r.run)().unwrap();
+    let states: Vec<Value> = sent(&mut r.brain)
+        .into_iter()
+        .filter(|(k, _)| k == "client.state")
+        .map(|(_, d)| d["ax_focus"].clone())
+        .collect();
+    let focus = json!({"role": "button", "title": "Delete", "context": "Delete the report?"});
+    assert!(states.contains(&focus), "{states:?}");
 }
