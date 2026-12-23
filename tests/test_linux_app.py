@@ -519,6 +519,26 @@ def test_a_task_the_app_did_not_see_end_is_stopped(tmp_path):
     assert [t["state"] for t in app.store.History(path).tasks] == ["stopped"]
 
 
+# ---- the screen that cannot be sent
+
+
+def test_a_screen_that_cannot_be_sent_is_said_once_it_lasts(tmp_path):
+    a, port = connected(tmp_path, captureMode="app", privateApp="gedit")
+    a.handle({"event": "capture", "problem": "no frame: NoTargetWindow"})
+    first = port.timers[-1]
+    a.handle({"event": "capture", "problem": None})
+    assert not first.on and a.label == ""  # the window was only moving
+    a.handle({"event": "capture", "problem": "no frame: NoTargetWindow"})
+    port.timers[-1].fn()
+    assert a.companion == "error" and a.label == "Show the shared app's window"
+    a.handle({"event": "capture", "problem": "Screen paused: a password field is focused"})
+    port.timers[-1].fn()
+    assert a.label.startswith("Screen paused: a password field")
+    a.handle({"event": "capture", "problem": "X11 error BadMatch"})
+    port.timers[-1].fn()
+    assert a.label == "Screen capture failed. Try reconnecting."  # never the system's own words
+
+
 # ---- drawings and pictures
 
 

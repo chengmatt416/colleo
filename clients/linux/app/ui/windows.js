@@ -298,8 +298,11 @@ function phone() {
     more("phone", card(
       flip("Phones may see this Mac's screen", "Only while you look at it. Your colleagues' own windows can always be watched.", p.screen, (ok) => team("phone.screen", { ok })),
       p.screen ? flip("Phones may control this Mac", "Your own mouse and keyboard, from a paired phone or iPad, after you tap Control there. Anyone holding that unlocked device can then do what you can do here.", p.control, (ok) => team("phone.control", { ok })) : null),
+    !p.email ? null : p.hosted ? note("You use Colleo's server as {0}. What your phones see is sealed on this Mac first.", p.email)
+      : p.url ? note("You sign in at {0} as {1}. Everyone in your Cloudflare account can sign in too, with their Cloudflare login, and needs a code from this Mac to connect a device.", p.url.replace("https://", ""), p.email) : null,
     p.hosted && p.url ? btn("Open my account page", () => post("link", { url: p.url + "/account" })) : null,
-    own.off ? h("div.val", h("span.faint", T("All phones are disconnected and what they saw is deleted from the server.")), btn("Turn off", () => { own.off = false; team("phone.off"); }, "bad"), btn("Cancel", () => { own.off = false; again(); })) : btn("Turn off…", () => { own.off = true; again(); })),
+    own.off ? h("div.val", h("span.faint", h("b", T("Turn off the phone and iPad app?")), " ", p.hosted ? T("All phones are disconnected and what they saw is deleted from the server. Your plan goes on until you cancel it on your account page.")
+      : T("All phones are disconnected and what they saw is deleted from the server. The empty server “{0}” stays in your Cloudflare account until you delete it there.", p.server || "colleo")), btn("Turn off", () => { own.off = false; team("phone.off"); }, "bad"), btn("Cancel", () => { own.off = false; again(); })) : btn("Turn off…", () => { own.off = true; again(); })),
   ];
 }
 
@@ -403,24 +406,31 @@ const CLOCKS = [["see", "See", "var(--ink3)"], ["send", "Send", "color-mix(in sr
 const say = (x) => (x.detail ? T(x.text, x.detail) : T(x.text));
 const total = (x) => (x.clock ? CLOCKS.reduce((n, [k]) => n + (x.clock[k] || 0), 0) : 0);
 
+const lasted = (n) => (n < 10 ? `${n.toFixed(1)} s` : n < 60 ? `${Math.round(n)} s` : n < 3600 ? `${Math.round(n / 60)} min` : `${Math.round(n / 3600)} h`);
+const landed = (state) => h("i.landed." + state, state === "active" ? null : state === "done" ? "✓" : "✕");
+
 function history(s) {
-  const find = (own.find || "").toLowerCase(), all = s.tasks.filter((t) => t.title.toLowerCase().includes(find));
-  const day = (t) => { const d = new Date(t.started * 1000), now = new Date(), y = new Date(now - 864e5); return d.toDateString() === now.toDateString() ? "Today" : d.toDateString() === y.toDateString() ? "Yesterday" : "Earlier"; };
-  const time = (t) => new Date(t.started * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  const t = all.find((x) => x.run === own.run) || all[0];
-  const long = (x) => (x.ended || Date.now() / 1000) - x.started;
-  const wide = t ? Math.max(1, ...t.steps.map(total)) : 1;
+  const find = (own.find || "").trim().toLowerCase(), all = s.tasks.filter((t) => t.title.toLowerCase().includes(find)), here = document.documentElement.lang || "en";
+  const date = (t) => new Date(t.started * 1000), day = (t) => { const now = new Date(), y = new Date(); y.setDate(now.getDate() - 1); return date(t).toDateString() === now.toDateString() ? "Today" : date(t).toDateString() === y.toDateString() ? "Yesterday" : "Earlier"; };
+  const when = (t) => (day(t) === "Earlier" ? date(t).toLocaleDateString(here, { day: "numeric", month: "short" }) : T(day(t)));
+  const time = (t) => date(t).toLocaleTimeString(here, { hour: "numeric", minute: "2-digit" });
+  const t = all.find((x) => x.run === own.run) || all.find((x) => x.state !== "active") || all[0];
+  const long = (x) => (x.ended || Date.now() / 1000) - x.started, clock = (x, k) => (x.clock || {})[k] || 0;
+  const wide = t ? Math.max(1, ...t.steps.map(total)) : 1, waited = t ? t.steps.reduce((n, x) => n + (x.waited || 0), 0) : 0;
+  const part = (x, k, color) => { const n = clock(x, k), held = k === "act" ? Math.min(n, x.waited || 0) : 0, w = (ms) => ({ width: `${(ms / wide) * 100}%` });
+    return n ? [h("i", { style: { ...w(n - held), background: color, "min-width": "1.5px" } }), held ? h("i.held", { style: w(held) }) : null] : null; };
   return [
-    h("div.past", h("input.field", { "data-key": "find", placeholder: T("Search tasks"), value: own.find || "", oninput: (e) => { own.find = e.target.value; again(); } }),
-      h("div.list", ["Today", "Yesterday", "Earlier"].map((d) => { const some = all.filter((x) => day(x) === d); return some.length ? [h("h2", T(d)), some.map((x) => h("button" + (x === t ? ".on" : ""), { onclick: () => { own.run = x.run; again(); } }, h("b", (x.state === "done" ? "✓ " : x.state === "active" ? "● " : "✕ ") + x.title), h("small", `${time(x)} · ${since(long(x))}`)))] : null; }))),
-    t ? h("div.detail", h("header", h("h1", t.title), h("p", `${T(day(t))} ${time(t)} · ${T({ "dry-run": "Dry-run", background: "Background", drive: "Drive", guide: "Guide" }[t.mode] || t.mode)} · ${t.steps.length} · ${since(long(t))}`)),
-      h("div.panes", t.notes.length ? h("div.cardbox", { style: { padding: "12px" } }, markdown(t.notes.join("\n"))) : null,
-        h("div.clocks", CLOCKS.map(([, name, color]) => h("span", h("i", { style: { display: "inline-block", width: "8px", height: "8px", "border-radius": "2px", background: color, "margin-right": "4px" } }), T(name))), h("span", h("i", { style: { display: "inline-block", width: "8px", height: "8px", background: "var(--hold)", "margin-right": "4px" } }), T("Waited for you"))),
-        card(t.steps.map((x, i) => h("div.line", h("span.mono.faint", String(i + 1)), h("span.what", say(x), h("small.mono", x.line)), h("span" + (x.state === "failed" ? ".warn" : ""), x.state === "done" ? "✓" : x.state === "failed" ? "✕" : "…"),
-          h("span", { style: { width: "200px" }, title: CLOCKS.map(([k, n]) => `${T(n)} ${Math.round((x.clock || {})[k] || 0)} ms`).join("  ") }, h("span", { style: { display: "flex", gap: "1px", height: "10px" } }, CLOCKS.map(([k, , color]) => h("i", { style: { width: `${(((x.clock || {})[k] || 0) / wide) * 100}%`, background: color, "border-radius": "2px" } }))), x.waited ? h("small", { style: { color: "var(--hold)", "font-size": "10px" } }, T("waited {0} s for you", (x.waited / 1000).toFixed(1))) : null),
-          h("span.mono", `${(total(x) / 1000).toFixed(2)} s`)))),
-        h("div.val", { style: { display: "flex", gap: "8px" } }, btn("Replay in Dry-run", () => post("replay", { run: t.run })), btn("Copy log", () => post("copy", { text: t.steps.map((x) => `${x.line}\t${(total(x) / 1000).toFixed(2)} s`).join("\n") })), h("span", { style: { flex: 1 } }), btn("Clear history", () => post("history_clear")))))
-      : h("div.empty", T("No tasks yet")),
+    h("div.past", h("input.field", { "data-key": "find", placeholder: T("Search tasks"), "aria-label": T("Search tasks"), value: own.find || "", oninput: (e) => { own.find = e.target.value; again(); } }),
+      h("div.list", ["Today", "Yesterday", "Earlier"].map((d) => { const some = all.filter((x) => day(x) === d); return some.length ? [h("h2", T(d)), some.map((x) => h("button.task" + (x === t ? ".on" : ""), { onclick: () => { own.run = x.run; again(); } }, landed(x.state === "active" || x.state === "done" ? x.state : "failed"), h("span", h("b", x.title), h("small", time(x))), h("span.mono", lasted(long(x)))))] : null; }))),
+    t ? h("div.detail.done", h("div.panes", h("header", h("h1", t.title), h("p", `${when(t)} ${time(t)} · ${T({ "dry-run": "Dry-run", background: "Background", drive: "Drive", guide: "Guide" }[t.mode] || t.mode)} · ${T("{0} actions", t.steps.length)} · ${long(t).toFixed(1)} s` + (waited ? T(", {0} s of it waiting for you", (waited / 1000).toFixed(1)) : ""))),
+      t.notes.length ? h("div.sunken", t.notes.join(" ")) : null,
+      h("div.clocks", { "aria-hidden": "true" }, CLOCKS.map(([, name, color]) => h("span", h("i", { style: { background: color } }), T(name))), h("span", h("i.held"), T("Waited for you"))),
+      h("div", t.steps.map((x, i) => h("div.action", { role: "group", "aria-label": T("Action {0}, {1}, {2} seconds: think {3} milliseconds, act {4}", i + 1, say(x), (total(x) / 1000).toFixed(1), Math.round(clock(x, "think")), Math.round(clock(x, "act"))) },
+        h("span.mono.faint", String(i + 1)), h("span.what", h("span.mono", x.line), h("small", say(x))), h("b." + x.state, x.state === "done" ? "✓" : x.state === "failed" ? "✕" : "…"),
+        h("span.six", { title: CLOCKS.map(([k, n]) => `${T(n)} ${Math.round(clock(x, k))} ms`).join("  ") }, h("span", CLOCKS.map(([k, , color]) => part(x, k, color))), x.waited ? h("small", T("waited {0} s for you", (x.waited / 1000).toFixed(1))) : null),
+        h("span.mono.sum", `${(total(x) / 1000).toFixed(2)} s`)))),
+      h("div.val", btn("Replay in Dry-run", () => post("replay", { run: t.run })), btn("Copy log", () => post("copy", { text: t.steps.map((x) => `${x.line}\t${(total(x) / 1000).toFixed(2)} s`).join("\n") })))))
+      : h("div.empty", T(find ? "No tasks match your search" : "No tasks yet")),
   ];
 }
 

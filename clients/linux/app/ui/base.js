@@ -137,4 +137,9 @@ window.show = (state) => { S = state; render(state); };
 let mic = 0;
 window.level = (v) => { mic = v; document.documentElement.style.setProperty("--mic", v.toFixed(2)); };
 window.onload = () => post("loaded");
+// The app menu's keys on the Mac.
+document.addEventListener("keydown", (e) => {
+  const does = e.ctrlKey && !e.altKey && !e.shiftKey && { n: "new_window", q: "quit" }[e.key];
+  if (does) { e.preventDefault(); post(does); }
+});
 document.addEventListener("contextmenu", (e) => { if (e.target.localName !== "input") e.preventDefault(); });

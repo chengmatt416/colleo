@@ -1,6 +1,7 @@
 "use strict";
 // The orb at the top of the screen and the bar it opens into (PopoverView.swift).
 
+const EXTRA = location.hash === "#extra"; // one more bar, by Ctrl+N
 const stage = h("div.stage");
 document.body.append(stage);
 watchRects(stage);
@@ -81,13 +82,14 @@ function submit() {
   field.value = draft = "";
   recalled = -1;
   post("ask", { text });
+  if (EXTRA) post("shut");
 }
 
 function typed(e) {
   if (e.isComposing) return; // the input method's own Return and arrows
   if (e.key === "Enter") submit();
   else if (e.key === "Escape") {
-    if (field.value) { field.value = ""; recalled = -1; } else post("collapse");
+    if (field.value) { field.value = ""; recalled = -1; } else post(EXTRA ? "shut" : "collapse");
   } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
     if (recalled < 0) draft = field.value;
     recalled = Math.max(-1, Math.min(S.recent.length - 1, recalled + (e.key === "ArrowUp" ? 1 : -1)));
@@ -99,16 +101,16 @@ function typed(e) {
 function bar(s) {
   const pill = h("div.pill.glass" + (s.voice || ["thinking", "working"].includes(s.orb) ? ".busy" : ""), { "data-hit": true }, lead(s));
   if (s.call) {
-    pill.append(waveform(), h("span.countdown", { id: "calltime" }),
+    pill.append(waveform(), h("span.countdown", { id: "calltime", "aria-label": T("Call time") }),
       h("button.tool" + (s.muted ? ".on" : ""), { title: T(s.muted ? "Unmute" : "Mute"), onclick: () => post("mute") }, icon.mute(s.muted)),
       h("button.tool.on", { title: T("Hang up"), onclick: () => post("call") }, icon.phone()));
   } else if (s.voice) pill.append(waveform());
   else {
     field = h("input", { onkeydown: typed, oninput: () => S.plan && post("plan_hold"), value: field ? field.value : "", "aria-label": T("Ask Colleo"), spellcheck: "false" });
     pill.append(field,
-      h("button.tool", { title: T("Start a call"), onclick: () => post("call") }, icon.phone()),
-      h("button.tool" + (s.planNext ? ".on" : ""), { title: T(s.planNext ? "The next request gets a plan first. Click to turn that off." : "Make a plan for the next request"), disabled: !s.planPossible, onclick: () => post("plan_next") }, icon.plan()),
-      h("button.tool" + (s.takeover ? ".on" : ""), { title: T(s.takeover ? "Colleo uses your mouse for this task. Click to stop that." : "Let Colleo use your mouse and keyboard for this task"), onclick: () => post("takeover") }, icon.hand()));
+      h("button.tool", { title: T("Start a call{0}", s.callKey ? ` (${s.callKey})` : ""), "aria-label": T("Start a call"), onclick: () => post("call") }, icon.phone()),
+      h("button.tool" + (s.planNext ? ".on" : ""), { title: T(s.planNext ? "The next request gets a plan first. Click to turn that off." : "Make a plan for the next request"), "aria-label": T("Make a plan first"), "aria-pressed": String(!!s.planNext), disabled: !s.planPossible, onclick: () => post("plan_next") }, icon.plan()),
+      h("button.tool" + (s.takeover ? ".on" : ""), { title: T(s.takeover ? "Colleo uses your mouse for this task. Click to stop that." : "Let Colleo use your mouse and keyboard for this task"), "aria-label": T("Let Colleo use my mouse and keyboard"), "aria-pressed": String(!!s.takeover), onclick: () => post("takeover") }, icon.hand()));
   }
   return pill;
 }
@@ -136,12 +138,12 @@ function question(s) {
     return h("div.pill.glass.busy", { "data-hit": true, ...over }, lead(s), s.voice ? waveform() : field);
   }
   if (q.kind === "decision") {
-    return h("div", over, h("div.pill.glass", { "data-hit": true }, lead(s), said, h("span.countdown", { id: "left" })),
-      h("div.options", q.options.map((label, i) => h("button.option", { "data-value": String(i + 1), style: { "animation-delay": `${i * 32}ms` }, onclick: (e) => answer(i + 1, e.currentTarget.firstChild) },
+    return h("div", { ...over, role: "alertdialog", "aria-label": T("Colleo asks: {0}", q.text) }, h("div.pill.glass", { "data-hit": true }, lead(s), said, h("span.countdown", { id: "left" })),
+      h("div.options", q.options.map((label, i) => h("button.option", { "aria-label": T("Option {0}: {1}", i + 1, label), "data-value": String(i + 1), style: { "animation-delay": `${i * 32}ms` }, onclick: (e) => answer(i + 1, e.currentTarget.firstChild) },
         h("span.round.glass", { "data-hit": true }, icon.digit(i + 1)), h("span.name.glass", { "data-hit": true }, label)))));
   }
-  return h("div.asking", over, h("div.pill.glass", { "data-hit": true }, s.voice ? [lead(s), waveform()] : [lead(s), said]),
-    round(T("No"), icon.cancel(), false), round(T("Approve"), icon.confirm(), true, 1));
+  return h("div.asking", { ...over, role: "alertdialog", "aria-label": T("Colleo asks to {0}. Allow it within {1} seconds?", q.text, Math.ceil(q.left)) }, h("div.pill.glass", { "data-hit": true }, s.voice ? [lead(s), waveform()] : [lead(s), said]),
+    round(T("Cancel"), icon.cancel(), false), round(T("Confirm"), icon.confirm(), true, 1));
 }
 
 // Only what counts down changes between two builds.

@@ -26,6 +26,7 @@ SETTLE = 0.5
 RETRIES = (0.5, 1, 2, 4, 8)
 SILENT, SILENT_STOP = 2, 12  # seconds without sound: a warning, and the microphone closes
 STAY = 4  # seconds a result stays on the orb
+CAPTURE_WAIT = 1.5  # seconds the screen may be away before it is said
 STATES = {
     "Listening": "idle", "Thinking": "thinking", "Working": "working", "Waiting": "waiting",
     "Paused": "paused", "Done": "done", "Stopped": "idle", "Error": "error",
@@ -171,7 +172,7 @@ class App(Choosing, Teaming, Wizard):
         self.team_memory = []
         self.speech = {}  # model id -> missing, ready, failed or 0..1
         self.speech_working = None
-        self.capture_problem = None
+        self.capture_problem = self.capture_wait = self.capture_said = None
         self.focus = 0  # goes up when the bar should take the keyboard
         self.judge = judge.Judge()
         self.init_wizard()
@@ -365,7 +366,7 @@ class App(Choosing, Teaming, Wizard):
         self.team_command("memory", ok=self.settings["memory"])
         if self.attempt:
             self.attempt = 0
-            self.set_state("done", "Back online")
+            self.notify(notices.BACK, "done")
         wanted, self.wanted = self.wanted, []
         for text, replay in wanted:
             self.port.send({"op": "text", "text": text, "replay": replay})
@@ -387,7 +388,24 @@ class App(Choosing, Teaming, Wizard):
         self.lost(why, again=self.status == "connected")
 
     def on_capture(self, e):
-        self.capture_problem = e.get("problem")
+        """Why no picture can be sent now. Said once it has lasted: a window that opens or moves is no problem."""
+        self.capture_problem = why = e.get("problem")
+        if self.capture_wait:
+            self.capture_wait.cancel()
+            self.capture_wait = None
+        if not why:
+            self.capture_said = None
+            return
+
+        def tell():
+            self.capture_wait = None
+            text = notices.capture(why, self.settings["captureMode"] == "app" or self.mode == "background")
+            if text != self.capture_said:
+                self.capture_said = text
+                self.set_state("error", notices.fit(self.words(text)))
+                self.port.changed()
+
+        self.capture_wait = self.port.later(CAPTURE_WAIT, tell)
 
     def on_user(self, e):
         if e["what"] != "interrupt":  # Esc, once or twice
@@ -419,6 +437,8 @@ class App(Choosing, Teaming, Wizard):
         if step:
             step["state"] = "done" if e["ok"] else "failed"
             step["error"] = e.get("error")
+            if str(e.get("error")).startswith("off_target_window: blocked"):
+                self.set_state("error", "Blocked by another window")
             if (since := self.confirm_waits.pop(e["cmd_id"], None)) is not None:
                 step["waited"] = round((self.port.now() - since) * 1000)
 
@@ -559,6 +579,14 @@ class App(Choosing, Teaming, Wizard):
     def brain_computer_safety_started(self, d):
         if at := d.get("global"):
             self.port.fly(*at)
+        self.blocked(d)
+
+    def brain_computer_safety_finished(self, d):
+        self.blocked(d)
+
+    def blocked(self, d):
+        if d.get("outcome") == "block":
+            self.set_state("error", notices.fit(self.words(d.get("reason") or "Blocked for safety")))
 
     def brain_plan_updated(self, d):
         before, self.plan = self.plan, d
@@ -1136,10 +1164,6 @@ class App(Choosing, Teaming, Wizard):
         self.memory.clear()
         self.send("memory.set", text="")
 
-    def act_history_clear(self):
-        self.history.tasks = [t for t in self.history.tasks if t["state"] in ("active", "queued")]
-        self.history.save()
-
     def phone_settings(self):
         s = self.settings
 
@@ -1244,14 +1268,15 @@ class App(Choosing, Teaming, Wizard):
         if text.strip():
             self.answer, self.problem = text.strip(), False
 
-    def notify(self, notice):
-        """What went wrong, as (the label, the card)."""
-        self.show_problem(notice[1], notice[0])
+    def notify(self, notice, state="error"):
+        """What went wrong, or is well again, as (the label, the card)."""
+        self.show_problem(notice[1], notice[0], state)
 
-    def show_problem(self, text, short=None):
-        self.answer, self.problem = text.strip(), True
+    def show_problem(self, text, short=None, state="error"):
+        self.problem = state == "error"
+        self.answer = text.strip() if self.problem else self.words(text)
         self.dialogue = True
-        self.set_state("error", short or notices.fit(text))
+        self.set_state(state, short or notices.fit(text))
         self.port.changed()
 
     # ---- what the pages show
@@ -1320,7 +1345,7 @@ class App(Choosing, Teaming, Wizard):
                 left=left, held=bool(q.get("held")), options=q.get("options", []), folder=q.get("folder", False)
             )
             if q["kind"] == "takeover":
-                shown["text"] = w("Let Colleo use your mouse and keyboard?") + " " + q["text"]
+                shown["text"] = w("Use your mouse and keyboard for this task. {0}", q["text"])
         task = self.current
         seen, recent = set(), []
         for t in self.history.tasks:

@@ -307,6 +307,7 @@ class TeamWindows:
             if desk.pip is None:
                 size = [n + 2 * preview.EDGE for n in preview.SMALL]
                 desk.pip = ui.float("draw", "preview", size, True)
+                desk.pip.window.set_title(ui.say("{0} at work", ui.app.name_of(who)))
             slot = on.index(who) + bool(ui.pip.agent)  # the main preview keeps the corner
             if slot != desk.slot:
                 desk.slot = slot

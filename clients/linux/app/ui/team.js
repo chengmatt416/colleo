@@ -525,7 +525,7 @@ function talkLine(x, before) {
   const day = !before || new Date(before.at * 1000).toDateString() !== new Date(x.at * 1000).toDateString();
   const on = !day && before.who === x.who && before.kind === x.kind && x.kind === "chat" && x.at - before.at < 300, c = colleague(x.who);
   const top = day ? h("div.day", { "data-id": "day" + x.id }, dayOf(x.at)) : null;
-  if (x.who === "you" && x.kind !== "board") return [top, h("div.mine" + (on ? ".on" : ""), { "data-id": "post" + x.id }, h("span", styled(x.text)))];
+  if (x.who === "you" && x.kind !== "board") return [top, h("div.mine" + (on ? ".on" : ""), { "data-id": "post" + x.id, role: "group", "aria-label": T("You: {0}", x.text) }, h("span", styled(x.text)))];
   return [top, h("div.theirs" + (on ? ".on" : ""), { "data-id": "post" + x.id }, on ? h("i.space28") : c ? h("button", { title: T("Write to {0}", c.name), "aria-label": T("Write to {0}", c.name), onclick: () => writeTo("chat", c.name) }, orb(c.color, 28)) : h("i.own", icon.cursor(14)),
     h("div", on ? null : h("div.from", h("b", nameOf(x.who)), h("small", new Date(x.at * 1000).toLocaleTimeString(lang(), { hour: "2-digit", minute: "2-digit" }))),
       x.kind === "board" ? h("button.toboard", { onclick: () => post("team_show", { tab: x.text.startsWith("Presentation") ? "Stage" : "Board" }) }, x.text) : h("p", x.kind === "error" ? h("b.bad", T("Problem: ")) : null, styled(x.text))))];

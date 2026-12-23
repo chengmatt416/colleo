@@ -195,6 +195,12 @@ def open_link(uri):
         subprocess.Popen(["xdg-open", uri], stderr=subprocess.DEVNULL)
 
 
+# What a screen reader and the list of windows call them.
+TITLES = {
+    "note": "Colleo plan progress", "island": "Colleo project", "bubbles": "Messages from your team", "frame": "Screen in use",
+}  # fmt: skip
+
+
 class Floating:
     """A see-through window above the others that takes clicks only where the page has something."""
 
@@ -203,7 +209,7 @@ class Floating:
         self.through = through  # only to look at: every click goes to what is behind it
         self.window = Gtk.Window(type=Gtk.WindowType.TOPLEVEL if focusable else Gtk.WindowType.POPUP)
         w = self.window
-        w.set_title("Colleo")
+        w.set_title(ui.say(TITLES.get(part, "Colleo")))
         w.set_default_size(*size)
         w.set_size_request(*size)
         w.set_decorated(False)
@@ -254,6 +260,31 @@ class Floating:
         else:
             self.window.hide()
         self.ui.tell_windows()
+
+    def fade(self, on):
+        """`show`, but softly."""
+        if on == self.wanted:
+            return
+        self.wanted, w = on, self.window
+        if not self.ui.moves():
+            return self.show(on)
+        if on and not self.shown:
+            w.set_opacity(0)
+            self.show()
+        first, since = w.get_opacity(), time.monotonic()
+
+        def step():
+            if self.wanted != on:
+                return False
+            part = min(1, (time.monotonic() - since) / 0.18)
+            w.set_opacity(first + (on - first) * part)
+            if part == 1 and not on:
+                self.show(False)
+            return part < 1
+
+        GLib.timeout_add(16, step)
+
+    wanted = False
 
     def shape(self):
         """The rest of the window is not there: clicks go to what is behind it."""
@@ -674,7 +705,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.companion = Companion(self)
         self.teamwork = team_windows.TeamWindows(self)
         self.arrange()
-        self.hud.show()
+        self.bars = []  # more of it, by Ctrl+N
+        self.hud.fade(True)
+        self.hud.window.connect("focus-out-event", lambda *_: GLib.timeout_add(120, self.left_bar) and False)
         self.watch_front()
         if desktop.wayland():
             self.hear_front()
@@ -705,6 +738,10 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         for m in more:
             first = Gdk.rectangle_union(first, m)
         return first
+
+    @staticmethod
+    def moves():
+        return Gtk.Settings.get_default().get_property("gtk-enable-animations")
 
     def display_at(self, x, y):
         """The display at that place of the screen, or the nearest."""
@@ -852,6 +889,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.sent.pop(view, None)
         view.page.call("words", self.word_message())
         self.push()
+        if view in self.bars:
+            view.take_keyboard()
 
     def ui_rects(self, view, rects):
         view.rects = [[int(n) for n in r] for r in rects]
@@ -1109,7 +1148,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         s, v = self.settings, self.app.view()
         if v["bound"]:
             v["bound"] = self.titles.get(self.app.bound_pid or (self.app.front or (0, 0))[1], v["bound"])
+        v["callKey"] = s["call"] and desktop.shown(s["call"])
         self.give(self.hud, v)
+        for bar in self.bars:
+            self.give(bar, {**v, "bar": True, "prompt": None})
+        self.rest(v)
         self.give(self.talk, v)
         self.focus(v)
         self.talk.show(v["dialogue"])
@@ -1170,6 +1213,54 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.note.move(x, y)
 
     agent_cursor = None  # where Colleo acted last, on the screen
+
+    def rest(self, v):
+        """Nothing to show: the orb goes back into the tray, a result after a moment (main.swift, updateSpotlightVisibility)."""
+        needed = v["bar"] or v["voice"] or v["orb"] in ("listening", "thinking", "working", "waiting", "paused")
+        result = self.app.companion in ("done", "error") and self.app.reset
+        now = needed or self.tray is None or not self.tray.get_property("connected")
+        if self.resting and (now or result is not self.resting[1]):
+            GLib.source_remove(self.resting[0])
+            self.resting = None
+        if now or result and result is not self.seen_result:
+            self.hud.fade(True)
+        if not now and self.hud.wanted and not self.resting:
+
+            def go():
+                self.resting = None
+                self.hud.fade(False)
+                return False
+
+            self.resting = GLib.timeout_add(2200 if result else 140, go), result
+        self.seen_result = result
+
+    resting = seen_result = None
+
+    def left_bar(self):
+        """A click somewhere else closes the bar. What was typed stays in it."""
+        a = self.app
+        if a.expanded and not self.hud.window.is_active() and not (a.listening or a.live or a.prompt or a.consent):
+            a.expanded = False
+            self.push()
+        return False
+
+    def ui_new_window(self, _view):
+        bar = self.float("hud", "extra", BAR, types=True)
+        bar.window.set_title(self.say("Colleo bar"))
+        self.bars.append(bar)
+        x, y = self.hud.place
+        bar.move(x, y + 26 + 70 * len(self.bars))
+        bar.show()
+
+    def ui_shut(self, view):
+        if view in self.bars:
+            self.bars.remove(view)
+            self.sent.pop(view, None)
+            view.show(False)
+            idle(view.window.destroy)
+
+    def ui_quit(self, _view):
+        self.finish()
 
     def focus(self, v):
         """The bar has the keyboard while it is open or asks something; otherwise it never takes it."""
@@ -1648,6 +1739,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.hands,
             self.canvas,
             self.companion.view,
+            *self.bars,
             *self.windows.values(),
             *self.teamwork.pages_open(),
         ]
@@ -1732,6 +1824,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.preview,
             self.hands,
             self.canvas,
+            *self.bars,
             *self.teamwork.pages_open(floating=True),
         )
         rects = [r for v in own for r in v.screen_rects()]
@@ -1777,6 +1870,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         )
         self.tray.set_title("Colleo")
         self.tray.set_status(Tray.IndicatorStatus.ACTIVE)
+        self.tray.connect("connection-changed", lambda *_: self.changed())
 
     def set_tray(self, v):
         busy = v["orb"] in ("listening", "thinking", "working", "waiting")

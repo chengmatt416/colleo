@@ -59,6 +59,24 @@ def reconnecting(why, attempt, total):
     )
 
 
+BACK = (
+    "Back online",
+    "Colleo is connected to the brain again. A task that was running when the connection dropped was stopped; "
+    "ask again to run it.",
+)
+
+
+def capture(why, one_app):
+    """What to do about a screen that cannot be sent, from the client's reason."""
+    if "user_screen" in why:
+        return "This app is on your own screen. Move it to another one." if one_app else "All screens are kept for you."
+    if "NoTargetWindow" in why or "capture stopped" in why:
+        return "Show the shared app's window"
+    if "password" in why or "Accessibility" in why:
+        return why
+    return "Screen capture failed. Try reconnecting."
+
+
 def gave_up(why, tries):
     why = f" ({why.strip()})" if why.strip() else ""
     return (

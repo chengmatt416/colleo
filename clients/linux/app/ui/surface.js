@@ -64,7 +64,9 @@ class Surface {
       button(svg("0 0 24 24", 13, 13, "M21 12a8 8 0 0 1-8 8H4l2-3.3A8 8 0 1 1 21 12Z", 1.9), "Nudge / Steer", "Nudge surface", () => this.steer(card.querySelector("form").hidden)),
       s.handsOn ? null : button(s.paused ? svg("0 0 24 24", 13, 13, "M7 4.5v15l12-7.5Z", 1, "fill") : svg("0 0 24 24", 13, 13, "M6.5 4.5h3.6v15H6.5ZM13.9 4.5h3.6v15h-3.6Z", 1, "fill"), s.paused ? "Resume" : "Pause", s.paused ? "Resume surface" : "Pause surface", () => act(s.paused ? "resume" : "pause")),
       h("button.hand" + (s.handsOn ? ".on" : ""), { title: T(s.handsOn ? "Colleo goes on from here" : "Pause Colleo and use this window yourself"), "aria-label": T(s.handsOn ? "Hand back to Colleo" : "Take over window"), onclick: () => act("take") }, T(s.handsOn ? "Hand back" : "Take over")),
-      this.o.stays ? null : button(svg("0 0 20 20", 10, 10, "M2 2L18 18M18 2L2 18", 2.6), "Hide for this task", "Hide preview for this task", () => act("hide"))).childNodes);
+      this.o.stays ? button(svg("0 0 24 24", 11, 11, this.folded ? "M5 9l7 7 7-7" : "M5 15l7-7 7 7", 2.6), this.folded ? "Expand preview" : "Collapse preview", this.folded ? "Expand PiP preview" : "Collapse PiP preview", () => { this.folded = !this.folded; this.show(this.s); })
+        : button(svg("0 0 20 20", 10, 10, "M2 2L18 18M18 2L2 18", 2.6), "Hide for this task", "Hide preview for this task", () => act("hide"))).childNodes);
+    card.classList.toggle("folded", !!this.folded);
     card.setAttribute("aria-label", T("Colleo live preview"));
     this.area.title = this.o.stays ? "" : T(s.expanded ? "Click to shrink" : "Click to enlarge");
     card.querySelector(".intent").textContent = s.intent || "";
