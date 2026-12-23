@@ -751,6 +751,30 @@ def test_a_brain_that_does_not_start_says_why_without_a_key(tmp_path, monkeypatc
     assert "error: bad key" in why and "sk-very-private" not in why
 
 
+def test_stopping_a_brain_leaves_the_one_that_replaces_it(tmp_path, monkeypatch):
+    """A setting stops the brain and starts another at once; whoever is first, the new one stays."""
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+    stand_in = tmp_path / "AppRun"
+    stand_in.write_text(
+        "#!/usr/bin/env python3\nimport socket, sys\ns = socket.create_server(('127.0.0.1', int(sys.argv[3])))\n"
+        "sys.stdin.read()\n"
+    )
+    stand_in.chmod(0o755)
+    b = app.computer.Brain(lambda: str(stand_in))
+    assert b.ensure("a", [], {}, {}) == ""
+    old, ends = b.process, []
+    monkeypatch.setattr(
+        app.computer.threading, "Thread", lambda target, daemon: SimpleNamespace(start=lambda: ends.append(target))
+    )
+    b.stop_soon()
+    assert b.ensure("a", [], {}, {}) == "" and b.process is not old and old.poll() is not None
+    ends.pop()()  # the stop gets its turn only now
+    assert b.process.poll() is None
+    b.stop_soon()
+    ends.pop()()
+    assert b.process is None
+
+
 # ---- the desktop
 
 
@@ -1631,6 +1655,7 @@ def test_what_the_client_cannot_begin_with_is_said_in_plain_words(tmp_path):
         "--private gedit: 2 running instances; pick one with --private pid:N (5, 6)": "More than one gedit is open.",
         "--private gedit: no app with a window or accessibility tree has that name": "gedit is not open.",
         "the user cancelled the portal dialog": "Colleo sees nothing until",
+        "the portal started no stream": "Nothing was picked to share.",
         "background mode needs a way to stop the agent (Esc twice on X11)": "This desktop gives Colleo no shortcut",
         "pipewire: timed out waiting for the first frame": "The desktop did not share the screen.",
         "something new": "something new",

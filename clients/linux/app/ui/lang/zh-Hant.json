@@ -91,6 +91,7 @@
  "Not installed": "尚未安裝",
  "Not now? Continue, and turn them on later in Settings > Safety & Privacy.": "現在不想開？可以繼續，之後再到「設定 > 安全和隱私」開啟。",
  "Nothing downloads until you pick a model. You can continue without one and pick it later in Settings > Model & Voice.": "你選模型之前不會下載任何東西。也可以先跳過，之後再到「設定 > 模型和語音」選。",
+ "Nothing was picked to share. Try again: click the window or screen in your desktop's dialog, then press Share.": "沒有選到要分享的內容。再試一次：先在桌面跳出的視窗裡點選視窗或螢幕，再按「分享」。",
  "On the computer's screen": "電腦螢幕上",
  "On this desktop {0} stops everything: it does not let apps watch for Esc.": "在這個桌面上用 {0} 停止一切，因為它不允許 App 偵測 Esc。",
  "Only {0} is shared in this mode. Try again and pick its window.": "這個模式只分享 {0}。再試一次，並選它的視窗。",

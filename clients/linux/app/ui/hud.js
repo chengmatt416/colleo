@@ -3,7 +3,9 @@
 
 const EXTRA = location.hash === "#extra"; // one more bar, by Ctrl+N
 const stage = h("div.stage");
-document.body.append(stage);
+// What a screen reader says by itself: Colleo's state when it changes, and a question at once.
+const spoken = ["polite", "assertive"].map((how) => h("div", { "aria-live": how, style: { position: "absolute", width: "1px", height: "1px", overflow: "hidden", "clip-path": "inset(50%)" } }));
+document.body.append(stage, ...(EXTRA ? [] : spoken));
 watchRects(stage);
 
 const WAVE = [
@@ -166,7 +168,17 @@ setInterval(() => {
   if (e) e.textContent = since((Date.now() - (called || Date.now())) / 1000);
 }, 500);
 
+let told = "", asked = "";
+function speak(s) {
+  const q = s.prompt, ask = q ? q.id : "";
+  if (ask !== asked) spoken[1].textContent = !q ? "" : q.kind === "confirm" ? T("Colleo asks to {0}. Allow it within {1} seconds?", q.text, Math.ceil(q.left)) : T("Colleo asks: {0}", q.text);
+  if (s.orb !== told && !q) spoken[0].textContent = told ? T("Colleo is {0}", s.doing) : ""; // not at the start
+  if (!q) told = s.orb;
+  asked = ask;
+}
+
 render = (s, again) => {
+  speak(s);
   if (s.prompt) s.prompt.at = performance.now();
   const q = s.prompt && s.prompt.kind !== "takeover" ? s.prompt : s.prompt;
   const next = JSON.stringify(q ? ["q", q.id, s.voice] : s.bar ? ["bar", s.voice, s.call, s.muted, s.planNext, s.takeover, s.planPossible, ["thinking", "working"].includes(s.orb)] : ["orb", s.orb]);

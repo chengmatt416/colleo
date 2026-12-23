@@ -7,6 +7,8 @@
 //! the GlobalShortcuts portal next to the stop shortcut
 //! (`portal_dbus::start_shortcuts`).
 
+use std::time::{Duration, Instant};
+
 use crate::keysyms;
 
 pub const TALK: &str = "colleo-talk";
@@ -16,6 +18,26 @@ pub const CALL: &str = "colleo-call";
 pub const WALKIE: &str = "colleo-walkie";
 /// The user's own stop keys, next to Esc twice: the client stops by itself.
 pub const STOP: &str = "colleo-alt-stop";
+
+/// GNOME says "pressed" again and again while the keys are held, as a key
+/// repeats. Only the first one is a press: otherwise a held shortcut would open
+/// and close the bar, and the microphone would be back at once after a stop.
+#[derive(Default)]
+pub struct Held(std::collections::HashMap<String, Instant>);
+
+impl Held {
+    /// Longer than the longest delay before a key repeats, so a release that never came costs one press at most.
+    const REPEATS: Duration = Duration::from_millis(2100);
+
+    pub fn press(&mut self, id: &str, now: Instant) -> bool {
+        let before = self.0.insert(id.into(), now);
+        before.is_none_or(|t| now.duration_since(t) > Self::REPEATS)
+    }
+
+    pub fn release(&mut self, id: &str) {
+        self.0.remove(id);
+    }
+}
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Shortcut {
@@ -91,6 +113,18 @@ pub type Pressed = std::sync::Arc<dyn Fn(&str, bool) + Send + Sync>;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keys_that_are_held_are_one_press() {
+        let (mut held, t) = (Held::default(), Instant::now());
+        let at = |ms| t + Duration::from_millis(ms);
+        assert!(held.press(OPEN, at(0)));
+        assert!((1..200).all(|n| !held.press(OPEN, at(500 + n * 30))));
+        assert!(held.press(TALK, at(600)), "another shortcut");
+        held.release(OPEN);
+        assert!(held.press(OPEN, at(6600)));
+        assert!(held.press(OPEN, at(9000)), "its release was lost");
+    }
 
     #[test]
     fn shortcuts_parse_as_the_user_writes_them() {

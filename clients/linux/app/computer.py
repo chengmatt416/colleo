@@ -137,6 +137,17 @@ class Brain:
         with self._lock:
             self._stop()
 
+    def stop_soon(self):
+        """Ends the brain that runs now, without waiting. One that `ensure` starts after this stays."""
+        old, self.what = self.process, None
+
+        def end():
+            with self._lock:
+                if self.process is old:
+                    self._stop()
+
+        threading.Thread(target=end, daemon=True).start()
+
     def _stop(self):
         p, self.process = self.process, None
         if p and p.poll() is None:

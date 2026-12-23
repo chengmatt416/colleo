@@ -972,6 +972,8 @@ pub fn start_shortcuts(
     let activated = proxy.receive_signal("Activated").map_err(e)?;
     let released = proxy.receive_signal("Deactivated").map_err(e)?;
     let (up, ours) = (pressed.clone(), session.clone());
+    let held = std::sync::Arc::new(std::sync::Mutex::new(hotkeys::Held::default()));
+    let let_go = held.clone();
     std::thread::Builder::new()
         .name("colleo-shortcut-up".into())
         .spawn(move || {
@@ -982,7 +984,9 @@ pub fn start_shortcuts(
                     && handle == ours
                     && monitor::shortcut_activated(monitor::own_id(&id)).is_none()
                 {
-                    up(monitor::own_id(&id), false);
+                    let id = monitor::own_id(&id);
+                    let_go.lock().unwrap_or_else(|e| e.into_inner()).release(id);
+                    up(id, false);
                 }
             }
         })
@@ -1008,7 +1012,15 @@ pub fn start_shortcuts(
                             return;
                         }
                     }
-                    None => pressed(id, true),
+                    None => {
+                        let first = held
+                            .lock()
+                            .unwrap_or_else(|e| e.into_inner())
+                            .press(id, std::time::Instant::now());
+                        if first {
+                            pressed(id, true);
+                        }
+                    }
                 }
             }
         })

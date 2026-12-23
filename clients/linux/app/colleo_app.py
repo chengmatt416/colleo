@@ -500,7 +500,7 @@ class Port(core.Port):
 
     def stop_brain(self):
         self.ui.stop_client()
-        threading.Thread(target=self.ui.brain.stop, daemon=True).start()
+        self.ui.brain.stop_soon()
 
     def later(self, seconds, fn):
         return Timer(seconds, fn)

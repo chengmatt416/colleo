@@ -86,6 +86,7 @@ START = [
     ("--private", "{0} is not open. Open it, then try again."),
     ("cancelled the portal", "Colleo sees nothing until you choose what to share and press Share. Try again when you are ready."),
     ("remote interaction", "Your desktop did not let Colleo use the mouse and keyboard. Try again and turn on “Allow Remote Interaction” in its dialog, then press Share."),
+    ("started no stream", "Nothing was picked to share. Try again: click the window or screen in your desktop's dialog, then press Share."),
     ("whole screen was picked", "Only {0} is shared in this mode. Try again and pick its window."),
     ("needs a way to stop", "This desktop gives Colleo no shortcut that stops it, so it does not act. Dry run and Guide still work, and so does everything in an X11 session."),
     ("portal", "The desktop did not share the screen. Try again; if it stays like this, log out and in."),
