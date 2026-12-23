@@ -67,6 +67,9 @@ const STARTS_WORK: [&str; 5] = [
     ev::ANSWER_INSERT,
 ];
 
+/// The live preview's pictures, small in the corner and enlarged.
+const PEEK_EVERY: Duration = Duration::from_millis(100);
+const PEEK_LARGE: Duration = Duration::from_millis(45);
 /// Between frames while something looks at the screen.
 const FRAME_EVERY: Duration = Duration::from_millis(500);
 /// After a command, so the brain sees its result soon.
@@ -177,9 +180,11 @@ pub enum Op {
     Watch {
         on: bool,
     },
-    /// Show the frames in the app too (the live preview).
+    /// Pictures of the shared app for the live preview, more of them when it is large.
     Preview {
         on: bool,
+        #[serde(default)]
+        large: bool,
     },
     Quit,
 }
@@ -367,6 +372,7 @@ fn session<T: Transport>(
         "event": "ready", "session": created.session, "brain": created.brain, "verified": verified,
         "provider": created.provider, "decider": created.decider, "stt": created.stt,
         "voice_local": created.voice_local, "recipients": recipients,
+        "target_pid": c.binding().map(|b| b.pid),
         "takeover": c.cfg.ui.as_ref().is_some_and(|u| u.takeover) && hello.mode == Mode::Background,
     }));
     run(&mut c, ops, emit)
@@ -378,7 +384,9 @@ struct Loop {
     busy: bool,
     live: bool,
     watch: bool,
-    preview: bool,
+    /// How often the preview wants a picture.
+    preview: Option<Duration>,
+    next_peek: Instant,
     next_frame: Instant,
     next_state: Instant,
     /// The last capture problem, said once.
@@ -391,7 +399,8 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
         busy: false,
         live: false,
         watch: false,
-        preview: false,
+        preview: None,
+        next_peek: now,
         next_frame: now,
         next_state: now,
         problem: None,
@@ -410,7 +419,11 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
             }
         }
         c.poll_user()?;
-        c.pump(Duration::from_millis(if l.looking() { 15 } else { 40 }))?;
+        c.pump(Duration::from_millis(if l.looking() || l.preview.is_some() {
+            15
+        } else {
+            40
+        }))?;
         for f in c.take_feed() {
             l.hear(&f);
             emit(wire(f));
@@ -418,6 +431,17 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
         let now = Instant::now();
         if l.looking() && now >= l.next_frame {
             l.frame(c, emit);
+        }
+        if let Some(every) = l.preview
+            && now >= l.next_peek
+        {
+            // What is wrong with a frame is said by the frames that are sent.
+            if let Ok(Some(p)) = c.peek() {
+                emit(json!({
+                    "event": "peek", "jpeg": base64(&p.jpeg), "region": p.region, "window": p.window, "covered": p.covered,
+                }));
+            }
+            l.next_peek = Instant::now() + every;
         }
         if now >= l.next_state {
             c.publish_state()?;
@@ -435,7 +459,7 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
 
 impl Loop {
     fn looking(&self) -> bool {
-        self.busy || self.live || self.watch || self.preview
+        self.busy || self.live || self.watch
     }
 
     fn frame<T: Transport>(&mut self, c: &mut Client<T>, emit: &Emit) {
@@ -450,11 +474,6 @@ impl Loop {
         if problem != self.problem {
             emit(json!({ "event": "capture", "problem": problem }));
             self.problem = problem;
-        }
-        if self.preview
-            && let Some(jpeg) = c.last_frame()
-        {
-            emit(json!({ "event": "frame", "jpeg": base64(jpeg) }));
         }
     }
 
@@ -497,7 +516,7 @@ impl Loop {
                 c.set_own_windows(rects, focused);
             }
             Op::Watch { on } => self.watch = on,
-            Op::Preview { on } => self.preview = on,
+            Op::Preview { on, large } => self.preview = on.then_some(if large { PEEK_LARGE } else { PEEK_EVERY }),
         }
         Ok(None)
     }

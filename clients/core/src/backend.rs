@@ -31,6 +31,10 @@ pub trait Capture {
     /// Windows: Windows.Graphics.Capture (per window in Private mode).
     /// Linux: X11 per-window capture, or the ScreenCast portal on Wayland.
     fn grab(&mut self, display: u32, plan: &CapturePlan) -> Result<Frame, String>;
+    /// Password fields blacked out of the last frame, `[x, y, w, h]` as parts of it.
+    fn covered(&self) -> Vec<[f64; 4]> {
+        Vec::new()
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]

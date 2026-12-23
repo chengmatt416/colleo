@@ -19,7 +19,7 @@ from colleo.config import DEFAULT_KEY_ENVS
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "clients/linux/app"
-NAMES = ("models", "store", "core", "words", "ink", "computer", "desktop")
+NAMES = ("models", "store", "core", "words", "ink", "computer", "desktop", "preview")
 
 
 def load():
@@ -516,3 +516,37 @@ def test_the_pages_load_nothing_from_outside():
         assert not re.search(r"""(import|fetch|src\s*=)\s*\(?\s*["'`]https?:""", text), f.name
         for markup in re.findall(r"innerHTML = (.*)", text):
             assert "${" not in markup, "only fixed markup: text goes in as text"
+
+
+# ---- the live preview
+
+
+def test_the_preview_shows_a_window_the_user_does_not_see():
+    want = app.preview.wanted
+    assert want(True, "background", True, False, False, 7, 9)
+    assert not want(True, "background", True, False, False, 7, 7), "it is in front already"
+    assert want(True, "background", True, True, False, 7, 7), "Hand back stays in reach"
+    for off in ((False, "background", True), (True, "drive", True), (True, "background", False)):
+        assert not want(*off, False, False, 7, 9)
+    assert not want(True, "background", True, False, True, 7, 9), "hidden for this task"
+    area = SimpleNamespace(width=1600, height=1000)
+    assert app.preview.size(False, 0.5, area) == (300, 220)
+    assert app.preview.size(True, 0.5, area) == (992, 540)
+    assert app.preview.size(True, 2, area) == (480, 720)
+
+
+def test_take_over_pauses_and_hand_back_goes_on(tmp_path):
+    a, port = connected(tmp_path, provider="OpenAI")
+    a.ready["target_pid"] = 7
+    raised = []
+    port.bring_forward = raised.append
+    a.do({"a": "preview_take"})
+    assert a.hands_on and raised == [7] and port.sent("task.pause")
+    brain(a, "run.state", paused=True, takeover=False)
+    assert a.hands_on
+    a.do({"a": "preview_take"})
+    assert not a.hands_on and port.sent("task.resume") and raised == [7]
+    a.do({"a": "preview_hide"})
+    assert a.preview_dismissed
+    brain(a, "task.updated", task_id="2", title="next", state="active")
+    assert not a.preview_dismissed, "the next task shows it again"

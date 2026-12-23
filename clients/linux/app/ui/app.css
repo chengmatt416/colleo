@@ -204,10 +204,22 @@ button.lead:hover { transform: scale(1.12); }
 .md code { font-family: "Ubuntu Mono", monospace; background: rgba(var(--ink-rgb), .07); border-radius: 4px; padding: 0 4px; } .md hr { border: 0; border-top: 1px solid var(--hairline); }
 
 /* ---- the preview */
-.preview { margin: 14px; width: 300px; border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 0 0 .9px var(--rim), var(--glass-shadow); }
-.preview img { display: block; width: 100%; max-height: 220px; object-fit: contain; background: var(--sunken); }
-.preview footer { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px; font-size: 11.5px; font-weight: 500; }
-.preview footer span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pip { position: absolute; inset: 14px; border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; animation: arrive .3s var(--spring); }
+.pip header { height: 32px; flex: none; display: flex; align-items: center; gap: 7px; padding: 0 11px; }
+.pip header i { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--ink); flex: none; } .pip header i.hold { background: var(--hold); }
+.pip header b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pip header small { font-size: 10.5px; font-weight: 500; color: var(--ink3); white-space: nowrap; } .pip header .gap { flex: 1; min-width: 4px; margin: 0 -7px; }
+.pip .pick { width: 20px; height: 22px; display: grid; place-items: center; color: var(--ink2); flex: none; } .pip .pick:hover { color: var(--ink); }
+.pip .hand { height: 22px; padding: 0 9px; border-radius: 11px; background: rgba(var(--ink-rgb), .08); font-size: 11px; font-weight: 600; white-space: nowrap; flex: none; }
+.pip .hand.on { background: var(--ink); color: var(--surface); }
+.pip .area { flex: 1; min-height: 0; margin: 0 8px 8px; display: grid; place-items: center; position: relative; overflow: hidden; }
+.pip .shot { position: relative; border-radius: 12px; background: rgba(var(--ink-rgb), .05); box-shadow: 0 0 0 .75px rgba(var(--ink-rgb), .08); }
+.pip .clip { position: absolute; inset: 0; overflow: hidden; border-radius: 8px; } .pip img { position: absolute; display: block; max-width: none; }
+.pip .ghost { position: absolute; color: var(--ink); filter: drop-shadow(0 0 1px var(--surface)) drop-shadow(0 1px 2px rgba(0, 0, 0, .25)); transition: left .35s ease-out, top .35s ease-out; }
+.pip .locked { position: absolute; border-radius: 5px; background: rgba(40, 42, 50, .82); color: rgba(255, 255, 255, .85); display: grid; place-items: center; }
+.pip .intent { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 4px 9px; border-radius: 12px; background: color-mix(in srgb, var(--surface) 82%, transparent); box-shadow: inset 0 0 0 .7px rgba(var(--ink-rgb), .14); font-size: 11px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pip .wait { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(var(--ink-rgb), .15); border-top-color: var(--ink2); animation: spin 1s linear infinite; }
+.pip .nudge { flex: none; padding: 7px 11px; background: rgba(var(--ink-rgb), .05); } .pip .nudge input { width: 100%; font-size: 11.5px; }
 
 /* ---- windows: settings, setup, history */
 input[type="range"] { accent-color: var(--w-ink); }

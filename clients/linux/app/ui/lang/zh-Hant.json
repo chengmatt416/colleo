@@ -1,13 +1,13 @@
 {
  "25 European languages, English included": "25 種歐洲語言，包含英文",
  "A shortcut needs Ctrl, Alt or Super and a key.": "快速鍵需要 Ctrl、Alt 或 Super，再加上一個按鍵。",
- "API key (in your keyring)": "API 金鑰（存在你的鑰匙圈）",
  "Accept": "接受",
  "All phones are disconnected and what they saw is deleted from the server.": "所有手機都會中斷連線，它們看過的內容也會從伺服器刪除。",
  "An API key, kept in your keyring, or a model running on this Mac": "存在鑰匙圈裡的 API 金鑰，或在這台 Mac 上執行的模型",
  "Another action uses these keys already.": "已經有其他動作使用這組按鍵。",
  "Answer Colleo…": "回答 Colleo…",
  "Answered": "已回答",
+ "API key (in your keyring)": "API 金鑰（存在你的鑰匙圈）",
  "Background works in one app. Open the app first, or pick it in Settings.": "背景模式只在一個 App 裡操作。請先打開那個 App，或在設定中選擇。",
  "Check for updates": "檢查更新",
  "Circled": "圈了起來",
@@ -85,5 +85,6 @@
  "What this computer allows. Each button opens the right place.": "這台電腦允許的項目。每個按鈕都會打開對應的位置。",
  "When Colleo asks you, and what this computer lets it do.": "Colleo 什麼時候會問你，以及這台電腦允許它做什麼。",
  "When only a paid key is left": "只剩付費金鑰時",
- "Your team starts with Colleo. Connect first.": "你的團隊會和 Colleo 一起啟動，請先連線。"
+ "Your team starts with Colleo. Connect first.": "你的團隊會和 Colleo 一起啟動，請先連線。",
+ "Your turn": "換你了"
 }

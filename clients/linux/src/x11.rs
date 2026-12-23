@@ -36,6 +36,7 @@ use crate::keysyms;
 use crate::monitor;
 use crate::pixels::{self, Canvas, PixelFormat};
 use crate::proc::ProcProbe;
+use crate::secure::{self, Mask};
 use crate::target::Candidate;
 use crate::windows::{self, Owned, PaintTracker, X11Window};
 
@@ -140,6 +141,14 @@ impl X11 {
             viewable: attrs.map_state == MapState::VIEWABLE,
             hidden,
         })
+    }
+
+    /// The process of the window in front.
+    pub fn front(&self) -> Option<u32> {
+        let id = *self.prop32(self.root, self.atoms.active, AtomEnum::WINDOW, 1).first()?;
+        self.prop32(id, self.atoms.wm_pid, AtomEnum::CARDINAL, 1)
+            .first()
+            .copied()
     }
 
     /// The visible windows of `pid`, each without the shadow its app draws around it.
@@ -385,6 +394,9 @@ pub struct X11Capture {
     /// Which redirected frames hold only their app's own pixels.
     paint: RefCell<PaintTracker>,
     private_ok: bool,
+    /// Finds the password fields to black out; None: only in tests of the picture itself.
+    pub mask: Option<Mask>,
+    covered: Vec<[f64; 4]>,
 }
 
 impl X11Capture {
@@ -412,6 +424,8 @@ impl X11Capture {
             redirected: RefCell::new(HashMap::new()),
             paint: RefCell::new(PaintTracker::default()),
             private_ok,
+            mask: None,
+            covered: Vec::new(),
         })
     }
 
@@ -661,6 +675,21 @@ impl X11Capture {
     }
 }
 
+impl X11Capture {
+    /// Black over the password fields of the app the frame shows.
+    fn cover(&mut self, canvas: &mut Canvas, region: [f64; 4]) -> Result<(), String> {
+        self.covered.clear();
+        let (Some(mask), Some(pid)) = (&self.mask, self.target.map(|t| t.pid).or_else(|| self.x.front())) else {
+            return Ok(());
+        };
+        if pid == std::os::unix::process::parent_id() {
+            return Ok(()); // Colleo's own window, which is not in the frame
+        }
+        self.covered = secure::black_out(canvas, region, &mask.fields(pid)?.rects);
+        Ok(())
+    }
+}
+
 impl Drop for X11Capture {
     fn drop(&mut self) {
         for (w, damage) in self.redirected.borrow_mut().drain() {
@@ -694,6 +723,10 @@ impl Capture for X11Capture {
         self.x.monitors().get(display.checked_sub(1)? as usize).copied()
     }
 
+    fn covered(&self) -> Vec<[f64; 4]> {
+        self.covered.clone()
+    }
+
     fn windows(&self) -> Vec<WindowInfo> {
         let owned = self.owned();
         // A target window counts as on screen only once the app has drawn
@@ -707,7 +740,8 @@ impl Capture for X11Capture {
     }
 
     fn grab(&mut self, display: u32, plan: &CapturePlan) -> Result<Frame, String> {
-        let (canvas, owner) = self.grab_canvas(display, plan)?;
+        let (mut canvas, owner) = self.grab_canvas(display, plan)?;
+        self.cover(&mut canvas, plan.region)?;
         let canvas = canvas.fit_width(pixels::frame_width());
         Ok(Frame {
             jpeg: canvas.jpeg(pixels::JPEG_QUALITY)?,

@@ -9,7 +9,7 @@ use colleo_client_core::protocol::AxElement;
 use crate::atspi::{self, Listed, PRESS_ACTIONS, Placed, Source};
 
 /// The windows of a process as the display server places them.
-pub type Places = Box<dyn Fn(u32) -> Vec<Placed>>;
+pub type Places = Box<dyn Fn(u32) -> Vec<Placed> + Send>;
 
 pub struct AtspiAx<S: Source> {
     pub src: S,

@@ -62,7 +62,9 @@ fn is_dialog_name(role_name: &str) -> bool {
 
 /// AtspiStateType bits used here.
 pub mod state {
+    pub const ACTIVE: u32 = 1;
     pub const ENABLED: u32 = 8;
+    pub const FOCUSED: u32 = 12;
     pub const SENSITIVE: u32 = 24;
     pub const SHOWING: u32 = 25;
     pub const VISIBLE: u32 = 30;
@@ -179,6 +181,19 @@ pub trait Source {
     /// 0 0 for each), only where in their window.
     fn within_window_only(&mut self, _app: &ObjRef) -> bool {
         false
+    }
+    fn states(&mut self, obj: &ObjRef) -> Result<Vec<u32>, String> {
+        self.info(obj).map(|i| i.states)
+    }
+    fn is_password(&mut self, obj: &ObjRef) -> bool {
+        self.info(obj).is_ok_and(|i| i.secure())
+    }
+    /// The visible password fields under `obj`, found by the app itself; None: it cannot search.
+    fn passwords(&mut self, _obj: &ObjRef) -> Option<Vec<ObjRef>> {
+        None
+    }
+    fn screen_extents(&mut self, obj: &ObjRef) -> Option<[i32; 4]> {
+        self.info(obj).ok()?.extents
     }
     /// Component.GetExtents in window coordinates.
     fn window_extents(&mut self, _obj: &ObjRef) -> Option<[i32; 4]> {
@@ -559,6 +574,8 @@ pub mod tests {
         pub acted: Vec<(String, ObjRef)>,
         /// As GTK 4: 0 0 on the screen, the fixture's places within its window at 100 100.
         pub gtk4: bool,
+        /// Answers `passwords`.
+        pub searches: bool,
     }
 
     pub fn obj(bus: &str, path: &str) -> ObjRef {
@@ -732,6 +749,13 @@ pub mod tests {
     }
 
     impl Source for FakeBus {
+        fn passwords(&mut self, _obj: &ObjRef) -> Option<Vec<ObjRef>> {
+            self.searches.then(|| {
+                let secret = |(_, (i, ..)): &(&ObjRef, &(NodeInfo, Vec<ObjRef>, Option<String>))| i.secure();
+                self.nodes.iter().filter(secret).map(|(o, _)| o.clone()).collect()
+            })
+        }
+
         fn within_window_only(&mut self, _app: &ObjRef) -> bool {
             self.gtk4
         }

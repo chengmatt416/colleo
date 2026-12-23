@@ -48,6 +48,7 @@ import core  # noqa: E402
 import desktop  # noqa: E402
 import ink  # noqa: E402
 import models  # noqa: E402
+import preview  # noqa: E402
 import store  # noqa: E402
 import words  # noqa: E402
 
@@ -231,6 +232,10 @@ class Floating:
         self.place = (int(x), int(y))
         self.window.move(*self.place)
 
+    def resize(self, w, h):
+        self.window.set_size_request(w, h)
+        self.window.resize(w, h)
+
     def show(self, on=True):
         if on == self.shown:
             return
@@ -403,8 +408,12 @@ class Port(core.Port):
     def draw(self, e):
         self.ui.draw(e)
 
+    def bring_forward(self, pid):
+        self.ui.bring_forward(pid)
+
     def fly(self, x, y):
         k = self.ui.scale
+        self.ui.agent_cursor = [x, y]
         self.ui.companion.go(x / k, y / k, "")
 
     def notify(self, title, text):
@@ -462,6 +471,7 @@ class Ui(Gtk.Application):
         self.last_level = 0
         self.last_app = None  # the window the user was in last (X11)
         self.last_pid = 0  # and the program it belongs to
+        self.titles = {}  # pid -> the name its launcher shows
         self.sent = {}
         self.board = ink.Board()
         self.board_timer = None
@@ -520,7 +530,8 @@ class Ui(Gtk.Application):
         self.hud = Floating(self, "hud", "", BAR, focusable=True)
         self.talk = Floating(self, "dialogue", "", TALK, focusable=True)
         self.note = Floating(self, "draw", "note", (280, 480))
-        self.preview = Floating(self, "draw", "preview", (328, 300))
+        self.preview = Floating(self, "draw", "preview", [n + 2 * preview.EDGE for n in preview.SMALL], focusable=True)
+        self.pip = preview.Preview(self, self.preview)
         area = self.monitor()
         self.canvas = Floating(self, "draw", "draw", (area.width, area.height))
         self.companion = Companion(self)
@@ -557,7 +568,7 @@ class Ui(Gtk.Application):
         else:
             self.talk.move(a.x + a.width - TALK[0], a.y + 24)
         self.work = a
-        self.preview.move(a.x + a.width - 338, a.y + a.height - 312)
+        self.pip.place()
         self.canvas.move(self.monitor().x, self.monitor().y)
 
     def set_words(self):
@@ -655,6 +666,28 @@ class Ui(Gtk.Application):
         if view is self.talk:
             self.place_note()
         self.tell_windows()
+
+    def ui_preview_size(self, _view):
+        self.pip.toggle()
+        self.changed()
+
+    def ui_preview_take(self, _view):
+        if self.pip.expanded and not self.app.hands_on:
+            self.pip.toggle()
+        self.app.do({"a": "preview_take"})
+
+    def ui_preview_nudge(self, view, on):
+        """Its field needs the keyboard, and gives it back."""
+        if on:
+            view.take_keyboard()
+        elif view.window.get_accept_focus():
+            view.leave_keyboard()
+            self.focus_back()
+
+    def ui_drag(self, view):
+        if view is self.preview:
+            self.pip.start_drag()
+            GLib.timeout_add(16, self.pip.dragged)
 
     def ui_typing(self, _view):
         self.talk.take_keyboard()
@@ -806,6 +839,8 @@ class Ui(Gtk.Application):
         if not self.started:
             return False
         s, v = self.settings, self.app.view()
+        if v["bound"]:
+            v["bound"] = self.titles.get(self.app.bound_pid or (self.app.front or (0, 0))[1], v["bound"])
         self.give(self.hud, v)
         self.give(self.talk, v)
         self.focus(v)
@@ -816,10 +851,11 @@ class Ui(Gtk.Application):
         )
         self.note.show(note)
         self.place_note()
-        self.preview.show(bool(s["showPreview"] and self.app.current and self.preview_seen))
-        for floating in (self.note, self.preview):
-            if floating.shown:
-                self.give(floating, {k: v[k] for k in ("plan", "run", "doing", "bound")})
+        if self.note.shown:
+            self.give(self.note, {k: v[k] for k in ("plan", "run", "doing", "bound")})
+        self.pip.update()
+        if self.preview.shown:
+            self.give(self.preview, self.pip.state(v))
         self.companion.update(
             bool(s["showCompanion"] and (v["orb"] not in ("idle", "connecting", "error") or self.companion.flight))
         )
@@ -852,7 +888,7 @@ class Ui(Gtk.Application):
         if (x, y) != self.note.place:
             self.note.move(x, y)
 
-    preview_seen = False
+    agent_cursor = None  # where Colleo acted last, on the screen
 
     def focus(self, v):
         """The bar has the keyboard while it is open or asks something; otherwise it never takes it."""
@@ -1094,13 +1130,8 @@ class Ui(Gtk.Application):
         if client is not self.client:
             return
         kind = e.get("event")
-        if kind == "frame":
-            if self.settings["showPreview"]:
-                first, self.preview_seen = not self.preview_seen, True
-                self.preview.page.call("picture", e["jpeg"])
-                if first:
-                    self.changed()
-            return
+        if kind == "peek":
+            return self.pip.picture(e)
         if kind == "ready":
             self.told = None  # a new session knows nothing about our windows
             self.tell_windows()
@@ -1211,6 +1242,7 @@ class Ui(Gtk.Application):
             goal = self.board.line(e, screen, now)
             if goal:
                 self.companion.go(goal[0] / k, goal[1] / k, goal[2])
+                self.agent_cursor = list(goal[:2])
                 self.changed()
         else:
             return
@@ -1246,6 +1278,18 @@ class Ui(Gtk.Application):
 
     # ---- the app the user is in
 
+    def button_down(self):
+        seat = Gdk.Display.get_default().get_default_seat()
+        _, _, _, mask = self.screen.get_root_window().get_device_position(seat.get_pointer())
+        return bool(mask & Gdk.ModifierType.BUTTON1_MASK)
+
+    def bring_forward(self, pid):
+        """The window of that program, in front of the others and with the keyboard."""
+        for w in reversed(self.screen.get_window_stack() or []):
+            if w.get_xid() not in self.ours() and window_facts(w)[0] == pid:
+                w.show()
+                return w.focus(GdkX11.x11_get_server_time(self.hud.window.get_window()))
+
     def ours(self):
         all_ = [self.hud, self.talk, self.note, self.preview, self.canvas, self.companion.view, *self.windows.values()]
         return {v.window.get_window().get_xid(): v for v in all_ if v.window.get_window()}
@@ -1256,7 +1300,10 @@ class Ui(Gtk.Application):
             changed = not self.last_app or w.get_xid() != self.last_app.get_xid()
             self.last_app = w
             if changed:
-                self.last_pid = window_pid(w)
+                self.last_pid, title = window_facts(w)
+                if title:
+                    self.titles[self.last_pid] = title
+                self.changed()
                 self.name_apps()
         self.tell_windows()
         return self.started
@@ -1311,7 +1358,7 @@ class Ui(Gtk.Application):
         if (
             w
             and active
-            and active.get_xid() in (self.hud.window.get_window().get_xid(), self.talk.window.get_window().get_xid())
+            and active.get_xid() in [v.window.get_window().get_xid() for v in (self.hud, self.talk, self.preview)]
         ):
             w.focus(GdkX11.x11_get_server_time(self.hud.window.get_window()))
 
@@ -1428,13 +1475,20 @@ class Ui(Gtk.Application):
         self.quit()
 
 
-def window_pid(gdk_window):
-    """_NET_WM_PID of someone else's window."""
+def window_facts(gdk_window):
+    """Whose window someone else's is: the process, and the name its launcher shows (or None)."""
     out = subprocess.run(
-        ["xprop", "-id", str(gdk_window.get_xid()), "_NET_WM_PID"], capture_output=True, text=True, timeout=2
-    ).stdout
-    m = re.search(r"= (\d+)", out)
-    return int(m[1]) if m else 0
+        ["xprop", "-id", str(gdk_window.get_xid()), "_NET_WM_PID", "_GTK_APPLICATION_ID", "WM_CLASS"],
+        capture_output=True, text=True, timeout=2,
+    ).stdout  # fmt: skip
+    pid = re.search(r"_NET_WM_PID.*= (\d+)", out)
+    for name in re.findall(r'"([^"/]+)"', out):
+        for entry in (name, name.lower()):
+            try:
+                return int(pid[1]) if pid else 0, Gio.DesktopAppInfo.new(entry + ".desktop").get_display_name()
+            except TypeError:  # there is no such launcher
+                continue
+    return int(pid[1]) if pid else 0, None
 
 
 def read_version():

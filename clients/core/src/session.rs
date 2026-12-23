@@ -167,6 +167,17 @@ fn refusal_hint(events: &[plan::PlannedEvent]) -> Option<&'static str> {
     }
 }
 
+/// See [`Client::peek`].
+pub struct Peek {
+    pub jpeg: Vec<u8>,
+    /// What the picture shows, on the screen.
+    pub region: [f64; 4],
+    /// The app's window in front.
+    pub window: [f64; 4],
+    /// Password fields blacked out of it, as parts of the picture.
+    pub covered: Vec<[f64; 4]>,
+}
+
 pub struct Client<T: Transport> {
     pub cfg: ClientConfig,
     t: T,
@@ -215,8 +226,6 @@ pub struct Client<T: Transport> {
     /// One of Colleo's own windows has the keyboard.
     own_focus: bool,
     audio_seq: u32,
-    /// The newest frame sent, for the app's live preview.
-    last_frame: Option<Vec<u8>>,
 }
 
 impl<T: Transport> Client<T> {
@@ -256,7 +265,6 @@ impl<T: Transport> Client<T> {
             own_windows: Vec::new(),
             own_focus: false,
             audio_seq: 0,
-            last_frame: None,
         }
     }
 
@@ -375,8 +383,34 @@ impl<T: Transport> Client<T> {
         self.send(ev::CLIENT_STATE, &state)
     }
 
-    pub fn last_frame(&self) -> Option<&[u8]> {
-        self.last_frame.as_deref()
+    /// A picture of the shared app for the live preview: shown on this computer
+    /// only, never sent. None while there is nothing to show.
+    pub fn peek(&mut self) -> Result<Option<Peek>, String> {
+        if self.stopped || self.guard.tripped().is_some() || self.binding().is_none() {
+            return Ok(None);
+        }
+        self.b.capture.refresh();
+        let display = self.cfg.scope.display();
+        let bounds = self.b.capture.display_bounds(display).ok_or("unknown display")?;
+        let windows = self.b.capture.windows();
+        let Ok(plan) = privacy::plan_capture(&self.cfg.scope, bounds, &windows) else {
+            return Ok(None);
+        };
+        let keep = plan.keep.as_deref().unwrap_or_default();
+        // The one in front that is a window and not a menu.
+        let Some(at) = keep.iter().rev().find(|w| w[2] >= 120.0 && w[3] >= 90.0) else {
+            return Ok(None);
+        };
+        let frame = self.b.capture.grab(display, &plan)?;
+        if !self.guard.allow(frame.owner, self.b.probe.as_ref()) {
+            return Ok(None);
+        }
+        Ok(Some(Peek {
+            jpeg: frame.jpeg,
+            region: plan.region,
+            window: *at,
+            covered: self.b.capture.covered(),
+        }))
     }
 
     /// Whether commands wait or run now.
@@ -398,7 +432,7 @@ impl<T: Transport> Client<T> {
         self.t.send_text(text)
     }
 
-    fn binding(&self) -> Option<TargetBinding> {
+    pub fn binding(&self) -> Option<TargetBinding> {
         self.cfg.scope.binding()
     }
 
@@ -532,9 +566,6 @@ impl<T: Transport> Client<T> {
         let size = [frame.width, frame.height];
         self.t
             .send_binary(media::encode(MediaKind::ScreenFrame, self.now(), seq, &frame.jpeg))?;
-        if self.cfg.ui.is_some() {
-            self.last_frame = Some(frame.jpeg.clone()); // the live preview shows what was sent
-        }
         let private = plan.keep.is_some();
         let meta = FrameMeta {
             seq,

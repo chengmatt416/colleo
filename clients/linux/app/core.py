@@ -47,6 +47,7 @@ class Port:
     def stop_brain(self): ...
     def later(self, seconds, fn): ...  # -> something with cancel()
     def changed(self): ...
+    def bring_forward(self, pid): ...  # the window of that program
     def front_app(self): ...  # -> the app the user is in, as (name, pid), or None
     def draw(self, event): ...  # a line, its end, or {"clear": True}
     def fly(self, x, y): ...
@@ -106,6 +107,8 @@ class App:
         self.highlight = None
         self.run_state = {"paused": False, "takeover": False, "reason": None}
         self.takeover_wanted = False
+        self.hands_on = False  # the user has the agent's window; it waits for Hand back
+        self.preview_dismissed = False
         self.plan = None
         self.plan_open = False
         self.plan_next = False
@@ -159,6 +162,11 @@ class App:
         """The same for the client: by process, as two copies of an app share a name."""
         chosen = self.settings["captureMode"] == "app"
         return self.bound if chosen or not self.bound else f"pid:{self.front[1]}"
+
+    @property
+    def bound_pid(self):
+        """The process the session is bound to."""
+        return self.ready.get("target_pid") if self.status == "connected" else None
 
     def greeting(self):
         s = self.settings
@@ -287,7 +295,6 @@ class App:
         if self.plan_next:
             self.send("plan.set", on=True)
         self.team_command("memory", ok=self.settings["memory"])
-        self.port.send({"op": "preview", "on": self.settings["showPreview"]})
         if self.attempt:
             self.attempt = 0
             self.set_state("done", "Connected again")
@@ -385,6 +392,8 @@ class App:
         self.run_state = {"reason": None, **d}
         if not d["takeover"]:
             self.takeover_wanted = False
+        if not d["paused"]:
+            self.hands_on = False
 
     def brain_task_updated(self, d):
         run = f"{self.ready.get('session')}#{d['task_id']}"
@@ -401,6 +410,7 @@ class App:
             task["ended"] = task["ended"] or time.time()
         if d["state"] == "active" and before != "active":
             self.plan_next = False  # the switch covers one request
+            self.hands_on = self.preview_dismissed = False
             self.answer, self.problem = "", False
         mine = d.get("origin", "user") == "user" and d["state"] == "active"
         if self.settings["memory"] and mine and run not in self.remembered:
@@ -731,6 +741,16 @@ class App:
     def act_resume(self):
         self.send("task.resume")
 
+    def act_preview_take(self):
+        """The preview's Take over: the agent waits, its window comes forward. Again: Hand back."""
+        self.hands_on = not self.hands_on
+        self.send("task.pause" if self.hands_on else "task.resume")
+        if self.hands_on and self.bound_pid:
+            self.port.bring_forward(self.bound_pid)
+
+    def act_preview_hide(self):
+        self.preview_dismissed = True
+
     def act_takeover(self):
         """Colleo works with the real mouse and keyboard, where the user can watch."""
         on = not (self.run_state["takeover"] or self.takeover_wanted)
@@ -930,8 +950,6 @@ class App:
         if key == "memory":
             self.send("memory.set", text=self.memory.context() if value else "")
             self.team_command("memory", ok=value)
-        if key == "showPreview":
-            self.port.send({"op": "preview", "on": value})
         if key == "planAutoAccept" and not value:
             self.hold_plan()
         if key in self.BRAIN:

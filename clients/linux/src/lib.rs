@@ -39,6 +39,7 @@ pub mod monitor;
 pub mod pixels;
 pub mod portal;
 pub mod proc;
+pub mod secure;
 pub mod target;
 pub mod windows;
 
@@ -336,14 +337,19 @@ mod linux {
         let server = display::detect(&|k| std::env::var(k).ok());
         let probe = ProcProbe;
         let (monitor, tx) = ChannelMonitor::new();
-        // AT-SPI only in Private mode: full screen reads no app's tree, so it
-        // neither connects to the accessibility bus nor turns it on.
+        // The elements of an app are read in Private mode only. Full screen asks
+        // the app in front for the places of its password fields, nothing else.
         let mut atspi = match private {
             Some(_) => Some(
                 atspi_dbus::DbusSource::connect()
                     .map_err(|err| format!("Private mode needs the AT-SPI bus (at-spi2-core): {err}"))?,
             ),
             None => None,
+        };
+        // Every frame is checked for password fields, so without the bus there is none to send.
+        let watched = |places| match atspi_dbus::DbusSource::connect() {
+            Ok(src) => crate::secure::over(src, places),
+            Err(_) => crate::secure::Mask::new(|_, _| Err(crate::secure::NO_BUS.into())),
         };
         match server {
             DisplayServer::None => Err("no graphical session (DISPLAY or WAYLAND_DISPLAY is not set)".into()),
@@ -357,7 +363,9 @@ mod linux {
                     })?),
                     _ => None,
                 };
-                let capture = x11::X11Capture::new(x, target)?;
+                let mut capture = x11::X11Capture::new(x, target)?;
+                let seen = x11::X11::connect()?;
+                capture.mask = Some(watched(Some(Box::new(move |pid| seen.placed(pid)))));
                 // XTest refuses anything but Drive itself, so a Background
                 // session that may be lent the pointer still acts on elements.
                 let input: Box<dyn Input> = if mode == Mode::Drive || (lend_pointer && mode == Mode::Background) {
@@ -392,7 +400,7 @@ mod linux {
                 let mut session = portal_dbus::Portal::connect()?.start(target.is_some(), mode == Mode::Drive)?;
                 let frames = frame_source(session.fd.take().ok_or("no PipeWire remote")?, &session.stream)?;
                 let session = std::rc::Rc::new(session);
-                let capture = portal_dbus::PortalCapture::new(session.clone(), frames, target);
+                let capture = portal_dbus::PortalCapture::new(session.clone(), frames, target, Some(watched(None)));
                 let input: Box<dyn Input> = if mode == Mode::Drive {
                     Box::new(portal_dbus::RemoteInput::new(session))
                 } else {

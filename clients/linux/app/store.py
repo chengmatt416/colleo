@@ -36,6 +36,7 @@ DEFAULTS = {
     "microphone": "",
     "liveProvider": "",
     "showPreview": True,
+    "pipOrigin": None,
     "planAutoAccept": False,
     "planAutoSeconds": 10,
     "showPlanNote": True,

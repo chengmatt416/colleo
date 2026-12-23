@@ -245,12 +245,61 @@ const PAGES = {
   },
 
   preview(s) {
-    const img = root.querySelector("img") || h("img", { alt: "" });
-    root.replaceChildren(h("div.preview", { "data-hit": true }, img, h("footer", h("span", s.run.paused ? T("Paused") : s.bound ? `${s.bound} · ${s.doing}` : s.doing),
-      h("button.mini", { onclick: () => post(s.run.paused ? "resume" : "pause") }, T(s.run.paused ? "Resume" : "Pause")), h("button.mini", { onclick: () => post("set", { key: "showPreview", value: false }) }, "✕"))));
+    const card = root.querySelector(".pip") || root.appendChild(h("div.glass.pip", { "data-hit": true, onmousedown: (e) => { if (e.button === 0 && !e.target.closest("button, input, .shot")) post("drag"); } },
+      h("header"), h("div.area", { onclick: () => post("preview_size") }, h("div.shot", h("div.clip", h("img", { alt: "" })), h("div.marks"), svg("21 17.9 19.2 21", 16, 18, "M24.5 19L24.5 35.5L28.6 31.8L31.4 37.8L34 36.6L31.3 30.7L36.7 30.3Z", 1.8, "ghost"), h("small.intent")), h("div.wait")), h("form.nudge", { hidden: true, onsubmit: nudge }, h("input", { placeholder: T("Nudge this surface…"), onkeydown: (e) => { if (e.key === "Escape") steer(false); } }))));
+    const button = (icon, label, say, fn) => h("button.pick", { title: T(label), "aria-label": T(say), onclick: fn }, icon);
+    card.querySelector("header").replaceChildren(...h("div", h("i." + { Working: "ink", Paused: "hold", "Your turn": "hold" }[s.state]), h("b", s.app), h("small", T(s.state).toLowerCase()), h("span.gap"),
+      button(svg("0 0 24 24", 13, 13, "M21 12a8 8 0 0 1-8 8H4l2-3.3A8 8 0 1 1 21 12Z", 1.9), "Nudge / Steer", "Nudge surface", () => steer(card.querySelector("form").hidden)),
+      s.handsOn ? null : button(s.paused ? svg("0 0 24 24", 13, 13, "M7 4.5v15l12-7.5Z", 1, "fill") : svg("0 0 24 24", 13, 13, "M6.5 4.5h3.6v15H6.5ZM13.9 4.5h3.6v15h-3.6Z", 1, "fill"), s.paused ? "Resume" : "Pause", s.paused ? "Resume surface" : "Pause surface", () => post(s.paused ? "resume" : "pause")),
+      h("button.hand" + (s.handsOn ? ".on" : ""), { title: T(s.handsOn ? "Colleo goes on from here" : "Pause Colleo and use this window yourself"), "aria-label": T(s.handsOn ? "Hand back to Colleo" : "Take over window"), onclick: () => post("preview_take") }, T(s.handsOn ? "Hand back" : "Take over")),
+      button(svg("0 0 20 20", 10, 10, "M2 2L18 18M18 2L2 18", 2.6), "Hide for this task", "Hide preview for this task", () => post("preview_hide"))).childNodes);
+    card.setAttribute("aria-label", T("Colleo live preview"));
+    card.querySelector(".area").title = T(s.expanded ? "Click to shrink" : "Click to enlarge");
+    card.querySelector(".intent").textContent = s.intent;
+    card.querySelector(".intent").hidden = !s.intent;
+    settle();
     rects();
   },
 };
-window.picture = (jpeg) => { const img = root.querySelector("img"); if (img) img.src = "data:image/jpeg;base64," + jpeg; };
+let shot = null; // the last picture and where it is from
+function steer(on) {
+  const form = root.querySelector("form.nudge");
+  form.hidden = !on;
+  post("preview_nudge", { on });
+  if (on) form.firstChild.focus();
+  settle();
+}
+function nudge(e) {
+  e.preventDefault();
+  const field = e.target.firstChild, text = field.value.trim();
+  if (!text) return;
+  post("ask", { text });
+  field.value = "";
+  steer(false);
+}
+// The picture keeps the window's shape, so marks land on it.
+function settle() {
+  const box = root.querySelector(".shot"), area = root.querySelector(".area");
+  if (!box) return;
+  root.querySelector(".wait").hidden = !!shot;
+  box.hidden = !shot;
+  if (!shot) return;
+  const [x, y, w, k] = shot.window, [rx, ry, rw, rk] = shot.region;
+  const f = Math.min(area.clientWidth / w, area.clientHeight / k), [bw, bh] = [w * f, k * f];
+  box.style.width = `${bw}px`;
+  box.style.height = `${bh}px`;
+  const img = box.querySelector("img");
+  Object.assign(img.style, { width: `${rw * f}px`, height: `${rk * f}px`, left: `${(rx - x) * f}px`, top: `${(ry - y) * f}px` });
+  box.querySelector(".marks").replaceChildren(...shot.covered.map(([cx, cy, cw, ch]) => {
+    const mark = h("div.locked", svg("0 0 24 24", 11, 11, "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13Z", 2.2));
+    Object.assign(mark.style, { left: `${(rx - x + cx * rw) * f}px`, top: `${(ry - y + cy * rk) * f}px`, width: `${Math.max(20, cw * rw * f)}px`, height: `${Math.max(14, ch * rk * f)}px` });
+    return mark;
+  }));
+  const c = S && S.cursor, ghost = box.querySelector(".ghost"), inside = c && c[0] >= x && c[1] >= y && c[0] <= x + w && c[1] <= y + k;
+  ghost.style.display = inside ? "" : "none";
+  if (inside) Object.assign(ghost.style, { left: `${(c[0] - x) * f}px`, top: `${(c[1] - y) * f}px` });
+}
+window.picture = (e) => { shot = e; const img = root.querySelector(".pip img"); if (img) { img.src = "data:image/jpeg;base64," + e.jpeg; settle(); } };
+if (PAGE === "preview") window.addEventListener("resize", settle);
 if (PAGE === "note" || PAGE === "preview") watchRects(root);
 render = (s) => PAGES[PAGE](s);

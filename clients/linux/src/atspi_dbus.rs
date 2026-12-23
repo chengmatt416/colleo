@@ -17,6 +17,7 @@ use crate::atspi::{NodeInfo, ObjRef, Source, press_action_index};
 const REGISTRY: &str = "org.a11y.atspi.Registry";
 const ROOT: &str = "/org/a11y/atspi/accessible/root";
 const ACCESSIBLE: &str = "org.a11y.atspi.Accessible";
+const COLLECTION: &str = "org.a11y.atspi.Collection";
 const COMPONENT: &str = "org.a11y.atspi.Component";
 const TEXT: &str = "org.a11y.atspi.Text";
 const EDITABLE: &str = "org.a11y.atspi.EditableText";
@@ -163,6 +164,46 @@ impl Source for DbusSource {
                 .unwrap_or_default()
         };
         of("ToolkitName").eq_ignore_ascii_case("gtk") && of("Version").starts_with("4.")
+    }
+
+    fn states(&mut self, o: &ObjRef) -> Result<Vec<u32>, String> {
+        self.call(&o.bus, &o.path, ACCESSIBLE, "GetState", &())
+    }
+
+    fn is_password(&mut self, o: &ObjRef) -> bool {
+        self.call::<_, u32>(&o.bus, &o.path, ACCESSIBLE, "GetRole", &()) == Ok(crate::atspi::ROLE_PASSWORD_TEXT)
+    }
+
+    fn passwords(&mut self, o: &ObjRef) -> Option<Vec<ObjRef>> {
+        const ALL: i32 = 1;
+        const CANONICAL: u32 = 1;
+        let mut roles = [0i32; 4];
+        roles[crate::atspi::ROLE_PASSWORD_TEXT as usize / 32] = 1 << (crate::atspi::ROLE_PASSWORD_TEXT % 32);
+        let states = [1i32 << crate::atspi::state::SHOWING, 0];
+        let attributes: std::collections::HashMap<&str, &str> = Default::default();
+        let any: [&str; 0] = [];
+        const ANY: i32 = 2;
+        let rule = (&states[..], ALL, attributes, ALL, &roles[..], ANY, &any[..], ALL, false);
+        let found: Result<Vec<(String, OwnedObjectPath)>, _> = self.call(
+            &o.bus,
+            &o.path,
+            COLLECTION,
+            "GetMatches",
+            &(rule, CANONICAL, 0i32, true),
+        );
+        let as_ref = |(bus, path): (String, OwnedObjectPath)| ObjRef {
+            bus,
+            path: path.as_str().to_string(),
+        };
+        Some(found.ok()?.into_iter().map(as_ref).collect())
+    }
+
+    fn app_name(&mut self, o: &ObjRef) -> Option<String> {
+        self.prop(&o.bus, &o.path, ACCESSIBLE, "Name").ok()
+    }
+
+    fn screen_extents(&mut self, o: &ObjRef) -> Option<[i32; 4]> {
+        self.extents(o, COORD_SCREEN)
     }
 
     fn window_extents(&mut self, o: &ObjRef) -> Option<[i32; 4]> {

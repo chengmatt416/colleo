@@ -25,6 +25,7 @@ use crate::keysyms;
 use crate::monitor;
 use crate::pixels::{self, Canvas, PixelFormat};
 use crate::portal::{self, DESTINATION, OBJECT, Stream};
+use crate::secure::{self, Mask};
 
 fn e<E: std::fmt::Display>(err: E) -> String {
     format!("portal: {err}")
@@ -317,14 +318,23 @@ pub struct PortalCapture {
     frames: Box<dyn FrameSource>,
     /// Private mode: the app instance the user picked the window for.
     target: Option<TargetBinding>,
+    mask: Option<Mask>,
+    covered: Vec<[f64; 4]>,
 }
 
 impl PortalCapture {
-    pub fn new(session: Rc<PortalSession>, frames: Box<dyn FrameSource>, target: Option<TargetBinding>) -> Self {
+    pub fn new(
+        session: Rc<PortalSession>,
+        frames: Box<dyn FrameSource>,
+        target: Option<TargetBinding>,
+        mask: Option<Mask>,
+    ) -> Self {
         PortalCapture {
             session,
             frames,
             target,
+            mask,
+            covered: Vec::new(),
         }
     }
 
@@ -367,6 +377,10 @@ impl Capture for PortalCapture {
         }
     }
 
+    fn covered(&self) -> Vec<[f64; 4]> {
+        self.covered.clone()
+    }
+
     fn grab(&mut self, _display: u32, plan: &CapturePlan) -> Result<Frame, String> {
         let f = self.frames.latest().ok_or("no frame from the compositor yet")?;
         let bounds = self.bounds().ok_or("unknown stream size")?;
@@ -392,6 +406,20 @@ impl Capture for PortalCapture {
             (true, Some(t)) if self.session.stream.source_type == Some(portal::SOURCE_WINDOW) => Some(t),
             (true, _) => return Err("Private mode without a window stream".into()),
         };
+        if let Some(mask) = &self.mask {
+            let fields = mask.fields(self.target.map_or(secure::ACTIVE, |t| t.pid))?;
+            // A window stream shows its window from the corner; on a whole
+            // screen nobody says where a window is, so the frame is held.
+            if self.target.is_none() && fields.focused {
+                return Err(secure::FOCUSED.into());
+            }
+            let rects = if self.target.is_some() {
+                fields.rects
+            } else {
+                Vec::new()
+            };
+            self.covered = secure::black_out(&mut canvas, plan.region, &rects);
+        }
         let canvas = canvas.fit_width(pixels::frame_width());
         Ok(Frame {
             jpeg: canvas.jpeg(pixels::JPEG_QUALITY)?,
