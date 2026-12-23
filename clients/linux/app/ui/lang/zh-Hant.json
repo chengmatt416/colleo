@@ -1,5 +1,6 @@
 {
  "25 European languages, English included": "25 種歐洲語言，包含英文",
+ "5-hour window": "5 小時額度",
  "A shortcut needs Ctrl, Alt or Super and a key.": "快速鍵需要 Ctrl、Alt 或 Super，再加上一個按鍵。",
  "Accept": "接受",
  "All phones are disconnected and what they saw is deleted from the server.": "所有手機都會中斷連線，它們看過的內容也會從伺服器刪除。",
@@ -9,10 +10,12 @@
  "Answered": "已回答",
  "API key (in your keyring)": "API 金鑰（存在你的鑰匙圈）",
  "Background works in one app. Open the app first, or pick it in Settings.": "背景模式只在一個 App 裡操作。請先打開那個 App，或在設定中選擇。",
+ "Carbon Low for quick steps and Carbon High / Neon High for complex reasoning and Guide mode; steps down only when quota falls below 12%.": "快速步驟用 Carbon Low，複雜推理和引導模式用 Carbon High／Neon High；額度低於 12% 才會降級。",
  "Check for updates": "檢查更新",
  "Circled": "圈了起來",
  "Clear history": "清除紀錄",
  "Colleagues need a newer Linux kernel.": "同事功能需要較新的 Linux 核心。",
+ "Colleo and OpenRouter": "Colleo 和 OpenRouter",
  "Colleo cannot use your mouse here. It needs Background mode and an Ubuntu on Xorg session.": "Colleo 在這裡不能使用你的滑鼠。需要背景模式，並以「Ubuntu on Xorg」登入。",
  "Colleo is starting. Try again in a moment.": "Colleo 正在啟動，請稍後再試。",
  "Colleo is up to date": "Colleo 已是最新版本",
@@ -36,6 +39,7 @@
  "Install Codex": "安裝 Codex",
  "Its log is in {0}": "紀錄檔在 {0}",
  "Kept as {0} in your login keyring.": "以 {0} 存在你的登入鑰匙圈。",
+ "Key checked and saved in your keyring.": "金鑰檢查過了，已存進你的鑰匙圈。",
  "Labelled": "加上標籤",
  "Language you speak": "你說的語言",
  "Let Colleo use your mouse and keyboard?": "要讓 Colleo 使用你的滑鼠和鍵盤嗎？",
@@ -57,6 +61,7 @@
  "Press it to stop everything, any time.": "隨時按下就能停止一切。",
  "Press the keys…": "請按下按鍵…",
  "Restore Ctrl + Space": "還原成 Ctrl + Space",
+ "Saved in your keyring, not verified: your custom base URL could not confirm the key.": "已存進你的鑰匙圈，但未確認：你自訂的網址無法驗證這把金鑰。",
  "Show the companion": "顯示小夥伴",
  "Show your team on another screen": "在另一個螢幕顯示你的團隊",
  "Showed a note": "顯示了便條",
@@ -86,5 +91,6 @@
  "When Colleo asks you, and what this computer lets it do.": "Colleo 什麼時候會問你，以及這台電腦允許它做什麼。",
  "When only a paid key is left": "只剩付費金鑰時",
  "Your team starts with Colleo. Connect first.": "你的團隊會和 Colleo 一起啟動，請先連線。",
- "Your turn": "換你了"
+ "Your turn": "換你了",
+ "{0}: {1} measured in the planner benchmark through another provider ({2}).": "{0}：{1} 是透過另一家服務在規劃基準測試中測得的（{2}）。"
 }

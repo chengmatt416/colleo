@@ -106,6 +106,10 @@ pub struct Hello {
     /// that offer no other way (GNOME on Wayland before 48).
     #[serde(default)]
     pub stop_key: bool,
+    /// Specs the interface's settings bring in besides what the brain reports:
+    /// who takes over a chore, a live voice model. Named before the first frame.
+    #[serde(default)]
+    pub also: Vec<String>,
     /// Capabilities the interface has a screen for.
     #[serde(default)]
     pub capabilities: Vec<String>,
@@ -336,6 +340,7 @@ fn session<T: Transport>(
     let created = c.start(CONNECT_WAIT)?;
     // Before the first frame, the user accepts who receives it.
     let mut recipients = disclosure::recipients(&created, &disclosure::env_base_url);
+    disclosure::also(&mut recipients, &hello.also, &disclosure::env_base_url);
     recipients.extend(disclosure::brain_recipient(&hello.brain));
     let again = Rc::new(std::cell::RefCell::new(None));
     let ask = {

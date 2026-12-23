@@ -48,6 +48,7 @@ import core  # noqa: E402
 import desktop  # noqa: E402
 import ink  # noqa: E402
 import models  # noqa: E402
+import plans  # noqa: E402
 import preview  # noqa: E402
 import store  # noqa: E402
 import words  # noqa: E402
@@ -63,11 +64,6 @@ PAGES = {
     "hud": ("base.js", "hud.js"), "dialogue": ("base.js", "dialogue.js"),
     "draw": ("base.js", "draw.js"), "windows": ("base.js", "windows.js"),
 }  # fmt: skip
-TOOLS = [
-    ("claude", "Claude Code", "https://code.claude.com/docs/en/setup"),
-    ("codex", "Codex", "https://developers.openai.com/codex/cli"),
-    ("agy", "AGY", "https://antigravity.google/download"),
-]
 BAR = (728, 28 + 57 + 4 * 67 + 48)
 TALK = (584, 760)
 
@@ -449,6 +445,31 @@ class Port(core.Port):
     def keys(self):
         return tuple(self.ui.keyring.keys)
 
+    def key(self, name):
+        return self.ui.keyring.keys.get(name, "")
+
+    def work(self, fn, done):
+        def run():
+            try:
+                said = fn()
+            except Exception as e:  # noqa: BLE001 - the page must not wait for ever
+                print(f"colleo: {type(e).__name__}: {e}", file=sys.stderr)
+                said = None
+            idle(done, said)
+
+        threading.Thread(target=run, daemon=True).start()
+
+    def sign_in(self, cli, started, page, done):
+        self.work(lambda: plans.sign_in(cli, lambda url: idle(page, url), lambda *how: idle(done, *how)), started)
+
+    def folder(self):
+        return store.data_dir()
+
+    def come_forward(self):
+        for name in ("setup", "settings"):
+            if name in self.ui.windows:
+                return self.ui.windows[name].present()
+
     def copy(self, text):
         board = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
         board.set_text(text, -1)
@@ -545,7 +566,7 @@ class Ui(Gtk.Application):
         self.start_client()
         if self.settings["onboarded"]:
             # What the user agreed to before is asked again only when it changed.
-            self.name_apps(lambda: self.app.do({"a": "connect", "quiet": True}))
+            self.name_apps(lambda: self.app.do({"a": "begin"}))
 
     @property
     def scale(self):
@@ -737,7 +758,7 @@ class Ui(Gtk.Application):
             why = self.keyring.save(name, value.strip())
             if why:
                 self.app.show_problem(f"The key is kept only until Colleo ends: {why}")
-            self.app.key_changed()
+            self.app.key_changed(name, bool(value.strip()))
             self.changed()
 
     def ui_login(self, _view, on):
@@ -764,16 +785,6 @@ class Ui(Gtk.Application):
             if self.settings["speechModel"] == id:
                 self.app.change("speechModel", "")
         self.speech_changed(None)
-
-    def ui_codex(self, _view):
-        if models.codex() == "missing":
-            return open_link(TOOLS[1][2])
-        subprocess.Popen(["codex", "login"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # opens the browser
-        for wait in (5, 15, 30, 60, 120):
-            Timer(wait, self.changed)
-
-    def ui_tool(self, _view, id):  # noqa: A002
-        open_link(next((link for t, _, link in TOOLS if t == id), None))
 
     def ui_team_window(self, _view, screen=False):
         self.open_team(screen)
@@ -913,7 +924,6 @@ class Ui(Gtk.Application):
             self.qr = desktop.qr(f"{phone['url']}/app#code={code}" if phone.get("hosted") else phone.get("url") or "")
         display = Gdk.Display.get_default()
         monitors = [display.get_monitor(i) for i in range(display.get_n_monitors())]
-        engines = (self.app.team or {}).get("engines") or []
         team = self.app.team
         if self.app.status == "connected" and team is None and self.app.ready.get("team") is False:
             team = {"unavailable": w("Colleagues need a newer Linux kernel.")}
@@ -923,9 +933,6 @@ class Ui(Gtk.Application):
             "permissions": self.here.permissions(self.mics, w), "stopKey": "Ctrl + Alt + Esc" if self.here.needs_stop_key else None,
             "update": self.update_note, "reported": self.reported, "pane": "general", "disclosure": self.disclosure(),
             "qr": self.qr if code else None,
-            "tools": [
-                {"id": t, "name": n, "ready": t in engines or bool(computer.shutil.which(t)), "note": None} for t, n, _ in TOOLS
-            ],
             "screens": [
                 {"name": m.get_model() or f"{i + 1}", "w": m.get_geometry().width, "h": m.get_geometry().height, "primary": m.is_primary()}
                 for i, m in enumerate(monitors)
@@ -941,7 +948,9 @@ class Ui(Gtk.Application):
             return self.say(
                 "Colleo reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
             )
-        company = "OpenAI" if name == "ChatGPT plan" else name
+        company = {models.CHATGPT: "OpenAI", models.AGY: "Google", models.HOSTED: "Colleo and OpenRouter"}.get(
+            name, name
+        )
         local = self.settings["voiceSource"] == "computer"
         return self.say(
             "Colleo sends your screen and the text of the app you are using to {0}, while it is running. Your voice stays on this Mac."

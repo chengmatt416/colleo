@@ -13,6 +13,7 @@ import time
 
 import models
 import store as stores
+from choosing import Choosing
 
 CAPABILITIES = ["draw", "draw.visible", "task.pause", "task.steer", "plan", "team", "team.desk", "live", "voice.out"]
 # An approval in the first half second was already on its way (BuddyModel.approveSettle).
@@ -61,6 +62,11 @@ class Port:
     def page(self, message): ...
     def desk(self, opened): ...
     def keys(self): ...  # -> names of the saved keys
+    def key(self, name): ...  # -> the key itself, to ask its own service with
+    def work(self, fn, done): ...  # fn() on a thread, then done(what it said)
+    def sign_in(self, cli, started, page, done): ...  # plans.SignIn, its words back on the main loop
+    def folder(self): ...  # -> where the app keeps its files
+    def come_forward(self): ...  # the app's own window
     def copy(self, text): ...
     def setting(self, key, value): ...
     def now(self):
@@ -84,7 +90,7 @@ def step_words(line):
     return DONE.get(verb, line), ""
 
 
-class App:
+class App(Choosing):
     def __init__(self, port, settings, history, memory, words):
         self.port, self.settings, self.history, self.memory, self.words = port, settings, history, memory, words
         self.status = "off"  # off, connecting, connected, unreachable
@@ -121,7 +127,8 @@ class App:
         self.live = False
         self.call = False
         self.muted = False
-        self.call_wanted = False
+        self.live_wanted = None  # "live" or "call": begins when the session is there
+        self.live_named = False  # the live voice's company is among those the user is asked about
         self.heard = ""
         self.remembered = set()
         self.stopped_by_user = set()
@@ -135,10 +142,7 @@ class App:
         self.focus = 0  # goes up when the bar should take the keyboard
         self.practising = False  # the wizard's try-out: a dry run whatever the settings say
         self.confirm_waits = {}
-        if not settings["provider"]:
-            name, model = models.first_working(port.keys() or (), models.codex())
-            settings.set("provider", name)
-            settings.set("model", model)
+        self.init_choosing()
 
     # ---- the session
 
@@ -174,9 +178,17 @@ class App:
             "op": "hello", "mode": self.mode, "private": self.private, "private_name": self.bound,
             "drive_consent": s["driveConsent"],
             "takeover": self.mode == "background" and s["driveConsent"], "confirmations": s["confirmRisky"],
-            "app_notes": True,
+            "app_notes": True, "also": self.also(),
             "capabilities": [c for c in CAPABILITIES if s["drawingOn"] or not c.startswith("draw")],
         }  # fmt: skip
+
+    def also(self):
+        """Who else hears or sees something by these settings: the brain does not report them."""
+        # An agent's own program answers under its maker's name.
+        makers = {"agent:agy": "antigravity:auto", "agent:claude": "anthropic:claude"}
+        specs = [makers.get(e["spec"], e["spec"]) for e in self.chores()[0] if e["id"] != "main"]
+        live = self.live_provider
+        return specs + ([live] if self.live_named and not live.startswith("voice:") else [])
 
     @property
     def missing_key(self):
@@ -188,15 +200,11 @@ class App:
         options = []
         if s["voiceSource"] == "computer" and s["speechModel"]:
             options += ["--stt", s["speechModel"]]
+        elif s["voiceLocal"]:
+            options += ["--stt", "whisper-local"]
         if s["voiceLanguage"] in [c for c, _ in models.SPOKEN[1:]]:
             options += ["--stt-language", s["voiceLanguage"]]
-        chosen, _ = models.chores(s["choreOrder"], s["provider"], s["model"], self.port.keys() or (), models.codex())
-        env = {}
-        if len(chosen) > 1:
-            env = {
-                "COLLEO_CHORE_ORDER": ",".join(e["spec"] for e in chosen),
-                "COLLEO_PAID_FALLBACK": "yes" if s["paidFallback"] else "ask",
-            }
+        env = models.chore_env(self.chores()[0], s["paidFallback"], s["agyAsMainModel"])
         return options, env
 
     def connect(self):
@@ -257,7 +265,7 @@ class App:
         if again and was_up and self.attempt < len(RETRIES):
             delay = RETRIES[self.attempt]
             self.attempt += 1
-            self.call_wanted = in_call
+            self.live_wanted = "call" if in_call else None
             self.retry = self.port.later(delay, self.connect_again)
             self.show_problem(f"The connection to Colleo was lost: {why} Trying again.")
         else:
@@ -302,9 +310,9 @@ class App:
         for text, replay in wanted:
             self.port.send({"op": "text", "text": text, "replay": replay})
         self.port.page(None)  # the team page starts over with this session
-        if self.call_wanted:
-            self.call_wanted = False
-            self.start_call()
+        if self.live_wanted:
+            wanted, self.live_wanted = self.live_wanted, None
+            self.start_live(call=wanted == "call")
 
     def on_closed(self, e):
         why = e.get("error") or "The session ended."
@@ -312,6 +320,7 @@ class App:
             self.drop_session()
             self.status, self.note = "off", ""
             self.wanted.clear()
+            self.live_wanted, self.live_named = None, False
             return
         # A session refused before it opened would only fail again.
         self.lost(why, again=self.status == "connected")
@@ -526,6 +535,7 @@ class App:
 
     def brain_team_phone(self, d):
         self.phone = d
+        self.included_ai()
 
     def brain_phone_local(self, d):
         self.port.page(d["message"])
@@ -673,6 +683,10 @@ class App:
             if not ok:
                 self.wanted.clear()
                 self.status = "off"
+
+    def act_begin(self):
+        """The app's own start: first which model works here, then the session."""
+        self.pick_first_model(lambda: self.act_connect(quiet=True))
 
     def act_connect(self, quiet=False):
         """`quiet`: at the app's own start, where having no app to work in yet is no problem."""
@@ -890,11 +904,18 @@ class App:
         return spec if key in (self.port.keys() or ()) else "voice:provider"
 
     def start_live(self, call):
+        spec = self.live_provider
         if self.status != "connected":
-            self.call_wanted = call
+            self.live_wanted = "call" if call else "live"
+            self.live_named = not spec.startswith("voice:")
             return self.connect()
+        if not spec.startswith("voice:") and spec not in self.hello["also"]:
+            self.live_named = True  # another company hears the user: the session begins again and says so
+            self.reconnect()
+            self.live_wanted = "call" if call else "live"
+            return None
         self.live, self.call, self.muted = True, call, False
-        self.send("live.start", provider=self.live_provider, speak=True, call=call)
+        self.send("live.start", provider=spec, speak=True, call=call)
         self.port.send({"op": "watch", "on": True})
         self.port.microphone(True, "live")
         self.set_state("listening")
@@ -928,7 +949,7 @@ class App:
 
     # A session is made with these; the others count at once.
     SESSION = {"mode", "driveConsent", "confirmRisky", "captureMode", "privateApp", "drawingOn"}
-    BRAIN = {"provider", "model", "speechModel", "voiceSource", "voiceLanguage", "choreOrder", "paidFallback"}
+    BRAIN = {"provider", "model", "speechModel", "voiceSource", "voiceLanguage", "voiceLocal", "paidFallback"}
     # A paired phone may see and change these (PhoneSettings.swift): never
     # what gives away the real pointer, a key, or "do not ask me".
     ON_PHONE = {"mode", "provider", "speed", "countdown", "planAutoAccept", "planAutoSeconds", "showPlanNote",
@@ -938,13 +959,12 @@ class App:
         self.change(key, value)
 
     def change(self, key, value):
-        old = self.settings[key] if key in stores.DEFAULTS else None
+        if key == "provider":
+            return self.act_provider(value) if value != self.settings["provider"] else None
+        if key == "model":
+            self.settings.set("pickedForMe", False)
         if not self.settings.set(key, value):
             return
-        if key == "provider":
-            kept = {**self.settings["models"], old: self.settings["model"]}
-            self.settings.set("models", kept)
-            self.settings.set("model", kept.get(value) or models.provider(value)[3])
         if key == "driveConsent" and not value and self.settings["mode"] == "drive":
             self.settings.set("mode", "background")
         if key == "memory":
@@ -959,11 +979,6 @@ class App:
         self.port.setting(key, value)
         if key in self.ON_PHONE:
             self.send_settings()
-
-    def key_changed(self):
-        """A key was saved or replaced: the brain gets its keys when it starts."""
-        self.port.stop_brain()
-        self.reconnect()
 
     def act_forget(self, what="tasks"):
         self.memory.clear()
@@ -1005,7 +1020,11 @@ class App:
         modes += [("drive", "Your mouse")] if s["mode"] == "drive" else []
         modes += [("dry-run", "Dry run")] if s["mode"] == "dry-run" else []
         keys = self.port.keys() or ()
-        ready = [p[0] for p in models.PROVIDERS if p[0] == s["provider"] or p[2] and p[2] in keys]
+        ready = [
+            p[0]
+            for p in models.PROVIDERS
+            if p[0] == s["provider"] or p[2] and p[2] in keys or p[0] == models.HOSTED and s["colleoAI"]
+        ]
         out = [
             pick("mode", "How it works", "Input mode", modes, True),
             pick("provider", "How it works", "Model", [(p, p) for p in ready], True),
@@ -1165,14 +1184,10 @@ class App:
     def settings_view(self):
         s = self.settings
         keys = sorted(self.port.keys() or ())
-        chatgpt = models.codex()
-        chosen, others = models.chores(s["choreOrder"], s["provider"], s["model"], keys, chatgpt)
         return {
-            "values": {k: v for k, v in s.values.items() if k != "models"}, "keys": keys, "chatgpt": chatgpt,
-            "providers": [dict(zip(("name", "vendor", "key", "model", "where"), p)) for p in models.PROVIDERS],
-            "keyNames": models.KEYS, "speech": [{"id": i, "name": n, "what": t, "state": self.speech.get(i, "missing")} for i, n, t in models.SPEECH],
+            **self.choosing_view(), "values": s.values, "keys": keys, "speech": [{"id": i, "name": n, "what": t, "state": self.speech.get(i, "missing")} for i, n, t in models.SPEECH],
             "speechWorking": self.speech_working, "spoken": models.SPOKEN, "status": self.status, "mode": self.mode,
-            "chores": chosen, "moreChores": others, "memory": {"tasks": self.memory.tasks, "preferences": self.memory.preferences},
+            "memory": {"tasks": self.memory.tasks, "preferences": self.memory.preferences},
             "facts": self.team_memory, "phone": self.phone, "team": self.team, "shortcutNote": self.shortcut_note,
             "consent": self.consent, "recipients": ", ".join(self.ready.get("recipients") or []), "bound": self.bound,
         }  # fmt: skip

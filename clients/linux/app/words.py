@@ -10,6 +10,7 @@ import json
 import locale
 import os
 import re
+import time
 from pathlib import Path
 
 NAMES = [
@@ -114,6 +115,15 @@ class Words:
         out = self.exact.get(text, text) if parts else (self.look(text) or text)
         out = self.here(out)
         return re.sub(r"\{(\d)\}", lambda n: str(parts[int(n[1])]) if int(n[1]) < len(parts) else n[0], out)
+
+    def day(self, when):
+        """A day without its year, "30 Dec"."""
+        t = time.localtime(when)
+        if self.code in ("zh-Hant", "zh-Hans", "ja"):
+            return f"{t.tm_mon}月{t.tm_mday}日"
+        if self.code == "ko":
+            return f"{t.tm_mon}월 {t.tm_mday}일"
+        return time.strftime("%-d %b", t)
 
     def table(self):
         """English to what is shown, for the pages. Only sentences that change."""

@@ -284,6 +284,15 @@ select.field { padding: 0 6px; max-width: 200px; } input.field:focus { border-co
 
 /* history */
 .past { width: 290px; flex: none; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.stack { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; } .stack .val, .sunk .val { display: flex; gap: 8px; align-items: center; } .stack > .sunk { align-self: stretch; }
+.sunk { background: var(--w-sunk, rgba(127,127,127,.1)); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+.linkish { color: var(--w-ink); text-decoration: underline; text-underline-offset: 2px; font-size: 12px; }
+.spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; opacity: .55; animation: spin .8s linear infinite; display: inline-block; } @keyframes spin { to { transform: rotate(1turn); } }
+.quota { display: grid; grid-template-columns: 92px 1fr 40px; gap: 8px; align-items: center; } .quota .bar { width: auto; } .quota .mono { text-align: end; }
+.bar i.low { background: #c8452f; } .bar i.mid { background: #c98a1b; } .bar i.fine { background: #2f9e6b; }
+.risk { font: 800 10px/1 Ubuntu, system-ui; color: #fff; background: #cc1a1f; border-radius: 9px; padding: 3px 7px; display: inline-block; vertical-align: 1px; }
+.kind { font: 800 9px/1 Ubuntu, system-ui; border-radius: 9px; padding: 3px 6px; display: inline-block; vertical-align: 1px; } .kind:not(.risk) { color: var(--w-ink2); background: rgba(127,127,127,.16); }
+.step { width: 24px; height: 24px; color: var(--w-ink2); } .step:disabled { opacity: .25; }
 .past .field { margin: 16px 14px 8px; height: 32px; } .past .list { flex: 1; overflow: auto; padding: 0 8px 12px; }
 .past h2 { font: 600 10.5px/1 Ubuntu, system-ui; letter-spacing: .6px; text-transform: uppercase; color: var(--w-ink2); margin: 14px 8px 6px; }
 .past button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 9px; } .past button.on { background: var(--action); color: var(--action-text); }

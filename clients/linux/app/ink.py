@@ -27,6 +27,7 @@ def brain_module(name):
     if "colleo" not in sys.modules:
         package = types.ModuleType("colleo")
         package.__path__ = [str(folder)]
+        package.__version__ = "0"
         sys.modules["colleo"] = package
     return importlib.import_module("colleo." + name)
 

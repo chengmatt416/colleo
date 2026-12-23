@@ -64,7 +64,7 @@ const PANES = [
 const ICONS = { general: "general", model: "model", safety: "shield", colleagues: "team", phone: "device", memory: "memory", screens: "screens", shortcuts: "keys" };
 
 const provider = () => S.providers.find((p) => p.name === S.values.provider) || S.providers[0];
-const onPlan = () => provider().vendor === "chatgpt";
+const onPlan = () => ["chatgpt", "antigravity", "colleo"].includes(provider().vendor);
 
 function general() {
   const v = S.values;
@@ -87,9 +87,64 @@ function general() {
   ];
 }
 
-function plan() {
-  const say = { signedIn: "Signed in on this Mac", signedOut: "Codex is on this Mac but not signed in with ChatGPT. Sign in to use your ChatGPT plan, with no API key.", missing: "Have a ChatGPT plan? Colleo can use it through Codex, OpenAI’s own tool, with no API key." }[S.chatgpt];
-  return h("div.line", h("span.what", { style: { "font-weight": "400" } }, T(say)), S.chatgpt === "signedIn" ? tag(true, "Signed in") : btn(S.chatgpt === "missing" ? "Install Codex" : "Sign in", () => post("codex"), "go"));
+const ok = (cli) => S.accounts[cli] === "signed-in";
+const small = (title, act, o) => h("button.linkish", { onclick: act, ...o }, T(title));
+const spin = () => h("i.spin", { "aria-hidden": "true" });
+
+// "Sign in with …", then what the tool is waiting for, or why it did not work.
+function signIn(cli) {
+  const at = S.signing[cli], codex = cli === "codex";
+  if (at && "page" in at) return h("div.stack", h("div.val", spin(), h("span.faint", T(codex ? "Finish signing in on the page Codex opened in your browser." : "Finish signing in on the page Antigravity opened in your browser.")), small("Cancel", () => post("sign_in_cancel", { cli }))),
+    at.page ? small("No page opened? Open the sign-in page", () => post("link", { url: at.page }), { title: at.page }) : null);
+  if (at) return h("div.val", h("span.faint.warn", at.failed), S.accounts[cli] === "missing" ? null : small("Try again", () => post("sign_in", { cli })));
+  if (!["signed-out", "unknown", "timed-out", "api-key-only"].includes(S.accounts[cli])) return null;
+  return h("div", btn(codex ? "Sign in with ChatGPT" : "Sign in with Antigravity", () => post("sign_in", { cli }), "", { title: T(codex ? "Runs codex login for you, then switches Colleo to your ChatGPT plan. Codex opens its sign-in page and keeps its own sign-in; Colleo never sees it." : "Runs agy login for you, then switches Colleo to your Antigravity plan. Antigravity keeps its own sign-in; Colleo never sees it.") }));
+}
+
+const quotaBar = (label, left) => { const n = Math.round(left * 100); return h("div.quota", { role: "img", "aria-label": T(label) + `: ${n}%` }, h("small", T(label)), h("span.bar", h("i" + (left < .15 ? ".low" : left < .35 ? ".mid" : ".fine"), { style: { width: `${n}%` } })), h("span.mono", `${n}%`)); };
+
+function plan(cli) {
+  const codex = cli === "codex", on = provider().vendor === (codex ? "chatgpt" : "antigravity"), use = (x) => post("plan_use", { cli, on: x });
+  if (!own.looked) { own.looked = true; post("accounts", { quota: true }); }
+  const known = S.router.find((r) => r.id === (S.values.model || "auto").toLowerCase());
+  return h("div.stack", { style: { padding: "14px" } },
+    h("button.val", { role: "switch", "aria-checked": String(on), disabled: !on && !ok(cli), onclick: () => use(!on) }, h("span.switch" + (on ? ".on" : "")), h("span", T(codex ? "Use my ChatGPT plan" : "Use my Antigravity plan"))),
+    note(codex ? "Plans with your ChatGPT plan through the Codex CLI you signed in with. No API key; Colleo only runs the CLI and never reads your Codex sign-in."
+      : "Plans with your Antigravity subscription through the agy CLI, with Quota-Smart Auto Routing across Hydrogen, Helium, Carbon and Neon. No API key."),
+    codex ? null : h("div.sunk", h("div.val", heavySmall("Auto Router"), menu([...S.router.map((r) => [r.id, T(r.title)]), ...(known ? [] : [["", T("Custom ({0})", S.values.model)]])], known ? known.id : "", (m) => m && post("router", { model: m }), 280)),
+      h("small.faint", known ? T(known.detail) : T('Pinned to Antigravity model "{0}".', S.values.model))),
+    !codex && S.quota && ok(cli) ? h("div.sunk", h("div.val", h("small.faint", { style: { flex: 1 } }, T("Antigravity Gemini Quota")), S.quotaBusy ? spin() : small("Refresh", () => post("quota"))),
+      S.quota["5h"] === null ? null : quotaBar("5-hour window", S.quota["5h"]), S.quota.weekly === null ? null : quotaBar("Weekly window", S.quota.weekly)) : null,
+    h("div.val", h("small.faint", (ok(cli) ? "✓ " : "ⓘ ") + S.signText[cli]), small("Check again", () => post("accounts", { quota: true }))),
+    signIn(cli));
+}
+const heavySmall = (text) => h("b", { style: { "font-size": "12.5px" } }, T(text));
+
+// The service's own models, the ones that read the screen first.
+function modelMenu() {
+  const list = S.modelList, sees = list.filter((m) => m.sees), rest = list.filter((m) => !m.sees);
+  if (own.listed !== S.values.provider) { own.listed = S.values.provider; post("models"); }
+  if (!list.length) return null;
+  const group = (title, all) => all.length ? h("optgroup", { label: T(title) }, all.map((m) => h("option", { value: m.id }, m.id))) : null;
+  return h("select.field", { "aria-label": T("Choose a model"), style: { width: "84px" }, onchange: (e) => { delete own.model; set("model", e.target.value); } }, h("option", { value: "", selected: true, disabled: true }, T("Choose")),
+    group("Reads the screen", sees.slice(0, 80)), group(sees.length ? "Text only, or not stated" : "Models", rest.slice(0, 60)));
+}
+
+const TOOLS = [["claude", "Claude Code", "Claude account"], ["codex", "Codex", "ChatGPT account"], ["antigravity", "AGY", "Google account"]];
+// One line for each coding tool: ready, or the one button that gets it ready.
+function toolList() {
+  if (!own.looked) { own.looked = true; post("accounts"); }
+  return [card(TOOLS.map(([cli, name, account]) => {
+    const at = S.accounts[cli], busy = S.settingUp === cli, needs = { missing: "Set up", "signed-out": "Sign in" }[at];
+    const say = busy ? T("Finish in the Terminal window that opened. Colleo notices when it is done.") : T(at === "missing" ? "Works with your {0}. Not on this Mac yet." : at === "signed-out" ? "Sign in with your {0}." : "Works with your {0}.", T(account));
+    return h("div.line", h("span.what", name, h("small", say)), h("span.val", busy ? [spin(), small("Cancel", () => post("tool_cancel"))] : !at ? h("small.faint", T("Checking")) : needs ? btn(needs, () => post("tool", { cli }), "", { disabled: !!S.settingUp, title: T("Opens Terminal, where {0} is installed if needed and signs you in", name) }) : tag(true, "Ready")));
+  })), S.setupProblem ? h("p.faint.warn", S.setupProblem) : null];
+}
+
+const riskTag = (text) => h("span.risk", T(text));
+function riskRow(title, name, warning, on, act) {
+  return card(h("button.line", { role: "switch", "aria-checked": String(on), style: { width: "100%", "align-items": "flex-start" }, onclick: () => act(!on) },
+    h("span.what", T(title), " ", riskTag(name), h("small", { style: { "margin-top": "5px" } }, T(warning))), h("span.switch" + (on ? ".on" : ""))));
 }
 
 function keyRow(name, hint) {
@@ -108,14 +163,18 @@ function apiKey() {
 }
 
 function chores() {
-  const order = S.chores.map((c) => c.id), put = (ids) => set("choreOrder", ids);
+  const list = S.chores, order = list.map((c) => c.id), put = (ids) => post("chores", { ids });
   const swap = (i, by) => { const o = [...order]; o.splice(i + by, 0, ...o.splice(i, 1)); put(o); };
+  const step = (sign, title, on, act) => h("button.step", { "aria-label": title, title, disabled: !on, onclick: act }, sign);
+  if (!own.looked) { own.looked = true; post("accounts"); }
   return sect("Who does chores", card(
-    S.chores.map((c, i) => h("div.line", h("span.what", `${i + 1}. ${c.title}`, h("small", T(c.detail) + " · " + c.spec)), h("span.val",
-      h("button.btn", { disabled: !i, title: T("Move {0} up", c.title), onclick: () => swap(i, -1) }, "↑"), h("button.btn", { disabled: i === order.length - 1, title: T("Move {0} down", c.title), onclick: () => swap(i, 1) }, "↓"),
-      c.id === "main" ? null : h("button.btn", { title: T("Remove {0}", c.title), onclick: () => put(order.filter((x) => x !== c.id)) }, "✕")))),
-    S.moreChores.map((c) => h("div.line", h("span.what", { style: { opacity: ".7" } }, c.title, h("small", T(c.detail) + " · " + c.spec)), h("span.val", btn("Add", () => put([...order, c.id]))))),
-    S.chores.some((c) => c.paid && c.id !== "main") ? line("When only a paid key is left", null, segs([[false, "Ask me"], [true, "Just use it"]], S.values.paidFallback, (x) => set("paidFallback", x))) : null));
+    list.map((c, i) => h("div.line", h("span.what", c.title, c.connection ? [" ", h("span.kind" + (c.connection === "RISKY" ? ".risk" : ""), T(c.connection))] : null, h("small", T(c.detail))), h("span.val",
+      list.length > 1 ? [step("↑", T("Move {0} up", c.title), i > 0, () => swap(i, -1)), step("↓", T("Move {0} down", c.title), i < list.length - 1, () => swap(i, 1))] : null,
+      c.id === "main" ? null : step("✕", T("Remove {0}", c.title), true, () => put(order.filter((x) => x !== c.id)))))),
+    S.moreChores.length ? h("div.line", h("span.what", h("small", T(list.length > 1 ? "The first one works. The next takes over when a plan is used up." : "Add another plan or key to take over when this one is used up."))), h("span.val",
+      h("select.field", { "aria-label": T("Add"), style: { width: "92px" }, onchange: (e) => put([...order, e.target.value]) }, h("option", { value: "", selected: true, disabled: true }, T("Add")), S.moreChores.map((c) => h("option", { value: c.id }, c.title)))))
+      : list.length === 1 ? h("div.line", h("span.what", h("small", T("Sign in to AGY or Claude Code, or save an API key, to let another one take over.")))) : null,
+    list.slice(1).some((c) => c.paid) ? line("Before using a paid key", null, segs([[false, "Ask me"], [true, "Just use it"]], S.values.paidFallback, (x) => set("paidFallback", x))) : null));
 }
 
 function speech() {
@@ -130,26 +189,33 @@ function speech() {
 }
 
 function model() {
-  const v = S.values;
+  const v = S.values, vendor = provider().vendor;
   return [
+    S.offer && vendor === "fake" ? card(h("div.line", h("span.what", { style: { "font-weight": "400" } }, S.offer.note), S.offer.provider ? btnSaid(S.offer.title, () => post("offer")) : null)) : null,
     sect("Model", card(
-      line("Provider & model", null, menu(S.providers.map((p) => [p.name, p.name]), v.provider, (p) => { delete own.model; delete own.account; set("provider", p); }, 130), text("model", v.model, (m) => { delete own.model; set("model", m.trim()); }, { mono: true, width: 170 })),
+      line("Provider & model", null, menu(S.providers.map((p) => [p.name, p.vendor === "antigravity" ? T("{0} (SUPER RISKY)", p.name) : p.name]), v.provider, (p) => { delete own.model; delete own.account; own.looked = false; set("provider", p); }, 130), text("model", v.model, (m) => { delete own.model; set("model", m.trim()); }, { mono: true, width: 122 }), modelMenu()),
       line("Status", null, tag(S.status === "connected", "Connected", STATUS[S.status]), S.status === "unreachable" ? btn("Retry", () => post("connect")) : null),
-      onPlan() ? plan() : null)),
+      vendor === "colleo" ? h("div.line", h("span.faint", S.included || T("Included in your Colleo plan."))) : vendor === "chatgpt" ? plan("codex") : vendor === "antigravity" ? plan("antigravity") : null)),
     chores(),
     onPlan() ? null : apiKey(),
+    v.agyAsMainModel && (ok("antigravity") || vendor === "antigravity") ? card(h("div.line", h("span.what", T("AGY voice ready"), h("small", T("Talk any time, also while it works. Your plan, no API key."))), tag(true, "Zero key"))) : null,
     sect("Voice", card(
       line("Microphone", null, menu([["", T("System default")], ...S.microphones.map((m) => [m.id, m.name])], v.microphone, (m) => set("microphone", m))),
       toggle("Speak replies out loud", null, "voiceOn"))),
     v.voiceSource === "computer" ? sect("Speech to text", card(speech())) : null,
     more("model", card(
       line("Turn speech into text", null, segs([["computer", "On this Mac"], ["provider", "Send to provider"]], v.voiceSource, (x) => set("voiceSource", x))),
+      toggle("Keep voice on this Mac", null, "voiceLocal"),
       line("Language you speak", null, menu(S.spoken.map(([c, n]) => [c, T(n)]), v.voiceLanguage, (c) => set("voiceLanguage", c))),
       line("Live voice model", "Used while you talk any time or are in a call.", menu([["", "Gemini Live"], ["openai-realtime:gpt-realtime", "OpenAI Realtime"], ["voice:provider", T("The model above")]], v.liveProvider, (x) => set("liveProvider", x))),
-      v.voiceOn ? line("Reply voice", null, segs([["system", "System"], ["openai", "OpenAI"]], v.voiceEngine, (x) => set("voiceEngine", x), S.keys.includes("OPENAI_API_KEY") ? null : { openai: T("OpenAI needs a key") }), btn("Test", () => post("test_voice"))) : null),
-    onPlan() ? apiKey() : null),
+      v.voiceOn ? line("Reply voice", null, segs([["system", "Mac"], ["openai", "OpenAI"]], v.voiceEngine, (x) => set("voiceEngine", x)), btn("Test", () => post("test_voice"))) : null),
+    onPlan() ? apiKey() : null,
+    riskRow("Faster connection to Claude Code", "RISKY", "For power users only. Colleo asks your Claude plan for every step itself, which is about a third faster. Anthropic does not clearly allow this and could limit or close your account. You use it at your own risk. Off: the STABLE connection.", S.risky.includes("agent:claude"), (on) => post("risky", { id: "agent:claude", on })),
+    riskRow("Direct connection to AGY", "RISKY", "For power users only. Colleo asks your Google plan for every step itself. Google's terms do not allow this and it can suspend your Google account. It is hardly faster than STABLE. You use it at your own risk. Off: the STABLE connection.", S.risky.includes("agent:agy"), (on) => post("risky", { id: "agent:agy", on })),
+    riskRow("Use AGY as the main model", "SUPER RISKY", "Google allows an Antigravity plan only in its own tools. Using it here can get your Google account suspended, with everything in it. A Gemini API key does the same job without this risk.", v.agyAsMainModel, (on) => post("agy_main", { on }))),
   ];
 }
+const btnSaid = (title, act) => h("button.btn.go", { onclick: act }, title);
 
 function safety() {
   const v = S.values;
@@ -192,7 +258,7 @@ function colleagues() {
       line("May take the whole screen", null, menu([["ask", T("Asks every time")], ["allow", T("Always")], ["never", T("Never")]], c.screen || "ask", (x) => save({ screen: x }))),
       h("div.line", h("button.faint" + (own.sure === c.id ? ".warn" : ""), { onclick: () => { if (own.sure === c.id) { team("colleague.remove", { id: c.id }); own.sure = null; } else own.sure = c.id; again(); } }, T(own.sure === c.id ? "Really remove {0}?" : "Remove {0}", c.name))))
       : note(engines.length ? "No colleagues yet. Add one to hand over real project work." : "Set up one of the tools below to begin."),
-    card(S.tools.map((t) => line(t.name, t.note, tag(t.ready, "Ready", "Not installed"), t.ready ? null : btn("Set up", () => post("tool", { id: t.id }), "go")))),
+    toolList(),
     card(toggle("Sound when a project is finished or needs you", null, "teamSounds"), line("Your team", null, btn("Open", () => post("team_window"), "go"))),
   ];
 }
@@ -332,9 +398,9 @@ const SETUP = {
     const v = S.values, p = provider(), manual = keep("manual", !["ChatGPT plan", "Demo"].includes(v.provider));
     const choice = (name, detail, on, act) => h("button.choice" + (on ? ".on" : ""), { onclick: act }, h("b", name), h("small", detail));
     return [
-      h("div.choices", choice("ChatGPT plan", T({ signedIn: "Signed in on this Mac", signedOut: "Codex is on this Mac but not signed in with ChatGPT. Sign in to use your ChatGPT plan, with no API key.", missing: "Have a ChatGPT plan? Colleo can use it through Codex, OpenAI’s own tool, with no API key." }[S.chatgpt]), v.provider === "ChatGPT plan", () => { own.manual = false; set("provider", "ChatGPT plan"); }),
+      h("div.choices", choice("ChatGPT plan", S.signText.codex, v.provider === "ChatGPT plan", () => { own.manual = false; set("provider", "ChatGPT plan"); }),
         choice(T("Configure manually"), T("An API key, kept in your keyring, or a model running on this Mac"), manual, () => { own.manual = true; if (onPlan() || p.vendor === "fake") set("provider", "OpenRouter"); again(); })),
-      onPlan() && S.chatgpt !== "signedIn" ? card(plan()) : null,
+      onPlan() ? card(plan("codex")) : null,
       manual ? card(line("Service", null, menu(S.providers.filter((x) => !["chatgpt", "fake"].includes(x.vendor)).map((x) => [x.name, x.name]), v.provider, (x) => { delete own.model; set("provider", x); }), p.where ? btn("Get a key", () => post("link", { url: "https://" + p.where })) : null),
         p.key ? h("div.line", h("span.what", T("{0} API key", p.name)), keyRow(p.key, "Paste the key")) : null, line("Model", null, text("model", v.model, (m) => { delete own.model; set("model", m.trim()); }, { mono: true, width: 260 })),
         p.key ? h("div.line", h("p.faint", T("Kept as {0} in your login keyring.", p.key))) : null) : null,
@@ -352,7 +418,7 @@ const SETUP = {
   permissions: () => [card(S.permissions.map((p) => line(p.name, p.why, tag(p.ok, "Allowed", "Not yet"), p.act ? btn(p.act, () => post("permission", { id: p.id }), p.ok ? "" : "go") : null)))],
   voice: () => [sect("Speech to text", card(speech())), card(line("Microphone", null, menu([["", T("System default")], ...S.microphones.map((m) => [m.id, m.name])], S.values.microphone, (m) => set("microphone", m))), toggle("Speak replies out loud", null, "voiceOn")),
     card(h("div.line", h("span.what", T("Hold")), h("span.keycap", shown(S.values.talk)), h("small.faint", T("Or press")), h("span.keycap", shown(S.values.open || "ctrl+space"))))],
-  team: () => [card(S.tools.map((t) => line(t.name, t.note, tag(t.ready, "Ready", "Not installed"), t.ready ? null : btn("Set up", () => post("tool", { id: t.id }), "go")))), note("Colleo only asks each tool whether it is signed in. It never opens their sign-in files.")],
+  team: () => [toolList(), note("Colleo only asks each tool whether it is signed in. It never opens their sign-in files.")],
   practice() {
     const v = S.values;
     return [card(h("div.line", h("span.what", T("Or try “{0}” on your screen", "scroll down"), h("small", T("Dry run: Colleo looks and plans on your real screen, and clicks nothing. Uses the model you picked."))), btn("Show me", () => post("practice"), "go"))),

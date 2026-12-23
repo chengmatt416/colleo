@@ -110,6 +110,17 @@ fn nothing_leaves_before_the_user_accepts() {
 }
 
 #[test]
+fn whoever_takes_over_a_chore_is_named_before_anything_leaves() {
+    let mut r = rig(json!({"op": "hello", "mode": "dry-run",
+        "also": ["claude-plan:haiku", "chatgpt:default", "colleo:z-ai/glm-5.3-flash"]}));
+    r.ops.send(op(json!({"op": "consent", "ok": false}))).unwrap();
+    (r.run)().unwrap_err();
+    assert_eq!(kinds(&sent(&mut r.brain)), ["session.create"]);
+    let names = r.said.borrow()[0]["recipients"].clone();
+    assert_eq!(names, json!(["OpenAI", "Anthropic", "Colleo and OpenRouter (Zhipu AI model)"]));
+}
+
+#[test]
 fn a_request_goes_out_after_a_fresh_frame_and_the_brain_is_heard() {
     let mut r =
         rig(json!({"op": "hello", "mode": "dry-run", "capabilities": ["plan", "ax.query", "takeover", "made.up"]}));

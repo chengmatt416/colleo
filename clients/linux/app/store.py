@@ -16,7 +16,11 @@ DEFAULTS = {
     "mode": "background",
     "provider": "",
     "model": "",
-    "models": {},  # the last model used with each provider
+    "pickedForMe": False,  # what works with what is on this computer, not the user's own choice
+    "before": [],  # the provider and model before a plan was turned on
+    "agyAsMainModel": False,
+    "riskyConnections": [],
+    "colleoAI": False,  # the signed-in account has the included AI
     "driveConsent": False,
     "confirmRisky": False,  # Auto mode, as on the Mac
     "countdown": 120,
@@ -31,6 +35,7 @@ DEFAULTS = {
     "speechModel": "",
     "voiceSource": "computer",
     "voiceLanguage": "",
+    "voiceLocal": False,
     "voiceOn": False,
     "voiceEngine": "system",
     "microphone": "",

@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import textwrap
+import threading
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -19,7 +20,7 @@ from colleo.config import DEFAULT_KEY_ENVS
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "clients/linux/app"
-NAMES = ("models", "store", "core", "words", "ink", "computer", "desktop", "preview")
+NAMES = ("models", "store", "core", "words", "ink", "computer", "desktop", "preview", "plans", "choosing")
 
 
 def load():
@@ -44,6 +45,7 @@ class Port(app.core.Port):
         self.saved, self.front, self.time = keys, front, 100.0
         self.ops, self.timers, self.brains, self.stops, self.spoken, self.mic = [], [], [], 0, [], []
         self.has_keyboard = True
+        self.found, self.tools, self.forward = [], ("codex", "antigravity"), False  # what the threads say
 
     def send(self, op):
         self.ops.append(op)
@@ -66,6 +68,23 @@ class Port(app.core.Port):
 
     def keys(self):
         return self.saved
+
+    def key(self, name):
+        return "sk-" + name
+
+    def work(self, fn, done):
+        done(self.found.pop(0) if self.found else None)
+
+    def sign_in(self, cli, started, page, done):
+        self.login = SimpleNamespace(cli=cli, page=page, done=done, cancelled=False)
+        self.login.cancel = lambda: setattr(self.login, "cancelled", True)
+        started(self.login if cli in self.tools else None)
+
+    def folder(self):
+        return "/nowhere"
+
+    def come_forward(self):
+        self.forward = True
 
     def typing(self):
         return self.has_keyboard
@@ -550,3 +569,239 @@ def test_take_over_pauses_and_hand_back_goes_on(tmp_path):
     assert a.preview_dismissed
     brain(a, "task.updated", task_id="2", title="next", state="active")
     assert not a.preview_dismissed, "the next task shows it again"
+
+
+# ---- models, plans and accounts
+
+IN, OUT, NONE = "signed-in", "signed-out", "missing"
+
+
+def test_what_works_already_is_picked_in_the_brains_own_order():
+    first = app.models.first_working
+    assert first(()) == ("Demo", "demo")
+    assert first((), ollama=("llama3", "llava:7b")) == ("Local", "llava:7b")
+    assert first((), hosted=True)[0] == "Colleo AI"
+    assert first((), chatgpt=True, hosted=True) == ("ChatGPT plan", "default")
+    assert first(("GEMINI_API_KEY",)) == ("Demo", "demo")  # its default failed a safety check in the benchmark
+    assert first(("DEEPSEEK_API_KEY", "GEMINI_API_KEY"))[0] == "DeepSeek"
+    assert first(("OPENROUTER_API_KEY", "OPENAI_API_KEY"), chatgpt=True)[0] == "OpenAI"  # the cheaper safe one
+
+
+def test_a_first_pick_waits_for_the_sign_ins_and_a_choice_of_the_user_stays(tmp_path):
+    a, port = make(tmp_path, Port(keys=()))
+    assert a.settings["provider"] == "Demo" and a.settings["pickedForMe"]
+    port.found = [({"codex": IN, "claude": OUT, "antigravity": NONE}, [])]
+    a.do({"a": "begin"})
+    assert a.settings["provider"] == "ChatGPT plan" and port.brains[-1][0] == "chatgpt:default"
+    a.do({"a": "set", "key": "provider", "value": "Demo"})
+    port.found = [({"codex": IN}, [])]
+    a.do({"a": "begin"})
+    assert a.settings["provider"] == "Demo"
+
+
+def test_a_plan_goes_back_to_the_model_from_before_and_never_to_the_demo(tmp_path):
+    a, _ = make(tmp_path, provider="OpenAI", model="gpt-6-sol")
+    a.do({"a": "plan_use", "cli": "codex", "on": True})
+    assert (a.settings["provider"], a.settings["model"]) == ("ChatGPT plan", "default")
+    a.do({"a": "plan_use", "cli": "codex", "on": False})
+    assert (a.settings["provider"], a.settings["model"]) == ("OpenAI", "gpt-6-sol")
+    a.settings.set("provider", "Demo")
+    a.do({"a": "plan_use", "cli": "codex", "on": True})
+    a.do({"a": "plan_use", "cli": "codex", "on": False})
+    assert a.settings["provider"] == "OpenRouter"
+
+
+def test_an_antigravity_plan_needs_the_risky_switch(tmp_path):
+    a, _ = make(tmp_path, provider="OpenAI", model="gpt-6-luna")
+    names = lambda: [p["name"] for p in a.settings_view()["providers"]]  # noqa: E731
+    a.do({"a": "plan_use", "cli": "antigravity", "on": True})
+    assert a.settings["provider"] == "OpenAI" and "Antigravity plan" not in names()
+    assert "COLLEO_RISKY_AGY" not in a.brain_options()[1]
+    a.do({"a": "agy_main", "on": True})
+    assert a.settings["provider"] == "Antigravity plan" and "Antigravity plan" in names()
+    assert a.brain_options()[1]["COLLEO_RISKY_AGY"] == "1"
+    a.do({"a": "router", "model": "auto-saver"})
+    assert a.settings["model"] == "auto-saver"
+    a.do({"a": "agy_main", "on": False})
+    assert (a.settings["provider"], a.settings["model"]) == ("OpenAI", "gpt-6-luna")
+    assert "COLLEO_RISKY_AGY" not in a.brain_options()[1]
+
+
+def test_a_key_saved_on_the_demo_turns_its_provider_on(tmp_path):
+    port = Port(keys=())
+    a, _ = make(tmp_path, port)
+    port.saved = ("OPENAI_API_KEY",)
+    port.found = [{"data": [{"id": "gpt-6-luna"}, {"id": "text-embedding-3"}, {"id": "old-chat"}]}]
+    a.key_changed("OPENAI_API_KEY")
+    assert (a.settings["provider"], a.settings["model"]) == ("OpenAI", "gpt-6-luna")
+    assert [m["id"] for m in a.settings_view()["modelList"]] == ["gpt-6-luna", "old-chat"]
+    port.saved = ("OPENAI_API_KEY", "GROQ_API_KEY")
+    a.key_changed("GROQ_API_KEY")
+    assert a.settings["provider"] == "OpenAI"
+
+
+def test_whoever_takes_over_a_chore_is_named_to_the_user(tmp_path):
+    a, port = make(tmp_path, provider="OpenAI", model="gpt-6-luna")
+    a.accounts = {"codex": IN, "claude": IN, "antigravity": OUT}
+    assert [e["id"] for e in a.chores()[1]] == ["agent:claude", "ChatGPT plan"]
+    a.do({"a": "chores", "ids": ["agent:claude", "main", "ChatGPT plan"]})
+    env = a.brain_options()[1]
+    assert env["COLLEO_CHORE_ORDER"] == "agent:claude,openai:gpt-6-luna,chatgpt:default"
+    assert env["COLLEO_CLAUDE_CHORES"] == "1" and "COLLEO_RISKY_CLAUDE" not in env
+    a.connect()
+    assert port.hello()["also"] == ["anthropic:claude", "chatgpt:default"]
+    a.do({"a": "risky", "id": "agent:claude", "on": True})
+    env = a.brain_options()[1]
+    assert env["COLLEO_RISKY_CLAUDE"] == "1" and env["COLLEO_CHORE_ORDER"].startswith("claude-plan:haiku,")
+    a.do({"a": "chores", "ids": ["main"]})
+    assert a.settings["riskyConnections"] == [] and "COLLEO_CHORE_ORDER" not in a.brain_options()[1]
+
+
+def test_a_live_voice_of_another_company_begins_only_after_the_user_was_asked(tmp_path):
+    port = Port(keys=("OPENAI_API_KEY", "GEMINI_API_KEY"))
+    a, _ = make(tmp_path, port, provider="OpenAI", voiceSource="provider")
+    a.connect()
+    ready = {"event": "ready", "session": "s1", "stt": "openai:x"}
+    a.handle(ready)
+    a.do({"a": "voice"})
+    assert not port.sent("live.start") and not port.mic
+    assert port.hello()["also"] == ["gemini-live:gemini-live-1"]
+    a.handle(ready)
+    assert port.sent("live.start")[0]["provider"] == "gemini-live:gemini-live-1" and port.mic
+
+
+def test_a_sign_in_that_works_turns_the_plan_on_and_one_that_does_not_says_why(tmp_path):
+    a, port = make(tmp_path, provider="OpenAI")
+    a.do({"a": "sign_in", "cli": "codex"})
+    port.login.page("https://auth.openai.com/x")
+    assert a.signing["codex"] == {"page": "https://auth.openai.com/x"}
+    port.found = [{"codex": OUT}]
+    port.login.done(1, False)
+    assert a.signing["codex"] == {"failed": "Codex could not finish signing in (exit 1). Try again."}
+    a.do({"a": "sign_in", "cli": "codex"})
+    a.do({"a": "sign_in_cancel", "cli": "codex"})
+    port.found = [{"codex": OUT}]
+    port.login.done(143, False)
+    assert a.signing["codex"] == {"failed": "Sign-in cancelled."}
+    a.do({"a": "sign_in", "cli": "codex"})
+    port.found = [{"codex": IN}]
+    port.login.done(0, False)
+    assert a.settings["provider"] == "ChatGPT plan" and not a.signing
+    port.tools = ()
+    a.do({"a": "sign_in", "cli": "antigravity"})
+    assert "not installed" in a.signing["antigravity"]["failed"]
+
+
+def test_a_tool_that_is_set_up_is_watched_until_it_is_signed_in(tmp_path):
+    a, port = make(tmp_path, provider="OpenAI")
+    port.found = [""]
+    a.do({"a": "tool", "cli": "claude"})
+    assert a.setting_up == "claude"
+    port.found = [{"claude": OUT}]
+    port.timers.pop().fn()
+    assert a.setting_up == "claude" and not port.forward
+    port.found = [{"claude": IN}]
+    port.timers.pop().fn()
+    assert a.setting_up is None and port.forward
+    port.found = ["Terminal did not open. Open it once yourself, then try again."]
+    a.do({"a": "tool", "cli": "claude"})
+    assert a.setting_up is None and a.setup_problem.startswith("Terminal did not open")
+
+
+def tool(folder, name, body):
+    path = folder / name
+    path.write_text("#!/bin/sh\n" + body)
+    path.chmod(0o755)
+    return str(path)
+
+
+def test_a_sign_in_shows_only_the_makers_own_page(tmp_path):
+    p = app.plans
+    exe = tool(tmp_path, "codex", "echo https://evil.example/login; printf 'Go to https://auth.openai.com/oau'; sleep .1; echo 'th?x=1.'; exit 3\n")  # fmt: skip
+    pages, ended, over = [], [], threading.Event()
+    p.SignIn("codex", pages.append, lambda *how: (ended.append(how), over.set()), launch=(exe, {"PATH": "/bin:/usr/bin"}))  # fmt: skip
+    assert over.wait(10)
+    assert pages == ["https://auth.openai.com/oauth?x=1"] and ended == [(3, False)]
+    for bad in ("http://auth.openai.com/", "https://auth.openai.com.evil.example/", "https://a@auth.openai.com/", "https://auth.openai.com:8443/"):  # fmt: skip
+        assert p.sign_in_page("codex", bad) is None, bad
+
+
+def test_a_sign_in_that_takes_too_long_or_is_cancelled_stops_with_its_children(tmp_path):
+    p, mark = app.plans, tmp_path / "pid"
+    exe = tool(tmp_path, "agy", f"sleep 60 & echo $! > {mark}; wait\n")
+    ended, over = [], threading.Event()
+    done = lambda *how: (ended.append(how), over.set())  # noqa: E731
+    p.SignIn("antigravity", None, done, limit=0.5, launch=(exe, {"PATH": "/bin:/usr/bin"}))
+    assert over.wait(10) and ended[0][1] is True
+    child = int(mark.read_text())
+    for _ in range(50):
+        if not Path(f"/proc/{child}").exists() or ") Z" in Path(f"/proc/{child}/stat").read_text():
+            break
+        time.sleep(0.05)
+    else:
+        raise AssertionError("its child still runs")
+    over.clear()
+    run = p.SignIn("antigravity", None, done, launch=(exe, {"PATH": "/bin:/usr/bin"}))
+    run.cancel()
+    assert over.wait(10) and ended[1][1] is False
+
+
+def test_the_accounts_come_from_the_tools_own_words(tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    (home / ".local/bin").mkdir(parents=True)
+    tool(home / ".local/bin", "codex", 'test -z "$OPENAI_API_KEY" && echo "Logged in using ChatGPT"\n')
+    tool(home / ".local/bin", "claude", "echo '{\"loggedIn\": false}'\n")
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("PATH", "/usr/bin:/bin")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-not-for-codex")
+    assert app.plans.accounts() == {"codex": IN, "claude": OUT, "antigravity": NONE}
+
+
+def test_a_key_goes_only_to_its_own_company_or_the_users_own_address():
+    p, asked = app.plans, []
+
+    def get(url, headers):
+        asked.append((url, headers))
+        return 200, b'{"data": []}'
+
+    assert p.check_key("anthropic", "k", {}, get) == "valid"
+    assert asked[-1][0] == "https://api.anthropic.com/v1/models" and asked[-1][1]["x-api-key"] == "k"
+    assert p.check_key("openai", "k", {"COLLEO_OPENAI_BASE_URL": "http://10.0.0.2/v1"}, get) == "notVerified"
+    assert p.models_of("openai", "k", {"COLLEO_OPENAI_BASE_URL": "http://10.0.0.2/v1"}, get) is None
+    assert len(asked) == 1  # never in the clear
+    p.check_key("openai", "k", {"COLLEO_OPENAI_BASE_URL": "http://127.0.0.1:9/v1/"}, get)
+    assert asked[-1][0] == "http://127.0.0.1:9/v1/models"
+    said = [p.verdict(c, False) for c in (200, 401, 400, 429, 500, None)]
+    assert said == ["valid", "refused", "refused", "limited", "unreachable", "unreachable"]
+    assert set(p.ROUTES) == {v for _, v, key, *_ in app.models.PROVIDERS if key}
+
+
+def test_the_setup_script_is_a_whole_one(tmp_path):
+    for cli in app.plans.TOOLS:
+        path = tmp_path / f"{cli}.sh"
+        path.write_text(app.plans.setup_script(cli))
+        assert subprocess.run(["bash", "-n", str(path)]).returncode == 0
+        assert app.plans.INSTALLERS[cli] in path.read_text()
+
+
+def test_the_included_ai_is_there_while_the_account_has_it(tmp_path):
+    a, port = connected(tmp_path, provider="OpenAI")
+    told = []
+    port.notify = lambda *x: told.append(x)
+
+    def phone(left=None):
+        ai = {} if left is None else {"ai": {"left": left, "next": 0}}
+        a.phone = {"state": "on", "hosted": True, **ai}
+        a.included_ai()
+
+    phone(40)
+    assert "Colleo AI" in [p["name"] for p in a.settings_view()["providers"]] and not told
+    phone(18)
+    phone(12)
+    phone(0)
+    assert [t[0] for t in told] == ["Included AI"] * 2 and told[1][1].startswith("This week's AI is used up.")
+    phone(None)
+    assert a.settings["colleoAI"]  # not connected: nothing is known
+    a.phone = {"state": "off"}
+    a.included_ai()
+    assert not a.settings["colleoAI"]
