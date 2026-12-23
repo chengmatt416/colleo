@@ -218,7 +218,7 @@ function safety() {
     sect("Permissions", card(S.permissions.map((p) => line(p.name, p.why, tag(p.ok, "Allowed", "Not yet"), p.act ? btn(p.act, () => post("permission", { id: p.id }), p.ok ? "" : "go") : null)))),
     more("safety",
       card(line("Wait for my answer", null, stepper(v.countdown, "s", 30, 120, 30, (n) => set("countdown", n))),
-        toggle("Allow Drive mode", "Uses your real pointer & keyboard. Press Esc twice to stop.", "driveConsent")),
+        toggle("Allow Drive mode", S.stopKey ? T("Uses your real pointer & keyboard. {0} stops it.", S.stopKey) : "Uses your real pointer & keyboard. Press Esc twice to stop.", "driveConsent")),
       sect("Screen sharing & memory", card(
         line("Share", null, segs([["screen", "Whole screen"], ["app", "One app"]], v.captureMode, (x) => set("captureMode", x))),
         v.captureMode === "app" ? line("App", null, menu([["", T("Pick an app")], ...[...new Set([v.privateApp, ...S.apps])].filter(Boolean).map((a) => [a, a])], v.privateApp, (a) => set("privateApp", a))) : null,
@@ -349,7 +349,7 @@ const COMBOS = ["talk", "open", "call", "walkie", "stop"];
 // What is wrong with these keys, as {text, blocking}; null when nothing is (ShortcutRules).
 function clash(combo, key) {
   const parts = combo.split("+"), last = parts[parts.length - 1], no = (...text) => ({ text: T(...text), blocking: true });
-  if (last === "escape") return no("Esc is kept for stopping: Esc twice always stops everything.");
+  if (last === "escape") return no("Esc is kept for stopping everything.");
   if (COMBOS.some((k) => k !== key && S.values[k] === combo)) return no("{0} is already a Colleo shortcut. Each one needs its own keys.", shown(combo));
   if (!parts.slice(0, -1).some((m) => m !== "shift") && !/^f\d+$/.test(last)) return no("Add Ctrl, Alt or Super so normal typing never triggers it.");
   const used = S.reserved[combo];

@@ -52,7 +52,19 @@ pub fn is_xtest_device(name: &str) -> bool {
 
 /// Shortcut id bound through the GlobalShortcuts portal.
 pub const STOP_SHORTCUT_ID: &str = "colleo-stop";
-pub const STOP_SHORTCUT_TRIGGER: &str = "LOGO+Escape";
+/// Not Super+Escape: GNOME has those keys itself (`restore-shortcuts`), still
+/// reports them as bound, and pressing them then stops nothing.
+pub const STOP_SHORTCUT_TRIGGER: &str = "CTRL+SHIFT+Escape";
+
+/// The id a shortcut has at the portal. A desktop keeps the keys the user
+/// agreed to by id, so other keys need another id, or the old ones stay.
+pub fn portal_id(id: &str, trigger: &str) -> String {
+    format!("{id}.{}", trigger.to_ascii_lowercase().replace('+', "-"))
+}
+
+pub fn own_id(portal_id: &str) -> &str {
+    portal_id.split('.').next().unwrap_or(portal_id)
+}
 
 /// What the OS side sends to the session.
 #[derive(Debug, Clone, PartialEq)]
@@ -283,6 +295,15 @@ mod tests {
         for _ in 0..5 {
             assert!(m.drain().is_empty(), "no disconnect, no Esc twice");
         }
+    }
+
+    #[test]
+    fn other_keys_are_another_shortcut_to_the_desktop() {
+        let id = portal_id(STOP_SHORTCUT_ID, STOP_SHORTCUT_TRIGGER);
+        assert_eq!(id, "colleo-stop.ctrl-shift-escape");
+        assert_eq!(own_id(&id), STOP_SHORTCUT_ID);
+        assert_eq!(own_id("colleo-open"), "colleo-open");
+        assert_ne!(portal_id("colleo-open", "CTRL+a"), portal_id("colleo-open", "ALT+a"));
     }
 
     #[test]

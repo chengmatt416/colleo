@@ -46,6 +46,12 @@ def keys(accel):
     return "+".join([*(m for m, on in has.items() if on), key]) if key and key != "disabled" else ""
 
 
+def described(text):
+    """The portal's words for a shortcut as people read them: "Press <Control><Alt>space" is Ctrl + Alt + Space."""
+    accel = re.search(r"(<\w+>)+\S+", text)
+    return shown(keys(accel[0])) if accel else text
+
+
 def shown(combo):
     """ctrl+shift+escape as people read it: Ctrl + Shift + Esc."""
     names = {"escape": "Esc", "pageup": "Page Up", "pagedown": "Page Down"}
@@ -173,7 +179,7 @@ class Desktop:
             {
                 "id": "apps", "name": w("Press buttons and type"), "ok": self._apps_readable(),
                 "act": None if self._apps_readable() else "Allow",
-                "why": w("Press buttons and type for you. Stops the moment you touch the mouse."),
+                "why": w("Press buttons and type for you." if wayland() else "Press buttons and type for you. Stops the moment you touch the mouse."),
             },
             {
                 "id": "screen", "name": w("Screen Recording"), "ok": True, "act": None,

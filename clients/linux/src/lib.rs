@@ -301,19 +301,64 @@ mod linux {
     static RUNNING: std::sync::Mutex<Option<std::sync::Arc<std::sync::atomic::AtomicBool>>> =
         std::sync::Mutex::new(None);
 
-    /// X11: grab them now. Wayland: kept for the stop shortcut's portal
-    /// session, so the desktop asks about all of them once.
-    pub fn bind_shortcuts(bindings: crate::hotkeys::Bindings) {
+    /// X11: grab them now. Wayland: one portal session has them and the stop
+    /// shortcut, so the desktop asks about all of them once: `now`, or when
+    /// the first session starts.
+    pub fn bind_shortcuts(bindings: crate::hotkeys::Bindings, now: bool) {
         if display::detect(&|k| std::env::var(k).ok()) == DisplayServer::X11 {
             for problem in x11::grab_shortcuts(bindings, pressed()) {
                 print(&serde_json::json!({ "event": "shortcut_problem", "text": problem }));
             }
         } else {
             let _ = BINDINGS.set(bindings);
+            if now {
+                std::thread::spawn(|| {
+                    // Refused or closed: the next session asks again and says so.
+                    let _ = keep_shortcuts(None);
+                });
+            }
         }
     }
 
     static BINDINGS: std::sync::OnceLock<crate::hotkeys::Bindings> = std::sync::OnceLock::new();
+
+    type Stops = std::sync::mpsc::Sender<crate::monitor::Signal>;
+    /// Who hears the stop shortcut: the session that runs now. The outer
+    /// `Option` says whether the portal session with the shortcuts lives.
+    static STOPS: std::sync::Mutex<Option<Option<Stops>>> = std::sync::Mutex::new(None);
+    /// Held while the desktop asks, so a session waits for the answer to the first question.
+    static ASKING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+    /// Wayland: have the shortcuts bound, and let `to` hear the stop one. They
+    /// stay bound between sessions, as they do on X11.
+    fn keep_shortcuts(to: Option<Stops>) -> Result<(), String> {
+        let stops = || STOPS.lock().unwrap_or_else(|e| e.into_inner());
+        let _one = ASKING.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(heard) = &mut *stops() {
+            *heard = to;
+            return Ok(());
+        }
+        let (tx, rx) = std::sync::mpsc::channel();
+        let bound = portal_dbus::start_shortcuts(tx, BINDINGS.get().cloned().unwrap_or_default(), pressed())?;
+        print(&serde_json::json!({ "event": "shortcuts", "keys": bound }));
+        *stops() = Some(to);
+        std::thread::spawn(move || {
+            for signal in rx {
+                let heard = match &*stops() {
+                    Some(Some(to)) => to.send(signal).is_ok(),
+                    _ => false,
+                };
+                if !heard {
+                    // No session: the interface still has its own things to stop.
+                    pressed()(crate::hotkeys::STOP, true);
+                }
+            }
+            // The portal session is gone, so nothing can stop the agent: the
+            // session hears that as a stop (`ChannelMonitor::drain`).
+            *stops() = None;
+        });
+        Ok(())
+    }
 
     /// The OS side of one app session.
     pub fn app_parts(hello: &colleo_client_core::app::Hello) -> Result<colleo_client_core::app::Parts, String> {
@@ -464,11 +509,20 @@ mod linux {
                     })?),
                     _ => None,
                 };
+                // The desktop asks about the shortcuts first, then about the screen: one
+                // dialog at a time. No bound stop shortcut means no monitor: acting modes are refused.
+                let (monitor, monitor_error) = match keep_shortcuts(Some(tx)) {
+                    Ok(()) => (Some(monitor), None),
+                    Err(err) => (None, Some(err)),
+                };
                 let mut session =
                     portal_dbus::Portal::connect()?.start(target.is_some(), mode == Mode::Drive || hands)?;
+                if mode == Mode::Drive && !session.may_post {
+                    return Err("the desktop did not allow remote interaction".into());
+                }
                 let frames = frame_source(session.fd.take().ok_or("no PipeWire remote")?, &session.stream)?;
                 let session = std::rc::Rc::new(session);
-                let theirs = (mode == Mode::Drive || hands).then(|| session.clone());
+                let theirs = session.may_post.then(|| session.clone());
                 let lend: LendHands = Box::new(move || {
                     let session = theirs.clone().ok_or("the desktop was not asked for the pointer")?;
                     Ok(hands_with(SystemInput::new(portal_dbus::RemoteInput::new(session))))
@@ -479,12 +533,6 @@ mod linux {
                 } else {
                     Box::new(input::ElementsOnly)
                 };
-                // No bound stop shortcut means no monitor: acting modes are refused.
-                let (monitor, monitor_error) =
-                    match portal_dbus::start_shortcuts(tx, BINDINGS.get().cloned().unwrap_or_default(), pressed()) {
-                        Ok(()) => (Some(monitor), None),
-                        Err(err) => (None, Some(err)),
-                    };
                 Ok(Real {
                     hands: lend,
                     backends: Backends {

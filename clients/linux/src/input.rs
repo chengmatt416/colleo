@@ -14,6 +14,7 @@ use colleo_client_core::privacy::TargetBinding;
 use colleo_client_core::protocol::Mode;
 
 use crate::keysyms;
+use crate::typing::InputMethod;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Op {
@@ -109,10 +110,27 @@ pub trait Post {
     fn flush(&mut self) -> Result<(), String> {
         Ok(())
     }
+    /// Characters no key of the keyboard has, put in another way. False: they
+    /// go as keys like the others.
+    fn insert(&mut self, _text: &str) -> Result<bool, String> {
+        Ok(false)
+    }
     /// Whether the user holds a modifier key; `ours` are held from here.
     fn user_holds_modifier(&mut self, _ours: &[u32]) -> Result<bool, String> {
         Ok(false)
     }
+}
+
+/// `text` in runs a US keyboard has keys for (true) and others.
+fn runs(text: &str) -> Vec<(bool, String)> {
+    let mut out: Vec<(bool, String)> = Vec::new();
+    for c in text.chars() {
+        match out.last_mut() {
+            Some((plain, run)) if *plain == c.is_ascii() => run.push(c),
+            _ => out.push((c.is_ascii(), c.into())),
+        }
+    }
+    out
 }
 
 /// Drive-mode input that knows what it holds down, so that a stop, a takeover,
@@ -122,6 +140,8 @@ pub struct SystemInput<P: Post> {
     held: Held,
     /// The user's own input, from a paired phone: keys they hold are no reason to refuse.
     pub theirs: bool,
+    /// An input method for Chinese or Japanese rests while text is typed.
+    method: InputMethod,
 }
 
 impl<P: Post> SystemInput<P> {
@@ -130,17 +150,33 @@ impl<P: Post> SystemInput<P> {
             out,
             held: Held::default(),
             theirs: false,
+            method: InputMethod::default(),
         }
     }
 
     fn send(&mut self, events: &[PlannedEvent]) -> Result<(), String> {
         for e in events {
+            if let PlannedEvent::Unicode { text } = e {
+                self.write(text)?;
+                continue;
+            }
             for op in ops(std::slice::from_ref(e))? {
                 self.out.op(op)?;
             }
             self.held.apply(e);
         }
         self.out.flush()
+    }
+
+    fn write(&mut self, text: &str) -> Result<(), String> {
+        for (plain, run) in runs(text) {
+            if plain || !self.out.insert(&run)? {
+                for op in ops(&[PlannedEvent::Unicode { text: run }])? {
+                    self.out.op(op)?;
+                }
+            }
+        }
+        Ok(())
     }
 
     fn drop_held(&mut self, events: Vec<PlannedEvent>) -> Result<Vec<String>, String> {
@@ -181,7 +217,16 @@ impl<P: Post> Input for SystemInput<P> {
                 return Err("bad_command: the user holds a modifier key".into());
             }
         }
-        if let Err(e) = self.send(events) {
+        // A phone's text brings its own rest (`HandsBackend::plain`).
+        let writes = !self.theirs && events.iter().any(|e| matches!(e, PlannedEvent::Unicode { .. }));
+        if writes {
+            self.method.rest(true);
+        }
+        let sent = self.send(events);
+        if writes {
+            self.method.rest(false);
+        }
+        if let Err(e) = sent {
             let _ = self.let_go();
             return Err(e);
         }
@@ -301,8 +346,25 @@ mod tests {
         assert!(i.post(&[], Mode::Guide, None).is_err());
     }
 
+    #[test]
+    fn text_without_keys_is_inserted_in_its_place() {
+        assert_eq!(
+            runs("a 狗é\nb"),
+            [(true, "a ".into()), (false, "狗é".into()), (true, "\nb".into())]
+        );
+        let mut i = SystemInput::new(Out {
+            inserts: Some(vec![]),
+            ..Out::default()
+        });
+        i.theirs = true; // no input method of this computer is touched by a test
+        i.post(&[PlannedEvent::Unicode { text: "a狗".into() }], Mode::Drive, None)
+            .unwrap();
+        assert_eq!((i.out.ops.len(), i.out.inserts.clone()), (2, Some(vec!["狗".into()])));
+    }
+
     #[derive(Default)]
     struct Out {
+        inserts: Option<Vec<String>>,
         ops: Vec<Op>,
         user: Vec<u32>,
         fail: Option<usize>,
@@ -319,6 +381,9 @@ mod tests {
             }
             self.ops.push(op);
             Ok(())
+        }
+        fn insert(&mut self, text: &str) -> Result<bool, String> {
+            Ok(self.inserts.as_mut().map(|i| i.push(text.into())).is_some())
         }
         fn user_holds_modifier(&mut self, ours: &[u32]) -> Result<bool, String> {
             Ok(self.user.iter().any(|k| !ours.contains(k)))

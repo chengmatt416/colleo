@@ -266,7 +266,8 @@ class TeamWindows:
 
     def viewers(self):
         """The pages that show pictures of work."""
-        return [self.ui.windows["dashboard"]] * ("dashboard" in self.ui.windows) + [v for role, v in self.filled.values() if role != "control"]  # fmt: skip
+        filled = [v for role, v in self.filled.values() if role != "control"]
+        return [self.ui.windows["dashboard"], *filled] if "dashboard" in self.ui.windows else filled
 
     def show_picture(self, who, e):
         e = {**e, "who": who}

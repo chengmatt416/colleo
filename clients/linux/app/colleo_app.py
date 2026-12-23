@@ -456,6 +456,9 @@ class Port(core.Port):
     def asks_for_pointer(self):
         return desktop.wayland()
 
+    def stop_keys(self):
+        return self.ui.stop_keys()
+
     def front_app(self):
         return self.ui.front_app()
 
@@ -1116,7 +1119,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         facts = [
             ("App", self.version), ("System", platform.platform()),
             ("Desktop", f"{os.environ.get('XDG_CURRENT_DESKTOP', '')} on {os.environ.get('XDG_SESSION_TYPE', '')}, "
-                        f"composited {self.screen.is_composited()}, stop key {self.here.stop_key or 'Esc twice'}"),
+                        f"composited {self.screen.is_composited()}, stop key {self.stop_keys() or 'Esc twice'}"),
             ("WebKit", f"{WebKit2.get_major_version()}.{WebKit2.get_minor_version()}, language {self.say.code}"),
             ("Mode", f"{app.mode}, capture: {s['captureMode']}"),
             ("Model", f"{s['provider']} / {s['model']}, key: "
@@ -1300,7 +1303,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         return {
             **self.app.settings_view(), "team": team, "login": self.here.autostart.exists(), "version": self.version,
             "languages": [[c, n] for c, n in words.NAMES], "microphones": self.mics, "apps": self.running_apps,
-            "permissions": self.here.permissions(self.mics, w), "stopKey": desktop.shown(self.here.stop_key or self.here.free_stop_key) if self.here.needs_stop_key else None,
+            "permissions": self.here.permissions(self.mics, w), "stopKey": self.stop_keys(),
             "reserved": self.reserved, "update": self.updates.view(), "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sharing": self.sharing(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
             "qr": self.qr if code else None,
             "screens": self.teamwork.screen_list(), "voices": self.voice_list, "sharedScreen": self.teamwork.unshared(), "teamProblem": self.app.team_problem and w(self.app.team_problem),
@@ -1388,8 +1391,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             if key in ("open", "stop") and self.here.stop_key:
                 self.here.install_stop_key(self.settings["open"], self.settings["stop"])
             self.app.shortcut_note = ""
-            self.stop_client()
-            self.start_client()
+            self.stop_client()  # the next one has the new keys
             self.app.reconnect()
 
     # ---- windows
@@ -1515,14 +1517,24 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
     # ---- the client and the brain
 
+    def stop_keys(self):
+        """What stops everything on a desktop that lets no app watch for Esc, as people read it; None elsewhere."""
+        if self.here.needs_stop_key:
+            return desktop.shown(self.here.stop_key or self.here.free_stop_key)
+        if not desktop.wayland():
+            return None
+        return desktop.described(self.app.bound_keys.get("colleo-stop", "")) or desktop.shown(desktop.STOP_KEYS[0])
+
     def shortcuts(self):
         return [(k, self.settings[k]) for k in KEYS if self.settings[k]]
 
     def start_client(self):
+        # A Wayland desktop asks the user about the shortcuts once. During the setup they wait for the first session.
+        now = ["--now"] if desktop.wayland() and self.here.portal_shortcuts and self.settings["onboarded"] else []
         try:
             client = computer.Client(
                 self.brain, self.shortcuts(),
-                lambda e: idle(self.from_client, client, e), lambda err: idle(self.client_gone, client, err[0]),
+                lambda e: idle(self.from_client, client, e), lambda err: idle(self.client_gone, client, err[0]), more=now,
             )  # fmt: skip
         except OSError as e:
             return self.app.show_problem(f"Colleo's client does not start: {e.strerror}")

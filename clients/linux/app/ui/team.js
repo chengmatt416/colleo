@@ -486,7 +486,7 @@ function mount() {
     cards[who].show({ app: nameOf(who), in: who === "colleo" ? "" : desk.app, state: desk.paused ? "Paused" : "Working", paused: desk.paused, handsOn: desk.handsOn, cursor: desk.cursor, expanded: true });
   }
   for (const who of Object.keys(cards)) if (!there.has(who)) delete cards[who];
-  for (const area of root.querySelectorAll(".livethumb [data-live]")) { area._cursor = (S.desks[area.dataset.live] || {}).cursor; settle(area); }
+  for (const area of root.querySelectorAll(".livethumb [data-live]")) { area._cursor = (S.desks[area.dataset.live] || {}).cursor; fitShot(area); }
   // Only what is looked at is filmed.
   const seen = [...new Set([...root.querySelectorAll("[data-live]")].map((e) => e.dataset.live))].sort(), ask = JSON.stringify([seen, !!there.size]);
   if (ask !== watched) { watched = ask; post("watch", { who: seen, large: !!there.size }); }

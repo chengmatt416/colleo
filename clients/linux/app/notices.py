@@ -66,6 +66,9 @@ BACK = (
 )
 
 
+NO_PICTURE = "Colleo got no picture of your screen. Show the window you want it to see, then ask again."
+
+
 def capture(why, one_app):
     """What to do about a screen that cannot be sent, from the client's reason."""
     if "user_screen" in why:
@@ -75,6 +78,24 @@ def capture(why, one_app):
     if "password" in why or "Accessibility" in why:
         return why
     return "Screen capture failed. Try reconnecting."
+
+
+# What the client says when it cannot begin: words in it, and what the user can do.
+START = [
+    ("running instances", "More than one {0} is open. Click the one you mean, then try again."),
+    ("--private", "{0} is not open. Open it, then try again."),
+    ("cancelled the portal", "Colleo sees nothing until you choose what to share and press Share. Try again when you are ready."),
+    ("remote interaction", "Your desktop did not let Colleo use the mouse and keyboard. Try again and turn on “Allow Remote Interaction” in its dialog, then press Share."),
+    ("whole screen was picked", "Only {0} is shared in this mode. Try again and pick its window."),
+    ("needs a way to stop", "This desktop gives Colleo no shortcut that stops it, so it does not act. Dry run and Guide still work, and so does everything in an X11 session."),
+    ("portal", "The desktop did not share the screen. Try again; if it stays like this, log out and in."),
+    ("pipewire", "The desktop did not share the screen. Try again; if it stays like this, log out and in."),
+]  # fmt: skip
+
+
+def start(why, app):
+    """(the sentence, its parts) for the client's reason, or None: then the reason itself is shown."""
+    return next(((text, app) for words, text in START if words in why), None)
 
 
 def gave_up(why, tries):

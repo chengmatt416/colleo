@@ -7,8 +7,10 @@
 //! `pipewire` feature.
 
 use std::collections::HashMap;
+use std::io::{Read, Write};
 use std::rc::Rc;
-use std::sync::mpsc::Sender;
+use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use colleo_client_core::backend::{Capture, Frame};
@@ -36,6 +38,8 @@ type Options<'a> = HashMap<&'a str, Value<'a>>;
 pub struct Portal {
     conn: Connection,
     tokens: u32,
+    app_id: String,
+    registered: Result<(), String>,
 }
 
 /// A portal method call itself (not the user's answer) must not hang.
@@ -50,7 +54,28 @@ impl Portal {
             .method_timeout(CALL_TIMEOUT)
             .build()
             .map_err(e)?;
-        Ok(Portal { conn, tokens: 0 })
+        // A host app names itself, so the desktop's dialogs say who asks and
+        // GlobalShortcuts works at all: GNOME refuses it with "An app id is
+        // required" (public #906). It must be the connection's first portal
+        // call, and it is best-effort: older portals have no Registry
+        // (monitor::bind_error).
+        let app_id = monitor::app_id(std::env::var("COLLEO_APP_ID").ok());
+        let registered = conn
+            .call_method(
+                Some(DESTINATION),
+                OBJECT,
+                Some("org.freedesktop.host.portal.Registry"),
+                "Register",
+                &(app_id.as_str(), Options::new()),
+            )
+            .map(|_| ())
+            .map_err(e);
+        Ok(Portal {
+            conn,
+            tokens: 0,
+            app_id,
+            registered,
+        })
     }
 
     fn token(&mut self) -> String {
@@ -147,6 +172,14 @@ impl Portal {
             o.insert("handle_token", Value::from(token.as_str()));
             o.insert("types", Value::from(portal::DEVICE_KEYBOARD | portal::DEVICE_POINTER));
             self.request(RD, "SelectDevices", &token, &(&handle, o))?;
+            // For characters no key has (`clipboard`). Older desktops lack it.
+            let _ = self.conn.call_method(
+                Some(DESTINATION),
+                OBJECT,
+                Some(CLIPBOARD),
+                "RequestClipboard",
+                &(&handle, Options::new()),
+            );
         }
         let token = self.token();
         let mut o = Options::new();
@@ -169,6 +202,11 @@ impl Portal {
         let results = self.request(if remote { RD } else { SC }, "Start", &token, &(&handle, "", o))?;
         let streams = results.get("streams").map(|v| parse_streams(v)).unwrap_or_default();
         let stream = streams.into_iter().next().ok_or("the portal started no stream")?;
+        // GNOME's dialog has a switch for this, off at first: without it every
+        // click would fail later.
+        let devices = results.get("devices").and_then(|v| u32::try_from(v).ok()).unwrap_or(0);
+        let clipboard = matches!(results.get("clipboard_enabled").map(|v| &**v), Some(Value::Bool(true)));
+        let may_post = devices & (portal::DEVICE_KEYBOARD | portal::DEVICE_POINTER) != 0;
         if private && stream.source_type.is_some_and(|t| t != portal::SOURCE_WINDOW) {
             return Err("Private mode needs a window, and a whole screen was picked".into());
         }
@@ -189,6 +227,8 @@ impl Portal {
             conn: self.conn,
             handle: session,
             stream,
+            may_post,
+            clipboard,
             fd: Some(fd),
         })
     }
@@ -261,6 +301,10 @@ pub struct PortalSession {
     conn: Connection,
     handle: OwnedObjectPath,
     pub stream: Stream,
+    /// The user also let Colleo use the pointer and the keyboard.
+    pub may_post: bool,
+    /// The desktop lends the clipboard to this session.
+    clipboard: bool,
     /// The PipeWire remote; taken by the frame source.
     pub fd: Option<OwnedFd>,
 }
@@ -444,17 +488,35 @@ impl Capture for PortalCapture {
 /// compositor's dialog).
 pub struct RemoteInput {
     session: Rc<PortalSession>,
+    clipboard: Option<Clipboard>,
 }
 
 impl RemoteInput {
     pub fn new(session: Rc<PortalSession>) -> Self {
-        RemoteInput { session }
+        let clipboard = session.clipboard.then(|| Clipboard::new(&session).ok()).flatten();
+        RemoteInput { session, clipboard }
     }
 }
 
 impl input::Post for RemoteInput {
     fn name(&self) -> &'static str {
         "portal-remote-desktop"
+    }
+
+    /// A compositor posts only keys its layout has and drops the others
+    /// without a word, so Chinese or an accent is pasted. The user's own
+    /// clipboard is put back afterwards.
+    fn insert(&mut self, text: &str) -> Result<bool, String> {
+        const NO: &str = "this desktop types only what its keyboard layout has";
+        let clip = self.clipboard.take().ok_or(NO)?;
+        let done = clip.lend(text, || {
+            for (keysym, press) in [(0xffe3, true), (0x76, true), (0x76, false), (0xffe3, false)] {
+                self.op(Op::Key { keysym, press })?;
+            }
+            Ok(())
+        });
+        self.clipboard = Some(clip);
+        done.map(|()| true)
     }
 
     fn op(&mut self, op: Op) -> Result<(), String> {
@@ -495,35 +557,259 @@ impl input::Post for RemoteInput {
     }
 }
 
-// ------------------------------------------------------------------ stop shortcut
+// ------------------------------------------------------------------ clipboard
 
-/// Bind the stop shortcut through the GlobalShortcuts portal and report its
-/// activations from a thread. Fails when the portal backend lacks it.
-pub fn start_shortcut_monitor(tx: Sender<monitor::Signal>) -> Result<(), String> {
-    start_shortcuts(tx, Vec::new(), std::sync::Arc::new(|_, _| {}))
+const CLIPBOARD: &str = "org.freedesktop.portal.Clipboard";
+const TEXT: [&str; 4] = ["text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "STRING"];
+/// How long an app may take to fetch what it pastes.
+const PASTE: Duration = Duration::from_millis(1500);
+/// A bigger clipboard of the user is not kept.
+const KEEP: u64 = 16 << 20;
+
+/// What the clipboard offers: the same bytes under each type.
+#[derive(Clone, Default)]
+struct Offer {
+    types: Vec<String>,
+    data: Vec<u8>,
 }
 
+impl Offer {
+    fn text(text: &str) -> Offer {
+        Offer {
+            types: TEXT.map(String::from).to_vec(),
+            data: text.as_bytes().to_vec(),
+        }
+    }
+}
+
+/// A pipe from the desktop, which may be a non-blocking one: waits for the
+/// other side, but not for ever.
+struct Patient(std::fs::File);
+
+impl Patient {
+    fn wait<T>(mut turn: impl FnMut() -> std::io::Result<T>) -> std::io::Result<T> {
+        let start = std::time::Instant::now();
+        loop {
+            match turn() {
+                Err(err) if err.kind() == std::io::ErrorKind::WouldBlock && start.elapsed() < PASTE => {
+                    std::thread::sleep(Duration::from_millis(3));
+                }
+                other => return other,
+            }
+        }
+    }
+}
+
+impl Read for Patient {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        Patient::wait(|| self.0.read(buf))
+    }
+}
+
+impl Write for Patient {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        Patient::wait(|| self.0.write(buf))
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.0.flush()
+    }
+}
+
+/// The clipboard of a remote desktop session.
+struct Clipboard {
+    conn: Connection,
+    handle: OwnedObjectPath,
+    offer: Arc<Mutex<Offer>>,
+    /// The types of what another app copied; None while the clipboard is ours.
+    theirs: Arc<Mutex<Option<Vec<String>>>>,
+    fetched: Receiver<()>,
+}
+
+impl Clipboard {
+    fn new(session: &PortalSession) -> Result<Clipboard, String> {
+        let (conn, handle) = (session.conn.clone(), session.handle.clone());
+        let proxy = zbus::blocking::proxy::Builder::<zbus::blocking::Proxy>::new(&conn)
+            .destination(DESTINATION)
+            .map_err(e)?
+            .path(OBJECT)
+            .map_err(e)?
+            .interface(CLIPBOARD)
+            .map_err(e)?
+            .cache_properties(CacheProperties::No)
+            .build()
+            .map_err(e)?;
+        let changes = proxy.receive_signal("SelectionOwnerChanged").map_err(e)?;
+        let transfers = proxy.receive_signal("SelectionTransfer").map_err(e)?;
+        let (offer, theirs) = (Arc::new(Mutex::new(Offer::default())), Arc::new(Mutex::new(None)));
+        let (told, fetched) = channel();
+        let (known, ours) = (theirs.clone(), handle.clone());
+        let thread = |name: &str| std::thread::Builder::new().name(name.into());
+        thread("colleo-clipboard-owner")
+            .spawn(move || {
+                for msg in changes {
+                    if let Ok((h, o)) = msg
+                        .body()
+                        .deserialize::<(OwnedObjectPath, HashMap<String, OwnedValue>)>()
+                        && h == ours
+                    {
+                        let own = matches!(o.get("session_is_owner").map(|v| &**v), Some(Value::Bool(true)));
+                        *lock(&known) = (!own).then(|| o.get("mime_types").map(|v| strings(v)).unwrap_or_default());
+                    }
+                }
+            })
+            .map_err(|err| format!("clipboard thread: {err}"))?;
+        let (serve, given, ours) = (conn.clone(), offer.clone(), handle.clone());
+        thread("colleo-clipboard")
+            .spawn(move || {
+                for msg in transfers {
+                    let Ok((h, _type, serial)) = msg.body().deserialize::<(OwnedObjectPath, String, u32)>() else {
+                        continue;
+                    };
+                    if h != ours {
+                        continue;
+                    }
+                    let path = ObjectPath::from(&h);
+                    let call = |method: &str, ok: Option<bool>| match ok {
+                        None => serve.call_method(Some(DESTINATION), OBJECT, Some(CLIPBOARD), method, &(&path, serial)),
+                        Some(ok) => {
+                            serve.call_method(Some(DESTINATION), OBJECT, Some(CLIPBOARD), method, &(&path, serial, ok))
+                        }
+                    };
+                    let wrote = call("SelectionWrite", None)
+                        .and_then(|m| m.body().deserialize::<OwnedFd>())
+                        .map_err(e)
+                        .and_then(|fd| {
+                            let mut to = Patient(std::fs::File::from(std::os::fd::OwnedFd::from(fd)));
+                            let data = lock(&given).data.clone();
+                            to.write_all(&data).map_err(e)
+                        });
+                    let _ = call("SelectionWriteDone", Some(wrote.is_ok()));
+                    if wrote.is_ok() {
+                        let _ = told.send(());
+                    }
+                }
+            })
+            .map_err(|err| format!("clipboard thread: {err}"))?;
+        Ok(Clipboard {
+            conn,
+            handle,
+            offer,
+            theirs,
+            fetched,
+        })
+    }
+
+    fn set(&self, offer: Offer) -> Result<(), String> {
+        let types: Vec<&str> = offer.types.iter().map(String::as_str).collect();
+        let o = HashMap::from([("mime_types", Value::from(types))]);
+        *lock(&self.offer) = offer.clone();
+        self.conn
+            .call_method(
+                Some(DESTINATION),
+                OBJECT,
+                Some(CLIPBOARD),
+                "SetSelection",
+                &(ObjectPath::from(&self.handle), o),
+            )
+            .map(|_| ())
+            .map_err(e)
+    }
+
+    /// What the user had copied: its text, else its picture.
+    fn read(&self) -> Option<Offer> {
+        let types = lock(&self.theirs).clone()?;
+        let kind = TEXT
+            .into_iter()
+            .chain(["image/png"])
+            .find(|t| types.iter().any(|x| x == t))?;
+        let fd: OwnedFd = self
+            .conn
+            .call_method(
+                Some(DESTINATION),
+                OBJECT,
+                Some(CLIPBOARD),
+                "SelectionRead",
+                &(ObjectPath::from(&self.handle), kind),
+            )
+            .ok()?
+            .body()
+            .deserialize()
+            .ok()?;
+        // The app that owns it writes, and may never do so.
+        let (tx, rx) = channel();
+        std::thread::spawn(move || {
+            let mut data = Vec::new();
+            let from = std::fs::File::from(std::os::fd::OwnedFd::from(fd));
+            if Patient(from).take(KEEP + 1).read_to_end(&mut data).is_ok() {
+                let _ = tx.send(data);
+            }
+        });
+        let data = rx.recv_timeout(PASTE).ok().filter(|d| d.len() as u64 <= KEEP)?;
+        let types = match kind {
+            "image/png" => vec![kind.into()],
+            _ => Offer::text("").types,
+        };
+        Some(Offer { types, data })
+    }
+
+    /// Offer `text`, `paste` it, and give the user's own back.
+    fn lend(&self, text: &str, paste: impl FnOnce() -> Result<(), String>) -> Result<(), String> {
+        let mine = || lock(&self.theirs).is_none() && !lock(&self.offer).types.is_empty();
+        let before = if mine() {
+            Some(lock(&self.offer).clone())
+        } else {
+            self.read()
+        };
+        while self.fetched.try_recv().is_ok() {}
+        self.set(Offer::text(text))?;
+        // The app in front hears of the new clipboard a moment later.
+        std::thread::sleep(Duration::from_millis(80));
+        while self.fetched.try_recv().is_ok() {} // a clipboard manager reads it at once
+        let pasted = paste().and_then(|()| {
+            self.fetched
+                .recv_timeout(PASTE)
+                .map_err(|_| "the app did not take the pasted text".to_string())
+        });
+        std::thread::sleep(Duration::from_millis(80));
+        self.set(before.unwrap_or_default())?;
+        pasted
+    }
+}
+
+fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// The strings of an `as`, also the structure `(as)` some desktops send.
+fn strings(v: &Value) -> Vec<String> {
+    match v {
+        Value::Value(inner) => strings(inner),
+        Value::Structure(s) => s.fields().first().map(strings).unwrap_or_default(),
+        Value::Array(items) => items
+            .iter()
+            .filter_map(|x| match x {
+                Value::Str(s) => Some(s.to_string()),
+                _ => None,
+            })
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+// ------------------------------------------------------------------ stop shortcut
+
 /// The stop shortcut and the app's own in one portal session, so the desktop
-/// asks the user once. `pressed` hears the app's go down and up.
-pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pressed) -> Result<(), String> {
+/// asks the user once. `tx` hears the stop one from a thread, `pressed` the
+/// app's go down and up. Answers the keys the desktop bound, by id. Fails when
+/// the portal backend lacks it or the stop shortcut got no keys.
+pub fn start_shortcuts(
+    tx: Sender<monitor::Signal>,
+    extra: Bindings,
+    pressed: Pressed,
+) -> Result<HashMap<String, String>, String> {
     const GS: &str = "org.freedesktop.portal.GlobalShortcuts";
     let mut p = Portal::connect()?;
-    // An unsandboxed client must name an app id on the bus before it can bind
-    // GlobalShortcuts; GNOME refuses with "An app id is required" (public
-    // #906). Registering must be the connection's first portal call, and it
-    // is best-effort: older portals have no Registry (monitor::bind_error).
-    let app_id = monitor::app_id(std::env::var("COLLEO_APP_ID").ok());
-    let registered = p
-        .conn
-        .call_method(
-            Some(DESTINATION),
-            OBJECT,
-            Some("org.freedesktop.host.portal.Registry"),
-            "Register",
-            &(app_id.as_str(), Options::new()),
-        )
-        .map(|_| ())
-        .map_err(e);
     let session = p.create_session(GS)?;
     let token = p.token();
     let mut o = Options::new();
@@ -531,7 +817,10 @@ pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pr
     let mut props: HashMap<&str, Value> = HashMap::new();
     props.insert("description", Value::from("Stop Colleo (everything it is doing)"));
     props.insert("preferred_trigger", Value::from(monitor::STOP_SHORTCUT_TRIGGER));
-    let mut shortcuts = vec![(monitor::STOP_SHORTCUT_ID, props)];
+    let mut shortcuts = vec![(
+        monitor::portal_id(monitor::STOP_SHORTCUT_ID, monitor::STOP_SHORTCUT_TRIGGER),
+        props,
+    )];
     let triggers: Vec<(&str, String)> = extra.iter().map(|(id, s)| (*id, s.trigger())).collect();
     for (id, trigger) in &triggers {
         let what = match *id {
@@ -545,7 +834,7 @@ pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pr
             ("description", Value::from(what)),
             ("preferred_trigger", Value::from(trigger.as_str())),
         ]);
-        shortcuts.push((id, props));
+        shortcuts.push((monitor::portal_id(id, trigger), props));
     }
     let results = p
         .request(
@@ -554,10 +843,16 @@ pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pr
             &token,
             &(ObjectPath::from(&session), shortcuts, "", o),
         )
-        .map_err(|err| monitor::bind_error(err, &app_id, &registered))?;
+        .map_err(|err| monitor::bind_error(err, &p.app_id, &p.registered))?;
     // Only a shortcut the compositor bound to real keys can stop the agent.
-    let bound = results.get("shortcuts").map(|v| parse_shortcuts(v)).unwrap_or_default();
-    monitor::bound_trigger(&bound).map_err(|err| monitor::bind_error(err, &app_id, &registered))?;
+    let bound: Vec<(String, String)> = results
+        .get("shortcuts")
+        .map(|v| parse_shortcuts(v))
+        .unwrap_or_default()
+        .into_iter()
+        .map(|(id, keys)| (monitor::own_id(&id).to_string(), keys))
+        .collect();
+    monitor::bound_trigger(&bound).map_err(|err| monitor::bind_error(err, &p.app_id, &p.registered))?;
     let proxy = zbus::blocking::proxy::Builder::<zbus::blocking::Proxy>::new(&p.conn)
         .destination(DESTINATION)
         .map_err(e)?
@@ -579,9 +874,9 @@ pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pr
                     .body()
                     .deserialize::<(OwnedObjectPath, String, u64, HashMap<String, OwnedValue>)>()
                     && handle == ours
-                    && monitor::shortcut_activated(&id).is_none()
+                    && monitor::shortcut_activated(monitor::own_id(&id)).is_none()
                 {
-                    up(&id, false);
+                    up(monitor::own_id(&id), false);
                 }
             }
         })
@@ -600,18 +895,19 @@ pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pr
                 if handle != session {
                     continue;
                 }
-                match monitor::shortcut_activated(&id) {
+                let id = monitor::own_id(&id);
+                match monitor::shortcut_activated(id) {
                     Some(ev) => {
                         if tx.send(ev).is_err() {
                             return;
                         }
                     }
-                    None => pressed(&id, true),
+                    None => pressed(id, true),
                 }
             }
         })
         .map_err(|err| format!("shortcut thread: {err}"))?;
-    Ok(())
+    Ok(bound.into_iter().collect())
 }
 
 #[cfg(test)]

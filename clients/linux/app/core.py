@@ -10,6 +10,7 @@ Behaviour follows app/Sources/ColleoApp/AppState.swift and BuddyModel.swift.
 
 import base64
 import re
+import sys
 import time
 
 import judge
@@ -50,6 +51,13 @@ DONE = {
 DRAWN = ("box", "highlight", "circle", "ellipse", "line", "arrow", "stroke", "pen", "marker", "step", "label", "text")
 
 
+DESK_ASKS = "Your desktop asks first: choose what to share and press Share. If it asks about shortcuts, press Add."
+DESK_ASKS_HANDS = "Your desktop asks first: turn on “Allow Remote Interaction”, then press Share. If it asks about shortcuts, press Add."
+DESK_ASKS_ONE = (
+    "Your desktop asks first: choose the window of {0} and press Share. If it asks about shortcuts, press Add."
+)
+
+
 class Port:
     """What the app needs from the computer. The window layer fills it in."""
 
@@ -66,6 +74,9 @@ class Port:
     def focus_back(self): ...
     def asks_for_pointer(self):  # the desktop puts it to the user when a session starts
         return False
+
+    def stop_keys(self):  # what to press where no app may watch for Esc, else None
+        return None
 
     def typing(self): ...  # -> whether the bar has the keyboard
     def speak(self, text): ...
@@ -130,6 +141,8 @@ class App(Choosing, Teaming, Wizard):
         self.port, self.settings, self.history, self.memory, self.words = port, settings, history, memory, words
         self.status = "off"  # off, connecting, connected, unreachable
         self.note = ""
+        self.bound_keys = {}
+        self.desk_waits = False  # the desktop's own dialog is up
         self.ready = {}
         self.consent = None  # who would receive data, waiting for the user's word
         self.hello = None
@@ -200,8 +213,8 @@ class App(Choosing, Teaming, Wizard):
     @property
     def private(self):
         """The same for the client: by process, as two copies of an app share a name."""
-        chosen = self.settings["captureMode"] == "app"
-        return self.bound if chosen or not self.bound else f"pid:{self.front[1]}"
+        in_it = self.bound and self.front and self.front[0] == self.bound  # of two copies, the one the user is in
+        return f"pid:{self.front[1]}" if in_it else self.bound
 
     @property
     def bound_pid(self):
@@ -263,7 +276,7 @@ class App(Choosing, Teaming, Wizard):
         if self.missing_key and not self.looking and not (self.demo or {}).get("instant"):
             self.wanted.clear()
             return self.show_problem(f"{self.settings['provider']} needs a key. Add it in Settings, Model & Voice.")
-        self.status, self.note = "connecting", "Starting Colleo on this Mac"
+        self.status, self.note, self.desk_waits = "connecting", "Starting Colleo on this Mac", False
         self.hello = self.greeting()
         self.port.changed()
         hello = self.hello
@@ -274,12 +287,25 @@ class App(Choosing, Teaming, Wizard):
             if why:
                 return self.lost(why, again=False)
             self.port.send({**hello, "brain": url})
+            if self.port.asks_for_pointer():  # a Wayland desktop puts its own questions first
+                self.port.later(1.5, lambda: self.desk_asks(hello))
 
         if self.looking:
             return self.port.start_brain(self.wizard_spec(), ([], {}), started, keys=False)
         self.port.start_brain(
             models.spec(self.settings["provider"], self.settings["model"]), self.brain_options(), started
         )
+
+    def desk_asks(self, hello):
+        """Say what the desktop's own dialogs wait for; nothing goes on until they are answered."""
+        if hello is self.hello and self.status == "connecting" and not self.consent:
+            self.note = (
+                self.words(DESK_ASKS_ONE, self.bound)
+                if self.bound
+                else self.words(DESK_ASKS_HANDS if self.mode == "drive" else DESK_ASKS)
+            )
+            self.desk_waits = True
+            self.port.changed()
 
     def reconnect(self):
         """A setting that a session is made with has changed."""
@@ -306,6 +332,10 @@ class App(Choosing, Teaming, Wizard):
         if self.wizard_failed(why):
             return
         was_up = self.status == "connected" or self.attempt > 0
+        plain = None if was_up else notices.start(why, self.bound or "")
+        if plain:
+            print(f"colleo: {why}", file=sys.stderr)
+            why = self.words(*plain)
         in_call = self.call
         self.end_live()
         self.drop_session()
@@ -464,6 +494,10 @@ class App(Choosing, Teaming, Wizard):
         elif down and name == "colleo-call":
             self.act_call()
 
+    def on_shortcuts(self, e):
+        """The keys the desktop really bound: the user may have changed them in its dialog."""
+        self.bound_keys = e["keys"]
+
     def on_shortcut_problem(self, e):
         trigger, _, why = e["text"].partition(": ")
         combo = trigger.lower().replace("logo", "super")
@@ -506,7 +540,14 @@ class App(Choosing, Teaming, Wizard):
     def brain_error(self, d):
         if d.get("code") == "team":
             self.port.page({"t": "problem", "text": d["message"]})
-        self.notify(notices.error(d.get("code"), d["message"]))
+        self.notify(notices.error(d.get("code"), self.plain(d["message"])))
+
+    def plain(self, text):
+        """The brain's reason, or what this computer knows better: why it got no picture."""
+        if "no frames captured" not in text:
+            return text
+        one = self.settings["captureMode"] == "app" or self.mode == "background"
+        return notices.capture(self.capture_problem, one) if self.capture_problem else notices.NO_PICTURE
 
     def brain_run_state(self, d):
         self.run_state = {"reason": None, **d}
@@ -551,7 +592,7 @@ class App(Choosing, Teaming, Wizard):
         elif run in self.stopped_by_user:
             self.stopped_by_user.discard(run)
         else:
-            self.show_problem(note or "The task stopped before it could finish.")
+            self.show_problem(self.plain(note) or "The task stopped before it could finish.")
 
     def brain_clock_report(self, d):
         if step := self.step(d["cmd_id"]):
@@ -1274,9 +1315,9 @@ class App(Choosing, Teaming, Wizard):
 
     def show_problem(self, text, short=None, state="error"):
         self.problem = state == "error"
-        self.answer = text.strip() if self.problem else self.words(text)
+        self.answer = text = self.words(text.strip())
         self.dialogue = True
-        self.set_state(state, short or notices.fit(text))
+        self.set_state(state, notices.fit(self.words(short) if short else text))
         self.port.changed()
 
     # ---- what the pages show
@@ -1330,7 +1371,11 @@ class App(Choosing, Teaming, Wizard):
         if self.companion != "idle":
             return w(self.label) if self.label else w(WORDS[self.companion])
         if self.status == "connecting":
-            return w("Connecting…")
+            if not self.desk_waits:
+                return w("Connecting…")
+            if self.mode == "drive":
+                return w("Allow interaction, then Share")
+            return w("Choose {0}, then Share", self.bound) if self.bound else w("Choose Share in the dialog")
         if self.answer and not self.problem:
             return re.sub(r"\*\*(.+?)\*\*", r"\1", self.answer)  # one plain line
         return w("Ready")
@@ -1353,7 +1398,7 @@ class App(Choosing, Teaming, Wizard):
                 seen.add(t["title"])
                 recent.append(t["title"])
         return {
-            "status": self.status, "note": w(self.note) if self.note else "", "orb": self.orb,
+            "status": self.status, "stopKey": self.port.stop_keys(), "note": w(self.note) if self.note else "", "orb": self.orb,
             "prompt": shown, "highlight": self.highlight, "focus": self.focus,
             "bar": bool(self.expanded or self.listening or self.call or q),
             "voice": bool(self.listening or self.live), "listening": bool(self.listening), "live": self.live,

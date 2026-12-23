@@ -5,11 +5,13 @@ use colleo_client_core::app::{self, Hello, Parts};
 
 use crate::hotkeys::{Bindings, CALL, OPEN, STOP, Shortcut, TALK, WALKIE};
 
-pub const USAGE: &str = "usage: colleo-linux app [--talk ctrl+space] [--open super+shift+space] [--call KEYS] [--walkie KEYS] [--stop KEYS] [--fake]";
+pub const USAGE: &str = "usage: colleo-linux app [--talk ctrl+space] [--open super+shift+space] [--call KEYS] [--walkie KEYS] [--stop KEYS] [--now] [--fake]";
 
 #[derive(Debug, Default, PartialEq)]
 pub struct AppArgs {
     pub bindings: Bindings,
+    /// Bind them before the first session, also where the desktop asks the user about it.
+    pub now: bool,
     pub fake: bool,
 }
 
@@ -20,6 +22,10 @@ pub fn parse_args(args: &[String]) -> Result<AppArgs, String> {
         let id = match flag.as_str() {
             "--fake" => {
                 out.fake = true;
+                continue;
+            }
+            "--now" => {
+                out.now = true;
                 continue;
             }
             "--talk" => TALK,
@@ -64,7 +70,7 @@ pub fn main(args: &[String]) -> i32 {
     }
     #[cfg(target_os = "linux")]
     {
-        crate::linux::bind_shortcuts(args.bindings);
+        crate::linux::bind_shortcuts(args.bindings, args.now);
         app::main(crate::CLIENT_NAME, crate::linux::app_parts)
     }
     #[cfg(not(target_os = "linux"))]
@@ -102,7 +108,8 @@ mod tests {
     #[test]
     fn arguments_name_only_shortcuts() {
         let s = |v: &[&str]| parse_args(&v.iter().map(|x| x.to_string()).collect::<Vec<_>>());
-        let a = s(&["--talk", "ctrl+space", "--open", "super+shift+space"]).unwrap();
+        let a = s(&["--talk", "ctrl+space", "--now", "--open", "super+shift+space"]).unwrap();
+        assert!(a.now && !a.fake);
         assert_eq!(a.bindings.iter().map(|(id, _)| *id).collect::<Vec<_>>(), [TALK, OPEN]);
         assert!(s(&["--talk"]).is_err());
         assert!(

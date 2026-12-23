@@ -1216,6 +1216,9 @@ def test_the_scripts_of_a_page_fit_together(page, tmp_path):
     whole.write_text("\n".join((APP / "ui" / f).read_text() for f in pages()[page]))
     out = subprocess.run(["node", "--check", whole], capture_output=True, text=True)
     assert out.returncode == 0, out.stderr
+    # Node lets the later of two functions replace the first without a word.
+    names = re.findall(r"^(?:async )?function\*? ?([\w$]+)", whole.read_text(), re.MULTILINE)
+    assert len(names) == len(set(names)), sorted(n for n in set(names) if names.count(n) > 1)
 
 
 PYTHON = os.environ.get("COLLEO_PYTHON", "/usr/bin/python3")  # as in scripts/linux-app.sh
@@ -1229,10 +1232,18 @@ a.Ui.start_client = lambda self: None
 ui = a.Ui()
 wrong = []
 def open_all():
+    ui.from_client(ui.client, PICTURE)  # with no window open
+    ui.pip.view.page.call("picture", PICTURE)
     for name in ("settings", "history", "setup", "dashboard", "chat", "meeting"):
         ui.open_window(name)
     GLib.timeout_add(200, look)
     return False
+PICTURE = {"event": "peek", "jpeg": "", "region": [0, 0, 80, 60], "window": [0, 0, 80, 60], "covered": []}
+LIVE = "(() => { let text; try { const s = new Surface(() => {}); s.show({ app: 'x', state: 'Working' }); document.body.append(s.el); text = s.area.querySelector('.wait').hidden + ' ' + s.area.querySelector('.shot').hidden; } catch (e) { text = String(e); } post('live', { text }); })()"
+def live(self, view, text):
+    print("picture", text, flush=True)
+    ui.windows["setup"].page.run_javascript(STEPS_, None, None)
+a.Ui.ui_live = live
 tries = [0]
 def look():
     tries[0] += 1
@@ -1240,7 +1251,7 @@ def look():
     if not all(v.page.ready for v in views) and tries[0] < 100:
         return True
     print("ready", sum(v.page.ready for v in views), "of", len(views), flush=True)
-    ui.windows["setup"].page.run_javascript(STEPS_, None, None)
+    ui.pip.view.page.run_javascript(LIVE, None, None)
     GLib.timeout_add(8000, ui.finish)
     return False
 def drawn(self, view, text):
@@ -1273,6 +1284,7 @@ def test_the_app_starts_and_every_page_loads(tmp_path):
     assert "ready 12 of 12" in out.stdout, out.stdout[-3000:] + out.stderr[-3000:]
     steps = " ".join(f"{s}:ok" for s in app.wizard.STEPS)
     assert f"steps {steps}" in out.stdout, "a page of the setup wizard is empty: " + out.stdout[-2000:]
+    assert "picture true false" in out.stdout, "the live preview shows no picture: " + out.stdout[-2000:]
     broken = re.search(r"[A-Za-z]Error:|CONSOLE JS ERROR|Traceback", out.stdout + out.stderr)
     assert not broken, out.stdout[-3000:] + out.stderr[-3000:]
 
@@ -1415,7 +1427,7 @@ def test_a_lost_connection_says_which_try_it_is_and_when_it_gives_up(tmp_path):
 def test_live_says_which_setting_keeps_it_off(tmp_path):
     a, port = connected(tmp_path, voiceSource="provider", voiceLocal=True)
     a.act_voice()
-    assert not a.live and not port.mic and "turn off Voice stays on this Mac" in a.answer
+    assert not a.live and not port.mic and "turn off Voice stays on this computer" in a.answer
 
 
 def test_a_microphone_that_gives_nothing_is_named_and_closed(tmp_path):
@@ -1581,3 +1593,54 @@ def test_two_failed_starts_after_an_update_offer_the_version_before(tmp_path):
     u.brain(False)
     u.brain(False)
     assert u.back_to is None, "it has worked"
+
+
+def test_what_the_client_cannot_begin_with_is_said_in_plain_words(tmp_path):
+    said = {
+        "--private gedit: 2 running instances; pick one with --private pid:N (5, 6)": "More than one gedit is open.",
+        "--private gedit: no app with a window or accessibility tree has that name": "gedit is not open.",
+        "the user cancelled the portal dialog": "Colleo sees nothing until",
+        "background mode needs a way to stop the agent (Esc twice on X11)": "This desktop gives Colleo no shortcut",
+        "pipewire: timed out waiting for the first frame": "The desktop did not share the screen.",
+        "something new": "something new",
+    }
+    for i, (why, plain) in enumerate(said.items()):
+        (tmp_path / str(i)).mkdir()
+        ui, _ = make(tmp_path / str(i), captureMode="app", privateApp="gedit")
+        ui.lost(why, again=False)
+        assert ui.answer.startswith(plain) and "--private" not in ui.answer, ui.answer
+
+
+def test_of_two_copies_of_the_shared_app_the_one_the_user_is_in(tmp_path):
+    ui, _ = make(tmp_path, captureMode="app", privateApp="gedit")
+    ui.front = ("gedit", 7)
+    assert ui.private == "pid:7"
+    ui.front = ("firefox", 8)
+    assert ui.private == "gedit"
+
+
+def test_a_wayland_desktop_says_which_keys_stop_colleo():
+    d = app.desktop
+    assert d.described("按下 <Shift><Control>Escape") == "Ctrl + Shift + Esc"
+    assert d.described("Press <Control>space") == "Ctrl + Space"
+    assert d.described("Meta+Esc") == "Meta+Esc" and d.described("") == ""
+
+
+def test_the_desktops_own_dialogs_are_explained_while_they_wait(tmp_path):
+    for i, (settings, words) in enumerate(
+        [
+            ({"mode": "guide"}, "choose what to share"),
+            ({"mode": "drive", "driveConsent": True}, "Allow Remote Interaction"),
+            ({"mode": "guide", "captureMode": "app", "privateApp": "gedit"}, "the window of gedit"),
+        ]
+    ):
+        (tmp_path / str(i)).mkdir()
+        ui, port = make(tmp_path / str(i), provider="Local", **settings)
+        ui.hello = {"mode": settings["mode"]}
+        ui.status = "connecting"
+        ui.desk_asks({})
+        assert not ui.desk_waits, "that session is gone"
+        ui.desk_asks(ui.hello)
+        assert words in ui.note and ui.work != "Connecting…"
+        ui.on_ready({"event": "ready"})
+        assert not ui.note

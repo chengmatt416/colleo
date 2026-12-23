@@ -265,7 +265,12 @@ pub fn main(client_name: &str, build: Build) -> i32 {
                 return;
             }
         }
-        // Dropping the sender is the quit.
+        // Dropping the sender is the quit. A start that waits for the user in
+        // a dialog of the desktop does not hear it, so nothing outlives the
+        // interface by more than this.
+        drop(tx);
+        std::thread::sleep(std::time::Duration::from_secs(4));
+        std::process::exit(0);
     });
     serve(client_name, build, Rc::new(rx), Rc::new(|v: Value| print(&v)));
     0

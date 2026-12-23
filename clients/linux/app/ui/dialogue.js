@@ -160,7 +160,7 @@ function build(s) {
     out.push(chip(T("Plan · {0} of {1}", counted.filter((x) => x.status === "done").length, counted.length), () => post("plan_open", { on: true })));
   }
   if (s.run.paused) out.push(h("div.chips", chip(T("Stop"), () => post("stop")), s.handsOn ? chip(T("Hand back"), () => post("preview_take"), { filled: true }) : chip(T("Resume"), () => post("resume"), { filled: true })));
-  else if (s.run.takeover) out.push(h("div.hint.glass", { "data-hit": true }, T("Move the mouse to pause · Esc twice stops")));
+  else if (s.run.takeover) out.push(h("div.hint.glass", { "data-hit": true }, s.stopKey ? T("{0} stops everything", s.stopKey) : T("Move the mouse to pause · Esc twice stops")));
   else if (s.answer && !s.busy && s.answer.length > 60) {
     out.push(h("div.bubble.glass", { "data-hit": true, style: { "text-align": "left" } }, markdown(s.answer)),
       h("div.chips", chip(T("Copy"), () => post("copy_answer")), s.mode === "background" || s.mode === "drive" ? chip(T("Insert"), () => post("insert_answer")) : null, chip(T("Dismiss"), () => post("dismiss"))));

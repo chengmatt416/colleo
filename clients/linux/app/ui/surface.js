@@ -6,19 +6,19 @@
 // The picture of a live window: it keeps the window's shape, so marks land on it.
 // `area` holds it and is as large as there is room.
 const shots = {}; // who -> the last picture and where it is from
-const sizes = new ResizeObserver((all) => all.forEach((e) => settle(e.target)));
+const sizes = new ResizeObserver((all) => all.forEach((e) => fitShot(e.target)));
 function liveArea(who, ...more) {
   const area = h("div.area", { "data-live": who, "data-keep": true, "data-id": "live-" + who }, h("div.shot", h("div.clip", h("img", { alt: "" })), h("div.marks"), svg("21 17.9 19.2 21", 16, 18, "M24.5 19L24.5 35.5L28.6 31.8L31.4 37.8L34 36.6L31.3 30.7L36.7 30.3Z", 1.8, "ghost"), more), h("div.wait"));
   sizes.observe(area);
-  if (shots[who]) paint(area, shots[who]);
+  if (shots[who]) putShot(area, shots[who]);
   return area;
 }
-function paint(area, e) {
+function putShot(area, e) {
   area._shot = e;
   area.querySelector("img").src = "data:image/jpeg;base64," + e.jpeg;
-  settle(area);
+  fitShot(area);
 }
-function settle(area) {
+function fitShot(area) {
   const box = area.querySelector(".shot"), shot = area._shot;
   area.querySelector(".wait").hidden = !!shot;
   box.hidden = !shot;
@@ -42,7 +42,7 @@ window.picture = (e) => { // `who`: whose window; "colleo": Colleo's own work
   const who = e.who || "colleo";
   if (e.gone) return void delete shots[who];
   shots[who] = e;
-  for (const area of document.querySelectorAll("[data-live]")) if (area.dataset.live === who) paint(area, e);
+  for (const area of document.querySelectorAll("[data-live]")) if (area.dataset.live === who) putShot(area, e);
 };
 
 class Surface {
@@ -72,7 +72,7 @@ class Surface {
     card.querySelector(".intent").textContent = s.intent || "";
     card.querySelector(".intent").hidden = !s.intent;
     this.area._cursor = s.cursor;
-    settle(this.area);
+    fitShot(this.area);
   }
 
   steer(on) {
