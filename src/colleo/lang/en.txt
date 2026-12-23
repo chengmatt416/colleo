@@ -1281,7 +1281,7 @@ Or go back and pick the Demo model.
 in {0} ms
 Turn it on here or later in Settings > Privacy.
 macOS asks you once
-$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.
+Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.
 1. Scan this with your phone or iPad
 2. If it asks, enter this code
 2. Enter this code
@@ -1669,3 +1669,16 @@ Code for your authenticator app
 {0}% done
 Expanded
 Collapsed
+Open my authenticator app
+One of your recovery codes
+Use this code
+Open your authenticator app and enter the 6 digits for Colleo.
+I lost my authenticator app
+Copy the codes
+Save as a file
+Your account is ready
+Our server opens soon.
+Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.
+Get Colleo for Mac
+An account without a plan is deleted after 30 days. You can create it again at any time.
+You can create your account now. The app on your Mac works without one.

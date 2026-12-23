@@ -1346,7 +1346,7 @@ Veya geri dönüp Demo modelini seçin.
 {0} ms içinde
 Buradan veya daha sonra Ayarlar > Gizlilik bölümünden açın.
 macOS size bir kez sorar
-Ayda $4. Google ile giriş yapın, bir kod tarayın, bitti. Her şey bu Mac'te mühürlenir, böylece sunucu okuyamaz.
+Yakında, ayda 4 $. Google ile giriş yapın, bir kod taratın, tamam. Her şey bu Mac'te mühürlü, bu yüzden sunucu okuyamaz.
 1. Bunu telefonunuzla veya iPad'inizle tarayın
 2. Sorarsa bu kodu girin
 2. Bu kodu girin
@@ -1753,3 +1753,17 @@ Kimlik doğrulama uygulamanız için kod
 %{0} tamamlandı
 Genişletildi
 Daraltıldı
+Kimlik doğrulama uygulamamı aç
+Kurtarma kodlarınızdan biri
+Bu kodu kullan
+Kimlik doğrulama uygulamanızı açın ve Colleo için 6 haneli kodu girin.
+Kimlik doğrulama uygulamamı kaybettim
+Kodları kopyala
+Dosya olarak kaydet
+Hesabınız hazır
+Sunucumuz yakında açılıyor.
+#1681
+O zamana kadar Colleo'yu Mac'inizde kullanın veya telefonunuzu kendi Cloudflare hesabınız üzerinden bağlayın. İkisi de ücretsizdir.
+Mac için Colleo'yu edinin
+Planı olmayan hesaplar 30 gün sonra silinir. İstediğiniz zaman yeniden oluşturabilirsiniz.
+Hesabınızı şimdi oluşturabilirsiniz. Mac'inizdeki uygulama hesap olmadan da çalışır.

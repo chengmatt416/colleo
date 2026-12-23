@@ -1282,7 +1282,7 @@
 "in {0} ms": "σε {0} ms",
 "Turn it on here or later in Settings > Privacy.": "Ενεργοποιήστε το εδώ ή αργότερα στις Ρυθμίσεις > Απόρρητο.",
 "macOS asks you once": "το macOS σάς ρωτάει μία φορά",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "$4 τον μήνα. Συνδεθείτε με Google, σαρώστε έναν κωδικό, έτοιμο. Όλα σφραγίζονται σε αυτό το Mac, ώστε ο διακομιστής να μην μπορεί να τα διαβάσει.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Έρχεται σύντομα, με $4 τον μήνα. Συνδεθείτε με Google, σαρώστε έναν κωδικό, έτοιμο. Όλα είναι σφραγισμένα σε αυτό το Mac, ώστε ο διακομιστής να μην μπορεί να τα διαβάσει.",
 "1. Scan this with your phone or iPad": "1. Σαρώστε το με το τηλέφωνο ή το iPad σας",
 "2. If it asks, enter this code": "2. Αν σας ζητηθεί, εισαγάγετε αυτόν τον κωδικό",
 "2. Enter this code": "2. Εισαγάγετε αυτόν τον κωδικό",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Κωδικός για την εφαρμογή ελέγχου ταυτότητας",
 "{0}% done": "{0}% έτοιμο",
 "Expanded": "Ανεπτυγμένο",
-"Collapsed": "Συμπτυγμένο"
+"Collapsed": "Συμπτυγμένο",
+"Open my authenticator app": "Άνοιγμα εφαρμογής ελέγχου ταυτότητας",
+"One of your recovery codes": "Ένας από τους κωδικούς ανάκτησης",
+"Use this code": "Χρήση αυτού του κωδικού",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Ανοίξτε την εφαρμογή ελέγχου ταυτότητας και εισαγάγετε τα 6 ψηφία για το Colleo.",
+"I lost my authenticator app": "Έχασα την εφαρμογή ελέγχου ταυτότητας",
+"Copy the codes": "Αντιγραφή κωδικών",
+"Save as a file": "Αποθήκευση ως αρχείο",
+"Your account is ready": "Ο λογαριασμός σας είναι έτοιμος",
+"Our server opens soon.": "Ο διακομιστής μας ανοίγει σύντομα.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Μέχρι τότε, χρησιμοποιήστε το Colleo στο Mac σας ή συνδέστε το τηλέφωνό σας μέσω του δικού σας λογαριασμού Cloudflare. Και τα δύο είναι δωρεάν.",
+"Get Colleo for Mac": "Λήψη του Colleo για Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Ένας λογαριασμός χωρίς πρόγραμμα διαγράφεται μετά από 30 ημέρες. Μπορείτε να τον δημιουργήσετε ξανά ανά πάσα στιγμή.",
+"You can create your account now. The app on your Mac works without one.": "Μπορείτε να δημιουργήσετε τον λογαριασμό σας τώρα. Η εφαρμογή στο Mac σας λειτουργεί και χωρίς αυτόν."
 }

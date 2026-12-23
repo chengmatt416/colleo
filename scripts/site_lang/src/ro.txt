@@ -317,7 +317,7 @@ Pagină de tipărit pregătită
 Vezi tot ce face
 Ce face toată ziua
 În aplicațiile tale
-Face clic și tastează în aplicațiile pe care le ai, într-o fereastră din spatele ferestrei tale. Cursorul tău rămâne liber.
+Face clic și tastează în aplicațiile pe care le ai, într-o fereastră din spatele tău. Cursorul tău rămâne liber.
 Factură
 Munca ta
 O apăsare deschide o linie care rămâne activă. Vorbește, întrerupe, răzgândește-te. Colleo se ocupă până închizi.
@@ -405,3 +405,5 @@ Toate descărcările
 Textul cu litere mici, scris mare
 Cont
 Colleo nu este afiliat cu OpenAI, Anthropic, Google, Apple sau Cloudflare.
+În curând
+pe lună, odată ce se deschide

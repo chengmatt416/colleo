@@ -1282,7 +1282,7 @@
 "in {0} ms": "خلال {0} مللي ثانية",
 "Turn it on here or later in Settings > Privacy.": "فعّله هنا أو لاحقاً في الإعدادات > الخصوصية.",
 "macOS asks you once": "يسألك macOS مرة واحدة",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "4 دولارات شهرياً. سجّل الدخول بحساب Google، امسح رمزاً، وانتهى. كل شيء مشفّر على هذا الـ Mac، فلا يمكن للخادم قراءته.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "قريباً، مقابل 4 دولارات شهرياً. سجّل الدخول عبر Google، امسح رمزاً، وانتهى الأمر. كل شيء محمي على هذا الـ Mac، لذا لا يمكن للخادم قراءته.",
 "1. Scan this with your phone or iPad": "1. امسح هذا بهاتفك أو iPad",
 "2. If it asks, enter this code": "2. إذا طُلب منك، أدخل هذا الرمز",
 "2. Enter this code": "2. أدخل هذا الرمز",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "رمز لتطبيق المصادقة",
 "{0}% done": "اكتمل {0}%",
 "Expanded": "موسّع",
-"Collapsed": "مطوي"
+"Collapsed": "مطوي",
+"Open my authenticator app": "فتح تطبيق المصادقة",
+"One of your recovery codes": "أحد رموز الاسترداد",
+"Use this code": "استخدام هذا الرمز",
+"Open your authenticator app and enter the 6 digits for Colleo.": "افتح تطبيق المصادقة وأدخل الأرقام الستة الخاصة بـ Colleo.",
+"I lost my authenticator app": "فقدت تطبيق المصادقة",
+"Copy the codes": "نسخ الرموز",
+"Save as a file": "حفظ كملف",
+"Your account is ready": "حسابك جاهز",
+"Our server opens soon.": "سيبدأ تشغيل خادمنا قريباً.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "حتى ذلك الحين، استخدم Colleo على Mac، أو صل هاتفك عبر حسابك في Cloudflare. كلاهما مجاني.",
+"Get Colleo for Mac": "احصل على Colleo لـ Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "يُحذف الحساب الذي لا يحتوي على باقة بعد 30 يوماً. يمكنك إنشاؤه مجدداً في أي وقت.",
+"You can create your account now. The app on your Mac works without one.": "يمكنك إنشاء حسابك الآن. يعمل التطبيق على Mac بدونه."
 }

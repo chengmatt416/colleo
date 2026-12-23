@@ -405,3 +405,5 @@ Ollama, LM Studio, vLLM
 Мелкий шрифт, крупным шрифтом
 Учётная запись
 Colleo не связана с OpenAI, Anthropic, Google, Apple или Cloudflare.
+Скоро
+в месяц, когда откроется

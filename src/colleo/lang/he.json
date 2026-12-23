@@ -1282,7 +1282,7 @@
 "in {0} ms": "תוך {0} מ״ש",
 "Turn it on here or later in Settings > Privacy.": "הפעילו זאת כאן או אחר כך בהגדרות > פרטיות.",
 "macOS asks you once": "macOS שואלת אתכם פעם אחת",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "4$ לחודש. התחברו עם Google, סרקו קוד, וזהו. הכל חתום ב-Mac הזה, כך שהשרת לא יכול לקרוא את זה.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "בקרוב, ב-$4 לחודש. מתחברים עם Google, סורקים קוד, וזהו. הכול חתום ב-Mac הזה, כך שהשרת לא יכול לקרוא את זה.",
 "1. Scan this with your phone or iPad": "1. סרקו זאת עם הטלפון או ה-iPad",
 "2. If it asks, enter this code": "2. אם תתבקשו, הזינו קוד זה",
 "2. Enter this code": "2. הזינו קוד זה",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "קוד לאפליקציית האימות שלכם",
 "{0}% done": "{0}% הושלמו",
 "Expanded": "מורחב",
-"Collapsed": "מכווץ"
+"Collapsed": "מכווץ",
+"Open my authenticator app": "פתח את אפליקציית האימות שלי",
+"One of your recovery codes": "אחד מקודי השחזור שלך",
+"Use this code": "השתמש בקוד זה",
+"Open your authenticator app and enter the 6 digits for Colleo.": "פתח את אפליקציית האימות שלך והזן את 6 הספרות עבור Colleo.",
+"I lost my authenticator app": "איבדתי את אפליקציית האימות שלי",
+"Copy the codes": "העתק את הקודים",
+"Save as a file": "שמור כקובץ",
+"Your account is ready": "החשבון שלך מוכן",
+"Our server opens soon.": "השרת שלנו ייפתח בקרוב.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "עד אז, השתמש ב-Colleo ב-Mac שלך, או חבר את הטלפון דרך חשבון Cloudflare משלך. שתי האפשרויות חינמיות.",
+"Get Colleo for Mac": "הורד את Colleo ל-Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "חשבון ללא תוכנית נמחק לאחר 30 יום. ניתן ליצור אותו מחדש בכל עת.",
+"You can create your account now. The app on your Mac works without one.": "ניתן ליצור את החשבון שלך כעת. האפליקציה ב-Mac שלך עובדת גם בלי חשבון."
 }

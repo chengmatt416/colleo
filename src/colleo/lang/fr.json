@@ -1282,7 +1282,7 @@
 "in {0} ms": "en {0} ms",
 "Turn it on here or later in Settings > Privacy.": "Activez-le ici ou plus tard dans Réglages > Confidentialité.",
 "macOS asks you once": "macOS vous le demande une fois",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "4 $ par mois. Connectez-vous avec Google, scannez un code, et voilà. Tout est scellé sur ce Mac, le serveur ne peut donc pas le lire.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Bientôt disponible, à 4 $ par mois. Connectez-vous avec Google, scannez un code, et c'est tout. Tout est scellé sur ce Mac, le serveur ne peut donc pas le lire.",
 "1. Scan this with your phone or iPad": "1. Scannez ceci avec votre téléphone ou iPad",
 "2. If it asks, enter this code": "2. S'il le demande, saisissez ce code",
 "2. Enter this code": "2. Saisissez ce code",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Code pour votre app d’authentification",
 "{0}% done": "{0} % terminé",
 "Expanded": "Développé",
-"Collapsed": "Réduit"
+"Collapsed": "Réduit",
+"Open my authenticator app": "Ouvrir mon app d’authentification",
+"One of your recovery codes": "L’un de vos codes de secours",
+"Use this code": "Utiliser ce code",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Ouvrez votre app d’authentification et saisissez les 6 chiffres pour Colleo.",
+"I lost my authenticator app": "J’ai perdu mon app d’authentification",
+"Copy the codes": "Copier les codes",
+"Save as a file": "Enregistrer dans un fichier",
+"Your account is ready": "Votre compte est prêt",
+"Our server opens soon.": "Notre serveur ouvre bientôt.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "En attendant, utilisez Colleo sur votre Mac ou connectez votre téléphone via votre propre compte Cloudflare. Les deux sont gratuits.",
+"Get Colleo for Mac": "Obtenir Colleo pour Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Un compte sans abonnement est supprimé après 30 jours. Vous pourrez le recréer à tout moment.",
+"You can create your account now. The app on your Mac works without one.": "Vous pouvez créer votre compte maintenant. L’app sur votre Mac fonctionne sans compte."
 }

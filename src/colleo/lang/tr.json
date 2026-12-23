@@ -1282,7 +1282,7 @@
 "in {0} ms": "{0} ms içinde",
 "Turn it on here or later in Settings > Privacy.": "Buradan veya daha sonra Ayarlar > Gizlilik bölümünden açın.",
 "macOS asks you once": "macOS size bir kez sorar",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Ayda $4. Google ile giriş yapın, bir kod tarayın, bitti. Her şey bu Mac'te mühürlenir, böylece sunucu okuyamaz.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Yakında, ayda 4 $. Google ile giriş yapın, bir kod taratın, tamam. Her şey bu Mac'te mühürlü, bu yüzden sunucu okuyamaz.",
 "1. Scan this with your phone or iPad": "1. Bunu telefonunuzla veya iPad'inizle tarayın",
 "2. If it asks, enter this code": "2. Sorarsa bu kodu girin",
 "2. Enter this code": "2. Bu kodu girin",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Kimlik doğrulama uygulamanız için kod",
 "{0}% done": "%{0} tamamlandı",
 "Expanded": "Genişletildi",
-"Collapsed": "Daraltıldı"
+"Collapsed": "Daraltıldı",
+"Open my authenticator app": "Kimlik doğrulama uygulamamı aç",
+"One of your recovery codes": "Kurtarma kodlarınızdan biri",
+"Use this code": "Bu kodu kullan",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Kimlik doğrulama uygulamanızı açın ve Colleo için 6 haneli kodu girin.",
+"I lost my authenticator app": "Kimlik doğrulama uygulamamı kaybettim",
+"Copy the codes": "Kodları kopyala",
+"Save as a file": "Dosya olarak kaydet",
+"Your account is ready": "Hesabınız hazır",
+"Our server opens soon.": "Sunucumuz yakında açılıyor.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "O zamana kadar Colleo'yu Mac'inizde kullanın veya telefonunuzu kendi Cloudflare hesabınız üzerinden bağlayın. İkisi de ücretsizdir.",
+"Get Colleo for Mac": "Mac için Colleo'yu edinin",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Planı olmayan hesaplar 30 gün sonra silinir. İstediğiniz zaman yeniden oluşturabilirsiniz.",
+"You can create your account now. The app on your Mac works without one.": "Hesabınızı şimdi oluşturabilirsiniz. Mac'inizdeki uygulama hesap olmadan da çalışır."
 }

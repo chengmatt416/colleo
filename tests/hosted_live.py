@@ -3,7 +3,7 @@ pairs as a phone; the real Mac code answers; the seal, the plans and the
 budget of the included AI are tried. Google, Polar and OpenRouter are played
 here. Run by hand; it needs node, wrangler and Playwright's headless Chromium.
 
-    .venv/bin/python tests/hosted_live.py [folder for pictures]
+    .venv/bin/python tests/hosted_live.py [folder for pictures] [--closed: before payment is connected] [--wide]
 """
 
 import asyncio
@@ -36,6 +36,8 @@ from test_team_server import DRAFT, Brain, World, connected  # noqa: E402
 PORT, FAKE = 8790, 8791
 BASE = f"http://localhost:{PORT}"
 SEEN = {"person": "1", "plans": {}, "ai": [], "cost": 0.0001, "ended": []}
+CLOSED = "--closed" in sys.argv and not sys.argv.remove("--closed")  # before payment is connected
+WIDE = "--wide" in sys.argv and not sys.argv.remove("--wide")
 HOOK = "whsec_" + base64.b64encode(b"k" * 32).decode()
 
 
@@ -142,7 +144,7 @@ def configure(tmp):
         "SEAL_KEY": base64.urlsafe_b64encode(b"s" * 32).decode().rstrip("="),
         "GOOGLE_CLIENT_ID": "gid",
         "GOOGLE_CLIENT_SECRET": "gs",
-        "POLAR_TOKEN": "pt",
+        "POLAR_TOKEN": "" if CLOSED else "pt",
         "POLAR_WEBHOOK_SECRET": HOOK,
         "OPENROUTER_KEY": "ok",
         "AI_OPEN": "yes",
@@ -247,13 +249,14 @@ class Tab:
         )
         await asyncio.sleep(0.5)
 
-    async def fill(self, value):
+    async def fill(self, value, where="input"):
         await self.js(
-            f"(()=>{{const i=document.querySelector('input'); i.focus(); i.value={json.dumps(value)}; i.dispatchEvent(new Event('input',{{bubbles:true}}))}})()"
+            f"(()=>{{const i=document.querySelector({json.dumps(where)}); i.focus(); i.value={json.dumps(value)}; i.dispatchEvent(new Event('input',{{bubbles:true}}))}})()"
         )
 
     async def shot(self, name):
         if len(sys.argv) > 1:
+            await asyncio.sleep(1.4)
             Path(sys.argv[1]).mkdir(exist_ok=True)
             (Path(sys.argv[1]) / f"{name}.png").write_bytes(
                 base64.b64decode((await self.c("Page.captureScreenshot", captureBeyondViewport=True))["data"])
@@ -280,6 +283,7 @@ async def story(t, api, tmp):
 
     # ---- an account
     await t.go("/account")
+    await t.shot("0-sign-in")
     await t.click("Continue with Google")
     ok(
         "the second step comes before anything else",
@@ -307,6 +311,11 @@ async def story(t, api, tmp):
     ok("ten of them", len(spare) == 10, spare)
     await t.shot("2-codes")
     await t.click("I have saved them")
+    if CLOSED:
+        ok("nothing is sold before payment works", await t.has("Our server opens soon."))
+        ok("and no price is asked", not await t.js("document.querySelector('.plans')"))
+        await t.shot("3-closed")
+        return
     ok("no plan yet: the plans", await t.has("Choose a plan"))
     await t.shot("3-plans")
     await t.go("/app")
@@ -618,8 +627,9 @@ async def story(t, api, tmp):
         await t.fill(used)
         await t.click("Continue")
         ok("a used code does not work again", await t.has("That is not the code"))
-        await t.fill(spare[0])
-        await t.click("Continue")
+        await t.js("document.querySelector('.lost').open = true")
+        await t.fill(spare[0], ".lost input")
+        await t.click("Use this code")
         ok("a recovery code does", await t.has("Hello Ada"))
 
         # ---- removing a phone, then the account
@@ -700,7 +710,11 @@ async def main():
                     await t.c("Page.enable")
                     await t.c("Runtime.enable")
                     await t.c(
-                        "Emulation.setDeviceMetricsOverride", width=430, height=900, deviceScaleFactor=1, mobile=True
+                        "Emulation.setDeviceMetricsOverride",
+                        width=1440 if WIDE else 430,
+                        height=900,
+                        deviceScaleFactor=1,
+                        mobile=not WIDE,
                     )
                     await t.c(
                         "Fetch.enable",

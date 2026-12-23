@@ -1346,7 +1346,7 @@ Of ga terug en kies het demomodel.
 in {0} ms
 Zet het hier aan of later in Instellingen > Privacy.
 macOS vraagt het je één keer
-$ 4 per maand. Log in met Google, scan een code, klaar. Alles wordt op deze Mac verzegeld, zodat de server het niet kan lezen.
+Binnenkort beschikbaar, voor $4 per maand. Log in met Google, scan een code, klaar. Alles wordt op deze Mac versleuteld, zodat de server het niet kan lezen.
 1. Scan dit met je telefoon of iPad
 2. Voer deze code in als daarom wordt gevraagd
 2. Voer deze code in
@@ -1753,3 +1753,17 @@ Code voor je authenticator-app
 {0}% klaar
 Uitgeklapt
 Ingeklapt
+Open mijn authenticator-app
+Een van je herstelcodes
+Gebruik deze code
+Open je authenticator-app en voer de 6 cijfers voor Colleo in.
+Ik ben mijn authenticator-app kwijt
+Kopieer de codes
+Bewaar als bestand
+Je account is klaar
+Onze server opent binnenkort.
+#1681
+Gebruik tot die tijd Colleo op je Mac, of verbind je telefoon via je eigen Cloudflare-account. Beide zijn gratis.
+Download Colleo voor Mac
+Een account zonder abonnement wordt na 30 dagen verwijderd. Je kunt het op elk moment opnieuw aanmaken.
+Je kunt nu je account aanmaken. De app op je Mac werkt ook zonder account.

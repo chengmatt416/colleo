@@ -1282,7 +1282,7 @@
 "in {0} ms": "sa loob ng {0} ms",
 "Turn it on here or later in Settings > Privacy.": "I-on ito rito o mamaya sa Mga Setting > Privacy.",
 "macOS asks you once": "Isang beses lang magtatanong ang macOS",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "$4 bawat buwan. Mag-sign in gamit ang Google, mag-scan ng code, tapos na. Naka-seal ang lahat sa Mac na ito, kaya hindi ito mababasa ng server.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Malapit na, sa halagang $4 bawat buwan. Mag-sign in gamit ang Google, mag-scan ng code, tapos. Nakaselyo ang lahat sa Mac na ito, kaya hindi ito mababasa ng server.",
 "1. Scan this with your phone or iPad": "1. I-scan ito gamit ang iyong telepono o iPad",
 "2. If it asks, enter this code": "2. Kung magtanong ito, ilagay ang code na ito",
 "2. Enter this code": "2. Ilagay ang code na ito",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Code para sa authenticator app mo",
 "{0}% done": "{0}% tapos na",
 "Expanded": "Nakabukas",
-"Collapsed": "Nakatiklop"
+"Collapsed": "Nakatiklop",
+"Open my authenticator app": "Buksan ang authenticator app ko",
+"One of your recovery codes": "Isa sa mga recovery code mo",
+"Use this code": "Gamitin ang code na ito",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Buksan ang authenticator app mo at ilagay ang 6 na digit para sa Colleo.",
+"I lost my authenticator app": "Nawala ang authenticator app ko",
+"Copy the codes": "Kopyahin ang mga code",
+"Save as a file": "I-save bilang file",
+"Your account is ready": "Handa na ang account mo",
+"Our server opens soon.": "Malapit nang magbukas ang server namin.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Hanggang noon, gamitin ang Colleo sa Mac mo, o ikonekta ang telepono mo gamit ang sarili mong Cloudflare account. Parehong libre.",
+"Get Colleo for Mac": "Kunin ang Colleo para sa Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Tinatanggal ang account na walang plan pagkatapos ng 30 araw. Puwede kang gumawa ulit anumang oras.",
+"You can create your account now. The app on your Mac works without one.": "Puwede mo nang gawin ang account mo ngayon. Gumagana ang app sa Mac mo kahit wala nito."
 }

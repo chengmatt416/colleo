@@ -1346,7 +1346,7 @@ Atau kembali dan pilih model Demo.
 dalam {0} ms
 Aktifkannya di sini atau kemudian dalam Seting > Privasi.
 macOS bertanya kepada anda sekali
-$4 sebulan. Daftar masuk dengan Google, imbas kod, selesai. Semuanya dimeterai pada Mac ini, jadi pelayan tidak dapat membacanya.
+Akan datang, $4 sebulan. Log masuk dengan Google, imbas kod, selesai. Semuanya dimeterai pada Mac ini, jadi pelayan tidak dapat membacanya.
 1. Imbas ini dengan telefon atau iPad anda
 2. Jika ia meminta, masukkan kod ini
 2. Masukkan kod ini
@@ -1753,3 +1753,17 @@ Kod untuk apl pengesah anda
 {0}% selesai
 Dikembangkan
 Diruntuhkan
+Buka app pengesah saya
+Salah satu kod pemulihan anda
+Gunakan kod ini
+Buka app pengesah anda dan masukkan 6 digit untuk Colleo.
+Saya kehilangan app pengesah saya
+Salin kod
+Simpan sebagai fail
+Akaun anda sudah sedia
+Pelayan kami akan dibuka tidak lama lagi.
+#1681
+Sementara itu, gunakan Colleo pada Mac anda, atau sambungkan telefon anda melalui akaun Cloudflare anda sendiri. Kedua-duanya percuma.
+Dapatkan Colleo untuk Mac
+Akaun tanpa pelan akan dipadamkan selepas 30 hari. Anda boleh menciptanya semula pada bila-bila masa.
+Anda boleh cipta akaun anda sekarang. App pada Mac anda berfungsi tanpanya.

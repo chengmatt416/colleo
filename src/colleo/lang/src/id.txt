@@ -1346,7 +1346,7 @@ Atau kembali dan pilih model Demo.
 dalam {0} md
 Aktifkan di sini atau nanti di Pengaturan > Privasi.
 macOS bertanya kepada Anda sekali
-$4 per bulan. Masuk dengan Google, pindai kode, selesai. Semuanya disegel di Mac ini, sehingga server tidak dapat membacanya.
+Segera hadir, $4 per bulan. Masuk dengan Google, pindai kode, selesai. Semuanya tersegel di Mac ini, sehingga server tidak dapat membacanya.
 1. Pindai ini dengan ponsel atau iPad Anda
 2. Jika diminta, masukkan kode ini
 2. Masukkan kode ini
@@ -1753,3 +1753,17 @@ Kode untuk aplikasi autentikator Anda
 {0}% selesai
 Diperluas
 Diciutkan
+Buka aplikasi autentikator saya
+Salah satu kode pemulihan Anda
+Gunakan kode ini
+Buka aplikasi autentikator Anda dan masukkan 6 digit untuk Colleo.
+Saya kehilangan aplikasi autentikator saya
+Salin kode
+Simpan sebagai file
+Akun Anda sudah siap
+Server kami segera dibuka.
+#1681
+Sementara itu, gunakan Colleo di Mac Anda, atau hubungkan ponsel Anda melalui akun Cloudflare Anda sendiri. Keduanya gratis.
+Dapatkan Colleo untuk Mac
+Akun tanpa paket akan dihapus setelah 30 hari. Anda dapat membuatnya lagi kapan saja.
+Anda dapat membuat akun sekarang. Aplikasi di Mac Anda tetap berfungsi tanpa akun.

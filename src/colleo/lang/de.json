@@ -1282,7 +1282,7 @@
 "in {0} ms": "in {0} ms",
 "Turn it on here or later in Settings > Privacy.": "Aktiviere es hier oder später unter Einstellungen > Datenschutz.",
 "macOS asks you once": "macOS fragt dich einmal",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "4 $ im Monat. Mit Google anmelden, Code scannen, fertig. Alles ist auf diesem Mac versiegelt, sodass der Server es nicht lesen kann.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Bald verfügbar, für 4 $ im Monat. Mit Google anmelden, Code scannen, fertig. Alles wird auf diesem Mac versiegelt, sodass der Server es nicht lesen kann.",
 "1. Scan this with your phone or iPad": "1. Scanne dies mit deinem iPhone oder iPad",
 "2. If it asks, enter this code": "2. Falls gefragt, gib diesen Code ein",
 "2. Enter this code": "2. Gib diesen Code ein",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Code für deine Authenticator-App",
 "{0}% done": "{0}% fertig",
 "Expanded": "Ausgeklappt",
-"Collapsed": "Eingeklappt"
+"Collapsed": "Eingeklappt",
+"Open my authenticator app": "Authenticator-App öffnen",
+"One of your recovery codes": "Einer deiner Wiederherstellungscodes",
+"Use this code": "Diesen Code verwenden",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Öffne deine Authenticator-App und gib den 6-stelligen Code für Colleo ein.",
+"I lost my authenticator app": "Ich habe meine Authenticator-App verloren",
+"Copy the codes": "Codes kopieren",
+"Save as a file": "Als Datei sichern",
+"Your account is ready": "Dein Account ist bereit",
+"Our server opens soon.": "Unser Server startet bald.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Nutze bis dahin Colleo auf deinem Mac oder verbinde dein Telefon über deinen eigenen Cloudflare-Account. Beides ist kostenlos.",
+"Get Colleo for Mac": "Colleo für Mac laden",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Ein Account ohne Abo wird nach 30 Tagen gelöscht. Du kannst ihn jederzeit neu erstellen.",
+"You can create your account now. The app on your Mac works without one.": "Du kannst deinen Account jetzt erstellen. Die App auf deinem Mac funktioniert auch ohne."
 }

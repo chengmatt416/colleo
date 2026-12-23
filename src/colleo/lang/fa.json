@@ -1282,7 +1282,7 @@
 "in {0} ms": "در {0} میلی‌ثانیه",
 "Turn it on here or later in Settings > Privacy.": "اینجا یا بعداً در تنظیمات > حریم خصوصی روشنش کنید.",
 "macOS asks you once": "macOS یک بار از شما می‌پرسد",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "ماهی ۴ دلار. با Google وارد شوید، یک کد اسکن کنید، تمام. همه چیز روی این Mac مهروموم می‌شود، پس سرور نمی‌تواند بخواندش.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "به‌زودی، با ماهی ۴ دلار. با Google وارد شوید، یک کد را اسکن کنید و تمام. همه‌چیز روی این Mac قفل می‌شود تا سرور نتواند آن را بخواند.",
 "1. Scan this with your phone or iPad": "۱. این را با گوشی یا iPad خود اسکن کنید",
 "2. If it asks, enter this code": "۲. اگر پرسید، این کد را وارد کنید",
 "2. Enter this code": "۲. این کد را وارد کنید",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "کد برای برنامه احراز هویت",
 "{0}% done": "{0}٪ انجام شد",
 "Expanded": "باز",
-"Collapsed": "بسته"
+"Collapsed": "بسته",
+"Open my authenticator app": "باز کردن برنامه احراز هویت من",
+"One of your recovery codes": "یکی از کدهای بازیابی شما",
+"Use this code": "استفاده از این کد",
+"Open your authenticator app and enter the 6 digits for Colleo.": "برنامه احراز هویت خود را باز کنید و کد ۶ رقمی Colleo را وارد کنید.",
+"I lost my authenticator app": "برنامه احراز هویتم را گم کرده‌ام",
+"Copy the codes": "کپی کردن کدها",
+"Save as a file": "ذخیره به‌عنوان فایل",
+"Your account is ready": "حساب شما آماده است",
+"Our server opens soon.": "سرور ما به‌زودی باز می‌شود.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "تا آن زمان، از Colleo روی Mac خود استفاده کنید یا گوشی خود را از طریق حساب Cloudflare خودتان متصل کنید. هر دو رایگان هستند.",
+"Get Colleo for Mac": "دریافت Colleo برای Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "حساب بدون طرح پس از ۳۰ روز حذف می‌شود. هر زمان که بخواهید می‌توانید دوباره آن را بسازید.",
+"You can create your account now. The app on your Mac works without one.": "هم‌اکنون می‌توانید حساب خود را بسازید. برنامه روی Mac شما بدون حساب هم کار می‌کند."
 }

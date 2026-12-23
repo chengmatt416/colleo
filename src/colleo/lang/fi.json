@@ -1282,7 +1282,7 @@
 "in {0} ms": "{0} ms:ssa",
 "Turn it on here or later in Settings > Privacy.": "Laita se päälle tässä tai myöhemmin kohdassa Asetukset > Tietosuoja.",
 "macOS asks you once": "macOS kysyy sinulta kerran",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "4 $ kuukaudessa. Kirjaudu sisään Googlella, skannaa koodi, valmista. Kaikki on sinetöity tässä Macissa, joten palvelin ei voi lukea sitä.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Tulossa pian, 4 $/kk. Kirjaudu Googlella, skannaa koodi, valmista. Kaikki on salattu tässä Macissa, joten palvelin ei voi lukea sitä.",
 "1. Scan this with your phone or iPad": "1. Skannaa tämä puhelimellasi tai iPadillasi",
 "2. If it asks, enter this code": "2. Jos se kysyy, syötä tämä koodi",
 "2. Enter this code": "2. Syötä tämä koodi",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Koodi todennusappillesi",
 "{0}% done": "{0}% valmis",
 "Expanded": "Laajennettu",
-"Collapsed": "Tiivistetty"
+"Collapsed": "Tiivistetty",
+"Open my authenticator app": "Avaa todennussovellus",
+"One of your recovery codes": "Yksi palautuskoodeistasi",
+"Use this code": "Käytä tätä koodia",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Avaa todennussovellus ja syötä Colleon 6-numeroinen koodi.",
+"I lost my authenticator app": "Kadotin todennussovellukseni",
+"Copy the codes": "Kopioi koodit",
+"Save as a file": "Tallenna tiedostona",
+"Your account is ready": "Tilisi on valmis",
+"Our server opens soon.": "Palvelimemme avautuu pian.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Siihen asti voit käyttää Colleota Macillasi tai yhdistää puhelimesi oman Cloudflare-tilisi kautta. Molemmat ovat maksuttomia.",
+"Get Colleo for Mac": "Hanki Colleo Macille",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Tilaukseton tili poistetaan 30 päivän kuluttua. Voit luoda sen milloin tahansa uudelleen.",
+"You can create your account now. The app on your Mac works without one.": "Voit luoda tilisi nyt. Mac-sovellus toimii myös ilman tiliä."
 }

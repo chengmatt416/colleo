@@ -1282,7 +1282,7 @@
 "in {0} ms": "{0} ms alatt",
 "Turn it on here or later in Settings > Privacy.": "Kapcsold be itt vagy később a Beállítások > Adatvédelem menüpontban.",
 "macOS asks you once": "a macOS egyszer rákérdez",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Havi 4 $. Jelentkezz be Google-lal, olvass be egy kódot, és kész. Minden le van zárva ezen a Macen, így a szerver nem tudja elolvasni.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Hamarosan, havi 4 dollárért. Jelentkezz be Google-lal, olvass be egy kódot, és kész. Minden le van zárva ezen a Macen, így a szerver nem tudja elolvasni.",
 "1. Scan this with your phone or iPad": "1. Olvasd be ezt a telefonoddal vagy iPadeddel",
 "2. If it asks, enter this code": "2. Ha kéri, add meg ezt a kódot",
 "2. Enter this code": "2. Add meg ezt a kódot",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Kód a hitelesítő appodhoz",
 "{0}% done": "{0}% kész",
 "Expanded": "Kibontva",
-"Collapsed": "Összecsukva"
+"Collapsed": "Összecsukva",
+"Open my authenticator app": "Hitelesítő alkalmazás megnyitása",
+"One of your recovery codes": "Az egyik helyreállítási kód",
+"Use this code": "Kód használata",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Nyisd meg a hitelesítő alkalmazást, és add meg a Colleo 6 számjegyű kódját.",
+"I lost my authenticator app": "Elvesztettem a hitelesítő alkalmazást",
+"Copy the codes": "Kódok másolása",
+"Save as a file": "Mentés fájlként",
+"Your account is ready": "A fiókod elkészült",
+"Our server opens soon.": "A szerverünk hamarosan megnyílik.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Addig is használd a Colleo-t a Mac-eden, vagy csatlakoztasd a telefonodat a saját Cloudflare-fiókodon keresztül. Mindkettő ingyenes.",
+"Get Colleo for Mac": "Colleo letöltése Mac-re",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "A csomag nélküli fiók 30 nap után törlődik. Bármikor újra létrehozhatod.",
+"You can create your account now. The app on your Mac works without one.": "Most létrehozhatod a fiókodat. A Mac-es alkalmazás enélkül is működik."
 }

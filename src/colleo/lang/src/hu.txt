@@ -1346,7 +1346,7 @@ Vagy lépj vissza, és válaszd a Demo modellt.
 {0} ms alatt
 Kapcsold be itt vagy később a Beállítások > Adatvédelem menüpontban.
 a macOS egyszer rákérdez
-Havi 4 $. Jelentkezz be Google-lal, olvass be egy kódot, és kész. Minden le van zárva ezen a Macen, így a szerver nem tudja elolvasni.
+Hamarosan, havi 4 dollárért. Jelentkezz be Google-lal, olvass be egy kódot, és kész. Minden le van zárva ezen a Macen, így a szerver nem tudja elolvasni.
 1. Olvasd be ezt a telefonoddal vagy iPadeddel
 2. Ha kéri, add meg ezt a kódot
 2. Add meg ezt a kódot
@@ -1753,3 +1753,17 @@ Kód a hitelesítő appodhoz
 {0}% kész
 Kibontva
 Összecsukva
+Hitelesítő alkalmazás megnyitása
+Az egyik helyreállítási kód
+Kód használata
+Nyisd meg a hitelesítő alkalmazást, és add meg a Colleo 6 számjegyű kódját.
+Elvesztettem a hitelesítő alkalmazást
+Kódok másolása
+Mentés fájlként
+A fiókod elkészült
+A szerverünk hamarosan megnyílik.
+#1681
+Addig is használd a Colleo-t a Mac-eden, vagy csatlakoztasd a telefonodat a saját Cloudflare-fiókodon keresztül. Mindkettő ingyenes.
+Colleo letöltése Mac-re
+A csomag nélküli fiók 30 nap után törlődik. Bármikor újra létrehozhatod.
+Most létrehozhatod a fiókodat. A Mac-es alkalmazás enélkül is működik.

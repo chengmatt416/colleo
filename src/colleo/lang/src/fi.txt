@@ -1346,7 +1346,7 @@ Tai palaa takaisin ja valitse Demo-malli.
 {0} ms:ssa
 Laita se päälle tässä tai myöhemmin kohdassa Asetukset > Tietosuoja.
 macOS kysyy sinulta kerran
-4 $ kuukaudessa. Kirjaudu sisään Googlella, skannaa koodi, valmista. Kaikki on sinetöity tässä Macissa, joten palvelin ei voi lukea sitä.
+Tulossa pian, 4 $/kk. Kirjaudu Googlella, skannaa koodi, valmista. Kaikki on salattu tässä Macissa, joten palvelin ei voi lukea sitä.
 1. Skannaa tämä puhelimellasi tai iPadillasi
 2. Jos se kysyy, syötä tämä koodi
 2. Syötä tämä koodi
@@ -1753,3 +1753,17 @@ Koodi todennusappillesi
 {0}% valmis
 Laajennettu
 Tiivistetty
+Avaa todennussovellus
+Yksi palautuskoodeistasi
+Käytä tätä koodia
+Avaa todennussovellus ja syötä Colleon 6-numeroinen koodi.
+Kadotin todennussovellukseni
+Kopioi koodit
+Tallenna tiedostona
+Tilisi on valmis
+Palvelimemme avautuu pian.
+#1681
+Siihen asti voit käyttää Colleota Macillasi tai yhdistää puhelimesi oman Cloudflare-tilisi kautta. Molemmat ovat maksuttomia.
+Hanki Colleo Macille
+Tilaukseton tili poistetaan 30 päivän kuluttua. Voit luoda sen milloin tahansa uudelleen.
+Voit luoda tilisi nyt. Mac-sovellus toimii myös ilman tiliä.

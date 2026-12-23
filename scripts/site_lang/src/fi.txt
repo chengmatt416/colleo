@@ -405,3 +405,5 @@ Kaikki lataukset
 Pieni präntti isolla
 Tili
 Colleo ei ole sidoksissa OpenAI:hin, Anthropiciin, Googleen, Appleen tai Cloudflareen.
+Tulossa pian
+kuukaudessa, kun se avautuu

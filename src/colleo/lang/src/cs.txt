@@ -1346,7 +1346,7 @@ Nebo se vraťte a vyberte model Demo.
 za {0} ms
 Zapněte to zde nebo později v Nastavení > Soukromí.
 macOS se vás zeptá jednou
-4 $ měsíčně. Přihlaste se přes Google, naskenujte kód, hotovo. Vše je zapečetěno na tomto Macu, takže server to nemůže číst.
+Již brzy, za 4 $ měsíčně. Přihlaste se přes Google, naskenujte kód a je to. Vše je na tomto Macu zašifrováno, takže to server nemůže přečíst.
 1. Naskenujte toto telefonem nebo iPadem
 2. Pokud se zeptá, zadejte tento kód
 2. Zadejte tento kód
@@ -1753,3 +1753,17 @@ Kód pro vaši ověřovací aplikaci
 {0} % hotovo
 Rozbaleno
 Sbaleno
+Otevřít ověřovací aplikaci
+Jeden z vašich obnovovacích kódů
+Použít tento kód
+Otevřete ověřovací aplikaci a zadejte 6 číslic pro Colleo.
+Nemám přístup k ověřovací aplikaci
+Zkopírovat kódy
+Uložit jako soubor
+Váš účet je připraven
+Náš server se brzy otevře.
+#1681
+Do té doby používejte Colleo na svém Macu, nebo připojte telefon přes vlastní účet Cloudflare. Obojí je zdarma.
+Získat Colleo pro Mac
+Účet bez předplatného se po 30 dnech smaže. Můžete si ho kdykoli vytvořit znovu.
+Účet si můžete vytvořit hned. Aplikace na vašem Macu funguje i bez něj.

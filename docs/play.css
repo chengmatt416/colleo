@@ -203,3 +203,4 @@ header { transition: background 220ms, color 220ms; } header.dark { color: #fff;
 [dir=rtl] .marble { right: auto; left: -7vw; } @media (max-width: 760px) { [dir=rtl] .marble { left: -26vw; } }
 @media (max-width: 760px) { .lang { width: 74px; text-overflow: ellipsis; } header .get { padding-left: 16px; padding-right: 16px; white-space: nowrap; } }
 @media (min-width: 761px) { [dir=rtl] .names { padding: 0 54px 0 0; } [dir=rtl] .rider { left: auto; right: 0; } }
+.price .soon { font-weight: 700; margin-top: 14px; }

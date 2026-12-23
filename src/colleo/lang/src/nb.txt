@@ -1346,7 +1346,7 @@ Eller gå tilbake og velg demomodellen.
 om {0} ms
 Slå den på her eller senere i Innstillinger > Personvern.
 macOS spør deg én gang
-$4 i måneden. Logg inn med Google, skann en kode, ferdig. Alt er forseglet på denne Mac-en, så tjeneren kan ikke lese det.
+Kommer snart, for $4 i måneden. Logg på med Google, skann en kode, ferdig. Alt er forseglet på denne Mac-en, så serveren kan ikke lese det.
 1. Skann denne med telefonen eller iPad-en din
 2. Hvis den spør, skriv inn denne koden
 2. Skriv inn denne koden
@@ -1753,3 +1753,17 @@ Kode for autentiseringsappen din
 {0}% ferdig
 Utvidet
 Sammenfoldet
+Åpne autentiseringsappen
+En av gjenopprettingskodene dine
+Bruk denne koden
+Åpne autentiseringsappen og skriv inn de 6 sifrene for Colleo.
+Jeg har mistet autentiseringsappen
+Kopier kodene
+Lagre som fil
+Kontoen din er klar
+Serveren vår åpner snart.
+#1681
+Inntil da kan du bruke Colleo på Mac, eller koble til telefonen via din egen Cloudflare-konto. Begge deler er gratis.
+Hent Colleo for Mac
+En konto uten abonnement slettes etter 30 dager. Du kan opprette den på nytt når som helst.
+Du kan opprette kontoen din nå. Appen på Mac fungerer også uten.

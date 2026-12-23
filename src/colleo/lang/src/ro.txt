@@ -1346,7 +1346,7 @@ Sau întoarce-te și alege modelul Demo.
 în {0} ms
 Activează aici sau mai târziu în Configurări > Intimitate.
 macOS te întreabă o singură dată
-4 $ pe lună. Conectează-te cu Google, scanează un cod, gata. Totul este sigilat pe acest Mac, așa că serverul nu îl poate citi.
+În curând, la 4 $ pe lună. Te conectezi cu Google, scanezi un cod și gata. Totul este sigilat pe acest Mac, așa că serverul nu îl poate citi.
 1. Scanează asta cu telefonul sau iPad-ul
 2. Dacă cere, introdu acest cod
 2. Introdu acest cod
@@ -1753,3 +1753,17 @@ Cod pentru aplicația de autentificare
 {0}% gata
 Extins
 Restrâns
+Deschide aplicația de autentificare
+Unul dintre codurile de recuperare
+Folosește acest cod
+Deschide aplicația de autentificare și introdu cele 6 cifre pentru Colleo.
+Am pierdut aplicația de autentificare
+Copiază codurile
+Salvează ca fișier
+Contul tău este gata
+Serverul nostru se deschide în curând.
+#1681
+Până atunci, folosește Colleo pe Mac sau conectează-ți telefonul prin propriul cont Cloudflare. Ambele sunt gratuite.
+Descarcă Colleo pentru Mac
+Un cont fără abonament este șters după 30 de zile. Îl poți crea din nou oricând.
+Îți poți crea contul acum. Aplicația de pe Mac funcționează și fără cont.

@@ -1282,7 +1282,7 @@
 "in {0} ms": "în {0} ms",
 "Turn it on here or later in Settings > Privacy.": "Activează aici sau mai târziu în Configurări > Intimitate.",
 "macOS asks you once": "macOS te întreabă o singură dată",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "4 $ pe lună. Conectează-te cu Google, scanează un cod, gata. Totul este sigilat pe acest Mac, așa că serverul nu îl poate citi.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "În curând, la 4 $ pe lună. Te conectezi cu Google, scanezi un cod și gata. Totul este sigilat pe acest Mac, așa că serverul nu îl poate citi.",
 "1. Scan this with your phone or iPad": "1. Scanează asta cu telefonul sau iPad-ul",
 "2. If it asks, enter this code": "2. Dacă cere, introdu acest cod",
 "2. Enter this code": "2. Introdu acest cod",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Cod pentru aplicația de autentificare",
 "{0}% done": "{0}% gata",
 "Expanded": "Extins",
-"Collapsed": "Restrâns"
+"Collapsed": "Restrâns",
+"Open my authenticator app": "Deschide aplicația de autentificare",
+"One of your recovery codes": "Unul dintre codurile de recuperare",
+"Use this code": "Folosește acest cod",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Deschide aplicația de autentificare și introdu cele 6 cifre pentru Colleo.",
+"I lost my authenticator app": "Am pierdut aplicația de autentificare",
+"Copy the codes": "Copiază codurile",
+"Save as a file": "Salvează ca fișier",
+"Your account is ready": "Contul tău este gata",
+"Our server opens soon.": "Serverul nostru se deschide în curând.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Până atunci, folosește Colleo pe Mac sau conectează-ți telefonul prin propriul cont Cloudflare. Ambele sunt gratuite.",
+"Get Colleo for Mac": "Descarcă Colleo pentru Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Un cont fără abonament este șters după 30 de zile. Îl poți crea din nou oricând.",
+"You can create your account now. The app on your Mac works without one.": "Îți poți crea contul acum. Aplicația de pe Mac funcționează și fără cont."
 }

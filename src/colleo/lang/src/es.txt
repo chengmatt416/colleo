@@ -1346,7 +1346,7 @@ O vuelve atrás y elige el modelo Demo.
 en {0} ms
 Actívalo aquí o más tarde en Configuración > Privacidad.
 macOS te pregunta una vez
-$4 al mes. Inicia sesión con Google, escanea un código y listo. Todo queda sellado en esta Mac, así que el servidor no puede leerlo.
+Próximamente, por $4 al mes. Inicia sesión con Google, escanea un código y listo. Todo queda sellado en este Mac, así que el servidor no puede leerlo.
 1. Escanea esto con tu teléfono o iPad
 2. Si te lo pide, ingresa este código
 2. Ingresa este código
@@ -1753,3 +1753,17 @@ Código para tu app de autenticación
 {0}% listo
 Expandido
 Contraído
+Abrir mi app de autenticación
+Uno de tus códigos de recuperación
+Usar este código
+Abre tu app de autenticación e ingresa los 6 dígitos para Colleo.
+Perdí mi app de autenticación
+Copiar los códigos
+Guardar como archivo
+Tu cuenta está lista
+Nuestro servidor abrirá pronto.
+#1681
+Mientras tanto, usa Colleo en tu Mac o conecta tu teléfono mediante tu propia cuenta de Cloudflare. Ambos son gratis.
+Obtener Colleo para Mac
+Una cuenta sin plan se elimina después de 30 días. Puedes volver a crearla en cualquier momento.
+Puedes crear tu cuenta ahora. La app en tu Mac funciona sin una.

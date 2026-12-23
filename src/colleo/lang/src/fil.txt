@@ -1346,7 +1346,7 @@ O bumalik at piliin ang modelong Demo.
 sa loob ng {0} ms
 I-on ito rito o mamaya sa Mga Setting > Privacy.
 Isang beses lang magtatanong ang macOS
-$4 bawat buwan. Mag-sign in gamit ang Google, mag-scan ng code, tapos na. Naka-seal ang lahat sa Mac na ito, kaya hindi ito mababasa ng server.
+Malapit na, sa halagang $4 bawat buwan. Mag-sign in gamit ang Google, mag-scan ng code, tapos. Nakaselyo ang lahat sa Mac na ito, kaya hindi ito mababasa ng server.
 1. I-scan ito gamit ang iyong telepono o iPad
 2. Kung magtanong ito, ilagay ang code na ito
 2. Ilagay ang code na ito
@@ -1753,3 +1753,17 @@ Code para sa authenticator app mo
 {0}% tapos na
 Nakabukas
 Nakatiklop
+Buksan ang authenticator app ko
+Isa sa mga recovery code mo
+Gamitin ang code na ito
+Buksan ang authenticator app mo at ilagay ang 6 na digit para sa Colleo.
+Nawala ang authenticator app ko
+Kopyahin ang mga code
+I-save bilang file
+Handa na ang account mo
+Malapit nang magbukas ang server namin.
+#1681
+Hanggang noon, gamitin ang Colleo sa Mac mo, o ikonekta ang telepono mo gamit ang sarili mong Cloudflare account. Parehong libre.
+Kunin ang Colleo para sa Mac
+Tinatanggal ang account na walang plan pagkatapos ng 30 araw. Puwede kang gumawa ulit anumang oras.
+Puwede mo nang gawin ang account mo ngayon. Gumagana ang app sa Mac mo kahit wala nito.

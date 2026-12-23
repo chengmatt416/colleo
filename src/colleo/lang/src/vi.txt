@@ -1346,7 +1346,7 @@ Hoặc quay lại và chọn mô hình Demo.
 trong {0} ms
 Bật tại đây hoặc sau trong Cài đặt > Quyền riêng tư.
 macOS chỉ hỏi bạn một lần
-4 USD mỗi tháng. Đăng nhập bằng Google, quét mã, xong. Mọi thứ được niêm phong trên máy Mac này nên máy chủ không thể đọc.
+Sắp ra mắt, 4 $/tháng. Đăng nhập bằng Google, quét mã, xong. Mọi thứ được niêm phong trên máy Mac này, nên máy chủ không thể đọc được.
 1. Quét mã này bằng điện thoại hoặc iPad
 2. Nếu được hỏi, hãy nhập mã này
 2. Nhập mã này
@@ -1753,3 +1753,17 @@ Mã cho ứng dụng xác thực
 Hoàn thành {0}%
 Đã mở rộng
 Đã thu gọn
+Mở ứng dụng xác thực
+Một trong các mã khôi phục
+Dùng mã này
+Mở ứng dụng xác thực và nhập 6 chữ số cho Colleo.
+Tôi bị mất ứng dụng xác thực
+Sao chép mã
+Lưu thành tệp
+Tài khoản đã sẵn sàng
+Máy chủ của chúng tôi sắp mở.
+#1681
+Trong lúc đó, hãy dùng Colleo trên Mac hoặc kết nối điện thoại qua tài khoản Cloudflare của bạn. Cả hai đều miễn phí.
+Tải Colleo cho Mac
+Tài khoản chưa có gói sẽ bị xoá sau 30 ngày. Bạn có thể tạo lại bất cứ lúc nào.
+Bạn có thể tạo tài khoản ngay. Ứng dụng trên Mac vẫn hoạt động khi không có tài khoản.

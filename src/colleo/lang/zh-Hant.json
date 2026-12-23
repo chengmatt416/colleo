@@ -1282,7 +1282,7 @@
 "in {0} ms": "{0} 毫秒",
 "Turn it on here or later in Settings > Privacy.": "可以在這裡打開，或之後到「設定」>「安全和隱私」。",
 "macOS asks you once": "macOS 會問你一次",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "每月 $4。用 Google 登入，掃描條碼就完成。所有內容都先在這台 Mac 上加密，伺服器看不到。",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "即將推出，每月 $4。使用 Google 登入、掃描條碼就完成。所有資料都封存在這台 Mac 上，伺服器無法讀取。",
 "1. Scan this with your phone or iPad": "1. 用手機或 iPad 掃描",
 "2. If it asks, enter this code": "2. 如果它要求，請輸入這個代碼",
 "2. Enter this code": "2. 輸入這個代碼",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "驗證器 App 的驗證碼",
 "{0}% done": "已完成 {0}%",
 "Expanded": "已展開",
-"Collapsed": "已收合"
+"Collapsed": "已收合",
+"Open my authenticator app": "開啟我的驗證器 App",
+"One of your recovery codes": "其中一組復原碼",
+"Use this code": "使用此代碼",
+"Open your authenticator app and enter the 6 digits for Colleo.": "開啟你的驗證器 App，並輸入 Colleo 的 6 位數驗證碼。",
+"I lost my authenticator app": "我遺失了驗證器 App",
+"Copy the codes": "複製代碼",
+"Save as a file": "儲存為檔案",
+"Your account is ready": "你的帳號已就緒",
+"Our server opens soon.": "我們的伺服器即將開放。",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "在此之前，你可以在 Mac 上使用 Colleo，或透過你自己的 Cloudflare 帳號連接手機。兩者皆免費。",
+"Get Colleo for Mac": "取得 Mac 版 Colleo",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "沒有訂閱方案的帳號會在 30 天後刪除。你可以隨時重新建立。",
+"You can create your account now. The app on your Mac works without one.": "你現在就可以建立帳號。Mac 上的 App 不用帳號也能使用。"
 }

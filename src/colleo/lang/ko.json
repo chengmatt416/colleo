@@ -1282,7 +1282,7 @@
 "in {0} ms": "{0}ms 후",
 "Turn it on here or later in Settings > Privacy.": "여기에서 켜거나 나중에 설정 > 개인정보 보호에서 켤 수 있습니다.",
 "macOS asks you once": "macOS가 한 번만 확인합니다",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "월 $4. Google로 로그인하고 코드를 스캔하면 끝납니다. 모든 데이터는 이 Mac에서 암호화되므로 서버에서 읽을 수 없습니다.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "곧 출시 예정, 월 $4입니다. Google로 로그인하고 코드를 스캔하면 끝납니다. 모든 내용은 이 Mac에 봉인되어 서버에서 읽을 수 없습니다.",
 "1. Scan this with your phone or iPad": "1. 휴대폰이나 iPad로 스캔하세요",
 "2. If it asks, enter this code": "2. 요청이 나오면 이 코드를 입력하세요",
 "2. Enter this code": "2. 이 코드를 입력하세요",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "인증 앱용 코드",
 "{0}% done": "{0}% 완료",
 "Expanded": "펼쳐짐",
-"Collapsed": "접힘"
+"Collapsed": "접힘",
+"Open my authenticator app": "인증 앱 열기",
+"One of your recovery codes": "복구 코드 중 하나",
+"Use this code": "이 코드 사용",
+"Open your authenticator app and enter the 6 digits for Colleo.": "인증 앱을 열고 Colleo의 6자리 숫자를 입력하세요.",
+"I lost my authenticator app": "인증 앱을 잃어버렸어요",
+"Copy the codes": "코드 복사",
+"Save as a file": "파일로 저장",
+"Your account is ready": "계정이 준비되었습니다",
+"Our server opens soon.": "서버가 곧 열립니다.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "그동안 Mac에서 Colleo를 사용하거나, 본인의 Cloudflare 계정을 통해 휴대폰을 연결해 보세요. 둘 다 무료입니다.",
+"Get Colleo for Mac": "Mac용 Colleo 받기",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "플랜이 없는 계정은 30일 후 삭제됩니다. 언제든 다시 만들 수 있습니다.",
+"You can create your account now. The app on your Mac works without one.": "지금 계정을 만들 수 있습니다. Mac 앱은 계정 없이도 작동합니다."
 }

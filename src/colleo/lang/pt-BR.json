@@ -1282,7 +1282,7 @@
 "in {0} ms": "em {0} ms",
 "Turn it on here or later in Settings > Privacy.": "Ative aqui ou depois em Ajustes > Privacidade.",
 "macOS asks you once": "O macOS pergunta uma vez",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "US$ 4 por mês. Entre com o Google, escaneie um código, pronto. Tudo fica selado neste Mac, então o servidor não pode ler.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Em breve, por US$ 4 por mês. Entre com o Google, escaneie um código e pronto. Tudo fica protegido neste Mac, então o servidor não consegue ler.",
 "1. Scan this with your phone or iPad": "1. Escaneie isto com seu telefone ou iPad",
 "2. If it asks, enter this code": "2. Se pedir, digite este código",
 "2. Enter this code": "2. Digite este código",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Código para seu app autenticador",
 "{0}% done": "{0}% concluído",
 "Expanded": "Expandido",
-"Collapsed": "Recolhido"
+"Collapsed": "Recolhido",
+"Open my authenticator app": "Abrir meu app autenticador",
+"One of your recovery codes": "Um dos seus códigos de recuperação",
+"Use this code": "Usar este código",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Abra seu app autenticador e digite os 6 dígitos para o Colleo.",
+"I lost my authenticator app": "Perdi meu app autenticador",
+"Copy the codes": "Copiar os códigos",
+"Save as a file": "Salvar como arquivo",
+"Your account is ready": "Sua conta está pronta",
+"Our server opens soon.": "Nosso servidor abre em breve.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Até lá, use o Colleo no Mac ou conecte seu telefone pela sua própria conta do Cloudflare. Ambos são gratuitos.",
+"Get Colleo for Mac": "Baixar o Colleo para Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Uma conta sem plano é apagada após 30 dias. Você pode criá-la novamente a qualquer momento.",
+"You can create your account now. The app on your Mac works without one.": "Você pode criar sua conta agora. O app no Mac funciona mesmo sem uma."
 }

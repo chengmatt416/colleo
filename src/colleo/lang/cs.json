@@ -1282,7 +1282,7 @@
 "in {0} ms": "za {0} ms",
 "Turn it on here or later in Settings > Privacy.": "Zapněte to zde nebo později v Nastavení > Soukromí.",
 "macOS asks you once": "macOS se vás zeptá jednou",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "4 $ měsíčně. Přihlaste se přes Google, naskenujte kód, hotovo. Vše je zapečetěno na tomto Macu, takže server to nemůže číst.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Již brzy, za 4 $ měsíčně. Přihlaste se přes Google, naskenujte kód a je to. Vše je na tomto Macu zašifrováno, takže to server nemůže přečíst.",
 "1. Scan this with your phone or iPad": "1. Naskenujte toto telefonem nebo iPadem",
 "2. If it asks, enter this code": "2. Pokud se zeptá, zadejte tento kód",
 "2. Enter this code": "2. Zadejte tento kód",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Kód pro vaši ověřovací aplikaci",
 "{0}% done": "{0} % hotovo",
 "Expanded": "Rozbaleno",
-"Collapsed": "Sbaleno"
+"Collapsed": "Sbaleno",
+"Open my authenticator app": "Otevřít ověřovací aplikaci",
+"One of your recovery codes": "Jeden z vašich obnovovacích kódů",
+"Use this code": "Použít tento kód",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Otevřete ověřovací aplikaci a zadejte 6 číslic pro Colleo.",
+"I lost my authenticator app": "Nemám přístup k ověřovací aplikaci",
+"Copy the codes": "Zkopírovat kódy",
+"Save as a file": "Uložit jako soubor",
+"Your account is ready": "Váš účet je připraven",
+"Our server opens soon.": "Náš server se brzy otevře.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Do té doby používejte Colleo na svém Macu, nebo připojte telefon přes vlastní účet Cloudflare. Obojí je zdarma.",
+"Get Colleo for Mac": "Získat Colleo pro Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Účet bez předplatného se po 30 dnech smaže. Můžete si ho kdykoli vytvořit znovu.",
+"You can create your account now. The app on your Mac works without one.": "Účet si můžete vytvořit hned. Aplikace na vašem Macu funguje i bez něj."
 }

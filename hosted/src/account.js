@@ -1,7 +1,7 @@
 // Accounts: Google, then a code from an authenticator app, then a plan.
 import { tongue, translate } from "./words.js";
 import { b64, cookie, DAY, digest, enc, hex, random } from "./tools.js";
-import { esc, form, page, picture, wrong } from "./pages.js";
+import { esc, form, google as withGoogle, page, picture, wrong } from "./pages.js";
 import * as totp from "./totp.js";
 import * as polar from "./polar.js";
 
@@ -68,6 +68,7 @@ async function returned(request, env, url) {
 }
 
 // ---- the second step
+const six = (after, label) => `<form class="six" method="post" action="/account/code?next=${encodeURIComponent(after)}"><label>${label}<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9 ]*" required autofocus></label><button>Continue</button></form>`;
 const setup = async (env, a, after, why = "") => {
   // The secret is made once and waits, unconfirmed, until its first right code.
   let secret;
@@ -78,11 +79,11 @@ const setup = async (env, a, after, why = "") => {
   }
   const key = totp.base32(secret), link = `otpauth://totp/${encodeURIComponent(`Colleo:${a.email}`)}?secret=${key}&issuer=Colleo`;
   return page("Protect your account", `<p>Colleo needs a second step, because this account leads to your computer. Scan this with Google Authenticator or any other authenticator app.</p>
-${picture(link)}<details><summary>I cannot scan it</summary><p>Enter this key in the app:<br><b class="key">${key.match(/.{4}/g).join(" ")}</b></p></details>
-${wrong(why)}${form(`/account/code?next=${encodeURIComponent(after)}`, '<label>The 6 digits from the app<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9 ]*" required autofocus></label>', "Continue")}`, { status: why ? 400 : 200 });
+<p class="touch"><a class="button plain" href="${esc(link)}">Open my authenticator app</a></p><details><summary>I cannot scan it</summary><p>Enter this key in the app:<br><b class="key">${key.match(/.{4}/g).join(" ")}</b></p></details>
+${wrong(why)}${six(after, "The 6 digits from the app")}`, { status: why ? 400 : 200, step: 2, scene: why ? "guard no" : "guard", prop: picture(link) });
 };
-const asking = (after, why = "") => page("Enter your code", `<p>Open your authenticator app and enter the 6 digits for Colleo. If you lost the app, use one of your recovery codes.</p>
-${wrong(why)}${form(`/account/code?next=${encodeURIComponent(after)}`, '<label>Code<input name="code" autocomplete="one-time-code" maxlength="20" required autofocus></label>', "Continue")}`, { status: why ? 400 : 200 });
+const asking = (after, why = "") => page("Enter your code", `<p>Open your authenticator app and enter the 6 digits for Colleo.</p>
+${wrong(why)}${six(after, "The 6 digits from the app")}<details class="lost"><summary>I lost my authenticator app</summary>${form(`/account/code?next=${encodeURIComponent(after)}`, '<label>One of your recovery codes<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required></label>', "Use this code", "plain")}</details>`, { status: why ? 400 : 200, scene: why ? "guard no" : "guard" });
 
 async function codes(request, env, url, a) {
   const after = next(url.searchParams.get("next"));
@@ -112,7 +113,8 @@ async function codes(request, env, url, a) {
   const full = await start(env, a.id, true);
   if (!shown) return go(after, [full]);
   return page("Keep these codes", `<p>Each one lets you in once if you lose your authenticator app. Write them down or save them in a password manager. You will not see them again.</p>
-<ul class="codes">${shown.map((c) => `<li>${c.match(/.{4}/g).join("-")}</li>`).join("")}</ul><p><a class="button" href="${esc(after)}">I have saved them</a></p>`, { headers: { "Set-Cookie": full } });
+<p class="keep-row" hidden><button class="plain" data-copy><span>Copy the codes</span><span hidden>Copied</span></button><button class="plain" data-save><span>Save as a file</span><span hidden>Saved</span></button></p>
+<p><a class="button" href="${esc(after)}">I have saved them</a></p>`, { headers: { "Set-Cookie": full }, step: 3, scene: "keep", prop: `<div class="slip"><ul class="codes">${shown.map((c) => `<li>${c.match(/.{4}/g).join("-")}</li>`).join("")}</ul></div>` });
 }
 
 // ---- the account page
@@ -128,14 +130,17 @@ async function home(env, url, a) {
   }
   const has = server(a), smart = ai(a), waiting = url.searchParams.has("paid") && has !== "on" && !smart;
   const leave = `<h2>Leave</h2>${form("/account/out", "", "Sign out on this device", "plain")}<details><summary>Delete my account</summary><p>This ends your plan now, and deletes the account and everything stored on our server. Your Mac and your projects are not touched.</p>${form("/account/delete", '<label>Type DELETE<input name="sure" autocomplete="off" required></label>', "Delete my account", "danger")}</details>`;
-  if (has === "off" && !smart) return page(waiting ? "Your payment is on its way" : "Choose a plan", `${waiting ? '<p>Polar has not confirmed it yet. This normally takes a few seconds.</p><p><a class="button" href="/account?paid=1">Check again</a></p>' : `<p>Signed in as ${esc(a.email)}. Your account is ready once a plan is paid. You can cancel at any time.</p>${polar.ready(env) ? plans(env) : "<p><b>Payment opens soon.</b> Your account is saved.</p>"}`}${leave}`);
+  if (has === "off" && !smart && !waiting && !polar.ready(env)) return page("Your account is ready", `<p>Signed in as ${esc(a.email)}.</p>
+<p><b>Our server opens soon.</b> Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.</p>
+<p><a class="button" href="/#download">Get Colleo for Mac</a></p><p class="small">An account without a plan is deleted after 30 days. You can create it again at any time.</p>${leave}`, { step: 4, scene: "cheer" });
+  if (has === "off" && !smart) return page(waiting ? "Your payment is on its way" : "Choose a plan", `${waiting ? '<p>Polar has not confirmed it yet. This normally takes a few seconds.</p><p><a class="button" data-again href="/account?paid=1">Check again</a></p>' : `<p>Signed in as ${esc(a.email)}. Your account is ready once a plan is paid. You can cancel at any time.</p>${plans(env)}`}${leave}`, { step: 4, scene: waiting ? "wait" : "choose" });
   const purse = smart ? await env.PURSE.getByName(a.id).look(a.ai_sub, a.ai_from, a.ai_until) : null;
   return page(`Hello ${a.name.split(" ")[0] || "again"}`, `<p>Signed in as ${esc(a.email)}.</p>
 <h2>Your plan</h2><ul>${has === "on" ? `<li>Server, paid until ${when(a.server_until)}</li>` : has === "read" ? `<li>The server plan ended. You can read your data until ${when(a.server_until + 37 * DAY)}.</li>` : ""}
 ${purse ? `<li>AI, paid until ${when(a.ai_until)}. ${purse.left}% of this part is left${purse.next ? `, and the next part comes on ${when(purse.next)}` : ""}.</li>` : ""}</ul>
 ${form("/account/manage", "", "Change, cancel or see receipts", "plain")}
 <h2>Connect</h2><ol><li>On your Mac, open Colleo, then Settings, Phone &amp; iPad, and choose Use Colleo’s server.</li><li>On your phone, scan the code your Mac shows, or open <a href="/app">colleo.ideastone.tech/app</a>.</li></ol>
-${leave}`);
+${leave}`, { scene: url.searchParams.has("paid") ? "cheer" : "calm" });
 }
 
 // ---- a Mac signs in: it opens /mac?c=<hash of a secret only it has>&n=<two digits it shows>
@@ -143,9 +148,9 @@ async function mac(request, env, url, a) {
   const c = url.searchParams.get("c") || "", n = url.searchParams.get("n") || "";
   if (!/^[0-9a-f]{64}$/.test(c) || !/^\d\d$/.test(n)) return page("Start on your Mac", "<p>In Colleo, open Settings, Phone &amp; iPad, and choose Use Colleo’s server.</p>", { status: 400 });
   if (server(a) === "off" && !ai(a)) return go("/account");
-  if (request.method === "GET") return page("Connect this Mac?", `<p>Your Mac shows a number. Is it this one?</p><p class="number">${n}</p><p>Only continue if you have just pressed the button in Colleo on your own Mac. A Mac that is connected to this account now will be disconnected.</p>${form(`/mac?c=${c}&n=${n}`, "", "Yes, connect it")}<p><a href="/account">No</a></p>`);
+  if (request.method === "GET") return page("Connect this Mac?", `<p>Your Mac shows a number. Is it this one?</p><p>Only continue if you have just pressed the button in Colleo on your own Mac. A Mac that is connected to this account now will be disconnected.</p>${form(`/mac?c=${c}&n=${n}`, "", "Yes, connect it")}<p><a href="/account">No</a></p>`, { scene: "ask", prop: `<p class="number">${n}</p>` });
   await env.DB.prepare("INSERT OR REPLACE INTO mac_asks VALUES (?, ?, ?)").bind(c, a.id, Date.now() + 5 * 60_000).run();
-  return page("Your Mac is connected", "<p>Go back to Colleo on your Mac. It shows the code for your phone there.</p>");
+  return page("Your Mac is connected", "<p>Go back to Colleo on your Mac. It shows the code for your phone there.</p>", { scene: "cheer" });
 }
 
 export async function token(request, env) {
@@ -181,7 +186,7 @@ async function answer(request, env, url) {
   if (path === "/auth/google" && !post) return google(request, env, url);
   if (path === "/auth/google/callback" && !post) return returned(request, env, url);
   const a = await who(request, env), here = path === "/mac" ? path + url.search : "/account";
-  if (!a) return page("Sign in to Colleo", `<p>You need an account only for our server or the included AI. New here? The same button creates your account.</p><p><a class="button" href="/auth/google?next=${encodeURIComponent(path === "/mac" ? next(here) : next(url.searchParams.get("next")))}">Continue with Google</a></p>`);
+  if (!a) return page("Sign in to Colleo", `<p>You need an account only for our server or the included AI. New here? The same button creates your account.</p>${polar.ready(env) ? "" : "<p><b>Our server opens soon.</b> You can create your account now. The app on your Mac works without one.</p>"}${withGoogle(`/auth/google?next=${encodeURIComponent(path === "/mac" ? next(here) : next(url.searchParams.get("next")))}`)}`, { step: 1, scene: "hello", prop: '<i class="pal a"></i><i class="pal b"></i><i class="pal c"></i>' });
   if (path === "/account/out" && post) { await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(a.session).run(); return go("/", [set("s", "", 0)]); }
   if (path === "/account/code") return codes(request, env, url, a);
   if (!a.full) return go(`/account/code?next=${encodeURIComponent(next(here))}`);

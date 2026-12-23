@@ -405,3 +405,5 @@ Ollama، LM Studio، vLLM
 متن ریز، با خط درشت
 حساب کاربری
 Colleo هیچ وابستگی به OpenAI، Anthropic، Google، Apple یا Cloudflare ندارد.
+به‌زودی
+ماهانه، پس از باز شدن

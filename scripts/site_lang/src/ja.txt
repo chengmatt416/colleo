@@ -405,3 +405,5 @@ Claude Code、Codex、Cursor用のMCPサーバー
 細かい仕様を、大きな字で
 アカウント
 ColleoはOpenAI、Anthropic、Google、Apple、Cloudflareとは提携していません。
+近日公開
+公開後、月額

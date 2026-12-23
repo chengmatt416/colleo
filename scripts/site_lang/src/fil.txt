@@ -405,3 +405,5 @@ Lahat ng download
 Ang maliliit na letra, sa malalaking letra
 Account
 Hindi kaanib ang Colleo sa OpenAI, Anthropic, Google, Apple o Cloudflare.
+Malapit na
+bawat buwan, kapag nagbukas na

@@ -1282,7 +1282,7 @@
 "in {0} ms": "за {0} мс",
 "Turn it on here or later in Settings > Privacy.": "Включите здесь или позже в Настройки > Конфиденциальность.",
 "macOS asks you once": "macOS спросит один раз",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "4 $ в месяц. Войдите через Google, отсканируйте код — готово. Всё зашифровано на этом Mac, сервер не может это прочитать.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Скоро — за $4 в месяц. Войдите через Google, отсканируйте код — и готово. На этом Mac всё зашифровано, так что сервер ничего не сможет прочитать.",
 "1. Scan this with your phone or iPad": "1. Отсканируйте это с телефона или iPad",
 "2. If it asks, enter this code": "2. Если попросит, введите этот код",
 "2. Enter this code": "2. Введите этот код",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Код для приложения-аутентификатора",
 "{0}% done": "Готово: {0}%",
 "Expanded": "Развёрнуто",
-"Collapsed": "Свёрнуто"
+"Collapsed": "Свёрнуто",
+"Open my authenticator app": "Открыть приложение аутентификации",
+"One of your recovery codes": "Один из кодов восстановления",
+"Use this code": "Использовать этот код",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Откройте приложение аутентификации и введите 6 цифр для Colleo.",
+"I lost my authenticator app": "Нет доступа к приложению аутентификации",
+"Copy the codes": "Скопировать коды",
+"Save as a file": "Сохранить в файл",
+"Your account is ready": "Аккаунт готов",
+"Our server opens soon.": "Наш сервер скоро откроется.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "А пока пользуйтесь Colleo на Mac или подключите телефон через свой аккаунт Cloudflare. Оба варианта бесплатны.",
+"Get Colleo for Mac": "Скачать Colleo для Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Аккаунт без подписки удаляется через 30 дней. Вы сможете создать его снова в любой момент.",
+"You can create your account now. The app on your Mac works without one.": "Вы можете создать аккаунт сейчас. Приложение на Mac работает и без него."
 }

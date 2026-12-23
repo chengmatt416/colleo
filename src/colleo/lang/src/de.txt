@@ -1346,7 +1346,7 @@ Oder geh zurück und wähle das Demo-Modell.
 in {0} ms
 Aktiviere es hier oder später unter Einstellungen > Datenschutz.
 macOS fragt dich einmal
-4 $ im Monat. Mit Google anmelden, Code scannen, fertig. Alles ist auf diesem Mac versiegelt, sodass der Server es nicht lesen kann.
+Bald verfügbar, für 4 $ im Monat. Mit Google anmelden, Code scannen, fertig. Alles wird auf diesem Mac versiegelt, sodass der Server es nicht lesen kann.
 1. Scanne dies mit deinem iPhone oder iPad
 2. Falls gefragt, gib diesen Code ein
 2. Gib diesen Code ein
@@ -1753,3 +1753,17 @@ Code für deine Authenticator-App
 {0}% fertig
 Ausgeklappt
 Eingeklappt
+Authenticator-App öffnen
+Einer deiner Wiederherstellungscodes
+Diesen Code verwenden
+Öffne deine Authenticator-App und gib den 6-stelligen Code für Colleo ein.
+Ich habe meine Authenticator-App verloren
+Codes kopieren
+Als Datei sichern
+Dein Account ist bereit
+Unser Server startet bald.
+#1681
+Nutze bis dahin Colleo auf deinem Mac oder verbinde dein Telefon über deinen eigenen Cloudflare-Account. Beides ist kostenlos.
+Colleo für Mac laden
+Ein Account ohne Abo wird nach 30 Tagen gelöscht. Du kannst ihn jederzeit neu erstellen.
+Du kannst deinen Account jetzt erstellen. Die App auf deinem Mac funktioniert auch ohne.

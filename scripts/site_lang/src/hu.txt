@@ -405,3 +405,5 @@ Minden letöltés
 Az apró betűs rész, nagy betűkkel
 Fiók
 A Colleo nem áll kapcsolatban az OpenAI-jal, az Anthropickal, a Google-lel, az Apple-lel vagy a Cloudflare-rel.
+Hamarosan
+havonta, amint megnyílik

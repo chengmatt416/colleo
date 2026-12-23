@@ -303,9 +303,10 @@ function end() { const j = S.j, n = S.n; away(); $(".end h2").textContent = t(j.
 function home() { away(); body.dataset.at = "home"; }
 
 // ---- After Download: how to open it, then how the phone connects. Prices come with the choice, not before.
-const WAYS = [["Easy, we host it", "Sign in with Google, type one code, done.", "$4", "a month", ["Your phone and iPad reach your Mac from anywhere", "Locked on your own devices. We can’t read it", "200 hours of live screen and 5 GB of files a month", "Stop any time"], "Set it up"], ["On your own Cloudflare", "One click puts it in your own account.", "$0", "to us", ["The same phone and iPad app", "Only people you allow get in", "Cloudflare’s own limits and prices apply"], "Show me how"], ["Just the Mac for now", "Add your phone later, whenever you like.", "$0", "", ["Everything you just saw on the Mac"], "I’m ready"]];
+// Our own server is not open yet: it comes last and has no button. Once payment works: "Set it up", which goes to /account.
+const WAYS = [["On your own Cloudflare", "One click puts it in your own account.", "$0", "to us", ["The same phone and iPad app", "Only people you allow get in", "Cloudflare’s own limits and prices apply"], "Show me how"], ["Just the Mac for now", "Add your phone later, whenever you like.", "$0", "", ["Everything you just saw on the Mac"], "I’m ready"], ["Easy, we host it", "Coming soon", "$4", "a month, once it opens", ["Your phone and iPad reach your Mac from anywhere", "Locked on your own devices. We can’t read it", "200 hours of live screen and 5 GB of files a month", "Stop any time"], "Coming soon"]];
 const REPO = "https://github.com/chengmatt416/colleo";
-const NEXT = { "Set it up": () => location.assign("/account"), "Show me how": () => location.assign(`${REPO}#phone-and-ipad`), "I’m ready": () => $(".all").click() };
+const NEXT = { "Show me how": () => location.assign(`${REPO}#phone-and-ipad`), "I’m ready": () => $(".all").click() };
 /** Mac: the file comes from this site. Windows and Linux: their previews are on GitHub. A phone gets the page only. */
 function download() {
   const here = navigator.userAgentData?.platform || navigator.platform || "", touch = navigator.maxTouchPoints > 1;
@@ -318,7 +319,7 @@ function setup() {
   const a = el("div", "openit"), sys = el("div", "sys"), ok = btn("sysb", t("Open Anyway")), tip = el("p", "", t("Apple doesn’t know Colleo yet, so your Mac asks once. Try it here first:")); sys.append(el("strong", "", t("Privacy & Security")), el("span", "", t("“Colleo” was blocked to protect your Mac.")), ok); ok.onclick = () => { Sound.yes(); sys.classList.add("ok"); ok.textContent = t("That’s all"); };
   a.append(el("h2", "", t(touch ? "Send it to your Mac" : "Colleo is on its way")), touch ? btn("btn", t("Share the link"), () => navigator.share?.({ title: "Colleo", url: "https://colleo.ideastone.tech" }).catch(() => {})) : tip, sys);
   const q = el("div", "ways"), row = el("div", "three"), out = el("div", "price"); q.append(el("h3", "", t("Should your phone reach your Mac too?")), row, out);
-  WAYS.forEach(([n, s, p, per, list, go]) => { const b = btn("way", null, () => { Sound.yes(); $$(".way", row).forEach((x) => x.setAttribute("aria-pressed", x === b)); const big = el("p", "sum"); big.append(el("strong", "", p), el("span", "", per ? t(per) : "")); const ul = el("ul"); list.forEach((x) => ul.append(el("li", "", t(x)))); const side = el("div"); side.append(big, el("small", "", t("The app itself stays free.")), btn("btn", t(go), NEXT[go])); out.replaceChildren(side, ul); out.classList.remove("on"); void out.offsetWidth; out.classList.add("on"); if (small.matches) out.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "nearest" }); }); b.setAttribute("aria-pressed", false); b.append(el("strong", "", t(n)), el("span", "", t(s))); row.append(b); });
+  WAYS.forEach(([n, s, p, per, list, go]) => { const b = btn("way", null, () => { Sound.yes(); $$(".way", row).forEach((x) => x.setAttribute("aria-pressed", x === b)); const big = el("p", "sum"); big.append(el("strong", "", p), el("span", "", per ? t(per) : "")); const ul = el("ul"); list.forEach((x) => ul.append(el("li", "", t(x)))); const side = el("div"); side.append(big, el("small", "", t("The app itself stays free.")), NEXT[go] ? btn("btn", t(go), NEXT[go]) : el("p", "soon", t(go))); out.replaceChildren(side, ul); out.classList.remove("on"); void out.offsetWidth; out.classList.add("on"); if (small.matches) out.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "nearest" }); }); b.setAttribute("aria-pressed", false); b.append(el("strong", "", t(n)), el("span", "", t(s))); row.append(b); });
   box.replaceChildren(a, q); box.scrollTop = 0;
 }
 
@@ -330,7 +331,7 @@ async function speakIn(l) {
   if (l !== "en" && !WORDS[l]) await new Promise((ok) => { const s = el("script"); s.src = `/lang/${l}.js`; s.onload = s.onerror = ok; document.head.append(s); });
   if (asked !== l) return;
   if (l !== "en" && !WORDS[l]) l = lang === l ? "en" : lang;
-  lang = l; document.documentElement.lang = l; document.documentElement.dir = /^(ar|he|fa)$/.test(l) ? "rtl" : "ltr"; $(".lang").value = l; $$("[data-t]").forEach((e) => { e.dataset.en ??= e.textContent; e.textContent = t(e.dataset.en); }); mute(); offers(); window.drawInside?.(); if (body.dataset.at !== "home") home();
+  lang = l; document.documentElement.lang = l; document.documentElement.dir = /^(ar|he|fa)$/.test(l) ? "rtl" : "ltr"; $(".lang").value = l; $$("[data-t]").forEach((e) => { e.dataset.en ??= e.textContent; e.textContent = t(e.dataset.en); }); mute(); offers(); window.drawInside?.(); const at = body.dataset.at; if (at === "setup") setup(); else if (at === "play" || (at === "end" && !$(".end").classList.contains("skip"))) home();
 }
 function mute() { const b = $(".mute"); b.setAttribute("aria-pressed", Sound.on); $("span", b).textContent = t(Sound.on ? "Sound on" : "Sound off"); }
 $(".mute").onclick = () => { Sound.on = !Sound.on; mute(); if (Sound.on) Sound.yes(); };

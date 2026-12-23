@@ -1282,7 +1282,7 @@
 "in {0} ms": "in {0} ms",
 "Turn it on here or later in Settings > Privacy.": "Zet het hier aan of later in Instellingen > Privacy.",
 "macOS asks you once": "macOS vraagt het je één keer",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "$ 4 per maand. Log in met Google, scan een code, klaar. Alles wordt op deze Mac verzegeld, zodat de server het niet kan lezen.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Binnenkort beschikbaar, voor $4 per maand. Log in met Google, scan een code, klaar. Alles wordt op deze Mac versleuteld, zodat de server het niet kan lezen.",
 "1. Scan this with your phone or iPad": "1. Scan dit met je telefoon of iPad",
 "2. If it asks, enter this code": "2. Voer deze code in als daarom wordt gevraagd",
 "2. Enter this code": "2. Voer deze code in",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Code voor je authenticator-app",
 "{0}% done": "{0}% klaar",
 "Expanded": "Uitgeklapt",
-"Collapsed": "Ingeklapt"
+"Collapsed": "Ingeklapt",
+"Open my authenticator app": "Open mijn authenticator-app",
+"One of your recovery codes": "Een van je herstelcodes",
+"Use this code": "Gebruik deze code",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Open je authenticator-app en voer de 6 cijfers voor Colleo in.",
+"I lost my authenticator app": "Ik ben mijn authenticator-app kwijt",
+"Copy the codes": "Kopieer de codes",
+"Save as a file": "Bewaar als bestand",
+"Your account is ready": "Je account is klaar",
+"Our server opens soon.": "Onze server opent binnenkort.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Gebruik tot die tijd Colleo op je Mac, of verbind je telefoon via je eigen Cloudflare-account. Beide zijn gratis.",
+"Get Colleo for Mac": "Download Colleo voor Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Een account zonder abonnement wordt na 30 dagen verwijderd. Je kunt het op elk moment opnieuw aanmaken.",
+"You can create your account now. The app on your Mac works without one.": "Je kunt nu je account aanmaken. De app op je Mac werkt ook zonder account."
 }

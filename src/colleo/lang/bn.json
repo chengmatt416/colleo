@@ -1282,7 +1282,7 @@
 "in {0} ms": "{0} মিলিসেকেন্ডে",
 "Turn it on here or later in Settings > Privacy.": "এখানে অথবা পরে সেটিংস > প্রাইভেসি-তে এটি চালু করুন।",
 "macOS asks you once": "macOS আপনাকে একবার জিজ্ঞাসা করবে",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "মাসে $4। Google দিয়ে সাইন ইন করুন, একটি কোড স্ক্যান করুন, ব্যস। সবকিছু এই Mac-এ সিল করা থাকে, তাই সার্ভার তা পড়তে পারে না।",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "শীঘ্রই আসছে, মাসে $4-এ। Google দিয়ে সাইন ইন করুন, কোড স্ক্যান করুন, ব্যস। সবকিছু এই Mac-এ সুরক্ষিত থাকে, তাই সার্ভার তা পড়তে পারে না।",
 "1. Scan this with your phone or iPad": "১. আপনার ফোন বা iPad দিয়ে এটি স্ক্যান করুন",
 "2. If it asks, enter this code": "২. জিজ্ঞাসা করলে, এই কোডটি লিখুন",
 "2. Enter this code": "২. এই কোডটি লিখুন",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "আপনার অথেন্টিকেটর অ্যাপের কোড",
 "{0}% done": "{0}% সম্পন্ন",
 "Expanded": "প্রসারিত",
-"Collapsed": "সংকুচিত"
+"Collapsed": "সংকুচিত",
+"Open my authenticator app": "আমার অথেনটিকেটর অ্যাপ খুলুন",
+"One of your recovery codes": "আপনার রিকভারি কোডগুলোর একটি",
+"Use this code": "এই কোডটি ব্যবহার করুন",
+"Open your authenticator app and enter the 6 digits for Colleo.": "আপনার অথেনটিকেটর অ্যাপ খুলুন এবং Colleo-এর জন্য ৬টি সংখ্যা দিন।",
+"I lost my authenticator app": "আমি আমার অথেনটিকেটর অ্যাপ হারিয়েছি",
+"Copy the codes": "কোডগুলো কপি করুন",
+"Save as a file": "ফাইল হিসেবে সংরক্ষণ করুন",
+"Your account is ready": "আপনার অ্যাকাউন্ট তৈরি",
+"Our server opens soon.": "আমাদের সার্ভার শীঘ্রই চালু হবে।",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "ততক্ষণ পর্যন্ত আপনার Mac-এ Colleo ব্যবহার করুন, অথবা আপনার নিজের Cloudflare অ্যাকাউন্টের মাধ্যমে ফোন সংযুক্ত করুন। দুটিই ফ্রি।",
+"Get Colleo for Mac": "Mac-এর জন্য Colleo নিন",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "প্ল্যান ছাড়া অ্যাকাউন্ট ৩০ দিন পর মুছে ফেলা হয়। আপনি যেকোনো সময় এটি আবার তৈরি করতে পারবেন।",
+"You can create your account now. The app on your Mac works without one.": "আপনি এখনই আপনার অ্যাকাউন্ট তৈরি করতে পারেন। অ্যাকাউন্ট ছাড়াও আপনার Mac-এ অ্যাপটি কাজ করে।"
 }

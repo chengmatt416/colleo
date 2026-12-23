@@ -1282,7 +1282,7 @@
 "in {0} ms": "{0}ミリ秒",
 "Turn it on here or later in Settings > Privacy.": "ここでオンにするか、あとで「設定」>「プライバシー」からオンにできます。",
 "macOS asks you once": "macOSから一度だけ確認されます",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "月額4ドル。Googleでサインインしてコードをスキャンすれば完了です。すべてこのMac上で暗号化されるため、サーバーからは読み取れません。",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "月額$4でまもなく登場。Googleでサインインして、コードをスキャンするだけ。すべてこのMac上で保護されているため、サーバーから読み取られることはありません。",
 "1. Scan this with your phone or iPad": "1. スマホまたはiPadでスキャン",
 "2. If it asks, enter this code": "2. 求められたらこのコードを入力",
 "2. Enter this code": "2. このコードを入力",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "認証アプリ用コード",
 "{0}% done": "{0}%完了",
 "Expanded": "展開",
-"Collapsed": "折りたたみ"
+"Collapsed": "折りたたみ",
+"Open my authenticator app": "認証アプリを開く",
+"One of your recovery codes": "復旧コードの1つ",
+"Use this code": "このコードを使う",
+"Open your authenticator app and enter the 6 digits for Colleo.": "認証アプリを開き、Colleoの6桁のコードを入力してください。",
+"I lost my authenticator app": "認証アプリを紛失した",
+"Copy the codes": "コードをコピー",
+"Save as a file": "ファイルとして保存",
+"Your account is ready": "アカウントの準備ができました",
+"Our server opens soon.": "サーバーはまもなく公開されます。",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "それまでは、MacでColleoを使うか、ご自身のCloudflareアカウント経由でスマートフォンを接続してください。どちらも無料です。",
+"Get Colleo for Mac": "Mac版Colleoを入手",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "プランのないアカウントは30日後に削除されます。いつでも再作成できます。",
+"You can create your account now. The app on your Mac works without one.": "今すぐアカウントを作成できます。Macのアプリはアカウントなしでも使えます。"
 }

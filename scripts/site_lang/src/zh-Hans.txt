@@ -405,3 +405,5 @@ macOS 内建，或下载模型。最多 99 种语言
 规格，用大字写
 账户
 Colleo 与 OpenAI、Anthropic、Google、Apple 或 Cloudflare 无关。
+即将推出
+开放后每月

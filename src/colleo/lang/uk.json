@@ -1282,7 +1282,7 @@
 "in {0} ms": "за {0} мс",
 "Turn it on here or later in Settings > Privacy.": "Увімкніть тут або пізніше в Параметри > Приватність.",
 "macOS asks you once": "macOS запитає один раз",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "$4 на місяць. Увійдіть через Google, відскануйте код — і готово. Усе запечатано на цьому Mac, тож сервер не може це прочитати.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Незабаром, за $4 на місяць. Увійдіть через Google, відскануйте код — і готово. Усе зашифровано на цьому Mac, тож сервер не зможе це прочитати.",
 "1. Scan this with your phone or iPad": "1. Відскануйте це телефоном або iPad",
 "2. If it asks, enter this code": "2. Якщо запитає, введіть цей код",
 "2. Enter this code": "2. Введіть цей код",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Код для програми автентифікації",
 "{0}% done": "Виконано {0}%",
 "Expanded": "Розгорнуто",
-"Collapsed": "Згорнуто"
+"Collapsed": "Згорнуто",
+"Open my authenticator app": "Відкрити автентифікатор",
+"One of your recovery codes": "Один із кодів відновлення",
+"Use this code": "Використати цей код",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Відкрийте автентифікатор і введіть 6 цифр для Colleo.",
+"I lost my authenticator app": "Немає доступу до автентифікатора",
+"Copy the codes": "Скопіювати коди",
+"Save as a file": "Зберегти як файл",
+"Your account is ready": "Обліковий запис готовий",
+"Our server opens soon.": "Наш сервер незабаром відкриється.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "А поки користуйтеся Colleo на Mac або підключіть телефон через власний обліковий запис Cloudflare. Обидва варіанти безкоштовні.",
+"Get Colleo for Mac": "Завантажити Colleo для Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Обліковий запис без тарифу видаляється через 30 днів. Ви зможете створити його знову будь-коли.",
+"You can create your account now. The app on your Mac works without one.": "Можете створити обліковий запис зараз. Програма на Mac працює і без нього."
 }

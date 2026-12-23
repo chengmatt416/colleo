@@ -405,3 +405,5 @@ Tüm indirmeler
 Küçük yazılar, büyük puntolarla
 Hesap
 Colleo; OpenAI, Anthropic, Google, Apple veya Cloudflare ile bağlantılı değildir.
+Yakında
+açıldığında ayda

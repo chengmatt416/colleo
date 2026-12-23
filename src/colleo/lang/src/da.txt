@@ -1346,7 +1346,7 @@ Eller gå tilbage, og vælg Demo-modellen.
 på {0} ms
 Slå den til her eller senere i Indstillinger > Anonymitet.
 macOS spørger dig én gang
-4 $ om måneden. Log ind med Google, scan en kode, færdig. Alt er forseglet på denne Mac, så serveren ikke kan læse det.
+Kommer snart for $4 om måneden. Log ind med Google, scan en kode, færdig. Alt er forseglet på denne Mac, så serveren ikke kan læse det.
 1. Scan denne med din telefon eller iPad
 2. Hvis den spørger, så indtast denne kode
 2. Indtast denne kode
@@ -1753,3 +1753,17 @@ Kode til din godkendelsesapp
 {0}% færdig
 Udvidet
 Sammenklappet
+Åbn min godkendelsesapp
+En af dine gendannelseskoder
+Brug denne kode
+Åbn din godkendelsesapp, og indtast de 6 cifre for Colleo.
+Jeg har mistet min godkendelsesapp
+Kopiér koderne
+Gem som fil
+Din konto er klar
+Vores server åbner snart.
+#1681
+Indtil da kan du bruge Colleo på din Mac eller forbinde din telefon via din egen Cloudflare-konto. Begge dele er gratis.
+Hent Colleo til Mac
+En konto uden abonnement slettes efter 30 dage. Du kan oprette den igen når som helst.
+Du kan oprette din konto nu. Appen på din Mac virker også uden.

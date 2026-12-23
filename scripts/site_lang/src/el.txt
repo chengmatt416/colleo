@@ -405,3 +405,5 @@ Ollama, LM Studio, vLLM
 Τα ψιλά γράμματα, με μεγάλα γράμματα
 Λογαριασμός
 Το Colleo δεν συνδέεται με την OpenAI, την Anthropic, την Google, την Apple ή την Cloudflare.
+Σύντομα διαθέσιμο
+τον μήνα, μόλις ανοίξει

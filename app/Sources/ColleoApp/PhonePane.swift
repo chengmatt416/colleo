@@ -50,11 +50,11 @@ struct PhonePane: View {
         } else {
             if let problem = p.problem { text(problem, strong: true) }
             text("See your team's progress, answer questions, chat, draw and talk from your phone or iPad.")
-            place("Colleo's server", "$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.") {
-                Button("Use Colleo's server") { send(TeamCommand("phone.hosted")) }.buttonStyle(OBPrimaryButton())
-            }
             place("Your own server", "Free with most Cloudflare accounts. Takes about five minutes to set up.") {
-                Button("Set up my own") { own = true }.buttonStyle(OBSecondaryButton())
+                Button("Set up my own") { own = true }.buttonStyle(OBPrimaryButton())
+            }
+            place("Colleo's server", "Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.") {
+                Button("Use Colleo's server") { send(TeamCommand("phone.hosted")) }.buttonStyle(OBSecondaryButton())
             }
         }
         if update { Button("Not now") { update = false }.buttonStyle(OBSecondaryButton()) }

@@ -1346,7 +1346,7 @@ Albo wróć i wybierz model Demo.
 w {0} ms
 Włącz to tutaj lub później w Ustawienia > Prywatność.
 macOS pyta tylko raz
-4 $ miesięcznie. Zaloguj się przez Google, zeskanuj kod, gotowe. Wszystko jest zapieczętowane na tym Macu, więc serwer nie może tego odczytać.
+Wkrótce za 4 $ miesięcznie. Zaloguj się przez Google, zeskanuj kod i gotowe. Wszystko jest zabezpieczone na tym Macu, więc serwer nie może tego odczytać.
 1. Zeskanuj to telefonem lub iPadem
 2. Jeśli zapyta, wpisz ten kod
 2. Wpisz ten kod
@@ -1753,3 +1753,17 @@ Kod do aplikacji uwierzytelniającej
 Ukończono {0}%
 Rozwinięte
 Zwinięte
+Otwórz aplikację uwierzytelniającą
+Jeden z kodów odzyskiwania
+Użyj tego kodu
+Otwórz aplikację uwierzytelniającą i wpisz 6 cyfr dla Colleo.
+Nie mam aplikacji uwierzytelniającej
+Kopiuj kody
+Zapisz jako plik
+Twoje konto jest gotowe
+Nasz serwer wkrótce rusza.
+#1681
+Do tego czasu korzystaj z Colleo na Macu lub połącz telefon przez własne konto Cloudflare. Obie opcje są darmowe.
+Pobierz Colleo na Maca
+Konto bez planu jest usuwane po 30 dniach. Możesz je utworzyć ponownie w dowolnym momencie.
+Możesz utworzyć konto teraz. Aplikacja na Macu działa bez niego.

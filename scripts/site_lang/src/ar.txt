@@ -405,3 +405,5 @@ Ollama وLM Studio وvLLM
 الخط الصغير، بخط كبير
 الحساب
 تطبيق Colleo غير تابع لـ OpenAI أو Anthropic أو Google أو Apple أو Cloudflare.
+قريبًا
+شهريًا، عند الافتتاح

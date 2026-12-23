@@ -1282,7 +1282,7 @@
 "in {0} ms": "om {0} ms",
 "Turn it on here or later in Settings > Privacy.": "Slå på det här eller senare i Inställningar > Integritet.",
 "macOS asks you once": "macOS frågar dig en gång",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "4 $/månad. Logga in med Google, skanna en kod, klart. Allt förseglas på den här Mac-datorn så servern inte kan läsa det.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Kommer snart, för 4 $ i månaden. Logga in med Google, skanna en kod, klart. Allt är förseglat på den här Mac-datorn så att servern inte kan läsa det.",
 "1. Scan this with your phone or iPad": "1. Skanna den här med din telefon eller iPad",
 "2. If it asks, enter this code": "2. Om den frågar, ange den här koden",
 "2. Enter this code": "2. Ange den här koden",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Kod för din autentiseringsapp",
 "{0}% done": "{0} % klart",
 "Expanded": "Utfälld",
-"Collapsed": "Ihopfälld"
+"Collapsed": "Ihopfälld",
+"Open my authenticator app": "Öppna min autentiseringsapp",
+"One of your recovery codes": "En av dina återställningskoder",
+"Use this code": "Använd den här koden",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Öppna din autentiseringsapp och ange de 6 siffrorna för Colleo.",
+"I lost my authenticator app": "Jag har förlorat min autentiseringsapp",
+"Copy the codes": "Kopiera koderna",
+"Save as a file": "Spara som fil",
+"Your account is ready": "Ditt konto är klart",
+"Our server opens soon.": "Vår server öppnar snart.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Fram till dess kan du använda Colleo på din Mac eller ansluta din telefon via ditt eget Cloudflare-konto. Båda är gratis.",
+"Get Colleo for Mac": "Hämta Colleo för Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Ett konto utan abonnemang raderas efter 30 dagar. Du kan skapa det igen när som helst.",
+"You can create your account now. The app on your Mac works without one.": "Du kan skapa ditt konto nu. Appen på din Mac fungerar även utan konto."
 }

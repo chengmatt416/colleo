@@ -1282,7 +1282,7 @@
 "in {0} ms": "ใน {0} มิลลิวินาที",
 "Turn it on here or later in Settings > Privacy.": "เปิดใช้งานที่นี่หรือภายหลังใน การตั้งค่า > ความเป็นส่วนตัว",
 "macOS asks you once": "macOS จะถามคุณเพียงครั้งเดียว",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "$4 ต่อเดือน ลงชื่อเข้าใช้ด้วย Google สแกนโค้ด เสร็จสิ้น ทุกอย่างถูกปิดผนึกบน Mac เครื่องนี้ เซิร์ฟเวอร์จึงไม่สามารถอ่านได้",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "เร็วๆ นี้ ในราคา $4 ต่อเดือน ลงชื่อเข้าใช้ด้วย Google สแกนโค้ด เสร็จเรียบร้อย ทุกอย่างถูกซีลไว้บน Mac เครื่องนี้ เซิร์ฟเวอร์จึงอ่านไม่ได้",
 "1. Scan this with your phone or iPad": "1. สแกนโค้ดนี้ด้วยโทรศัพท์หรือ iPad ของคุณ",
 "2. If it asks, enter this code": "2. หากระบบถาม ให้ป้อนรหัสนี้",
 "2. Enter this code": "2. ป้อนรหัสนี้",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "รหัสสำหรับแอปยืนยันตัวตนของคุณ",
 "{0}% done": "เสร็จแล้ว {0}%",
 "Expanded": "ขยาย",
-"Collapsed": "ยุบ"
+"Collapsed": "ยุบ",
+"Open my authenticator app": "เปิดแอปยืนยันตัวตนของฉัน",
+"One of your recovery codes": "หนึ่งในรหัสกู้คืนของคุณ",
+"Use this code": "ใช้รหัสนี้",
+"Open your authenticator app and enter the 6 digits for Colleo.": "เปิดแอปยืนยันตัวตนแล้วกรอกรหัส 6 หลักสำหรับ Colleo",
+"I lost my authenticator app": "ฉันทำแอปยืนยันตัวตนหาย",
+"Copy the codes": "คัดลอกรหัส",
+"Save as a file": "บันทึกเป็นไฟล์",
+"Your account is ready": "บัญชีของคุณพร้อมแล้ว",
+"Our server opens soon.": "เซิร์ฟเวอร์ของเราจะเปิดให้บริการเร็วๆ นี้",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "ระหว่างนี้ ใช้ Colleo บน Mac ของคุณ หรือเชื่อมต่อโทรศัพท์ผ่านบัญชี Cloudflare ของคุณเอง ทั้งสองแบบฟรี",
+"Get Colleo for Mac": "รับ Colleo สำหรับ Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "บัญชีที่ไม่มีแผนจะถูกลบหลังจาก 30 วัน คุณสร้างใหม่ได้ทุกเมื่อ",
+"You can create your account now. The app on your Mac works without one.": "คุณสร้างบัญชีได้ตอนนี้เลย แอปบน Mac ใช้งานได้โดยไม่ต้องมีบัญชี"
 }

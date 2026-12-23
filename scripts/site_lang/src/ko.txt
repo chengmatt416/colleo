@@ -405,3 +405,5 @@ Claude Code, Codex, Cursor용 MCP 서버
 작은 글씨를, 큰 글씨로
 계정
 Colleo는 OpenAI, Anthropic, Google, Apple 또는 Cloudflare와 제휴 관계가 아닙니다.
+출시 예정
+오픈 후 매월

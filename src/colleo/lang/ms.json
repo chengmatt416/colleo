@@ -1282,7 +1282,7 @@
 "in {0} ms": "dalam {0} ms",
 "Turn it on here or later in Settings > Privacy.": "Aktifkannya di sini atau kemudian dalam Seting > Privasi.",
 "macOS asks you once": "macOS bertanya kepada anda sekali",
-"$4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "$4 sebulan. Daftar masuk dengan Google, imbas kod, selesai. Semuanya dimeterai pada Mac ini, jadi pelayan tidak dapat membacanya.",
+"Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.": "Akan datang, $4 sebulan. Log masuk dengan Google, imbas kod, selesai. Semuanya dimeterai pada Mac ini, jadi pelayan tidak dapat membacanya.",
 "1. Scan this with your phone or iPad": "1. Imbas ini dengan telefon atau iPad anda",
 "2. If it asks, enter this code": "2. Jika ia meminta, masukkan kod ini",
 "2. Enter this code": "2. Masukkan kod ini",
@@ -1669,5 +1669,18 @@
 "Code for your authenticator app": "Kod untuk apl pengesah anda",
 "{0}% done": "{0}% selesai",
 "Expanded": "Dikembangkan",
-"Collapsed": "Diruntuhkan"
+"Collapsed": "Diruntuhkan",
+"Open my authenticator app": "Buka app pengesah saya",
+"One of your recovery codes": "Salah satu kod pemulihan anda",
+"Use this code": "Gunakan kod ini",
+"Open your authenticator app and enter the 6 digits for Colleo.": "Buka app pengesah anda dan masukkan 6 digit untuk Colleo.",
+"I lost my authenticator app": "Saya kehilangan app pengesah saya",
+"Copy the codes": "Salin kod",
+"Save as a file": "Simpan sebagai fail",
+"Your account is ready": "Akaun anda sudah sedia",
+"Our server opens soon.": "Pelayan kami akan dibuka tidak lama lagi.",
+"Until then, use Colleo on your Mac, or connect your phone through your own Cloudflare account. Both are free.": "Sementara itu, gunakan Colleo pada Mac anda, atau sambungkan telefon anda melalui akaun Cloudflare anda sendiri. Kedua-duanya percuma.",
+"Get Colleo for Mac": "Dapatkan Colleo untuk Mac",
+"An account without a plan is deleted after 30 days. You can create it again at any time.": "Akaun tanpa pelan akan dipadamkan selepas 30 hari. Anda boleh menciptanya semula pada bila-bila masa.",
+"You can create your account now. The app on your Mac works without one.": "Anda boleh cipta akaun anda sekarang. App pada Mac anda berfungsi tanpanya."
 }

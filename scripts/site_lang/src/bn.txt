@@ -405,3 +405,5 @@ Claude Code, Codex ও Cursor-এর জন্য MCP সার্ভার
 ছোট লেখাগুলো, বড় অক্ষরে
 অ্যাকাউন্ট
 Colleo-র সাথে OpenAI, Anthropic, Google, Apple বা Cloudflare-এর কোনো সম্পর্ক নেই।
+শীঘ্রই আসছে
+খোলার পর প্রতি মাসে

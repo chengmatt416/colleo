@@ -405,3 +405,5 @@ Claude Code, Codex और Cursor के लिए MCP सर्वर
 बारीक शर्तें, बड़े अक्षरों में
 खाता
 Colleo का OpenAI, Anthropic, Google, Apple या Cloudflare से कोई संबंध नहीं है।
+जल्द आ रहा है
+प्रति माह, खुलने के बाद
