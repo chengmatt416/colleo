@@ -12,6 +12,7 @@ make test-linux         # Linux crate only
 make check-linux        # type-check the Linux backends for x86_64 Linux from any OS (rustup target)
 make e2e-linux          # Linux only: real backends against Xvfb, at-spi2-core and GTK windows
 make appimage-linux     # Linux x86_64 only: AppImage with the bundled brain (never published)
+make deb-linux          # Ubuntu x86_64 only: deb with the same content, an app menu entry and a window (never published)
 make build-clients      # release binaries
 ```
 
@@ -98,6 +99,18 @@ What has run where:
 The AppImage script remaps build paths in the binary (`--remap-path-prefix`),
 drops pip's `direct_url.json`, and fails if the home or repo path appears in
 the client, the brain or its metadata.
+
+The Ubuntu package (`packaging/build-deb.sh`) is the AppImage's AppDir in
+`/usr/lib/colleo`, `colleo` in `/usr/bin`, and `ai.colleo.app.desktop`. The
+installed `.desktop` file is what GNOME's portal checks before it binds the
+Wayland stop shortcut. The menu entry opens `packaging/deb/colleo_window.py`
+(GTK 4 on the distribution's Python). It starts AppRun on a pseudo-terminal
+and turns the client's consent question into two buttons; it never passes
+`--yes`. That terminal is the run's controlling one, so a window that crashes
+takes the client and the brain with it. `tests/test_linux_deb.py` covers it
+with a stand-in launcher. What has run where: the package installs on Ubuntu
+24.04 and the window was used under Xvfb (X11). A real GNOME desktop and the
+Wayland portals have not been tried.
 
 Hosted services (public #1250): the brain the AppImage or the Windows client
 starts by itself keeps the shell's keys but runs with `serve

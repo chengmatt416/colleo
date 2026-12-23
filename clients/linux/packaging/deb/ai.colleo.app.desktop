@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Colleo
+Comment=Computer-use agent for your screen: dry run first, asks before it sends
+Exec=/usr/lib/colleo/window/colleo_window.py
+Icon=ai.colleo.app
+Terminal=false
+Categories=Utility;
+Keywords=agent;assistant;automation;
+StartupNotify=true
+StartupWMClass=ai.colleo.app

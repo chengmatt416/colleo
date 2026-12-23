@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Build colleo_<version>_amd64.deb for Ubuntu: the AppImage's own content (the
+# Linux client plus the brain on a standalone CPython), with an app menu entry
+# and a small window. Builds only; never installs, uploads or publishes.
+#
+#   clients/linux/packaging/build-deb.sh
+#
+# What the package adds over the AppImage: ai.colleo.app.desktop is installed,
+# so GNOME accepts Colleo's app id and binds the Wayland stop shortcut that
+# Background mode needs (src/monitor.rs), and apt installs PipeWire's library.
+#
+# Ubuntu x86_64 only. Needs what build-appimage.sh needs, plus dpkg-dev. The
+# package runs on the Ubuntu release it was built on and later ones: its C
+# library dependency comes from the build machine (dpkg-shlibdeps).
+#
+# Output: .scratch/deb/colleo_<version>_amd64.deb
+set -euo pipefail
+
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+PACKAGING="$ROOT/clients/linux/packaging"
+APPDIR="$ROOT/.scratch/appimage/Colleo.AppDir"
+OUT="$ROOT/.scratch/deb"
+STAGE="$OUT/stage"
+LIB="$STAGE/usr/lib/colleo"
+
+command -v dpkg-shlibdeps >/dev/null || {
+  echo "dpkg-shlibdeps not found: sudo apt install dpkg-dev" >&2
+  exit 2
+}
+
+"$PACKAGING/build-appimage.sh" --appdir-only
+
+echo "deb 1/3 files"
+rm -rf "$STAGE"
+mkdir -p "$LIB/window" "$STAGE/usr/bin" "$STAGE/DEBIAN"
+cp -a "$APPDIR/AppRun" "$APPDIR/python" "$APPDIR/usr" "$LIB/"
+# pip's console scripts start with the build folder's Python, which exists on
+# no other machine: they cannot run, and AppRun never uses them.
+grep -rlIF "#!$APPDIR/" "$LIB/python/bin" | xargs -r rm -f
+install -m 0755 "$PACKAGING/deb/colleo_window.py" "$LIB/window/colleo_window.py"
+ln -s ../lib/colleo/AppRun "$STAGE/usr/bin/colleo"
+install -D -m 0644 "$PACKAGING/deb/ai.colleo.app.desktop" "$STAGE/usr/share/applications/ai.colleo.app.desktop"
+install -D -m 0644 "$PACKAGING/colleo.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/ai.colleo.app.svg"
+install -D -m 0644 "$ROOT/LICENSE" "$STAGE/usr/share/doc/colleo/copyright"
+# The installed folder is read-only for users, so Python could never cache its
+# bytecode there: ship it, or every start compiles the brain again.
+# unchecked-hash: valid whatever file times dpkg sets. -B: the interpreter doing
+# this must not cache its own imports first, with this machine's paths in them.
+"$LIB/python/bin/python3" -I -B -m compileall -q -j 0 --invalidation-mode unchecked-hash \
+  -s "$STAGE" "$LIB/python/lib" >"$OUT/compile.log" || {
+  # The standard library's own test files hold deliberate syntax errors.
+  if grep '^\*\*\*' "$OUT/compile.log" | grep -vE '/(test|tests|lib2to3)/'; then
+    echo "bytecode did not compile" >&2
+    exit 1
+  fi
+}
+LEAKS=$(grep -rlF --binary-files=text -e "$ROOT" "$STAGE" || true)
+if [ -n "$LEAKS" ]; then
+  echo "build machine paths found in:" >&2
+  echo "$LEAKS" | head >&2
+  exit 1
+fi
+
+echo "deb 2/3 control"
+VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' "$ROOT/pyproject.toml" | head -n 1)
+# The client's libraries (C library, PipeWire) with the versions it needs.
+# dpkg-shlibdeps wants a debian/control beside it.
+mkdir -p "$OUT/shlibs/debian"
+printf 'Source: colleo\n\nPackage: colleo\nArchitecture: amd64\n' >"$OUT/shlibs/debian/control"
+LIBS=$(cd "$OUT/shlibs" && dpkg-shlibdeps -O "$LIB/usr/bin/colleo-linux" | sed -n 's/^shlibs:Depends=//p')
+[ -n "$LIBS" ] || {
+  echo "dpkg-shlibdeps found no dependencies" >&2
+  exit 1
+}
+cat >"$STAGE/DEBIAN/control" <<CONTROL
+Package: colleo
+Version: $VERSION
+Architecture: amd64
+Maintainer: Colleo contributors <https://github.com/chengmatt416/colleo/issues>
+Installed-Size: $(du -sk --exclude=DEBIAN "$STAGE" | cut -f 1)
+Depends: $LIBS, python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0, gir1.2-secret-1, at-spi2-core
+Recommends: xdg-desktop-portal
+Section: utils
+Priority: optional
+Homepage: https://github.com/chengmatt416/colleo
+Description: Computer-use agent for your screen (preview)
+ Colleo plans and does chores in your apps with the model you choose. Dry run
+ is the default: it plans every step and touches nothing. It names who gets
+ your screen and sends nothing before you agree.
+CONTROL
+
+echo "deb 3/3 package"
+DEB="$OUT/colleo_${VERSION}_amd64.deb"
+rm -f "$DEB"
+# Readable by everyone whatever the builder's umask, owned by root.
+chmod -R u=rwX,go=rX "$STAGE"
+dpkg-deb --root-owner-group -Zxz --build "$STAGE" "$DEB"
+sha256sum "$DEB"
+echo "built $DEB (not installed, not published)"

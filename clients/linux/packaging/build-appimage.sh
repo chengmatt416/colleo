@@ -2,7 +2,9 @@
 # Build Colleo-x86_64.AppImage: the Linux client plus the brain on a
 # standalone CPython, in one file. Builds only; never uploads or publishes.
 #
-#   clients/linux/packaging/build-appimage.sh [--no-pipewire]
+#   clients/linux/packaging/build-appimage.sh [--no-pipewire] [--appdir-only]
+#
+# --appdir-only stops before the AppImage: build-deb.sh packages the same AppDir.
 #
 # Linux x86_64 only. Needs: cargo (pinned toolchain), libpipewire-0.3-dev and
 # clang (unless --no-pipewire), curl, sha256sum, tar, file. Every download is
@@ -17,7 +19,17 @@ OUT="$ROOT/.scratch/appimage"
 CACHE="$OUT/cache"
 APPDIR="$OUT/Colleo.AppDir"
 FEATURES="--features pipewire"
-[ "${1:-}" = "--no-pipewire" ] && FEATURES=""
+APPDIR_ONLY=""
+for arg in "$@"; do
+  case "$arg" in
+    --no-pipewire) FEATURES="" ;;
+    --appdir-only) APPDIR_ONLY=1 ;;
+    *)
+      echo "unknown argument $arg" >&2
+      exit 2
+      ;;
+  esac
+done
 
 if [ "$(uname -s)-$(uname -m)" != "Linux-x86_64" ]; then
   echo "build-appimage.sh runs on Linux x86_64 only" >&2
@@ -97,6 +109,11 @@ if [ -n "$LEAKS" ]; then
   exit 1
 fi
 echo "clean: no $HOME or $ROOT in the client, the brain or its metadata"
+
+if [ -n "$APPDIR_ONLY" ]; then
+  echo "built $APPDIR (no AppImage)"
+  exit 0
+fi
 
 echo "6/6 AppImage"
 TOOL_PATH=$(fetch "$TOOL")

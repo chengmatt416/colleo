@@ -73,6 +73,20 @@ To try the offline demo with a simulated screen, use two terminals. Start with n
 2. Run `colleo client --fake --mode dry-run --text hi` in the second. Look for `ok=true` and a dry-run message. The `--fake` flag simulates the desktop. The first command selects the offline model.
 3. Press Ctrl+C in the first terminal to stop the brain.
 
+**Ubuntu package (preview, built from source).** Ubuntu 24.04 or later, x86_64. It puts Colleo in the app menu with a small window: type a request, pick a mode and a model, read what it did. It is not on the releases page; build it on your own computer (Rust 1.98.1 from [rustup](https://rustup.rs) first):
+
+```bash
+sudo apt install libpipewire-0.3-dev clang curl file dpkg-dev
+make deb-linux
+sudo apt install ./.scratch/deb/colleo_*_amd64.deb      # remove it with: sudo apt remove colleo
+```
+
+- The window starts on **Demo** and **Dry run**: no key, no network, nothing touched. It names who gets your screen and waits for **Accept and send**.
+- A model key is kept in your login keyring and handed only to the run it starts.
+- **Stop**, closing the window or Esc twice (X11) ends the run. Sends, deletes and payments are always refused: this client cannot ask you yet.
+- **Background** (act in one app) on Wayland needs a stop shortcut from GNOME 48 or later. Ubuntu 24.04 has GNOME 46: choose "Ubuntu on Xorg" on the login screen for Background there. Dry run and Guide work on both.
+- The package also installs the `colleo` command. If you used the one-line installer before, `~/.local/bin/colleo` comes first in your PATH; delete it to use the package's.
+
 **Python CLI.** With the Python CLI installed, run `colleo run --provider fake:demo --decider local --text hi`. If the demo's usual click falls outside the screenshot, it uses the center instead.
 
 Terminal only, no app:
