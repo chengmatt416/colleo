@@ -1777,5 +1777,20 @@
 "Click Install.": "Klik op Installeer.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo is geïnstalleerd. Open de app vanaf je beginscherm.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo krijgt een eigen icoon, opent op volledig scherm en kan je meldingen sturen.",
-"Install Colleo": "Installeer Colleo"
+"Install Colleo": "Installeer Colleo",
+"Merged": "Samengevoegd",
+"Change the tool or model {0} works with": "Wijzig de tool of het model waarmee {0} werkt",
+"{0} works with {1}": "{0} werkt met {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Samengevoegd in je map. Het team is er nog: praat met ze of vertel ze wat de volgende stap is.",
+"Hold to merge into my folder": "Houd ingedrukt om in mijn map samen te voegen",
+"Chosen by {0}": "Gekozen door {0}",
+"Which of the tool's models this colleague uses": "Welk model van de tool deze collega gebruikt",
+"Keep holding until it is full": "Blijf ingedrukt houden tot de balk vol is",
+"Pinned · {0}": "Vastgezet · {0}",
+"{0} on every turn.": "{0} bij elke beurt.",
+"Hold to merge": "Houd ingedrukt om samen te voegen",
+"Your folder changes only when the button is full.": "Je map verandert pas als de knop vol is.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Geen model hier past daarbij. Kies er een in het menu naast de naam van de collega.",
+"hold the merge button to merge": "houd de samenvoegknop ingedrukt om samen te voegen",
+"that is not the name of a model": "dat is geen naam van een model"
 }

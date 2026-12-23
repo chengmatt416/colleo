@@ -172,6 +172,10 @@ class TaskControl:
         otherwise the auto-commander sorts it. Returns the route taken."""
         if spoken and commander.is_echo(text, list(self.said_lines), self.clock.now()):
             return "ignore"
+        if (rest := await self.team_switch(text)) is not None:
+            if not rest:
+                return "switch"
+            text = rest
         if self.work is not None:
             return await self.work_words(text, spoken=spoken, meant=meant)
         b = self.planning

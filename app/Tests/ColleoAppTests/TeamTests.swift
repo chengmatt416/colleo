@@ -158,9 +158,19 @@ import Testing
     @Test func theBarPlansWorkOnlyWhereNobodyWorks() {
         var p = Shots.sampleTeam().project!
         #expect(!TeamBar.plans(p))
-        for s in ["new", "merged", "stopped"] { p.state = s; #expect(TeamBar.plans(p)) }
+        for s in ["new", "stopped"] { p.state = s; #expect(TeamBar.plans(p)) }
+        p.state = "merged"  // a merge closes nothing
+        #expect(!TeamBar.plans(p) && p.open && !p.underWay)
         #expect(TeamBar.names("ok @mia go", ["Mia"]) && TeamBar.names("@everyone hi", []) && !TeamBar.names("mia", ["Mia"]))
         #expect(AskRow.fits(["Yes, always", "No, optional"]) && !AskRow.fits(["One"]) && !AskRow.fits([String(repeating: "x", count: 30), String(repeating: "y", count: 30)]))
+    }
+
+    @Test func aModelIsShownByTheToolsOwnName() {
+        let t = TeamModel(state: AppState())
+        t.now = Shots.sampleTeam()
+        #expect(t.modelName(TeamColleague(name: "Theo", engine: "agy", model: "gemini-4-neon-high")) == "Gemini Neon (High)")
+        #expect(t.modelName(TeamColleague(name: "Theo", engine: "agy", model: "")) == "AGY")
+        #expect(t.modelName(TeamColleague(name: "Theo", engine: "codex", model: "new-one")) == "new-one")
     }
 
     @Test func theBoardDealsPinsFromLeftToRight() {

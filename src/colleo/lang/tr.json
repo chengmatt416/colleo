@@ -1777,5 +1777,20 @@
 "Click Install.": "Yükle'yi tıklayın.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo yüklendi. Ana Ekranınızdan açın.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo kendi simgesine sahip olur, tam ekranda açılır ve size bildirim gönderebilir.",
-"Install Colleo": "Colleo'yu Yükle"
+"Install Colleo": "Colleo'yu Yükle",
+"Merged": "Birleştirildi",
+"Change the tool or model {0} works with": "{0} için aracı veya modeli değiştir",
+"{0} works with {1}": "{0}, {1} ile çalışıyor",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Klasörüne birleştirildi. Ekip hâlâ burada: onlarla konuş veya sıradaki adımı söyle.",
+"Hold to merge into my folder": "Klasörüme birleştirmek için basılı tut",
+"Chosen by {0}": "{0} tarafından seçildi",
+"Which of the tool's models this colleague uses": "Bu iş arkadaşının aracın hangi modelini kullandığı",
+"Keep holding until it is full": "Dolana kadar basılı tut",
+"Pinned · {0}": "Sabitlendi · {0}",
+"{0} on every turn.": "Her turda {0}.",
+"Hold to merge": "Birleştirmek için basılı tut",
+"Your folder changes only when the button is full.": "Klasörün yalnızca düğme dolduğunda değişir.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Burada buna uyan bir model yok. İş arkadaşının adının yanındaki menüden birini seç.",
+"hold the merge button to merge": "birleştirmek için birleştir düğmesini basılı tut",
+"that is not the name of a model": "bu bir model adı değil"
 }

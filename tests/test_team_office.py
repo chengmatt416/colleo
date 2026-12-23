@@ -21,7 +21,7 @@ class Script:
         self.stop = asyncio.Event()
 
     async def turn(self, text):
-        self.session = f"s-{self.who.name}"
+        self.session = self.session or f"s-{self.who.name}"
         self.log.append((self.who.name, text))
         self.stop.clear()
         yield Doing("Thinking hard")
@@ -61,11 +61,16 @@ def world(tmp_path):
         w.ran.append(ask.data["what"])
         return "it worked"
 
+    def engine(who, copy, tmp, system, session):
+        e = Script(who, copy, w.fns[who.name], w.log)
+        e.session = session
+        return e
+
     def build():
         return of.Office(
             store,
             tmp_path / "copies",
-            lambda who, copy, tmp, system, session: Script(who, copy, w.fns[who.name], w.log),
+            engine,
             changed=lambda: None,
             news=lambda *n: w.news.append(n),
             outside=outside,
@@ -119,7 +124,7 @@ def test_steps_run_in_order_and_reach_the_project_only_by_merging(world):
         await o.merge()
         assert (w.site / "page.txt").exists() and (w.site / "server.txt").exists()
         assert "Mia" in w.git("log", "-1", "--format=%B")
-        assert not o.place("team").exists()
+        assert o.place("team").exists()  # the team stays for what comes next
         assert w.store.project("p1").state == "merged"
 
     run(go())

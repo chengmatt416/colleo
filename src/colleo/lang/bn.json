@@ -1777,5 +1777,20 @@
 "Click Install.": "Install-এ ক্লিক করুন।",
 "Colleo is installed. Open it from your Home Screen.": "Colleo ইনস্টল হয়েছে। আপনার হোম স্ক্রিন থেকে এটি খুলুন।",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo-র নিজস্ব আইকন থাকবে, এটি ফুল স্ক্রিনে খুলবে এবং আপনাকে নোটিফিকেশন পাঠাতে পারবে।",
-"Install Colleo": "Colleo ইনস্টল করুন"
+"Install Colleo": "Colleo ইনস্টল করুন",
+"Merged": "মার্জ করা হয়েছে",
+"Change the tool or model {0} works with": "{0} যে টুল বা মডেল দিয়ে কাজ করে তা পরিবর্তন করুন",
+"{0} works with {1}": "{0} {1} দিয়ে কাজ করে",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "আপনার ফোল্ডারে মার্জ করা হয়েছে। টিম এখনো এখানে আছে: তাদের সাথে কথা বলুন, বা এরপর কী করতে হবে বলুন।",
+"Hold to merge into my folder": "আমার ফোল্ডারে মার্জ করতে চেপে ধরে রাখুন",
+"Chosen by {0}": "{0} দ্বারা নির্বাচিত",
+"Which of the tool's models this colleague uses": "এই সহকর্মী টুলের কোন মডেলটি ব্যবহার করে",
+"Keep holding until it is full": "পূর্ণ না হওয়া পর্যন্ত চেপে ধরে রাখুন",
+"Pinned · {0}": "পিন করা · {0}",
+"{0} on every turn.": "প্রতিটি ধাপে {0}।",
+"Hold to merge": "মার্জ করতে ধরে রাখুন",
+"Your folder changes only when the button is full.": "বোতামটি পূর্ণ হলেই কেবল আপনার ফোল্ডার পরিবর্তিত হবে।",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "এখানে কোনো মডেল এর সাথে মেলে না। সহকর্মীর নামের পাশের মেনু থেকে একটি বেছে নিন।",
+"hold the merge button to merge": "মার্জ করতে মার্জ বোতামটি চেপে ধরে রাখুন",
+"that is not the name of a model": "এটি কোনো মডেলের নাম নয়"
 }

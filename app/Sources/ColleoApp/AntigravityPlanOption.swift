@@ -12,6 +12,9 @@ struct AgyLaunch: Equatable {
 }
 
 extension AppState {
+    /// The plan's automatic choices and every model AGY offers.
+    var antigravityPresets: [AntigravityPlan.RouterPreset] { AntigravityPlan.RouterPreset.with(team.now?.models?["agy"] ?? []) }
+
     var useAntigravityPlan: Bool { provider == AntigravityPlan.providerName }
 
     /// Settings > Model & Voice > More: "Use AGY as the main model".
@@ -32,7 +35,7 @@ extension AppState {
             }
             provider = AntigravityPlan.providerName
             if model.isEmpty || model == "default" || model == "demo"
-                || !AntigravityPlan.RouterPreset.all.contains(where: { $0.id == model }) {
+                || !antigravityPresets.contains(where: { $0.id == model }) {
                 model = AntigravityPlan.defaultModel
             }
         } else {
@@ -231,7 +234,7 @@ struct AntigravityPlanRow: View {
     private var activePresetID: String {
         let m = state.model.trimmingCharacters(in: .whitespacesAndNewlines)
         let key = m.isEmpty || m == "default" ? "auto" : m
-        if let hit = AntigravityPlan.RouterPreset.all.first(where: { $0.id.caseInsensitiveCompare(key) == .orderedSame }) {
+        if let hit = state.antigravityPresets.first(where: { $0.id.caseInsensitiveCompare(key) == .orderedSame }) {
             return hit.id
         }
         return "__custom__"
@@ -259,7 +262,7 @@ struct AntigravityPlanRow: View {
                                 state.setAntigravityRouter(picked)
                             }
                         )) {
-                            ForEach(AntigravityPlan.RouterPreset.all) { preset in
+                            ForEach(state.antigravityPresets) { preset in
                                 Text(preset.title).tag(preset.id)
                             }
                             if activePresetID == "__custom__" {

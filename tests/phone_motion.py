@@ -113,10 +113,17 @@ def plan(done, at, state="running", asks=(ASK,)):
     )
 
 
+MODELS = {
+    "claude": [dict(id="opus", title="Opus 5.6"), dict(id="sonnet", title="Sonnet 5.6")],
+    "agy": [dict(id="gemini-4-neon-high", title="Gemini Neon (High)")],
+}
+
+
 def team(done):
     return dict(
         colleagues=TEAM,
         desks=["mia"],
+        models=MODELS,
         projects=[
             dict(id="p1", title="Contact form", state="running", progress=done / 5, members=["mia", "theo", "ines"])
         ],

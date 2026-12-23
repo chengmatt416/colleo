@@ -1777,5 +1777,20 @@
 "Click Install.": "Fă clic pe Instalează.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo este instalat. Deschide-l de pe Ecranul principal.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo primește propria pictogramă, se deschide pe tot ecranul și îți poate trimite notificări.",
-"Install Colleo": "Instalează Colleo"
+"Install Colleo": "Instalează Colleo",
+"Merged": "Îmbinat",
+"Change the tool or model {0} works with": "Schimbă instrumentul sau modelul cu care lucrează {0}",
+"{0} works with {1}": "{0} lucrează cu {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Îmbinat în dosarul tău. Echipa este încă aici: vorbește cu ei sau spune-le ce urmează.",
+"Hold to merge into my folder": "Ține apăsat pentru a îmbina în dosarul meu",
+"Chosen by {0}": "Ales de {0}",
+"Which of the tool's models this colleague uses": "Ce model al instrumentului folosește acest coleg",
+"Keep holding until it is full": "Ține apăsat până se umple",
+"Pinned · {0}": "Fixat · {0}",
+"{0} on every turn.": "{0} la fiecare rundă.",
+"Hold to merge": "Ține apăsat pentru îmbinare",
+"Your folder changes only when the button is full.": "Dosarul tău se modifică doar când butonul este plin.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Niciun model de aici nu se potrivește. Alege unul din meniul de lângă numele colegului.",
+"hold the merge button to merge": "ține apăsat butonul de îmbinare pentru a îmbina",
+"that is not the name of a model": "acesta nu este numele unui model"
 }

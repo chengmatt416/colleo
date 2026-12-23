@@ -374,11 +374,12 @@ enum Shots {
         var t: TeamUpdated = decode("""
         {"colleagues": [
           {"id": "mia", "name": "Mia", "role": "Design and front end", "engine": "claude", "color": "coral", "screen": "ask"},
-          {"id": "theo", "name": "Theo", "role": "Server and data", "engine": "agy", "color": "blue", "screen": "ask"},
+          {"id": "theo", "name": "Theo", "role": "Server and data", "engine": "agy", "model": "gemini-4-neon-high", "color": "blue", "screen": "ask"},
           {"id": "ines", "name": "Ines", "role": "Testing and review", "engine": "codex", "color": "green", "screen": "ask"},
           {"id": "noah", "name": "Noah", "role": "Research and writing", "engine": "claude", "color": "violet", "screen": "ask"},
           {"id": "lena", "name": "Lena", "role": "Apps for phones", "engine": "codex", "color": "amber", "screen": "ask"}],
          "engines": ["claude", "agy", "codex"],
+         "models": {"claude": [{"id": "opus", "title": "Opus 5.6"}, {"id": "sonnet", "title": "Sonnet 5.6"}], "agy": [{"id": "gemini-4-neon-high", "title": "Gemini Neon (High)"}], "codex": [{"id": "gpt-6-luna", "title": "GPT-6-Luna"}]},
          "projects": [{"id": "p1", "title": "Contact form for the website", "state": "running", "folder": "website", "progress": 0.5, "members": ["mia", "theo", "ines"]},
            {"id": "p2", "title": "Phone app", "state": "running", "folder": "app", "progress": 0.2, "members": ["noah", "lena"]},
            {"id": "p3", "title": "Price calculator", "state": "merged", "folder": "prices", "progress": 1, "members": ["theo"]}],

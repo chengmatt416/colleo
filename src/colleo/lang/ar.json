@@ -1777,5 +1777,20 @@
 "Click Install.": "انقر على تثبيت.",
 "Colleo is installed. Open it from your Home Screen.": "تم تثبيت Colleo. افتحه من الشاشة الرئيسية.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "يحصل Colleo على أيقونته الخاصة، ويُفتح بملء الشاشة، ويمكنه إرسال إشعارات إليك.",
-"Install Colleo": "تثبيت Colleo"
+"Install Colleo": "تثبيت Colleo",
+"Merged": "تم الدمج",
+"Change the tool or model {0} works with": "تغيير الأداة أو النموذج الذي يعمل به {0}",
+"{0} works with {1}": "{0} يعمل باستخدام {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "تم الدمج في مجلدك. الفريق ما زال هنا: تحدّث إليهم أو أخبرهم بالخطوة التالية.",
+"Hold to merge into my folder": "اضغط مطولاً للدمج في مجلدي",
+"Chosen by {0}": "اختاره {0}",
+"Which of the tool's models this colleague uses": "نموذج الأداة الذي يستخدمه هذا الزميل",
+"Keep holding until it is full": "استمر بالضغط حتى يمتلئ",
+"Pinned · {0}": "مثبّت · {0}",
+"{0} on every turn.": "{0} في كل دور.",
+"Hold to merge": "اضغط مطولاً للدمج",
+"Your folder changes only when the button is full.": "لن يتغير مجلدك إلا عند امتلاء الزر.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "لا يوجد نموذج هنا يطابق ذلك. اختر واحداً من القائمة بجانب اسم الزميل.",
+"hold the merge button to merge": "اضغط مطولاً على زر الدمج للدمج",
+"that is not the name of a model": "هذا ليس اسم نموذج"
 }

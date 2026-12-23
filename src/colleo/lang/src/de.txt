@@ -1866,3 +1866,19 @@ Klicke auf „Installieren“.
 Colleo ist installiert. Öffne es vom Home-Bildschirm.
 Colleo erhält ein eigenes Symbol, öffnet im Vollbild und kann dir Mitteilungen senden.
 Colleo installieren
+Zusammengeführt
+#1781
+Tool oder Modell ändern, mit dem {0} arbeitet
+{0} arbeitet mit {1}
+In deinen Ordner zusammengeführt. Das Team ist noch da: Sprich mit ihnen oder sag ihnen, was als Nächstes kommt.
+Halten, um in meinen Ordner zusammenzuführen
+Ausgewählt von {0}
+Welches Modell des Tools dieser Kollege verwendet
+Weiterhalten, bis er voll ist
+Angepinnt · {0}
+{0} bei jedem Schritt.
+Halten zum Zusammenführen
+Dein Ordner ändert sich erst, wenn der Button voll ist.
+Kein Modell hier passt dazu. Wähle eines im Menü neben dem Namen des Kollegen.
+halte den Zusammenführen-Button zum Zusammenführen
+das ist kein Modellname

@@ -13,6 +13,7 @@ cannot.
 from __future__ import annotations
 
 import asyncio
+import re
 import shutil
 import time
 import uuid
@@ -28,6 +29,9 @@ from .store import DONE, TODO, WORKING, Colleague, Post, Project, TeamError, Tea
 IDLE, BUSY, STUCK, PAUSED, MEETING = "idle", "working", "stuck", "paused", "meeting"
 LATER = "Later, when I am away"
 CHAT_LIMIT = 6  # colleague messages without a result before the user decides
+# What the tools say when they no longer have a conversation.
+LOST = re.compile(r"no conversation found|(?:session|thread|conversation|rollout)\b.{0,60}\bnot found", re.I)
+SWAP_S = 4  # how long a tool may take to stop before it is ended
 NUDGES = 2  # times a colleague is reminded to say whether the step is done
 TRIES = 3  # engine failures on one step before the user is asked
 TEXT = 2000
@@ -49,6 +53,7 @@ class Desk:
     waiting: set = field(default_factory=set)  # questions and outside jobs still open
     interrupted: bool = False
     kind: tuple = ()  # engine and model the running engine was made for
+    new_here: bool = False  # another tool took over, and does not know the work yet
 
 
 @dataclass
@@ -79,6 +84,8 @@ class Office:
         self.go.set()
         self.wake = asyncio.Event()
         self.merging = asyncio.Lock()
+        self.behind = False  # the folder has moved on since the copies were made
+        self.before = "ready"  # what a finished project was before a pause
         self.tasks: set[asyncio.Task] = set()
         self.running: asyncio.Task | None = None
         self.loose = 0  # colleague messages since the last result
@@ -114,6 +121,7 @@ class Office:
             [],
             set(),
         )
+        self.behind = project.state == "merged"
         at_work = {s.who for s in project.steps if s.status != DONE}
         self.desks = {
             c.id: Desk(c)
@@ -132,7 +140,7 @@ class Office:
             raise TeamError(f"nobody is assigned to “{gone[0]}”")
         project.folder = str(folder)
         self.look(project)
-        if project.state in ("new", "merged"):
+        if project.state == "new":
             self.clear_copies()  # from talk before the work began: the project may have moved on
         for s in project.steps:
             if s.status == WORKING:
@@ -162,7 +170,7 @@ class Office:
         p = self.project
         if self.running is None or self.running.done():
             self.shown, self.patch = None, ""
-            if p.state == "ready":
+            if p.state in ("ready", "merged"):
                 p.state = "running"
             self.running = asyncio.create_task(self._run())
         self.save()
@@ -221,6 +229,9 @@ class Office:
 
     async def _run(self) -> None:
         p = self.project
+        if self.behind:
+            async with self.merging:
+                await self._catch_up()
         while True:
             self.wake.clear()
             await self.go.wait()
@@ -243,6 +254,23 @@ class Office:
         p.state = "ready"
         self.save()
         self.news("colleo", "ready", f"{p.title} is finished. Look at the changes, then merge them.")
+
+    async def _catch_up(self) -> None:
+        """After a merge the user's folder leads: the copies take in what it
+        has now, so work simply goes on. Call it with `merging` held."""
+        team, folder = self.place("team"), Path(self.project.folder)
+        if not self.behind:
+            return
+        if team.exists():
+            try:
+                await copies.follow(team, folder)
+            except copies.CopyError:  # its history was rewritten: begin again from the folder
+                self.clear_copies()
+        self.behind = False
+        for key in self.desks:
+            if self.place(key).exists():
+                with suppress(copies.CopyError):  # their own open changes; they take the rest in with their next step
+                    await copies.follow(self.place(key), self.place("team"))
 
     async def _show(self) -> None:
         """What merging would change now."""
@@ -272,7 +300,7 @@ class Office:
         """A colleague without a step changed something for the user: it
         belongs to the work too."""
         copy = self.place(d.who.id)
-        if d.step is not None or not copy.exists() or self.project.state not in ("running", "paused", "ready"):
+        if d.step is not None or not copy.exists() or not self.project.open:
             return
         if await copies.uncommitted(copy):
             await copies.git(copy, "add", "-A")
@@ -286,9 +314,13 @@ class Office:
             except copies.CopyError:
                 self.add_work(d.who.id, "Fit your last changes in with the others' work")
                 return
-        if self.project.state == "ready":
+        if self.project.state in ("ready", "merged"):
+            again = self.project.state == "merged"
             await self._show()
+            self.project.state = "ready"
             self.save()
+            if again:
+                self.news(d.who.id, "ready", f"{d.who.name} changed something in {self.project.title}.")
 
     async def _work(self, d: Desk, step: TeamStep) -> None:
         failures = nudges = 0
@@ -320,6 +352,7 @@ class Office:
                             f"{d.who.name} cannot go on: {last.text[:160]}",
                             ["Try again", "Stop the project"],
                             "question",
+                            broken=True,
                         )
                         d.waiting.add(ask.id)
                         message, failures = await self._next(d), 0
@@ -389,6 +422,9 @@ class Office:
         """Their copy and engine."""
         copy, tmp = self.place(d.who.id), self.place(f"{d.who.id}.tmp")
         tmp.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if self.behind:
+            async with self.merging:
+                await self._catch_up()
         if not copy.exists():
             await copies.make_copy(Path(self.project.folder), self.place("team"), f"colleo/team-{self.project.id}")
         await copies.make_copy(self.place("team"), copy, copies.branch_name(d.who.name, self.project.id))
@@ -397,6 +433,7 @@ class Office:
             await d.engine.close()
             d.engine = None
         if d.engine is None:
+            d.new_here = d.new_here or bool(d.kind) and d.kind[0] != kind[0]
             d.kind = kind
             d.engine = self.make_engine(
                 d.who, copy, tmp, self._system(d.who), self.project.sessions.get(self._seat_key(d), "")
@@ -404,7 +441,8 @@ class Office:
 
     @staticmethod
     def _seat_key(d: Desk) -> str:
-        return f"{d.who.id}:{d.who.engine}"  # one tool cannot go on with another's conversation
+        # `kind`, not `who`: who may have another tool already while the old one still runs.
+        return f"{d.who.id}:{d.kind[0]}"  # one tool cannot go on with another's conversation
 
     def _system(self, c: Colleague) -> str:
         others = "; ".join(f"{o.name} ({o.role or 'colleague'})" for o in self.team if o.id != c.id) or "nobody else"
@@ -430,6 +468,10 @@ class Office:
         except copies.CopyError as exc:
             note = f"\nTaking in the others' work failed ({exc}); merge it yourself first with `git merge team`."
             await copies.git(self.place(d.who.id), "fetch", "--quiet", str(self.place("team")), "+HEAD:refs/heads/team")
+        d.new_here = False
+        return self._story(step) + note
+
+    def _story(self, step: TeamStep) -> str:
         p = self.project
         ran = [f"- {s.title} ({self.name(s.who)}): {s.note}" for s in p.steps if s.status == DONE]
         rest = [f"- {s.title} ({self.name(s.who)})" for s in p.steps if s.status != DONE and s is not step]
@@ -440,10 +482,53 @@ class Office:
             + f"Your step now: {step.title}\n"
             + "\n".join(f"  {i}. {t}" for i, t in enumerate(step.details, 1))
             + ("\nCall report_progress with the number of each detail you finish." if step.details else "")
-            + note
         )
 
+    def _handover(self, d: Desk) -> str:
+        """What somebody needs who goes on with work another tool began."""
+        said = [f"{self.name(m.who)}: {m.text}" for m in self.store.posts(self.project.id, 12)]
+        chat = "The latest in the team chat:\n" + "\n".join(said) + "\n" if said else ""
+        if d.step is None:
+            return f"The project: {self.project.title}. {self.project.summary}\n{chat}"
+        return (
+            f"{self._story(d.step)}\n{chat}You began this step with another tool and go on now. What is done so far is in "
+            "your copy: look at git log, git status and git diff before you change anything, and do nothing twice.\n"
+        )
+
+    async def switch(self, key: str) -> None:
+        """Their tool or model changed: it holds from this moment, also in the
+        middle of a turn. What they were told is not lost."""
+        d = self.desks.get(key)
+        if d is None:
+            return
+        old = d.engine
+        if old is not None and d.kind != (d.who.engine, d.who.model) and d.turn.locked():
+            d.interrupted = True
+            await self._interrupt(d)
+            for _ in range(int(SWAP_S * 20)):
+                if d.engine is not old or not d.turn.locked():
+                    break
+                await asyncio.sleep(0.05)
+            else:
+                await old.close()  # it does not listen
+        for a in [a for a in self.asks.values() if a.who == key and a.data.get("broken")]:
+            await self.decide(a.id, "Try again")  # that is what the switch was for
+
     async def _turn(self, d: Desk, text: str) -> Finished | None:
+        done = await self._once(d, text)
+        if (
+            done is not None
+            and not done.ok
+            and LOST.search(done.text)
+            and self.project.sessions.pop(self._seat_key(d), "")
+        ):
+            async with d.turn:  # their tool lost the conversation: a new one, with all they need
+                await d.engine.close()
+                d.engine, d.new_here = None, True
+            done = await self._once(d, text)
+        return done
+
+    async def _once(self, d: Desk, text: str) -> Finished | None:
         """One engine turn, with the colleague's progress shown live. None: it
         was interrupted before the engine got the text."""
         async with d.turn:
@@ -454,6 +539,8 @@ class Office:
             d.state = BUSY if d.state != MEETING else MEETING
             self.changed()
             last = Finished(False, "no answer")
+            if d.new_here:
+                text, d.new_here = f"{self._handover(d)}\n{text}", False
             try:
                 async for event in d.engine.turn(text):
                     if isinstance(event, Doing):
@@ -546,9 +633,10 @@ class Office:
             self.tell(m, f"{self.name(who)} wrote in the team chat: {post.text}")
         return "Posted. They will answer in the chat."
 
-    def from_user(self, text: str, to: list[str] | None = None) -> Post:
-        """The user's words: in the chat, by walkie-talkie or from a meeting."""
-        post = self.say("you", text)
+    def from_user(self, text: str, to: list[str] | None = None, post: Post | None = None) -> Post:
+        """The user's words: in the chat, by walkie-talkie or from a meeting.
+        `post`: they are in the chat already."""
+        post = post or self.say("you", text)
         self.loose = 0
         for key in to if to is not None else post.mentions:
             if key in self.desks:
@@ -611,7 +699,7 @@ class Office:
         d = self.desks.get(who)
         if d is None or self.project is None:
             return "You do not belong to this project any more."
-        if not self.project.under_way and name not in ("team_chat", "announce"):
+        if not self.project.open and name not in ("team_chat", "announce"):
             return "The project has no work under way."
         text = str(a.get("text") or "").strip()[:TEXT]
         if name == "step_done":
@@ -709,13 +797,15 @@ class Office:
         await asyncio.gather(*(self._interrupt(d) for d in busy))
         for d in self.desks.values():
             d.state = state
+        if (was := self.project.state) != "paused":
+            self.before = "merged" if was == "merged" else "ready"
         self.project.state = "paused"
         self.save()
 
     def resume(self) -> None:
         for d in self.desks.values():
             d.state = BUSY if d.step else IDLE
-        self.project.state = "running" if any(s.status != DONE for s in self.project.steps) else "ready"
+        self.project.state = "running" if any(s.status != DONE for s in self.project.steps) else self.before
         self.go.set()
         self.save()
 
@@ -748,11 +838,17 @@ class Office:
             self.shown.commit,
             f"{p.title}\n\nBy {', '.join(self.name(w) for w in dict.fromkeys(s.who for s in p.steps))}, with Colleo",
         )
-        p.state = "merged"
-        self.say("colleo", f"Merged into {Path(p.folder).name}.", "done")
+        p.state, self.shown, self.patch, self.behind = "merged", None, "", True
+        self.say(
+            "colleo", f"Merged into {Path(p.folder).name}. The team stays here; tell them what comes next.", "done"
+        )
         self.save()
-        await self.close()
-        self.clear_copies()
+        # Nobody is sent away. Tools that rest are closed to save memory; their conversations go on.
+        for d in self.desks.values():
+            if d.engine is not None and not d.turn.locked():
+                async with d.turn:
+                    await d.engine.close()
+                    d.engine = None
         return commit
 
     # ------------------------------------------------------------ what the app shows

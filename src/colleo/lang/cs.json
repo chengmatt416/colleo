@@ -1777,5 +1777,20 @@
 "Click Install.": "Klikněte na Instalovat.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo je nainstalované. Otevřete ho z plochy.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo získá vlastní ikonu, otevře se na celou obrazovku a může vám posílat oznámení.",
-"Install Colleo": "Nainstalovat Colleo"
+"Install Colleo": "Nainstalovat Colleo",
+"Merged": "Sloučeno",
+"Change the tool or model {0} works with": "Změnit nástroj nebo model, se kterým {0} pracuje",
+"{0} works with {1}": "{0} pracuje s {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Sloučeno do vaší složky. Tým je tu stále: promluvte si s ním nebo mu řekněte, co bude dál.",
+"Hold to merge into my folder": "Podržte pro sloučení do mé složky",
+"Chosen by {0}": "Vybráno podle {0}",
+"Which of the tool's models this colleague uses": "Který z modelů nástroje tento kolega používá",
+"Keep holding until it is full": "Držte, dokud se nenaplní",
+"Pinned · {0}": "Připnuto · {0}",
+"{0} on every turn.": "{0} v každém kroku.",
+"Hold to merge": "Podržte pro sloučení",
+"Your folder changes only when the button is full.": "Vaše složka se změní až po naplnění tlačítka.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Žádný model zde tomu neodpovídá. Vyberte některý v nabídce vedle jména kolegy.",
+"hold the merge button to merge": "pro sloučení podržte tlačítko sloučit",
+"that is not the name of a model": "toto není název modelu"
 }

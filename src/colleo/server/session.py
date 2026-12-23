@@ -780,7 +780,8 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
                 await self.stop()
                 return
             if not self.guard_tripped():
-                if (self.planning is not None or self.work is not None) and "task.steer" in self.capabilities:
+                busy = self.planning is not None or self.work is not None
+                if busy and "task.steer" in self.capabilities or self._asks_colleague(text):
                     await self.take_words(text, spoken=True)
                 else:
                     await self.start(text, user=True)  # spoken by the user
@@ -921,7 +922,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
                     # Typed by the user, unless it is a History replay: a replayed
                     # title may be model text, so it never becomes a user task.
                     busy = self.planning is not None or self.work is not None
-                    if busy and not replay and "task.steer" in self.capabilities:
+                    if not replay and (busy and "task.steer" in self.capabilities or self._asks_colleague(d["text"])):
                         self._spawn(self.words_or_error(d["text"]))
                     else:
                         await self.start(d["text"], user=not replay)

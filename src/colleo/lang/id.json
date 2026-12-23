@@ -1777,5 +1777,20 @@
 "Click Install.": "Klik Instal.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo telah terinstal. Buka dari Layar Utama Anda.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo memiliki ikon sendiri, terbuka dalam layar penuh, dan dapat mengirimkan pemberitahuan.",
-"Install Colleo": "Instal Colleo"
+"Install Colleo": "Instal Colleo",
+"Merged": "Digabungkan",
+"Change the tool or model {0} works with": "Ubah alat atau model yang digunakan {0}",
+"{0} works with {1}": "{0} bekerja dengan {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Digabungkan ke folder Anda. Tim masih ada di sini: ajak bicara, atau beri tahu langkah selanjutnya.",
+"Hold to merge into my folder": "Tahan untuk gabung ke folder saya",
+"Chosen by {0}": "Dipilih oleh {0}",
+"Which of the tool's models this colleague uses": "Model alat yang digunakan rekan ini",
+"Keep holding until it is full": "Terus tahan hingga penuh",
+"Pinned · {0}": "Disematkan · {0}",
+"{0} on every turn.": "{0} di setiap giliran.",
+"Hold to merge": "Tahan untuk gabung",
+"Your folder changes only when the button is full.": "Folder Anda hanya berubah saat tombol penuh.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Tidak ada model di sini yang cocok. Pilih satu di menu sebelah nama rekan.",
+"hold the merge button to merge": "tahan tombol gabung untuk menggabungkan",
+"that is not the name of a model": "itu bukan nama model"
 }

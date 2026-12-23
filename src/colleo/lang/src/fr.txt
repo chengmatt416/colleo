@@ -1866,3 +1866,19 @@ Cliquez sur Installer.
 Colleo est installé. Ouvrez-le depuis votre écran d'accueil.
 Colleo obtient sa propre icône, s'ouvre en plein écran et peut vous envoyer des notifications.
 Installer Colleo
+Fusionné
+#1781
+Changer l’outil ou le modèle utilisé par {0}
+{0} utilise {1}
+Fusionné dans votre dossier. L’équipe est toujours là : parlez-lui ou indiquez-lui la suite.
+Maintenir pour fusionner dans mon dossier
+Choisi par {0}
+Quel modèle de l’outil ce collègue utilise
+Maintenez jusqu’à ce que ce soit plein
+Épinglé · {0}
+{0} à chaque tour.
+Maintenir pour fusionner
+Votre dossier ne change que lorsque le bouton est plein.
+Aucun modèle ici ne correspond. Choisissez-en un dans le menu à côté du nom du collègue.
+maintenez le bouton Fusionner pour fusionner
+ce n’est pas le nom d’un modèle

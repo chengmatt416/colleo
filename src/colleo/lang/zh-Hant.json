@@ -1777,5 +1777,20 @@
 "Click Install.": "按一下「安裝」。",
 "Colleo is installed. Open it from your Home Screen.": "Colleo 已安裝完成。請從主畫面打開。",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo 會有獨立圖示、以全螢幕開啟，並可傳送通知給你。",
-"Install Colleo": "安裝 Colleo"
+"Install Colleo": "安裝 Colleo",
+"Merged": "已合併",
+"Change the tool or model {0} works with": "更改 {0} 使用的工具或模型",
+"{0} works with {1}": "{0} 使用 {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "已合併到你的檔案夾。團隊還在這裡：隨時和他們討論，或告訴他們接下來要做什麼。",
+"Hold to merge into my folder": "按住以合併到我的檔案夾",
+"Chosen by {0}": "由 {0} 選擇",
+"Which of the tool's models this colleague uses": "這位同事使用工具中的哪個模型",
+"Keep holding until it is full": "按住直到進度條填滿",
+"Pinned · {0}": "已釘選 · {0}",
+"{0} on every turn.": "每輪都使用 {0}。",
+"Hold to merge": "按住以合併",
+"Your folder changes only when the button is full.": "按鈕填滿後才會更動你的檔案夾。",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "這裡沒有符合的模型。請從同事名稱旁的選單中選擇。",
+"hold the merge button to merge": "按住合併按鈕即可合併",
+"that is not the name of a model": "這不是模型的名稱"
 }

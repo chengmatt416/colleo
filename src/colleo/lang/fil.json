@@ -1777,5 +1777,20 @@
 "Click Install.": "I-click ang I-install.",
 "Colleo is installed. Open it from your Home Screen.": "Naka-install na ang Colleo. Buksan ito mula sa iyong Home Screen.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Magkakaroon ng sariling icon ang Colleo, magbubukas nang full screen, at makakapagpadala sa iyo ng mga notification.",
-"Install Colleo": "I-install ang Colleo"
+"Install Colleo": "I-install ang Colleo",
+"Merged": "Na-merge na",
+"Change the tool or model {0} works with": "Palitan ang tool o model na gamit ni {0}",
+"{0} works with {1}": "Gamit ni {0} ang {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Na-merge na sa folder mo. Nandito pa rin ang team: kausapin sila, o sabihin kung ano ang susunod.",
+"Hold to merge into my folder": "Pindutin nang matagal para i-merge sa folder ko",
+"Chosen by {0}": "Pinili ni {0}",
+"Which of the tool's models this colleague uses": "Aling model ng tool ang gamit ng kasamahang ito",
+"Keep holding until it is full": "Panatilihing nakapindot hanggang mapuno",
+"Pinned · {0}": "Naka-pin · {0}",
+"{0} on every turn.": "{0} sa bawat turn.",
+"Hold to merge": "Pindutin nang matagal para i-merge",
+"Your folder changes only when the button is full.": "Magbabago lang ang folder mo kapag puno na ang button.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Walang model dito na tugma roon. Pumili sa menu sa tabi ng pangalan ng kasamahan.",
+"hold the merge button to merge": "pindutin nang matagal ang merge button para i-merge",
+"that is not the name of a model": "hindi iyon pangalan ng isang model"
 }

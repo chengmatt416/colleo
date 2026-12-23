@@ -1866,3 +1866,19 @@ Kattints a Telepítés gombra.
 A Colleo telepítve van. Nyisd meg a Főképernyőről.
 A Colleo saját ikont kap, teljes képernyőn nyílik meg, és értesítéseket küldhet.
 Colleo telepítése
+Egyesítve
+#1781
+Eszköz vagy modell módosítása, amellyel {0} dolgozik
+{0} ezzel dolgozik: {1}
+Egyesítve a mappádba. A csapat még itt van: beszélj velük, vagy mondd meg, mi következik.
+Tartsd lenyomva a mappámba egyesítéshez
+{0} választotta
+Az eszköz melyik modelljét használja ez a kolléga
+Tartsd lenyomva, amíg megtelik
+Kitűzve · {0}
+{0} minden körben.
+Tartsd lenyomva az egyesítéshez
+A mappád csak akkor változik, ha a gomb megtelt.
+Egyik itteni modell sem felel meg ennek. Válassz egyet a kolléga neve melletti menüben.
+tartsd lenyomva az egyesítés gombot az egyesítéshez
+ez nem egy modell neve

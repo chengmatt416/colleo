@@ -1866,3 +1866,19 @@ Klik Instal.
 Colleo telah terinstal. Buka dari Layar Utama Anda.
 Colleo memiliki ikon sendiri, terbuka dalam layar penuh, dan dapat mengirimkan pemberitahuan.
 Instal Colleo
+Digabungkan
+#1781
+Ubah alat atau model yang digunakan {0}
+{0} bekerja dengan {1}
+Digabungkan ke folder Anda. Tim masih ada di sini: ajak bicara, atau beri tahu langkah selanjutnya.
+Tahan untuk gabung ke folder saya
+Dipilih oleh {0}
+Model alat yang digunakan rekan ini
+Terus tahan hingga penuh
+Disematkan · {0}
+{0} di setiap giliran.
+Tahan untuk gabung
+Folder Anda hanya berubah saat tombol penuh.
+Tidak ada model di sini yang cocok. Pilih satu di menu sebelah nama rekan.
+tahan tombol gabung untuk menggabungkan
+itu bukan nama model

@@ -1777,5 +1777,20 @@
 "Click Install.": "Klicka på Installera.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo är installerad. Öppna den från hemskärmen.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo får en egen symbol, öppnas i helskärm och kan skicka notiser till dig.",
-"Install Colleo": "Installera Colleo"
+"Install Colleo": "Installera Colleo",
+"Merged": "Sammanfogad",
+"Change the tool or model {0} works with": "Byt verktyg eller modell som {0} jobbar med",
+"{0} works with {1}": "{0} jobbar med {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Sammanfogad i din mapp. Teamet är kvar här: prata med dem eller säg vad som kommer härnäst.",
+"Hold to merge into my folder": "Håll för att sammanfoga i min mapp",
+"Chosen by {0}": "Vald av {0}",
+"Which of the tool's models this colleague uses": "Vilken av verktygets modeller den här kollegan använder",
+"Keep holding until it is full": "Fortsätt hålla tills den är full",
+"Pinned · {0}": "Fäst · {0}",
+"{0} on every turn.": "{0} i varje steg.",
+"Hold to merge": "Håll för att sammanfoga",
+"Your folder changes only when the button is full.": "Din mapp ändras först när knappen är full.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Ingen modell här passar det. Välj en i menyn bredvid kollegans namn.",
+"hold the merge button to merge": "håll ned sammanfoga-knappen för att sammanfoga",
+"that is not the name of a model": "det är inte namnet på en modell"
 }

@@ -1866,3 +1866,19 @@ I-click ang I-install.
 Naka-install na ang Colleo. Buksan ito mula sa iyong Home Screen.
 Magkakaroon ng sariling icon ang Colleo, magbubukas nang full screen, at makakapagpadala sa iyo ng mga notification.
 I-install ang Colleo
+Na-merge na
+#1781
+Palitan ang tool o model na gamit ni {0}
+Gamit ni {0} ang {1}
+Na-merge na sa folder mo. Nandito pa rin ang team: kausapin sila, o sabihin kung ano ang susunod.
+Pindutin nang matagal para i-merge sa folder ko
+Pinili ni {0}
+Aling model ng tool ang gamit ng kasamahang ito
+Panatilihing nakapindot hanggang mapuno
+Naka-pin · {0}
+{0} sa bawat turn.
+Pindutin nang matagal para i-merge
+Magbabago lang ang folder mo kapag puno na ang button.
+Walang model dito na tugma roon. Pumili sa menu sa tabi ng pangalan ng kasamahan.
+pindutin nang matagal ang merge button para i-merge
+hindi iyon pangalan ng isang model

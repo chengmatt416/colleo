@@ -1777,5 +1777,20 @@
 "Click Install.": "Nhấp vào Cài đặt.",
 "Colleo is installed. Open it from your Home Screen.": "Đã cài đặt Colleo. Mở ứng dụng từ Màn hình chính.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo có biểu tượng riêng, mở toàn màn hình và có thể gửi thông báo cho bạn.",
-"Install Colleo": "Cài đặt Colleo"
+"Install Colleo": "Cài đặt Colleo",
+"Merged": "Đã hợp nhất",
+"Change the tool or model {0} works with": "Đổi công cụ hoặc mô hình mà {0} sử dụng",
+"{0} works with {1}": "{0} dùng {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Đã hợp nhất vào thư mục của bạn. Nhóm vẫn ở đây: hãy trao đổi với họ hoặc cho biết bước tiếp theo.",
+"Hold to merge into my folder": "Giữ để hợp nhất vào thư mục",
+"Chosen by {0}": "Do {0} chọn",
+"Which of the tool's models this colleague uses": "Mô hình của công cụ mà đồng nghiệp này sử dụng",
+"Keep holding until it is full": "Tiếp tục giữ cho đến khi đầy",
+"Pinned · {0}": "Đã ghim · {0}",
+"{0} on every turn.": "{0} ở mỗi lượt.",
+"Hold to merge": "Giữ để hợp nhất",
+"Your folder changes only when the button is full.": "Thư mục của bạn chỉ thay đổi khi nút đầy.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Không có mô hình nào ở đây phù hợp. Hãy chọn một mô hình trong menu cạnh tên đồng nghiệp.",
+"hold the merge button to merge": "giữ nút hợp nhất để hợp nhất",
+"that is not the name of a model": "đó không phải là tên của một mô hình"
 }

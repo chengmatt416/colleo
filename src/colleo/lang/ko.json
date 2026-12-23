@@ -1777,5 +1777,20 @@
 "Click Install.": "설치를 클릭하세요.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo가 설치되었습니다. 홈 화면에서 여세요.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo 전용 아이콘이 생기고 전체 화면으로 열리며 알림도 받을 수 있습니다.",
-"Install Colleo": "Colleo 설치"
+"Install Colleo": "Colleo 설치",
+"Merged": "병합됨",
+"Change the tool or model {0} works with": "{0}이(가) 사용하는 도구나 모델 변경",
+"{0} works with {1}": "{0}이(가) {1}을(를) 사용합니다",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "폴더에 병합되었습니다. 팀은 그대로 있으니 대화를 나누거나 다음 작업을 지시하세요.",
+"Hold to merge into my folder": "길게 눌러 내 폴더에 병합",
+"Chosen by {0}": "{0}이(가) 선택함",
+"Which of the tool's models this colleague uses": "이 동료가 사용할 도구의 모델",
+"Keep holding until it is full": "가득 찰 때까지 계속 누르세요",
+"Pinned · {0}": "고정됨 · {0}",
+"{0} on every turn.": "매 턴마다 {0}.",
+"Hold to merge": "길게 눌러 병합",
+"Your folder changes only when the button is full.": "버튼이 가득 차야 폴더가 변경됩니다.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "여기에 맞는 모델이 없습니다. 동료 이름 옆 메뉴에서 선택하세요.",
+"hold the merge button to merge": "병합하려면 병합 버튼을 길게 누르세요",
+"that is not the name of a model": "모델 이름이 아닙니다"
 }

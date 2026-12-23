@@ -1866,3 +1866,19 @@ Klik Pasang.
 Colleo telah dipasang. Bukanya dari Skrin Utama anda.
 Colleo mendapat ikonnya sendiri, dibuka dalam skrin penuh dan boleh menghantar pemberitahuan kepada anda.
 Pasang Colleo
+Digabungkan
+#1781
+Tukar alat atau model yang digunakan {0}
+{0} menggunakan {1}
+Digabungkan ke folder anda. Pasukan masih ada: bercakap dengan mereka, atau beritahu langkah seterusnya.
+Tahan untuk gabung ke folder saya
+Dipilih oleh {0}
+Model alat yang digunakan rakan sekerja ini
+Terus tahan sehingga penuh
+Dipinkan · {0}
+{0} pada setiap giliran.
+Tahan untuk gabung
+Folder anda hanya berubah apabila butang penuh.
+Tiada model di sini yang sepadan. Pilih satu dalam menu di sebelah nama rakan sekerja.
+tahan butang gabung untuk menggabungkan
+itu bukan nama model

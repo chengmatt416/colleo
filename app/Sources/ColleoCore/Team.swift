@@ -73,6 +73,15 @@ public struct TeamUpdated: Codable, Equatable, Sendable {
         public var members: [String]
         public var underWay: Bool { ["running", "paused", "ready"].contains(state) }
     }
+    /// A model as the coding tool itself lists it.
+    public struct Model: Codable, Equatable, Sendable, Identifiable {
+        public var id: String
+        public var title: String
+        public init(id: String, title: String) {
+            self.id = id
+            self.title = title
+        }
+    }
     public struct Slide: Codable, Equatable, Sendable {
         public var title: String
         public var points: [String]
@@ -113,6 +122,8 @@ public struct TeamUpdated: Codable, Equatable, Sendable {
     }
     public var colleagues: [TeamColleague]
     public var engines: [String]
+    /// What each tool offers this user; an older brain does not say.
+    public var models: [String: [Model]]?
     public var projects: [Listed]
     public var posts: [Post]
     /// The shown project's board, the newest first.
@@ -125,7 +136,7 @@ public struct TeamUpdated: Codable, Equatable, Sendable {
     public var meeting: TeamMeeting?
 
     /// Every project under way, the shown one first.
-    public var underWay: [TeamProject] { ([project].compactMap { $0 } + others).filter(\.underWay) }
+    public var underWay: [TeamProject] { ([project].compactMap { $0 } + others).filter { $0.underWay || !$0.asks.isEmpty } }
 
     public func colleague(_ id: String?) -> TeamColleague? { id.flatMap { i in colleagues.first { $0.id == i } } }
     public func name(_ id: String) -> String {
@@ -185,6 +196,8 @@ public struct TeamProject: Codable, Equatable, Sendable, Identifiable {
     public var id: String { project_id }
     /// Followed by the note and the island.
     public var underWay: Bool { ["running", "paused", "ready"].contains(state) }
+    /// People can talk, meet and get more work: also after a merge.
+    public var open: Bool { underWay || state == "merged" }
     public var openProblems: [Problem] { problems.filter(\.open) }
     /// Those who have a step in this project.
     public var members: [Desk] {

@@ -11,6 +11,8 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from .models import valid
+
 FILE_NAME = "team.sqlite"
 ENGINES = ("claude", "agy", "codex")
 COLORS = ("coral", "blue", "green", "violet", "amber", "teal", "pink", "slate")
@@ -63,6 +65,11 @@ class Project:
     @property
     def under_way(self) -> bool:
         return self.state in ("running", "paused", "ready")
+
+    @property
+    def open(self) -> bool:
+        """People can talk, meet and change things: also after a merge."""
+        return self.under_way or self.state == "merged"
 
     def step(self, key) -> TeamStep | None:
         return next((s for s in self.steps if s.id == key), None)
@@ -149,12 +156,17 @@ class TeamStore:
             raise TeamError("a name is one word, such as Mia")
         if any(c.name.casefold() == name.casefold() and c is not old for c in known.values()):
             raise TeamError(f"there is already a colleague called {name}")
+        engine = text("engine", 10) or "claude"
+        # A model belongs to one tool: with another tool it starts at that tool's own choice.
+        model = text("model", 80) if "model" in value or old is None or old.engine == engine else ""
+        if not valid(model):
+            raise TeamError("that is not the name of a model")
         c = Colleague(
             old.id if old else uuid.uuid4().hex[:8],
             name,
             text("role", 200),
-            text("engine", 10) or "claude",
-            text("model", 80),
+            engine,
+            model,
             text("color", 10) or COLORS[len(known) % len(COLORS)],
             text("voice", 200),
             text("screen", 10) or "ask",

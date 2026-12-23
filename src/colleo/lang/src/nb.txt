@@ -1866,3 +1866,19 @@ Klikk på Installer.
 Colleo er installert. Åpne den fra Hjem-skjermen.
 Colleo får sitt eget symbol, åpnes i fullskjerm og kan sende deg varslinger.
 Installer Colleo
+Slått sammen
+#1781
+Endre verktøyet eller modellen {0} jobber med
+{0} jobber med {1}
+Slått sammen i mappen din. Teamet er fortsatt her: snakk med dem, eller fortell dem hva som skal skje videre.
+Hold inne for å slå sammen i mappen min
+Valgt av {0}
+Hvilken av verktøyets modeller denne kollegaen bruker
+Hold inne til den er full
+Festet · {0}
+{0} på hver tur.
+Hold inne for å slå sammen
+Mappen din endres først når knappen er full.
+Ingen modell her passer til det. Velg en i menyen ved siden av kollegaens navn.
+hold inne slå sammen-knappen for å slå sammen
+det er ikke navnet på en modell

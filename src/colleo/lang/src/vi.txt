@@ -1866,3 +1866,19 @@ Nhấp vào Cài đặt.
 Đã cài đặt Colleo. Mở ứng dụng từ Màn hình chính.
 Colleo có biểu tượng riêng, mở toàn màn hình và có thể gửi thông báo cho bạn.
 Cài đặt Colleo
+Đã hợp nhất
+#1781
+Đổi công cụ hoặc mô hình mà {0} sử dụng
+{0} dùng {1}
+Đã hợp nhất vào thư mục của bạn. Nhóm vẫn ở đây: hãy trao đổi với họ hoặc cho biết bước tiếp theo.
+Giữ để hợp nhất vào thư mục
+Do {0} chọn
+Mô hình của công cụ mà đồng nghiệp này sử dụng
+Tiếp tục giữ cho đến khi đầy
+Đã ghim · {0}
+{0} ở mỗi lượt.
+Giữ để hợp nhất
+Thư mục của bạn chỉ thay đổi khi nút đầy.
+Không có mô hình nào ở đây phù hợp. Hãy chọn một mô hình trong menu cạnh tên đồng nghiệp.
+giữ nút hợp nhất để hợp nhất
+đó không phải là tên của một mô hình

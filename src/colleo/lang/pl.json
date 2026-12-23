@@ -1777,5 +1777,20 @@
 "Click Install.": "Kliknij Zainstaluj.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo jest zainstalowane. Otwórz je z ekranu początkowego.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo zyska własną ikonę, otworzy się na pełnym ekranie i będzie mogło wysyłać Ci powiadomienia.",
-"Install Colleo": "Zainstaluj Colleo"
+"Install Colleo": "Zainstaluj Colleo",
+"Merged": "Scalono",
+"Change the tool or model {0} works with": "Zmień narzędzie lub model, z którym pracuje {0}",
+"{0} works with {1}": "{0} pracuje z {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Scalono z Twoim folderem. Zespół nadal tu jest: porozmawiaj z nimi lub powiedz, co robimy dalej.",
+"Hold to merge into my folder": "Przytrzymaj, by scalić z moim folderem",
+"Chosen by {0}": "Wybrane przez {0}",
+"Which of the tool's models this colleague uses": "Którego modelu tego narzędzia używa ten współpracownik",
+"Keep holding until it is full": "Przytrzymaj, aż się zapełni",
+"Pinned · {0}": "Przypięto · {0}",
+"{0} on every turn.": "{0} w każdej turze.",
+"Hold to merge": "Przytrzymaj, by scalić",
+"Your folder changes only when the button is full.": "Twój folder zmieni się dopiero, gdy przycisk się zapełni.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Żaden model tu nie pasuje. Wybierz inny w menu obok imienia współpracownika.",
+"hold the merge button to merge": "przytrzymaj przycisk scalania, aby scalić",
+"that is not the name of a model": "to nie jest nazwa modelu"
 }

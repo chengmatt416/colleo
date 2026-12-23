@@ -1866,3 +1866,19 @@ Klikkaa Asenna.
 Colleo on asennettu. Avaa se Koti-valikosta.
 Colleo saa oman kuvakkeen, avautuu koko näytölle ja voi lähettää sinulle ilmoituksia.
 Asenna Colleo
+Yhdistetty
+#1781
+Vaihda työkalu tai malli, jota {0} käyttää
+{0} käyttää: {1}
+Yhdistetty kansioosi. Tiimi on yhä täällä: juttele heille tai kerro, mitä tehdään seuraavaksi.
+Pidä painettuna yhdistääksesi kansiooni
+Valinnut {0}
+Mitä työkalun mallia tämä kollega käyttää
+Pidä painettuna, kunnes se on täynnä
+Kiinnitetty · {0}
+{0} joka vuorolla.
+Pidä ja yhdistä
+Kansiosi muuttuu vasta, kun painike on täynnä.
+Mikään täkäläinen malli ei sovi siihen. Valitse yksi kollegan nimen vieressä olevasta valikosta.
+pidä yhdistämispainiketta painettuna yhdistääksesi
+tuo ei ole mallin nimi

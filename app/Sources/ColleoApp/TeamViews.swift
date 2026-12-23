@@ -79,6 +79,109 @@ struct TeamButton: View {
     }
 }
 
+/// For what should never happen by a slip: it fills while held and acts when
+/// full. With the keyboard or VoiceOver it asks once more instead.
+struct HoldButton: View {
+    static let seconds = 1.2
+    let title: String
+    let question: String
+    let action: () -> Void
+    @ViewState private var held = false
+    @ViewState private var tooShort = false
+    @ViewState private var asks = false
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(title).font(.system(size: 13.5, weight: .semibold)).foregroundStyle(TP.surface).fixedSize()
+                .padding(.horizontal, 18).frame(height: 34)
+                .background {
+                    ZStack(alignment: .leading) {
+                        TP.ink
+                        Rectangle().fill(OB.ok).scaleEffect(x: held ? 1 : 0, anchor: .leading)
+                            .animation(held ? .linear(duration: Self.seconds) : .easeOut(duration: 0.2), value: held)
+                    }
+                }
+                .clipShape(Capsule()).contentShape(Capsule())
+                .scaleEffect(held && !Theme.Motion.reduce ? 0.97 : 1).animation(.easeOut(duration: 0.12), value: held)
+                .onLongPressGesture(minimumDuration: Self.seconds, maximumDistance: 40) {
+                    held = false
+                    tooShort = false
+                    action()
+                } onPressingChanged: { on in
+                    if held, !on { tooShort = true }
+                    held = on
+                }
+                .focusable().onKeyPress(keys: [.return, .space]) { _ in asks = true; return .handled }
+                .accessibilityRepresentation { Button(title) { asks = true } }
+            if tooShort { Text("Keep holding until it is full").font(.system(size: 13)).foregroundStyle(TP.ink2).transition(.opacity) }
+        }
+        .confirmationDialog(question, isPresented: $asks) { Button(title, action: action) }
+    }
+}
+
+/// Every tool with its models, for a colleague who is already in the team.
+struct ColleagueModelMenu<L: View>: View {
+    @ObservedObject var team: TeamModel
+    let who: TeamColleague
+    @ViewBuilder let label: () -> L
+
+    var body: some View {
+        Menu {
+            ForEach(team.engines, id: \.self) { e in
+                Menu(TeamPane.engineName(e)) { ModelChoices(team: team, engine: e, picked: who.engine == e ? who.model ?? "" : nil) { team.work(who, with: e, $0) } }
+            }
+        } label: { label() }
+    }
+}
+
+/// One tool's models, its own choice first.
+struct ModelChoices: View {
+    @ObservedObject var team: TeamModel
+    let engine: String
+    let picked: String?
+    let pick: (String) -> Void
+
+    var body: some View {
+        let list = team.models(of: engine)
+        line("Chosen by \(TeamPane.engineName(engine))", "")
+        if !list.isEmpty { Divider() }
+        ForEach(list) { m in line(m.title, m.id) }
+        if let picked, !picked.isEmpty, !list.contains(where: { $0.id == picked }) { line(picked, picked) }
+    }
+
+    private func line(_ title: String, _ id: String) -> some View {
+        Toggle(title, isOn: Binding(get: { picked == id }, set: { _ in pick(id) }))
+    }
+}
+
+/// Side by side, and on the next line when there is no room.
+struct FlowRow: Layout {
+    var spacing: CGFloat = 8
+
+    private func places(_ width: CGFloat, _ subviews: Subviews) -> (points: [CGPoint], size: CGSize) {
+        var at = CGPoint.zero, line: CGFloat = 0, widest: CGFloat = 0, out: [CGPoint] = []
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if at.x > 0, at.x + s.width > width { at = CGPoint(x: 0, y: at.y + line + spacing); line = 0 }
+            out.append(at)
+            widest = max(widest, at.x + s.width)
+            at.x += s.width + spacing
+            line = max(line, s.height)
+        }
+        return (out, CGSize(width: widest, height: at.y + line))
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        places(proposal.width ?? .infinity, subviews).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for (v, p) in zip(subviews, places(bounds.width, subviews).points) {
+            v.place(at: CGPoint(x: bounds.minX + p.x, y: bounds.minY + p.y), proposal: .unspecified)
+        }
+    }
+}
+
 /// Glass behind a whole window.
 struct TeamGlass: View {
     var body: some View {
@@ -680,7 +783,7 @@ struct TeamPane: View {
                         HStack(spacing: 4) {
                             ForEach(["claude", "agy", "codex"], id: \.self) { e in
                                 let has = team.now?.engines.contains(e) == true, on = c.engine == e
-                                Button { save(c) { $0.engine = e; $0.model = "" } } label: {
+                                Button { team.work(c, with: e, "") } label: {
                                     Text(Self.engineName(e)).font(.system(size: 12, weight: on ? .semibold : .medium))
                                         .foregroundStyle(on ? OB.actionText : has ? OB.ink : OB.ink2.opacity(0.5))
                                         .padding(.horizontal, 11).frame(height: 26).background(Capsule().fill(on ? OB.action : .clear)).contentShape(Capsule())
@@ -691,6 +794,13 @@ struct TeamPane: View {
                     }
                     Text("\(c.name) reads the project folder and sends what the work needs to \(Self.company(c.engine)), through your own account.")
                         .font(.caption).foregroundStyle(OB.ink2).padding(.horizontal, 14).padding(.bottom, 10)
+                }
+                SettingsDivider()
+                row("Model") {
+                    Menu(c.model?.isEmpty == false ? team.modelName(c) : "Chosen by \(Self.engineName(c.engine ?? ""))") {
+                        ModelChoices(team: team, engine: c.engine ?? "", picked: c.model ?? "") { team.work(c, with: c.engine ?? "", $0) }
+                    }
+                    .menuStyle(.borderlessButton).fixedSize()
                 }
                 SettingsDivider()
                 row("Voice") {

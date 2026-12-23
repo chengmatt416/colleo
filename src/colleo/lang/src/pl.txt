@@ -1866,3 +1866,19 @@ Kliknij Zainstaluj.
 Colleo jest zainstalowane. Otwórz je z ekranu początkowego.
 Colleo zyska własną ikonę, otworzy się na pełnym ekranie i będzie mogło wysyłać Ci powiadomienia.
 Zainstaluj Colleo
+Scalono
+#1781
+Zmień narzędzie lub model, z którym pracuje {0}
+{0} pracuje z {1}
+Scalono z Twoim folderem. Zespół nadal tu jest: porozmawiaj z nimi lub powiedz, co robimy dalej.
+Przytrzymaj, by scalić z moim folderem
+Wybrane przez {0}
+Którego modelu tego narzędzia używa ten współpracownik
+Przytrzymaj, aż się zapełni
+Przypięto · {0}
+{0} w każdej turze.
+Przytrzymaj, by scalić
+Twój folder zmieni się dopiero, gdy przycisk się zapełni.
+Żaden model tu nie pasuje. Wybierz inny w menu obok imienia współpracownika.
+przytrzymaj przycisk scalania, aby scalić
+to nie jest nazwa modelu

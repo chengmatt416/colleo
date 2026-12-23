@@ -1866,3 +1866,19 @@ Fai clic su Installa.
 Colleo è installato. Aprilo dalla schermata Home.
 Colleo ha la sua icona, si apre a schermo intero e può inviarti notifiche.
 Installa Colleo
+Unito
+#1781
+Cambia lo strumento o il modello usato da {0}
+{0} lavora con {1}
+Unito nella tua cartella. Il team è ancora qui: parlaci o di' loro cosa fare dopo.
+Tieni premuto per unire nella mia cartella
+Scelto da {0}
+Quale modello dello strumento usa questo collega
+Continua a tenere premuto finché non è pieno
+Fissato · {0}
+{0} a ogni turno.
+Tieni premuto per unire
+La tua cartella cambia solo quando il pulsante è pieno.
+Nessun modello qui corrisponde. Scegline uno dal menu accanto al nome del collega.
+tieni premuto il pulsante Unisci per unire
+questo non è il nome di un modello

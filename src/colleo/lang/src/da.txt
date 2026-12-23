@@ -1866,3 +1866,19 @@ Klik på Installer.
 Colleo er installeret. Åbn den fra hjemmeskærmen.
 Colleo får sit eget symbol, åbner i fuld skærm og kan sende dig notifikationer.
 Installer Colleo
+Flettet
+#1781
+Skift det værktøj eller den model, {0} arbejder med
+{0} arbejder med {1}
+Flettet ind i din mappe. Teamet er her stadig: Tal med dem, eller fortæl dem, hvad der skal ske nu.
+Hold inde for at flette ind i min mappe
+Valgt af {0}
+Hvilken af værktøjets modeller denne kollega bruger
+Hold inde, indtil den er fuld
+Fastgjort · {0}
+{0} ved hver tur.
+Hold inde for at flette
+Din mappe ændres først, når knappen er fuld.
+Ingen model her passer til det. Vælg en i menuen ud for kollegaens navn.
+hold flet-knappen inde for at flette
+det er ikke navnet på en model

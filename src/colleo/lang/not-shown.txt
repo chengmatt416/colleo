@@ -357,3 +357,20 @@ no such plan
 not from Polar
 the user is not here to allow it. Ask with ask_user and go on with other work
 Chromium
+Gemini Neon (XHigh)
+Gemini Neon (Low)
+Gemini Carbon (Medium)
+Gemini Carbon (High)
+Gemini Helium (High)
+Gemini Helium (XHigh)
+Gemini Helium (Medium)
+Gemini Hydrogen (High)
+Gemini Hydrogen (XHigh)
+Gemini Hydrogen (Medium)
+Orchestrator (Carbon)
+Claude Opus 5.5 (Low)
+Claude Opus 5.5 (Medium)
+Claude Opus 5.5 (High)
+Claude Sonnet 5.5 (Low)
+Claude Sonnet 5.5 (Medium)
+Claude Sonnet 5.5 (High)

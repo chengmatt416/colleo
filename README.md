@@ -12,7 +12,7 @@ Colleo is an agent for Mac, Windows and Linux (Windows and Linux in preview). It
 
 ## Install
 
-Version 0.5.0 (23 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
+Version 0.6.0 (23 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
 
 One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
 
@@ -304,7 +304,8 @@ Press ⌃⇧C, the phone in the bar, or Start a call in the menu, and talk. The 
 
 Open Your team from the menu bar and add your colleagues one by one, then ask for project work as usual, for example "Add a contact form to my website". Say a name first ("Mia, fix the login") to give it to one colleague.
 
-- **Their own copies.** Every colleague works in a separate git clone and never in your folder. macOS locks each one (`sandbox-exec`) so that it can write only there. Finished work is collected in a shared copy; your project changes only when you press Merge. Changes you have not committed are not in their copies.
+- **Their tool and model.** Each colleague works with Claude Code, AGY or Codex and any model your account has there. Change it in the menu next to their name, or just say it: “Mia, switch to Opus”. It holds at once, also in the middle of a step; the new tool gets the plan, the chat and the work so far.
+- **Their own copies.** Every colleague works in a separate git clone and never in your folder. macOS locks each one (`sandbox-exec`) so that it can write only there. Finished work is collected in a shared copy; your project changes only when you hold the Merge button until it is full. The team stays after a merge, so you can go on talking and give more work. Changes you have not committed are not in their copies.
 - **They ask first** for anything outside their copy, such as pushing, and for using your whole screen. For the screen you can answer "always"; Settings > Colleagues takes that back. While a colleague has the screen, a coloured frame shows who. Touching the mouse pauses it.
 - **Apps.** They can look at the screen and hand Colleo small tasks in apps, several at once in different apps. Each has a live preview you can enlarge or take over.
 - **Where you follow them.** The island at the notch shows how the whole project is going, brings news, and holds a question until you answer. The sticky note shows every step. The dashboard has every project with its plan, the board with what colleagues posted, and the stage with their live windows. The team chat is a window of its own. A Mac notification comes only when you are away or the island is off.
@@ -551,7 +552,7 @@ Replace the example URL with your gateway URL; for a gateway on another host, us
 
 **The app says it cannot find its brain.** Run `make app` in the Colleo folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.5.0 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
+**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.6.0 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 <a id="intel-mac"></a>**Intel Mac?** Not supported, and not tested; Colleo says so plainly instead of failing. `Colleo-macOS.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). Colleo does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
 

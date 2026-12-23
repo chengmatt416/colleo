@@ -1866,3 +1866,19 @@ Yükle'yi tıklayın.
 Colleo yüklendi. Ana Ekranınızdan açın.
 Colleo kendi simgesine sahip olur, tam ekranda açılır ve size bildirim gönderebilir.
 Colleo'yu Yükle
+Birleştirildi
+#1781
+{0} için aracı veya modeli değiştir
+{0}, {1} ile çalışıyor
+Klasörüne birleştirildi. Ekip hâlâ burada: onlarla konuş veya sıradaki adımı söyle.
+Klasörüme birleştirmek için basılı tut
+{0} tarafından seçildi
+Bu iş arkadaşının aracın hangi modelini kullandığı
+Dolana kadar basılı tut
+Sabitlendi · {0}
+Her turda {0}.
+Birleştirmek için basılı tut
+Klasörün yalnızca düğme dolduğunda değişir.
+Burada buna uyan bir model yok. İş arkadaşının adının yanındaki menüden birini seç.
+birleştirmek için birleştir düğmesini basılı tut
+bu bir model adı değil

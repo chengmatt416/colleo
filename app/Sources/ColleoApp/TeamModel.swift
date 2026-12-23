@@ -170,6 +170,20 @@ final class TeamModel: ObservableObject {
     func desk(of id: String, in p: TeamProject?) -> TeamProject.Desk? { p?.colleagues.first { $0.id == id } }
     func colleague(_ id: String?) -> TeamColleague? { now?.colleague(id) }
     func name(_ id: String) -> String { now?.name(id) ?? "Colleo" }
+
+    // MARK: Tools and models
+
+    func models(of engine: String?) -> [TeamUpdated.Model] { now?.models?[engine ?? ""] ?? [] }
+    /// "Gemini Neon (High)", or the tool's name while it chooses itself.
+    func modelName(_ c: TeamColleague) -> String {
+        guard let m = c.model, !m.isEmpty else { return TeamPane.engineName(c.engine ?? "") }
+        return models(of: c.engine).first { $0.id == m }?.title ?? m
+    }
+    /// It holds at once, also in the middle of a step.
+    func work(_ c: TeamColleague, with engine: String, _ model: String) {
+        guard engine != c.engine || model != c.model ?? "" else { return }
+        send(TeamCommand("colleague.save", colleague: TeamColleague(id: c.id, name: c.name, engine: engine, model: model)))
+    }
     /// The question the island holds: the oldest one not put aside.
     var pendingAsk: TeamProject.Ask? { underWay.lazy.flatMap(\.asks).first { !self.putAside.contains($0.id) } }
 

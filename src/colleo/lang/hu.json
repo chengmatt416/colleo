@@ -1777,5 +1777,20 @@
 "Click Install.": "Kattints a Telepítés gombra.",
 "Colleo is installed. Open it from your Home Screen.": "A Colleo telepítve van. Nyisd meg a Főképernyőről.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "A Colleo saját ikont kap, teljes képernyőn nyílik meg, és értesítéseket küldhet.",
-"Install Colleo": "Colleo telepítése"
+"Install Colleo": "Colleo telepítése",
+"Merged": "Egyesítve",
+"Change the tool or model {0} works with": "Eszköz vagy modell módosítása, amellyel {0} dolgozik",
+"{0} works with {1}": "{0} ezzel dolgozik: {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Egyesítve a mappádba. A csapat még itt van: beszélj velük, vagy mondd meg, mi következik.",
+"Hold to merge into my folder": "Tartsd lenyomva a mappámba egyesítéshez",
+"Chosen by {0}": "{0} választotta",
+"Which of the tool's models this colleague uses": "Az eszköz melyik modelljét használja ez a kolléga",
+"Keep holding until it is full": "Tartsd lenyomva, amíg megtelik",
+"Pinned · {0}": "Kitűzve · {0}",
+"{0} on every turn.": "{0} minden körben.",
+"Hold to merge": "Tartsd lenyomva az egyesítéshez",
+"Your folder changes only when the button is full.": "A mappád csak akkor változik, ha a gomb megtelt.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Egyik itteni modell sem felel meg ennek. Válassz egyet a kolléga neve melletti menüben.",
+"hold the merge button to merge": "tartsd lenyomva az egyesítés gombot az egyesítéshez",
+"that is not the name of a model": "ez nem egy modell neve"
 }

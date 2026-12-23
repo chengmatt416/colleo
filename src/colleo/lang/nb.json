@@ -1777,5 +1777,20 @@
 "Click Install.": "Klikk på Installer.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo er installert. Åpne den fra Hjem-skjermen.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo får sitt eget symbol, åpnes i fullskjerm og kan sende deg varslinger.",
-"Install Colleo": "Installer Colleo"
+"Install Colleo": "Installer Colleo",
+"Merged": "Slått sammen",
+"Change the tool or model {0} works with": "Endre verktøyet eller modellen {0} jobber med",
+"{0} works with {1}": "{0} jobber med {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Slått sammen i mappen din. Teamet er fortsatt her: snakk med dem, eller fortell dem hva som skal skje videre.",
+"Hold to merge into my folder": "Hold inne for å slå sammen i mappen min",
+"Chosen by {0}": "Valgt av {0}",
+"Which of the tool's models this colleague uses": "Hvilken av verktøyets modeller denne kollegaen bruker",
+"Keep holding until it is full": "Hold inne til den er full",
+"Pinned · {0}": "Festet · {0}",
+"{0} on every turn.": "{0} på hver tur.",
+"Hold to merge": "Hold inne for å slå sammen",
+"Your folder changes only when the button is full.": "Mappen din endres først når knappen er full.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Ingen modell her passer til det. Velg en i menyen ved siden av kollegaens navn.",
+"hold the merge button to merge": "hold inne slå sammen-knappen for å slå sammen",
+"that is not the name of a model": "det er ikke navnet på en modell"
 }

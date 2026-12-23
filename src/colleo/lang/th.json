@@ -1777,5 +1777,20 @@
 "Click Install.": "คลิก ติดตั้ง",
 "Colleo is installed. Open it from your Home Screen.": "ติดตั้ง Colleo แล้ว เปิดจากหน้าจอโฮมได้เลย",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo จะมีไอคอนของตัวเอง เปิดแบบเต็มหน้าจอ และส่งการแจ้งเตือนถึงคุณได้",
-"Install Colleo": "ติดตั้ง Colleo"
+"Install Colleo": "ติดตั้ง Colleo",
+"Merged": "รวมแล้ว",
+"Change the tool or model {0} works with": "เปลี่ยนเครื่องมือหรือโมเดลที่ {0} ใช้",
+"{0} works with {1}": "{0} ใช้ {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "รวมเข้าโฟลเดอร์ของคุณแล้ว ทีมยังอยู่ตรงนี้: คุยกับพวกเขา หรือบอกต่อได้เลยว่าจะทำอะไร",
+"Hold to merge into my folder": "กดค้างเพื่อรวมเข้าโฟลเดอร์ของฉัน",
+"Chosen by {0}": "เลือกโดย {0}",
+"Which of the tool's models this colleague uses": "โมเดลของเครื่องมือที่เพื่อนร่วมงานคนนี้ใช้",
+"Keep holding until it is full": "กดค้างไว้จนกว่าจะเต็ม",
+"Pinned · {0}": "ปักหมุด · {0}",
+"{0} on every turn.": "{0} ในทุกรอบ",
+"Hold to merge": "กดค้างเพื่อรวม",
+"Your folder changes only when the button is full.": "โฟลเดอร์ของคุณจะเปลี่ยนก็ต่อเมื่อปุ่มเต็มเท่านั้น",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "ไม่มีโมเดลไหนตรงกับที่ระบุ เลือกจากเมนูข้างชื่อเพื่อนร่วมงานได้เลย",
+"hold the merge button to merge": "กดปุ่มรวมค้างไว้เพื่อรวม",
+"that is not the name of a model": "นั่นไม่ใช่ชื่อโมเดล"
 }

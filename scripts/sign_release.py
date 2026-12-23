@@ -93,8 +93,10 @@ def release() -> None:
     update.parse_manifest(manifest)
     for folder, name in (("release", "Colleo-macOS.dmg"), ("download", "Colleo.dmg")):
         out = ROOT / "dist" / folder
-        shutil.rmtree(out, ignore_errors=True)
-        out.mkdir(parents=True)
+        out.mkdir(parents=True, exist_ok=True)
+        for old in out.iterdir():  # the browser plugin's files stay in their own folder
+            if old.is_file():
+                old.unlink()
         shutil.copyfile(dmg, out / name)
         (out / "SHA256SUMS").write_text(f"{digest}  {name}\n")
     (ROOT / "dist/release" / update.MANIFEST_NAME).write_bytes(manifest)

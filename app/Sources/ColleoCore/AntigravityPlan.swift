@@ -49,7 +49,33 @@ public enum AntigravityPlan {
                   detail: "Fastest response and lowest quota cost per turn."),
             .init(id: "gemini-pro-orchestrator-neon", title: "Pinned · Orchestrator (Neon)",
                   detail: "Antigravity's built-in Neon planner paired with a fast executor."),
+            pinned("gemini-4-neon-xhigh", "Gemini Neon (XHigh)"),
+            pinned("gemini-4-neon-low", "Gemini Neon (Low)"),
+            pinned("gemini-4-carbon-medium", "Gemini Carbon (Medium)"),
+            pinned("gemini-4-carbon-high", "Gemini Carbon (High)"),
+            pinned("gemini-helium-high", "Gemini Helium (High)"),
+            pinned("gemini-helium-xhigh", "Gemini Helium (XHigh)"),
+            pinned("gemini-helium-medium", "Gemini Helium (Medium)"),
+            pinned("gemini-4-hydrogen-high", "Gemini Hydrogen (High)"),
+            pinned("gemini-4-hydrogen-xhigh", "Gemini Hydrogen (XHigh)"),
+            pinned("gemini-4-hydrogen-medium", "Gemini Hydrogen (Medium)"),
+            pinned("gemini-pro-orchestrator", "Orchestrator (Carbon)"),
+            pinned("claude-opus-5-5-low", "Claude Opus 5.5 (Low)"),
+            pinned("claude-opus-5-5-medium", "Claude Opus 5.5 (Medium)"),
+            pinned("claude-opus-5-5-high", "Claude Opus 5.5 (High)"),
+            pinned("claude-sonnet-5-5-low", "Claude Sonnet 5.5 (Low)"),
+            pinned("claude-sonnet-5-5-medium", "Claude Sonnet 5.5 (Medium)"),
+            pinned("claude-sonnet-5-5-high", "Claude Sonnet 5.5 (High)"),
         ]
+
+        private static func pinned(_ id: String, _ title: String) -> RouterPreset {
+            .init(id: id, title: "Pinned · \(title)", detail: "\(title) on every turn.")
+        }
+
+        /// `all`, and what AGY itself lists beyond it: a new model is there the day AGY has it.
+        public static func with(_ live: [TeamUpdated.Model]) -> [RouterPreset] {
+            all + live.filter { m in !all.contains { $0.id == m.id } }.map { pinned($0.id, $0.title) }
+        }
 
         public static func detail(for model: String) -> String {
             let trimmed = model.trimmingCharacters(in: .whitespacesAndNewlines)

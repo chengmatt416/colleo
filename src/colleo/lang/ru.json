@@ -1777,5 +1777,20 @@
 "Click Install.": "Нажмите «Установить».",
 "Colleo is installed. Open it from your Home Screen.": "Colleo установлено. Откройте его с экрана «Домой».",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "У Colleo будет своя иконка, оно открывается на весь экран и может присылать уведомления.",
-"Install Colleo": "Установить Colleo"
+"Install Colleo": "Установить Colleo",
+"Merged": "Объединено",
+"Change the tool or model {0} works with": "Изменить инструмент или модель, с которой работает {0}",
+"{0} works with {1}": "{0} работает с {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Объединено в вашу папку. Команда всё ещё здесь: поговорите с ней или скажите, что делать дальше.",
+"Hold to merge into my folder": "Удерживайте, чтобы объединить в мою папку",
+"Chosen by {0}": "Выбрано {0}",
+"Which of the tool's models this colleague uses": "Какую модель инструмента использует этот коллега",
+"Keep holding until it is full": "Удерживайте до заполнения",
+"Pinned · {0}": "Закреплено · {0}",
+"{0} on every turn.": "{0} на каждом ходу.",
+"Hold to merge": "Удерживайте для объединения",
+"Your folder changes only when the button is full.": "Ваша папка изменится только после заполнения кнопки.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Ни одна модель не подходит. Выберите другую в меню рядом с именем коллеги.",
+"hold the merge button to merge": "удерживайте кнопку объединения для слияния",
+"that is not the name of a model": "это не название модели"
 }

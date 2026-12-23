@@ -1866,3 +1866,19 @@ Klikněte na Instalovat.
 Colleo je nainstalované. Otevřete ho z plochy.
 Colleo získá vlastní ikonu, otevře se na celou obrazovku a může vám posílat oznámení.
 Nainstalovat Colleo
+Sloučeno
+#1781
+Změnit nástroj nebo model, se kterým {0} pracuje
+{0} pracuje s {1}
+Sloučeno do vaší složky. Tým je tu stále: promluvte si s ním nebo mu řekněte, co bude dál.
+Podržte pro sloučení do mé složky
+Vybráno podle {0}
+Který z modelů nástroje tento kolega používá
+Držte, dokud se nenaplní
+Připnuto · {0}
+{0} v každém kroku.
+Podržte pro sloučení
+Vaše složka se změní až po naplnění tlačítka.
+Žádný model zde tomu neodpovídá. Vyberte některý v nabídce vedle jména kolegy.
+pro sloučení podržte tlačítko sloučit
+toto není název modelu

@@ -1866,3 +1866,19 @@ Klicka på Installera.
 Colleo är installerad. Öppna den från hemskärmen.
 Colleo får en egen symbol, öppnas i helskärm och kan skicka notiser till dig.
 Installera Colleo
+Sammanfogad
+#1781
+Byt verktyg eller modell som {0} jobbar med
+{0} jobbar med {1}
+Sammanfogad i din mapp. Teamet är kvar här: prata med dem eller säg vad som kommer härnäst.
+Håll för att sammanfoga i min mapp
+Vald av {0}
+Vilken av verktygets modeller den här kollegan använder
+Fortsätt hålla tills den är full
+Fäst · {0}
+{0} i varje steg.
+Håll för att sammanfoga
+Din mapp ändras först när knappen är full.
+Ingen modell här passar det. Välj en i menyn bredvid kollegans namn.
+håll ned sammanfoga-knappen för att sammanfoga
+det är inte namnet på en modell

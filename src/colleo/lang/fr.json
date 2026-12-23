@@ -1777,5 +1777,20 @@
 "Click Install.": "Cliquez sur Installer.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo est installé. Ouvrez-le depuis votre écran d'accueil.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo obtient sa propre icône, s'ouvre en plein écran et peut vous envoyer des notifications.",
-"Install Colleo": "Installer Colleo"
+"Install Colleo": "Installer Colleo",
+"Merged": "Fusionné",
+"Change the tool or model {0} works with": "Changer l’outil ou le modèle utilisé par {0}",
+"{0} works with {1}": "{0} utilise {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Fusionné dans votre dossier. L’équipe est toujours là : parlez-lui ou indiquez-lui la suite.",
+"Hold to merge into my folder": "Maintenir pour fusionner dans mon dossier",
+"Chosen by {0}": "Choisi par {0}",
+"Which of the tool's models this colleague uses": "Quel modèle de l’outil ce collègue utilise",
+"Keep holding until it is full": "Maintenez jusqu’à ce que ce soit plein",
+"Pinned · {0}": "Épinglé · {0}",
+"{0} on every turn.": "{0} à chaque tour.",
+"Hold to merge": "Maintenir pour fusionner",
+"Your folder changes only when the button is full.": "Votre dossier ne change que lorsque le bouton est plein.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Aucun modèle ici ne correspond. Choisissez-en un dans le menu à côté du nom du collègue.",
+"hold the merge button to merge": "maintenez le bouton Fusionner pour fusionner",
+"that is not the name of a model": "ce n’est pas le nom d’un modèle"
 }

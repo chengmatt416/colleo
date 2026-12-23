@@ -1866,3 +1866,19 @@ Klik op Installeer.
 Colleo is geïnstalleerd. Open de app vanaf je beginscherm.
 Colleo krijgt een eigen icoon, opent op volledig scherm en kan je meldingen sturen.
 Installeer Colleo
+Samengevoegd
+#1781
+Wijzig de tool of het model waarmee {0} werkt
+{0} werkt met {1}
+Samengevoegd in je map. Het team is er nog: praat met ze of vertel ze wat de volgende stap is.
+Houd ingedrukt om in mijn map samen te voegen
+Gekozen door {0}
+Welk model van de tool deze collega gebruikt
+Blijf ingedrukt houden tot de balk vol is
+Vastgezet · {0}
+{0} bij elke beurt.
+Houd ingedrukt om samen te voegen
+Je map verandert pas als de knop vol is.
+Geen model hier past daarbij. Kies er een in het menu naast de naam van de collega.
+houd de samenvoegknop ingedrukt om samen te voegen
+dat is geen naam van een model

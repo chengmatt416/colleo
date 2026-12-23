@@ -1866,3 +1866,19 @@ Clique em Instalar.
 O Colleo está instalado. Abra pela Tela de Início.
 O Colleo ganha um ícone próprio, abre em tela cheia e pode enviar notificações.
 Instalar o Colleo
+Mesclado
+#1781
+Alterar a ferramenta ou o modelo que {0} usa
+{0} usa {1}
+Mesclado na sua pasta. A equipe continua aqui: converse com eles ou diga o que vem a seguir.
+Segure para mesclar na minha pasta
+Escolhido por {0}
+Qual modelo da ferramenta este colega usa
+Continue segurando até preencher
+Fixado · {0}
+{0} em cada turno.
+Segure para mesclar
+Sua pasta só muda quando o botão estiver preenchido.
+Nenhum modelo aqui corresponde a isso. Escolha um no menu ao lado do nome do colega.
+segure o botão de mesclar para mesclar
+esse não é o nome de um modelo

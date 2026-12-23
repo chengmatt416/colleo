@@ -1866,3 +1866,19 @@ Fă clic pe Instalează.
 Colleo este instalat. Deschide-l de pe Ecranul principal.
 Colleo primește propria pictogramă, se deschide pe tot ecranul și îți poate trimite notificări.
 Instalează Colleo
+Îmbinat
+#1781
+Schimbă instrumentul sau modelul cu care lucrează {0}
+{0} lucrează cu {1}
+Îmbinat în dosarul tău. Echipa este încă aici: vorbește cu ei sau spune-le ce urmează.
+Ține apăsat pentru a îmbina în dosarul meu
+Ales de {0}
+Ce model al instrumentului folosește acest coleg
+Ține apăsat până se umple
+Fixat · {0}
+{0} la fiecare rundă.
+Ține apăsat pentru îmbinare
+Dosarul tău se modifică doar când butonul este plin.
+Niciun model de aici nu se potrivește. Alege unul din meniul de lângă numele colegului.
+ține apăsat butonul de îmbinare pentru a îmbina
+acesta nu este numele unui model

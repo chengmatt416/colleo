@@ -1777,5 +1777,20 @@
 "Click Install.": "نصب را کلیک کنید.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo نصب شد. آن را از صفحه اصلی باز کنید.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo آیکون اختصاصی خود را دارد، به‌صورت تمام‌صفحه باز می‌شود و می‌تواند برایتان اعلان بفرستد.",
-"Install Colleo": "نصب Colleo"
+"Install Colleo": "نصب Colleo",
+"Merged": "ادغام شد",
+"Change the tool or model {0} works with": "تغییر ابزار یا مدلی که {0} با آن کار می‌کند",
+"{0} works with {1}": "{0} با {1} کار می‌کند",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "در پوشه شما ادغام شد. تیم هنوز اینجاست: با آن‌ها صحبت کنید یا بگویید قدم بعدی چیست.",
+"Hold to merge into my folder": "برای ادغام در پوشه من نگه دارید",
+"Chosen by {0}": "انتخاب‌شده توسط {0}",
+"Which of the tool's models this colleague uses": "این همکار از کدام مدل ابزار استفاده می‌کند",
+"Keep holding until it is full": "تا پر شدن نگه دارید",
+"Pinned · {0}": "پین‌شده · {0}",
+"{0} on every turn.": "{0} در هر نوبت.",
+"Hold to merge": "برای ادغام نگه دارید",
+"Your folder changes only when the button is full.": "پوشه شما فقط وقتی دکمه پر شود تغییر می‌کند.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "هیچ مدلی اینجا با آن جور درنمی‌آید. یکی را از منوی کنار نام همکار انتخاب کنید.",
+"hold the merge button to merge": "برای ادغام، دکمه ادغام را نگه دارید",
+"that is not the name of a model": "این نام یک مدل نیست"
 }

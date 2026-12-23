@@ -1777,5 +1777,20 @@
 "Click Install.": "「インストール」をクリックします。",
 "Colleo is installed. Open it from your Home Screen.": "Colleoがインストールされました。ホーム画面から開けます。",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleoの専用アイコンが追加され、フルスクリーンで開けるようになり、通知も受け取れます。",
-"Install Colleo": "Colleoをインストール"
+"Install Colleo": "Colleoをインストール",
+"Merged": "マージ済み",
+"Change the tool or model {0} works with": "{0}が使うツールやモデルを変更",
+"{0} works with {1}": "{0}は{1}を使用",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "フォルダにマージしました。チームはまだここにいます。話しかけるか、次の指示を出してください。",
+"Hold to merge into my folder": "長押ししてフォルダにマージ",
+"Chosen by {0}": "{0}が選択",
+"Which of the tool's models this colleague uses": "この同僚が使うツールのモデル",
+"Keep holding until it is full": "いっぱいになるまで押し続けてください",
+"Pinned · {0}": "ピン留め · {0}",
+"{0} on every turn.": "毎ターン{0}を使用。",
+"Hold to merge": "長押ししてマージ",
+"Your folder changes only when the button is full.": "ボタンがいっぱいになったときだけフォルダが変更されます。",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "該当するモデルがありません。同僚の名前の横にあるメニューから選択してください。",
+"hold the merge button to merge": "マージボタンを長押ししてマージ",
+"that is not the name of a model": "モデル名ではありません"
 }

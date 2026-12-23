@@ -698,6 +698,7 @@ class Phone:
                         "role": c.role,
                         "color": c.color,
                         "engine": c.engine,
+                        "model": c.model,
                         "screen": c.screen,
                     }
                     for c in hub.store.colleagues()
@@ -713,6 +714,7 @@ class Phone:
                     for p in projects
                 ],
                 "desks": sorted(hub.desks),
+                "models": {e: [{"id": k, "title": t} for k, t in v] for e, v in hub._lists().items()},
             },
             "mac": {
                 "busy": bool(s and s.turn_busy()),
@@ -726,7 +728,7 @@ class Phone:
         if self.settings:
             out["settings"] = json.loads(tidy(json.dumps(self.settings, ensure_ascii=False)))
         for p in projects[:RECENT] + [p for p in projects[RECENT:] if p.under_way]:
-            if p.id in hub.offices and p.under_way:
+            if p.id in hub.offices and p.open:
                 d = hub.offices[p.id].snapshot()
                 changes = d.pop("changes")
                 for k in ("folder", "at"):
@@ -997,7 +999,8 @@ class Phone:
             case "work":
                 await hub.command({"action": "project.work", "project": project, "text": text})
             case "pause" | "resume" | "stop" | "merge":
-                await hub.command({"action": action, "project": project})
+                # A phone asks its user before it sends this.
+                await hub.command({"action": action, "project": project, "ok": True})
             case "decide":
                 if not any(str(d.get("id")) in o.asks for o in hub.offices.values()):
                     raise Refused("That was already answered.")
@@ -1021,7 +1024,10 @@ class Phone:
                         "Letting a colleague use the whole screen without asking is only possible on your Mac."
                     )
                 keep = ("id", "name", "role", "engine", "color", "screen")
-                await hub.command({"action": action, "colleague": {k: d[k] for k in keep if d.get(k)}})
+                value = {k: d[k] for k in keep if d.get(k)}
+                if isinstance(d.get("model"), str):  # "" is the tool's own choice
+                    value["model"] = d["model"]
+                await hub.command({"action": action, "colleague": value})
             case "colleague.remove":
                 await hub.command({"action": action, "id": d.get("id")})
             case "settings.set":

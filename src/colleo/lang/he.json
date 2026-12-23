@@ -1777,5 +1777,20 @@
 "Click Install.": "לחץ על התקן.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo מותקן. פתח אותו ממסך הבית.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo מקבל אייקון משלו, נפתח במסך מלא ויכול לשלוח לך עדכונים.",
-"Install Colleo": "התקן את Colleo"
+"Install Colleo": "התקן את Colleo",
+"Merged": "מוזג",
+"Change the tool or model {0} works with": "שינוי הכלי או המודל שאיתו {0} עובד",
+"{0} works with {1}": "{0} עובד עם {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "מוזג לתיקייה שלך. הצוות עדיין כאן: אפשר לדבר איתם או להגיד להם מה הלאה.",
+"Hold to merge into my folder": "יש להחזיק כדי למזג לתיקייה שלי",
+"Chosen by {0}": "נבחר על ידי {0}",
+"Which of the tool's models this colleague uses": "באיזה מהמודלים של הכלי העמית הזה משתמש",
+"Keep holding until it is full": "יש להמשיך להחזיק עד שיתמלא",
+"Pinned · {0}": "נעוץ · {0}",
+"{0} on every turn.": "{0} בכל תור.",
+"Hold to merge": "החזק למיזוג",
+"Your folder changes only when the button is full.": "התיקייה שלך תשתנה רק כשהכפתור יתמלא.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "אין כאן מודל שמתאים לזה. אפשר לבחור אחד בתפריט שליד שם העמית.",
+"hold the merge button to merge": "יש להחזיק את כפתור המיזוג כדי למזג",
+"that is not the name of a model": "זה לא שם של מודל"
 }

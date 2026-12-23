@@ -1777,5 +1777,20 @@
 "Click Install.": "Klikkaa Asenna.",
 "Colleo is installed. Open it from your Home Screen.": "Colleo on asennettu. Avaa se Koti-valikosta.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Colleo saa oman kuvakkeen, avautuu koko näytölle ja voi lähettää sinulle ilmoituksia.",
-"Install Colleo": "Asenna Colleo"
+"Install Colleo": "Asenna Colleo",
+"Merged": "Yhdistetty",
+"Change the tool or model {0} works with": "Vaihda työkalu tai malli, jota {0} käyttää",
+"{0} works with {1}": "{0} käyttää: {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Yhdistetty kansioosi. Tiimi on yhä täällä: juttele heille tai kerro, mitä tehdään seuraavaksi.",
+"Hold to merge into my folder": "Pidä painettuna yhdistääksesi kansiooni",
+"Chosen by {0}": "Valinnut {0}",
+"Which of the tool's models this colleague uses": "Mitä työkalun mallia tämä kollega käyttää",
+"Keep holding until it is full": "Pidä painettuna, kunnes se on täynnä",
+"Pinned · {0}": "Kiinnitetty · {0}",
+"{0} on every turn.": "{0} joka vuorolla.",
+"Hold to merge": "Pidä ja yhdistä",
+"Your folder changes only when the button is full.": "Kansiosi muuttuu vasta, kun painike on täynnä.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Mikään täkäläinen malli ei sovi siihen. Valitse yksi kollegan nimen vieressä olevasta valikosta.",
+"hold the merge button to merge": "pidä yhdistämispainiketta painettuna yhdistääksesi",
+"that is not the name of a model": "tuo ei ole mallin nimi"
 }

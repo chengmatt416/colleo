@@ -1777,5 +1777,20 @@
 "Click Install.": "Κάνε κλικ στην «Εγκατάσταση».",
 "Colleo is installed. Open it from your Home Screen.": "Το Colleo εγκαταστάθηκε. Άνοιξέ το από την Αφετηρία.",
 "Colleo gets its own icon, opens in full screen and can send you notifications.": "Το Colleo αποκτά δικό του εικονίδιο, ανοίγει σε πλήρη οθόνη και μπορεί να σου στέλνει γνωστοποιήσεις.",
-"Install Colleo": "Εγκατάσταση Colleo"
+"Install Colleo": "Εγκατάσταση Colleo",
+"Merged": "Συγχωνεύτηκε",
+"Change the tool or model {0} works with": "Αλλαγή του εργαλείου ή μοντέλου με το οποίο εργάζεται το {0}",
+"{0} works with {1}": "Το {0} εργάζεται με {1}",
+"Merged into your folder. The team is still here: talk to them, or tell them what comes next.": "Συγχωνεύτηκε στον φάκελό σας. Η ομάδα είναι ακόμα εδώ: μιλήστε τους ή πείτε τους τι ακολουθεί.",
+"Hold to merge into my folder": "Κρατήστε πατημένο για συγχώνευση στον φάκελό μου",
+"Chosen by {0}": "Επιλέχθηκε από {0}",
+"Which of the tool's models this colleague uses": "Ποιο από τα μοντέλα του εργαλείου χρησιμοποιεί αυτός ο συνάδελφος",
+"Keep holding until it is full": "Συνεχίστε να κρατάτε μέχρι να γεμίσει",
+"Pinned · {0}": "Καρφιτσωμένο · {0}",
+"{0} on every turn.": "{0} σε κάθε γύρο.",
+"Hold to merge": "Κρατήστε για συγχώνευση",
+"Your folder changes only when the button is full.": "Ο φάκελός σας αλλάζει μόνο όταν γεμίσει το κουμπί.",
+"No model here fits that. Choose one in the menu next to the colleague's name.": "Κανένα μοντέλο εδώ δεν ταιριάζει. Επιλέξτε ένα από το μενού δίπλα στο όνομα του συναδέλφου.",
+"hold the merge button to merge": "κρατήστε πατημένο το κουμπί συγχώνευσης για συγχώνευση",
+"that is not the name of a model": "αυτό δεν είναι όνομα μοντέλου"
 }
