@@ -612,19 +612,125 @@ fn session_create_carries_the_platform() {
 }
 
 fn drive_session() -> (Client<MemTransport>, Brain, FakeHandles) {
+    drive_session_on(None).0
+}
+
+fn drive_session_on(platform: Option<&str>) -> ((Client<MemTransport>, Brain, FakeHandles), Value) {
     let (client_end, brain_end) = mem_pair();
     let (backends, handles) = fakes::backends(None);
     let mut cfg = ClientConfig::new("colleo-test/0.1");
     cfg.mode = Mode::Drive;
     cfg.drive_consent = true;
+    cfg.platform = platform.map(Into::into).or(cfg.platform);
     let mut brain = Brain(brain_end);
     brain.say("session.created", json!({"session": "s_1", "brain": "colleo/0.2"}));
     let mut c = Client::new(cfg, client_end, backends);
     c.start(Duration::from_secs(1)).unwrap();
-    brain.expect("session.create");
+    let create = brain.expect("session.create");
     assert!(c.capture_once().unwrap());
     while !brain.idle() {}
-    (c, brain, handles)
+    ((c, brain, handles), create)
+}
+
+/// Pumps until the results are there, or for this long.
+fn results(brain: &mut Brain, c: &mut Client<MemTransport>, most: Duration) -> Vec<Value> {
+    let start = Instant::now();
+    while start.elapsed() < most {
+        c.pump(Duration::from_millis(5)).unwrap();
+        if let Some(Incoming::Text(t)) = brain.0.recv(Duration::ZERO).unwrap() {
+            let v: Value = serde_json::from_str(&t).unwrap();
+            if v["type"] == ev::COMMAND_RESULTS {
+                return v["data"]["results"].as_array().unwrap().clone();
+            }
+        }
+    }
+    Vec::new()
+}
+
+#[test]
+fn a_stroke_is_drawn_over_time_and_a_stop_ends_it_at_once() {
+    let ((mut c, mut brain, h), create) = drive_session_on(Some("linux"));
+    let can = create["capabilities"].as_array().unwrap();
+    assert!(can.contains(&json!("drag.path")) && can.contains(&json!("react")));
+    let line = "drag 100 100 160 190 240 120 smooth speed=1000";
+    brain.say(ev::COMMANDS, json!({"cmds": [cmd("c1", line)]}));
+    let start = Instant::now();
+    let r = results(&mut brain, &mut c, Duration::from_secs(3));
+    assert_eq!(r[0]["ok"], true, "{r:?}");
+    assert!(
+        start.elapsed() > Duration::from_millis(180),
+        "it takes the time a hand takes"
+    );
+    let posted: Vec<_> = h.posted.borrow_mut().drain(..).map(|p| p.1).collect();
+    let moves = posted
+        .iter()
+        .filter(|e| matches!(e, PlannedEvent::MouseMove { .. }))
+        .count();
+    assert!(moves > 20 && matches!(posted[posted.len() - 1], PlannedEvent::MouseUp { .. }));
+
+    let slow = "drag 100 100 900 100 100 500 900 500 smooth speed=50";
+    brain.say(ev::COMMANDS, json!({"cmds": [cmd("c2", slow), cmd("c3", "click 5 5")]}));
+    for _ in 0..12 {
+        c.pump(Duration::from_millis(5)).unwrap();
+    }
+    assert!(c.underway() && !h.held.borrow().is_empty());
+    c.stop().unwrap();
+    assert!(!c.underway() && h.held.borrow().is_empty(), "nothing stays pressed");
+}
+
+#[test]
+fn react_acts_on_what_it_sees_and_says_what_it_did() {
+    let ((mut c, mut brain, h), _) = drive_session_on(Some("linux"));
+    let line = "react 1s when color #ff0000 10 10 40 40 press space every 100";
+    brain.say(ev::COMMANDS, json!({"cmds": [cmd("c1", line)]}));
+    for _ in 0..20 {
+        c.pump(Duration::from_millis(5)).unwrap();
+    }
+    assert!(h.posted.borrow().is_empty(), "nothing red yet");
+    *h.shows.borrow_mut() = [250, 5, 5];
+    let r = results(&mut brain, &mut c, Duration::from_secs(3));
+    let said = r[0]["observed"]["react"].as_str().unwrap();
+    assert!(said.contains("time is up") && said.contains("rule 1 acted"), "{said}");
+    let keys = h
+        .posted
+        .borrow()
+        .iter()
+        .filter(|p| matches!(p.1, PlannedEvent::KeyDown { .. }))
+        .count();
+    assert!((5..=10).contains(&keys), "{keys} presses, at most one each 100 ms");
+}
+
+#[test]
+fn react_ends_with_its_stop_rule_and_lets_go_of_what_it_holds() {
+    let ((mut c, mut brain, h), _) = drive_session_on(Some("linux"));
+    *h.shows.borrow_mut() = [255, 0, 0];
+    let line = "react 20s when color #ff0000 10 10 40 40 hold down 3000; stop when still 200 10 10 40 40";
+    brain.say(ev::COMMANDS, json!({"cmds": [cmd("c1", line)]}));
+    let r = results(&mut brain, &mut c, Duration::from_secs(3));
+    assert!(r[0]["observed"]["react"].as_str().unwrap().contains("stop rule 2 held"));
+    assert!(h.held.borrow().is_empty());
+}
+
+#[test]
+fn react_only_plans_in_a_dry_run_and_stays_off_what_is_the_users() {
+    let line = "react 5s when object 10 10 40 40 click 30 30";
+    let (mut c, mut brain, _h) = session(Mode::DryRun, false);
+    assert!(c.capture_once().unwrap());
+    while !brain.idle() {}
+    let r = command(
+        &mut brain,
+        &mut c,
+        json!([{"cmd_id": "a", "line": line, "frame_seq": 1, "mode": "dry-run"}]),
+    );
+    assert_eq!(r[0]["observed"]["via"], "dry-run");
+    let ((mut c, mut brain, h), _) = drive_session_on(Some("linux"));
+    c.set_own_windows(vec![[0.0, 0.0, 60.0, 60.0]], false);
+    *h.shows.borrow_mut() = [255, 0, 0];
+    let line = "react 5s when color #ff0000 10 10 40 40 click 30 30";
+    brain.say(ev::COMMANDS, json!({"cmds": [cmd("b", line)]}));
+    let r = results(&mut brain, &mut c, Duration::from_secs(1));
+    assert!(r[0]["error"].as_str().unwrap().contains("Colleo's own window"));
+    assert!(h.posted.borrow().is_empty());
 }
 
 fn cmd(id: &str, line: &str) -> Value {

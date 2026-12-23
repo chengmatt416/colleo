@@ -21,6 +21,8 @@ pub struct FakeCapture {
     /// The owner the next frames report (Private mode). None = full screen.
     pub owner: Option<TargetBinding>,
     pub grabs: Rc<RefCell<u32>>,
+    /// The one colour a `react` line sees.
+    pub shows: Rc<RefCell<[u8; 3]>>,
 }
 
 impl FakeCapture {
@@ -36,6 +38,7 @@ impl FakeCapture {
             windows: Vec::new(),
             owner: None,
             grabs: Rc::new(RefCell::new(0)),
+            shows: Rc::default(),
         }
     }
 }
@@ -60,6 +63,9 @@ impl Capture for FakeCapture {
     }
     fn windows(&self) -> Vec<WindowInfo> {
         self.windows.clone()
+    }
+    fn look(&mut self, _display: u32, _plan: &CapturePlan, size: [u32; 2]) -> Result<Vec<u8>, String> {
+        Ok(self.shows.borrow().repeat(size[0] as usize * size[1] as usize))
     }
     fn grab(&mut self, _display: u32, plan: &CapturePlan) -> Result<Frame, String> {
         *self.grabs.borrow_mut() += 1;
@@ -177,6 +183,7 @@ impl ProcessProbe for FakeProbe {
 /// Handles to inspect the fakes after they are boxed into `Backends`.
 pub struct FakeHandles {
     pub grabs: Rc<RefCell<u32>>,
+    pub shows: Rc<RefCell<[u8; 3]>>,
     pub tree: Rc<RefCell<Vec<AxNode>>>,
     pub acted: Rc<RefCell<Vec<(String, AxAction)>>>,
     pub ax_reads: Rc<RefCell<Vec<TargetBinding>>>,
@@ -205,6 +212,7 @@ pub fn backends(target: Option<TargetBinding>) -> (Backends, FakeHandles) {
     let input = FakeInput::default();
     let handles = FakeHandles {
         grabs: capture.grabs.clone(),
+        shows: capture.shows.clone(),
         tree: ax.tree.clone(),
         acted: ax.acted.clone(),
         ax_reads: ax.reads.clone(),

@@ -31,6 +31,11 @@ pub trait Capture {
     /// Windows: Windows.Graphics.Capture (per window in Private mode).
     /// Linux: X11 per-window capture, or the ScreenCast portal on Wayland.
     fn grab(&mut self, display: u32, plan: &CapturePlan) -> Result<Frame, String>;
+    /// The pixels of `plan` now, as `size` RGB pixels, for a `react` line. They
+    /// stay on this computer, so nothing is encoded or blacked out.
+    fn look(&mut self, _display: u32, _plan: &CapturePlan, _size: [u32; 2]) -> Result<Vec<u8>, String> {
+        Err("this client cannot watch it".into())
+    }
     /// Password fields blacked out of the last frame, `[x, y, w, h]` as parts of it.
     fn covered(&self) -> Vec<[f64; 4]> {
         Vec::new()

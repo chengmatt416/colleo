@@ -196,6 +196,26 @@ impl Canvas {
         }
     }
 
+    /// The same picture in exactly this size, each pixel the nearest one.
+    pub fn sized(self, [w, h]: [u32; 2]) -> Canvas {
+        if [self.width, self.height] == [w, h] || self.width == 0 || self.height == 0 {
+            return self;
+        }
+        let mut rgb = Vec::with_capacity(w as usize * h as usize * 3);
+        for y in 0..h as usize {
+            let row = (2 * y + 1) * self.height as usize / (2 * h as usize) * self.width as usize;
+            for x in 0..w as usize {
+                let i = (row + (2 * x + 1) * self.width as usize / (2 * w as usize)) * 3;
+                rgb.extend_from_slice(&self.rgb[i..i + 3]);
+            }
+        }
+        Canvas {
+            width: w,
+            height: h,
+            rgb,
+        }
+    }
+
     pub fn jpeg(&self, quality: u8) -> Result<Vec<u8>, String> {
         let (w, h) = (u16::try_from(self.width), u16::try_from(self.height));
         let (Ok(w), Ok(h)) = (w, h) else {
@@ -336,6 +356,19 @@ mod tests {
         assert_eq!(lit, vec![5, 6, 9, 10]);
         assert_eq!(c.paste(&white, 3, 3, 10, 10, [0, 0, 4, 4]), 0, "outside the canvas");
         assert_eq!(c.paste(&white[..5], 3, 3, 0, 0, [0, 0, 4, 4]), 0, "short source");
+    }
+
+    #[test]
+    fn a_look_has_the_size_that_was_asked_for() {
+        let two = Canvas {
+            width: 2,
+            height: 1,
+            rgb: vec![1, 1, 1, 9, 9, 9],
+        };
+        let c = two.sized([4, 2]);
+        assert_eq!((c.width, c.height, c.rgb.len()), (4, 2, 24));
+        assert_eq!(c.rgb[..12], [1, 1, 1, 1, 1, 1, 9, 9, 9, 9, 9, 9]);
+        assert_eq!(c.sized([2, 1]).rgb, [1, 1, 1, 9, 9, 9]);
     }
 
     #[test]

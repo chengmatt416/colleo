@@ -461,6 +461,11 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
             emit(wire(f));
         }
         let now = Instant::now();
+        if c.underway() {
+            // A stroke and a `react` line need every moment.
+            l.next_frame = l.next_frame.max(now + FRAME_AFTER_COMMAND);
+            l.next_peek = l.next_peek.max(now + PEEK_EVERY);
+        }
         if l.looking() && now >= l.next_frame {
             l.frame(c, emit);
         }

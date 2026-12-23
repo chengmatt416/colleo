@@ -17,9 +17,11 @@ pub mod owner;
 pub mod plan;
 pub mod privacy;
 pub use colleo_protocol as protocol;
+pub mod reflex;
 pub mod runner;
 pub mod safety;
 pub mod session;
+pub mod strokes;
 pub mod transport;
 
 pub use session::{Client, ClientConfig};

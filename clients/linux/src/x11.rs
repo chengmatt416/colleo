@@ -517,7 +517,11 @@ impl X11Capture {
             height: h as u32,
             rgb,
         };
-        self.leave_out(&mut canvas, [x, y], &colleo_client_core::app::hidden());
+        let over = |r: &[f64; 4]| {
+            r[0] < (x + w) as f64 && r[1] < (y + h) as f64 && r[0] + r[2] > x as f64 && r[1] + r[3] > y as f64
+        };
+        let hide: Vec<_> = colleo_client_core::app::hidden().into_iter().filter(over).collect();
+        self.leave_out(&mut canvas, [x, y], &hide);
         Ok(canvas)
     }
 
@@ -737,6 +741,10 @@ impl Capture for X11Capture {
         });
         let paint = self.paint.borrow();
         windows::private_infos(&owned, self.target, |frame| tracked && paint.painted(frame))
+    }
+
+    fn look(&mut self, display: u32, plan: &CapturePlan, size: [u32; 2]) -> Result<Vec<u8>, String> {
+        Ok(self.grab_canvas(display, plan)?.0.sized(size).rgb)
     }
 
     fn grab(&mut self, display: u32, plan: &CapturePlan) -> Result<Frame, String> {

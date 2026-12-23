@@ -351,6 +351,28 @@ impl PortalCapture {
             b
         })
     }
+
+    /// The part of the newest picture that `plan` names.
+    fn part(&self, plan: &CapturePlan) -> Result<Canvas, String> {
+        let f = self.frames.latest().ok_or("no frame from the compositor yet")?;
+        let bounds = self.bounds().ok_or("unknown stream size")?;
+        // The plan's region in buffer pixels (HiDPI buffers are larger than points).
+        let region = [
+            plan.region[0] - bounds[0],
+            plan.region[1] - bounds[1],
+            plan.region[2],
+            plan.region[3],
+        ];
+        let r = pixels::to_canvas(region, [0.0, 0.0, bounds[2], bounds[3]], [f.width, f.height]);
+        // Only its rows are read: a look at a small part stays quick.
+        let top = r[1].clamp(0, f.height as i64);
+        let rows = ((r[1] + r[3]).clamp(top, f.height as i64) - top) as u32;
+        let data = f.data.get(top as usize * f.stride..).ok_or("short image")?;
+        let rgb = pixels::to_rgb(data, f.width, rows, f.stride, f.format)?;
+        let mut canvas = Canvas::black(r[2].max(1) as u32, r[3].max(1) as u32);
+        canvas.paste(&rgb, f.width, rows, -r[0], top - r[1], [0, 0, r[2], r[3]]);
+        Ok(canvas)
+    }
 }
 
 impl Capture for PortalCapture {
@@ -381,25 +403,12 @@ impl Capture for PortalCapture {
         self.covered.clone()
     }
 
+    fn look(&mut self, _display: u32, plan: &CapturePlan, size: [u32; 2]) -> Result<Vec<u8>, String> {
+        Ok(self.part(plan)?.sized(size).rgb)
+    }
+
     fn grab(&mut self, _display: u32, plan: &CapturePlan) -> Result<Frame, String> {
-        let f = self.frames.latest().ok_or("no frame from the compositor yet")?;
-        let bounds = self.bounds().ok_or("unknown stream size")?;
-        let rgb = pixels::to_rgb(&f.data, f.width, f.height, f.stride, f.format)?;
-        let full = Canvas {
-            width: f.width,
-            height: f.height,
-            rgb,
-        };
-        // The plan's region in buffer pixels (HiDPI buffers are larger than points).
-        let region = [
-            plan.region[0] - bounds[0],
-            plan.region[1] - bounds[1],
-            plan.region[2],
-            plan.region[3],
-        ];
-        let r = pixels::to_canvas(region, [0.0, 0.0, bounds[2], bounds[3]], [f.width, f.height]);
-        let mut canvas = Canvas::black(r[2].max(1) as u32, r[3].max(1) as u32);
-        canvas.paste(&full.rgb, full.width, full.height, -r[0], -r[1], [0, 0, r[2], r[3]]);
+        let mut canvas = self.part(plan)?;
         let owner = match (plan.keep.is_some(), self.target) {
             (false, _) => None,
             // The compositor streams only the picked window.

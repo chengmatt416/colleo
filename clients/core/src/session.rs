@@ -18,6 +18,7 @@ use crate::owner;
 use crate::plan::{self, Mapping};
 use crate::privacy::{self, CaptureScope, FrameGuard, TargetBinding, WindowInfo};
 use crate::protocol::*;
+use crate::reflex::{self, Act, Box4, Picture, Player, Reflex};
 use crate::safety::{self, ConfirmPolicy, Decision, InputArbiter, UserEvent};
 use crate::transport::{Incoming, Transport};
 
@@ -133,6 +134,10 @@ fn another_colleo(error: String) -> String {
 /// Drains the user's input since the last call (the OS monitor).
 pub type UserMonitor = Box<dyn FnMut() -> Vec<UserEvent>>;
 
+/// How often a `react` line looks: as often as a fast display shows a new picture.
+const LOOK_EVERY: Duration = Duration::from_millis(8);
+/// A dry run names at most this many events of one line.
+const MAX_PLANNED: usize = 24;
 const KEEP_FRAMES: usize = 16;
 const KEEP_TABLES: usize = 8;
 
@@ -205,6 +210,8 @@ pub struct Client<T: Transport> {
     queue: VecDeque<WireCommand>,
     /// When the `wait` at the front of the queue is over.
     wake: Option<Instant>,
+    /// The front command goes on over time (a stroke, a `react` line).
+    acting: Option<Acting>,
     /// Results not sent yet.
     finished: Vec<CommandResult>,
     stopped: bool,
@@ -239,6 +246,61 @@ pub struct Client<T: Transport> {
     audio_seq: u32,
 }
 
+/// A command that goes on over time, in short moments: frames, stop and the
+/// user's own input go on between them.
+enum Acting {
+    Stroke {
+        events: VecDeque<plan::PlannedEvent>,
+        due: Instant,
+    },
+    React(Box<React>),
+}
+
+impl Acting {
+    fn due(&self) -> Instant {
+        match self {
+            Acting::Stroke { due, .. } => *due,
+            Acting::React(r) => r.due,
+        }
+    }
+}
+
+struct React {
+    player: Player,
+    mapping: Mapping,
+    area: Box4,
+    display: u32,
+    plan: privacy::CapturePlan,
+    start: f64,
+    end: f64,
+    /// The app in front when it began: another one ends the run.
+    front: Option<Option<TargetBinding>>,
+    front_at: f64,
+    held: Vec<(String, f64)>,
+    counts: Vec<u32>,
+    delays: Vec<f64>,
+    looks: u32,
+    due: Instant,
+}
+
+impl React {
+    fn report(&mut self, now: f64, why: &str) -> String {
+        let ran = now - self.start;
+        let rules = &self.player.spec.rules;
+        let did: Vec<String> = (0..rules.len())
+            .filter(|i| rules[*i].action != reflex::Action::Stop)
+            .map(|i| format!("rule {} acted {}x", i + 1, self.counts[i]))
+            .collect();
+        let looks = (self.looks as f64 / ran.max(0.1)) as u32;
+        let mut seen = format!("ran {ran:.1} s, ended: {why}; {}; {looks} looks/s", did.join(", "));
+        self.delays.sort_by(f64::total_cmp);
+        if let Some(d) = self.delays.get(self.delays.len() / 2) {
+            seen += &format!(", {} ms from screen to action", *d as u32);
+        }
+        seen
+    }
+}
+
 impl<T: Transport> Client<T> {
     pub fn new(cfg: ClientConfig, t: T, b: Backends) -> Self {
         let guard = FrameGuard::new(&cfg.scope);
@@ -259,6 +321,7 @@ impl<T: Transport> Client<T> {
             arbiter: InputArbiter::new(),
             queue: VecDeque::new(),
             wake: None,
+            acting: None,
             finished: Vec::new(),
             stopped: false,
             monitor: None,
@@ -423,10 +486,20 @@ impl<T: Transport> Client<T> {
         }
     }
 
-    /// Drop what is queued and let go of everything held.
-    fn halt(&mut self) -> Vec<String> {
+    fn drop_queue(&mut self) {
         self.queue.clear();
         self.wake = None;
+        self.acting = None;
+    }
+
+    /// A stroke or a `react` line runs: pictures for others may wait.
+    pub fn underway(&self) -> bool {
+        self.acting.is_some()
+    }
+
+    /// Drop what is queued and let go of everything held.
+    fn halt(&mut self) -> Vec<String> {
+        self.drop_queue();
         self.release_input()
     }
 
@@ -545,6 +618,14 @@ impl<T: Transport> Client<T> {
         let mut capabilities = vec![CAPABILITIES[0].to_string()];
         if target_app.is_some() {
             capabilities.push(CAPABILITIES[1].to_string()); // element tables need a bound target
+        }
+        if self.cfg.platform.as_deref() == Some("linux") {
+            capabilities.push("drag.path".into());
+            // It presses keys and clicks points, which on Linux needs the real pointer.
+            let lent = self.cfg.ui.as_ref().is_some_and(|u| u.takeover) && self.cfg.mode == Mode::Background;
+            if self.cfg.mode == Mode::Drive || lent {
+                capabilities.push("react".into());
+            }
         }
         if let Some(ui) = &self.cfg.ui {
             capabilities.extend(ui.capabilities.iter().cloned());
@@ -764,7 +845,8 @@ impl<T: Transport> Client<T> {
     /// that is over. Returns early when a `wait` ends before `timeout`.
     pub fn pump(&mut self, timeout: Duration) -> Result<Option<BrainEvent>, String> {
         let left = |t: Instant| t.saturating_duration_since(Instant::now());
-        let timeout = self.wake.map_or(timeout, |t| timeout.min(left(t)));
+        let due = self.wake.or(self.acting.as_ref().map(Acting::due));
+        let timeout = due.map_or(timeout, |t| timeout.min(left(t)));
         let text = match self.t.recv(timeout)? {
             // Only when nothing has arrived: a stop already sent comes first.
             None => return self.run_queue().map(|_| None),
@@ -798,6 +880,9 @@ impl<T: Transport> Client<T> {
             });
         }
         self.handle(&event)?;
+        if self.acting.is_some() {
+            self.run_queue()?; // what the brain says meanwhile holds nothing up
+        }
         Ok(Some(event))
     }
 
@@ -835,8 +920,7 @@ impl<T: Transport> Client<T> {
                 if matches!(l.label.as_str(), "Paused" | "Listening") {
                     // The task ended. As on macOS, what is left never runs and
                     // nothing stays held; the brain forgets its holds here too.
-                    self.queue.clear();
-                    self.wake = None;
+                    self.drop_queue();
                     self.release_input();
                 }
                 self.labels.push(l.label.clone());
@@ -897,17 +981,28 @@ impl<T: Transport> Client<T> {
             if self.poll_user()? != Decision::Ignore {
                 break;
             }
-            if let Ok(Line::Wait { ms }) = lines::parse(&c.line)
-                && !self.stopped
-            {
-                let now = Instant::now();
-                if now < *self.wake.get_or_insert(now + Duration::from_millis(ms)) {
-                    break;
+            let outcome = match self.acting.take() {
+                Some(a) => self.carry_on(a),
+                None => {
+                    if let Ok(Line::Wait { ms }) = lines::parse(&c.line)
+                        && !self.stopped
+                    {
+                        let now = Instant::now();
+                        if now < *self.wake.get_or_insert(now + Duration::from_millis(ms)) {
+                            break;
+                        }
+                        self.wake = None;
+                    }
+                    self.announce(&c);
+                    let outcome = self.run(&c);
+                    match self.acting.take() {
+                        Some(a) => self.carry_on(a),
+                        None => Some(outcome),
+                    }
                 }
-                self.wake = None;
-            }
-            self.announce(&c);
-            let result = self.execute(&c);
+            };
+            let Some(outcome) = outcome else { break };
+            let result = self.result(&c, outcome);
             self.tell(Feed::Done {
                 cmd_id: result.cmd_id.clone(),
                 ok: result.ok,
@@ -951,8 +1046,7 @@ impl<T: Transport> Client<T> {
         });
     }
 
-    fn execute(&mut self, c: &WireCommand) -> CommandResult {
-        let outcome = self.run(c);
+    fn result(&mut self, c: &WireCommand, outcome: Result<Value, String>) -> CommandResult {
         let at = self.now();
         match outcome {
             Ok(observed) => CommandResult {
@@ -1007,6 +1101,9 @@ impl<T: Transport> Client<T> {
             .find(|(s, _)| *s == seq)
             .map(|(_, m)| *m)
             .ok_or("no_frame_mapping")?;
+        if let Line::React(spec) = line {
+            return self.begin_react(spec, mapping, mode);
+        }
         let events = plan::plan(&line, &mapping)?;
         // Linux posts no pointer events in the background: a click there is a
         // press of the control it points at.
@@ -1034,8 +1131,24 @@ impl<T: Transport> Client<T> {
             self.refuse_reserved(&events)?;
         }
         if mode == Mode::DryRun {
-            let planned: Vec<String> = events.iter().map(ToString::to_string).collect();
+            let kept = |e: &&plan::PlannedEvent| !matches!(e, plan::PlannedEvent::Sleep { .. });
+            let mut planned: Vec<String> = events.iter().filter(kept).map(ToString::to_string).collect();
+            if planned.len() > MAX_PLANNED {
+                let left_out = planned.len() - MAX_PLANNED;
+                let from = MAX_PLANNED / 2;
+                planned.splice(from..from + left_out, [format!("... {left_out} more")]);
+            }
             return Ok(json!({ "via": "dry-run", "planned": planned }));
+        }
+        if mode == Mode::Drive
+            && self.cfg.platform.as_deref() == Some("linux")
+            && events.iter().any(|e| matches!(e, plan::PlannedEvent::Sleep { .. }))
+        {
+            self.acting = Some(Acting::Stroke {
+                events: events.into(),
+                due: Instant::now(),
+            });
+            return Ok(Value::Null); // `carry_on` gives the outcome
         }
         match self.b.input.post(&events, mode, target) {
             Ok(via) => Ok(json!({ "via": via })),
@@ -1059,6 +1172,174 @@ impl<T: Transport> Client<T> {
                 Err(e)
             }
         }
+    }
+
+    /// The next moment of what runs: None while it is not over.
+    fn carry_on(&mut self, acting: Acting) -> Option<Result<Value, String>> {
+        let outcome = match acting {
+            Acting::Stroke { mut events, mut due } => {
+                if Instant::now() >= due {
+                    // Everything until the next rest, and more when it is late.
+                    let mut now = Vec::new();
+                    while let Some(e) = events.pop_front() {
+                        match e {
+                            plan::PlannedEvent::Sleep { ms } => {
+                                due += Duration::from_millis(ms);
+                                if due > Instant::now() {
+                                    break;
+                                }
+                            }
+                            e => now.push(e),
+                        }
+                    }
+                    if let Err(e) = self.b.input.post(&now, self.mode(), self.binding()) {
+                        self.release_input();
+                        return Some(Err(e));
+                    }
+                }
+                if !events.is_empty() {
+                    self.acting = Some(Acting::Stroke { events, due });
+                    return None;
+                }
+                Ok(json!({ "via": "hid-events" }))
+            }
+            Acting::React(mut r) => {
+                let outcome = if Instant::now() >= r.due {
+                    self.react(&mut r)
+                } else {
+                    None
+                };
+                let Some(outcome) = outcome else {
+                    self.acting = Some(Acting::React(r));
+                    return None;
+                };
+                let keys: Vec<String> = r.held.drain(..).map(|(k, _)| k).collect();
+                for k in keys {
+                    let _ = self.react_post(&Line::Release { key: k }, &r.mapping);
+                }
+                outcome.map(|why| json!({ "via": "react", "react": r.report(self.now(), &why) }))
+            }
+        };
+        Some(outcome)
+    }
+
+    fn begin_react(&mut self, spec: Reflex, mapping: Mapping, mode: Mode) -> Result<Value, String> {
+        if !spec.fits(mapping.frame) {
+            return Err("bad_command: react watches a place outside the frame".into());
+        }
+        if mode == Mode::DryRun {
+            return Ok(json!({ "via": "dry-run" }));
+        }
+        if mode != Mode::Drive || self.cfg.platform.as_deref() != Some("linux") {
+            return Err("bad_command: react needs drive mode here".into());
+        }
+        let windows = self.b.capture.windows();
+        let (display, bounds) = self.look_at(&windows)?;
+        let whole = privacy::plan_capture(&self.cfg.scope, bounds, &windows)
+            .map_err(|_| "react needs the screen: the app has no window to watch")?;
+        let area = spec.area();
+        let (sx, sy) = (
+            mapping.region[2] / mapping.frame[0] as f64,
+            mapping.region[3] / mapping.frame[1] as f64,
+        );
+        let region = [
+            mapping.region[0] + area.x as f64 * sx,
+            mapping.region[1] + area.y as f64 * sy,
+            area.w as f64 * sx,
+            area.h as f64 * sy,
+        ];
+        let now = self.now();
+        self.acting = Some(Acting::React(Box::new(React {
+            end: now + spec.seconds as f64,
+            counts: vec![0; spec.rules.len()],
+            player: Player::new(spec),
+            mapping,
+            area,
+            display,
+            plan: privacy::CapturePlan { region, ..whole },
+            start: now,
+            front: self.desktop.as_mut().map(|d| d().1),
+            front_at: now,
+            held: Vec::new(),
+            delays: Vec::new(),
+            looks: 0,
+            due: Instant::now(),
+        })));
+        Ok(Value::Null)
+    }
+
+    /// One look of a `react` line: why it ended, or None to go on.
+    fn react(&mut self, r: &mut React) -> Option<Result<String, String>> {
+        r.due = Instant::now() + LOOK_EVERY;
+        let now = self.now();
+        if now >= r.end {
+            return Some(Ok("time is up".into()));
+        }
+        if now - r.front_at > 0.1 {
+            r.front_at = now;
+            if self.desktop.as_mut().map(|d| d().1) != r.front {
+                return Some(Ok("another app came to the front".into()));
+            }
+        }
+        let over: Vec<String> = r.held.iter().filter(|h| h.1 <= now).map(|h| h.0.clone()).collect();
+        r.held.retain(|h| h.1 > now);
+        for key in over {
+            if let Err(e) = self.react_post(&Line::Release { key }, &r.mapping) {
+                return Some(Err(e));
+            }
+        }
+        let size = [r.area.w as u32, r.area.h as u32];
+        let rgb = match self.b.capture.look(r.display, &r.plan, size) {
+            Ok(rgb) => rgb,
+            Err(e) => return Some(Err(format!("react lost the screen: {e}"))),
+        };
+        r.looks += 1;
+        let picture = Picture {
+            rgb,
+            width: size[0] as usize,
+            height: size[1] as usize,
+            x0: r.area.x,
+            y0: r.area.y,
+        };
+        for (rule, act) in r.player.step(&picture, now, self.now()) {
+            let line = match act {
+                Act::Stop => return Some(Ok(format!("stop rule {} held", rule + 1))),
+                Act::Press(k) => Line::Press { keys: vec![k] },
+                Act::Hold(key, ms) => {
+                    let until = self.now() + ms as f64 / 1000.0;
+                    if let Some(h) = r.held.iter_mut().find(|h| h.0 == key) {
+                        h.1 = until;
+                        r.counts[rule] += 1;
+                        continue;
+                    }
+                    r.held.push((key.clone(), until));
+                    Line::Hold { key }
+                }
+                Act::Click(x, y) => Line::Click {
+                    x,
+                    y,
+                    button: lines::Button::Left,
+                    count: 1,
+                },
+            };
+            if let Err(e) = self.react_post(&line, &r.mapping) {
+                return Some(Err(e));
+            }
+            r.counts[rule] += 1;
+            r.delays.push((self.now() - now) * 1000.0);
+        }
+        None
+    }
+
+    fn react_post(&mut self, line: &Line, mapping: &Mapping) -> Result<(), String> {
+        let events = plan::plan(line, mapping)?;
+        self.refuse_own_windows(&events)?;
+        self.refuse_reserved(&events)?;
+        let posted = self.b.input.post(&events, self.mode(), self.binding());
+        if posted.is_err() {
+            self.release_input();
+        }
+        posted.map(|_| ())
     }
 
     /// Colleo's own windows are the user's alone: the agent never clicks its
@@ -1253,6 +1534,7 @@ impl<T: Transport> Client<T> {
         };
         let released = self.release_input();
         self.wake = None;
+        self.acting = None;
         let cmd_ids: Vec<String> = self.queue.drain(..).map(|c| c.cmd_id).collect();
         let at = self.now();
         self.finished.extend(cmd_ids.iter().map(|id| CommandResult {
