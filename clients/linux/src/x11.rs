@@ -468,11 +468,73 @@ impl X11Capture {
         let rgb = self
             .x
             .image(self.x.root, root_visual, x as i16, y as i16, w as u16, h as u16)?;
-        Ok(Canvas {
+        let mut canvas = Canvas {
             width: w as u32,
             height: h as u32,
             rgb,
-        })
+        };
+        self.leave_out(&mut canvas, [x, y], &colleo_client_core::app::hidden());
+        Ok(canvas)
+    }
+
+    /// Paint what is behind the interface's own windows over them, as the Mac
+    /// app's frames show it: the other windows under each of `hide`, bottom to
+    /// top, from their own pixmaps. Those exist while a compositor runs; where
+    /// one cannot be read the frame stays as it was seen.
+    fn leave_out(&self, canvas: &mut Canvas, at: [i64; 2], hide: &[[f64; 4]]) {
+        if hide.is_empty() || !self.private_ok {
+            return;
+        }
+        let app = std::os::unix::process::parent_id();
+        let behind: Vec<X11Window> = self
+            .x
+            .list()
+            .into_iter()
+            .filter(|w| w.viewable && !w.hidden && w.pid != Some(app))
+            .collect();
+        for r in hide {
+            let [x1, y1] = [r[0].floor() as i64, r[1].floor() as i64];
+            let [x2, y2] = [(r[0] + r[2]).ceil() as i64, (r[1] + r[3]).ceil() as i64];
+            // Where only the desktop's background is behind.
+            let mut part = Canvas::black((x2 - x1).max(0) as u32, (y2 - y1).max(0) as u32);
+            part.fill([0, 0, part.width as i64, part.height as i64], [64, 64, 64]);
+            if behind.iter().try_for_each(|w| self.lay_window(&mut part, [x1, y1], w)).is_none() {
+                return;
+            }
+            let (w, h) = (part.width, part.height);
+            canvas.paste(&part.rgb, w, h, x1 - at[0], y1 - at[1], [x1 - at[0], y1 - at[1], w as i64, h as i64]);
+        }
+    }
+
+    /// The part of `w`, frame included, that lies on `part`. None when its pixels cannot be read.
+    fn lay_window(&self, part: &mut Canvas, at: [i64; 2], w: &X11Window) -> Option<()> {
+        let c = &self.x.conn;
+        let geo = c.get_geometry(w.frame).ok()?.reply().ok()?;
+        let (fx, fy) = ((w.rect[0] - w.offset[0]) as i64, (w.rect[1] - w.offset[1]) as i64);
+        let (x1, y1) = (fx.max(at[0]), fy.max(at[1]));
+        let x2 = (fx + geo.width as i64).min(at[0] + part.width as i64);
+        let y2 = (fy + geo.height as i64).min(at[1] + part.height as i64);
+        if x2 <= x1 || y2 <= y1 {
+            return Some(());
+        }
+        let visual = c.get_window_attributes(w.frame).ok()?.reply().ok()?.visual;
+        let pixmap = c.generate_id().ok()?;
+        c.composite_name_window_pixmap(w.frame, pixmap).ok()?.check().ok()?;
+        let (sx, sy, sw, sh) = ((x1 - fx) as i16, (y1 - fy) as i16, (x2 - x1) as u16, (y2 - y1) as u16);
+        let see_through = geo.depth == 32 && c.setup().image_byte_order == ImageOrder::LSB_FIRST;
+        let done = if see_through {
+            c.get_image(ImageFormat::Z_PIXMAP, pixmap, sx, sy, sw, sh, !0)
+                .ok()
+                .and_then(|r| r.reply().ok())
+                .map(|r| part.lay_over(&r.data, sw as usize * 4, sw as u32, sh as u32, x1 - at[0], y1 - at[1]))
+        } else {
+            self.x.image(pixmap, visual, sx, sy, sw, sh).ok().map(|rgb| {
+                let to = [x1 - at[0], y1 - at[1], sw as i64, sh as i64];
+                part.paste(&rgb, sw as u32, sh as u32, to[0], to[1], to);
+            })
+        };
+        let _ = c.free_pixmap(pixmap);
+        done
     }
 
     /// Paste only the target's own window pixmaps onto a black canvas.

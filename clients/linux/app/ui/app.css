@@ -103,7 +103,8 @@ button.lead:hover { transform: scale(1.12); }
 .countdown { font: 500 12px/1 "Ubuntu Mono", monospace; color: var(--ink3); }
 
 /* ---- the dialogue */
-.talk { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 36px 40px; }
+.talk { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 36px 40px 212px; }
+.talk:has(.plan) { padding-left: 36px; align-items: flex-end; }
 .bubble { max-width: 328px; border-radius: 17px; padding: 9px 14px; font-weight: 500; font-size: 12.5px; text-align: center; animation: arrive .3s var(--spring); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; }
 .bubble.error { color: var(--cutaway); }
 .bubble .left { position: absolute; left: 16px; right: 16px; bottom: 3.5px; height: 2.2px; border-radius: 2px; background: var(--hold); transform-origin: left; }
@@ -278,3 +279,7 @@ select.field { padding: 0 6px; max-width: 200px; } input.field:focus { border-co
 .empty { flex: 1; display: grid; place-items: center; color: var(--w-ink2); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; } }
+.panes > .btn, .mid > .btn { align-self: flex-start; justify-self: start; }
+.face { position: relative; border-radius: 50%; }
+.face::before, .face::after { content: ""; position: absolute; top: 40%; width: 9%; height: 20%; border-radius: 40%; background: #16181f; }
+.face::before { left: 34%; } .face::after { right: 34%; }

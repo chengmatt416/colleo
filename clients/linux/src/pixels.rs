@@ -132,6 +132,37 @@ impl Canvas {
         n * (y2 - y1) as usize
     }
 
+    /// One plain colour in `[x, y, w, h]`.
+    pub fn fill(&mut self, rect: [i64; 4], rgb: [u8; 3]) {
+        let (x1, x2) = (rect[0].max(0), (rect[0] + rect[2]).min(self.width as i64));
+        for y in rect[1].max(0)..(rect[1] + rect[3]).min(self.height as i64) {
+            for x in x1..x2 {
+                let d = (y as usize * self.width as usize + x as usize) * 3;
+                self.rgb[d..d + 3].copy_from_slice(&rgb);
+            }
+        }
+    }
+
+    /// Lay `src` (32-bit pixels, blue first, premultiplied alpha last) over
+    /// what is there, its top-left at (`dx`, `dy`).
+    pub fn lay_over(&mut self, src: &[u8], stride: usize, sw: u32, sh: u32, dx: i64, dy: i64) {
+        for y in 0..sh as i64 {
+            for x in 0..sw as i64 {
+                let (cx, cy) = (dx + x, dy + y);
+                if cx < 0 || cy < 0 || cx >= self.width as i64 || cy >= self.height as i64 {
+                    continue;
+                }
+                let s = y as usize * stride + x as usize * 4;
+                let Some(p) = src.get(s..s + 4) else { return };
+                let d = (cy as usize * self.width as usize + cx as usize) * 3;
+                let through = 255 - p[3] as u32;
+                for (i, c) in [p[2], p[1], p[0]].into_iter().enumerate() {
+                    self.rgb[d + i] = (c as u32 + self.rgb[d + i] as u32 * through / 255).min(255) as u8;
+                }
+            }
+        }
+    }
+
     /// Box-average down by an integer factor so the width is at most `max_w`.
     pub fn fit_width(self, max_w: u32) -> Canvas {
         if self.width <= max_w || max_w == 0 {
@@ -209,6 +240,18 @@ pub const JPEG_QUALITY: u8 = 70;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn see_through_pixels_mix_with_what_is_behind() {
+        let mut c = Canvas::black(2, 1);
+        c.fill([0, 0, 9, 9], [100, 100, 100]);
+        c.lay_over(&[10, 20, 30, 255, 0, 0, 0, 0], 8, 2, 1, 0, 0);
+        assert_eq!(c.rgb, [30, 20, 10, 100, 100, 100]);
+        c.lay_over(&[0, 0, 50, 128], 4, 1, 1, 1, 0);
+        assert_eq!(c.rgb[3..], [99, 49, 49]);
+        c.lay_over(&[1, 1, 1, 255], 4, 1, 1, -1, 5); // outside: nothing
+        assert_eq!(c.rgb[..3], [30, 20, 10]);
+    }
 
     #[test]
     fn common_layouts_ignore_alpha_and_padding_between_rows() {

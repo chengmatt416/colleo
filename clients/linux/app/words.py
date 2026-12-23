@@ -25,9 +25,30 @@ RIGHT_TO_LEFT = ("ar", "he", "fa")
 # which bends like "Mac" does.
 COMPUTER = {
     "en": (("this Mac", "this computer"), ("your Mac", "your computer"), ("the Mac", "the computer"), ("Mac", "computer")),
-    "zh-Hant": (("這台 Mac", "這台電腦"), ("你的 Mac", "你的電腦"), (" Mac ", "電腦"), ("Mac", "電腦")),
-    "zh-Hans": (("这台 Mac", "这台电脑"), ("你的 Mac", "你的电脑"), (" Mac ", "电脑"), ("Mac", "电脑")),
+    "zh-Hant": (("這台 Mac ", "這台電腦"), ("這台 Mac", "這台電腦"), ("你的 Mac ", "你的電腦"), ("你的 Mac", "你的電腦"), (" Mac ", "電腦"), (" Mac", "電腦"), ("Mac ", "電腦"), ("Mac", "電腦")),
+    "zh-Hans": (("这台 Mac ", "这台电脑"), ("这台 Mac", "这台电脑"), ("你的 Mac ", "你的电脑"), ("你的 Mac", "你的电脑"), (" Mac ", "电脑"), (" Mac", "电脑"), ("Mac ", "电脑"), ("Mac", "电脑")),
 }  # fmt: skip
+
+
+def computer(code):
+    return COMPUTER.get(code, (("Mac", "PC"),))
+
+
+def for_team_page(script, code):
+    """The phone app's script for this computer: in the app's language, and saying what it runs on."""
+    look = "function tr(text) {"
+    if look not in script:
+        return script
+    script = script.replace(look, "function trMac(text) {", 1)
+    return (
+        script
+        + f"""
+function tr(text) {{
+  const out = trMac(text);
+  return typeof out === "string" ? {json.dumps(computer(code))}.reduce((t, [mac, own]) => t.replaceAll(mac, own), out) : out;
+}}
+"""
+    ).replace('"use strict";', f'"use strict";\nlocalStorage.lang = {json.dumps(code)};', 1)
 
 
 def pick(chosen, preferred, have):
@@ -75,7 +96,7 @@ class Words:
         self._patterns.sort(key=lambda p: -p[0])
 
     def here(self, text):
-        for mac, own in COMPUTER.get(self.code, (("Mac", "PC"),)):
+        for mac, own in computer(self.code):
             text = text.replace(mac, own)
         return text
 

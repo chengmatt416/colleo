@@ -165,6 +165,10 @@ pub enum Op {
         rects: Vec<[f64; 4]>,
         #[serde(default)]
         focused: bool,
+        /// The parts of the screen its windows cover: a full-screen frame shows
+        /// what is behind them where the desktop allows that ([`hidden`]).
+        #[serde(default)]
+        hide: Vec<[f64; 4]>,
     },
     /// Keep sending frames while nothing runs (a call, a phone that watches).
     Watch {
@@ -186,6 +190,13 @@ pub struct Parts {
     pub desktop: Option<Desktop>,
     /// The real pointer can be lent to a Background task.
     pub takeover: bool,
+}
+
+static HIDDEN: std::sync::Mutex<Vec<[f64; 4]>> = std::sync::Mutex::new(Vec::new());
+
+/// Where the interface's own windows are, for a capture that leaves them out.
+pub fn hidden() -> Vec<[f64; 4]> {
+    HIDDEN.lock().unwrap_or_else(|e| e.into_inner()).clone()
 }
 
 /// Builds the OS side for `hello`, or says why it can not.
@@ -478,7 +489,10 @@ impl Loop {
                 c.stop()?;
                 self.busy = false;
             }
-            Op::Windows { rects, focused } => c.set_own_windows(rects, focused),
+            Op::Windows { rects, focused, hide } => {
+                *HIDDEN.lock().unwrap_or_else(|e| e.into_inner()) = hide;
+                c.set_own_windows(rects, focused);
+            }
             Op::Watch { on } => self.watch = on,
             Op::Preview { on } => self.preview = on,
         }

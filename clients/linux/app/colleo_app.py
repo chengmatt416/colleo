@@ -47,7 +47,7 @@ APP_ID = desktop.APP_ID
 UI = HERE / "ui"
 RELEASES = "https://api.github.com/repos/chengmatt416/colleo/releases/latest"
 CSP = (
-    "default-src 'none'; script-src colleo:; style-src colleo:; img-src colleo: blob: data:; "
+    "default-src 'none'; script-src colleo:; style-src colleo:; img-src colleo: blob: data:; connect-src colleo:; "
     "media-src colleo: blob:; form-action 'none'; base-uri 'none'"
 )
 PAGES = {
@@ -60,7 +60,7 @@ TOOLS = [
     ("agy", "AGY", "https://antigravity.google/download"),
 ]
 BAR = (728, 28 + 57 + 4 * 67 + 48)
-TALK = (512, 760)
+TALK = (584, 760)
 
 
 def idle(fn, *args):
@@ -515,6 +515,8 @@ class Ui(Gtk.Application):
         self.make_tray()
         self.speech.refresh()
         self.start_client()
+        if self.settings["onboarded"]:
+            self.app.act_connect()  # what the user agreed to before is asked again only when it changed
 
     @property
     def scale(self):
@@ -531,10 +533,10 @@ class Ui(Gtk.Application):
         self.hud.move(a.x + (a.width - BAR[0]) // 2, a.y - 18)
         at = self.settings["dialogue"]
         if isinstance(at, list) and len(at) == 2 and all(isinstance(n, (int, float)) for n in at):
-            self.talk.move(min(max(at[0], a.x - 60), a.x + a.width - 300), min(max(at[1], a.y - 28), a.y + a.height - 120))
+            self.talk.move(min(max(at[0], a.x - 200), a.x + a.width - 300), min(max(at[1], a.y - 28), a.y + a.height - 120))
         else:
-            self.talk.move(a.x + a.width - TALK[0] + 60, a.y + 24)
-        self.note.move(a.x + a.width - 290, a.y + 110)
+            self.talk.move(a.x + a.width - TALK[0], a.y + 24)
+        self.work = a
         self.preview.move(a.x + a.width - 338, a.y + a.height - 312)
         self.canvas.move(self.monitor().x, self.monitor().y)
 
@@ -548,7 +550,7 @@ class Ui(Gtk.Application):
         w = self.say
         return {
             "code": w.code, "rtl": w.code in words.RIGHT_TO_LEFT, "table": w.table(),
-            "here": words.COMPUTER.get(w.code, (("Mac", "PC"),)),
+            "here": words.computer(w.code),
         }  # fmt: skip
 
     # ---- files for the pages
@@ -590,9 +592,11 @@ class Ui(Gtk.Application):
             worker = Path(ink.brain_module("commands").__file__).parent / "phone/worker"
             names = {
                 "": ("app.html", "text/html"), "app.html": ("app.html", "text/html"), "app.css": ("app.css", "text/css"),
-                "app.js": ("app.js.txt", "text/javascript"), "words.js": ("words.txt", "text/javascript"),
+                "words.txt": ("words.txt", "text/plain"),
                 "icon.png": ("icon.png", "image/png"),
             }  # fmt: skip
+            if path == "app.js":
+                return words.for_team_page((worker / "app.js.txt").read_text(encoding="utf-8"), self.say.code).encode(), "text/javascript"
             if path in names:
                 return (worker / names[path][0]).read_bytes(), names[path][1]
             file = self.files.get(path.removeprefix("file/"))
@@ -623,6 +627,8 @@ class Ui(Gtk.Application):
     def ui_rects(self, view, rects):
         view.rects = [[int(n) for n in r] for r in rects]
         view.shape()
+        if view is self.talk:
+            self.place_note()
         self.tell_windows()
 
     def ui_typing(self, _view):
@@ -780,6 +786,7 @@ class Ui(Gtk.Application):
         plan = self.app.plan
         note = bool(s["showPlanNote"] and plan and len(plan["steps"]) > 2 and plan["state"] not in ("review", "drafting"))
         self.note.show(note)
+        self.place_note()
         self.preview.show(bool(s["showPreview"] and self.app.current and self.preview_seen))
         for floating in (self.note, self.preview):
             if floating.shown:
@@ -796,6 +803,15 @@ class Ui(Gtk.Application):
                 self.give(self.windows["history"], {"tasks": self.app.history.tasks})
         self.set_tray(v)
         return False
+
+    def place_note(self):
+        """At the top right, under the dialogue when that is there too."""
+        a, t = self.work, self.talk
+        x, y = a.x + a.width - 290, a.y + 24
+        if t.shown and t.rects and t.place[0] + TALK[0] > x:
+            y = max(y, min(t.place[1] + max(r[1] + r[3] for r in t.rects) + 6, a.y + a.height - 300))
+        if (x, y) != self.note.place:
+            self.note.move(x, y)
 
     preview_seen = False
 
@@ -882,8 +898,10 @@ class Ui(Gtk.Application):
         if key == "language":
             self.set_words()
             self.app.words = self.say
-            for view in [self.hud, self.talk, self.note, self.preview, self.canvas, self.companion.view, *self.windows.values()]:
+            for view in [self.hud, self.talk, self.note, self.preview, self.canvas, self.companion.view, *(v for k, v in self.windows.items() if k != "team")]:
                 view.page.call("words", self.word_message())
+            if "team" in self.windows:
+                self.windows["team"].page.reload()
         if key in ("talk", "open", "call", "walkie"):
             if key == "open" and self.here.stop_key:
                 self.here.install_stop_key(value)
@@ -1013,6 +1031,9 @@ class Ui(Gtk.Application):
                 if first:
                     self.changed()
             return
+        if kind == "ready":
+            self.told = None  # a new session knows nothing about our windows
+            self.tell_windows()
         if kind == "log":
             return print(e["text"], file=sys.stderr)
         if kind == "shortcut_problem" and e["text"].startswith("CTRL+space") and self.settings["talk"] == "ctrl+space":
@@ -1194,10 +1215,13 @@ class Ui(Gtk.Application):
                 rects.append([f.x * k, f.y * k, f.width * k, f.height * k])
         active = self.screen.get_active_window()
         focused = bool(active and active.get_xid() in self.ours())
-        told = (rects, focused)
+        c = self.companion.view
+        seen = [[r[0] - 2, r[1] - 2, r[2] + 4, r[3] + 14] for r in rects]  # with their shadow
+        seen += [[c.place[0] * k, c.place[1] * k, self.companion.SIZE[0] * k, self.companion.SIZE[1] * k]] if c.shown else []
+        told = (rects, focused, [] if self.settings["seeColleo"] else seen)
         if told != self.told:
             self.told = told
-            self.send({"op": "windows", "rects": rects, "focused": focused})
+            self.send({"op": "windows", "rects": rects, "focused": focused, "hide": told[2]})
 
     told = None
 
