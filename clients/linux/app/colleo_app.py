@@ -1976,7 +1976,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         """Where our own windows are, so the client never takes a click on them for one of the user's in an app."""
         if not self.started or not self.client:
             return
-        rects = [r for v in self.floats() for r in v.screen_rects()]
+        rects = [r for v in self.floats() if not v.through for r in v.screen_rects()]
+        # The plan's note lets every click through to the app behind it, Colleo's too.
+        past = [r for v in self.floats() if v.through for r in v.screen_rects()]
         k = self.scale
         for v in [*self.windows.values(), *(v for _, v in self.teamwork.filled.values())]:
             gdk = v.window.get_window()
@@ -1986,7 +1988,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         active = self.active_window()
         focused = bool(active and active.get_xid() in self.ours())
         c = self.companion.view
-        seen = [[r[0] - 2, r[1] - 2, r[2] + 4, r[3] + 14] for r in rects]  # with their shadow
+        seen = [[r[0] - 2, r[1] - 2, r[2] + 4, r[3] + 14] for r in rects + past]  # with their shadow
         seen += (
             [[c.place[0] * k, c.place[1] * k, self.companion.SIZE[0] * k, self.companion.SIZE[1] * k]]
             if c.shown
