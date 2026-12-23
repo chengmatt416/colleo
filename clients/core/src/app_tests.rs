@@ -197,6 +197,45 @@ fn a_request_goes_out_after_a_fresh_frame_and_the_brain_is_heard() {
 }
 
 #[test]
+fn the_brain_hears_which_colleague_a_session_works_for() {
+    for who in [Some("mia"), None] {
+        let mut h = json!({"op": "hello", "mode": "background", "private": "FixtureApp"});
+        if let Some(who) = who {
+            h["colleague"] = who.into();
+        }
+        let mut r = rig(h);
+        r.ops.send(op(json!({"op": "quit"}))).unwrap();
+        (r.run)().unwrap();
+        let sent = sent(&mut r.brain);
+        assert_eq!(sent[0].0, "session.create");
+        assert_eq!(sent[0].1.get("colleague").and_then(Value::as_str), who);
+        assert_eq!(sent[0].1["target_app"], "FixtureApp");
+    }
+}
+
+#[test]
+fn a_colleagues_task_finds_the_elements_with_its_first_frame() {
+    for (who, order) in [("mia", ["ax.elements", "media"]), ("", ["media", "ax.elements"])] {
+        let mut h = json!({"op": "hello", "mode": "background", "private": "FixtureApp"});
+        if !who.is_empty() {
+            h["colleague"] = who.into();
+        }
+        let mut r = rig(h);
+        r.ops.send(op(json!({"op": "consent", "ok": true}))).unwrap();
+        r.ops.send(op(json!({"op": "text", "text": "go"}))).unwrap();
+        let ops = r.ops.clone();
+        std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(300));
+            let _ = ops.send(op(json!({"op": "quit"})));
+        });
+        (r.run)().unwrap();
+        let sent = sent(&mut r.brain);
+        let first: Vec<_> = kinds(&sent).into_iter().filter(|k| order.contains(k)).take(2).collect();
+        assert_eq!(first, order, "{who}");
+    }
+}
+
+#[test]
 fn the_interface_can_not_speak_for_this_side() {
     let mut r = rig(json!({"op": "hello", "mode": "dry-run"}));
     r.ops.send(op(json!({"op": "consent", "ok": true}))).unwrap();

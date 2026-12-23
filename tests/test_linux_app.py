@@ -469,6 +469,15 @@ def test_steps_are_told_in_plain_words(line, said):
     assert app.core.step_words(line) == said
 
 
+def test_only_the_brains_own_sentences_are_translated_in_an_answer(tmp_path):
+    a, port = connected(tmp_path)
+    a.words = app.words.Words("zh-Hant", (ROOT / "src/colleo/lang", APP / "ui/lang"))
+    brain(a, "say", text="The team works on it.")
+    assert a.answer == "團隊正在處理。"
+    brain(a, "say", text="Stopped after 3 of 5 steps. On this Mac")
+    assert a.answer == "Stopped after 3 of 5 steps. On this Mac"
+
+
 def test_the_words_say_computer_and_every_own_sentence_is_whole():
     lang = ROOT / "src/colleo/lang"
     w = app.words.Words("zh-Hant", (lang, APP / "ui/lang"))

@@ -103,6 +103,10 @@ class Words:
             text = text.replace(mac, own)
         return text
 
+    def known(self, text):
+        """A fixed sentence of Colleo's own in the user's language; text a model wrote stays as it is."""
+        return self.here(self.exact[text]) if text in self.exact else text
+
     def look(self, text):
         """The translation, still naming the Mac; None when there is none."""
         core = text.strip(" ")

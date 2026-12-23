@@ -544,15 +544,20 @@ class App(Choosing, Teaming, Wizard):
         self.set_state(state, (d.get("detail") or d["label"])[:28] if state == "working" else "")
 
     def brain_say(self, d):
-        self.show_answer(d["text"])
+        text = self.known(d["text"])
+        self.show_answer(text)
         # A Live model has its own voice; without one a call is still spoken.
         if self.settings["voiceOn"] and not self.live or self.live and self.live_provider.startswith("voice:"):
-            self.port.speak(d["text"])
+            self.port.speak(text)
 
     def brain_error(self, d):
         if d.get("code") == "team":
             self.port.page({"t": "problem", "text": d["message"]})
         self.notify(notices.error(d.get("code"), self.plain(d["message"])))
+
+    def known(self, text):
+        """What a model says is shown as it is; the brain's own fixed sentences are translated."""
+        return self.words.known(text) if hasattr(self.words, "known") else text
 
     def plain(self, text):
         """The brain's reason, or what this computer knows better: why it got no picture."""
@@ -600,7 +605,7 @@ class App(Choosing, Teaming, Wizard):
         if d["state"] == "done":
             self.set_state("done")
             if note:
-                self.show_answer(note)
+                self.show_answer(self.known(note))
         elif run in self.stopped_by_user:
             self.stopped_by_user.discard(run)
         else:

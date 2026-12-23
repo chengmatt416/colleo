@@ -127,6 +127,9 @@ pub struct Hello {
     /// pointer asks now, while someone is there to answer.
     #[serde(default)]
     pub hands: bool,
+    /// The virtual colleague this session works for, beside the user's own.
+    #[serde(default)]
+    pub colleague: Option<String>,
 }
 
 fn default_brain() -> String {
@@ -375,6 +378,7 @@ fn session<T: Transport>(
         takeover: hello.takeover && parts.takeover,
         app_notes: hello.app_notes,
         confirmations: hello.confirmations,
+        colleague: hello.colleague.clone(),
     });
     if let Some(name) = hello.private_name.as_ref().or(hello.private.as_ref()) {
         cfg.scope = CaptureScope::Private {

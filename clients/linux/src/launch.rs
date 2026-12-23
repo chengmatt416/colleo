@@ -10,6 +10,8 @@ pub struct Entry {
     pub path: PathBuf,
     /// `Name` and every `Name[xx]`, the first one untranslated.
     pub names: Vec<String>,
+    /// The file name of the program it runs, empty when that is an interpreter.
+    pub program: String,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -23,7 +25,7 @@ pub enum Target {
 pub fn parse_entry(path: &Path, text: &str) -> Option<Entry> {
     let mut names = Vec::new();
     let mut inside = false;
-    let (mut app, mut hidden, mut exec) = (false, false, false);
+    let (mut app, mut hidden, mut exec) = (false, false, "");
     for line in text.lines().map(str::trim) {
         if line.starts_with('[') {
             inside = line == "[Desktop Entry]";
@@ -35,17 +37,45 @@ pub fn parse_entry(path: &Path, text: &str) -> Option<Entry> {
         let (key, value) = (key.trim(), value.trim());
         match key {
             "Type" => app = value == "Application",
-            "Exec" => exec = !value.is_empty(),
+            "Exec" => exec = value,
             "NoDisplay" | "Hidden" => hidden |= value == "true",
             "Name" => names.insert(0, value.to_string()),
             _ if key.starts_with("Name[") => names.push(value.to_string()),
             _ => {}
         }
     }
-    (app && exec && !hidden && !names.is_empty()).then(|| Entry {
+    let program = exec.split_whitespace().next().unwrap_or_default().trim_matches('"');
+    let program = program.rsplit('/').next().unwrap_or_default().to_string();
+    let runs_others = RUNS_OTHERS.iter().any(|r| program.starts_with(r));
+    (app && !exec.is_empty() && !hidden && !names.is_empty()).then(|| Entry {
         path: path.to_path_buf(),
         names,
+        program: if runs_others { String::new() } else { program },
     })
+}
+
+/// Programs that run others: their name says nothing about the app.
+const RUNS_OTHERS: [&str; 14] = [
+    "python", "env", "sh", "bash", "dash", "flatpak", "snap", "gjs", "java", "perl", "ruby", "node", "electron", "wine",
+];
+
+/// What the menu calls a running app, in every language, from the names its
+/// process goes by: people say "Text Editor" or 「文字編輯器」, the process
+/// "gnome-text-editor". Nothing when two apps of the menu fit.
+pub fn menu_names(process: &[String], entries: &[Entry]) -> Vec<String> {
+    let known: Vec<String> = process.iter().map(|n| n.to_lowercase()).collect();
+    let is = |n: &str| !n.is_empty() && known.contains(&n.to_lowercase());
+    let id = |e: &Entry| e.path.file_stem().is_some_and(|s| is(&s.to_string_lossy()));
+    let only = |by: &dyn Fn(&Entry) -> bool| {
+        let mut fit = entries.iter().filter(|e| by(e));
+        fit.next().filter(|_| fit.next().is_none()).map(|e| e.names.clone())
+    };
+    only(&id).or_else(|| only(&|e| is(&e.program))).unwrap_or_default()
+}
+
+/// The apps of this user's menu.
+pub fn menu() -> Vec<Entry> {
+    entries(&entry_dirs(&|k| std::env::var(k).ok()))
 }
 
 /// Where desktop entries live, the user's own first (basedir spec).
@@ -139,7 +169,7 @@ fn spawn(program: &str, args: &[&std::ffi::OsStr]) -> Result<(), String> {
 pub fn open(name: &str) -> Result<(&'static str, Option<String>), String> {
     let env = |k: &str| std::env::var(k).ok();
     let home = PathBuf::from(env("HOME").ok_or("open_not_found")?);
-    let target = find(name, &entries(&entry_dirs(&env)), &home).ok_or("open_not_found")?;
+    let target = find(name, &menu(), &home).ok_or("open_not_found")?;
     match target {
         Target::App(e) => {
             spawn("gio", &["launch".as_ref(), e.path.as_os_str()])?;
@@ -171,10 +201,34 @@ mod tests {
     }
 
     #[test]
+    fn a_running_app_answers_to_its_name_in_the_menu() {
+        let app = |f: &str, body: &str| entry(f, &format!("Type=Application\n{body}")).unwrap();
+        let list = [
+            app(
+                "/a/org.gnome.TextEditor.desktop",
+                "Name=Text Editor\nName[zh_TW]=文字編輯器\nExec=gnome-text-editor %U",
+            ),
+            app("/a/notes.desktop", "Name=Notes\nExec=/usr/bin/python3 /opt/notes.py"),
+            app("/a/writer.desktop", "Name=Writer\nExec=office --writer"),
+            app("/a/calc.desktop", "Name=Calc\nExec=office --calc"),
+        ];
+        let names = |n: &[&str]| menu_names(&n.iter().map(|n| n.to_string()).collect::<Vec<_>>(), &list);
+        assert_eq!(
+            names(&["gnome-text-edit", "gnome-text-editor"]),
+            ["Text Editor", "文字編輯器"]
+        );
+        assert_eq!(names(&["x", "org.gnome.TextEditor"])[0], "Text Editor");
+        assert!(names(&["python3"]).is_empty(), "any script would be Notes");
+        assert!(names(&["office"]).is_empty(), "one of two");
+        assert_eq!(names(&["office", "calc"]), ["Calc"]);
+    }
+
+    #[test]
     fn a_name_opens_one_known_thing_or_nothing() {
         let app = |f: &str, n: &str| Entry {
             path: format!("/a/{f}.desktop").into(),
             names: vec![n.into()],
+            program: String::new(),
         };
         let list = [
             app("firefox", "Firefox"),

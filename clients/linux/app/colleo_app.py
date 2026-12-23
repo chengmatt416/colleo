@@ -158,6 +158,7 @@ class Page(WebKit2.WebView):
         self.ready = False
         self.waiting = []
         self.connect("decide-policy", self.decide)
+        self.connect("leave-notify-event", self.left)
         self.connect("web-process-terminated", lambda *_: self.reload())
         if clear:
             self.set_background_color(Gdk.RGBA(0, 0, 0, 0))
@@ -175,6 +176,25 @@ class Page(WebKit2.WebView):
             open_link(uri)
         decision.ignore()
         return True
+
+    def left(self, _w, e):
+        """XWayland says the pointer left at the last place it had in the window, and the page
+        would take it for still there: what opens under the pointer would stay open."""
+        dragging = e.state & (
+            Gdk.ModifierType.BUTTON1_MASK | Gdk.ModifierType.BUTTON2_MASK | Gdk.ModifierType.BUTTON3_MASK
+        )
+        if e.x < 0 or dragging or e.mode != Gdk.CrossingMode.NORMAL or e.detail == Gdk.NotifyType.INFERIOR:
+            return False
+        self.pointer_out()
+        return True
+
+    def pointer_out(self):
+        e = Gdk.Event.new(Gdk.EventType.LEAVE_NOTIFY)
+        e.window, e.send_event, e.time = self.get_window(), True, Gtk.get_current_event_time()
+        e.x = e.y = e.x_root = e.y_root = -1
+        e.mode, e.detail = Gdk.CrossingMode.NORMAL, Gdk.NotifyType.NONLINEAR
+        e.set_device(Gdk.Display.get_default().get_default_seat().get_pointer())
+        self.event(e)
 
     def call(self, fn, *args):
         script = f"window.{fn}&&window.{fn}({','.join(json.dumps(a) for a in args)})"
@@ -229,6 +249,9 @@ class Floating:
         self.place = (0, 0)
         self.shown = False
         self.page = Page(ui, page, part, lambda v: ui.heard(self, v))
+        self.under = False  # the pointer is over it
+        self.page.connect("enter-notify-event", lambda *_: setattr(self, "under", True) or False)
+        self.page.connect("leave-notify-event", lambda *_: setattr(self, "under", False) or False)
         w.add(self.page)
         w.connect("realize", lambda *_: self.shape())
         w.connect("configure-event", self.moved)
@@ -302,6 +325,12 @@ class Floating:
                 for box in rounded(*r):
                     solid.union(cairo.RectangleInt(*box))
             gdk.shape_combine_region(solid, 0, 0)
+
+    def pointer_went(self, x, y):
+        """Colleo moved the pointer there: XWayland tells a window that it left only when a mouse moved it."""
+        if self.under and not any(r[0] <= x < r[0] + r[2] and r[1] <= y < r[1] + r[3] for r in self.screen_rects()):
+            self.under = False
+            self.page.pointer_out()
 
     def screen_rects(self):
         k = self.ui.scale
@@ -401,15 +430,21 @@ class Companion:
         return True
 
 
+TITLE_BAR = 40  # of an ordinary window, which the desktop puts on top of its size
+
+
 class Window:
     """An ordinary window: settings, setup, history, the team."""
 
     def __init__(self, ui, part, title, size, page="windows", smallest=None, fills=None):
         self.ui, self.part = ui, part
         self.window = Gtk.Window(title=title, icon_name=APP_ID)
-        self.window.set_default_size(*size)
+        # As large as asked, or as fits: what is at the bottom must be in reach on a small or finely scaled display.
+        room = ui.teamwork.shared().get_workarea()
+        fits = (room.width - 16, room.height - TITLE_BAR - 8)
+        self.window.set_default_size(*map(min, size, fits))
         if smallest:
-            self.window.set_size_request(*smallest)
+            self.window.set_size_request(*map(min, smallest, fits))
         self.window.set_position(Gtk.WindowPosition.CENTER)
         self.window.set_wmclass(APP_ID, APP_ID)
         heard = ui.team_heard if page == "app" else ui.heard
@@ -1711,6 +1746,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             if goal:
                 self.companion.go(goal[0] / k, goal[1] / k, goal[2])
                 self.agent_cursor = list(goal[:2])
+                if self.app.mode == "drive" or self.app.run_state["takeover"]:
+                    for view in self.floats():
+                        view.pointer_went(*goal[:2])
                 self.changed()
         else:
             return
@@ -1926,21 +1964,16 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         elif view and w:
             w.focus(GdkX11.x11_get_server_time(self.hud.window.get_window()))
 
+    def floats(self):
+        """Our windows that float above the others."""
+        own = (self.hud, self.talk, self.note, self.preview, self.hands, self.canvas)
+        return (*own, *self.bars, *self.teamwork.pages_open(floating=True))
+
     def tell_windows(self):
         """Where our own windows are, so the client never takes a click on them for one of the user's in an app."""
         if not self.started or not self.client:
             return
-        own = (
-            self.hud,
-            self.talk,
-            self.note,
-            self.preview,
-            self.hands,
-            self.canvas,
-            *self.bars,
-            *self.teamwork.pages_open(floating=True),
-        )
-        rects = [r for v in own for r in v.screen_rects()]
+        rects = [r for v in self.floats() for r in v.screen_rects()]
         k = self.scale
         for v in [*self.windows.values(), *(v for _, v in self.teamwork.filled.values())]:
             gdk = v.window.get_window()

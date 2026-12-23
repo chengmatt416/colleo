@@ -266,6 +266,9 @@ pub struct SessionCreate {
     /// false: the brain reads no app or folder notes.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub app_notes: Option<bool>,
+    /// The virtual colleague this session does an app for (team.desk).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub colleague: Option<String>,
     /// The owner proof of a client whose launcher started the brain: a
     /// fresh nonce and HMAC-SHA256(token, "colleo owner app\n" + nonce).
     #[serde(default, skip_serializing_if = "Option::is_none")]

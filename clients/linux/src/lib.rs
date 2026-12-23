@@ -274,6 +274,14 @@ mod linux {
             .collect()
     }
 
+    /// The candidates, each also by what the menu calls it.
+    fn as_in_the_menu(mut list: Vec<Candidate>, menu: &[crate::launch::Entry]) -> Vec<Candidate> {
+        for c in &mut list {
+            c.names.extend(crate::launch::menu_names(&c.names, menu));
+        }
+        list
+    }
+
     /// Every running app this desktop lets us see, windows and accessibility,
     /// and the processes that say their window is the active one.
     pub fn running_apps() -> (Vec<Candidate>, Vec<u32>) {
@@ -478,6 +486,7 @@ mod linux {
             Ok(src) => crate::secure::over(src, places),
             Err(_) => crate::secure::Mask::new(|_, _, _| Err(crate::secure::NO_BUS.into())),
         };
+        let menu = private.map(|_| crate::launch::menu()).unwrap_or_default();
         match server {
             DisplayServer::None => Err("no graphical session (DISPLAY or WAYLAND_DISPLAY is not set)".into()),
             DisplayServer::X11 => {
@@ -486,7 +495,7 @@ mod linux {
                     (Some(name), Some(a)) => Some(target::resolve_waiting(name, REGISTER_WAIT, REGISTER_POLL, || {
                         let mut candidates = x.candidates(&probe);
                         candidates.extend(atspi_candidates(a, &probe));
-                        candidates
+                        as_in_the_menu(candidates, &menu)
                     })?),
                     _ => None,
                 };
@@ -530,7 +539,7 @@ mod linux {
             DisplayServer::Wayland => {
                 let target = match (private, atspi.as_mut()) {
                     (Some(name), Some(a)) => Some(target::resolve_waiting(name, REGISTER_WAIT, REGISTER_POLL, || {
-                        atspi_candidates(a, &probe)
+                        as_in_the_menu(atspi_candidates(a, &probe), &menu)
                     })?),
                     _ => None,
                 };

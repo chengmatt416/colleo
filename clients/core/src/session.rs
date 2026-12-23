@@ -54,6 +54,8 @@ pub struct Ui {
     pub app_notes: bool,
     /// Ask before sending, deleting, paying (Settings, Approval mode).
     pub confirmations: bool,
+    /// The virtual colleague this session does one app for (team.desk).
+    pub colleague: Option<String>,
 }
 
 /// What an app session hands to its user interface, in order.
@@ -833,6 +835,7 @@ impl<T: Transport> Client<T> {
             platform: self.cfg.platform.clone(),
             confirmations: self.cfg.ui.as_ref().map(|u| u.confirmations),
             app_notes: self.cfg.ui.as_ref().filter(|u| !u.app_notes).map(|_| false),
+            colleague: self.cfg.ui.as_ref().and_then(|u| u.colleague.clone()),
             owner_nonce: None,
             owner_proof: None,
         };
@@ -922,6 +925,13 @@ impl<T: Transport> Client<T> {
         self.seq += 1;
         let seq = self.seq;
         let size = [frame.width, frame.height];
+        // The brain waits for a table only once it has had one, and a colleague's task waits
+        // for this very frame: there the first table goes ahead of it.
+        let first = self.table_serial == 0 && self.cfg.ui.as_ref().is_some_and(|u| u.colleague.is_some());
+        let target = self.binding();
+        if let Some(target) = target.filter(|_| first) {
+            self.send_table(target, seq, plan.region, size)?;
+        }
         self.t
             .send_binary(media::encode(MediaKind::ScreenFrame, self.now(), seq, &frame.jpeg))?;
         let private = plan.keep.is_some();
@@ -947,7 +957,7 @@ impl<T: Transport> Client<T> {
         while self.frames.len() > KEEP_FRAMES {
             self.frames.pop_front();
         }
-        if let Some(target) = self.binding() {
+        if let Some(target) = target.filter(|_| !first) {
             self.send_table(target, seq, plan.region, size)?;
         }
         if self.cfg.ui.is_some() {

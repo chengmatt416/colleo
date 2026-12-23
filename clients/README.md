@@ -91,8 +91,8 @@ What has run where:
   `make check-linux` type-checks and clippy-checks all Linux code except the
   `pipewire` module.
 - Real Linux (Ubuntu 24.04, Xvfb, throwaway machine): `scripts/e2e.sh`
-  passes, and `pw.rs` type-checks against libpipewire. The Wayland portals
-  at runtime have not run; the AppImage script has run there (see the PR).
+  passes; the AppImage script has run there (see the PR). The Wayland
+  portals have run on Ubuntu 26.10 with GNOME 51 (see the Ubuntu package).
 - Wayland Private mode: the portal does not say which process owns the
   window the user picked, so the binding is the user's pick in the dialog.
 
@@ -126,10 +126,21 @@ login keyring. `make linux-app` runs it from a checkout and needs:
 - Colleagues and chores run in bubblewrap plus Landlock
   (`src/colleo/team/lock_linux.py`) and need Linux 6.12; Ubuntu 24.04 gets it
   with `linux-generic-hwe-24.04`. Without it they do not start, and say why.
-- What has run where: everything above under Xvfb with openbox on Ubuntu
-  24.04. A real GNOME desktop, the Wayland portals, a microphone and the
-  AppArmor profile (`packaging/deb/colleo-lock`, parsed but never loaded) have
-  not been tried.
+- An app shows its controls and password fields only while something listens
+  to the accessibility bus. Chrome and Electron ask once, when they start: one
+  that was open before Colleo stays unseen until it is opened again, and
+  Colleo says so. Starting Colleo at login avoids it.
+- On Wayland the desktop asks for the screen each time a session starts. Drive
+  and Takeover also need "Allow Remote Interaction" in that dialog.
+- A Drive task minimizes Colleo's ordinary windows, since it may not click on
+  them and Wayland does not say what is behind them.
+- What has run where, with a scripted model: everything above on Ubuntu 26.10
+  (GNOME 51 on Wayland, software rendering, one virtual display at 100, 125
+  and 200 %) with GTK 3, GTK 4 and Chrome windows, native and through XWayland,
+  and with a Chinese input method on; and under Xvfb with openbox on Ubuntu
+  24.04. Not tried: real models and accounts, a microphone, a phone, several
+  displays, a graphics card, and the AppArmor profile
+  (`packaging/deb/colleo-lock`, parsed but never loaded).
 
 Hosted services (public #1250): the brain the AppImage or the Windows client
 starts by itself keeps the shell's keys but runs with `serve
