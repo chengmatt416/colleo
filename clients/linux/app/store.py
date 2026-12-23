@@ -52,6 +52,7 @@ DEFAULTS = {
     "open": "ctrl+alt+space",  # GNOME keeps Super+Shift+Space for the keyboard layout
     "call": "",
     "walkie": "",
+    "stop": "",  # the user's own, next to Esc twice
     "choreOrder": ["main"],
     "paidFallback": False,
     "orbX": None,

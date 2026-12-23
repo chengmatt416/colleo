@@ -356,7 +356,11 @@ class App(Choosing):
 
     def on_shortcut(self, e):
         name, down = e["id"], e["down"]
-        if name == "colleo-talk":
+        if name == "colleo-alt-stop":
+            # The client has stopped by itself when a session runs, and says so.
+            if down and self.status != "connected":
+                self.act_stop()
+        elif name == "colleo-talk":
             self.talk(down)
         elif name == "colleo-walkie":
             self.talk(down, "walkie")
@@ -366,7 +370,20 @@ class App(Choosing):
             self.act_call()
 
     def on_shortcut_problem(self, e):
-        self.shortcut_note = e["text"]
+        trigger, _, why = e["text"].partition(": ")
+        combo = trigger.lower().replace("logo", "super")
+        if "another program" not in why:
+            self.shortcut_note = e["text"]
+        elif combo == "ctrl+space" == self.settings["talk"]:
+            # An input method often has these keys. The Mac app falls back the same way.
+            self.change("talk", "ctrl+shift+space")
+            self.shortcut_note = self.words(
+                "Your talk shortcut is now {0}. This computer uses {1} already. Change it in Settings > Shortcuts.",
+                "Ctrl + Shift + Space", "Ctrl + Space",
+            )  # fmt: skip
+        else:
+            name = " + ".join(p.capitalize() for p in combo.split("+"))
+            self.shortcut_note = self.words("{0} is already used by another app. Pick another shortcut.", name)
 
     shortcut_note = ""
 

@@ -514,8 +514,44 @@ def test_a_brain_that_does_not_start_says_why_without_a_key(tmp_path, monkeypatc
 def test_the_stop_key_for_gnome():
     d = app.desktop
     assert d.accelerator("ctrl+alt+space") == "<Control><Alt>space"
+    assert d.accelerator("ctrl+shift+escape") == "<Control><Shift>Escape"
+    for combo in ("ctrl+pageup", "alt+,", "ctrl+shift+delete", "super+forwarddelete", "f9"):
+        assert d.keys(d.accelerator(combo)) == combo
+    assert d.keys("<Primary><Alt>t") == "ctrl+alt+t" and d.keys("disabled") == d.keys("") == ""
+    assert d.shown("ctrl+shift+escape") == "Ctrl + Shift + Escape".replace("Escape", "Esc")
     assert d.gnome({"XDG_CURRENT_DESKTOP": "ubuntu:GNOME"}) and not d.gnome({"XDG_CURRENT_DESKTOP": "KDE"})
     assert d.wayland({"XDG_SESSION_TYPE": "wayland"}) and not d.wayland({"XDG_SESSION_TYPE": "x11"})
+
+
+def test_keys_the_desktop_uses_itself_are_no_stop_key(monkeypatch):
+    """GNOME keeps Ctrl+Alt+Esc for switching panels, and hands it to nobody else."""
+    d = app.desktop.Desktop.__new__(app.desktop.Desktop)
+    d.portal_shortcuts, bound = False, {"binding": "<Control><Shift>Escape"}
+    path = app.desktop.CUSTOM + "colleo-stop/"
+    get = SimpleNamespace(get_strv=lambda key: [path], get_string=lambda key: bound[key])
+    d.gio = SimpleNamespace(Settings=SimpleNamespace(new=lambda s: get, new_with_path=lambda s, p: get))
+    monkeypatch.setattr(d, "_schema", lambda: True, raising=False)
+    monkeypatch.setattr(d, "reserved", lambda: {"ctrl+alt+escape": "Switch system controls directly"}, raising=False)
+    assert d.stop_key == "ctrl+shift+escape"
+    bound["binding"] = "<Control><Alt>Escape"
+    assert not d.stop_key and d.free_stop_key == "ctrl+shift+escape"
+
+
+def test_the_users_own_stop_keys(tmp_path):
+    a, port = connected(tmp_path, provider="OpenAI")
+    a.handle({"event": "shortcut", "id": "colleo-alt-stop", "down": True})
+    assert not [o for o in port.ops if o.get("op") == "stop"], "the client stops by itself while a session runs"
+    a.status = "idle"
+    a.handle({"event": "shortcut", "id": "colleo-alt-stop", "down": True})
+    assert [o for o in port.ops if o.get("op") == "stop"]
+
+
+def test_taken_talk_keys_move_and_say_so(tmp_path):
+    a, _ = make(tmp_path)
+    a.handle({"event": "shortcut_problem", "text": "CTRL+space: another program uses this shortcut"})
+    assert a.settings["talk"] == "ctrl+shift+space" and "Ctrl + Shift + Space" in a.shortcut_note
+    a.handle({"event": "shortcut_problem", "text": "SHIFT+LOGO+space: another program uses this shortcut"})
+    assert a.shortcut_note == "Shift + Super + Space is already used by another app. Pick another shortcut."
 
 
 def test_start_at_login_is_one_file(tmp_path, monkeypatch):

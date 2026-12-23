@@ -540,6 +540,7 @@ pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pr
             hotkeys::TALK => "Hold to talk to Colleo",
             hotkeys::WALKIE => "Hold to talk to your team",
             hotkeys::CALL => "Start or end a call with Colleo",
+            hotkeys::STOP => "Stop Colleo, your own keys",
             _ => "Open Colleo",
         };
         let props = HashMap::from([
@@ -580,7 +581,7 @@ pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pr
                     .body()
                     .deserialize::<(OwnedObjectPath, String, u64, HashMap<String, OwnedValue>)>()
                     && handle == ours
-                    && id != monitor::STOP_SHORTCUT_ID
+                    && monitor::shortcut_activated(&id).is_none()
                 {
                     up(&id, false);
                 }

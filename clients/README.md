@@ -121,7 +121,7 @@ login keyring. `make linux-app` runs it from a checkout and needs:
 - Its windows go through X11 (XWayland on Wayland): Wayland gives no app a
   place on the screen or a window above the others.
 - GNOME before 48 lets no app bind a shortcut, so the app offers to add
-  Ctrl+Alt+Esc (`colleo-app --stop`) to the user's own keyboard shortcuts.
+  Ctrl+Shift+Esc (`colleo-app --stop`) to the user's own keyboard shortcuts.
   Without a stop key Colleo only plans and points.
 - Colleagues and chores run in bubblewrap plus Landlock
   (`src/colleo/team/lock_linux.py`) and need Linux 6.12; Ubuntu 24.04 gets it

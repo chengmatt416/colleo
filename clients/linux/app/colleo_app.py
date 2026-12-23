@@ -64,6 +64,7 @@ PAGES = {
     "hud": ("base.js", "hud.js"), "dialogue": ("base.js", "dialogue.js"),
     "draw": ("base.js", "draw.js"), "windows": ("base.js", "windows.js"),
 }  # fmt: skip
+KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
 BAR = (728, 28 + 57 + 4 * 67 + 48)
 TALK = (584, 760)
 
@@ -502,6 +503,7 @@ class Ui(Gtk.Application):
         self.running_apps = []
         self.app_names = {}  # pid to the name the client knows an app by
         self.mics = []
+        self.reserved = self.here.reserved()
 
     # ---- start
 
@@ -769,7 +771,7 @@ class Ui(Gtk.Application):
         if id == "apps":
             self.here.allow_apps()
         elif id == "stop":
-            self.here.install_stop_key(self.settings["open"])
+            self.here.install_stop_key(self.settings["open"], self.settings["stop"])
             self.app.reconnect()
         elif id == "microphone":
             subprocess.Popen(["gnome-control-center", "sound"], stderr=subprocess.DEVNULL)
@@ -826,7 +828,7 @@ class Ui(Gtk.Application):
             "webkit": f"{WebKit2.get_major_version()}.{WebKit2.get_minor_version()}", "mode": self.app.mode,
             "provider": s["provider"], "model": s["model"], "status": self.app.status, "note": self.app.note,
             "capture": self.app.capture_problem, "shortcuts": self.app.shortcut_note, "language": self.say.code,
-            "stop_key": self.here.needs_stop_key and self.here.stop_key,
+            "stop_key": self.here.stop_key,
         }  # fmt: skip
         self.app.port.copy(json.dumps(report, indent=1))
         self.reported = True
@@ -930,8 +932,8 @@ class Ui(Gtk.Application):
         return {
             **self.app.settings_view(), "team": team, "login": self.here.autostart.exists(), "version": self.version,
             "languages": [[c, n] for c, n in words.NAMES], "microphones": self.mics, "apps": self.running_apps,
-            "permissions": self.here.permissions(self.mics, w), "stopKey": "Ctrl + Alt + Esc" if self.here.needs_stop_key else None,
-            "update": self.update_note, "reported": self.reported, "pane": "general", "disclosure": self.disclosure(),
+            "permissions": self.here.permissions(self.mics, w), "stopKey": desktop.shown(self.here.stop_key or self.here.free_stop_key) if self.here.needs_stop_key else None,
+            "reserved": self.reserved, "update": self.update_note, "reported": self.reported, "pane": "general", "disclosure": self.disclosure(),
             "qr": self.qr if code else None,
             "screens": [
                 {"name": m.get_model() or f"{i + 1}", "w": m.get_geometry().width, "h": m.get_geometry().height, "primary": m.is_primary()}
@@ -996,9 +998,9 @@ class Ui(Gtk.Application):
                 view.page.call("words", self.word_message())
             if "team" in self.windows:
                 self.windows["team"].page.reload()
-        if key in ("talk", "open", "call", "walkie"):
-            if key == "open" and self.here.stop_key:
-                self.here.install_stop_key(value)
+        if key in KEYS:
+            if key in ("open", "stop") and self.here.stop_key:
+                self.here.install_stop_key(self.settings["open"], self.settings["stop"])
             self.app.shortcut_note = ""
             self.stop_client()
             self.start_client()
@@ -1116,7 +1118,7 @@ class Ui(Gtk.Application):
     # ---- the client and the brain
 
     def shortcuts(self):
-        return [(k, self.settings[k]) for k in ("talk", "open", "call", "walkie") if self.settings[k]]
+        return [(k, self.settings[k]) for k in KEYS if self.settings[k]]
 
     def start_client(self):
         try:
@@ -1146,10 +1148,6 @@ class Ui(Gtk.Application):
             self.tell_windows()
         if kind == "log":
             return print(e["text"], file=sys.stderr)
-        if kind == "shortcut_problem" and e["text"].startswith("CTRL+space") and self.settings["talk"] == "ctrl+space":
-            # An input method often has these keys. The Mac app falls back the same way.
-            self.app.change("talk", "ctrl+shift+space")
-            return
         self.app.handle(e)
 
     def client_gone(self, client, error):
@@ -1166,7 +1164,7 @@ class Ui(Gtk.Application):
 
     def send(self, op):
         if op["op"] == "hello":
-            op = {**op, "stop_key": self.here.stop_key}
+            op = {**op, "stop_key": bool(self.here.stop_key)}
         if self.client:
             self.client.send(op)
 
@@ -1189,7 +1187,7 @@ class Ui(Gtk.Application):
             return
         hello = {
             "op": "hello", "brain": self.brain.url, "mode": "background", "private": d["app"], "colleague": d["who"],
-            "confirmations": self.settings["confirmRisky"], "stop_key": self.here.stop_key, "capabilities": [],
+            "confirmations": self.settings["confirmRisky"], "stop_key": bool(self.here.stop_key), "capabilities": [],
         }  # fmt: skip
         desk = None
 

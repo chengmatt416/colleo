@@ -14,6 +14,8 @@ pub const OPEN: &str = "colleo-open";
 pub const CALL: &str = "colleo-call";
 /// Hold to talk to the whole team.
 pub const WALKIE: &str = "colleo-walkie";
+/// The user's own stop keys, next to Esc twice: the client stops by itself.
+pub const STOP: &str = "colleo-alt-stop";
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Shortcut {
@@ -26,7 +28,7 @@ pub struct Shortcut {
 
 impl Shortcut {
     /// `ctrl+space`, `super+shift+space`. One key and at least one modifier:
-    /// a bare key would be taken from every app.
+    /// a bare key would be taken from every app. F1 to F12 may stand alone.
     pub fn parse(text: &str) -> Result<Shortcut, String> {
         let mut s = Shortcut {
             ctrl: false,
@@ -46,7 +48,8 @@ impl Shortcut {
                 _ => return Err(format!("one key only: {text}")),
             }
         }
-        if !(s.ctrl || s.alt || s.logo) || s.key == "escape" || s.key == "esc" {
+        let function = s.key.len() > 1 && s.key.starts_with('f') && s.key[1..].parse::<u8>().is_ok();
+        if !(s.ctrl || s.alt || s.logo || function) || s.key == "escape" || s.key == "esc" {
             return Err(format!("a shortcut needs Ctrl, Alt or Super and a key: {text}"));
         }
         s.keysym()?;
@@ -95,7 +98,8 @@ mod tests {
         assert_eq!((talk.mask(), talk.trigger().as_str()), (4, "CTRL+space"));
         let open = Shortcut::parse("super+shift+space").unwrap();
         assert_eq!((open.mask(), open.trigger().as_str()), (65, "SHIFT+LOGO+space"));
-        for bad in ["space", "shift+a", "ctrl+", "ctrl+a+b", "ctrl+escape", "ctrl+nokey"] {
+        assert_eq!(Shortcut::parse("f9").unwrap().mask(), 0);
+        for bad in ["f", "f13", "space", "shift+a", "ctrl+", "ctrl+a+b", "ctrl+escape", "ctrl+nokey"] {
             assert!(Shortcut::parse(bad).is_err(), "{bad}");
         }
     }

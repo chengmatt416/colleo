@@ -280,9 +280,19 @@ mod linux {
     /// What the shortcuts say, as JSON lines next to the session's.
     fn pressed() -> crate::hotkeys::Pressed {
         std::sync::Arc::new(|id: &str, down: bool| {
+            if down && id == crate::hotkeys::STOP {
+                // Before anything else hears of it: the interface may be the one that hangs.
+                if let Some(asked) = &*RUNNING.lock().unwrap_or_else(|e| e.into_inner()) {
+                    asked.store(true, std::sync::atomic::Ordering::Relaxed);
+                }
+            }
             print(&serde_json::json!({ "event": "shortcut", "id": id, "down": down }));
         })
     }
+
+    /// The stop flag of the session that runs now (`ChannelMonitor::asked`).
+    static RUNNING: std::sync::Mutex<Option<std::sync::Arc<std::sync::atomic::AtomicBool>>> =
+        std::sync::Mutex::new(None);
 
     /// X11: grab them now. Wayland: kept for the stop shortcut's portal
     /// session, so the desktop asks about all of them once.
@@ -337,6 +347,7 @@ mod linux {
         let server = display::detect(&|k| std::env::var(k).ok());
         let probe = ProcProbe;
         let (monitor, tx) = ChannelMonitor::new();
+        *RUNNING.lock().unwrap_or_else(|e| e.into_inner()) = Some(monitor.asked.clone());
         // The elements of an app are read in Private mode only. Full screen asks
         // the app in front for the places of its password fields, nothing else.
         let mut atspi = match private {

@@ -12,6 +12,8 @@
 //!
 //! The OS side runs on its own thread and sends here through a channel.
 
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
 use std::time::Instant;
 
@@ -63,7 +65,7 @@ pub enum Signal {
 }
 
 pub fn shortcut_activated(id: &str) -> Option<Signal> {
-    (id == STOP_SHORTCUT_ID).then_some(Signal::Stop)
+    [STOP_SHORTCUT_ID, crate::hotkeys::STOP].contains(&id).then_some(Signal::Stop)
 }
 
 /// The stop shortcut only counts when the compositor says which keys trigger
@@ -124,6 +126,9 @@ pub struct ChannelMonitor {
     rx: Receiver<Signal>,
     start: Instant,
     dead: bool,
+    /// The user's own stop keys went down. Not a second sender: the channel
+    /// must still disconnect, and so stop, when its monitor dies.
+    pub asked: Arc<AtomicBool>,
     /// `idle()` keeps its own sender, so the channel never disconnects.
     _keep: Option<Sender<Signal>>,
 }
@@ -136,6 +141,7 @@ impl ChannelMonitor {
                 rx,
                 start: Instant::now(),
                 dead: false,
+                asked: Arc::default(),
                 _keep: None,
             },
             tx,
@@ -151,6 +157,7 @@ impl ChannelMonitor {
             rx,
             start: Instant::now(),
             dead: false,
+            asked: Arc::default(),
             _keep: Some(tx),
         }
     }
@@ -158,6 +165,9 @@ impl ChannelMonitor {
     /// Events since the last call, for `RunHooks.user_events`. Never blocks.
     pub fn drain(&mut self) -> Vec<UserEvent> {
         let mut out = Vec::new();
+        if self.asked.swap(false, Ordering::Relaxed) {
+            out.extend(stop_events(self.start.elapsed().as_secs_f64()));
+        }
         loop {
             match self.rx.try_recv() {
                 Ok(Signal::User(e)) => out.push(e),
@@ -251,6 +261,9 @@ mod tests {
             }],
             &mut a
         ));
+        m.asked.store(true, Ordering::Relaxed);
+        assert_eq!(m.drain().len(), stop_events(0.0).len(), "the user's own stop keys");
+        assert!(m.drain().is_empty());
         tx.send(shortcut_activated(STOP_SHORTCUT_ID).unwrap()).unwrap();
         assert!(kills(&m.drain(), &mut a), "the stop shortcut stops everything");
         assert_eq!(shortcut_activated("other"), None);

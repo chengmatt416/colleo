@@ -336,24 +336,39 @@ function screens() {
     card(line("Show your team on another screen", S.screens.length > 1 ? null : "Connect a second screen to use this.", btn("Open", () => post("team_window", { screen: true }), "", { disabled: S.screens.length < 2 })))];
 }
 
-const KEYS = { ctrl: "Ctrl", alt: "Alt", shift: "Shift", super: "Super", space: "Space" };
-const shown = (k) => k.split("+").map((p) => KEYS[p] || p.toUpperCase()).join(" + ");
+const KEYS = { escape: "Esc", return: "Return", delete: "Backspace", forwarddelete: "Delete", pageup: "Page Up", pagedown: "Page Down", left: "←", right: "→", up: "↑", down: "↓" };
+const shown = (k) => k.split("+").map((p) => KEYS[p] || p[0].toUpperCase() + p.slice(1)).join(" + ");
+const NAMES = { Space: "space", Enter: "return", Backspace: "delete", Delete: "forwarddelete", ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", Tab: "tab", Home: "home", End: "end", PageUp: "pageup", PageDown: "pagedown",
+  Minus: "-", Equal: "=", BracketLeft: "[", BracketRight: "]", Backslash: "\\", Semicolon: ";", Quote: "'", Comma: ",", Period: ".", Slash: "/", Backquote: "`" };
+const COMBOS = ["talk", "open", "call", "walkie", "stop"];
+
+// What is wrong with these keys, as {text, blocking}; null when nothing is (ShortcutRules).
+function clash(combo, key) {
+  const parts = combo.split("+"), last = parts[parts.length - 1], no = (...text) => ({ text: T(...text), blocking: true });
+  if (last === "escape") return no("Esc is kept for stopping: Esc twice always stops everything.");
+  if (COMBOS.some((k) => k !== key && S.values[k] === combo)) return no("{0} is already a Colleo shortcut. Each one needs its own keys.", shown(combo));
+  if (!parts.slice(0, -1).some((m) => m !== "shift") && !/^f\d+$/.test(last)) return no("Add Ctrl, Alt or Super so normal typing never triggers it.");
+  const used = S.reserved[combo];
+  return used ? no("{0} is used by this Mac for {1}.", shown(combo), T(used)) : null;
+}
+
+// The keys, "Change" to press others, "Remove" where an action may have none.
 function recorder(key, clearable) {
-  const v = S.values[key], waits = own.record === key;
-  return [h("button.keycap" + (waits ? ".wait" : ""), { "data-key": "record-" + key, onclick: () => { own.record = waits ? null : key; again(); } }, waits ? T("Press the keys…") : v ? shown(v) : T("None")), clearable && v ? h("button.btn", { title: T("Clear"), onclick: () => set(key, "") }, "✕") : null];
+  const v = S.values[key], waits = own.record === key, wrong = own.wrong && own.wrong.key === key ? own.wrong : v ? clash(v, key) : null;
+  return h("span.recorder", h("span.val", h("span.keycap" + (waits ? ".wait" : ""), { "data-key": "record-" + key }, waits ? T("Press keys") : v ? shown(v) : T("None")),
+    btn(waits ? "Cancel" : "Change", () => { own.record = waits ? null : key; own.wrong = null; again(); }), clearable && v && !waits ? btn("Remove", () => { own.wrong = null; set(key, ""); }) : null), wrong ? h("small.warn", wrong.text) : null);
 }
 document.addEventListener("keydown", (e) => {
   if (!own.record) { if (e.key === "Escape" && PAGE !== "setup") post("close"); return; }
   e.preventDefault();
-  if (["Control", "Alt", "Shift", "Meta", "Super", "OS"].includes(e.key)) return;
-  const key = own.record, name = e.code === "Space" ? "space" : e.code.startsWith("Key") ? e.code.slice(3).toLowerCase() : e.code.startsWith("Digit") ? e.code.slice(5) : e.key.toLowerCase();
-  const all = [e.ctrlKey && "ctrl", e.altKey && "alt", e.shiftKey && "shift", (e.metaKey || e.getModifierState("Super")) && "super", name].filter(Boolean);
+  if (["Control", "Alt", "Shift", "Meta", "Super", "OS", "AltGraph", "Dead", "Process"].includes(e.key)) return;
+  const key = own.record, c = e.code, name = NAMES[c] || (/^Key[A-Z]$|^Digit\d$/.test(c) ? c.slice(-1).toLowerCase() : e.key.toLowerCase());
+  const mods = [e.ctrlKey && "ctrl", e.altKey && "alt", e.shiftKey && "shift", (e.metaKey || e.getModifierState("Super")) && "super"].filter(Boolean);
   own.record = null;
-  own.recordNote = "";
-  if (e.key !== "Escape") {
-    if (all.length < 2 || (all.length === 2 && all[0] === "shift")) own.recordNote = "A shortcut needs Ctrl, Alt or Super and a key.";
-    else if (["talk", "open", "call", "walkie"].some((k) => k !== key && S.values[k] === all.join("+"))) own.recordNote = "Another action uses these keys already.";
-    else set(key, all.join("+"));
+  if (name !== "escape" || mods.length) {
+    const combo = [...mods, name].join("+"), wrong = clash(combo, key);
+    own.wrong = wrong && { ...wrong, key };
+    if (!wrong) set(key, combo);
   }
   again();
 });
@@ -361,10 +376,10 @@ document.addEventListener("keydown", (e) => {
 function shortcuts() {
   return [card(line("Push to talk (hold)", null, recorder("talk")), line("Open the Colleo bar", null, recorder("open", true)),
     line("Emergency stop", null, S.stopKey ? h("span.keycap", S.stopKey) : [h("span.keycap", "Esc"), h("span.keycap", "Esc")]),
-    line("Start or end a call", null, recorder("call", true)), line("Walkie-talkie to your team (hold)", null, recorder("walkie", true))),
-  own.recordNote || S.shortcutNote ? h("p.faint.warn", T(own.recordNote || S.shortcutNote)) : null,
-  note(S.stopKey ? "On this desktop {0} stops everything: it does not let apps watch for Esc." : "Double-Esc always stops everything.", S.stopKey || ""),
-  S.values.talk !== "ctrl+space" ? btn("Restore Ctrl + Space", () => set("talk", "ctrl+space")) : null];
+    line("Start or end a call", null, recorder("call", true)), line("Walkie-talkie to your team (hold)", null, recorder("walkie", true)), line("Alternate stop", null, recorder("stop", true))),
+  S.shortcutNote ? h("p.faint.warn", T(S.shortcutNote)) : null,
+  note(S.stopKey ? "On this desktop {0} stops everything: it does not let apps watch for Esc." : "Double-Esc always stops everything. The shortcuts of your desktop are skipped automatically.", S.stopKey || ""),
+  S.values.talk !== "ctrl+space" ? h("div", btn("Restore Ctrl + Space", () => set("talk", "ctrl+space"))) : null];
 }
 
 const PANE = { general, model, safety, colleagues, phone, memory, screens, shortcuts };
