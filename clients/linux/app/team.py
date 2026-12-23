@@ -9,6 +9,12 @@ import array
 import math
 import re
 
+DESK_ASKS_ONE = (
+    "Your desktop asks first: choose the window of {0} and press Share. If it asks about shortcuts, press Add."
+)
+# GNOME lets no app put this dialog before the one the user is in.
+DESK_BEHIND = "It may be behind your windows: click the notification at the top, or press Alt+Tab."
+
 FEELS = ("calm", "lively", "showy")
 TABS = ("Plan", "Board", "Stage")
 UNDER_WAY = ("running", "paused", "ready")
@@ -455,8 +461,18 @@ class Teaming:
         self.port.desk(d)
         if d["open"]:
             self.desks[d["who"]] = {
-                "app": d["app"], "pid": None, "paused": False, "handsOn": False, "hidden": False, "cursor": None,
+                "app": d["app"], "pid": None, "paused": False, "handsOn": False, "hidden": False, "cursor": None, "waits": False,
             }  # fmt: skip
+            if self.port.asks_for_pointer():
+                self.port.later(1.5, lambda desk=self.desks[d["who"]]: self.desk_wants(d["who"], desk))
+
+    def desk_wants(self, who, d):
+        """The desktop asks for that app's window too, and says so behind the app the user is in."""
+        if self.desks.get(who) is d and d["pid"] is None:
+            d["waits"] = True
+            asks = self.words(DESK_ASKS_ONE, d["app"])
+            self.desk_card = f"{self.name_of(who)}: {asks} {self.words(DESK_BEHIND)}"
+            self.port.changed()
 
     def desk_event(self, who, e):
         """From the client of that colleague's app."""
@@ -465,7 +481,7 @@ class Teaming:
             return
         kind, data = e.get("event"), e.get("data") or {}
         if kind == "ready":
-            d["pid"] = e.get("target_pid")
+            d["pid"], d["waits"] = e.get("target_pid"), False
         elif kind == "closed":
             del self.desks[who]
         elif kind == "line" and (at := e.get("point")):

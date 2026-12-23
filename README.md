@@ -83,7 +83,7 @@ sudo apt install ./.scratch/deb/colleo_*_amd64.deb      # remove it with: sudo a
 
 - It starts with the setup wizard, a demo model and **Dry run**: no key, no network, nothing touched. It names who gets your screen and waits for your yes. Model keys are kept in your login keyring.
 - **Ctrl+Alt+Space** opens the bar, and holding **Ctrl+Space** talks. **Ctrl+Shift+Esc** stops everything on Wayland, **Esc twice** on Xorg.
-- On Wayland, Ubuntu asks for your screen each time Colleo connects: press **Share**. **Drive** and Takeover also need **Allow Remote Interaction** turned on in that dialog.
+- On Wayland, Ubuntu asks for your screen each time Colleo connects: press **Share**. The dialog may open behind the app you are in; Colleo says so, and Alt+Tab brings it up. **Drive** and Takeover also need **Allow Remote Interaction** turned on in that dialog.
 - Open Chrome and apps made with Electron after Colleo, or let Colleo start at login: one that was open before cannot be read, and Colleo says so.
 - Acting on Wayland needs a stop shortcut, which GNOME offers from version 48. On Ubuntu 24.04 (GNOME 46), let Colleo add it to your keyboard shortcuts when it offers to, or choose "Ubuntu on Xorg" on the login screen.
 - The package also installs the `colleo` command. If you used the one-line installer before, `~/.local/bin/colleo` comes first in your PATH; delete it to use the package's.

@@ -1673,5 +1673,26 @@ def test_the_desktops_own_dialogs_are_explained_while_they_wait(tmp_path):
         assert not ui.desk_waits, "that session is gone"
         ui.desk_asks(ui.hello)
         assert words in ui.note and ui.work != "Connecting…"
+        assert ui.desk_open and words in ui.desk_card and "Alt+Tab" in ui.desk_card
+        ui.act_dismiss()
+        assert ui.desk_open and not ui.desk_card, "closed by the user, while the dialog still waits"
         ui.on_ready({"event": "ready"})
-        assert not ui.note
+        assert not ui.note and not ui.desk_open
+
+
+def test_a_problem_from_the_try_before_leaves_the_desktops_dialog_free(tmp_path):
+    ui, port = make(tmp_path, provider="Local")
+    ui.show_problem("Colleo saw nothing.")
+    ui.hello, ui.status = {"mode": "guide"}, "connecting"
+    ui.desk_asks(ui.hello)
+    assert not ui.answer and not ui.problem and not ui.dialogue
+
+
+def test_a_colleagues_share_dialog_is_explained_too(tmp_path):
+    ui, port = make(tmp_path, provider="Local", mode="background")
+    port.asks_for_pointer = lambda: True
+    ui.brain_team_desk({"who": "c1", "app": "Notes", "open": True})
+    ui.desk_wants("c1", ui.desks["c1"])
+    assert ui.desk_open and "the window of Notes" in ui.desk_card
+    ui.desk_event("c1", {"event": "ready", "target_pid": 7})
+    assert not ui.desk_open

@@ -151,6 +151,7 @@ function plan(s) {
 
 function build(s) {
   if (s.prompt) return asked(s);
+  if (s.desk) return [h("div.bubble.glass", { "data-hit": true, style: { "text-align": "left" } }, s.desk), h("div.chips", chip(T("Dismiss"), () => post("dismiss")))];
   if (s.problem && s.answer) return [h("div.bubble.glass.solid-edge.error", { "data-hit": true }, s.answer), h("div.chips", chip(T("Dismiss"), () => post("dismiss")), s.status === "unreachable" ? chip(T("Try again"), () => post("connect"), { filled: true }) : null)];
   if (s.planCard) return [plan(s)];
   const out = [capsule(s)];
@@ -174,7 +175,7 @@ render = (s, again) => {
   const p = s.plan;
   if (p && `${p.plan_id}#${p.rev}` !== planId) { planId = `${p.plan_id}#${p.rev}`; if (p.state === "review" || !box.contains(document.activeElement)) edits = null; }
   const typing = box.contains(document.activeElement) && document.activeElement.localName === "input";
-  const next = JSON.stringify([s.prompt && [s.prompt.id, s.highlight], s.problem && s.answer, s.planCard && p, !s.busy && s.answer, s.orb, s.busy, s.run, s.handsOn, !!s.task, p && !s.planCard && p.steps.map((x) => x.status)]);
+  const next = JSON.stringify([s.desk, s.prompt && [s.prompt.id, s.highlight], s.problem && s.answer, s.planCard && p, !s.busy && s.answer, s.orb, s.busy, s.run, s.handsOn, !!s.task, p && !s.planCard && p.steps.map((x) => x.status)]);
   if ((next !== shape && !(typing && s.planCard && !again && !JSON.parse(shape || "[]")[0])) || again) {
     shape = next;
     words = "";

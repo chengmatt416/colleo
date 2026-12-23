@@ -466,8 +466,17 @@ class Window:
         if fills is None:
             self.present()
 
-    def present(self):
+    def present(self, tries=4):
+        """To the front. GNOME may leave a window that has only just opened behind the
+        others, and grants the same request a moment later."""
         self.window.present_with_time(GdkX11.x11_get_server_time(self.window.get_window()))
+
+        def again():
+            if self.window.get_window() and self.window.get_mapped() and not self.window.is_active():
+                self.present(tries - 1)
+
+        if tries > 1:
+            GLib.timeout_add(150, again)
 
     def closed(self, *_):
         if self.part.startswith("fill:"):
@@ -1253,9 +1262,12 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         for bar in self.bars:
             self.give(bar, {**v, "bar": True, "prompt": None})
         self.rest(v)
+        asked = self.app.desk_open
+        v["desk"] = asked and not self.asking and not self.app.in_wizard and self.app.desk_card or ""
         self.give(self.talk, v)
         self.focus(v)
-        self.talk.show(v["dialogue"])
+        # Nothing over the desktop's own dialog: on a small display its Share button is right there.
+        self.talk.show(bool(v["prompt"] or v["desk"] or v["dialogue"] and not asked))
         plan = self.app.plan
         project = self.app.followed
         # For big work only; a proposal dropped in review never became work to follow.
@@ -1266,7 +1278,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             and plan["state"] not in ("asking", "review", "drafting")
             and (plan["state"] not in ("done", "stopped") or any(x["status"] != "pending" for x in plan["steps"]))
         )
-        self.note.show(note)
+        self.note.show(note and not asked)
         self.place_note()
         if self.note.shown:
             others = [p for p in self.app.projects_on if p is not project][:3]
@@ -1903,6 +1915,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                 return
             if name.startswith(computer.DESKTOP):
                 was, self.asking = self.asking, pid if event.detail1 else 0
+                self.changed()
                 if was and not self.asking:
                     GLib.timeout_add(500, self.who_is_in_front)
                 return
@@ -1911,7 +1924,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                     GLib.timeout_add(500, self.who_is_in_front)
                 return
             self.unseen = False
-            self.asking = 0
+            if self.asking:
+                self.asking = 0
+                self.changed()
             self.fronts += 1
             if pid != self.last_pid:
                 self.last_pid = pid

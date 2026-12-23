@@ -18,7 +18,7 @@ import models
 import notices
 import store as stores
 from choosing import Choosing
-from team import Teaming
+from team import DESK_ASKS_ONE, DESK_BEHIND, Teaming
 from wizard import Wizard
 
 CAPABILITIES = ["draw", "draw.visible", "task.pause", "task.steer", "plan", "team", "team.desk", "live", "voice.out"]
@@ -53,9 +53,6 @@ DRAWN = ("box", "highlight", "circle", "ellipse", "line", "arrow", "stroke", "pe
 
 DESK_ASKS = "Your desktop asks first: choose what to share and press Share. If it asks about shortcuts, press Add."
 DESK_ASKS_HANDS = "Your desktop asks first: turn on “Allow Remote Interaction”, then press Share. If it asks about shortcuts, press Add."
-DESK_ASKS_ONE = (
-    "Your desktop asks first: choose the window of {0} and press Share. If it asks about shortcuts, press Add."
-)
 
 # Background may borrow the mouse when the user lets it, for one task.
 DESK_ASKS_LENT = (
@@ -154,6 +151,7 @@ class App(Choosing, Teaming, Wizard):
         self.note = ""
         self.bound_keys = {}
         self.desk_waits = False  # the desktop's own dialog is up
+        self.desk_card = None  # what it waits for, for as long as it is behind the user's app
         self.ready = {}
         self.consent = None  # who would receive data, waiting for the user's word
         self.hello = None
@@ -307,6 +305,12 @@ class App(Choosing, Teaming, Wizard):
             models.spec(self.settings["provider"], self.settings["model"]), self.brain_options(), started
         )
 
+    @property
+    def desk_open(self):
+        """The desktop's own dialog waits for the user: for this session, or for a colleague's app."""
+        mine = self.desk_waits and self.status == "connecting" and not self.consent
+        return mine or any(d["waits"] for d in self.desks.values())
+
     def desk_asks(self, hello):
         """Say what the desktop's own dialogs wait for; nothing goes on until they are answered."""
         if hello is self.hello and self.status == "connecting" and not self.consent:
@@ -316,7 +320,10 @@ class App(Choosing, Teaming, Wizard):
                 self.note = self.words(DESK_ASKS_LENT if hello.get("takeover") else DESK_ASKS_ONE, self.bound)
             else:
                 self.note = self.words(DESK_ASKS)
+            self.note = self.desk_card = f"{self.note} {self.words(DESK_BEHIND)}"
             self.desk_waits = True
+            if self.problem:  # from the try before
+                self.answer, self.problem, self.dialogue = "", False, False
             self.port.changed()
 
     def reconnect(self):
@@ -912,6 +919,9 @@ class App(Choosing, Teaming, Wizard):
         self.dialogue = not self.dialogue
 
     def act_dismiss(self):
+        if self.desk_open and self.desk_card:
+            self.desk_card = None
+            return
         self.answer, self.problem = "", False
         self.dialogue = False
         self.set_state("idle")

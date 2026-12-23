@@ -66,6 +66,7 @@
  "Insert did not run": "沒有插入",
  "Install Codex": "安裝 Codex",
  "Install Ollama and a small model, such as llama3.2, to use this.": "要使用這項功能，請先安裝 Ollama 和一個小型模型，例如 llama3.2。",
+ "It may be behind your windows: click the notification at the top, or press Alt+Tab.": "它可能在其他視窗後面：點一下頂端的通知，或按 Alt+Tab。",
  "Its log is in {0}": "紀錄檔在 {0}",
  "Kept as {0} in your login keyring.": "以 {0} 存在你的登入鑰匙圈。",
  "Key checked and saved in your keyring.": "金鑰檢查過了，已存進你的鑰匙圈。",
