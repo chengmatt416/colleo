@@ -443,6 +443,7 @@ class WireSink(Executor):
             return ExecResult(cmd, error=s.held_message())
         s.sent_cmd_id = s.cmd_id
         limit = 30 + (cmd.args["seconds"] if cmd.verb == "react" else 0)
+        s.offscreen = False
         reply = await s.request(s.cmd_id, "computer.commands", limit, cmds=[item])
         # Auto-heal a transient client stale_target on coordinate actions once using the fresh frame.
         if (

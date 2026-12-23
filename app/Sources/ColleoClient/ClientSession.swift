@@ -124,6 +124,7 @@ public struct SessionEvents {
     public var voiceRouted: (VoiceRouted) -> Void = { _ in }
     /// The work plan changed.
     public var plan: (PlanUpdated) -> Void = { _ in }
+    public var browser: (BrowserView) -> Void = { _ in }
     public var team: (TeamUpdated) -> Void = { _ in }
     public var teamNews: (TeamNews) -> Void = { _ in }
     public var teamVoice: (TeamVoice) -> Void = { _ in }
@@ -167,8 +168,17 @@ public final class ClientSession {
     public private(set) var stopped = false
     private var planning = false
     private var takeoverPending = false
+    /// A plan is being asked about, written or reviewed: nothing touches this
+    /// Mac, so the user's own input takes nothing over (and must not hide the
+    /// questions that come next).
+    private var onPaper = false
+    /// The task works in the background browser, or has touched nothing yet:
+    /// the same. Checked again when a step for the screen arrives.
+    private var offScreen = false
+    /// Seconds since the user last used the mouse or keyboard.
+    var sinceInput: () -> Double = { CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: CGEventType(rawValue: ~0)!) }
     var acceptsTakeover: Bool {
-        interruptsOnInput && !takeoverPending && !stopped &&
+        interruptsOnInput && !takeoverPending && !stopped && !onPaper && !offScreen &&
             (planning || busy || !executor.held.isEmpty)
     }
     /// The task's state as the brain last reported it.
@@ -189,6 +199,8 @@ public final class ClientSession {
     /// The part of the screen in the newest picture.
     var shownArea: DisplayGeometry?
     var hands: RemoteHands?
+    var film: (film: PhoneFilm, source: ScreenCapturer)?
+    private var filmSeq: UInt32 = 0
     var tap: UserInputTap?
     var history: FrameHistory
     var frames: [UInt32: Mapping] = [:]
@@ -376,7 +388,7 @@ public final class ClientSession {
                 : shownArea == nil ? "Your Mac does not send its screen yet. Try again in a moment." : nil
             if problem == nil {
                 hands = RemoteHands { [weak self] in self?.shownArea }
-                capturer?.pace(12)
+                if film == nil { capturer?.pace(12) }
                 events.hands(h.name ?? "Your phone")
             }
             team(TeamCommand("phone.hands", text: problem, ok: problem == nil))
@@ -400,6 +412,51 @@ public final class ClientSession {
         h.release()
         capturer?.pace(nil)
         events.hands(nil)
+    }
+
+    // MARK: - The film for the phone that looks
+
+    func phoneFilm(_ c: PhoneFilmCommand) {
+        if c.on == true {
+            endFilm()
+            guard let source = capturer, let f = PhoneFilm(capturer: source, fps: c.fps ?? 30, out: { [weak self] d in
+                DispatchQueue.main.async { self?.sendFilm(d) }
+            }, failed: { [weak self] in
+                DispatchQueue.main.async { self?.noFilm() }
+            }) else { return noFilm() }
+            film = (f, source)
+            capturer?.pace(nil)
+            f.start()
+        } else if c.on == false {
+            endFilm()
+        } else {
+            film?.film.seen(c.seen, key: c.key == true)
+        }
+    }
+
+    /// The phone goes on with single pictures.
+    private func noFilm() {
+        endFilm()
+        team(TeamCommand("phone.film", ok: false))
+    }
+
+    private func endFilm() {
+        guard let f = film else { return }
+        film = nil
+        f.film.stop()
+        if hands != nil { capturer?.pace(12) }
+    }
+
+    private func sendFilm(_ packet: Data) {
+        guard film != nil, connection.isOpen, mayTalk else { return }
+        filmSeq &+= 1
+        connection.send(media: MediaFrame(kind: .film, ts: clock.now(), seq: filmSeq, payload: packet))
+    }
+
+    /// The capture was replaced (another display, Private mode): so is the film.
+    private func followFilm() {
+        guard let f = film else { return }
+        if f.source !== capturer || f.source.stopped { noFilm() } else { f.film.follow() }
     }
 
     private func endTakeover() {
@@ -506,6 +563,7 @@ public final class ClientSession {
     public func close() {
         stopped = true
         letGoOfHands()
+        endFilm()
         connection.onEvent = nil
         connection.onOpen = nil
         connection.onClose = nil
@@ -576,7 +634,7 @@ public final class ClientSession {
         } else if config.blankFrames {
             startBlankFrames()
         }
-        stateTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in self?.publishState() }
+        stateTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in self?.publishState(); self?.followFilm() }
         return true
     }
 
@@ -632,6 +690,7 @@ public final class ClientSession {
             // The display being looked at was just set aside: stop looking now.
             guard let self, self.capturing, let c = self.capturer, Displays.reserved.contains(c.fullDisplay.id) else { return }
             c.stop()
+            self.endFilm()
             self.startCapture()
         }
 
@@ -1158,8 +1217,10 @@ public final class ClientSession {
                 // The first response can take seconds. A confirmation
                 // is waiting for the user to click or type.
                 planning = l.label == "Thinking" || l.label == "Working"
+                offScreen = planning && l.offscreen == true
                 if l.label == "Paused" || l.label == "Listening" {
                     takeoverPending = false
+                    if l.label == "Listening" { onPaper = false }
                     halt(nack: nil)
                 }
                 overlay?.model.setLabel(Self.shownLabel(l.label, microphoneOpen: microphoneCapturing), detail: l.detail)
@@ -1168,6 +1229,10 @@ public final class ClientSession {
         case EventType.commands:
             guard !takeoverPending else { return }  // old commands may still be in flight
             if let c = try? env.payload(CommandsEvent.self) {
+                if offScreen {  // the first step on the screen since
+                    offScreen = false
+                    if interruptsOnInput, planning, sinceInput() < 1.5 { return halt(nack: .userInput) }
+                }
                 // A command delivered again never runs twice; the brain
                 // already has (or will get) the first run's result.
                 let fresh = c.cmds.filter { cmd in
@@ -1203,6 +1268,8 @@ public final class ClientSession {
             if let r = try? env.payload(RunState.self) { runState(r) }
         case EventType.voiceRouted:
             if let r = try? env.payload(VoiceRouted.self) { events.voiceRouted(r) }
+        case EventType.browserView:
+            if let v = try? env.payload(BrowserView.self) { events.browser(v) }
         case EventType.teamUpdated:
             if let t = try? env.payload(TeamUpdated.self) { events.team(t) }
         case EventType.teamNews:
@@ -1219,13 +1286,18 @@ public final class ClientSession {
             if let m = try? env.payload(PhoneLocal.self) { events.phoneLocal(m) }
         case EventType.phoneHands:
             if let h = try? env.payload(PhoneHands.self) { phoneHands(h) }
+        case EventType.phoneFilm:
+            if let c = try? env.payload(PhoneFilmCommand.self) { phoneFilm(c) }
         case EventType.requestClosed:
             if let r = try? env.payload(RequestClosed.self) {
                 if takeoverAsk == r.id { takeoverAsk = nil }
                 overlay?.model.settle(r.id)
             }
         case EventType.planUpdated:
-            if let p = try? env.payload(PlanUpdated.self) { events.plan(p) }
+            if let p = try? env.payload(PlanUpdated.self) {
+                onPaper = ["asking", "drafting", "review"].contains(p.state)
+                events.plan(p)
+            }
         case EventType.judgeRequest:
             if let r = try? env.payload(JudgeRequest.self), let judge = config.judge {
                 Task {
@@ -1790,7 +1862,7 @@ public final class ClientSession {
 
     /// Cancel pending work, release held input, tell the brain.
     func halt(nack scope: NackScope?) {
-        let interruptPlan = scope == .userInput && interruptsOnInput && planning && !takeoverPending
+        let interruptPlan = scope == .userInput && interruptsOnInput && planning && !takeoverPending && !onPaper && !offScreen
         planning = false
         overlay?.model.cancelPreview()  // nothing previewed runs after a stop
         let ids = ([inFlight] + queue.map { Optional($0) }).compactMap { $0?.cmd_id }

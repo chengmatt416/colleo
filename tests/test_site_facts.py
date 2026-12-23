@@ -47,10 +47,14 @@ NOT_OURS = re.compile("sky" + "dive|free" + "fall|open" + "sky|hey" + "clicky", 
 def test_no_page_leans_on_another_products_name():
     root = Path(__file__).resolve().parents[1]
     files = [*pages(), root / "README.md", root / "CONTRIBUTING.md", root / "SECURITY.md"]
-    # One line says what Colleo is based on. The name stands nowhere else.
+    # The README thanks the project Colleo is built on: at the very top, and once more beside the licence. The name stands nowhere else.
+    top = re.compile(r'^<p align="center">Built on <a href="https://github.com/walid.*$', re.M)
     credit = re.compile(r"^Colleo is based on the open-source project \[.*$", re.M)
-    assert len(credit.findall((root / "README.md").read_text(encoding="utf-8"))) == 1
-    assert [p.name for p in files if NOT_OURS.search(credit.sub("", p.read_text(encoding="utf-8")))] == []
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert top.search("\n".join(readme.splitlines()[:8])) and len(top.findall(readme)) == 1
+    assert len(credit.findall(readme)) == 1
+    rest = lambda p: credit.sub("", top.sub("", p.read_text(encoding="utf-8")))  # noqa: E731
+    assert [p.name for p in files if NOT_OURS.search(rest(p))] == []
 
 
 def test_llms_txt_says_colleo_is_not_macos_only():

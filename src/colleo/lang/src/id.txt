@@ -1772,3 +1772,97 @@ Colleo mendengarkan saat Anda menahan tombol bicara agar Anda dapat meminta sesu
 Colleo dapat mengubah suara Anda menjadi teks dengan pengenalan suara Apple di Mac ini. Tidak ada yang dikirim untuk itu.
 Colleo menggunakan Apple Events untuk mengontrol app di Mac Anda saat Anda memintanya.
 Colleo menggunakan Aksesibilitas untuk menekan tombol dan mengetik di app untuk Anda, serta berhenti begitu Anda menyentuh mouse atau keyboard.
+Bagaimana Colleo sebaiknya bekerja?
+Colleo Browser
+Belum tersedia untuk komputer ini.
+Mengunduh. Anda dapat lanjut sementara itu.
+Versi lebih baru siap diinstal.
+Terinstal. Tim Anda menggunakannya untuk situs web.
+Disarankan. Sekitar {0} MB, dari Google dan Colleo.
+Menghentikan unduhan
+Instal
+Perbarui Colleo Browser
+Instal Colleo Browser
+#1701
+Mengunduh browser yang digunakan tim Anda untuk situs web
+Lebih cepat di situs web
+Colleo membaca halaman secara langsung, bukan melihat gambar layar Anda.
+Bekerja di latar belakang
+Browser dan mouse Anda tetap milik Anda.
+Bertanya sebelum tindakan permanen
+Mengirim, membeli, memposting, dan menghapus menunggu persetujuan Anda.
+Hanya tahu yang Anda berikan
+Dimulai dalam keadaan keluar. Di Pengaturan Anda dapat masuk, atau menyalin satu per satu info masuk dari browser Anda.
+Browser yang digunakan tim Anda
+Browser sendiri di latar belakang, terpisah dari milik Anda.
+Ardia Saya
+Bekerja di browser Ardia yang Anda gunakan, dengan info masuk Anda di sana. Izinkan perintah ardia di pengaturan Ardia terlebih dahulu.
+Situs web digunakan di layar Anda, seperti app lainnya.
+Lupakan semua info masuk
+Lupakan sekarang
+Lupakan…
+Hapus browser dan info masuknya
+Situs web tempat Anda masuk
+Tutup jendela setelah selesai, agar tim Anda dapat melanjutkan.
+#1721
+Masuk sendiri, di jendela yang tidak dapat dilihat atau dikendalikan orang lain
+Masuk…
+Salin satu per satu info masuk dari browser Anda
+Disalin: {0}. Beberapa situs web mungkin masih meminta Anda masuk lagi.
+Tim Anda dapat menggunakan setiap situs web tempat Anda masuk di sini. Info masuk disimpan di folder pribadi di Mac ini, bukan di Rantai Kunci. Nyalakan FileVault agar tidak ada yang dapat membacanya dari disk.
+Salin info masuk
+Tidak ditemukan browser yang dapat disalin oleh Colleo. Safari dan Firefox tidak didukung.
+Salin dari browser mana?
+Situs web mana yang boleh digunakan tim Anda sebagai Anda?
+Pilih hanya yang dibutuhkan tugas. Sebaiknya kecualikan bank dan email utama Anda.
+Cari situs web
+Salin {0} info masuk
+macOS lalu meminta kata sandi Anda untuk membuka kunci {0}. Colleo tidak pernah melihat kata sandi itu. Tidak ada yang berubah di {1}.
+Browser Colleo
+Buka halaman ini di jendela
+Semua langkah selesai. Latihan, opsional.
+Berikan browser
+Opsional, dan disarankan. Tim Anda mendapatkan browser sendiri untuk situs web.
+Tempat tim Anda bekerja di situs web.
+Disarankan. Diunduh sekali.
+#1741
+Gunakan versi WebKit yang lebih ringan tanpa mengunduh
+Gunakan versi WebKit
+Menggunakan mesin yang sudah ada di Mac ini
+Mengganti mesin. Akun yang masuk ikut berpindah.
+Mesin
+Berfungsi di hampir semua situs web.
+Berfungsi di hampir semua situs web. Sekitar {0} MB untuk diunduh.
+Sudah ada di Mac ini dan jauh lebih hemat memori. Beberapa situs web mungkin berperilaku berbeda.
+Akun yang masuk ikut berpindah saat Anda mengganti mesin. Halaman akan beristirahat saat tidak digunakan untuk menghemat memori dan baterai.
+Pasang Colleo di perangkat ini
+Ikon sendiri, layar penuh, dan pemberitahuan
+Halaman atas
+Halaman bawah
+Saat mengetik
+Tulis dulu
+Tombol panah
+Opsi papan ketik
+Sembunyikan tombol ini
+Tampilkan tombol
+Buka Colleo dari Layar Utama dan masukkan kode dari Mac Anda di sana.
+#1761
+Gulir ke bawah dan ketuk “Tambahkan ke Layar Utama”. Jika tidak ada, ketuk “Lihat Lainnya” terlebih dahulu.
+Biarkan “Buka sebagai App Web” aktif dan ketuk Tambah.
+Halaman ini terbuka di dalam app lain. Buka di Safari: ketuk menu app ini lalu pilih buka di browser.
+Ketuk Bagikan.
+Ketuk Bagikan, di sebelah alamat.
+Ketuk Bagikan di kanan atas.
+Ketuk Bagikan di bagian bawah. Jika Anda melihat tiga titik, ketuk titik tersebut terlebih dahulu.
+Ketuk tiga titik di browser Anda.
+Ketuk “Tambahkan ke Layar utama” atau “Instal app”.
+Ketuk Instal.
+Buka Colleo dari Layar Utama Anda.
+Di menu File Safari, pilih “Tambahkan ke Dock”.
+Klik Tambah.
+Buka Colleo dari Dock Anda.
+Klik ikon instal di ujung kanan alamat.
+Klik Instal.
+Colleo telah terinstal. Buka dari Layar Utama Anda.
+Colleo memiliki ikon sendiri, terbuka dalam layar penuh, dan dapat mengirimkan pemberitahuan.
+Instal Colleo

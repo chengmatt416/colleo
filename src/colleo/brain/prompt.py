@@ -369,6 +369,7 @@ def build_context(
     held: str,
     confirmed: list[str],
     feedback: list[str],
+    answers: list[str] | None = None,
     tasks_summary: str = "",
     notes: list[str] | None = None,
     transcript: list[str] | None = None,
@@ -427,6 +428,8 @@ def build_context(
         lines.extend(elements)
     lines.append(f"Held modifiers: {held}")
     lines.append("Confirmed commands: " + ("; ".join(confirmed[-12:]) if confirmed else "none"))
+    if answers:
+        lines.append("The user already answered (follow it, never ask it again): " + " | ".join(answers[-8:]))
     if feedback:
         lines.append("Feedback: " + " | ".join(feedback[-6:]))
     for h in hints or []:

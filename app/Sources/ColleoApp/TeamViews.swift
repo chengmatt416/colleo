@@ -210,7 +210,8 @@ struct IslandView: View {
         return .resting
     }
 
-    private var width: CGFloat {
+    private var width: CGFloat { width(look) }
+    private func width(_ look: Look) -> CGFloat {
         switch look {
         case .resting: return notch > 0 ? notch + 156 : 176
         case .news: return max(430, notch + 190)
@@ -229,16 +230,23 @@ struct IslandView: View {
         VStack(spacing: 0) {
             if let p = team.followed {
                 VStack(spacing: 0) {
-                    strip(p).frame(height: bar)
-                    switch look {
-                    case .resting: EmptyView()
-                    case .news(let n): text(n.text, team.underWay.count > 1 ? p.title : n.kind == "present" ? "Click to watch" : nil).padding(.bottom, 16)
-                    case .ask(let a): question(a).padding(.bottom, 16)
-                    case .open:
-                        whole(p)
-                        rest(p).padding(.bottom, 14)
-                        Color.clear.frame(height: 4)
+                    strip(p).frame(width: width, height: bar)
+                    // At its final width from the first frame: nothing wraps
+                    // again while the black grows over it.
+                    Group {
+                        switch look {
+                        case .resting: EmptyView()
+                        case .news(let n): text(n.text, team.underWay.count > 1 ? p.title : n.kind == "present" ? "Click to watch" : nil).padding(.bottom, 16)
+                        case .ask(let a): question(a).padding(.bottom, 16)
+                        case .open:
+                            VStack(spacing: 0) {
+                                whole(p)
+                                rest(p).padding(.bottom, 18)
+                            }
+                        }
                     }
+                    .frame(width: look == .resting ? nil : width(look))
+                    .transition(Self.unfold)
                 }
                 .frame(width: width)
                 .background(shape.fill(.black))
@@ -257,6 +265,11 @@ struct IslandView: View {
         .accessibilityLabel("Project progress")
     }
 
+    /// Comes in once there is room for it, and is gone before the room is.
+    private static let unfold: AnyTransition = Theme.Motion.reduce ? .opacity : .asymmetric(
+        insertion: .opacity.combined(with: .offset(y: -8)).animation(.easeOut(duration: 0.2).delay(0.09)),
+        removal: .opacity.animation(.easeOut(duration: 0.09)))
+
     private func strip(_ p: TeamProject) -> some View {
         HStack {
             HStack(spacing: -5) {
@@ -272,16 +285,20 @@ struct IslandView: View {
             }
             Spacer(minLength: 0)
             if case .ask = look {
-                Text("Needs you").foregroundStyle(Self.hold)
+                Text("Needs you").foregroundStyle(Self.hold).fixedSize().transition(.opacity)
             } else {
                 HStack(spacing: 7) {
-                    Text(p.state == "paused" ? "Paused" : "\(Int((p.progress * 100).rounded()))%").monospacedDigit()
-                    if look == .resting, p.state != "paused" {
+                    Text(p.state == "paused" ? "Paused" : "\(Int((p.progress * 100).rounded()))%").monospacedDigit().fixedSize()
+                    // The same ring in every look, so it moves with the edge
+                    // instead of going away and coming back.
+                    if p.state != "paused" {
                         Circle().stroke(.white.opacity(0.24), lineWidth: 2.6)
                             .overlay(Circle().trim(from: 0, to: p.progress).stroke(.white, style: StrokeStyle(lineWidth: 2.6, lineCap: .round)).rotationEffect(.degrees(-90)))
                             .frame(width: 14, height: 14)
+                            .animation(SpotlightMotion.content, value: p.progress)
                     }
                 }
+                .transition(.opacity)
             }
         }
         .font(.system(size: 13, weight: .medium))

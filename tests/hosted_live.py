@@ -15,6 +15,7 @@ import http.server
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -434,6 +435,25 @@ async def story(t, api, tmp):
         )
         sent = await t.js("upload(new Blob([new Uint8Array(3000000).fill(7)]),'png')")
         ok("a picture from the phone arrives whole", sent and await ph.fetch(sent) == b"\x07" * 3000000, sent)
+
+        # ---- the screen as video: sealed on the way, whole and in order in the browser
+        await w.hub.command({"action": "phone.screen", "ok": True})
+        await t.js(
+            "window.reel=[];cams.set('mac+',{img:document.createElement('canvas'),film:{close(){},take:(h,d)=>reel.push([h.n,d.length,d[0],d.at(-1)])}});post({t:'film',on:true});1"
+        )
+        began = await soon(lambda: ph.viewer, 5)
+        for n in range(1, 31):
+            head = json.dumps({"t": "film", "n": n, "key": n == 1}).encode()
+            data = bytes([n]) * (200_000 if n == 1 else 9_000)
+            w.hub.session.media(struct.pack(">BdI", 4, 1.0, n) + struct.pack(">H", len(head)) + head + data)
+        want = [[n, 200_000 if n == 1 else 9_000, n, n] for n in range(1, 31)]
+        ok(
+            "the screen's video arrives whole and in order",
+            began and await soon(lambda: t.js("reel.length===30"), 8) and await t.js("reel") == want,
+            await t.js("JSON.stringify(reel).slice(0,300)"),
+        )
+        await t.js("cams.delete('mac+');post({t:'film',on:false});1")
+        ok("and ends when nobody looks", await soon(lambda: not ph.viewer, 5) is not None and not ph.viewer)
 
         # ---- what the server has
         await asyncio.sleep(0.5)

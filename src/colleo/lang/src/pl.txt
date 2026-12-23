@@ -1772,3 +1772,97 @@ Colleo słucha, gdy przytrzymujesz klawisz rozmowy, żebyś mógł wydawać pole
 Colleo może zamieniać Twój głos na tekst za pomocą rozpoznawania mowy Apple na tym Macu. Nic nie jest w tym celu wysyłane.
 Colleo używa Apple Events do sterowania aplikacjami na Twoim Macu, gdy o to poprosisz.
 Colleo używa Dostępności, żeby naciskać przyciski i pisać w aplikacjach za Ciebie oraz zatrzymać się, gdy tylko dotkniesz myszy lub klawiatury.
+Jak ma działać Colleo?
+Przeglądarka Colleo
+Jeszcze niedostępna na tym komputerze.
+Pobieranie. Możesz w tym czasie kontynuować.
+Nowsza wersja jest gotowa do zainstalowania.
+Zainstalowano. Twój zespół używa jej do stron internetowych.
+Zalecane. Około {0} MB, od Google i Colleo.
+Zatrzymuje pobieranie
+Zainstaluj
+Uaktualnij przeglądarkę Colleo
+Zainstaluj przeglądarkę Colleo
+#1701
+Pobiera przeglądarkę, której Twój zespół używa do stron internetowych
+Szybciej na stronach
+Colleo odczytuje strony bezpośrednio, zamiast patrzeć na zrzuty ekranu.
+Działa w tle
+Twoja przeglądarka i mysz zostają dla Ciebie.
+Pyta przed trwałymi zmianami
+Wysyłanie, kupowanie, publikowanie i usuwanie czekają na Twoją zgodę.
+Wie tylko tyle, ile jej podasz
+Zaczyna wylogowana. W Ustawieniach możesz się zalogować lub skopiować pojedyncze logowania ze swojej przeglądarki.
+Jakiej przeglądarki używa Twój zespół
+Własna przeglądarka w tle, niezależna od Twojej.
+Moja Ardia
+Działa w używanej przez Ciebie przeglądarce Ardia, z Twoimi logowaniami. Najpierw zezwól na polecenie ardia w ustawieniach Ardii.
+Strony są otwierane na ekranie, jak w każdej innej aplikacji.
+Zapomnij wszystkie logowania
+Zapomnij teraz
+Zapomnij…
+Usuń przeglądarkę i jej logowania
+Strony, na których jesteś zalogowany
+Zamknij okno, gdy skończysz, aby zespół mógł kontynuować.
+#1721
+Zaloguj się samodzielnie w oknie, którego nikt inny nie widzi ani nie obsługuje
+Zaloguj się…
+Skopiuj pojedyncze logowania ze swojej przeglądarki
+Skopiowano: {0}. Niektóre strony mogą nadal wymagać ponownego zalogowania.
+Twój zespół może korzystać z każdej strony, na której jesteś tu zalogowany. Logowania pozostają w prywatnym folderze na tym Macu, nie w Pęku kluczy. Włącz FileVault, aby nikt nie mógł ich odczytać z dysku.
+Kopiuj logowania
+Nie znaleziono przeglądarki, z której Colleo może kopiować. Safari i Firefox nie są obsługiwane.
+Z której przeglądarki skopiować?
+Z których stron zespół może korzystać jako Ty?
+Wybierz tylko to, czego wymaga zadanie. Lepiej pomiń bank i główną pocztę.
+Szukaj stron
+Kopiuj logowania ({0})
+macOS poprosi o hasło, aby otworzyć klucz {0}. Colleo nigdy go nie widzi. W {1} nic się nie zmienia.
+Przeglądarka Colleo
+Otwórz tę stronę w oknie
+Wszystkie kroki gotowe. Ćwiczenia, opcjonalne.
+Daj jej przeglądarkę
+Opcjonalne i zalecane. Twój zespół zyska własną przeglądarkę do stron.
+Miejsce, w którym zespół pracuje na stronach.
+Zalecane. Pobierane raz.
+#1741
+Użyj lżejszej wersji WebKit bez pobierania
+Użyj wersji WebKit
+Używa silnika, który jest już na tym Macu
+Zmiana silnika. Twoje logowania zostaną przeniesione.
+Silnik
+Działa z większością stron.
+Działa z większością stron. Do pobrania ok. {0} MB.
+Jest już na tym Macu i zużywa znacznie mniej pamięci. Niektóre strony mogą działać inaczej.
+Po zmianie silnika Twoje logowania zostaną przeniesione. Nieużywane strony są usypiane, aby oszczędzać pamięć i baterię.
+Dodaj Colleo na to urządzenie
+Własna ikona, pełny ekran i powiadomienia
+Strona w górę
+Strona w dół
+Podczas pisania
+Najpierw napisz
+Klawisze strzałek
+Opcje klawiatury
+Ukryj te klawisze
+Pokaż klawisze
+Otwórz Colleo z ekranu początkowego i wpisz tam kod z Maca.
+#1761
+Przewiń w dół i stuknij „Do ekranu początkowego”. Jeśli jej nie ma, stuknij najpierw „Zobacz więcej”.
+Pozostaw opcję „Otwórz jako aplikację webową” włączoną i stuknij Dodaj.
+Ta strona jest otwarta w innej aplikacji. Otwórz ją w Safari: stuknij menu tej aplikacji i wybierz otwarcie w przeglądarce.
+Stuknij Udostępnij.
+Stuknij Udostępnij obok paska adresu.
+Stuknij Udostępnij w prawym górnym rogu.
+Stuknij Udostępnij na dole. Jeśli widzisz zamiast tego trzy kropki, stuknij je najpierw.
+Stuknij trzy kropki w przeglądarce.
+Stuknij „Dodaj do ekranu głównego” lub „Zainstaluj aplikację”.
+Stuknij Zainstaluj.
+Otwórz Colleo z ekranu początkowego.
+W menu Plik w Safari wybierz „Dodaj do Docka”.
+Kliknij Dodaj.
+Otwórz Colleo z Docka.
+Kliknij ikonę instalacji na końcu paska adresu.
+Kliknij Zainstaluj.
+Colleo jest zainstalowane. Otwórz je z ekranu początkowego.
+Colleo zyska własną ikonę, otworzy się na pełnym ekranie i będzie mogło wysyłać Ci powiadomienia.
+Zainstaluj Colleo

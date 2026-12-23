@@ -157,7 +157,7 @@ struct OnboardingView: View {
     /// The mist band with art; the agent and voice pages carry the most and have none.
     var heroHeight: CGFloat {
         switch flow.step {
-        case .agent, .voice, .team: return 0
+        case .agent, .voice, .browser, .team: return 0
         case .share: return 150
         case .permissions: return 132
         case .practice: return Self.practiceHeight
@@ -195,7 +195,7 @@ struct OnboardingView: View {
         }
     }
 
-    /// "Colleo" with mini status orb and the four steps as frosted pills.
+    /// "Colleo" with mini status orb and the five steps as frosted pills.
     var topBar: some View {
         HStack(spacing: 10) {
             AppMark(size: 28)
@@ -231,7 +231,7 @@ struct OnboardingView: View {
     }
 
     var progressLabel: String {
-        guard let tab = flow.step.tab else { return "All four steps done. Practice, optional." }
+        guard let tab = flow.step.tab else { return "All steps done. Practice, optional." }
         return "Step \(tab.number) of \(OnboardingFlow.tabCount): \(tab.name)"
             + (flow.step == .share ? ", what is sent" : "")
     }
@@ -304,6 +304,7 @@ struct OnboardingView: View {
                 ? Copy(title: "All allowed", subtitle: "Colleo can see, hear and act. Nothing more to do here.")
                 : Copy(title: "Let Colleo see, hear and act", subtitle: "Allowed ones fold away. Each button opens the right page in System Settings.")
         case .voice: return Copy(title: "Talk to it", subtitle: "Pick a speech model to keep your voice on this Mac. Answers appear written on screen.")
+        case .browser: return Copy(title: "Give it a browser", subtitle: "Optional, and recommended. Your team gets its own browser for websites.")
         case .team: return Copy(title: "Meet your team", subtitle: "Colleagues do the real project work. Set them up one by one; one is enough to start.")
         case .practice: return Copy(title: "Try it safely", subtitle: "Optional. A practice app, right here; nothing on your Mac is touched.")
         }
@@ -315,6 +316,7 @@ struct OnboardingView: View {
         case .share: shareStep
         case .permissions: permissionsStep
         case .voice: voiceStep
+        case .browser: BrowserSetup(plugin: state.browser)
         case .team: TeamSetup(team: state.team)
         case .practice: practiceStep
         }
@@ -432,10 +434,45 @@ struct OnboardingView: View {
                 }
             }
         }
+        modeChoice.padding(.top, 14)
         if grantedCount < 3 {
             Text("Not now? Continue, and turn them on later in Settings > Privacy. If macOS asks to quit and reopen, setup comes back here.")
                 .font(.callout).foregroundStyle(OB.ink2).padding(.top, 12).fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// Background or Drive: who moves the pointer. Drive never starts unless
+    /// the user picks it here or in Settings.
+    var modeChoice: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("How should Colleo work?").font(.system(.title3, weight: .semibold)).foregroundStyle(OB.ink)
+            HStack(alignment: .top, spacing: 10) {
+                modeCard(.background, icon: "macwindow.on.rectangle")
+                modeCard(.drive, icon: "cursorarrow.motionlines")
+            }
+        }
+    }
+
+    func modeCard(_ m: InputMode, icon: String) -> some View {
+        let on = (state.mode == .drive) == (m == .drive)
+        return Button { state.chooseMode(m) } label: {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(OB.ink).frame(width: 26)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(m.title).font(.system(.body, weight: .semibold)).foregroundStyle(OB.ink)
+                    Text(m.note).font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(RoundedRectangle(cornerRadius: 14).fill(on ? OB.cardOn : OB.card))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(on ? OB.action : OB.line, lineWidth: on ? 2 : 1))
+            .contentShape(RoundedRectangle(cornerRadius: 14))
+        }
+        .buttonStyle(.plain)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityAddTraits(on ? .isSelected : [])
+        .obControl(m.title, hint: m.note)
     }
 
     /// An allowed permission, folded to one line.
@@ -622,7 +659,7 @@ struct OnboardingView: View {
         ZStack {
             OB.sky(scheme)
             switch flow.step {
-            case .agent, .voice, .team: EmptyView()
+            case .agent, .voice, .browser, .team: EmptyView()
             case .share: ShareArt(recipients: state.shownRecipients, privateApp: state.captureMode == .app ? (state.sharedApp ?? "One app") : nil)
             case .permissions: PermissionsArt(granted: grants)
             case .practice: PracticeStage(phase: guide)

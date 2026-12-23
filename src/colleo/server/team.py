@@ -23,8 +23,10 @@ import uuid
 from contextlib import suppress
 from pathlib import Path
 
-from .. import accounts
+from .. import accounts, browser
 from .. import workplan as wp
+from ..browser.rules import Refused
+from ..browser.tool import Web, shared
 from ..decide import Question, get_decider
 from ..memory import MemoryRefused, UserMemory
 from ..phone.link import Phone
@@ -374,7 +376,11 @@ class TeamHub:
         tools = {
             "command": sys.executable,
             "args": ["-I", "-m", "colleo", "colleague-tools"],
-            "env": {"COLLEAGUE_SOCKET": str(sock), "COLLEAGUE_TOKEN": token},
+            "env": {
+                "COLLEAGUE_SOCKET": str(sock),
+                "COLLEAGUE_TOKEN": token,
+                "COLLEO_BROWSE": "1" if browser.chosen() != browser.OFF else "0",
+            },
         }
         env = lock.child_env(tmp, env={**os.environ, "PATH": chatgpt.child_env(exe)["PATH"]})
         return engines.ENGINES[who.engine](
@@ -407,6 +413,8 @@ class TeamHub:
     async def _tool(self, o, who, name, args):
         if name == "recall":
             return self.recall(str(args.get("path") or ""))
+        if name == "browse":
+            return await self._browse(o, who, args.get("steps"))
         if name == "look_at_screen":
             s = self.desks.get(who) or self.session
             if s is None:
@@ -417,6 +425,30 @@ class TeamHub:
                 raise ValueError("you do not belong to this project any more")
             return await getattr(self, f"_{name}")(o, who, args)
         return await o.tool(who, name, args)
+
+    async def _browse(self, o, who, steps) -> dict:
+        """A colleague's own tabs in the background browser."""
+        if who not in o.desks:
+            raise ValueError("you do not belong to this project any more")
+        name = o.name(who)
+
+        async def ask(what):
+            s = self.session
+            if s is None:
+                raise Refused("the user is not here to allow it. Ask with ask_user and go on with other work")
+            key, left = uuid.uuid4().hex, 120
+            what = f"{name}: {what}"
+            yes = await s.request(key, "confirm.request", left, confirm_id=key, cmd_id=None, summary=what, countdown_s=left)
+            return yes is True
+
+        async def shown(now):
+            if self.session is not None:
+                now = now | {"jpeg": base64.b64encode(now["jpeg"]).decode()}
+                await self.session.emit("browser.view", who=who, **now)
+
+        web = Web(shared(), f"c-{o.project.id[:12]}-{who[:12]}", ask, lambda: not o.go.is_set(), shown)
+        reply = await web.run(steps)
+        return reply | ({"jpeg": base64.b64encode(reply["jpeg"]).decode()} if "jpeg" in reply else {})
 
     # ------------------------------------------------------------ the board
     def _board_dir(self, o) -> Path:

@@ -1626,6 +1626,13 @@ def build_parser() -> argparse.ArgumentParser:
     mcp = sub.add_parser("mcp", help="expose local brain tools over stdio or HTTP")
     mcp.add_argument("--http", metavar="127.0.0.1:8766")
     mcp.set_defaults(func=cmd_mcp)
+    web = sub.add_parser("browser", help="the browser plugin: install it, sign in to websites, or remove it")
+    web.add_argument(
+        "action",
+        choices=["status", "install", "remove", "use", "core", "show", "hide", "sign-in", "sources", "sites", "copy", "forget"],
+    )
+    web.add_argument("more", nargs="*")
+    web.set_defaults(func=cmd_browser)
     # Started by a colleague's coding agent (server/team.py), not by people.
     sub.add_parser("colleague-tools").set_defaults(func=cmd_colleague_tools)
     sub.add_parser("chore-tools").set_defaults(func=cmd_chore_tools)
@@ -1972,6 +1979,95 @@ def cmd_speech_model(args):
         print(f"error {exc}", flush=True)
         return 1
     print("ready", flush=True)
+    return 0
+
+
+def cmd_browser(args):
+    """The browser plugin, for Colleo.app and the terminal. Prints one JSON
+    line per answer; install prints "progress 0.42" lines, then "ready" or
+    "error <why>"."""
+    import signal
+    import threading
+
+    from . import browser
+    from .browser import bridge, engine, install, signins
+
+    def out(**value):
+        print(json.dumps(value), flush=True)
+
+    def state():
+        running = engine.Engine().running() or {}
+        out(
+            supported=install.supported(),
+            ready=install.ready() if browser.core() == browser.CHROMIUM else install.webkit_program() is not None,
+            chromium=install.ready(),
+            webkit=install.webkit_program() is not None,
+            core=browser.core(),
+            ardia=install.ready(kit_only=True),
+            update=install.outdated(),
+            use=browser.chosen(),
+            window=running.get("how") in (engine.SHOWN, engine.SIGN_IN),
+            size_mb=round(sum((install.pin(p) or {}).get("size", 0) for p in (install.KIT, install.ENGINE)) / 1e6),
+        )
+
+    act, rest = args.action, args.more
+    if act == "install" and threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # Cancel in the app: leave through the cleanup
+    shown = -1
+
+    def progress(p):
+        nonlocal shown
+        if int(p * 100) > shown:
+            shown = int(p * 100)
+            print(f"progress {p:.2f}", flush=True)
+
+    try:
+        if act == "install":
+            install.install(progress, kit_only=rest == ["ardia"])
+            print("ready", flush=True)
+        elif act == "remove":
+            install.remove()
+            print("missing", flush=True)
+        elif act == "use" and rest and rest[0] in (browser.OWN, browser.ARDIA, browser.OFF):
+            browser.save_settings(use=rest[0])
+            state()
+        elif act == "core" and rest and rest[0] in (browser.CHROMIUM, browser.WEBKIT):
+            if rest[0] == browser.CHROMIUM and not install.ready():
+                raise install.InstallError("Chromium is not installed yet.")
+            if rest[0] == browser.WEBKIT and install.webkit_program() is None:
+                raise install.InstallError("WebKit is not available for this computer.")
+            asyncio.run(bridge.change(rest[0]))
+            if "use" not in browser.settings():
+                browser.save_settings(use=browser.OWN)
+            state()
+        elif act in ("show", "sign-in"):
+            from .browser.rules import address
+
+            urls = [address(u) for u in rest[:5]]
+            how = engine.SHOWN if act == "show" else engine.SIGN_IN
+            engine.Engine().open_now(how, urls)
+            state()
+        elif act == "hide":
+            engine.Engine().stop_now()  # started again without a window when it is needed
+            state()
+        elif act == "sources":
+            out(sources=signins.sources())
+        elif act == "sites" and rest:
+            out(sites=signins.sites(rest[0]))
+        elif act == "copy" and rest:
+            wanted = json.loads(sys.stdin.read() or "[]")
+            out(copied=asyncio.run(signins.copy(rest[0], [str(x) for x in wanted])))
+        elif act == "forget":
+            asyncio.run(signins.clear())
+            state()
+        elif act == "status":
+            state()
+        else:
+            print("error Unknown browser command", flush=True)
+            return 2
+    except (install.InstallError, engine.EngineBusy, signins.SignInError, ValueError, OSError, TimeoutError) as exc:
+        print(f"error {exc}", flush=True)
+        return 1
     return 0
 
 

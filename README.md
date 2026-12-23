@@ -2,6 +2,8 @@
 
 <p align="center"><b>Your computer, with colleagues.</b></p>
 
+<p align="center">Built on <a href="https://github.com/walidboulanouar/freefall"><b>Freefall</b></a> by Walid Boulanouar and its contributors (MIT).<br>Colleo grew out of their open-source work. It is a separate project, not made or endorsed by them.</p>
+
 <p align="center"><a href="https://colleo.ideastone.tech"><img src="docs/img/demo.png" alt="Three colleagues build a bakery website. One of them asks how it should feel and offers four choices." width="760"></a></p>
 
 <p align="center"><a href="https://colleo.ideastone.tech"><b>Try it in your browser</b></a> (a one-minute demo with made-up jobs) · <a href="https://github.com/chengmatt416/colleo/releases/latest">Download</a></p>
@@ -10,7 +12,7 @@ Colleo is an agent for Mac, Windows and Linux (Windows and Linux in preview). It
 
 ## Install
 
-Version 0.4.1 (23 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
+Version 0.5.0 (23 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
 
 One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
 
@@ -127,6 +129,7 @@ flowchart LR
 - **Answer from the keyboard (Mac app).** Once you stop typing, a question takes the keyboard: Return allows, Esc denies, arrows or 1-4 choose.
 - **Strokes and games (Mac app).** One `drag` line can follow a whole curve with its own speed, easing, wobble and pen pressure. One `react` line watches part of the screen and answers with keys or clicks on the Mac, without a model call.
 - **Commands run as they stream.** The planner writes one command per line (`click`, `type`, `press`, `drag`, `scroll`, ...) and each line runs the moment it is complete.
+- **A browser for your team (Mac app, optional).** Install Colleo Browser in setup or Settings > Browser, as Chromium (works with the most websites) or as WebKit (no download, much less memory; sign-ins move along when you change), and websites are used in the background, much faster than through the screen. It reads several pages at once, fills in forms, and asks before a step that sends, buys, posts or deletes, also in Auto mode. Sign in to a website once yourself, or copy single sign-ins from Chrome, Arc, Brave, Edge, Vivaldi or Opera. If you use [Ardia](https://github.com/ardia-browser/ardia), your team can work in it instead.
 - **Fast decision model.** Bounded questions (is this speech for me, is the step done, is this action risky, is the plan stale) go to a typed decision backend: OpenAI Decisions, structured output from any provider, TypeSafe, or an offline heuristic.
 - **Realtime and computer-use models.** OpenAI Realtime, Gemini Live and Gemini Computer Use are supported providers.
 - **Live mode (preview).** An always-on voice and screen session: one realtime model hears you, watches the screen and acts through tools while you talk. See [Live mode](#live-mode-preview).
@@ -502,6 +505,7 @@ The Windows and Linux previews do the same in the terminal. A run with `--text` 
 | DeepSeek, if it is your model, no OpenAI key is saved and no speech model on this Mac is selected | Push-to-talk audio | Per push to talk |
 | OpenAI, if its key is saved | Push-to-talk audio, unless a speech model on this Mac is selected; the action and frame for the safety check | Per push to talk; per click or typed text |
 | Your own Cloudflare account, only if you set up the phone app | Projects, plans, team chat, board files, questions, and the titles and replies of your tasks; a live window or your screen only while you watch it; clicks and typed text only while you control your Mac, never stored. Behind your sign-in, but not end-to-end encrypted | On every change while the phone app is set up |
+| Your model, or the tool of the colleague at work, if you installed the browser plugin | The text of the web pages it opens, and pictures of them when it asks for one. Sign-ins and cookies stay in the browser | While it uses the browser |
 | The notification service of your phone (Apple, Google or Mozilla) | An encrypted message it cannot read | When something needs you or is finished |
 
 A local model keeps it all on your Mac. Settings > Privacy switches between the whole screen and Private mode.
@@ -547,7 +551,7 @@ Replace the example URL with your gateway URL; for a gateway on another host, us
 
 **The app says it cannot find its brain.** Run `make app` in the Colleo folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.4.1 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
+**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.5.0 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 <a id="intel-mac"></a>**Intel Mac?** Not supported, and not tested; Colleo says so plainly instead of failing. `Colleo-macOS.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). Colleo does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
 
@@ -573,5 +577,7 @@ make test                     # Python tests, then Swift tests (CI runs the same
 MIT. See [LICENSE](LICENSE).
 
 Colleo is based on the open-source project [Freefall](https://github.com/walidboulanouar/freefall) (MIT). It is a separate project, not made or endorsed by the Freefall contributors.
+
+The optional browser plugin is a separate download: Chrome for Testing from Google, and a control program built from [Ardia plugins](https://github.com/ardia-browser/plugins) (Apache 2.0) with the changes in [browser/colleo.patch](browser/colleo.patch); see [browser/NOTICE](browser/NOTICE). Colleo is not made or endorsed by the makers of Ardia.
 
 The optional pointer lane talks to [Dexter-1 0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) by Steelman Labs, whose model and [server code](https://github.com/Steelman-Labs/dexter) are licensed under Apache 2.0. Neither is bundled; you run the server yourself.

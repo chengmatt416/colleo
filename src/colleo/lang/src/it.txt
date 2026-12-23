@@ -1772,3 +1772,97 @@ Colleo ti ascolta mentre tieni premuto il tasto per parlare, così puoi chiedere
 Colleo può trasformare la tua voce in testo con il riconoscimento vocale di Apple su questo Mac. Non viene inviato nulla.
 Colleo usa gli Eventi Apple per controllare le app sul tuo Mac quando glielo chiedi.
 Colleo usa Accessibilità per premere pulsanti e scrivere nelle app al posto tuo, e si ferma appena tocchi il mouse o la tastiera.
+Come dovrebbe funzionare Colleo?
+Colleo Browser
+Non ancora disponibile per questo computer.
+Download in corso. Puoi continuare nel frattempo.
+È disponibile una nuova versione da installare.
+Installato. Il tuo team lo usa per i siti web.
+Consigliato. Circa {0} MB, da Google e Colleo.
+Interrompe il download
+Installa
+Aggiorna Colleo Browser
+Installa Colleo Browser
+#1701
+Scarica il browser che il tuo team usa per i siti web
+Più veloce sui siti web
+Colleo legge le pagine direttamente invece di guardare le immagini dello schermo.
+Lavora in background
+Il tuo browser e il tuo mouse restano tuoi.
+Chiede prima di ogni azione definitiva
+Invii, acquisti, pubblicazioni ed eliminazioni attendono la tua conferma.
+Sa solo ciò che gli dai
+Parte senza accessi. In Impostazioni puoi accedere o copiare singoli accessi dal tuo browser.
+Quale browser usa il tuo team
+Un browser tutto suo in background, separato dal tuo.
+Il mio Ardia
+Funziona nel browser Ardia che usi, con i tuoi accessi. Consenti prima il comando ardia nelle impostazioni di Ardia.
+I siti web vengono usati sul tuo schermo, come qualsiasi altra app.
+Dimentica tutti gli accessi
+Dimentica ora
+Dimentica…
+Rimuovi il browser e i suoi accessi
+Siti web a cui hai effettuato l'accesso
+Chiudi la finestra quando hai finito, così il tuo team può continuare.
+#1721
+Accedi tu stesso, in una finestra che nessun altro può vedere o controllare
+Accedi…
+Copia singoli accessi dal tuo browser
+Copiati: {0}. Alcuni siti potrebbero comunque chiederti di accedere di nuovo.
+Il tuo team può usare ogni sito web a cui hai effettuato l'accesso qui. Gli accessi restano in una cartella privata su questo Mac, non nel Portachiavi. Attiva FileVault così nessuno potrà leggerli dal disco.
+Copia accessi
+Nessun browser trovato da cui Colleo possa copiare. Safari e Firefox non sono supportati.
+Da quale browser copiare?
+Quali siti web può usare il tuo team al posto tuo?
+Scegli solo ciò che serve per un'attività. Meglio escludere la banca e l'email principale.
+Cerca siti web
+Copia {0} accessi
+macOS ti chiederà la password per aprire la chiave di {0}. Colleo non vede mai questa password. Nulla cambia in {1}.
+Il browser di Colleo
+Apri questa pagina in una finestra
+Tutti i passaggi completati. Pratica, facoltativa.
+Dagli un browser
+Facoltativo, ma consigliato. Il tuo team ottiene un browser tutto suo per i siti web.
+Dove il tuo team lavora sui siti web.
+Consigliato. Scaricato una sola volta.
+#1741
+Usa la versione WebKit più leggera, senza download
+Usa la versione WebKit
+Usa il motore già presente su questo Mac
+Cambio motore. I tuoi accessi vengono mantenuti.
+Motore
+Funziona con la maggior parte dei siti web.
+Funziona con la maggior parte dei siti web. Circa {0} MB da scaricare.
+Già su questo Mac e usa molta meno memoria. Alcuni siti web potrebbero comportarsi diversamente.
+I tuoi accessi vengono mantenuti quando cambi motore. Le pagine restano a riposo quando nessuno le usa, per risparmiare memoria e batteria.
+Aggiungi Colleo a questo dispositivo
+Icona dedicata, schermo intero e notifiche
+Pagina su
+Pagina giù
+Mentre scrivi
+Scrivi prima
+Tasti freccia
+Opzioni tastiera
+Nascondi questi tasti
+Mostra i tasti
+Apri Colleo dalla schermata Home e inserisci lì il codice del tuo Mac.
+#1761
+Scorri verso il basso e tocca “Aggiungi alla schermata Home”. Se non c’è, tocca prima “Vedi altro”.
+Lascia attivo “Apri come app web” e tocca Aggiungi.
+Questa pagina è aperta dentro un’altra app. Aprila in Safari: tocca il menu di questa app e scegli di aprirla nel browser.
+Tocca Condividi.
+Tocca Condividi, accanto all’indirizzo.
+Tocca Condividi in alto a destra.
+Tocca Condividi in basso. Se vedi tre puntini, toccali prima.
+Tocca i tre puntini del browser.
+Tocca “Aggiungi a schermata Home” o “Installa app”.
+Tocca Installa.
+Apri Colleo dalla schermata Home.
+Nel menu File di Safari, scegli “Aggiungi al Dock”.
+Fai clic su Aggiungi.
+Apri Colleo dal Dock.
+Fai clic sull’icona di installazione a destra dell’indirizzo.
+Fai clic su Installa.
+Colleo è installato. Aprilo dalla schermata Home.
+Colleo ha la sua icona, si apre a schermo intero e può inviarti notifiche.
+Installa Colleo

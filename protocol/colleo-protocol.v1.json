@@ -74,10 +74,10 @@
           "session.create", "input.text.append", "input.audio.end", "computer.command.results", "computer.input.nack",
           "task.activate", "task.dismiss", "task.finish", "confirm.reply", "decision.reply", "clarify.reply", "takeover.reply", "takeover.set", "task.pause", "task.resume", "speech.result", "judge.reply", "decide.reply", "settings.state", "plan.set", "plan.reply", "team.command", "client.state", "media.frame.meta",
           "live.start", "live.stop", "ax.result", "ax.elements", "memory.set", "answer.insert", "draw.event", "routines.set",
-          "session.created", "computer.label.updated", "computer.commands", "computer.safety.started",
+          "session.created", "browser.view", "computer.label.updated", "computer.commands", "computer.safety.started",
           "computer.safety.finished", "confirm.request", "decision.request", "clarify.request", "ink.draw", "say", "task.updated", "clock.report", "error",
           "live.state", "live.transcript", "live.activity", "ax.query", "run.state", "takeover.request", "voice.routed", "speech.request", "judge.request", "decide.request", "settings.set", "plan.updated",
-          "team.updated", "team.news", "team.voice", "team.desk", "team.memory", "team.phone", "phone.local", "phone.hands", "request.closed"
+          "team.updated", "team.news", "team.voice", "team.desk", "team.memory", "team.phone", "phone.local", "phone.hands", "phone.film", "request.closed"
         ]},
         "id": {"type": "string", "minLength": 1, "maxLength": 128},
         "session": {"type": ["string", "null"], "maxLength": 128},
@@ -106,6 +106,7 @@
         {"if": {"properties": {"type": {"const": "draw.event"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/DrawEvent"}}}},
         {"if": {"properties": {"type": {"const": "session.created"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/SessionCreated"}}}},
         {"if": {"properties": {"type": {"const": "computer.label.updated"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/LabelUpdated"}}}},
+        {"if": {"properties": {"type": {"const": "browser.view"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/BrowserView"}}}},
         {"if": {"properties": {"type": {"const": "computer.commands"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/Commands"}}}},
         {"if": {"properties": {"type": {"enum": ["computer.safety.started", "computer.safety.finished"]}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/SafetyEvent"}}}},
         {"if": {"properties": {"type": {"const": "confirm.request"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/ConfirmRequest"}}}},
@@ -141,6 +142,7 @@
         {"if": {"properties": {"type": {"const": "team.memory"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/TeamMemory"}}}},
         {"if": {"properties": {"type": {"const": "team.phone"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/TeamPhone"}}}},
         {"if": {"properties": {"type": {"const": "phone.local"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/PhoneLocal"}}}},
+        {"if": {"properties": {"type": {"const": "phone.film"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/PhoneFilm"}}}},
         {"if": {"properties": {"type": {"const": "phone.hands"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/PhoneHands"}}}},
         {"if": {"properties": {"type": {"const": "request.closed"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/RequestClosed"}}}},
         {"if": {"properties": {"type": {"const": "run.state"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/RunState"}}}},
@@ -445,9 +447,22 @@
       "type": "object", "required": ["label"], "additionalProperties": false,
       "properties": {
         "label": {"type": "string", "description": "\"Listening\" is the resting label: the brain sends it between tasks whether or not the client's microphone is open, and a client drops its pending commands and releases held input on it (as on \"Paused\"). A client shows it as listening only while its microphone is capturing, and as idle otherwise.", "examples": ["Listening", "Thinking", "Working", "Paused", "Waiting for you", "Idle"]},
-        "detail": {"type": "string"}
+        "detail": {"type": "string"},
+        "offscreen": {"type": "boolean", "description": "true: this task has touched nothing on the screen yet, or works in the background browser now. The user's own mouse and keys take nothing over until the next commands arrive; if the user is busy at that moment, the client pauses instead of running them."}
       },
       "examples": [{"label": "Listening"}]
+    },
+    "BrowserView": {
+      "x-events": ["browser.view"], "x-direction": "brain-to-client", "x-swift": "BrowserView",
+      "description": "What the background browser shows after a helper's steps. A client without a place for it ignores it.",
+      "type": "object", "required": ["url", "title", "jpeg"], "additionalProperties": false,
+      "properties": {
+        "url": {"type": "string"},
+        "title": {"type": "string"},
+        "jpeg": {"type": "string", "contentEncoding": "base64"},
+        "who": {"type": "string", "description": "The colleague whose tab it is; absent: Colleo itself."}
+      },
+      "examples": [{"url": "https://example.com/", "title": "Example Domain", "jpeg": "/9j/"}]
     },
     "Commands": {
       "x-events": ["computer.commands"], "x-direction": "brain-to-client", "x-swift": "CommandsEvent",
@@ -635,7 +650,7 @@
       "description": "What the user does with their virtual colleagues, from the app that started the brain only. colleague.save/remove edit the team; say: a chat message; walkie: spoken words, a name first or the last one heard; project.new: text is the title, to its colleagues, ok starts a version history in a folder without one; project.work: plan text for a project; project.save: its title and colleagues; open: show a project, which starts nothing; decide: the answer to a project ask by its id, in text; away: nobody is at the Mac, so screen work put off until then may start; merge brings the finished work the user was shown into their folder; meeting.end without ok shows the minutes, with ok confirms them, a second end without ok drops them. memory.* view and edit what is remembered about the user; memory with ok turns it on or off. phone.setup puts the phone server into the user's own Cloudflare account, with secret as its API token (used once, never stored); phone.show asks for its state; phone.code makes a pairing code; phone.remove unpairs id; phone.screen with ok lets phones see this screen; phone.control with ok lets them use this mouse and keyboard; phone.hands answers phone.hands on (ok, or text says why not) and, with ok false, ends it here; phone.off removes all phones and their data. phone.local: text is a JSON message of the phone app shown on an iPad used as a second screen, as the phone server would pass it on. A refusal comes back as error with code team.",
       "type": "object", "required": ["action"], "additionalProperties": false,
       "properties": {
-        "action": {"enum": ["colleague.save", "colleague.remove", "project.new", "project.work", "project.save", "project.remove", "board.add", "board.remove", "say", "walkie", "decide", "away", "pause", "resume", "stop", "merge", "open", "problem.close", "meeting.start", "meeting.say", "meeting.end", "memory", "memory.list", "memory.save", "memory.forget", "memory.clear", "phone.setup", "phone.hosted", "phone.cancel", "phone.show", "phone.code", "phone.remove", "phone.screen", "phone.control", "phone.hands", "phone.off", "phone.local"]},
+        "action": {"enum": ["colleague.save", "colleague.remove", "project.new", "project.work", "project.save", "project.remove", "board.add", "board.remove", "say", "walkie", "decide", "away", "pause", "resume", "stop", "merge", "open", "problem.close", "meeting.start", "meeting.say", "meeting.end", "memory", "memory.list", "memory.save", "memory.forget", "memory.clear", "phone.setup", "phone.hosted", "phone.cancel", "phone.show", "phone.code", "phone.remove", "phone.screen", "phone.control", "phone.film", "phone.hands", "phone.off", "phone.local"]},
         "id": {"type": "string", "maxLength": 200},
         "text": {"type": "string", "maxLength": 12000},
         "to": {"type": "array", "maxItems": 8, "items": {"type": "string"}, "description": "Colleague ids."},
@@ -830,6 +845,13 @@
       "x-events": ["phone.local"], "x-direction": "brain-to-client", "x-swift": "PhoneLocal",
       "description": "A message for the phone app that runs inside the Mac app (iPad as a second screen), the same the phone server sends. In hello and put, files names where each picture is on this computer, for the app only: the page gets the names.",
       "type": "object", "required": ["message"], "additionalProperties": false, "properties": {"message": {"type": "object"}}, "examples": [{"message": {"t": "drop", "key": "chat:1"}}]
+    },
+    "PhoneFilm": {
+      "x-events": ["phone.film"], "x-direction": "brain-to-client", "x-swift": "PhoneFilmCommand",
+      "description": "A paired phone looks at this screen, if the user allowed it on this computer. on true: send it as video, binary media kind 4: two bytes with the length of a JSON head, the head {t: film, n, key, and with key codec, avcc, w, h}, one H.264 picture. A client without video answers team.command phone.film with ok false, or not at all: the phone then asks for single pictures. on false: stop. seen: the phone has shown picture n; key: it needs a whole picture.",
+      "type": "object", "additionalProperties": false,
+      "properties": {"on": {"type": "boolean"}, "fps": {"type": "integer"}, "seen": {"type": "integer"}, "key": {"type": "boolean"}},
+      "examples": [{"on": true, "fps": 30}, {"seen": 41}, {"key": true}]
     },
     "PhoneHands": {
       "x-events": ["phone.hands"], "x-direction": "brain-to-client", "x-swift": "PhoneHands",

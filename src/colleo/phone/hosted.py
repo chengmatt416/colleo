@@ -291,7 +291,7 @@ class Line:
             d = unseal(key, f"up|{id}", m["box"]) if key else None
         except (InvalidTag, ValueError):
             d = None
-        if not isinstance(d, dict) or d.get("t") not in ("do", "frame", "hands"):
+        if not isinstance(d, dict) or d.get("t") not in ("do", "frame", "film", "hands"):
             return gone
         waits = d["t"] == "do" and isinstance(d.get("cmd"), dict) and d["cmd"].get("action") in LATER
         if not waits and abs(time.time() - float(d.get("at") or 0) / 1000) > FRESH:

@@ -293,6 +293,14 @@ public struct RequestClosed: Codable, Equatable, Sendable {
     public var id: String
 }
 
+/// The paired phone that looks at this screen: start or stop its film, and what it has shown of it.
+public struct PhoneFilmCommand: Codable, Equatable, Sendable {
+    public var on: Bool?
+    public var fps: Int?
+    public var seen: Int?
+    public var key: Bool?
+}
+
 /// A phone starts (`on`) or stops using this Mac's mouse and keyboard, or uses them.
 public struct PhoneHands: Codable, Equatable, Sendable {
     public var on: Bool?

@@ -137,6 +137,7 @@ export class Room extends DurableObject {
     const { id } = ws.deserializeAttachment();
     if (m.t === "looking") ws.serializeAttachment({ id, looking: m.on === true });
     if (m.t === "frame") this.send(this.mac, { t: "frame", device: id, who: String(m.who), n: Number(m.n), edge: Number(m.edge) });
+    if (m.t === "film") this.send(this.mac, { t: "film", device: id, on: m.on, seen: m.seen, key: m.key });
     if (m.t === "hands" && Array.isArray(m.e) && text.length < 20_000) this.send(this.mac, { t: "hands", device: id, e: m.e }); // never stored
     if (m.t === "do") {
       const r = this.do(id, m.id, m.cmd);
@@ -201,6 +202,7 @@ export class Room extends DurableObject {
         this.send(this.phones(m.to), { ...m, to: undefined });
         break;
       case "hands":
+      case "film":
       case "voice":
         this.send(this.phones(m.to), { ...m, to: undefined });
         break;

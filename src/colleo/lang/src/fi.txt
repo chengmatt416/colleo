@@ -1772,3 +1772,97 @@ Colleo kuuntelee, kun pidät puhenäppäintä painettuna, jotta voit pyytää as
 Colleo voi muuntaa puheesi tekstiksi Applen puheentunnistuksella tässä Macissa. Mitään ei lähetetä muualle.
 Colleo ohjaa Macisi appeja Apple Eventsillä, kun pyydät sitä.
 Colleo käyttää Käyttöapua painikkeiden painamiseen ja kirjoittamiseen appeissa puolestasi sekä pysähtyy heti, kun kosket hiireen tai näppäimistöön.
+Miten Colleon tulisi toimia?
+Colleo-selain
+Ei vielä saatavilla tälle tietokoneelle.
+Ladataan. Voit jatkaa sillä välin.
+Uudempi versio on valmis asennettavaksi.
+Asennettu. Tiimisi käyttää sitä verkkosivuilla.
+Suositus. Noin {0} Mt, Googlelta ja Colleolta.
+Pysäyttää latauksen
+Asenna
+Päivitä Colleo-selain
+Asenna Colleo-selain
+#1701
+Lataa selaimen, jota tiimisi käyttää verkkosivuilla
+Nopeampi verkkosivuilla
+Colleo lukee sivuja suoraan sen sijaan, että se katsoisi kuvia näytöltäsi.
+Toimii taustalla
+Oma selaimesi ja hiiresi pysyvät sinun käytössäsi.
+Kysyy ennen mitään pysyvää
+Lähettäminen, ostaminen, julkaiseminen ja poistaminen odottavat hyväksyntääsi.
+Tietää vain sen, minkä annat sille
+Se alkaa uloskirjautuneena. Asetuksissa voit kirjautua sisään tai kopioida yksittäisiä kirjautumisia selaimestasi.
+Mitä selainta tiimisi käyttää
+Oma selain taustalla, erillään sinun selaimestasi.
+Oma Ardia
+Toimii käyttämässäsi Ardia-selaimessa, siellä olevilla kirjautumisillasi. Salli ensin ardia-komento Ardian asetuksissa.
+Verkkosivuja käytetään näytölläsi kuten mitä tahansa muuta appia.
+Unohda kaikki kirjautumiset
+Unohda nyt
+Unohda…
+Poista selain ja sen kirjautumiset
+Verkkosivut, joille olet kirjautunut
+Sulje ikkuna, kun olet valmis, jotta tiimisi voi jatkaa.
+#1721
+Kirjaudu sisään itse ikkunassa, jota kukaan muu ei näe tai ohjaa
+Kirjaudu sisään…
+Kopioi yksittäisiä kirjautumisia selaimestasi
+Kopioitu: {0}. Muutamat verkkosivut saattavat silti pyytää sinua kirjautumaan uudelleen.
+Tiimisi voi käyttää kaikkia verkkosivuja, joille olet täällä kirjautunut. Kirjautumiset pysyvät yksityisessä kansiossa tässä Macissa, eivät Avainnipussa. Laita FileVault päälle, jotta kukaan ei voi lukea niitä levyltä.
+Kopioi kirjautumiset
+Selainta, josta Colleo voisi kopioida, ei löytynyt. Safaria ja Firefoxia ei tueta.
+Mistä selaimesta kopioidaan?
+Mitä verkkosivuja tiimisi saa käyttää sinuna?
+Valitse vain ne, joita tehtävä tarvitsee. Pankki ja pääsähköposti kannattaa jättää pois.
+Etsi verkkosivuja
+Kopioi {0} kirjautumista
+macOS kysyy sitten salasanaasi avatakseen kohteen {0} avaimen. Colleo ei koskaan näe salasanaa. Mikään ei muutu kohteessa {1}.
+Colleon selain
+Avaa tämä sivu ikkunassa
+Kaikki vaiheet tehty. Harjoittele, valinnainen.
+Anna sille selain
+Valinnainen ja suositeltu. Tiimisi saa oman selaimen verkkosivuille.
+Missä tiimisi työskentelee verkkosivuilla.
+Suositus. Ladataan kerran.
+#1741
+Käytä kevyempää WebKit-versiota ilman latausta
+Käytä WebKit-versiota
+Käyttää tässä Macissa jo olevaa moottoria
+Vaihdetaan moottoria. Kirjautumisesi siirtyvät mukana.
+Moottori
+Toimii useimmilla verkkosivuilla.
+Toimii useimmilla verkkosivuilla. Ladattavaa noin {0} Mt.
+Jo tässä Macissa, ja käyttää paljon vähemmän muistia. Muutamat verkkosivut voivat toimia eri tavalla.
+Kirjautumisesi siirtyvät mukana, kun vaihdat moottoria. Sivut lepäävät, kun kukaan ei käytä niitä, jotta muistia ja akkua säästyy.
+Lisää Colleo tähän laitteeseen
+Oma kuvake, koko näyttö ja ilmoitukset
+Sivu ylös
+Sivu alas
+Kirjoitettaessa
+Kirjoita ensin
+Nuolinäppäimet
+Näppäimistövalinnat
+Kätke nämä näppäimet
+Näytä näppäimet
+Avaa Colleo Koti-valikosta ja syötä Macissasi näkyvä koodi.
+#1761
+Vieritä alas ja napauta ”Lisää Koti-valikkoon”. Jos sitä ei näy, napauta ensin ”Näytä lisää”.
+Pidä ”Avaa verkkosovelluksena” päällä ja napauta Lisää.
+Tämä sivu on auki toisessa apissa. Avaa se Safarissa: napauta tämän apin valikkoa ja valitse avaaminen selaimessa.
+Napauta Jaa.
+Napauta Jaa osoitteen vierestä.
+Napauta Jaa oikeassa yläkulmassa.
+Napauta Jaa alareunassa. Jos näet sen sijaan kolme pistettä, napauta ensin niitä.
+Napauta selaimesi kolmea pistettä.
+Napauta ”Lisää Koti-valikkoon” tai ”Asenna sovellus”.
+Napauta Asenna.
+Avaa Colleo Koti-valikosta.
+Valitse Safarin Arkisto-valikosta ”Lisää Dockiin”.
+Klikkaa Lisää.
+Avaa Colleo Dockista.
+Klikkaa asennuskuvaketta osoitteen oikeassa päässä.
+Klikkaa Asenna.
+Colleo on asennettu. Avaa se Koti-valikosta.
+Colleo saa oman kuvakkeen, avautuu koko näytölle ja voi lähettää sinulle ilmoituksia.
+Asenna Colleo

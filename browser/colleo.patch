@@ -1,0 +1,101 @@
+diff --git a/plugins/cli/ts/src/browse/commands/read.ts b/plugins/cli/ts/src/browse/commands/read.ts
+index d577bdf..18cb301 100644
+--- a/plugins/cli/ts/src/browse/commands/read.ts
++++ b/plugins/cli/ts/src/browse/commands/read.ts
+@@ -45,6 +45,41 @@ const VALUES_OF_ELEMENTS = `(...els) => els.map(${pierce.MASKED_VALUE_EXPR})`;
+ const BULK_ATTRS = "(s, n) => ardiaBrowse.queryAll(s).slice(0, 1000).map((el) => el.getAttribute(n))";
+ const BULK_BOXES = "(s) => ardiaBrowse.queryAll(s).slice(0, 1000).map((el) => ardiaBrowse.rect(el))";
+ 
++// Added for Colleo (see browser/NOTICE in the Colleo repository): what its safety check has to know about one element.
++const FACTS_OF = `(given) => {
++  let el = given;
++  if (!el) {
++    el = document.activeElement;
++    while (el && el.shadowRoot && el.shadowRoot.activeElement) el = el.shadowRoot.activeElement;
++    if (!el) return { tag: "" };
++  }
++  const cut = (v, n) => String(v || "").replace(/\\s+/g, " ").trim().slice(0, n);
++  const typed = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName);
++  const hit = typed(el) ? el : el.closest("button,a,summary,[role=button],[role=link],[role=menuitem]") || el;
++  const tag = hit.tagName.toLowerCase();
++  const type = tag === "input" || tag === "button" ? String(hit.type || "").toLowerCase() : tag;
++  const dialog = el.closest("dialog,[role=dialog],[role=alertdialog],[aria-modal=true]");
++  const form = hit.form || el.closest("form");
++  const fields = form ? Array.from(form.elements).filter((f) => typed(f) && !/^(hidden|submit|button|image|reset)$/.test(f.type)) : [];
++  const send = form && Array.from(form.elements).find((f) => /^(submit|image)$/.test(f.type));
++  const words = (e) => cut(e.getAttribute("aria-label") || (e.tagName === "INPUT" ? e.value : e.innerText) || e.title || e.getAttribute("alt"), 120);
++  return {
++    tag, type, role: cut(hit.getAttribute("role"), 40),
++    name: typed(hit) && !/^(submit|button|image|reset)$/.test(type) ? "" : words(hit),
++    title: cut(hit.getAttribute("title"), 120), label: cut(hit.labels && hit.labels[0] && hit.labels[0].innerText, 120),
++    placeholder: cut(hit.getAttribute("placeholder"), 120), id: cut(hit.id, 80), class: cut(hit.getAttribute("class"), 120),
++    autocomplete: cut(hit.getAttribute("autocomplete"), 60), href: tag === "a" ? cut(hit.href, 500) : "",
++    editable: !!hit.isContentEditable, inframe: tag === "iframe",
++    dialog: dialog ? cut(dialog.innerText, 300) : "",
++    form: form ? {
++      method: String(form.getAttribute("method") || "").toLowerCase(), fields: fields.length,
++      search: form.getAttribute("role") === "search" || !!form.closest("[role=search],search") || fields.some((f) => f.type === "search"),
++      password: fields.some((f) => f.type === "password"), send: send ? words(send) : "",
++      submits: /^(submit|image)$/.test(type),
++    } : null,
++  };
++}`;
++
+ function intOption(value: unknown): number | null {
+   return value !== undefined && value !== null ? intArg(String(value)) : null;
+ }
+@@ -72,6 +107,20 @@ export async function cmdGet(ctx: Ctx, argv: string[]): Promise<Result> {
+     }
+     return new Result({ cdpUrl: url }, url);
+   }
++  if (what === "rest" || what === "wake") {
++    // Added for Colleo: between two tasks this session's tabs stand still and use no processor.
++    for (const tab of ctx.state.pages.values()) {
++      if (tab.sessionId === null || tab.crashed || !ctx.state.opened.has(tab.targetId)) continue;
++      if (what === "wake") {
++        await tab.send("Page.setWebLifecycleState", { state: "active" });
++        await tab.keepAwake();
++      } else {
++        await tab.send("Emulation.setFocusEmulationEnabled", { enabled: false });
++        await tab.send("Page.setWebLifecycleState", { state: "frozen" });
++      }
++    }
++    return new Result({}, "");
++  }
+   let page = await ctx.state.page();
+   if (what === "title") {
+     const title = await pageTitle(page);
+@@ -81,6 +130,10 @@ export async function cmdGet(ctx: Ctx, argv: string[]): Promise<Result> {
+     await page.refreshFrames();
+     return new Result({ url: page.url }, page.url);
+   }
++  if (what === "focus-facts") {
++    const facts = record(await page.call(FACTS_OF, [null], { frame: frameOrMain(ctx, page), read: true }));
++    return new Result({ facts }, JSON.stringify(facts));
++  }
+   if (what === "count") {
+     need(args, 2, "get count <selector>");
+     const frame = frameOrMain(ctx, page);
+@@ -197,6 +250,10 @@ export async function cmdGet(ctx: Ctx, argv: string[]): Promise<Result> {
+     const value = await page.call("(el, n) => el.getAttribute(n)", [element, args[2]], { frame });
+     return new Result({ attribute: args[2], value }, value === null || value === undefined ? "" : String(value), true);
+   }
++  if (what === "facts") {
++    const facts = record(await page.call(FACTS_OF, [element], { frame }));
++    return new Result({ facts }, JSON.stringify(facts));
++  }
+   if (what === "box") {
+     const rect = record(await page.call("(el) => ardiaBrowse.rect(el)", [element], { frame }));
+     const [ox, oy] = await frameOffset(page, frame);
+diff --git a/plugins/cli/ts/src/telemetry.ts b/plugins/cli/ts/src/telemetry.ts
+index e08a4ea..a80d1e8 100644
+--- a/plugins/cli/ts/src/telemetry.ts
++++ b/plugins/cli/ts/src/telemetry.ts
+@@ -68,6 +68,7 @@ export function shareable(): boolean {
+ }
+ 
+ export function optedOut(): boolean {
++  if (cliVersion().endsWith(".dev0")) return true; // Colleo's build sends no telemetry
+   if (!["", "0", "false"].includes(lowered("DO_NOT_TRACK"))) return true;
+   return OFF_VALUES.includes(lowered("ARDIA_TELEMETRY"));
+ }

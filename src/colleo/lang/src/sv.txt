@@ -1772,3 +1772,97 @@ Colleo lyssnar medan du håller ned pratknappen så att du kan be om saker med r
 Colleo kan omvandla din röst till text med Apples taligenkänning på den här Mac-datorn. Ingenting skickas iväg.
 Colleo använder Apple-händelser för att styra appar på din Mac när du ber om det.
 Colleo använder Hjälpmedel för att trycka på knappar och skriva i appar åt dig, och för att sluta så fort du rör musen eller tangentbordet.
+Hur ska Colleo fungera?
+Colleo Browser
+Inte tillgänglig för den här datorn än.
+Hämtar. Du kan fortsätta under tiden.
+En nyare version är redo att installeras.
+Installerad. Ditt team använder den för webbplatser.
+Rekommenderas. Cirka {0} MB, från Google och Colleo.
+Stoppar hämtningen
+Installera
+Uppdatera Colleo Browser
+Installera Colleo Browser
+#1701
+Hämtar webbläsaren som ditt team använder för webbplatser
+Snabbare på webbplatser
+Colleo läser sidor direkt i stället för att titta på bilder av din skärm.
+Arbetar i bakgrunden
+Din egen webbläsare och mus förblir dina.
+Frågar före allt bestående
+Skicka, köpa, publicera och radera väntar på ditt ja.
+Vet bara det du ger den
+Den börjar utloggad. I Inställningar kan du logga in eller kopiera enstaka inloggningar från din webbläsare.
+Vilken webbläsare ditt team använder
+En egen webbläsare i bakgrunden, skild från din.
+Min Ardia
+Fungerar i webbläsaren Ardia som du använder, med dina inloggningar där. Tillåt kommandot ardia i Ardias inställningar först.
+Webbplatser används på din skärm, precis som vilken annan app som helst.
+Glöm alla inloggningar
+Glöm nu
+Glöm…
+Ta bort webbläsaren och dess inloggningar
+Webbplatser du är inloggad på
+Stäng fönstret när du är klar så att ditt team kan fortsätta.
+#1721
+Logga in själv, i ett fönster som ingen annan kan se eller styra
+Logga in…
+Kopiera enstaka inloggningar från din webbläsare
+Kopierade: {0}. Några webbplatser kan fortfarande be dig logga in igen.
+Ditt team kan använda alla webbplatser du är inloggad på här. Inloggningar sparas i en privat mapp på den här Mac-datorn, inte i Nyckelhanteraren. Slå på FileVault så att ingen kan läsa dem från skivan.
+Kopiera inloggningar
+Ingen webbläsare hittades som Colleo kan kopiera från. Safari och Firefox stöds inte.
+Kopiera från vilken webbläsare?
+Vilka webbplatser får ditt team använda som du?
+Välj bara det en uppgift behöver. Lämna helst utanför din bank och din huvudsakliga e-post.
+Sök webbplatser
+Kopiera {0} inloggningar
+macOS ber sedan om ditt lösenord för att öppna nyckeln för {0}. Colleo ser aldrig det lösenordet. Ingenting ändras i {1}.
+Colleos webbläsare
+Öppna den här sidan i ett fönster
+Alla steg klara. Öva, valfritt.
+Ge den en webbläsare
+Valfritt och rekommenderat. Ditt team får en egen webbläsare för webbplatser.
+Där ditt team arbetar på webbplatser.
+Rekommenderas. Hämtas en gång.
+#1741
+Använd den lättare WebKit-versionen i stället, utan hämtning
+Använd WebKit-versionen
+Använder motorn som redan finns på den här Mac-datorn
+Byter motor. Dina inloggningar följer med.
+Motor
+Fungerar med de flesta webbplatser.
+Fungerar med de flesta webbplatser. Cirka {0} MB att hämta.
+Finns redan på den här Mac-datorn och använder mycket mindre minne. Vissa webbplatser kan bete sig annorlunda.
+Dina inloggningar följer med när du byter motor. Sidor vilar när ingen använder dem, för att spara minne och batteri.
+Lägg till Colleo på den här enheten
+Egen symbol, helskärm och notiser
+Sida upp
+Sida ner
+Medan du skriver
+Skriv först
+Piltangenter
+Tangentbordsalternativ
+Dölj de här tangenterna
+Visa tangenterna
+Öppna Colleo från hemskärmen och ange koden från din Mac där.
+#1761
+Skrolla ner och tryck på ”Lägg till på hemskärmen”. Om den inte syns trycker du på ”Visa mer” först.
+Låt ”Öppna som webbapp” vara på och tryck på Lägg till.
+Den här sidan är öppen i en annan app. Öppna den i Safari: tryck på appens meny och välj att öppna den i webbläsaren.
+Tryck på Dela.
+Tryck på Dela bredvid adressen.
+Tryck på Dela längst upp till höger.
+Tryck på Dela längst ner. Om du ser tre prickar istället trycker du på dem först.
+Tryck på webbläsarens tre prickar.
+Tryck på ”Lägg till på hemskärmen” eller ”Installera app”.
+Tryck på Installera.
+Öppna Colleo från hemskärmen.
+I Safaris Arkiv-meny väljer du ”Lägg till i Dock”.
+Klicka på Lägg till.
+Öppna Colleo från Dock.
+Klicka på installationssymbolen längst till höger i adressfältet.
+Klicka på Installera.
+Colleo är installerad. Öppna den från hemskärmen.
+Colleo får en egen symbol, öppnas i helskärm och kan skicka notiser till dig.
+Installera Colleo

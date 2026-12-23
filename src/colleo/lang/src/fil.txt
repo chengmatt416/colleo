@@ -1772,3 +1772,97 @@ Nakikinig ang Colleo habang pinipindot mo ang talk key para makahingi ka gamit a
 Kayang gawing text ng Colleo ang boses mo gamit ang speech recognition ng Apple sa Mac na ito. Walang ipinapadalang data para rito.
 Gumagamit ang Colleo ng Apple Events para kontrolin ang mga app sa iyong Mac kapag hiniling mo.
 Gumagamit ang Colleo ng Accessibility para pumindot ng mga button at mag-type sa mga app para sa iyo, at huminto agad kapag hinawakan mo ang mouse o keyboard.
+Paano dapat gumana ang Colleo?
+Colleo Browser
+Hindi pa available para sa computer na ito.
+Nagda-download. Maaari ka munang magpatuloy.
+May bagong bersyon na handang i-install.
+Naka-install na. Ginagamit ito ng team mo para sa mga website.
+Inirerekomenda. Humigit-kumulang {0} MB, mula sa Google at Colleo.
+Ihihinto ang pag-download
+I-install
+I-update ang Colleo Browser
+I-install ang Colleo Browser
+#1701
+Idina-download ang browser na ginagamit ng team mo para sa mga website
+Mas mabilis sa mga website
+Direktang binabasa ng Colleo ang mga page sa halip na tumingin sa mga larawan ng screen mo.
+Gumagana sa background
+Sa iyo pa rin ang sarili mong browser at mouse.
+Nagtatanong bago ang anumang pangmatagalan
+Naghihintay ng oo mo ang pagpapadala, pagbili, pag-post, at pag-delete.
+Alam lang nito ang ibinibigay mo
+Nagsisimula itong naka-sign out. Sa Mga Setting, maaari kang mag-sign in, o kopyahin ang mga indibidwal na sign-in mula sa browser mo.
+Aling browser ang ginagamit ng team mo
+Sarili nitong browser sa background, hiwalay sa iyo.
+Aking Ardia
+Gumagana sa Ardia browser na ginagamit mo, kasama ang mga sign-in mo roon. Payagan muna ang ardia command sa mga setting ng Ardia.
+Ginagamit ang mga website sa screen mo, tulad ng ibang app.
+Kalimutan ang lahat ng sign-in
+Kalimutan ngayon
+Kalimutan…
+Alisin ang browser at ang mga sign-in nito
+Mga website kung saan ka naka-sign in
+Isara ang window kapag tapos ka na, para makapagpatuloy ang team mo.
+#1721
+Mag-sign in nang mag-isa, sa isang window na walang ibang makakakita o makakakontrol
+Mag-sign in…
+Kopyahin ang mga indibidwal na sign-in mula sa browser mo
+Nakopya: {0}. Maaaring hilingin pa rin ng ilang website na mag-sign in kang muli.
+Magagamit ng team mo ang bawat website kung saan ka naka-sign in dito. Nananatili ang mga sign-in sa isang pribadong folder sa Mac na ito, hindi sa Keychain. I-on ang FileVault para walang makabasa nito mula sa disk.
+Kopyahin ang mga sign-in
+Walang nahanap na browser na makokopyahan ng Colleo. Hindi sinusuportahan ang Safari at Firefox.
+Kopyahin mula sa aling browser?
+Aling mga website ang maaaring gamitin ng team mo bilang ikaw?
+Piliin lang ang kailangan ng gawain. Mas mabuting huwag isama ang bangko at pangunahing email mo.
+Maghanap ng mga website
+Kopyahin ang {0} na sign-in
+Hihingin ng macOS ang password mo para buksan ang key ng {0}. Hindi kailanman nakikita ng Colleo ang password na iyon. Walang magbabago sa {1}.
+Browser ng Colleo
+Buksan ang page na ito sa isang window
+Tapos na ang lahat ng hakbang. Opsyonal ang pagsasanay.
+Bigyan ito ng browser
+Opsyonal, at inirerekomenda. Magkakaroon ng sariling browser ang team mo para sa mga website.
+Kung saan nagtatrabaho ang team mo sa mga website.
+Inirerekomenda. Isang beses lang ida-download.
+#1741
+Gamitin na lang ang mas magaan na bersyong WebKit, nang walang pag-download
+Gamitin ang bersyong WebKit
+Ginagamit ang engine na nasa Mac na ito
+Pinapalitan ang engine. Kasamang lilipat ang mga pag-sign in mo.
+Engine
+Gumagana sa karamihan ng mga website.
+Gumagana sa karamihan ng mga website. Mga {0} MB ang ida-download.
+Nasa Mac na ito, at mas kaunti ang gamit na memory. Maaaring mag-iba ang kilos ng ilang website.
+Kasamang lilipat ang mga pag-sign in mo kapag pinalitan mo ang engine. Nagpapahinga ang mga page kapag walang gumagamit, para makatipid sa memory at baterya.
+Ilagay ang Colleo sa device na ito
+Sariling icon, full screen, at mga notification
+Page up
+Page down
+Habang nagta-type
+Magsulat muna
+Mga arrow key
+Mga opsyon sa keyboard
+Itago ang mga key na ito
+Ipakita ang mga key
+Buksan ang Colleo mula sa iyong Home Screen at ilagay roon ang code mula sa iyong Mac.
+#1761
+Mag-scroll pababa at i-tap ang “Idagdag sa Home Screen”. Kung wala ito roon, i-tap muna ang “Tingnan ang Higit Pa”.
+Panatilihing naka-on ang “Buksan bilang Web App” at i-tap ang Idagdag.
+Nakabukas ang page na ito sa loob ng ibang app. Buksan ito sa Safari: i-tap ang menu ng app na ito at piliing buksan sa browser.
+I-tap ang Share.
+I-tap ang Share, sa tabi ng address.
+I-tap ang Share sa kanang itaas.
+I-tap ang Share sa ibaba. Kung tatlong tuldok ang nakikita mo, i-tap muna ang mga ito.
+I-tap ang tatlong tuldok ng iyong browser.
+I-tap ang “Idagdag sa Home screen” o “I-install ang app”.
+I-tap ang I-install.
+Buksan ang Colleo mula sa iyong Home Screen.
+Sa File menu ng Safari, piliin ang “Idagdag sa Dock”.
+I-click ang Idagdag.
+Buksan ang Colleo mula sa iyong Dock.
+I-click ang simbolo ng pag-install sa kanang dulo ng address.
+I-click ang I-install.
+Naka-install na ang Colleo. Buksan ito mula sa iyong Home Screen.
+Magkakaroon ng sariling icon ang Colleo, magbubukas nang full screen, at makakapagpadala sa iyo ng mga notification.
+I-install ang Colleo

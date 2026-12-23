@@ -1772,3 +1772,97 @@ Colleo lắng nghe khi bạn giữ phím nói để bạn có thể yêu cầu b
 Colleo có thể chuyển giọng nói của bạn thành văn bản bằng tính năng nhận dạng giọng nói của Apple trên máy Mac này. Không có dữ liệu nào được gửi đi.
 Colleo sử dụng Apple Events để điều khiển các ứng dụng trên máy Mac của bạn khi bạn yêu cầu.
 Colleo sử dụng Trợ năng để bấm nút và nhập liệu trong ứng dụng giúp bạn, đồng thời dừng ngay khi bạn chạm vào chuột hoặc bàn phím.
+Colleo nên hoạt động như thế nào?
+Trình duyệt Colleo
+Chưa hỗ trợ máy tính này.
+Đang tải về. Bạn có thể tiếp tục dùng trong lúc chờ.
+Đã có phiên bản mới sẵn sàng cài đặt.
+Đã cài đặt. Nhóm của bạn dùng trình duyệt này cho các trang web.
+Khuyên dùng. Khoảng {0} MB, từ Google và Colleo.
+Dừng tải về
+Cài đặt
+Cập nhật Trình duyệt Colleo
+Cài đặt Trình duyệt Colleo
+#1701
+Tải về trình duyệt mà nhóm của bạn dùng cho các trang web
+Nhanh hơn trên trang web
+Colleo đọc trực tiếp trang web thay vì xem ảnh chụp màn hình của bạn.
+Hoạt động ở chế độ nền
+Trình duyệt và chuột của bạn vẫn là của riêng bạn.
+Hỏi trước khi làm điều gì lâu dài
+Việc gửi, mua, đăng và xóa đều chờ bạn đồng ý.
+Chỉ biết những gì bạn cung cấp
+Trình duyệt bắt đầu ở trạng thái đã đăng xuất. Trong Cài đặt, bạn có thể đăng nhập hoặc sao chép từng phiên đăng nhập từ trình duyệt của mình.
+Trình duyệt nhóm của bạn dùng
+Trình duyệt riêng chạy ở chế độ nền, tách biệt với trình duyệt của bạn.
+Ardia của tôi
+Hoạt động trong trình duyệt Ardia bạn đang dùng, với các phiên đăng nhập sẵn có. Trước tiên, hãy cho phép lệnh ardia trong cài đặt của Ardia.
+Các trang web được dùng ngay trên màn hình của bạn, như mọi ứng dụng khác.
+Quên tất cả đăng nhập
+Quên ngay
+Quên…
+Xóa trình duyệt và các phiên đăng nhập
+Trang web bạn đã đăng nhập
+Đóng cửa sổ khi bạn xong việc để nhóm của bạn tiếp tục.
+#1721
+Tự đăng nhập trong cửa sổ mà không ai khác có thể thấy hay điều khiển
+Đăng nhập…
+Sao chép từng đăng nhập từ trình duyệt của bạn
+Đã sao chép: {0}. Một vài trang web vẫn có thể yêu cầu bạn đăng nhập lại.
+Nhóm của bạn có thể dùng mọi trang web bạn đã đăng nhập ở đây. Thông tin đăng nhập nằm trong thư mục riêng tư trên máy Mac này, không nằm trong Chuỗi khóa. Hãy bật FileVault để không ai đọc được từ ổ đĩa.
+Sao chép đăng nhập
+Không tìm thấy trình duyệt nào để Colleo sao chép. Safari và Firefox không được hỗ trợ.
+Sao chép từ trình duyệt nào?
+Nhóm của bạn được dùng những trang web nào với tư cách của bạn?
+Chỉ chọn những gì tác vụ cần. Tốt nhất nên bỏ qua ngân hàng và email chính của bạn.
+Tìm kiếm trang web
+Sao chép {0} đăng nhập
+Sau đó macOS sẽ hỏi mật khẩu của bạn để mở khóa của {0}. Colleo không bao giờ thấy mật khẩu đó. Không có gì thay đổi trong {1}.
+Trình duyệt của Colleo
+Mở trang này trong cửa sổ
+Đã xong mọi bước. Thực hành, không bắt buộc.
+Cấp cho nó một trình duyệt
+Không bắt buộc, nhưng khuyên dùng. Nhóm của bạn sẽ có trình duyệt riêng cho các trang web.
+Nơi nhóm của bạn làm việc trên các trang web.
+Khuyên dùng. Chỉ tải về một lần.
+#1741
+Dùng phiên bản WebKit nhẹ hơn, không cần tải về
+Dùng phiên bản WebKit
+Dùng công cụ có sẵn trên máy Mac này
+Đang đổi công cụ. Thông tin đăng nhập của bạn vẫn được giữ nguyên.
+Công cụ
+Hoạt động với hầu hết các trang web.
+Hoạt động với hầu hết các trang web. Cần tải về khoảng {0} MB.
+Có sẵn trên máy Mac này và dùng ít bộ nhớ hơn nhiều. Một số trang web có thể hoạt động khác đi.
+Thông tin đăng nhập của bạn vẫn được giữ nguyên khi đổi công cụ. Các trang sẽ tạm nghỉ khi không có ai dùng để tiết kiệm bộ nhớ và pin.
+Đưa Colleo lên thiết bị này
+Biểu tượng riêng, toàn màn hình và thông báo
+Lên trang
+Xuống trang
+Khi bạn gõ
+Viết trước
+Phím mũi tên
+Tùy chọn bàn phím
+Ẩn các phím này
+Hiện các phím
+Mở Colleo từ Màn hình chính và nhập mã từ máy Mac của bạn vào đó.
+#1761
+Cuộn xuống và chạm vào “Thêm vào Màn hình chính”. Nếu không thấy, hãy chạm vào “Xem thêm” trước.
+Giữ bật “Mở dưới dạng Ứng dụng web” và chạm vào Thêm.
+Trang này đang mở trong một ứng dụng khác. Hãy mở trong Safari: chạm vào menu của ứng dụng này và chọn mở trong trình duyệt.
+Chạm vào Chia sẻ.
+Chạm vào Chia sẻ, bên cạnh địa chỉ.
+Chạm vào Chia sẻ ở góc trên bên phải.
+Chạm vào Chia sẻ ở dưới cùng. Nếu bạn thấy dấu ba chấm, hãy chạm vào đó trước.
+Chạm vào dấu ba chấm của trình duyệt.
+Chạm vào “Thêm vào Màn hình chính” hoặc “Cài đặt ứng dụng”.
+Chạm vào Cài đặt.
+Mở Colleo từ Màn hình chính.
+Trong menu Tệp của Safari, chọn “Thêm vào Dock”.
+Nhấp vào Thêm.
+Mở Colleo từ Dock.
+Nhấp vào biểu tượng cài đặt ở cuối bên phải thanh địa chỉ.
+Nhấp vào Cài đặt.
+Đã cài đặt Colleo. Mở ứng dụng từ Màn hình chính.
+Colleo có biểu tượng riêng, mở toàn màn hình và có thể gửi thông báo cho bạn.
+Cài đặt Colleo

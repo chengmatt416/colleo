@@ -1772,3 +1772,97 @@ A Colleo figyel, amíg nyomva tartod a beszédgombot, így hanggal is kérhetsz 
 A Colleo az Apple ezen a Macen futó beszédfelismerésével szöveggé alakítja a hangodat. Ehhez semmit sem küld el.
 A Colleo az Apple Events segítségével vezérli a Macen lévő appokat, amikor megkéred rá.
 A Colleo a Kisegítő lehetőségek segítségével nyom meg gombokat és gépel helyetted az appokban, és azonnal leáll, amint hozzáérsz az egérhez vagy a billentyűzethez.
+Hogyan működjön a Colleo?
+Colleo Browser
+Még nem érhető el ehhez a géphez.
+Letöltés… Közben nyugodtan folytathatod.
+Újabb verzió áll készen a telepítésre.
+Telepítve. A csapatod ezt használja a weboldalakhoz.
+Ajánlott. Körülbelül {0} MB, forrás: Google és Colleo.
+Leállítja a letöltést
+Telepítés
+A Colleo Browser frissítése
+A Colleo Browser telepítése
+#1701
+Letölti a böngészőt, amelyet a csapatod a weboldalakhoz használ
+Gyorsabb a weboldalakon
+A Colleo közvetlenül olvassa az oldalakat ahelyett, hogy a képernyődről készült képeket nézné.
+A háttérben működik
+A saját böngésződ és az egered a tiéd marad.
+Kérdez minden maradandó művelet előtt
+A küldés, vásárlás, közzététel és törlés megvárja az engedélyedet.
+Csak azt tudja, amit megadsz neki
+Kijelentkezve indul. A Beállításokban bejelentkezhetsz, vagy átmásolhatsz egyéni bejelentkezéseket a böngésződből.
+Melyik böngészőt használja a csapatod
+Saját böngésző a háttérben, a tiédtől elkülönítve.
+Saját Ardia
+Az általad használt Ardia böngészőben működik, az ottani bejelentkezéseiddel. Először engedélyezd az ardia parancsot az Ardia beállításaiban.
+A weboldalakat a képernyődön használja, mint bármely más alkalmazást.
+Összes bejelentkezés elfelejtése
+Elfelejtés most
+Elfelejtés…
+A böngésző és a bejelentkezések eltávolítása
+Weboldalak, amelyekbe be vagy jelentkezve
+Zárd be az ablakot, ha végeztél, hogy a csapatod folytathassa.
+#1721
+Jelentkezz be személyesen egy olyan ablakban, amelyet senki más nem lát és nem irányít
+Bejelentkezés…
+Egyéni bejelentkezések másolása a böngésződből
+Másolva: {0}. Néhány weboldal ettől még kérheti, hogy jelentkezz be újra.
+A csapatod minden olyan weboldalt használhat, amelybe itt be vagy jelentkezve. A bejelentkezések egy privát mappában maradnak ezen a Macen, nem a Kulcskarikában. Kapcsold be a FileVaultot, hogy senki ne olvashassa ki őket a lemezről.
+Bejelentkezések másolása
+Nem található olyan böngésző, amelyből a Colleo másolni tudna. A Safari és a Firefox nem támogatott.
+Melyik böngészőből másoljunk?
+Mely weboldalakat használhatja a csapatod a nevedben?
+Csak azt válaszd ki, ami a feladathoz kell. A bankodat és a fő e-mail-fiókodat jobb kihagyni.
+Weboldalak keresése
+{0} bejelentkezés másolása
+A macOS ezután elkéri a jelszavadat a(z) {0} kulcsának megnyitásához. A Colleo sosem látja ezt a jelszót. A(z) {1} adataiban semmi nem változik.
+A Colleo böngészője
+Oldal megnyitása ablakban
+Minden lépés kész. Gyakorlás, opcionális.
+Adj neki egy böngészőt
+Opcionális és ajánlott. A csapatod saját böngészőt kap a weboldalakhoz.
+Ahol a csapatod a weboldalakon dolgozik.
+Ajánlott. Egyszer töltődik le.
+#1741
+Használja inkább a könnyebb WebKit-verziót letöltés nélkül
+WebKit-verzió használata
+A Macen már meglévő motort használja
+Motor váltása. A bejelentkezései megmaradnak.
+Motor
+A legtöbb webhellyel működik.
+A legtöbb webhellyel működik. Körülbelül {0} MB letöltés.
+Már megvan ezen a Macen, és sokkal kevesebb memóriát használ. Néhány webhely eltérően viselkedhet.
+Motorváltáskor a bejelentkezései megmaradnak. Az oldalak pihennek, amíg senki sem használja őket, így memóriát és akkumulátort takarítanak meg.
+Colleo telepítése erre az eszközre
+Saját ikon, teljes képernyő és értesítések
+Oldal fel
+Oldal le
+Gépelés közben
+Előbb írj
+Nyílbillentyűk
+Billentyűzetbeállítások
+Billentyűk elrejtése
+Billentyűk megjelenítése
+Nyisd meg a Colleo appot a Főképernyőről, és add meg ott a Macen látható kódot.
+#1761
+Görgess le, és koppints a „Hozzáadás a Főképernyőhöz” elemre. Ha nem látod, koppints előbb a „Továbbiak” elemre.
+Hagyd bekapcsolva a „Megnyitás webalkalmazásként” opciót, majd koppints a Hozzáadás gombra.
+Ez az oldal egy másik appban van megnyitva. Nyisd meg Safariban: koppints az app menüjére, és válaszd a megnyitást böngészőben.
+Koppints a Megosztás gombra.
+Koppints a címsor melletti Megosztás gombra.
+Koppints a jobb felső sarokban lévő Megosztás gombra.
+Koppints az alul lévő Megosztás gombra. Ha helyette három pontot látsz, koppints előbb arra.
+Koppints a böngésző három pontjára.
+Koppints a „Hozzáadás a Főképernyőhöz” vagy az „Alkalmazás telepítése” elemre.
+Koppints a Telepítés gombra.
+Nyisd meg a Colleo appot a Főképernyőről.
+A Safari Fájl menüjében válaszd a „Hozzáadás a Dockhoz” lehetőséget.
+Kattints a Hozzáadás gombra.
+Nyisd meg a Colleo appot a Dockról.
+Kattints a címsor jobb szélén lévő telepítés ikonra.
+Kattints a Telepítés gombra.
+A Colleo telepítve van. Nyisd meg a Főképernyőről.
+A Colleo saját ikont kap, teljes képernyőn nyílik meg, és értesítéseket küldhet.
+Colleo telepítése

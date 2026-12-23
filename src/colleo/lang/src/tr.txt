@@ -1772,3 +1772,97 @@ Colleo, sesli olarak bir şeyler isteyebilmeniz için konuşma tuşunu basılı 
 Colleo, bu Mac'teki Apple konuşma tanıma özelliğiyle sesinizi metne dönüştürebilir. Bunun için hiçbir veri gönderilmez.
 Colleo, istediğinizde Mac'inizdeki uygulamaları kontrol etmek için Apple Events'i kullanır.
 Colleo, uygulamalarda sizin yerinize düğmelere basmak, yazı yazmak ve fareye veya klavyeye dokunduğunuz anda durmak için Erişilebilirlik'i kullanır.
+Colleo nasıl çalışmalı?
+Colleo Tarayıcısı
+Bu bilgisayar için henüz kullanılamıyor.
+İndiriliyor. Bu arada devam edebilirsiniz.
+Daha yeni bir sürüm yüklemeye hazır.
+Yüklendi. Ekibiniz web siteleri için bunu kullanır.
+Önerilen. Yaklaşık {0} MB, Google ve Colleo'dan.
+İndirmeyi durdurur
+Yükle
+Colleo Tarayıcısını Güncelle
+Colleo Tarayıcısını Yükle
+#1701
+Ekibinizin web siteleri için kullandığı tarayıcıyı indirir
+Web sitelerinde daha hızlı
+Colleo, ekranınızın görüntülerine bakmak yerine sayfaları doğrudan okur.
+Arka planda çalışır
+Kendi tarayıcınız ve fareniz sizde kalır.
+Kalıcı bir şeyden önce sorar
+Gönderme, satın alma, paylaşma ve silme onayınızı bekler.
+Yalnızca verdiklerinizi bilir
+Oturum kapalı başlar. Ayarlar'da oturum açabilir veya tarayıcınızdan tekil oturumları kopyalayabilirsiniz.
+Ekibinizin kullandığı tarayıcı
+Sizinkinden ayrı, arka planda çalışan kendi tarayıcısı.
+Ardia'm
+Kullandığınız Ardia tarayıcısında, oradaki oturumlarınızla çalışır. Önce Ardia'nın ayarlarından ardia komutuna izin verin.
+Web siteleri diğer tüm uygulamalar gibi ekranınızda kullanılır.
+Tüm oturumları unut
+Şimdi unut
+Unut…
+Tarayıcıyı ve oturumlarını kaldır
+Oturum açtığınız web siteleri
+İşiniz bittiğinde pencereyi kapatın ki ekibiniz devam edebilsin.
+#1721
+Kimsenin göremediği veya yönetemediği bir pencerede kendiniz oturum açın
+Oturum aç…
+Tarayıcınızdan tekil oturumları kopyalayın
+Kopyalandı: {0}. Birkaç web sitesi yine de yeniden oturum açmanızı isteyebilir.
+Ekibiniz burada oturum açtığınız her web sitesini kullanabilir. Oturumlar Anahtar Zinciri'nde değil, bu Mac'teki özel bir klasörde saklanır. Kimsenin diskten okuyamaması için FileVault'u açın.
+Oturumları kopyala
+Colleo'nun kopyalayabileceği bir tarayıcı bulunamadı. Safari ve Firefox desteklenmiyor.
+Hangi tarayıcıdan kopyalansın?
+Ekibiniz sizin adınıza hangi web sitelerini kullanabilir?
+Yalnızca görevin gerektirdiklerini seçin. Bankanızı ve ana e-postanızı dışarıda bırakmanız daha iyi olur.
+Web sitelerinde ara
+{0} oturumunu kopyala
+macOS ardından {0} anahtarını açmak için parolanızı ister. Colleo bu parolayı asla görmez. {1} içinde hiçbir şey değişmez.
+Colleo'nun tarayıcısı
+Bu sayfayı bir pencerede aç
+Tüm adımlar tamam. Alıştırma, isteğe bağlı.
+Ona bir tarayıcı verin
+İsteğe bağlı ve önerilir. Ekibiniz web siteleri için kendi tarayıcısına sahip olur.
+Ekibinizin web sitelerinde çalıştığı yer.
+Önerilen. Bir kez indirilir.
+#1741
+İndirmeden daha hafif WebKit sürümünü kullan
+WebKit sürümünü kullan
+Bu Mac'te zaten bulunan motoru kullanır
+Motor değiştiriliyor. Oturumlarınız da taşınır.
+Motor
+Çoğu web sitesiyle çalışır.
+Çoğu web sitesiyle çalışır. Yaklaşık {0} MB indirilir.
+Bu Mac'te zaten vardır ve çok daha az bellek kullanır. Bazı web siteleri farklı davranabilir.
+Motoru değiştirdiğinizde oturumlarınız da taşınır. Bellek ve pilden tasarruf etmek için kimse kullanmazken sayfalar dinlenir.
+Colleo'yu bu aygıta ekleyin
+Kendi simgesi, tam ekran ve bildirimler
+Sayfa yukarı
+Sayfa aşağı
+Yazarken
+Önce yaz
+Ok tuşları
+Klavye seçenekleri
+Bu tuşları gizle
+Tuşları göster
+Colleo'yu Ana Ekranınızdan açın ve Mac'inizdeki kodu oraya girin.
+#1761
+Aşağı kaydırın ve “Ana Ekrana Ekle”ye dokunun. Orada yoksa önce “Daha Fazla”ya dokunun.
+“Web Uygulaması Olarak Aç”ı açık bırakın ve Ekle'ye dokunun.
+Bu sayfa başka bir uygulamanın içinde açık. Safari'de açın: Bu uygulamanın menüsüne dokunun ve tarayıcıda açmayı seçin.
+Paylaş'a dokunun.
+Adres çubuğunun yanındaki Paylaş'a dokunun.
+Sağ üstteki Paylaş'a dokunun.
+Alttaki Paylaş'a dokunun. Bunun yerine üç nokta görüyorsanız önce ona dokunun.
+Tarayıcınızın üç noktasına dokunun.
+“Ana ekrana ekle”ye veya “Uygulamayı yükle”ye dokunun.
+Yükle'ye dokunun.
+Colleo'yu Ana Ekranınızdan açın.
+Safari'nin Dosya menüsünde “Dock'a Ekle”yi seçin.
+Ekle'yi tıklayın.
+Colleo'yu Dock'unuzdan açın.
+Adres çubuğunun sağ ucundaki yükleme simgesini tıklayın.
+Yükle'yi tıklayın.
+Colleo yüklendi. Ana Ekranınızdan açın.
+Colleo kendi simgesine sahip olur, tam ekranda açılır ve size bildirim gönderebilir.
+Colleo'yu Yükle

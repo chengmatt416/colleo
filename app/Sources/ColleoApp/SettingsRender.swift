@@ -67,6 +67,32 @@ enum SettingsRender {
                 try? png.write(to: out.appendingPathComponent("phone-\(name)-\(scheme == .dark ? "dark" : "light").png"))
             }
         }
+        // The browser page: ready, choosing websites to copy, and its small live picture.
+        let on = #"{"supported": true, "ready": true, "ardia": true, "update": false, "use": "own", "window": false, "size_mb": 224, "chromium": true, "webkit": true, "core": "chromium"}"#
+        let wizard = #"{"sources": [{"id": "chrome/Default", "name": "Google Chrome"}, {"id": "arc/Default", "name": "Arc"}]}"#
+        let page = NSImage(size: NSSize(width: 640, height: 450), flipped: true) { r in
+            NSColor.white.setFill(); r.fill()
+            NSColor.systemTeal.setFill(); NSRect(x: 0, y: 0, width: 640, height: 60).fill()
+            NSColor.lightGray.setFill(); for i in 0..<5 { NSRect(x: 40, y: 100 + i * 56, width: 420, height: 22).fill() }
+            return true
+        }
+        for (name, line) in [("ready", on), ("browsers", wizard), ("websites", #"{"sites": [{"site": "github.com"}, {"site": "example.com"}, {"site": "shop.example"}]}"#)] {
+            state.browser.take(line)
+            if name == "websites" { state.browser.preview(source: 0, picked: ["github.com"]) }
+            for scheme in [ColorScheme.light, .dark] {
+                let end = "\(scheme == .dark ? "dark" : "light").png"
+                app.appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
+                let card = BrowserPreviewCard(view: BrowserView(url: "https://www.example.com/a", title: "Example", jpeg: ""), picture: page, who: "Mia").padding(20)
+                for (file, view) in [("browser-\(name)-", AnyView(SettingsView(state: state, initialPane: .browser).environment(\.onboardingStatic, true))), ("browser-live-", AnyView(card))] {
+                    let r = ImageRenderer(content: view.environment(\.colorScheme, scheme))
+                    r.scale = 2
+                    var image: CGImage?
+                    app.appearance?.performAsCurrentDrawingAppearance { image = r.cgImage }
+                    guard let image, let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else { ok = false; continue }
+                    try? png.write(to: out.appendingPathComponent(file + end))
+                }
+            }
+        }
         // Also render the extended top-bar Orb dialogue screen (light & dark)
         let samples: [(name: String, setup: (AppState) -> Void)] = [
             ("orb-dialogue-working", { s in

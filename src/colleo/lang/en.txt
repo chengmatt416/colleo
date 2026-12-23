@@ -1687,3 +1687,93 @@ Colleo listens while you hold the talk key so you can ask for things with your v
 Colleo can turn your voice into text with Apple's speech recognition on this Mac. Nothing is sent for it.
 Colleo uses Apple Events to control apps on your Mac when you ask it to.
 Colleo uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.
+How should Colleo work?
+Colleo Browser
+Not available for this computer yet.
+Downloading. You can go on meanwhile.
+A newer version is ready to install.
+Installed. Your team uses it for websites.
+Recommended. About {0} MB, from Google and Colleo.
+Stops the download
+Install
+Update Colleo Browser
+Install Colleo Browser
+Downloads the browser your team uses for websites
+Faster on websites
+Colleo reads pages directly instead of looking at pictures of your screen.
+Works in the background
+Your own browser and your mouse stay yours.
+Asks before anything lasting
+Sending, buying, posting and deleting wait for your yes.
+Knows only what you give it
+It starts signed out. In Settings you can sign in, or copy single sign-ins from your browser.
+Which browser your team uses
+Its own browser in the background, apart from yours.
+My Ardia
+Works in the Ardia browser you use, with your sign-ins there. Allow the ardia command in Ardia's settings first.
+Websites are used on your screen, like any other app.
+Forget all sign-ins
+Forget now
+Forget…
+Remove the browser and its sign-ins
+Websites you are signed in to
+Close the window when you have finished, so your team can go on.
+Sign in yourself, in a window nobody else can see or steer
+Sign in…
+Copy single sign-ins from your browser
+Copied: {0}. A few websites may still ask you to sign in again.
+Your team can use every website you are signed in to here. Sign-ins stay in a private folder on this Mac, not in the Keychain. Turn on FileVault so nobody can read them from the disk.
+Copy sign-ins
+No browser was found that Colleo can copy from. Safari and Firefox are not supported.
+Copy from which browser?
+Which websites may your team use as you?
+Choose only what a task needs. Better leave out your bank and your main email.
+Search websites
+Copy {0} sign-ins
+macOS then asks for your password to open the key of {0}. Colleo never sees that password. Nothing changes in {1}.
+Colleo's browser
+Open this page in a window
+All steps done. Practice, optional.
+Give it a browser
+Optional, and recommended. Your team gets its own browser for websites.
+Where your team works on websites.
+Recommended. Downloaded once.
+Use the lighter WebKit version instead, without a download
+Use the WebKit version
+Uses the engine that is already on this Mac
+Changing the engine. Your sign-ins move along.
+Engine
+Works with the most websites.
+Works with the most websites. About {0} MB to download.
+Already on this Mac, and uses much less memory. A few websites may behave differently.
+Your sign-ins move along when you change the engine. Pages rest while nobody uses them, to save memory and battery.
+Put Colleo on this device
+Its own icon, full screen and notifications
+Page up
+Page down
+As you type
+Write first
+Arrow keys
+Keyboard options
+Hide these keys
+Show the keys
+Open Colleo from your Home Screen and enter the code from your Mac there.
+Scroll down and tap “Add to Home Screen”. If it is not there, tap “View More” first.
+Leave “Open as Web App” on and tap Add.
+This page is open inside another app. Open it in Safari: tap the menu of this app and choose to open it in the browser.
+Tap Share.
+Tap Share, next to the address.
+Tap Share at the top right.
+Tap Share at the bottom. If you see three dots instead, tap them first.
+Tap the three dots of your browser.
+Tap “Add to Home screen” or “Install app”.
+Tap Install.
+Open Colleo from your Home Screen.
+In Safari's File menu, choose “Add to Dock”.
+Click Add.
+Open Colleo from your Dock.
+Click the install sign at the right end of the address.
+Click Install.
+Colleo is installed. Open it from your Home Screen.
+Colleo gets its own icon, opens in full screen and can send you notifications.
+Install Colleo

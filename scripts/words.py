@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LANG = ROOT / "src/colleo/lang"
 PHONE = ROOT / "src/colleo/phone/worker/words.txt"
 SKIP_FILES = re.compile(
-    r"SelfTest|Shots|Render|Bench|Words\.swift|colleo-client|FixtureApp|DiagnosticReport|DrawGeometry|OpenTarget|SecureFieldMask|Theme\.swift|ApplicationNames"
+    r"SelfTest|Shots|Render|Bench|Words\.swift|colleo-client|colleo-webkit|FixtureApp|DiagnosticReport|DrawGeometry|OpenTarget|SecureFieldMask|Theme\.swift|ApplicationNames"
 )
 SKIP_LINE = re.compile(
     r"^\s*//|\b(log|print|NSLog|fatalError|precondition|assert|debugPrint|Regex|NSRegularExpression|hasPrefix|hasSuffix|contains|forKey|identifier|systemName|systemImage: \"|case let)\b\s*\("

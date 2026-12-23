@@ -7,6 +7,7 @@ user profile's ACLs, and every request must carry that token.
 """
 
 import asyncio
+import contextlib
 import functools
 import hashlib
 import hmac
@@ -15,6 +16,7 @@ import json
 import logging
 import os
 import secrets
+import signal
 import struct
 import sys
 import tempfile
@@ -298,6 +300,32 @@ def ws_logger() -> logging.Logger:
     return log
 
 
+async def _close_browser():
+    from ..browser import home
+    from ..browser.engine import Engine
+
+    if (home() / "running.json").exists():
+        with contextlib.suppress(OSError, ValueError, TimeoutError):
+            await asyncio.to_thread(Engine().close_hidden)
+
+
+def _close_browser_on_quit():
+    """The app ends the brain with SIGTERM and waits 3 seconds: the hidden
+    browser keeps its sign-ins and closes first, then everything ends as always."""
+    loop = asyncio.get_running_loop()
+
+    async def end():
+        with contextlib.suppress(Exception):
+            async with asyncio.timeout(2.5):
+                await _close_browser()
+        loop.remove_signal_handler(signal.SIGTERM)
+        os.kill(os.getpid(), signal.SIGTERM)
+
+    tasks = []
+    with contextlib.suppress(NotImplementedError, RuntimeError, ValueError):  # Windows; not the main thread
+        loop.add_signal_handler(signal.SIGTERM, lambda: tasks or tasks.append(loop.create_task(end())))
+
+
 async def serve(host, port, cfg):
     hub = Hub(cfg, owner_token=take_owner_token())
     path = socket_path(port)
@@ -307,6 +335,8 @@ async def serve(host, port, cfg):
         else:
             control = await asyncio.start_unix_server(hub.control, path)
         async with control:
+            await _close_browser()  # left behind by a crash
+            _close_browser_on_quit()
             try:
                 await asyncio.Future()
             finally:
@@ -314,3 +344,4 @@ async def serve(host, port, cfg):
                 await hub.cancel_control()
                 if hub._team is not None:
                     await hub._team.close()
+                await _close_browser()

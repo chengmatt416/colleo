@@ -16,13 +16,13 @@ private func apply(_ f: inout OnboardingFlow, _ m: Move, _ facts: OnboardingFlow
     }
 }
 
-@Test func fourStepsThenAnOptionalPractice() {
-    #expect(OnboardingStep.allCases == [.agent, .share, .permissions, .voice, .team, .practice])
+@Test func fiveStepsThenAnOptionalPractice() {
+    #expect(OnboardingStep.allCases == [.agent, .share, .permissions, .voice, .browser, .team, .practice])
     #expect(OnboardingStep.allCases.filter(\.isGate) == [.share, .permissions])
-    #expect(OnboardingTab.allCases.map(\.name) == ["Agent", "Permissions", "Voice", "Team"])
-    #expect(OnboardingStep.allCases.map(\.tab) == [.agent, .agent, .permissions, .voice, .team, nil])
-    #expect(OnboardingFlow(step: .share).position == "Step 1 of 4")
-    #expect(OnboardingFlow(step: .voice).position == "Step 3 of 4")
+    #expect(OnboardingTab.allCases.map(\.name) == ["Agent", "Permissions", "Voice", "Browser", "Team"])
+    #expect(OnboardingStep.allCases.map(\.tab) == [.agent, .agent, .permissions, .voice, .browser, .team, nil])
+    #expect(OnboardingFlow(step: .share).position == "Step 1 of 5")
+    #expect(OnboardingFlow(step: .voice).position == "Step 3 of 5")
     for s in OnboardingStep.allCases { #expect(OnboardingStep(key: s.key) == s) }
     #expect(OnboardingStep(key: "welcome") == nil)
 }
@@ -75,6 +75,7 @@ private func apply(_ f: inout OnboardingFlow, _ m: Move, _ facts: OnboardingFlow
     #expect(apply(&f, .next, consent) && f.step == .permissions)
     #expect(!apply(&f, .skip, consent) && f.step == .permissions)
     #expect(apply(&f, .next, consent) && f.step == .voice)
+    #expect(apply(&f, .skip, consent) && f.step == .browser)
     #expect(apply(&f, .skip, consent) && f.step == .team)
     #expect(apply(&f, .skip, consent) && f.step == .practice)  // practice is offered, and skippable with Done
     #expect(f.seen.isSuperset(of: [.share, .permissions]))
@@ -90,11 +91,13 @@ private func apply(_ f: inout OnboardingFlow, _ m: Move, _ facts: OnboardingFlow
     var f = OnboardingFlow(step: .share)
     #expect(apply(&f, .next, allowed) && f.step == .voice)  // passed over, counted as shown
     #expect(f.seen.contains(.permissions))
+    #expect(apply(&f, .next, allowed) && f.step == .browser)
     #expect(apply(&f, .next, allowed) && f.step == .team)
     #expect(apply(&f, .next, allowed) && f.step == .practice)
     #expect(f.canFinish(consent))  // even if one is revoked later, the page did its job
     // Back still reaches it, to look.
-    #expect(apply(&f, .back, allowed) && apply(&f, .back, allowed) && apply(&f, .back, allowed) && f.step == .permissions)
+    for _ in 0..<3 { _ = apply(&f, .back, allowed) }
+    #expect(apply(&f, .back, allowed) && f.step == .permissions)
     // Without consent, allowed permissions change nothing at the disclosure.
     var g = OnboardingFlow(step: .share)
     #expect(!apply(&g, .next, OnboardingFlow.Facts(consentCovered: false, permissionsGranted: true)))

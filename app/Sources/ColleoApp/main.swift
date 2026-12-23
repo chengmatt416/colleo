@@ -445,19 +445,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     private var isDialogueShowing: Bool {
-        let m = state.overlay.model
-        if m.decision != nil { return false }  // the Spotlight choice menu has it
-        if state.orbDialogueOpen || state.planCardShown { return true }
-        if state.answerIsProblem && state.answer != nil { return true }
-        if m.state == .error { return true }
-        if m.confirm != nil || m.decision != nil || m.clarify != nil { return true }
-        if state.listening || state.live { return true }
-        switch m.state {
-        case .listening, .thinking, .working, .waiting, .paused:
-            return true
-        default:
-            return false
-        }
+        state.dialogueWanted
     }
 
     private var isDoneOrErrorPeek: Bool {
@@ -900,9 +888,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             state.spotlightExpanded = true
             state.draft.append(chars)
             state.requestAskFocus()
+            caretToEnd()
             return true
         }
         return false
+    }
+
+    /// A field that gets the keyboard selects its text: the next letter would
+    /// replace the one just captured.
+    private func caretToEnd(tries: Int = 10) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.01) { [weak self] in
+            if let v = self?.commandPanel?.firstResponder as? NSTextView {
+                v.setSelectedRange(NSRange(location: (v.string as NSString).length, length: 0))
+            } else if tries > 0 {
+                self?.caretToEnd(tries: tries - 1)
+            }
+        }
     }
 
     private func isPointerInsideActiveSpotlightRect() -> Bool {
@@ -1506,6 +1507,8 @@ final class Hotkey {
 
 let argv = CommandLine.arguments
 Language.start()
+// Colleo's WebKit browser comes with the app; every program started from here finds it.
+setenv("COLLEO_WEBKIT", Bundle.main.bundlePath + "/Contents/Helpers/Colleo Browser.app/Contents/MacOS/colleo-webkit", 0)
 let app = NSApplication.shared
 if let i = argv.firstIndex(of: "--render-onboarding"), i + 1 < argv.count {
     exit(MainActor.assumeIsolated { OnboardingRender.run(to: argv[i + 1]) } ? 0 : 1)

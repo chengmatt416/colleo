@@ -1772,3 +1772,97 @@ Colleo mendengar semasa anda menahan kekunci cakap supaya anda boleh meminta ses
 Colleo boleh menukar suara anda kepada teks dengan pengecaman pertuturan Apple pada Mac ini. Tiada apa-apa yang dihantar untuknya.
 Colleo menggunakan Apple Events untuk mengawal app pada Mac anda apabila anda memintanya.
 Colleo menggunakan Kebolehcapaian untuk menekan butang dan menaip dalam app untuk anda, serta berhenti sebaik sahaja anda menyentuh tetikus atau papan kekunci.
+Bagaimanakah Colleo patut berfungsi?
+Pelayar Colleo
+Belum tersedia untuk komputer ini.
+Memuat turun. Anda boleh teruskan sementara itu.
+Versi baharu sedia untuk dipasang.
+Dipasang. Pasukan anda menggunakannya untuk laman web.
+Disyorkan. Kira-kira {0} MB, daripada Google dan Colleo.
+Hentikan muat turun
+Pasang
+Kemas Kini Pelayar Colleo
+Pasang Pelayar Colleo
+#1701
+Memuat turun pelayar yang digunakan pasukan anda untuk laman web
+Lebih pantas di laman web
+Colleo membaca halaman secara terus dan bukan melihat gambar skrin anda.
+Berfungsi di latar belakang
+Pelayar dan tetikus anda kekal milik anda.
+Tanya sebelum tindakan kekal
+Menghantar, membeli, menyiarkan dan memadam menunggu persetujuan anda.
+Hanya tahu apa yang anda beri
+Ia bermula dalam keadaan log keluar. Dalam Seting anda boleh log masuk, atau salin log masuk tunggal daripada pelayar anda.
+Pelayar yang digunakan pasukan anda
+Pelayar sendiri di latar belakang, berasingan daripada pelayar anda.
+Ardia Saya
+Berfungsi dalam pelayar Ardia yang anda gunakan, dengan log masuk anda di sana. Benarkan perintah ardia dalam seting Ardia dahulu.
+Laman web digunakan pada skrin anda, seperti app lain.
+Lupakan semua log masuk
+Lupakan sekarang
+Lupakan…
+Alih keluar pelayar dan log masuknya
+Laman web yang anda log masuk
+Tutup tetingkap apabila anda selesai, supaya pasukan anda boleh meneruskan.
+#1721
+Log masuk sendiri, dalam tetingkap yang tiada sesiapa dapat lihat atau kawal
+Log masuk…
+Salin log masuk tunggal daripada pelayar anda
+Disalin: {0}. Beberapa laman web mungkin masih meminta anda log masuk semula.
+Pasukan anda boleh menggunakan setiap laman web yang anda log masuk di sini. Log masuk disimpan dalam folder peribadi pada Mac ini, bukan dalam Rantai Kunci. Hidupkan FileVault supaya tiada sesiapa dapat membacanya daripada cakera.
+Salin log masuk
+Tiada pelayar ditemui yang boleh disalin oleh Colleo. Safari dan Firefox tidak disokong.
+Salin daripada pelayar mana?
+Laman web mana yang boleh digunakan pasukan anda sebagai anda?
+Pilih hanya apa yang diperlukan oleh tugas. Lebih baik kecualikan bank dan e-mel utama anda.
+Cari laman web
+Salin {0} log masuk
+macOS kemudian akan meminta kata laluan anda untuk membuka kunci {0}. Colleo tidak pernah melihat kata laluan itu. Tiada apa yang berubah dalam {1}.
+Pelayar Colleo
+Buka halaman ini dalam tetingkap
+Semua langkah selesai. Latihan, pilihan.
+Berikan pelayar
+Pilihan, dan disyorkan. Pasukan anda mendapat pelayarnya sendiri untuk laman web.
+Tempat pasukan anda bekerja di laman web.
+Disyorkan. Dimuat turun sekali.
+#1741
+Gunakan versi WebKit yang lebih ringan tanpa muat turun
+Gunakan versi WebKit
+Menggunakan enjin yang sudah ada pada Mac ini
+Menukar enjin. Log masuk anda dipindahkan sekali.
+Enjin
+Serasi dengan kebanyakan laman web.
+Serasi dengan kebanyakan laman web. Kira-kira {0} MB untuk dimuat turun.
+Sudah ada pada Mac ini dan menggunakan jauh lebih sedikit memori. Sesetengah laman web mungkin berfungsi secara berbeza.
+Log masuk anda dipindahkan sekali apabila anda menukar enjin. Halaman direhatkan semasa tiada siapa menggunakannya untuk menjimatkan memori dan bateri.
+Letak Colleo pada peranti ini
+Ikon sendiri, skrin penuh dan pemberitahuan
+Halaman atas
+Halaman bawah
+Semasa anda menaip
+Tulis dahulu
+Kekunci anak panah
+Pilihan papan kekunci
+Sembunyikan kekunci ini
+Tunjukkan kekunci
+Buka Colleo dari Skrin Utama anda dan masukkan kod daripada Mac anda di situ.
+#1761
+Skrol ke bawah dan ketik “Tambah ke Skrin Utama”. Jika tiada, ketik “Lihat Lagi” dahulu.
+Biarkan “Buka sebagai App Web” aktif dan ketik Tambah.
+Halaman ini dibuka dalam app lain. Bukanya dalam Safari: ketik menu app ini dan pilih untuk membukanya dalam pelayar.
+Ketik Kongsi.
+Ketik Kongsi, di sebelah alamat.
+Ketik Kongsi di bahagian kanan atas.
+Ketik Kongsi di bahagian bawah. Jika anda melihat tiga titik, ketik itu dahulu.
+Ketik tiga titik pelayar anda.
+Ketik “Tambah ke skrin Utama” atau “Pasang app”.
+Ketik Pasang.
+Buka Colleo dari Skrin Utama anda.
+Dalam menu Fail Safari, pilih “Tambah ke Dock”.
+Klik Tambah.
+Buka Colleo dari Dock anda.
+Klik tanda pasang di hujung kanan alamat.
+Klik Pasang.
+Colleo telah dipasang. Bukanya dari Skrin Utama anda.
+Colleo mendapat ikonnya sendiri, dibuka dalam skrin penuh dan boleh menghantar pemberitahuan kepada anda.
+Pasang Colleo

@@ -98,10 +98,11 @@ sign() {
   if [ -n "$SIGN_KC" ]; then codesign --keychain "$SIGN_KC" "$@"; else codesign "$@"; fi
 }
 
-echo "==> swift build -c $CONFIG (ColleoApp, FixtureApp, colleo-client)"
+echo "==> swift build -c $CONFIG (ColleoApp, FixtureApp, colleo-client, colleo-webkit)"
 swift build -c "$CONFIG" --product ColleoApp
 swift build -c "$CONFIG" --product FixtureApp
 swift build -c "$CONFIG" --product colleo-client
+swift build -c "$CONFIG" --product colleo-webkit
 BIN="$(swift build -c "$CONFIG" --show-bin-path)"
 
 make_app() {
@@ -115,6 +116,21 @@ make_app() {
     cp "$icon" "$app/Contents/Resources/$(basename "$icon")"
   fi
   if [ "$name" = Colleo ]; then
+    # The browser plugin's WebKit version: no download. An app of its own, or
+    # macOS would take it for Colleo itself (quit, open and update reach it).
+    helper="$app/Contents/Helpers/Colleo Browser.app"
+    mkdir -p "$helper/Contents/MacOS" "$helper/Contents/Resources"
+    cp "$BIN/colleo-webkit" "$helper/Contents/MacOS/colleo-webkit"
+    cp Resources/AppIcon.icns "$helper/Contents/Resources/"
+    cp Resources/Browser-Info.plist "$helper/Contents/Info.plist"
+    for key in CFBundleShortVersionString CFBundleVersion LSMinimumSystemVersion; do
+      plutil -replace "$key" -string "$(plutil -extract "$key" raw "$plist")" "$helper/Contents/Info.plist"
+    done
+    if [ -n "$SIGN_ID" ]; then
+      sign --force --options runtime "$TIMESTAMP" --sign "$SIGN_ID" "$helper"
+    else
+      codesign --force --options runtime --sign - "$helper"
+    fi
     # The benchmark's model picks (best overall, best value, best local per
     # provider), read by the app for its defaults and the Models page.
     cp ../src/colleo/model_picks.json "$app/Contents/Resources/model_picks.json"

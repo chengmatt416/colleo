@@ -1,0 +1,36 @@
+{
+  "kit": {
+    "version": "0.12.1.dev0",
+    "files": {
+      "mac-arm64": {
+        "url": "https://colleo.ideastone.tech/download/browser/colleo-browse-0.12.1.dev0-mac-arm64.tar.gz",
+        "size": 22937238,
+        "sha256": "5452788fe2e8d712d0bebb4a226c0ac21e71dffdec45bd6439476342c4ad2311",
+        "program": "bin/colleo-browse"
+      },
+      "mac-x64": {
+        "url": "https://colleo.ideastone.tech/download/browser/colleo-browse-0.12.1.dev0-mac-x64.tar.gz",
+        "size": 27676925,
+        "sha256": "b59413ba03e971dadfcf9b05c36e6a8bf4d775f47e12d05f8f658e94008d7fbc",
+        "program": "bin/colleo-browse"
+      }
+    }
+  },
+  "engine": {
+    "version": "159.0.8154.112",
+    "files": {
+      "mac-arm64": {
+        "url": "https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/mac-arm64/chrome-mac-arm64.zip",
+        "size": 201509367,
+        "sha256": "5e17989f49537c43cc79c976d395f59fdae24d3e5c819922fd7ead662d9ad743",
+        "program": "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+      },
+      "mac-x64": {
+        "url": "https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/mac-x64/chrome-mac-x64.zip",
+        "size": 213195981,
+        "sha256": "01d22a50096e9d46979845ec0b71ae54c2bc13334a474575ef7c7bd3f6c3a2dd",
+        "program": "chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+      }
+    }
+  }
+}

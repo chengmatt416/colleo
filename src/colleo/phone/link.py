@@ -93,6 +93,10 @@ class Phone:
         self.done: deque = deque(maxlen=500)  # what phones asked for, once each
         self.looks: dict[tuple[str, str], int] = {}  # (device, who) -> the last picture sent
         self.hands = ""  # the device that has the mouse and keyboard now
+        self.viewer = ""  # the device that gets this screen as video
+        self.viewed = 0.0  # when it last said so
+        self.reel: asyncio.Queue | None = None
+        self.rolling: asyncio.Task | None = None
         self.touches: asyncio.Queue = asyncio.Queue()
         self.playing: asyncio.Task | None = None
         self.allowance: asyncio.Task | None = None  # keeps the included AI's number fresh
@@ -187,6 +191,7 @@ class Phone:
                 self.save()
                 if not self.state["screen"]:
                     await self.let_go("Turned off on your Mac.")
+                    await self.cut()
             case "phone.control":
                 self.state["control"] = d.get("ok") is True
                 self.save()
@@ -197,6 +202,10 @@ class Phone:
                     self.answer.set_result((d.get("ok") is True, str(d.get("text") or "")))
                 elif d.get("ok") is not True:
                     await self.let_go(str(d.get("text") or ""), told=True)
+                return
+            case "phone.film":  # this app has no video now: single pictures instead
+                if d.get("ok") is not True:
+                    await self.cut(told=True)
                 return
             case "phone.off":
                 await self.off()
@@ -438,6 +447,7 @@ class Phone:
                 self.problem = f"The line to your phone server broke: {type(exc).__name__}."
             self.ws = None
             await self.let_go()
+            await self.cut()
             if self.online:
                 self.online = False
                 await self.publish()
@@ -464,6 +474,8 @@ class Phone:
                 self.devices = m.get("devices") or []
                 if self.hands and not any(d["id"] == self.hands and d["online"] for d in self.devices):
                     self.spawn(self.let_go())
+                if self.viewer and not any(d["id"] == self.viewer and d["online"] for d in self.devices):
+                    self.spawn(self.cut())
                 if m.get("paired"):
                     self.code = None
                 self.spawn(self.publish())
@@ -476,6 +488,8 @@ class Phone:
                 self.spawn(self._do(m))
             case "frame":
                 self.spawn(self._frame(m))
+            case "film":
+                self.spawn(self._film(m))
             case "hands":
                 if self.hands and m.get("device") == self.hands and self.touches.qsize() < HANDS_MAX:
                     self.touches.put_nowait(_well_formed(m.get("e")))
@@ -529,6 +543,66 @@ class Phone:
             await self.hub.session.emit("phone.hands", on=False)
         if why:
             await self.send({"t": "hands", "to": device, "on": False, "why": why})
+
+    # ------------------------------------------------------------ this screen as video, for the phone that looks
+    async def _film(self, m: dict) -> None:
+        """`on` starts it and says every two seconds that somebody still looks."""
+        device, session = str(m.get("device") or ""), self.hub.session
+        if m.get("on") is False:
+            if device == self.viewer:
+                await self.cut(told=True)
+            return
+        if m.get("on") is True and device != self.viewer:
+            try:
+                self._camera(device, "mac")
+                free = not self.viewer  # one film at a time; a second phone gets single pictures
+            except Refused:  # the single pictures say why
+                free = False
+            if not free:
+                return await self.send({"t": "film", "to": device, "on": False})
+            self.viewer, self.viewed, self.reel = device, time.monotonic(), asyncio.Queue()
+            self.rolling = asyncio.create_task(self._roll(device, self.reel))
+            return await session.emit("phone.film", on=True, fps=30 if self.hosted else 60)
+        if device != self.viewer or session is None:
+            return
+        self.viewed = time.monotonic()
+        try:
+            self._camera(device, "mac")
+        except Refused:  # turned off, or held for a password: the single pictures say why
+            return await self.cut()
+        said = {}
+        if isinstance(m.get("seen"), int) and not isinstance(m["seen"], bool):
+            said["seen"] = m["seen"]
+        if m.get("key") is True:
+            said["key"] = True
+        if said:
+            await session.emit("phone.film", **said)
+
+    def filmed(self, session, packet: bytes) -> None:
+        """A picture from the app. The app sends no more than the phone keeps up with."""
+        if self.viewer and session is self.hub.session and self.reel.qsize() < 60:
+            self.reel.put_nowait(packet)
+
+    async def _roll(self, device: str, reel: asyncio.Queue) -> None:
+        while time.monotonic() - self.viewed < HANDS_S:
+            with suppress(TimeoutError):
+                async with asyncio.timeout(1):
+                    packet = await reel.get()
+                if self.ws is not None:
+                    with suppress(ConnectionClosed):
+                        await self.ws.send(device.encode()[:8].ljust(8) + packet)
+        await self.cut()
+
+    async def cut(self, told=False) -> None:
+        """`told`: the app or the phone ended it and knows."""
+        device, self.viewer = self.viewer, ""
+        if not device:
+            return
+        if self.rolling is not asyncio.current_task():
+            self.rolling.cancel()
+        if self.hub.session is not None:
+            await self.hub.session.emit("phone.film", on=False)
+        await self.send({"t": "film", "to": device, "on": False})
 
     # ------------------------------------------------------------ the iPad as a second screen (Sidecar)
     async def to_local(self, message: dict) -> None:
@@ -751,7 +825,7 @@ class Phone:
     # ------------------------------------------------------------ what the Mac does, as it is told to the app
     def told_app(self, kind: str, d: dict) -> None:
         """Every event for the app passes here once (Session.emit)."""
-        if kind in ("phone.local", "phone.hands"):
+        if kind in ("phone.local", "phone.hands", "phone.film"):
             return
         ask = None
         match kind:

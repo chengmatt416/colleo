@@ -60,4 +60,55 @@ import Testing
             #expect(!s.acceptsTakeover)
         }
     }
+
+    /// Work in the background browser goes on while the user uses the Mac.
+    /// The first step on the screen after it waits when the user is busy.
+    @MainActor @Test func inputWhileTheBrowserWorksTakesNothingOver() {
+        for busy in [false, true] {
+            var cfg = SessionConfig()
+            cfg.mode = .drive
+            cfg.driveConsent = true
+            cfg.captureEnabled = false
+            cfg.inputTap = false
+            let s = ClientSession(config: cfg)
+            s.sinceInput = { busy ? 0.3 : 60 }
+            s.handle(Envelope(type: EventType.labelUpdated, ts: 0, data: ["label": "Working", "offscreen": true]))
+            #expect(!s.acceptsTakeover)
+            s.userInput(.interrupt)
+            #expect(s.connection.sentEvents == 0)
+            s.handle(Envelope(type: EventType.labelUpdated, ts: 1, data: ["label": "Working", "offscreen": true]))
+            s.handle(Envelope(type: EventType.commands, ts: 2, data: ["cmds": [["cmd_id": "a", "line": "wait 1", "mode": "drive"]]]))
+            #expect(s.connection.sentEvents == (busy ? 1 : 0))
+            #expect(s.acceptsTakeover == !busy)
+        }
+    }
+
+    /// While a plan is only written, the user's mouse is just their mouse:
+    /// the question that comes next must be shown.
+    @MainActor @Test func inputWhileAPlanIsWrittenTakesNothingOver() throws {
+        var cfg = SessionConfig()
+        cfg.mode = .drive
+        cfg.driveConsent = true
+        cfg.captureEnabled = false
+        cfg.inputTap = false
+        let s = ClientSession(config: cfg, overlay: OverlayController())
+        func plan(_ state: String) {
+            s.handle(Envelope(type: EventType.planUpdated, ts: 0, data: [
+                "plan_id": "p", "task_id": "1", "rev": 0, "state": .string(state), "title": "t", "summary": "",
+                "assumptions": .array([]), "steps": .array([]),
+            ]))
+        }
+        plan("drafting")
+        s.handle(Envelope(type: EventType.labelUpdated, ts: 0, data: ["label": "Thinking"]))
+        #expect(!s.acceptsTakeover)
+        s.userInput(.interrupt)
+        #expect(s.connection.sentEvents == 0)
+        s.handle(Envelope(type: EventType.decisionRequest, ts: 1, data: [
+            "decision_id": "d", "prompt": "Which colours?", "options": .array(["Warm", "Cool"]), "countdown_s": 300,
+        ]))
+        #expect(s.overlay?.model.decision?.prompt == "Which colours?")
+        plan("running")
+        s.handle(Envelope(type: EventType.labelUpdated, ts: 2, data: ["label": "Working"]))
+        #expect(s.acceptsTakeover)
+    }
 }

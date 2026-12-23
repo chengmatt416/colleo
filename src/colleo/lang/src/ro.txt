@@ -1772,3 +1772,97 @@ Colleo ascultă cât timp ții apăsată tasta de vorbire, ca să îi poți cere
 Colleo îți poate transforma vocea în text cu recunoașterea vocală Apple de pe acest Mac. Nimic nu este trimis pentru asta.
 Colleo folosește Apple Events pentru a controla aplicațiile de pe Mac când îi ceri asta.
 Colleo folosește Accesibilitate pentru a apăsa butoane și a tasta în aplicații în locul tău și pentru a se opri în clipa în care atingi mouse-ul sau tastatura.
+Cum ar trebui să funcționeze Colleo?
+Colleo Browser
+Indisponibil momentan pentru acest computer.
+Se descarcă. Poți continua între timp.
+O versiune mai nouă este gata de instalare.
+Instalat. Echipa ta îl folosește pentru site-uri web.
+Recomandat. Aproximativ {0} MB, de la Google și Colleo.
+Oprește descărcarea
+Instalează
+Actualizează Colleo Browser
+Instalează Colleo Browser
+#1701
+Descarcă browserul pe care echipa ta îl folosește pentru site-uri web
+Mai rapid pe site-uri web
+Colleo citește paginile direct, în loc să se uite la imagini ale ecranului tău.
+Funcționează în fundal
+Browserul și mouse-ul tău rămân ale tale.
+Întreabă înainte de orice acțiune permanentă
+Trimiterea, cumpărarea, postarea și ștergerea așteaptă acordul tău.
+Știe doar ce îi oferi
+Pornește deconectat. În Configurări te poți autentifica sau poți copia autentificări individuale din browserul tău.
+Ce browser folosește echipa ta
+Propriul browser în fundal, separat de al tău.
+Ardia meu
+Funcționează în browserul Ardia pe care îl folosești, cu autentificările tale de acolo. Permite mai întâi comanda ardia în configurările Ardia.
+Site-urile web sunt folosite pe ecranul tău, ca orice altă aplicație.
+Uită toate autentificările
+Uită acum
+Uită…
+Elimină browserul și autentificările sale
+Site-uri web în care ești autentificat
+Închide fereastra când ai terminat, ca echipa ta să poată continua.
+#1721
+Autentifică-te personal, într-o fereastră pe care nimeni altcineva nu o poate vedea sau controla
+Autentifică-te…
+Copiază autentificări individuale din browserul tău
+Copiat: {0}. Câteva site-uri web îți pot cere în continuare să te autentifici din nou.
+Echipa ta poate folosi orice site web în care ești autentificat aici. Autentificările rămân într-un dosar privat pe acest Mac, nu în Portchei. Activează FileVault ca nimeni să nu le poată citi de pe disc.
+Copiază autentificările
+Nu a fost găsit niciun browser din care Colleo să poată copia. Safari și Firefox nu sunt acceptate.
+Din ce browser copiezi?
+Ce site-uri web poate folosi echipa ta în numele tău?
+Alege doar ce are nevoie o sarcină. Mai bine lasă deoparte banca și e-mailul principal.
+Caută site-uri web
+Copiază {0} autentificări
+macOS îți cere apoi parola pentru a deschide cheia pentru {0}. Colleo nu vede niciodată acea parolă. Nimic nu se schimbă în {1}.
+Browserul Colleo
+Deschide această pagină într-o fereastră
+Toți pașii finalizați. Exersare, opțional.
+Oferă-i un browser
+Opțional și recomandat. Echipa ta primește propriul browser pentru site-uri web.
+Unde echipa ta lucrează pe site-uri web.
+Recomandat. Descărcat o singură dată.
+#1741
+Folosește versiunea WebKit mai ușoară, fără descărcare
+Folosește versiunea WebKit
+Folosește motorul deja instalat pe acest Mac
+Se schimbă motorul. Conectările tale se păstrează.
+Motor
+Funcționează cu majoritatea site-urilor web.
+Funcționează cu majoritatea site-urilor web. Aproximativ {0} MB de descărcat.
+Deja pe acest Mac și folosește mult mai puțină memorie. Unele site-uri web pot funcționa diferit.
+Conectările tale se păstrează când schimbi motorul. Paginile intră în repaus când nu le folosește nimeni, pentru a economisi memorie și baterie.
+Pune Colleo pe acest dispozitiv
+Pictogramă proprie, ecran complet și notificări
+Pagină sus
+Pagină jos
+Pe măsură ce tastezi
+Scrie mai întâi
+Taste săgeți
+Opțiuni tastatură
+Ascunde aceste taste
+Arată tastele
+Deschide Colleo de pe Ecranul principal și introdu acolo codul de pe Mac.
+#1761
+Derulează în jos și atinge „Adaugă la Ecranul principal”. Dacă nu apare, atinge mai întâi „Vezi mai multe”.
+Lasă „Deschide ca aplicație web” activat și atinge Adaugă.
+Această pagină este deschisă în altă aplicație. Deschide-o în Safari: atinge meniul aplicației și alege să o deschizi în browser.
+Atinge Partajează.
+Atinge Partajează, lângă adresă.
+Atinge Partajează în dreapta sus.
+Atinge Partajează în partea de jos. Dacă vezi trei puncte în schimb, atinge-le mai întâi.
+Atinge cele trei puncte ale browserului.
+Atinge „Adaugă la Ecranul principal” sau „Instalează aplicația”.
+Atinge Instalează.
+Deschide Colleo de pe Ecranul principal.
+În meniul Fișier din Safari, alege „Adaugă în Dock”.
+Fă clic pe Adaugă.
+Deschide Colleo din Dock.
+Fă clic pe simbolul de instalare din dreapta adresei.
+Fă clic pe Instalează.
+Colleo este instalat. Deschide-l de pe Ecranul principal.
+Colleo primește propria pictogramă, se deschide pe tot ecranul și îți poate trimite notificări.
+Instalează Colleo

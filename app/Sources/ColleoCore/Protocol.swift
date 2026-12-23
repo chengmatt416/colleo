@@ -45,6 +45,7 @@ public enum EventType {
     public static let axQuery = "ax.query"
     public static let sessionCreated = "session.created"
     public static let labelUpdated = "computer.label.updated"
+    public static let browserView = "browser.view"
     public static let commands = "computer.commands"
     public static let safetyStarted = "computer.safety.started"
     public static let safetyFinished = "computer.safety.finished"
@@ -63,6 +64,7 @@ public enum EventType {
     public static let teamPhone = "team.phone"
     public static let phoneLocal = "phone.local"
     public static let phoneHands = "phone.hands"
+    public static let phoneFilm = "phone.film"
     public static let requestClosed = "request.closed"
     public static let speechRequest = "speech.request"
     public static let decideRequest = "decide.request"
@@ -793,12 +795,30 @@ public enum AgentLabel: String, Codable, CaseIterable, Sendable {
     case idle = "Idle"
 }
 
+/// What the background browser shows after a helper's steps.
+public struct BrowserView: Codable, Equatable, Sendable {
+    public var url: String
+    public var title: String
+    public var jpeg: String
+    /// The colleague whose tab it is; nil: Colleo itself.
+    public var who: String?
+    public init(url: String, title: String, jpeg: String, who: String? = nil) {
+        self.url = url
+        self.title = title
+        self.jpeg = jpeg
+        self.who = who
+    }
+}
+
 public struct LabelUpdated: Codable, Equatable, Sendable {
     public var label: String
     public var detail: String?
-    public init(label: String, detail: String? = nil) {
+    /// Nothing on the screen is touched now (the background browser works, or the task only began).
+    public var offscreen: Bool?
+    public init(label: String, detail: String? = nil, offscreen: Bool? = nil) {
         self.label = label
         self.detail = detail
+        self.offscreen = offscreen
     }
     public var known: AgentLabel { AgentLabel(rawValue: label) ?? .working }
 }

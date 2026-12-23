@@ -1772,3 +1772,97 @@ Colleo luistert zolang je de spreektoets ingedrukt houdt, zodat je dingen met je
 Colleo kan je stem omzetten in tekst met de spraakherkenning van Apple op deze Mac. Hiervoor wordt niets verstuurd.
 Colleo gebruikt Apple Events om apps op je Mac te bedienen wanneer je daarom vraagt.
 Colleo gebruikt Toegankelijkheid om voor je op knoppen te drukken en in apps te typen, en om te stoppen zodra je de muis of het toetsenbord aanraakt.
+Hoe moet Colleo werken?
+Colleo Browser
+Nog niet beschikbaar voor deze computer.
+Downloaden. Je kunt ondertussen doorgaan.
+Er staat een nieuwere versie klaar om te installeren.
+Geïnstalleerd. Je team gebruikt deze voor websites.
+Aanbevolen. Ongeveer {0} MB, van Google en Colleo.
+Stopt de download
+Installeer
+Werk Colleo Browser bij
+Installeer Colleo Browser
+#1701
+Downloadt de browser die je team voor websites gebruikt
+Sneller op websites
+Colleo leest pagina's rechtstreeks in plaats van naar afbeeldingen van je scherm te kijken.
+Werkt op de achtergrond
+Je eigen browser en muis blijven van jou.
+Vraagt eerst toestemming bij blijvende acties
+Verzenden, kopen, plaatsen en verwijderen wachten op jouw akkoord.
+Weet alleen wat jij geeft
+Hij start uitgelogd. In Instellingen kun je inloggen of losse aanmeldingen uit je browser kopiëren.
+Welke browser je team gebruikt
+Een eigen browser op de achtergrond, los van die van jou.
+Mijn Ardia
+Werkt in de Ardia-browser die je gebruikt, met je aanmeldingen daar. Sta eerst het commando ardia toe in de instellingen van Ardia.
+Websites worden op je scherm gebruikt, net als elke andere app.
+Vergeet alle aanmeldingen
+Nu vergeten
+Vergeet…
+Verwijder de browser en bijbehorende aanmeldingen
+Websites waarop je bent ingelogd
+Sluit het venster als je klaar bent, zodat je team verder kan.
+#1721
+Log zelf in, in een venster dat niemand anders kan zien of bedienen
+Log in…
+Kopieer losse aanmeldingen uit je browser
+Gekopieerd: {0}. Sommige websites vragen je misschien om opnieuw in te loggen.
+Je team kan elke website gebruiken waarop je hier bent ingelogd. Aanmeldingen blijven in een privémap op deze Mac, niet in de Sleutelhanger. Zet FileVault aan zodat niemand ze van de schijf kan lezen.
+Kopieer aanmeldingen
+Geen browser gevonden waaruit Colleo kan kopiëren. Safari en Firefox worden niet ondersteund.
+Uit welke browser kopiëren?
+Welke websites mag je team namens jou gebruiken?
+Kies alleen wat een taak nodig heeft. Laat je bank en je hoofd-e-mail liever weg.
+Zoek websites
+Kopieer {0} aanmeldingen
+macOS vraagt daarna om je wachtwoord om de sleutel van {0} te openen. Colleo ziet dat wachtwoord nooit. Er verandert niets in {1}.
+Browser van Colleo
+Open deze pagina in een venster
+Alle stappen klaar. Oefenen, optioneel.
+Geef een browser
+Optioneel, en aanbevolen. Je team krijgt een eigen browser voor websites.
+Waar je team aan websites werkt.
+Aanbevolen. Eenmalig gedownload.
+#1741
+Gebruik in plaats daarvan de lichtere WebKit-versie, zonder download
+Gebruik WebKit-versie
+Gebruikt de engine die al op deze Mac staat
+Engine wijzigen. Je logins gaan mee.
+Engine
+Werkt met de meeste websites.
+Werkt met de meeste websites. Ongeveer {0} MB om te downloaden.
+Staat al op deze Mac en gebruikt veel minder geheugen. Sommige websites werken mogelijk anders.
+Je logins gaan mee als je de engine wijzigt. Pagina's rusten wanneer niemand ze gebruikt, om geheugen en batterij te besparen.
+Zet Colleo op dit apparaat
+Eigen icoon, volledig scherm en meldingen
+Pagina omhoog
+Pagina omlaag
+Tijdens het typen
+Eerst schrijven
+Pijltoetsen
+Toetsenbordopties
+Verberg deze toetsen
+Toon de toetsen
+Open Colleo vanaf je beginscherm en voer daar de code van je Mac in.
+#1761
+Scrol omlaag en tik op 'Zet op beginscherm'. Staat het er niet bij, tik dan eerst op 'Toon meer'.
+Laat 'Open als webapp' aan staan en tik op 'Voeg toe'.
+Deze pagina is geopend in een andere app. Open hem in Safari: tik op het menu van deze app en kies voor openen in de browser.
+Tik op Deel.
+Tik op Deel, naast het adres.
+Tik rechtsboven op Deel.
+Tik onderaan op Deel. Zie je drie puntjes, tik daar dan eerst op.
+Tik op de drie puntjes van je browser.
+Tik op 'Zet op beginscherm' of 'App installeren'.
+Tik op Installeer.
+Open Colleo vanaf je beginscherm.
+Kies in het Archief-menu van Safari voor 'Zet in Dock'.
+Klik op Voeg toe.
+Open Colleo vanuit je Dock.
+Klik op het installatiesymbool rechts in de adresbalk.
+Klik op Installeer.
+Colleo is geïnstalleerd. Open de app vanaf je beginscherm.
+Colleo krijgt een eigen icoon, opent op volledig scherm en kan je meldingen sturen.
+Installeer Colleo

@@ -146,9 +146,10 @@ final class AppState: ObservableObject {
                 session = nil
                 status = .off
                 cancelFirstLook("Stopped: the mode changed.")
-                // Live sends no request that would reconnect: without a new
-                // session its open mic would stream to nothing.
-                if live { connect() }
+                // Come back at once in the new mode: the phone, colleagues and
+                // other tools send requests too, and an open mic would stream
+                // to nothing. The first look starts its own session.
+                if live || disclosureAccepted { connect() }
             }
         }
     }
@@ -174,6 +175,12 @@ final class AppState: ObservableObject {
     }
     var pickingFirstModel = false
     @Published var driveConsent: Bool { didSet { defaults.set(driveConsent, forKey: "driveConsent"); if !driveConsent && mode == .drive { mode = .background } } }
+    /// The user picked how Colleo works, in setup or Settings. Picking Drive is
+    /// the consent to use the real pointer; there is no second switch to find.
+    func chooseMode(_ m: InputMode) {
+        if m == .drive && !driveConsent { driveConsent = true }
+        if mode != m { mode = m }
+    }
     /// Ask before sending, deleting, paying or entering credentials (default
     /// on). Off: Colleo asks only before quitting an app or closing a window
     /// or tab. Sent to the brain in session.create.
@@ -473,6 +480,8 @@ final class AppState: ObservableObject {
     let defaults: UserDefaults
     let overlay = OverlayController()
     lazy var team = TeamModel(state: self)
+    let browser = BrowserPlugin()
+    @MainActor lazy var browserPreview = BrowserPreview(state: self)
     lazy var screens = ScreenModel(defaults: defaults)
     let brain = BrainProcess()
     /// Keychain read for the brain we start; `--self-test` reads nothing.
@@ -867,7 +876,8 @@ final class AppState: ObservableObject {
         return "\(p.name) needs a key. Paste it in Settings > Models."
     }
 
-    var current: TaskRecord? { tasks.first { $0.state == "active" } }
+    /// The task that runs now, not one an earlier session left unfinished.
+    var current: TaskRecord? { TaskBook.activeIndex(session: brainSession, in: tasks).map { tasks[$0] } }
     var recent: [TaskRecord] { Array(tasks.filter { $0.state != "active" }.prefix(3)) }
 
     // MARK: - Session
@@ -1142,6 +1152,7 @@ final class AppState: ObservableObject {
         s.events.disconnected = { [weak self, weak s] why in
             // A session we closed on purpose (reconnect, demo) reports late; ignore it.
             guard let self, let s, self.session === s else { return }
+            self.overlay.model.jobEnded()
             // Only a connection that was up, or a retry, recovers by itself:
             // a session refused before it opened (Drive without Input
             // Monitoring) would only fail again.
@@ -1168,7 +1179,8 @@ final class AppState: ObservableObject {
         s.events.label = { [weak self] l in
             guard let self else { return }
             let shown = ClientSession.shownLabel(l.label, microphoneOpen: self.listening || self.live)
-            self.label = BuddyState(label: shown)
+            let told = BuddyState(label: shown)
+            self.label = told == .paused ? .idle : told  // the pill shows a pause while it lasts
         }
         // The companion shows the brain's resting Listening only while the
         // mic is open; the stall stop (`checkMicrophoneAudio`) closes it too.
@@ -1176,6 +1188,7 @@ final class AppState: ObservableObject {
         s.events.runState = { [weak self] r in self?.runChanged(r) }
         s.events.plan = { [weak self] p in self?.planChanged(p) }
         team.wire(s)
+        s.events.browser = { [weak self] v in MainActor.assumeIsolated { self?.browserPreview.arrived(v) } }
         s.events.voiceRouted = { [weak self] r in self?.voiceRouted(r) }
         s.events.task = { [weak self] t in
             self?.taskUpdated(t)
@@ -1383,6 +1396,7 @@ final class AppState: ObservableObject {
             tasks[idx].ended = Date()
         }
         label = .idle
+        overlay.model.jobEnded()
         overlay.model.set(state: .idle, text: "Stopped")
         answer = "Stopped"
         answerIsProblem = false
@@ -1566,10 +1580,25 @@ final class AppState: ObservableObject {
 
     // MARK: - Pause, mouse takeover and the live preview
 
-    private func runChanged(_ r: RunState) {
+    func runChanged(_ r: RunState) {
         if runState.takeover != r.takeover { takeoverWanted = false }
         if !r.paused { previewHandsOn = false }
+        if r.paused, !runState.paused { orbDialogueOpen = false }  // out of the way, see dialogueWanted
         runState = r
+    }
+
+    /// Whether the words under the orb show. Not for a pause: the orb's pause
+    /// sign says it, and a click on the orb opens Stop and Resume.
+    var dialogueWanted: Bool {
+        let m = overlay.model
+        if m.decision != nil || m.confirm != nil { return false }  // the bar at the top has it
+        if orbDialogueOpen || planCardShown { return true }
+        if answerIsProblem && answer != nil { return true }
+        if m.clarify != nil || listening || live { return true }
+        switch m.state {
+        case .listening, .thinking, .working, .waiting, .error: return !runState.paused || m.state == .error
+        default: return false
+        }
     }
 
     private func voiceRouted(_ r: VoiceRouted) {

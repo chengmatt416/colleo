@@ -109,6 +109,7 @@ import Testing
         TaskRecord(id: "older", run: nil, title: "Open notes", state: "active", started: Date(), mode: "background"),
     ]
     #expect(!u.taskRunning)
+    #expect(state.current == nil)  // nor is it shown as the running one
     // This session's task still counts, while connected.
     state.tasks.append(TaskRecord(id: "t1", run: "s_now/1", title: "Find a file", state: "active", started: Date(), mode: "background"))
     #expect(u.taskRunning)

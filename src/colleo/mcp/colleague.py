@@ -116,6 +116,17 @@ def build() -> FastMCP:
         overview, then for example "projects/booking site"."""
         return await call("recall", path=path)
 
+    if os.environ.get("COLLEO_BROWSE") == "1":
+        from ..browser.tool import HELP
+
+        @m.tool(description=HELP)
+        async def browse(steps: list[str]):
+            reply = await call("browse", steps=steps)
+            parts = [TextContent(type="text", text=reply["text"])]
+            if reply.get("jpeg"):
+                parts.append(ImageContent(type="image", data=reply["jpeg"], mimeType="image/jpeg"))
+            return parts
+
     return m
 
 

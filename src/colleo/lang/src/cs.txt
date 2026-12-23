@@ -1772,3 +1772,97 @@ Colleo poslouchá, dokud držíte klávesu pro mluvení, takže mu můžete zad�
 Colleo dokáže převést váš hlas na text pomocí rozpoznávání řeči Apple přímo na tomto Macu. Nic se nikam neodesílá.
 Colleo používá Apple Events k ovládání aplikací na vašem Macu, když ho o to požádáte.
 Colleo používá Zpřístupnění, aby za vás mohlo klikat na tlačítka a psát v aplikacích – a okamžitě přestat, jakmile se dotknete myši nebo klávesnice.
+Jak má Colleo fungovat?
+Prohlížeč Colleo
+Pro tento počítač zatím není k dispozici.
+Stahuje se. Mezitím můžete pokračovat.
+Je připravena novější verze k instalaci.
+Nainstalováno. Váš tým jej používá pro weby.
+Doporučeno. Asi {0} MB, od Google a Colleo.
+Zastaví stahování
+Nainstalovat
+Aktualizovat prohlížeč Colleo
+Nainstalovat prohlížeč Colleo
+#1701
+Stáhne prohlížeč, který váš tým používá pro weby
+Rychlejší na webech
+Colleo čte stránky přímo, místo aby se dívalo na snímky obrazovky.
+Pracuje na pozadí
+Váš vlastní prohlížeč a myš zůstávají vaše.
+Zeptá se před každou trvalou akcí
+Odesílání, nákupy, zveřejňování a mazání čekají na vaše schválení.
+Zná jen to, co mu dáte
+Spouští se odhlášený. V Nastavení se můžete přihlásit nebo zkopírovat jednotlivá přihlášení ze svého prohlížeče.
+Který prohlížeč váš tým používá
+Vlastní prohlížeč na pozadí, oddělený od vašeho.
+Moje Ardia
+Pracuje v prohlížeči Ardia, který používáte, s vašimi tamními přihlášeními. Nejprve povolte příkaz ardia v nastavení Ardia.
+Weby se používají na vaší obrazovce jako jakákoli jiná aplikace.
+Zapomenout všechna přihlášení
+Zapomenout nyní
+Zapomenout…
+Odstranit prohlížeč a jeho přihlášení
+Weby, ke kterým jste přihlášeni
+Až skončíte, okno zavřete, aby váš tým mohl pokračovat.
+#1721
+Přihlaste se sami v okně, které nikdo jiný nevidí ani neovládá
+Přihlásit se…
+Zkopírovat jednotlivá přihlášení z prohlížeče
+Zkopírováno: {0}. Některé weby vás mohou požádat o nové přihlášení.
+Váš tým může používat každý web, ke kterému jste zde přihlášeni. Přihlášení zůstávají v soukromé složce na tomto Macu, nikoli v Klíčence. Zapněte FileVault, aby je nikdo nemohl přečíst z disku.
+Kopírovat přihlášení
+Nebyl nalezen žádný prohlížeč, ze kterého by Colleo mohlo kopírovat. Safari a Firefox nejsou podporovány.
+Ze kterého prohlížeče kopírovat?
+Které weby smí váš tým používat vaším jménem?
+Vyberte jen to, co úkol potřebuje. Banku a hlavní e-mail raději vynechte.
+Hledat weby
+Kopírovat {0} přihlášení
+macOS vás pak požádá o heslo k odemčení klíče pro {0}. Colleo toto heslo nikdy nevidí. V {1} se nic nezmění.
+Prohlížeč Colleo
+Otevřít tuto stránku v okně
+Všechny kroky hotovy. Procvičení, volitelné.
+Dejte mu prohlížeč
+Volitelné a doporučené. Váš tým získá vlastní prohlížeč pro weby.
+Kde váš tým pracuje na webech.
+Doporučeno. Stáhne se jednou.
+#1741
+Použít lehčí verzi WebKitu bez stahování
+Použít verzi WebKitu
+Používá jádro, které už v tomto Macu je
+Změna jádra. Vaše přihlášení se přenesou.
+Jádro
+Funguje s nejvíce weby.
+Funguje s nejvíce weby. Ke stažení asi {0} MB.
+Už v tomto Macu je a zabírá mnohem méně paměti. Několik webů se může chovat jinak.
+Při změně jádra se přihlášení přenesou. Stránky, které nikdo nepoužívá, odpočívají, aby šetřily paměť a baterii.
+Přidejte si Colleo na toto zařízení
+Vlastní ikona, celá obrazovka a oznámení
+O stránku nahoru
+O stránku dolů
+Při psaní
+Nejprve napsat
+Šipky
+Možnosti klávesnice
+Skrýt tyto klávesy
+Zobrazit klávesy
+Otevřete Colleo z plochy a zadejte tam kód z Macu.
+#1761
+Sjeďte dolů a klepněte na „Přidat na plochu“. Pokud tam není, klepněte nejprve na „Zobrazit další“.
+Nechte zapnuté „Otevřít jako webovou aplikaci“ a klepněte na Přidat.
+Tato stránka je otevřená v jiné aplikaci. Otevřete ji v Safari: klepněte na nabídku této aplikace a vyberte otevření v prohlížeči.
+Klepněte na Sdílet.
+Klepněte na Sdílet vedle adresního řádku.
+Klepněte na Sdílet vpravo nahoře.
+Klepněte na Sdílet dole. Pokud místo toho vidíte tři tečky, klepněte nejprve na ně.
+Klepněte na tři tečky v prohlížeči.
+Klepněte na „Přidat na plochu“ nebo „Instalovat aplikaci“.
+Klepněte na Instalovat.
+Otevřete Colleo z plochy.
+V nabídce Soubor v Safari vyberte „Přidat do Docku“.
+Klikněte na Přidat.
+Otevřete Colleo z Docku.
+Klikněte na ikonu instalace na pravém konci adresního řádku.
+Klikněte na Instalovat.
+Colleo je nainstalované. Otevřete ho z plochy.
+Colleo získá vlastní ikonu, otevře se na celou obrazovku a může vám posílat oznámení.
+Nainstalovat Colleo

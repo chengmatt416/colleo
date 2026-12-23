@@ -10,6 +10,7 @@ struct SettingsView: View {
         case modelVoice = "Model & Voice"
         case safetyPrivacy = "Safety & Privacy"
         case colleagues = "Colleagues"
+        case browser = "Browser"
         case phone = "Phone & iPad"
         case memory = "Memory"
         case screens = "Screens"
@@ -25,6 +26,7 @@ struct SettingsView: View {
             case .modelVoice: return "sparkles"
             case .safetyPrivacy: return "shield"
             case .colleagues: return "person.2"
+            case .browser: return "globe"
             case .phone: return "ipad.and.iphone"
             case .memory: return "brain"
             case .screens: return "display.2"
@@ -38,6 +40,7 @@ struct SettingsView: View {
             case .modelVoice: return "What thinks, listens and speaks."
             case .safetyPrivacy: return "When Colleo asks you, and what macOS lets it do."
             case .colleagues: return "Who works on your projects, and with which tool."
+            case .browser: return "Where your team works on websites."
             case .phone: return "Your team in your pocket, wherever you are."
             case .memory: return "What Colleo remembers about you."
             case .screens: return "What each of your screens is for."
@@ -247,6 +250,7 @@ struct SettingsView: View {
         case .modelVoice: modelVoicePane
         case .safetyPrivacy: safetyPrivacyPane
         case .colleagues: TeamPane(team: state.team)
+        case .browser: BrowserPane(plugin: state.browser)
         case .phone: PhonePane(team: state.team)
         case .memory: MemoryPane(team: state.team, state: state)
         case .screens: ScreensPane(screens: state.screens)
@@ -282,7 +286,7 @@ struct SettingsView: View {
                 SettingsCard {
                     VStack(spacing: 0) {
                         SettingsRow("Input mode") {
-                            SettingsModeSegments(mode: $state.mode, driveAllowed: state.driveConsent)
+                            SettingsModeSegments(mode: Binding(get: { state.mode }, set: { state.chooseMode($0) }))
                         }
                         SettingsDivider()
                         HStack {
@@ -665,12 +669,6 @@ struct SettingsView: View {
                                 }
                             }
                         }
-                        SettingsDivider()
-                        SettingsSwitchRow(
-                            title: "Allow Drive mode",
-                            detail: "Uses your real pointer & keyboard. Press Esc twice to stop.",
-                            isOn: $state.driveConsent
-                        )
                     }
                 }
             SettingsSection("Screen sharing & memory") {
@@ -823,7 +821,7 @@ struct SettingsView: View {
 
 // MARK: - Settings Monochrome Components
 
-private struct SettingsSection<Content: View>: View {
+struct SettingsSection<Content: View>: View {
     let title: String
     @ViewBuilder var content: () -> Content
 
@@ -942,17 +940,15 @@ private struct SettingsSwitchRow: View {
 
 private struct SettingsModeSegments: View {
     @Binding var mode: InputMode
-    var driveAllowed: Bool
 
     var body: some View {
         HStack(spacing: 3) {
             ForEach(InputMode.allCases, id: \.self) { m in
-                let disabled = m == .drive && !driveAllowed
                 let selected = mode == m
-                Button { if !disabled { mode = m } } label: {
+                Button { mode = m } label: {
                     Text(m.title)
                         .font(.system(size: 12, weight: selected ? .semibold : .medium))
-                        .foregroundStyle(disabled ? OB.ink2.opacity(0.45) : (selected ? OB.actionText : OB.ink))
+                        .foregroundStyle(selected ? OB.actionText : OB.ink)
                         .padding(.horizontal, 11)
                         .frame(height: 26)
                         .background(Capsule().fill(selected ? OB.action : Color.clear))
@@ -960,7 +956,7 @@ private struct SettingsModeSegments: View {
                 }
                 .buttonStyle(.plain)
                 .fixedSize(horizontal: true, vertical: false)
-                .help(disabled ? "Turn on Allow Drive mode in Safety & Privacy first" : m.note)
+                .help(m.note)
                 .accessibilityLabel(m.title)
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }

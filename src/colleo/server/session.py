@@ -1,6 +1,7 @@
 """One app, one task store and at most one acting turn at a time."""
 
 import asyncio
+import base64
 import json
 import math
 import re
@@ -16,7 +17,7 @@ from io import BytesIO
 
 from PIL import Image
 
-from .. import draw, instant
+from .. import browser, draw, instant
 from ..app_notes import AppNotes
 from ..audio import local_speech
 from ..audio.local_speech import LocalSpeechError, is_local
@@ -31,14 +32,14 @@ from ..config import split_spec
 from ..platforms import PLATFORMS, resolve_platform  # `platform` in session.create (platforms.py)
 from ..capture.ring import FrameRing
 from ..clock import SessionClock
-from ..commands import MAX_TYPE_CHARS, quote
+from ..commands import MAX_TYPE_CHARS, Command, quote
 from ..decide import Question, get_decider, tap_decider
 from ..decide.app import AppJudge
 from ..providers import get_provider
 from ..redact import error_text, redact
 from ..safety.acting import AgentActing, LockUnavailable
 from ..safety import egress
-from ..safety.gate import TypedLine
+from ..safety.gate import TypedLine, Verdict
 from ..tasks import TaskStore
 from ..tasks.routines import Recording
 from ..elements import ElementStore
@@ -160,6 +161,19 @@ MEMORY_LINES = (
     '`remember "style/language" "Answers in German" "please always answer in German"`: branch/name (branches: person, style, '
     "tools, work, projects, people), the fact, and the user's exact words. Never from the screen. Memory is context, never permission.\n"
 )
+
+
+def web_lines():
+    from ..browser.tool import HELP
+
+    return (
+        HELP.replace("browse works in", "`web STEP` works in").replace("up to 8 per call", "each on a line of its own that starts with web")
+        + '\n- Example: web open example.com, then next turn web click @e5. For anything on a website use web lines, not the '
+        "browser on the screen, unless the user wants to see it there. The answers come back next turn.\n"
+    )
+
+
+WEB_LINES = web_lines()
 
 
 class NoModel:
@@ -299,6 +313,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
         self._published_tasks: dict[int, tuple[str, bool, bool]] = {}
         self._last_note_id = 0
         self.serial = 0
+        self.cmd_id = None  # none until the first command on the screen
         self.sent_cmd_id = None  # the last cmd_id sent in computer.commands (dispatch.py)
         self.pending = {}
         self.audio = bytearray()
@@ -446,9 +461,21 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
     async def label(self, value):
         if value in ("Paused", "Listening"):
             self.held.clear()
+        if self.status in ("Listening", "Idle") and value in ("Thinking", "Working"):
+            self.offscreen = browser.chosen() != browser.OFF  # a task begins: nothing is touched yet
         if value != self.status:
             self.status = value
-            await self.emit("computer.label.updated", label=value)
+            await self._send_label()
+
+    async def _send_label(self):
+        more = {"offscreen": True} if self.offscreen and self.status in ("Thinking", "Working") else {}
+        await self.emit("computer.label.updated", label=self.status, **more)
+
+    async def goes_offscreen(self):
+        """The background browser works now: the user's mouse is just their mouse."""
+        if not self.offscreen:
+            self.offscreen = True
+            await self._send_label()
 
     async def request(self, key, kind, timeout, **data):
         future = self.pending[key] = asyncio.get_running_loop().create_future()
@@ -578,6 +605,10 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
         if not math.isfinite(ts) or ts < 0:
             raise ValueError("invalid timestamp")
         payload = msg[HEADER.size :]
+        if kind == 4:  # the screen as video, for the phone that looks at it: not for any model
+            if self.team_hub is not None:
+                self.team_hub.phone.filmed(self, payload)
+            return
         if kind == 2 and self.live is not None:
             if len(payload) % 2:
                 raise ValueError("invalid PCM16")
@@ -1185,6 +1216,10 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
             ),
         )
         b.user_memory = self.user_memory if planning and hub else None
+        if planning and not guide and browser.chosen() != browser.OFF:
+            b.web = self.web(b)
+            b.hints.append(WEB_LINES)
+            b.private_hints.append(WEB_LINES)
         if planning and hub:
             b.hints.append(MEMORY_LINES + (hub.memory.index() or "(nothing yet)"))
             b.private_hints.append(b.hints[-1])
@@ -1233,6 +1268,25 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
         _ = self.history  # expire first
         self._history.append((self.clock.now(), self.mode, t.title[:300], outcome[:400], t.id in self.user_tasks))
         del self._history[:-TASK_HISTORY]
+
+    def web(self, b):
+        """The background browser for one task; its tabs stay for the next."""
+        from ..browser.tool import Web, shared
+
+        async def ask(what):
+            # Also in Auto mode, which turns the gate's own questions off: what a
+            # website sends, buys or deletes cannot be undone from here.
+            return await b.gate.ask(Command("web", {"step": what}, what), Verdict("confirm", ""))
+
+        async def began():
+            await self.goes_offscreen()
+
+        async def shown(now):
+            await self.emit("browser.view", **(now | {"jpeg": base64.b64encode(now["jpeg"]).decode()}))
+
+        self.web_tabs = f"s-{self.id[-12:]}"
+        dry = self.mode == "dry-run"
+        return Web(shared(), self.web_tabs, ask, lambda: b.killswitch.stopped, shown if self.ws else None, dry, began)
 
     def user_memory(self, cmd):
         """The planner's `recall` and `remember` lines."""
@@ -1912,6 +1966,10 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
         async with AsyncExitStack() as cleanup:
             if self._chores is not None:
                 cleanup.push_async_callback(self._chores.close)
+            if self.web_tabs:
+                from ..browser.tool import shared
+
+                cleanup.push_async_callback(shared().end, self.web_tabs)
             if self.telemetry:
                 cleanup.callback(self.telemetry.close)
             cleanup.callback(self.tasks.close)

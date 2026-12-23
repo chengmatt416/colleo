@@ -1772,3 +1772,97 @@ Colleo hört zu, solange du die Sprechtaste gedrückt hältst, damit du per Spra
 Colleo kann deine Sprache mit der Apple-Spracherkennung auf diesem Mac in Text umwandeln. Dafür wird nichts gesendet.
 Colleo nutzt Apple-Events, um Apps auf deinem Mac zu steuern, wenn du darum bittest.
 Colleo nutzt die Bedienungshilfen, um für dich Tasten zu drücken und in Apps zu tippen – und stoppt sofort, sobald du Maus oder Tastatur berührst.
+Wie soll Colleo arbeiten?
+Colleo Browser
+Für diesen Computer noch nicht verfügbar.
+Wird geladen. Du kannst inzwischen weitermachen.
+Eine neuere Version ist zur Installation bereit.
+Installiert. Dein Team nutzt ihn für Websites.
+Empfohlen. Etwa {0} MB, von Google und Colleo.
+Stoppt den Download
+Installieren
+Colleo Browser aktualisieren
+Colleo Browser installieren
+#1701
+Lädt den Browser, den dein Team für Websites nutzt
+Schneller auf Websites
+Colleo liest Seiten direkt, statt Bilder deines Bildschirms anzusehen.
+Arbeitet im Hintergrund
+Dein eigener Browser und deine Maus bleiben dir.
+Fragt vor allem Bleibenden
+Senden, Kaufen, Posten und Löschen warten auf dein Ja.
+Kennt nur, was du ihm gibst
+Er startet abgemeldet. In den Einstellungen kannst du dich anmelden oder einzelne Anmeldungen aus deinem Browser kopieren.
+Welchen Browser dein Team nutzt
+Sein eigener Browser im Hintergrund, getrennt von deinem.
+Mein Ardia
+Arbeitet im Ardia-Browser, den du nutzt, mit deinen Anmeldungen dort. Erlaube zuerst den Befehl ardia in den Einstellungen von Ardia.
+Websites werden auf deinem Bildschirm genutzt, wie jede andere App.
+Alle Anmeldungen vergessen
+Jetzt vergessen
+Vergessen…
+Browser und seine Anmeldungen entfernen
+Websites, bei denen du angemeldet bist
+Schließe das Fenster, wenn du fertig bist, damit dein Team weitermachen kann.
+#1721
+Melde dich selbst an, in einem Fenster, das sonst niemand sehen oder steuern kann
+Anmelden…
+Einzelne Anmeldungen aus deinem Browser kopieren
+Kopiert: {0}. Einige Websites bitten dich vielleicht trotzdem um eine erneute Anmeldung.
+Dein Team kann jede Website nutzen, bei der du hier angemeldet bist. Anmeldungen bleiben in einem privaten Ordner auf diesem Mac, nicht im Schlüsselbund. Aktiviere FileVault, damit niemand sie von der Festplatte lesen kann.
+Anmeldungen kopieren
+Es wurde kein Browser gefunden, aus dem Colleo kopieren kann. Safari und Firefox werden nicht unterstützt.
+Aus welchem Browser kopieren?
+Welche Websites darf dein Team als du nutzen?
+Wähle nur, was eine Aufgabe braucht. Lass deine Bank und deine Haupt-E-Mail besser weg.
+Websites suchen
+{0} Anmeldungen kopieren
+macOS fragt dann nach deinem Passwort, um den Schlüssel von {0} zu öffnen. Colleo sieht dieses Passwort nie. In {1} ändert sich nichts.
+Colleos Browser
+Diese Seite in einem Fenster öffnen
+Alle Schritte erledigt. Übung, optional.
+Gib ihm einen Browser
+Optional und empfohlen. Dein Team bekommt seinen eigenen Browser für Websites.
+Wo dein Team auf Websites arbeitet.
+Empfohlen. Wird einmal geladen.
+#1741
+Stattdessen die schlankere WebKit-Version ohne Download verwenden
+WebKit-Version verwenden
+Verwendet die Engine, die bereits auf diesem Mac ist
+Engine wird gewechselt. Deine Anmeldungen bleiben erhalten.
+Engine
+Funktioniert mit den meisten Websites.
+Funktioniert mit den meisten Websites. Ca. {0} MB Download.
+Bereits auf diesem Mac und braucht deutlich weniger Arbeitsspeicher. Einige Websites verhalten sich möglicherweise anders.
+Beim Wechsel der Engine bleiben deine Anmeldungen erhalten. Ungenutzte Seiten ruhen, um Arbeitsspeicher und Batterie zu sparen.
+Colleo auf diesem Gerät installieren
+Eigenes Symbol, Vollbild und Mitteilungen
+Bild auf
+Bild ab
+Beim Tippen
+Erst schreiben
+Pfeiltasten
+Tastaturoptionen
+Diese Tasten ausblenden
+Tasten einblenden
+Öffne Colleo vom Home-Bildschirm und gib dort den Code von deinem Mac ein.
+#1761
+Scrolle nach unten und tippe auf „Zum Home-Bildschirm“. Falls nicht sichtbar, tippe zuerst auf „Mehr anzeigen“.
+Lasse „Als Web-App öffnen“ aktiviert und tippe auf „Hinzufügen“.
+Diese Seite ist in einer anderen App geöffnet. Öffne sie in Safari: Tippe auf das Menü dieser App und wähle „Im Browser öffnen“.
+Tippe auf „Teilen“.
+Tippe neben der Adresse auf „Teilen“.
+Tippe oben rechts auf „Teilen“.
+Tippe unten auf „Teilen“. Falls du stattdessen drei Punkte siehst, tippe zuerst darauf.
+Tippe auf die drei Punkte deines Browsers.
+Tippe auf „Zum Home-Bildschirm hinzufügen“ oder „App installieren“.
+Tippe auf „Installieren“.
+Öffne Colleo vom Home-Bildschirm.
+Wähle in Safari im Menü „Ablage“ die Option „Zum Dock hinzufügen“.
+Klicke auf „Hinzufügen“.
+Öffne Colleo aus dem Dock.
+Klicke rechts in der Adressleiste auf das Installieren-Symbol.
+Klicke auf „Installieren“.
+Colleo ist installiert. Öffne es vom Home-Bildschirm.
+Colleo erhält ein eigenes Symbol, öffnet im Vollbild und kann dir Mitteilungen senden.
+Colleo installieren
