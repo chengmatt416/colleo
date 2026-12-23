@@ -1,0 +1,1131 @@
+"""What the app knows and decides, without a window: the Linux AppState.
+
+The client (`colleo-linux app`) says what happens in JSON events; the pages say
+what the user did. This turns both into one `view()` for the pages and into
+operations for the client. Everything that touches the computer comes in as a
+`Port`, so all of this is tested without a display.
+
+Behaviour follows app/Sources/ColleoApp/AppState.swift and BuddyModel.swift.
+"""
+
+import re
+import time
+
+import models
+import store as stores
+
+CAPABILITIES = ["draw", "draw.visible", "task.pause", "task.steer", "plan", "team", "team.desk", "live", "voice.out"]
+# An approval in the first half second was already on its way (BuddyModel.approveSettle).
+SETTLE = 0.5
+RETRIES = (1, 2, 4, 8, 15)
+STAY = 4  # seconds a result stays on the orb
+STATES = {
+    "Listening": "idle", "Thinking": "thinking", "Working": "working", "Waiting": "waiting",
+    "Paused": "paused", "Done": "done", "Stopped": "idle", "Error": "error",
+}  # fmt: skip
+WORDS = {
+    "idle": "Ready", "listening": "Listening…", "thinking": "Thinking…", "working": "Working…",
+    "waiting": "Waiting for you", "paused": "Paused", "done": "Done", "error": "Something went wrong",
+}  # fmt: skip
+SAID = {
+    "type": 'Typed "{0}"', "open": "Opened {0}", "point": 'Pointed at "{0}"', "say": 'Said "{0}"', "done": "{0}",
+}  # fmt: skip
+DONE = {
+    "click": "Clicked", "double": "Double-clicked", "scroll": "Scrolled", "drag": "Dragged", "move": "Moved",
+    "inspect": "Looked closer", "focus": "Focused", "box": "Highlighted", "highlight": "Highlighted",
+    "circle": "Circled", "ellipse": "Circled", "line": "Drew a line", "arrow": "Drew an arrow", "stroke": "Drew",
+    "pen": "Drew", "marker": "Marked", "step": "Showed a step", "label": "Labelled", "text": "Labelled",
+    "card": "Showed a note", "erase": "Erased a drawing", "answer": "Answered", "clear": "Cleared the drawings",
+}  # fmt: skip
+
+
+class Port:
+    """What the app needs from the computer. The window layer fills it in."""
+
+    def send(self, op): ...
+    def start_brain(self, spec, options, done): ...
+    def stop_brain(self): ...
+    def later(self, seconds, fn): ...  # -> something with cancel()
+    def changed(self): ...
+    def front_app(self): ...  # -> the name of the app the user is in, or None
+    def draw(self, event): ...  # a line, its end, or {"clear": True}
+    def fly(self, x, y): ...
+    def notify(self, title, text): ...
+    def focus_back(self): ...
+    def speak(self, text): ...
+    def voice(self, pcm): ...
+    def quiet(self): ...
+    def microphone(self, on, why): ...
+    def page(self, message): ...
+    def desk(self, opened): ...
+    def keys(self): ...  # -> names of the saved keys
+    def copy(self, text): ...
+    def setting(self, key, value): ...
+    def now(self):
+        return time.monotonic()
+
+
+def step_words(line):
+    """Plain words for a command, as (sentence, what goes in its {0}): "click 712 116" is "Clicked"."""
+    verb, _, rest = line.strip().partition(" ")
+    verb = verb.lower().rstrip(":")
+    quoted = re.search(r'"((?:[^"\\]|\\.)*)"', rest)
+    text = re.sub(r"\\(.)", r"\1", quoted[1]) if quoted else ""
+    if verb == "press":
+        return ("Pressed", "") if rest.startswith("#") else ("Pressed {0}", rest)
+    if verb == "wait":
+        return "Waited {0} ms", rest
+    if verb in SAID:
+        said = text or ("" if verb == "point" else rest)
+        plain = {"done": "Done", "point": "Pointed"}.get(verb, SAID[verb])
+        return (SAID[verb], said) if said else (plain, "")
+    return DONE.get(verb, line), ""
+
+
+class App:
+    def __init__(self, port, settings, history, memory, words):
+        self.port, self.settings, self.history, self.memory, self.words = port, settings, history, memory, words
+        self.status = "off"  # off, connecting, connected, unreachable
+        self.note = ""
+        self.ready = {}
+        self.consent = None  # who would receive data, waiting for the user's word
+        self.hello = None
+        self.front = None
+        self.attempt = 0
+        self.retry = None
+        self.wanted = []  # requests waiting for a session
+        self.companion = "idle"
+        self.label = ""
+        self.reset = None
+        self.answer = ""
+        self.problem = False
+        self.prompt = None  # the question on screen: confirm, decision, clarify, takeover
+        self.prompts = []
+        self.keys_since = None
+        self.highlight = None
+        self.run_state = {"paused": False, "takeover": False, "reason": None}
+        self.takeover_wanted = False
+        self.plan = None
+        self.plan_open = False
+        self.plan_next = False
+        self.plan_deadline = None
+        self.plan_held = None
+        self.plan_timer = None
+        self.expanded = False
+        self.dialogue = False
+        self.listening = None  # None, "ask" or "walkie"
+        self.live = False
+        self.call = False
+        self.muted = False
+        self.call_wanted = False
+        self.heard = ""
+        self.remembered = set()
+        self.stopped_by_user = set()
+        self.team = None
+        self.phone = None
+        self.team_memory = []
+        self.news = []
+        self.speech = {}  # model id -> missing, ready, failed or 0..1
+        self.speech_working = None
+        self.capture_problem = None
+        self.focus = 0  # goes up when the bar should take the keyboard
+        self.practising = False  # the wizard's try-out: a dry run whatever the settings say
+        self.confirm_waits = {}
+        if not settings["provider"]:
+            name, model = models.first_working(port.keys() or (), models.codex())
+            settings.set("provider", name)
+            settings.set("model", model)
+
+    # ---- the session
+
+    @property
+    def mode(self):
+        """The mode a session really gets: a script never acts, Drive needs the user's yes."""
+        mode = "dry-run" if self.practising else self.settings["mode"]
+        if models.scripted(self.settings["provider"]):
+            return "guide" if mode == "guide" else "dry-run"
+        return "background" if mode == "drive" and not self.settings["driveConsent"] else mode
+
+    @property
+    def bound(self):
+        """The one app this session sees: the user's choice, or the app they are in for Background."""
+        if self.settings["captureMode"] == "app":
+            return self.settings["privateApp"] or None
+        return self.front if self.mode == "background" else None
+
+    def greeting(self):
+        s = self.settings
+        return {
+            "op": "hello", "mode": self.mode, "private": self.bound, "drive_consent": s["driveConsent"],
+            "takeover": self.mode == "background" and s["driveConsent"], "confirmations": s["confirmRisky"],
+            "app_notes": True,
+            "capabilities": [c for c in CAPABILITIES if s["drawingOn"] or not c.startswith("draw")],
+        }  # fmt: skip
+
+    @property
+    def missing_key(self):
+        key = models.provider(self.settings["provider"])[2]
+        return key if key and key not in (self.port.keys() or ()) else ""
+
+    def brain_options(self):
+        s = self.settings
+        options = []
+        if s["voiceSource"] == "computer" and s["speechModel"]:
+            options += ["--stt", s["speechModel"]]
+        if s["voiceLanguage"] in [c for c, _ in models.SPOKEN[1:]]:
+            options += ["--stt-language", s["voiceLanguage"]]
+        chosen, _ = models.chores(s["choreOrder"], s["provider"], s["model"], self.port.keys() or (), models.codex())
+        env = {}
+        if len(chosen) > 1:
+            env = {
+                "COLLEO_CHORE_ORDER": ",".join(e["spec"] for e in chosen),
+                "COLLEO_PAID_FALLBACK": "yes" if s["paidFallback"] else "ask",
+            }
+        return options, env
+
+    def connect(self):
+        """Start the brain when it is not running, then ask for a session."""
+        if self.status == "connecting":
+            return
+        if self.mode == "background" and not self.bound:
+            self.front = self.port.front_app()
+            if not self.bound:
+                self.wanted.clear()
+                return self.show_problem("Background works in one app. Open the app first, or pick it in Settings.")
+        if self.missing_key:
+            self.wanted.clear()
+            return self.show_problem(f"{self.settings['provider']} needs a key. Add it in Settings, Model & Voice.")
+        self.status, self.note = "connecting", "Starting Colleo on this Mac"
+        self.hello = self.greeting()
+        self.port.changed()
+        hello = self.hello
+
+        def started(url, why):
+            if hello is not self.hello:
+                return  # another setting came in between
+            if why:
+                return self.lost(why, again=False)
+            self.port.send({**hello, "brain": url})
+
+        self.port.start_brain(models.spec(self.settings["provider"], self.settings["model"]), self.brain_options(), started)
+
+    def reconnect(self):
+        """A setting that a session is made with has changed."""
+        if self.retry:
+            self.retry.cancel()
+            self.retry = None
+        was = self.status in ("connected", "connecting")
+        self.end_live()
+        self.drop_session()
+        self.status = "off"
+        if was:
+            self.connect()
+        self.port.changed()
+
+    def drop_session(self):
+        self.prompts.clear()
+        self.set_prompt(None)
+        self.run_state = {"paused": False, "takeover": False, "reason": None}
+        self.drop_plan()
+        self.consent = None
+
+    def lost(self, why, again):
+        was_up = self.status == "connected" or self.attempt > 0
+        in_call = self.call
+        self.end_live()
+        self.drop_session()
+        self.status, self.note = "unreachable", why
+        self.wanted.clear()
+        if again and was_up and self.attempt < len(RETRIES):
+            delay = RETRIES[self.attempt]
+            self.attempt += 1
+            self.call_wanted = in_call
+            self.retry = self.port.later(delay, self.connect_again)
+            self.show_problem(f"The connection to Colleo was lost: {why} Trying again.")
+        else:
+            self.attempt = 0
+            self.show_problem(why)
+
+    def connect_again(self):
+        self.retry = None
+        if self.status == "unreachable":
+            self.connect()
+
+    # ---- events from the client
+
+    def handle(self, e):
+        kind = e.get("event")
+        fn = getattr(self, "on_" + str(kind), None)
+        if fn:
+            fn(e)
+            self.port.changed()
+
+    def on_consent(self, e):
+        added = re.search(r"since you last accepted: (.+?) is new\.", e["question"])
+        self.consent = {"recipients": ", ".join(e["recipients"]), "added": added[1] if added else ""}
+        self.status = "connecting"
+        self.note = ""
+        self.dialogue = True
+
+    def on_ready(self, e):
+        self.status, self.note, self.ready, self.consent = "connected", "", e, None
+        self.remembered.clear()
+        self.send("memory.set", text=self.memory.context() if self.settings["memory"] else "")
+        self.send_settings()
+        if self.takeover_wanted:
+            self.send("takeover.set", on=True)
+        if self.plan_next:
+            self.send("plan.set", on=True)
+        self.team_command("memory", ok=self.settings["memory"])
+        self.port.send({"op": "preview", "on": self.settings["showPreview"]})
+        if self.attempt:
+            self.attempt = 0
+            self.set_state("done", "Connected again")
+        wanted, self.wanted = self.wanted, []
+        for text, replay in wanted:
+            self.port.send({"op": "text", "text": text, "replay": replay})
+        self.port.page(None)  # the team page starts over with this session
+        if self.call_wanted:
+            self.call_wanted = False
+            self.start_call()
+
+    def on_closed(self, e):
+        why = e.get("error") or "The session ended."
+        if self.consent or "consent" in why.lower() or "not accepted" in why.lower():
+            self.drop_session()
+            self.status, self.note = "off", ""
+            self.wanted.clear()
+            return
+        # A session refused before it opened would only fail again.
+        self.lost(why, again=self.status == "connected")
+
+    def on_capture(self, e):
+        self.capture_problem = e.get("problem")
+
+    def on_user(self, e):
+        self.port.quiet()
+        self.port.draw({"clear": True})
+        if e["what"] == "stop":
+            self.stopped()
+
+    def on_voice(self, e):
+        self.port.voice(e["pcm"])
+
+    def on_line(self, e):
+        task = self.current
+        if task is not None:
+            text, detail = step_words(e["line"])
+            step = {"id": e["cmd_id"], "line": e["line"], "text": text, "detail": detail, "state": "active"}
+            task.setdefault("steps", []).append(step)
+        self.port.draw(e)
+
+    def on_done(self, e):
+        self.port.draw(e)
+        step = self.step(e["cmd_id"])
+        if step:
+            step["state"] = "done" if e["ok"] else "failed"
+            step["error"] = e.get("error")
+            if (since := self.confirm_waits.pop(e["cmd_id"], None)) is not None:
+                step["waited"] = round((self.port.now() - since) * 1000)
+
+    def on_shortcut(self, e):
+        name, down = e["id"], e["down"]
+        if name == "colleo-talk":
+            self.talk(down)
+        elif name == "colleo-walkie":
+            self.talk(down, "walkie")
+        elif down and name == "colleo-open":
+            self.act_open()
+        elif down and name == "colleo-call":
+            self.act_call()
+
+    def on_shortcut_problem(self, e):
+        self.shortcut_note = e["text"]
+
+    shortcut_note = ""
+
+    def on_brain(self, e):
+        fn = getattr(self, "brain_" + e["type"].replace(".", "_"), None)
+        if fn:
+            fn(e["data"])
+
+    # ---- events from the brain
+
+    def brain_computer_label_updated(self, d):
+        if self.prompt:
+            return
+        state = STATES.get(d["label"], "working")
+        if state == "idle" and self.companion in ("error", "done") and self.reset:
+            return  # not before the user could read it
+        self.set_state(state, (d.get("detail") or d["label"])[:28] if state == "working" else "")
+
+    def brain_say(self, d):
+        self.show_answer(d["text"])
+        # A Live model has its own voice; without one a call is still spoken.
+        if self.settings["voiceOn"] and not self.live or self.live and self.live_provider.startswith("voice:"):
+            self.port.speak(d["text"])
+
+    def brain_error(self, d):
+        text = d["message"]
+        if d.get("code") == "team":
+            self.port.page({"t": "problem", "text": text})
+        self.show_problem(text)
+
+    def brain_run_state(self, d):
+        self.run_state = {"reason": None, **d}
+        if not d["takeover"]:
+            self.takeover_wanted = False
+
+    def brain_task_updated(self, d):
+        run = f"{self.ready.get('session')}#{d['task_id']}"
+        task = next((t for t in self.history.tasks if t["run"] == run), None)
+        before = task["state"] if task else None
+        if task is None:
+            task = {"run": run, "started": time.time(), "ended": None, "mode": self.mode, "steps": [], "notes": []}
+            self.history.tasks.insert(0, task)
+        task["title"], task["state"] = d["title"], d["state"]
+        if d.get("notes"):
+            task["notes"] = d["notes"]
+        over = d["state"] in ("done", "stopped")
+        if over:
+            task["ended"] = task["ended"] or time.time()
+        if d["state"] == "active" and before != "active":
+            self.plan_next = False  # the switch covers one request
+            self.answer, self.problem = "", False
+        mine = d.get("origin", "user") == "user" and d["state"] == "active"
+        if self.settings["memory"] and mine and run not in self.remembered:
+            self.remembered.add(run)
+            self.memory.record(d["title"])
+            self.send("memory.set", text=self.memory.context())
+        self.history.save()
+        if before == d["state"] or not over:
+            return
+        note = (task["notes"] or [""])[-1].strip()
+        if d["state"] == "done":
+            self.set_state("done")
+            if note:
+                self.show_answer(note)
+        elif run in self.stopped_by_user:
+            self.stopped_by_user.discard(run)
+        else:
+            self.show_problem(note or "The task stopped before it could finish.")
+
+    def brain_clock_report(self, d):
+        if step := self.step(d["cmd_id"]):
+            names = {"see": "obs", "send": "net", "think": "inf", "act": "disp", "app": "app", "check": "fb"}
+            step["clock"] = {k: d.get(v) or 0 for k, v in names.items()}
+            self.history.save()
+
+    def brain_confirm_request(self, d):
+        if d.get("cmd_id"):
+            self.confirm_waits[d["cmd_id"]] = self.port.now()
+        self.ask_user("confirm", d["confirm_id"], d["summary"], d["countdown_s"])
+
+    def brain_decision_request(self, d):
+        self.ask_user("decision", d["decision_id"], d["prompt"], d["countdown_s"], options=d["options"][:4])
+
+    def brain_clarify_request(self, d):
+        self.ask_user("clarify", d["clarify_id"], d["prompt"], d["countdown_s"], folder=bool(d.get("folder")))
+
+    def brain_takeover_request(self, d):
+        self.ask_user("takeover", d["takeover_id"], d["reason"], d["countdown_s"])
+
+    def brain_request_closed(self, d):
+        self.prompts = [p for p in self.prompts if p["id"] != d["id"]]
+        if self.prompt and self.prompt["id"] == d["id"]:
+            self.next_prompt()
+
+    def brain_computer_safety_started(self, d):
+        if at := d.get("global"):
+            self.port.fly(*at)
+
+    def brain_plan_updated(self, d):
+        before, self.plan = self.plan, d
+        if not before or before["plan_id"] != d["plan_id"]:
+            self.plan_open = False
+        if d["state"] == "review":
+            self.keys_since = self.port.now()
+            self.dialogue = True
+            same = before and before["plan_id"] == d["plan_id"]
+            if same and before["steps"] and before["rev"] != d["rev"]:
+                self.hold_plan()  # the user changed it, so they are reading it
+            auto = self.settings["planAutoAccept"] or self.call
+            if auto and self.plan_held != d["plan_id"] and self.plan_deadline is None:
+                wait = self.settings["planAutoSeconds"]
+                self.plan_deadline = self.port.now() + wait
+                self.plan_timer = self.port.later(wait, self.start_plan)
+        else:
+            self.stop_countdown()
+        if d["state"] in ("done", "stopped"):
+            self.plan_open = False
+            stay = 0 if not d["steps"] else 8 if d["state"] == "done" else 3
+            ident = d["plan_id"]
+
+            def leave():
+                if self.plan and self.plan["plan_id"] == ident:
+                    self.plan = None
+                    self.port.changed()
+
+            self.plan_timer = self.port.later(stay, leave)
+
+    def brain_live_state(self, d):
+        if d["on"]:
+            self.live = True
+            return
+        if self.live:
+            self.end_live(tell=False)
+            if d.get("error"):
+                self.show_problem(d["error"])
+
+    def brain_live_transcript(self, d):
+        self.heard = d["text"]
+        if d["role"] == "agent" and d.get("final", True):
+            self.show_answer(d["text"])
+
+    def brain_live_activity(self, d):
+        if d.get("interrupted"):
+            self.port.quiet()
+
+    def brain_team_updated(self, d):
+        self.team = d
+
+    def brain_team_news(self, d):
+        self.news = [d, *self.news][:20]
+        who = d["who"]
+        if d["kind"] in ("done", "ready", "error", "ask", "mention", "announce", "present"):
+            self.port.notify(who, d["text"])
+
+    def brain_team_voice(self, d):
+        self.port.speak(d["text"])
+
+    def brain_team_desk(self, d):
+        self.port.desk(d)
+
+    def brain_team_memory(self, d):
+        self.team_memory = d["facts"]
+
+    def brain_team_phone(self, d):
+        self.phone = d
+
+    def brain_phone_local(self, d):
+        self.port.page(d["message"])
+
+    def brain_settings_set(self, d):
+        """A paired phone changed one of the settings it was offered."""
+        item = next((i for i in self.phone_settings() if i["key"] == d["key"]), None)
+        if not item:
+            return
+        value = d["value"]
+        if item["kind"] == "pick":
+            if value not in [o["value"] for o in item["options"]]:
+                return
+            default = stores.DEFAULTS.get(d["key"])
+            value = type(default)(float(value)) if isinstance(default, (int, float)) else value
+        self.change(d["key"], value)
+
+    # ---- questions
+
+    def ask_user(self, kind, ident, text, seconds, **more):
+        # The wait is the user's setting, but never longer than the brain waits.
+        limit = min(seconds, self.settings["countdown"]) if kind == "confirm" else seconds
+        q = {"kind": kind, "id": ident, "text": text, "total": limit, "left": limit, **more}
+        self.prompts.append(q)
+        if self.prompt is None:
+            self.next_prompt()
+        self.port.quiet()
+
+    def next_prompt(self):
+        self.set_prompt(self.prompts.pop(0) if self.prompts else None)
+
+    def set_prompt(self, q):
+        if self.prompt and (t := self.prompt.get("timer")):
+            t.cancel()
+        had, self.prompt = self.prompt, q
+        self.keys_since = None
+        self.highlight = None
+        if q:
+            q["since"] = q["since0"] = self.port.now()
+            q["timer"] = self.port.later(q["left"], lambda: self.reply(q["id"], None))
+            self.highlight = 1
+            self.keys_since = self.port.now()
+            self.focus += 1
+            self.set_state("waiting")
+            if self.settings["voiceOn"]:
+                self.port.speak(q["text"])
+        elif had:
+            self.keys_since = None
+            self.set_state("working" if self.current else "idle")
+            self.port.focus_back()
+
+    def hover(self, on):
+        """The time stands still while the pointer is on the question."""
+        q = self.prompt
+        if not q or on == bool(q.get("held")):
+            return
+        if on:
+            q["left"] = max(0, q["left"] - (self.port.now() - q["since"]))
+            q["held"] = True
+            q["timer"].cancel()
+        else:
+            q["held"] = False
+            q["since"] = self.port.now()
+            q["timer"] = self.port.later(q["left"], lambda: self.reply(q["id"], None))
+
+    def reply(self, ident, value, key=False):
+        """`value`: a yes or no, an option's number, words; None when there was no answer."""
+        q = self.prompt
+        if not q or q["id"] != ident:
+            return
+        yes = value not in (None, False, "")
+        if yes and self.port.now() - q["since0"] < SETTLE:
+            return  # it was on its way before the question could be read
+        kind = q["kind"]
+        if kind == "confirm":
+            self.send("confirm.reply", confirm_id=ident, approved=value is True)
+        elif kind == "takeover":
+            self.send("takeover.reply", takeover_id=ident, approved=value is True)
+        elif kind == "decision":
+            if value is not None and not (isinstance(value, int) and 1 <= value <= len(q["options"])):
+                return
+            label = q["options"][value - 1] if value else None
+            self.send("decision.reply", decision_id=ident, choice=value, label=label)
+        else:
+            text = value.strip() if isinstance(value, str) else None
+            self.send("clarify.reply", clarify_id=ident, text=text or None)
+        self.next_prompt()
+        self.port.changed()
+
+    # ---- what the user does
+
+    def do(self, action):
+        fn = getattr(self, "act_" + str(action.get("a")), None)
+        if fn:
+            fn(**{k: v for k, v in action.items() if k != "a"})
+            self.port.changed()
+
+    def act_ask(self, text, replay=False):
+        text = text.strip()
+        if not text:
+            return
+        self.answer, self.problem = "", False
+        self.expanded = False
+        self.dialogue = True
+        if self.plan and self.plan["state"] == "review" and not replay:
+            self.act_plan_revise(text)
+            return
+        if self.settings["dismissOnSubmit"]:
+            self.port.focus_back()
+        if self.mode == "background" and self.settings["captureMode"] == "screen":
+            front = self.port.front_app()
+            if front and front != self.front:
+                self.front = front
+                if self.status == "connected" and not self.current:
+                    self.drop_session()
+                    self.status = "off"  # the next session is in that app
+        if self.status == "connected":
+            self.port.send({"op": "text", "text": text, "replay": bool(replay)})
+            self.set_state("thinking")
+        else:
+            self.wanted.append((text, bool(replay)))
+            self.connect()
+
+    def act_replay(self, run):
+        """Again, but only looking. Never remembered: the title may be the model's words."""
+        task = next((t for t in self.history.tasks if t["run"] == run), None)
+        if task:
+            self.change("mode", "dry-run")
+            self.act_ask(task["title"], replay=True)
+
+    def act_practice(self):
+        self.practising = True
+        self.reconnect()
+        self.act_ask("scroll down")
+
+    def end_practice(self):
+        if self.practising:
+            self.practising = False
+            self.reconnect()
+
+    def act_consent(self, ok):
+        if self.consent:
+            self.consent = None
+            self.port.send({"op": "consent", "ok": bool(ok)})
+            if not ok:
+                self.wanted.clear()
+                self.status = "off"
+
+    def act_connect(self):
+        self.attempt = 0
+        self.connect()
+
+    def act_open(self):
+        if self.expanded:
+            return self.act_collapse()
+        if self.mode == "background" and self.settings["captureMode"] == "screen" and not self.current:
+            self.front = self.port.front_app() or self.front  # before the bar takes the keyboard
+        self.expanded, self.dialogue = True, False
+        self.focus += 1
+
+    def act_collapse(self):
+        if self.listening:
+            self.talk(False)
+        self.expanded = False
+        self.port.focus_back()
+
+    def act_orb(self):
+        self.dialogue = not self.dialogue
+
+    def act_dismiss(self):
+        self.answer, self.problem = "", False
+        self.dialogue = False
+        self.set_state("idle")
+
+    def act_reply(self, id, value, key=False):  # noqa: A002 - the page's own name
+        self.reply(id, value, key)
+
+    def act_hover(self, on):
+        self.hover(bool(on))
+
+    def act_highlight(self, value):
+        self.highlight = value
+
+    def act_stop(self):
+        self.port.send({"op": "stop"})
+        self.port.quiet()
+        self.port.draw({"clear": True})
+        self.stopped()
+
+    def stopped(self):
+        """Everything ends, as after Esc twice."""
+        self.wanted.clear()
+        for t in self.history.tasks:
+            if t["state"] in ("active", "queued"):
+                self.stopped_by_user.add(t["run"])
+                t["state"], t["ended"] = "stopped", time.time()
+        self.end_live()
+        if self.listening:
+            self.listening = None
+            self.port.microphone(False, "")
+        self.prompts.clear()
+        if self.prompt:
+            self.reply(self.prompt["id"], None)
+        self.set_state("idle")
+        self.answer, self.problem = "Stopped", False
+
+    def act_pause(self):
+        self.send("task.pause")
+
+    def act_resume(self):
+        self.send("task.resume")
+
+    def act_takeover(self):
+        """Colleo works with the real mouse and keyboard, where the user can watch."""
+        on = not (self.run_state["takeover"] or self.takeover_wanted)
+        if on and not self.settings["driveConsent"]:
+            return self.show_problem("Turn on “Allow Drive mode” in Settings, Safety & Privacy, to let Colleo use your mouse.")
+        if on and self.status == "connected" and not self.ready.get("takeover"):
+            return self.show_problem("Colleo cannot use your mouse here. It needs Background mode and an Ubuntu on Xorg session.")
+        self.takeover_wanted = on
+        self.send("takeover.set", on=on)
+
+    def act_copy_answer(self):
+        self.port.copy(self.answer)
+
+    def act_insert_answer(self):
+        self.port.focus_back()
+        self.port.later(0.35, lambda: self.send("answer.insert", text=self.answer))
+
+    # ---- the plan
+
+    @property
+    def plan_card(self):
+        p = self.plan
+        if not p or not p["steps"] or p["state"] in ("done", "stopped") or self.prompt:
+            return False
+        return self.plan_open or p["state"] in ("review", "drafting")
+
+    def act_plan_next(self):
+        self.plan_next = not self.plan_next
+        self.send("plan.set", on=self.plan_next)
+
+    def act_plan_open(self, on):
+        self.plan_open = bool(on)
+
+    def hold_plan(self):
+        """The user touched the proposal: it waits for them from now on."""
+        if self.plan and self.plan["state"] == "review":
+            self.plan_held = self.plan["plan_id"]
+            self.stop_countdown()
+
+    act_plan_hold = hold_plan
+
+    def stop_countdown(self):
+        if self.plan_deadline is not None:
+            self.plan_deadline = None
+            self.plan_timer.cancel()
+
+    def start_plan(self, steps=None):
+        p = self.plan
+        if not p or p["state"] != "review":
+            return
+        self.stop_countdown()
+        more = {"steps": steps} if steps is not None else {}
+        self.send("plan.reply", plan_id=p["plan_id"], action="start", rev=p["rev"], **more)
+        self.port.focus_back()
+        self.port.changed()
+
+    def act_plan_start(self, steps=None):
+        self.start_plan(steps)
+
+    def act_plan_cancel(self):
+        if not self.plan:
+            return
+        self.stop_countdown()
+        if self.plan["state"] != "review":
+            return self.act_stop()
+        self.stopped_by_user.add(f"{self.ready.get('session')}#{self.plan['task_id']}")
+        self.send("plan.reply", plan_id=self.plan["plan_id"], action="cancel")
+        self.port.focus_back()
+
+    def act_plan_edit(self, steps, rev):
+        if self.plan:
+            self.hold_plan()
+            self.send("plan.reply", plan_id=self.plan["plan_id"], action="edit", rev=rev, steps=steps)
+
+    def act_plan_revise(self, text):
+        if self.plan and text.strip():
+            self.hold_plan()
+            self.send("plan.reply", plan_id=self.plan["plan_id"], action="revise", text=text.strip())
+
+    def drop_plan(self):
+        self.stop_countdown()
+        self.plan, self.plan_open = None, False
+
+    # ---- voice
+
+    def talk(self, down, why="ask"):
+        """Hold to talk."""
+        if down:
+            if self.listening or self.live:
+                return
+            if self.status != "connected":
+                self.connect()
+                return self.set_state("error", "Colleo is starting. Try again in a moment.")
+            if self.ready.get("stt") in (None, "none", "off"):
+                return self.show_problem("Pick a speech model in Settings, Model & Voice, to talk to Colleo.")
+            self.port.quiet()
+            self.listening = why
+            if why == "walkie":
+                self.team_command("walkie", ok=True)
+            self.port.microphone(True, why)
+            if not self.prompt:
+                self.set_state("listening")
+        elif self.listening:
+            why, self.listening = self.listening, None
+            self.port.microphone(False, why)
+            if why == "walkie":
+                self.team_command("walkie", ok=False)
+            else:
+                self.send("input.audio.end")
+            if not self.prompt:
+                self.set_state("thinking" if why == "ask" else "idle")
+
+    def act_talk(self, on, why="ask"):
+        self.talk(bool(on), why)
+
+    def act_voice(self):
+        """The icon in the bar: from typing to talking any time, also while it works, and back."""
+        if self.listening:
+            self.talk(False)
+        elif self.live:
+            self.end_live()
+        else:
+            self.start_live(call=False)
+        self.expanded = True
+
+    @property
+    def live_provider(self):
+        """A real voice model when its key is saved, else the model's company hears the recording."""
+        if self.settings["voiceSource"] == "computer":
+            return "voice:mac"  # the protocol's name for: on this computer
+        spec = self.settings["liveProvider"] or "gemini-live:gemini-live-1"
+        key = "GEMINI_API_KEY" if spec.startswith("gemini") else "OPENAI_API_KEY"
+        return spec if key in (self.port.keys() or ()) else "voice:provider"
+
+    def start_live(self, call):
+        if self.status != "connected":
+            self.call_wanted = call
+            return self.connect()
+        self.live, self.call, self.muted = True, call, False
+        self.send("live.start", provider=self.live_provider, speak=True, call=call)
+        self.port.send({"op": "watch", "on": True})
+        self.port.microphone(True, "live")
+        self.set_state("listening")
+
+    def start_call(self):
+        self.start_live(call=True)
+
+    def act_call(self):
+        if self.call:
+            self.end_live()
+        else:
+            if self.live:
+                self.end_live()
+            self.start_call()
+
+    def act_mute(self):
+        self.muted = not self.muted
+
+    def end_live(self, tell=True):
+        if not self.live:
+            return
+        self.live = self.call = self.muted = False
+        self.port.microphone(False, "live")
+        self.port.quiet()
+        if tell:
+            self.send("live.stop")
+        self.port.send({"op": "watch", "on": False})
+        self.set_state("idle")
+
+    # ---- settings
+
+    # A session is made with these; the others count at once.
+    SESSION = {"mode", "driveConsent", "confirmRisky", "captureMode", "privateApp", "drawingOn"}
+    BRAIN = {"provider", "model", "speechModel", "voiceSource", "voiceLanguage", "choreOrder", "paidFallback"}
+    # A paired phone may see and change these (PhoneSettings.swift): never
+    # what gives away the real pointer, a key, or "do not ask me".
+    ON_PHONE = {"mode", "provider", "speed", "countdown", "planAutoAccept", "planAutoSeconds", "showPlanNote",
+                "showPreview", "drawingOn", "voiceOn", "memory"}  # fmt: skip
+
+    def act_set(self, key, value):
+        self.change(key, value)
+
+    def change(self, key, value):
+        old = self.settings[key] if key in stores.DEFAULTS else None
+        if not self.settings.set(key, value):
+            return
+        if key == "provider":
+            kept = {**self.settings["models"], old: self.settings["model"]}
+            self.settings.set("models", kept)
+            self.settings.set("model", kept.get(value) or models.provider(value)[3])
+        if key == "driveConsent" and not value and self.settings["mode"] == "drive":
+            self.settings.set("mode", "background")
+        if key == "memory":
+            self.send("memory.set", text=self.memory.context() if value else "")
+            self.team_command("memory", ok=value)
+        if key == "showPreview":
+            self.port.send({"op": "preview", "on": value})
+        if key == "planAutoAccept" and not value:
+            self.hold_plan()
+        if key in self.BRAIN:
+            self.port.stop_brain()
+        if key in self.BRAIN or key in self.SESSION:
+            self.reconnect()
+        self.port.setting(key, value)
+        if key in self.ON_PHONE:
+            self.send_settings()
+
+    def key_changed(self):
+        """A key was saved or replaced: the brain gets its keys when it starts."""
+        self.port.stop_brain()
+        self.reconnect()
+
+    def act_forget(self, what="tasks"):
+        self.memory.clear()
+        self.send("memory.set", text="")
+
+    def act_history_clear(self):
+        self.history.tasks = [t for t in self.history.tasks if t["state"] in ("active", "queued")]
+        self.history.save()
+
+    def act_team(self, action, **more):
+        self.team_command(action, **more)
+
+    def team_command(self, action, **more):
+        self.send("team.command", action=action, **more)
+
+    def phone_settings(self):
+        s = self.settings
+
+        def pick(key, group, title, options, restarts=False):
+            value = s[key]
+            value = str(value) if not isinstance(value, float) else {0.0: "0", 1.0: "1"}.get(value, "0.5")
+            return {
+                "key": key, "group": group, "title": title, "kind": "pick", "value": value, "restarts": restarts,
+                "options": [{"value": v, "title": t} for v, t in options],
+            }  # fmt: skip
+
+        def switch(key, group, title, note=""):
+            return {"key": key, "group": group, "title": title, "note": note, "kind": "switch", "value": s[key], "restarts": False}
+
+        modes = [("background", "Background"), ("guide", "Guide only")]
+        modes += [("drive", "Your mouse")] if s["mode"] == "drive" else []
+        modes += [("dry-run", "Dry run")] if s["mode"] == "dry-run" else []
+        keys = self.port.keys() or ()
+        ready = [p[0] for p in models.PROVIDERS if p[0] == s["provider"] or p[2] and p[2] in keys]
+        out = [
+            pick("mode", "How it works", "Input mode", modes, True),
+            pick("provider", "How it works", "Model", [(p, p) for p in ready], True),
+            pick("speed", "How it works", "Speed", [("0", "Careful"), ("0.5", "Normal"), ("1", "Fast")]),
+            pick("countdown", "Safety", "Wait for my answer",
+                 [("30", "30 seconds"), ("60", "1 minute"), ("90", "90 seconds"), ("120", "2 minutes")]),
+            switch("planAutoAccept", "Work plans", "Start plans by themselves", "Risky steps ask either way."),
+        ]  # fmt: skip
+        if s["planAutoAccept"]:
+            known = sorted({5, 10, 30, 60, 120, s["planAutoSeconds"]})
+            out.append(pick("planAutoSeconds", "Work plans", "Time to review", [(str(n), f"{n} seconds") for n in known]))
+        return [
+            *out,
+            switch("showPlanNote", "On the computer's screen", "Progress note"),
+            switch("showPreview", "On the computer's screen", "Live preview"),
+            switch("drawingOn", "On the computer's screen", "Draw guidance"),
+            switch("voiceOn", "Voice and memory", "Speak answers aloud on the computer"),
+            switch("memory", "Voice and memory", "Remember what matters to you"),
+        ]
+
+    def send_settings(self):
+        self.send("settings.state", items=self.phone_settings())
+
+    # ---- small helpers
+
+    def send(self, kind, **data):
+        if self.status == "connected":
+            self.port.send({"op": "send", "kind": kind, "data": data})
+
+    @property
+    def current(self):
+        """The task that runs now, in this session."""
+        run = f"{self.ready.get('session')}#"
+        return next((t for t in self.history.tasks if t["state"] == "active" and t["run"].startswith(run)), None)
+
+    def step(self, cmd_id):
+        run = f"{self.ready.get('session')}#"
+        for t in self.history.tasks[:20]:
+            if t["run"].startswith(run):
+                for s in t.get("steps", []):
+                    if s["id"] == cmd_id:
+                        return s
+        return None
+
+    def set_state(self, state, text=""):
+        if self.reset:
+            self.reset.cancel()
+            self.reset = None
+        self.companion, self.label = state, text
+        if state in ("done", "error"):
+
+            def rest():
+                self.reset = None
+                if self.companion in ("done", "error"):
+                    self.companion, self.label = "idle", ""
+                    self.port.changed()
+
+            self.reset = self.port.later(STAY, rest)
+
+    def show_answer(self, text):
+        if text.strip():
+            self.answer, self.problem = text.strip(), False
+
+    def show_problem(self, text):
+        self.answer, self.problem = text.strip(), True
+        self.dialogue = True
+        self.set_state("error", text)
+        self.port.changed()
+
+    # ---- what the pages show
+
+    @property
+    def orb(self):
+        if self.listening or self.live:
+            return "listening"
+        if self.prompt or self.consent:
+            return "waiting"
+        if self.status == "unreachable":
+            return "error"
+        if self.status == "connecting":
+            return "connecting"
+        if self.run_state["paused"]:
+            return "paused"
+        if self.companion != "idle":
+            return self.companion
+        return "error" if self.problem else "idle"
+
+    @property
+    def doing(self):
+        """What the agent does right now, never what the user typed."""
+        w, r = self.words, self.run_state
+        if self.listening:
+            return w("Listening…")
+        if r["paused"]:
+            return w("Paused: you moved the mouse" if r.get("reason") == "input" else "Paused")
+        work = self.work
+        if r["takeover"]:
+            return w("Using your mouse · ") + work
+        if self.live and not self.current:
+            return w("Listening, talk any time")
+        return work
+
+    @property
+    def work(self):
+        w = self.words
+        steps = (self.current or {}).get("steps") or []
+        if steps:
+            s = steps[-1]
+            text = w(s["text"], s["detail"]) if s.get("detail") else w(s["text"])
+            if s["state"] == "failed":
+                why = (s.get("error") or "").split(":")[0]
+                return w("Failed: {0}", text) + (f" ({why})" if why else "")
+            return text
+        if self.companion != "idle":
+            return w(self.label) if self.label else w(WORDS[self.companion])
+        if self.status == "connecting":
+            return w("Connecting…")
+        if self.answer and not self.problem:
+            return self.answer
+        return w("Ready")
+
+    def view(self):
+        w, q, now = self.words, self.prompt, self.port.now()
+        shown = None
+        if q:
+            left = q["left"] if q.get("held") else max(0, q["left"] - (now - q["since"]))
+            shown = {k: q[k] for k in ("kind", "id", "text", "total")}
+            shown.update(left=left, held=bool(q.get("held")), options=q.get("options", []), folder=q.get("folder", False))
+            if q["kind"] == "takeover":
+                shown["text"] = w("Let Colleo use your mouse and keyboard?") + " " + q["text"]
+        task = self.current
+        seen, recent = set(), []
+        for t in self.history.tasks:
+            if t["title"] not in seen and len(recent) < 25:
+                seen.add(t["title"])
+                recent.append(t["title"])
+        return {
+            "status": self.status, "note": w(self.note) if self.note else "", "orb": self.orb,
+            "consent": self.consent, "prompt": shown, "highlight": self.highlight, "focus": self.focus,
+            "bar": bool(self.expanded or self.listening or self.call or q),
+            "voice": bool(self.listening or self.live), "listening": bool(self.listening), "live": self.live,
+            "call": self.call, "muted": self.muted, "dialogue": self.dialogue or bool(q or self.consent or self.plan_card),
+            "doing": self.doing, "busy": bool(self.listening or self.live or task or self.companion in ("thinking", "working")),
+            "answer": w(self.answer) if self.problem else self.answer, "problem": self.problem,
+            "run": self.run_state, "takeover": self.run_state["takeover"] or self.takeover_wanted,
+            "planNext": self.plan_next, "planPossible": self.mode != "guide",
+            "plan": self.plan, "planCard": self.plan_card,
+            "planLeft": None if self.plan_deadline is None else max(0, self.plan_deadline - now),
+            "task": task and {"title": task["title"], "for": time.time() - task["started"]},
+            "recent": recent, "bound": self.bound, "mode": self.mode, "capture": self.capture_problem,
+        }  # fmt: skip
+
+    def settings_view(self):
+        s = self.settings
+        keys = sorted(self.port.keys() or ())
+        chatgpt = models.codex()
+        chosen, others = models.chores(s["choreOrder"], s["provider"], s["model"], keys, chatgpt)
+        return {
+            "values": {k: v for k, v in s.values.items() if k != "models"}, "keys": keys, "chatgpt": chatgpt,
+            "providers": [dict(zip(("name", "vendor", "key", "model", "where"), p)) for p in models.PROVIDERS],
+            "keyNames": models.KEYS, "speech": [{"id": i, "name": n, "what": t, "state": self.speech.get(i, "missing")} for i, n, t in models.SPEECH],
+            "speechWorking": self.speech_working, "spoken": models.SPOKEN, "status": self.status, "mode": self.mode,
+            "chores": chosen, "moreChores": others, "memory": {"tasks": self.memory.tasks, "preferences": self.memory.preferences},
+            "facts": self.team_memory, "phone": self.phone, "team": self.team, "shortcutNote": self.shortcut_note,
+            "consent": self.consent, "recipients": ", ".join(self.ready.get("recipients") or []), "bound": self.bound,
+        }  # fmt: skip

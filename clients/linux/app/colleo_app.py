@@ -1,0 +1,1305 @@
+#!/usr/bin/python3 -I
+"""Colleo for Ubuntu: the bar at the top of the screen, and everything around it.
+
+The Mac app's interface on GTK. The windows are web views of the pages in
+`ui/`, which hold no logic: they show what `core.App.view()` says and send back
+what the user did. The Rust client (`colleo-linux app`) does the capture, the
+input and the safety rules; the brain plans. Only GTK and WebKit from Ubuntu
+itself are used, with the system's Python.
+"""
+
+import json
+import mimetypes
+import os
+import platform
+import re
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))  # -I leaves the script's own folder out
+
+# X11 calls work in every session: a Wayland desktop lets no window choose its
+# place or stay above the others, and Ubuntu runs XWayland beside it.
+os.environ["GDK_BACKEND"] = "x11"
+os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")  # black windows with NVIDIA's driver
+
+import gi  # noqa: E402
+
+for name, version in (("Gtk", "3.0"), ("Soup", "3.0"), ("Gdk", "3.0"), ("GdkX11", "3.0"), ("WebKit2", "4.1"), ("Secret", "1")):
+    gi.require_version(name, version)
+import cairo  # noqa: E402
+from gi.repository import Gdk, GdkX11, Gio, GLib, Gtk, Secret, Soup, WebKit2  # noqa: E402
+
+import computer  # noqa: E402
+import core  # noqa: E402
+import desktop  # noqa: E402
+import ink  # noqa: E402
+import models  # noqa: E402
+import store  # noqa: E402
+import words  # noqa: E402
+
+APP_ID = desktop.APP_ID
+UI = HERE / "ui"
+RELEASES = "https://api.github.com/repos/chengmatt416/colleo/releases/latest"
+CSP = (
+    "default-src 'none'; script-src colleo:; style-src colleo:; img-src colleo: blob: data:; "
+    "media-src colleo: blob:; form-action 'none'; base-uri 'none'"
+)
+PAGES = {
+    "hud": ("base.js", "hud.js"), "dialogue": ("base.js", "dialogue.js"),
+    "draw": ("base.js", "draw.js"), "windows": ("base.js", "windows.js"),
+}  # fmt: skip
+TOOLS = [
+    ("claude", "Claude Code", "https://code.claude.com/docs/en/setup"),
+    ("codex", "Codex", "https://developers.openai.com/codex/cli"),
+    ("agy", "AGY", "https://antigravity.google/download"),
+]
+BAR = (728, 28 + 57 + 4 * 67 + 48)
+TALK = (512, 760)
+
+
+def idle(fn, *args):
+    """Run on the main loop, from any thread."""
+
+    def once():
+        fn(*args)
+        return False
+
+    GLib.idle_add(once)
+
+
+def page_html(page):
+    scripts = "".join(f'<script src="colleo://ui/{s}"></script>' for s in PAGES[page])
+    return f'<!doctype html><html><head><meta charset="utf-8"><title>Colleo</title><link rel="stylesheet" href="colleo://ui/app.css"></head><body>{scripts}</body></html>'
+
+
+class Timer:
+    def __init__(self, seconds, fn):
+        self.source = GLib.timeout_add(max(1, int(seconds * 1000)), self.run)
+        self.fn = fn
+
+    def run(self):
+        self.source = 0
+        self.fn()
+        return False
+
+    def cancel(self):
+        if self.source:
+            GLib.source_remove(self.source)
+            self.source = 0
+
+
+class Keyring:
+    """API keys in the login keyring, read once at start."""
+
+    def __init__(self):
+        self.schema = Secret.Schema.new(APP_ID, Secret.SchemaFlags.NONE, {"account": Secret.SchemaAttributeType.STRING})
+        self.keys = {}
+        self.problem = ""
+        for name in models.KEYS:
+            try:
+                key = Secret.password_lookup_sync(self.schema, {"account": name}, None)
+            except GLib.Error as e:
+                self.problem = e.message
+                break
+            if key:
+                self.keys[name] = key
+
+    def save(self, name, key):
+        """"" or why it is kept only until the app ends."""
+        if key:
+            self.keys[name] = key  # used by this run even when the keyring refuses it
+        else:
+            self.keys.pop(name, None)
+        try:
+            if key:
+                Secret.password_store_sync(
+                    self.schema, {"account": name}, Secret.COLLECTION_DEFAULT, f"Colleo: {name}", key, None
+                )
+            else:
+                Secret.password_clear_sync(self.schema, {"account": name}, None)
+        except GLib.Error as e:
+            return e.message
+        return ""
+
+
+class Page(WebKit2.WebView):
+    """One of the pages, and the messages to and from it."""
+
+    def __init__(self, ui, page, part, heard, clear=True):
+        content = WebKit2.UserContentManager()
+        super().__init__(web_context=ui.web, user_content_manager=content)
+        content.register_script_message_handler("colleo")
+        content.connect("script-message-received::colleo", lambda _c, r: heard(r.get_js_value()))
+        settings = self.get_settings()
+        settings.set_enable_developer_extras(bool(os.environ.get("COLLEO_UI_DEBUG")))
+        settings.set_enable_write_console_messages_to_stdout(bool(os.environ.get("COLLEO_UI_DEBUG")))
+        settings.set_enable_page_cache(False)
+        self.ready = False
+        self.waiting = []
+        self.connect("decide-policy", self.decide)
+        self.connect("web-process-terminated", lambda *_: self.reload())
+        if clear:
+            self.set_background_color(Gdk.RGBA(0, 0, 0, 0))
+        self.load_uri(f"colleo://ui/{page}.html#{part}")
+
+    def decide(self, _view, decision, kind):
+        """Only the app's own pages load here. A link the user clicks opens in their browser."""
+        if kind == WebKit2.PolicyDecisionType.RESPONSE:
+            return False
+        action = decision.get_navigation_action()
+        uri = action.get_request().get_uri()
+        if uri.startswith("colleo://") and kind == WebKit2.PolicyDecisionType.NAVIGATION_ACTION:
+            return False
+        if uri.startswith("https://") and action.is_user_gesture():
+            open_link(uri)
+        decision.ignore()
+        return True
+
+    def call(self, fn, *args):
+        script = f"window.{fn}&&window.{fn}({','.join(json.dumps(a) for a in args)})"
+        if self.ready:
+            self.evaluate_javascript(script, -1, None, None, None, None)
+        else:
+            self.waiting.append(script)
+
+    def loaded(self):
+        self.ready = True
+        waiting, self.waiting = self.waiting, []
+        for script in waiting:
+            self.evaluate_javascript(script, -1, None, None, None, None)
+
+
+def open_link(uri):
+    if uri and uri.startswith("https://"):
+        subprocess.Popen(["xdg-open", uri], stderr=subprocess.DEVNULL)
+
+
+class Floating:
+    """A see-through window above the others that takes clicks only where the page has something."""
+
+    def __init__(self, ui, page, part, size, focusable=False, solid=False):
+        self.ui, self.part = ui, part
+        self.window = Gtk.Window(type=Gtk.WindowType.TOPLEVEL if focusable else Gtk.WindowType.POPUP)
+        w = self.window
+        w.set_title("Colleo")
+        w.set_default_size(*size)
+        w.set_size_request(*size)
+        w.set_decorated(False)
+        w.set_resizable(False)
+        w.set_app_paintable(True)
+        w.set_skip_taskbar_hint(True)
+        w.set_skip_pager_hint(True)
+        w.set_type_hint(Gdk.WindowTypeHint.UTILITY)
+        w.set_accept_focus(False)
+        w.set_focus_on_map(False)
+        w.set_keep_above(True)
+        w.stick()
+        visual = w.get_screen().get_rgba_visual()
+        if visual:
+            w.set_visual(visual)
+        self.rects = []
+        self.place = (0, 0)
+        self.shown = False
+        self.page = Page(ui, page, part, lambda v: ui.heard(self, v))
+        w.add(self.page)
+        w.connect("realize", lambda *_: self.shape())
+        w.connect("configure-event", self.moved)
+        w.connect("delete-event", lambda *_: True)
+        self.page.show()
+        w.realize()
+
+    def moved(self, _w, e):
+        self.place = (e.x, e.y)
+        self.ui.tell_windows()
+        return False
+
+    def move(self, x, y):
+        self.place = (int(x), int(y))
+        self.window.move(*self.place)
+
+    def show(self, on=True):
+        if on == self.shown:
+            return
+        self.shown = on
+        if on:
+            self.window.show()
+            self.window.move(*self.place)
+            self.shape()
+        else:
+            self.window.hide()
+        self.ui.tell_windows()
+
+    def shape(self):
+        """The rest of the window is not there: clicks go to what is behind it."""
+        gdk = self.window.get_window()
+        if not gdk:
+            return
+        region = cairo.Region()
+        for x, y, w, h, _ in self.rects:
+            region.union(cairo.RectangleInt(x, y, w, h))
+        gdk.input_shape_combine_region(region, 0, 0)
+        if not self.window.get_screen().is_composited():
+            # Without a compositor the see-through part would be black.
+            solid = cairo.Region()
+            for r in self.rects:
+                for box in rounded(*r):
+                    solid.union(cairo.RectangleInt(*box))
+            gdk.shape_combine_region(solid, 0, 0)
+
+    def screen_rects(self):
+        k = self.window.get_scale_factor()
+        x, y = self.place
+        return [[(x + r[0]) * k, (y + r[1]) * k, r[2] * k, r[3] * k] for r in self.rects] if self.shown else []
+
+    def take_keyboard(self):
+        """The user opened it or it asks them something."""
+        w = self.window
+        w.set_accept_focus(True)
+        gdk = w.get_window()
+        if gdk and self.shown:
+            w.present_with_time(GdkX11.x11_get_server_time(gdk))
+            self.page.grab_focus()
+
+    def leave_keyboard(self):
+        self.window.set_accept_focus(False)
+
+
+def rounded(x, y, w, h, r):
+    """A rounded rectangle as rows of boxes."""
+    r = min(r, w // 2, h // 2)
+    for i in range(r):
+        cut = r - int((r * r - (r - i - 0.5) ** 2) ** 0.5)
+        yield x + cut, y + i, w - 2 * cut, 1
+        yield x + cut, y + h - 1 - i, w - 2 * cut, 1
+    yield x, y + r, w, h - 2 * r
+
+
+class Companion:
+    """The small pointer that flies to where Colleo works (BuddyModel.swift, Flight.swift)."""
+
+    REST = (24, 20)
+    SIZE = (360, 90)
+    TIP = (17, 17)  # where the page draws its point
+    FLIPPED = (300, 17)  # and near the right edge, where the name goes to the left
+
+    def __init__(self, ui):
+        self.ui = ui
+        self.view = Floating(ui, "draw", "companion", self.SIZE)
+        self.at = None
+        self.flight = None
+        self.stay = 0
+        self.pointing = ""
+        self.tick = 0
+        self.flip = False
+
+    def go(self, x, y, label):
+        a, b = self.at or self.home(), (x, y)
+        far = ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+        self.flight = (a, b, time.monotonic(), min(1.2, max(0.55, far / 900)), min(far * 0.22, 110))
+        self.stay = time.monotonic() + (6 if label else 2.5)
+        self.pointing = label or ""
+
+    def home(self):
+        pointer = self.ui.pointer()
+        return (pointer[0] + self.REST[0], pointer[1] + self.REST[1])
+
+    def update(self, wanted):
+        self.view.show(wanted)
+        if wanted and not self.tick:
+            self.tick = GLib.timeout_add(16, self.step)
+
+    def step(self):
+        if not self.view.shown:
+            self.tick, self.at = 0, None
+            return False
+        now = time.monotonic()
+        if self.flight:
+            a, b, start, long, lift = self.flight
+            t = min(1, (now - start) / long)
+            e = t * t * (3 - 2 * t)
+            self.at = (a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - lift * 4 * e * (1 - e))
+            if t >= 1 and now > self.stay:
+                self.flight, self.pointing = None, ""
+                self.ui.changed()
+        else:
+            goal = self.home()
+            at = self.at or goal
+            self.at = (at[0] + (goal[0] - at[0]) * 0.18, at[1] + (goal[1] - at[1]) * 0.18)
+        flip = self.at[0] > self.ui.edge - 220
+        if flip != self.flip:
+            self.flip = flip
+            self.ui.changed()
+        tip = self.FLIPPED if flip else self.TIP
+        place = (round(self.at[0] - tip[0]), round(self.at[1] - tip[1]))
+        if place != self.view.place:
+            self.view.move(*place)
+        return True
+
+
+class Window:
+    """An ordinary window: settings, setup, history, the team."""
+
+    def __init__(self, ui, part, title, size, page="windows", heard=None):
+        self.ui, self.part = ui, part
+        self.window = Gtk.Window(title=title, icon_name=APP_ID)
+        self.window.set_default_size(*size)
+        self.window.set_position(Gtk.WindowPosition.CENTER)
+        self.window.set_wmclass(APP_ID, APP_ID)
+        self.page = Page(ui, page, part, heard or (lambda v: ui.heard(self, v)), clear=False)
+        self.window.add(self.page)
+        self.window.connect("delete-event", self.closed)
+        self.window.connect("notify::is-active", lambda *_: ui.changed())
+        self.window.show_all()
+        self.present()
+
+    def present(self):
+        self.window.present_with_time(GdkX11.x11_get_server_time(self.window.get_window()))
+
+    def closed(self, *_):
+        self.ui.window_closed(self.part)
+        self.window.destroy()
+        return True
+
+
+class Port(core.Port):
+    """The core's hands (core.Port)."""
+
+    def __init__(self, ui):
+        self.ui = ui
+
+    def send(self, op):
+        self.ui.send(op)
+
+    def start_brain(self, spec, options, done):
+        self.ui.start_brain(spec, options, done)
+
+    def stop_brain(self):
+        self.ui.stop_client()
+        threading.Thread(target=self.ui.brain.stop, daemon=True).start()
+
+    def later(self, seconds, fn):
+        return Timer(seconds, fn)
+
+    def changed(self):
+        self.ui.changed()
+
+    def front_app(self):
+        return self.ui.front_app()
+
+    def draw(self, e):
+        self.ui.draw(e)
+
+    def fly(self, x, y):
+        k = self.ui.scale
+        self.ui.companion.go(x / k, y / k, "")
+
+    def notify(self, title, text):
+        self.ui.notify(title, text)
+
+    def focus_back(self):
+        self.ui.focus_back()
+
+    def speak(self, text):
+        s = self.ui.settings
+        key = self.ui.keyring.keys.get("OPENAI_API_KEY", "") if s["voiceEngine"] == "openai" else ""
+        self.ui.voice.say(text, self.ui.say.code, key)
+
+    def voice(self, pcm):
+        self.ui.speaker.play(computer.base64.b64decode(pcm))
+
+    def quiet(self):
+        self.ui.voice.stop()
+
+    def microphone(self, on, why):
+        self.ui.microphone(on, why)
+
+    def page(self, message):
+        self.ui.to_team(message)
+
+    def desk(self, d):
+        self.ui.desk(d)
+
+    def keys(self):
+        return tuple(self.ui.keyring.keys)
+
+    def copy(self, text):
+        board = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        board.set_text(text, -1)
+        board.store()
+
+    def setting(self, key, value):
+        self.ui.setting(key, value)
+
+
+class Ui(Gtk.Application):
+    def __init__(self):
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
+        self.started = False
+        self.queued = False
+        self.client = None
+        self.ops = []
+        self.windows = {}
+        self.desks = {}
+        self.mic = None
+        self.last_level = 0
+        self.last_app = None  # (pid, window) of the app the user was in last
+        self.sent = {}
+        self.board = ink.Board()
+        self.board_timer = None
+        self.files, self.inbox = {}, None
+        self.update_note = None
+        self.reported = False
+        self.running_apps = []
+        self.mics = []
+
+    # ---- start
+
+    def do_command_line(self, line):
+        args = line.get_arguments()[1:]
+        first = not self.started
+        if first:
+            self.begin()
+        if "--stop" in args:
+            self.app.act_stop()
+        elif "--settings" in args:
+            self.open_window("settings")
+        elif "--quit" in args:
+            self.finish()
+        elif not self.settings["onboarded"]:
+            self.open_window("setup")
+        elif "--background" not in args:
+            self.app.do({"a": "open"})
+        self.changed()
+        return 0
+
+    def do_activate(self):
+        pass
+
+    def begin(self):
+        self.started = True
+        self.hold()
+        self.settings = store.Settings()
+        self.keyring = Keyring()
+        self.set_words()
+        self.version = ink.brain_module("commands") and read_version()
+        command = os.environ.get("COLLEO_APP_COMMAND") or "/usr/bin/colleo-app"
+        self.here = desktop.Desktop(Gio, command)
+        self.brain = computer.Brain()
+        self.speaker = computer.Speaker()
+        self.voice = computer.Voice(self.speaker)
+        self.speech = computer.SpeechModels(lambda name: idle(self.speech_changed, name))
+        self.web = WebKit2.WebContext.new_ephemeral()
+        self.web.set_cache_model(WebKit2.CacheModel.DOCUMENT_VIEWER)
+        self.web.register_uri_scheme("colleo", self.serve)
+        self.web.get_security_manager().register_uri_scheme_as_secure("colleo")
+        self.app = core.App(Port(self), self.settings, store.History(), store.Memory(), self.say)
+        self.screen = Gdk.Screen.get_default()
+        GLib.timeout_add(400, self.watch_front)  # GTK tells no one when the active window changes
+        self.screen.connect("monitors-changed", lambda *_: self.arrange())
+        self.hud = Floating(self, "hud", "", BAR, focusable=True)
+        self.talk = Floating(self, "dialogue", "", TALK, focusable=True)
+        self.note = Floating(self, "draw", "note", (280, 480))
+        self.preview = Floating(self, "draw", "preview", (328, 300))
+        area = self.monitor()
+        self.canvas = Floating(self, "draw", "draw", (area.width, area.height))
+        self.companion = Companion(self)
+        self.arrange()
+        self.hud.show()
+        self.watch_front()
+        self.make_tray()
+        self.speech.refresh()
+        self.start_client()
+
+    @property
+    def scale(self):
+        return self.hud.window.get_scale_factor()
+
+    def monitor(self):
+        display = Gdk.Display.get_default()
+        return (display.get_primary_monitor() or display.get_monitor(0)).get_geometry()
+
+    def arrange(self):
+        display = Gdk.Display.get_default()
+        a = (display.get_primary_monitor() or display.get_monitor(0)).get_workarea()
+        self.edge = a.x + a.width
+        self.hud.move(a.x + (a.width - BAR[0]) // 2, a.y - 18)
+        at = self.settings["dialogue"]
+        if isinstance(at, list) and len(at) == 2 and all(isinstance(n, (int, float)) for n in at):
+            self.talk.move(min(max(at[0], a.x - 60), a.x + a.width - 300), min(max(at[1], a.y - 28), a.y + a.height - 120))
+        else:
+            self.talk.move(a.x + a.width - TALK[0] + 60, a.y + 24)
+        self.note.move(a.x + a.width - 290, a.y + 110)
+        self.preview.move(a.x + a.width - 338, a.y + a.height - 312)
+        self.canvas.move(self.monitor().x, self.monitor().y)
+
+    def set_words(self):
+        folder = Path(ink.brain_module("commands").__file__).parent / "lang"
+        have = {p.stem for p in folder.glob("*.json")}
+        code = words.pick(self.settings["language"], words.system_languages(), have)
+        self.say = words.Words(code, (folder, UI / "lang"))
+
+    def word_message(self):
+        w = self.say
+        return {
+            "code": w.code, "rtl": w.code in words.RIGHT_TO_LEFT, "table": w.table(),
+            "here": words.COMPUTER.get(w.code, (("Mac", "PC"),)),
+        }  # fmt: skip
+
+    # ---- files for the pages
+
+    def serve(self, request):
+        host, _, path = request.get_uri().removeprefix("colleo://").partition("/")
+        path = path.partition("?")[0].partition("#")[0]
+        data, kind = self.resource(host, path)
+        if data is None:
+            return request.finish_error(GLib.Error.new_literal(Gio.io_error_quark(), "not found", Gio.IOErrorEnum.NOT_FOUND))
+        headers = request.get_http_headers()
+        spread = re.fullmatch(r"bytes=(\d+)-(\d*)", (headers and headers.get_one("Range")) or "")
+        size = len(data)
+        response = None
+        if spread and int(spread[1]) < size:  # video asks for parts
+            start, end = int(spread[1]), min(int(spread[2] or size - 1), size - 1)
+            data = data[start : end + 1]
+        stream = Gio.MemoryInputStream.new_from_bytes(GLib.Bytes.new(data))
+        response = WebKit2.URISchemeResponse.new(stream, len(data))
+        response.set_content_type(kind)
+        extra = Soup.MessageHeaders.new(Soup.MessageHeadersType.RESPONSE)
+        extra.append("Content-Security-Policy", CSP)
+        extra.append("Accept-Ranges", "bytes")
+        if spread and int(spread[1]) < size:
+            response.set_status(206, None)
+            extra.append("Content-Range", f"bytes {start}-{end}/{size}")
+        response.set_http_headers(extra)
+        request.finish_with_response(response)
+
+    def resource(self, host, path):
+        if host == "ui":
+            page = path.removesuffix(".html")
+            if page in PAGES:
+                return page_html(page).encode(), "text/html"
+            file = UI / path
+            if file.parent == UI and file.is_file():
+                return file.read_bytes(), mimetypes.guess_type(path)[0] or "text/plain"
+        elif host == "app":
+            worker = Path(ink.brain_module("commands").__file__).parent / "phone/worker"
+            names = {
+                "": ("app.html", "text/html"), "app.html": ("app.html", "text/html"), "app.css": ("app.css", "text/css"),
+                "app.js": ("app.js.txt", "text/javascript"), "words.js": ("words.txt", "text/javascript"),
+                "icon.png": ("icon.png", "image/png"),
+            }  # fmt: skip
+            if path in names:
+                return (worker / names[path][0]).read_bytes(), names[path][1]
+            file = self.files.get(path.removeprefix("file/"))
+            if path.startswith("file/") and file and Path(file).is_file():
+                return Path(file).read_bytes(), mimetypes.guess_type(file)[0] or "application/octet-stream"
+        return None, ""
+
+    # ---- what the pages say
+
+    def heard(self, view, value):
+        try:
+            m = json.loads(value.to_string())
+        except ValueError:
+            return
+        a = m.pop("a", "")
+        own = getattr(self, "ui_" + a, None)
+        if own:
+            own(view, **m)
+        elif a:
+            self.app.do({"a": a, **m})
+
+    def ui_loaded(self, view):
+        view.page.loaded()
+        self.sent.pop(view, None)
+        view.page.call("words", self.word_message())
+        self.push()
+
+    def ui_rects(self, view, rects):
+        view.rects = [[int(n) for n in r] for r in rects]
+        view.shape()
+        self.tell_windows()
+
+    def ui_typing(self, _view):
+        self.talk.take_keyboard()
+
+    def ui_menu(self, _view):
+        self.fill_menu()
+        self.menu.popup_at_pointer(None)
+
+    def ui_close(self, view):
+        view.closed()
+
+    def ui_pane(self, _view, id):  # noqa: A002 - the page's own names
+        if id == "phone":
+            self.app.team_command("phone.show")
+        elif id == "memory":
+            self.app.team_command("memory.list")
+        elif id in ("safety", "model"):
+            self.look_around()
+
+    def ui_drop(self, _view, id):  # noqa: A002
+        self.board.drop(id)
+        self.push_board()
+
+    def ui_copy(self, _view, text):
+        self.app.port.copy(text)
+
+    def ui_link(self, _view, url):
+        open_link(url)
+
+    def ui_history(self, _view):
+        self.open_window("history")
+
+    def ui_setup(self, _view):
+        self.app.change("onboardingStep", "agent")
+        self.open_window("setup")
+
+    def ui_setup_done(self, _view):
+        self.app.change("onboarded", True)
+        self.app.change("onboardingStep", "")
+        self.app.end_practice()
+        if "setup" in self.windows:
+            self.windows["setup"].closed()
+        self.app.do({"a": "open"})
+
+    def ui_key(self, _view, name, value):
+        if name in models.KEYS:
+            why = self.keyring.save(name, value.strip())
+            if why:
+                self.app.show_problem(f"The key is kept only until Colleo ends: {why}")
+            self.app.key_changed()
+            self.changed()
+
+    def ui_login(self, _view, on):
+        self.here.login(on)
+        self.changed()
+
+    def ui_permission(self, _view, id):  # noqa: A002
+        if id == "apps":
+            self.here.allow_apps()
+        elif id == "stop":
+            self.here.install_stop_key(self.settings["open"])
+            self.app.reconnect()
+        elif id == "microphone":
+            subprocess.Popen(["gnome-control-center", "sound"], stderr=subprocess.DEVNULL)
+        self.look_around()
+
+    def ui_speech(self, _view, what, id=""):  # noqa: A002
+        if what == "install":
+            self.speech.install(id)
+        elif what == "cancel":
+            self.speech.cancel()
+        else:
+            self.speech.remove(id)
+            if self.settings["speechModel"] == id:
+                self.app.change("speechModel", "")
+        self.speech_changed(None)
+
+    def ui_codex(self, _view):
+        if models.codex() == "missing":
+            return open_link(TOOLS[1][2])
+        subprocess.Popen(["codex", "login"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # opens the browser
+        for wait in (5, 15, 30, 60, 120):
+            Timer(wait, self.changed)
+
+    def ui_tool(self, _view, id):  # noqa: A002
+        open_link(next((link for t, _, link in TOOLS if t == id), None))
+
+    def ui_team_window(self, _view, screen=False):
+        self.open_team(screen)
+
+    def ui_test_voice(self, _view):
+        self.app.port.speak(self.say("Found one result: Jev Lindqvist."))
+
+    def ui_update(self, _view):
+        if self.update_note and self.update_note.get("link"):
+            return open_link(self.update_note["link"])
+        self.update_note = {"note": self.say("Checking"), "link": None}
+        threading.Thread(target=self.check_update, daemon=True).start()
+        self.changed()
+
+    def check_update(self):
+        try:
+            request = urllib.request.Request(RELEASES, headers={"Accept": "application/vnd.github+json", "User-Agent": "Colleo"})
+            with urllib.request.urlopen(request, timeout=15) as r:
+                newest = json.load(r)["tag_name"].lstrip("v")
+            newer = tuple(map(int, newest.split(".")[:3])) > tuple(map(int, self.version.split(".")[:3]))
+            note = self.say("Version {0} is available", newest) if newer else self.say("Colleo is up to date")
+            link = "https://github.com/chengmatt416/colleo/releases/latest" if newer else None
+        except (OSError, ValueError, KeyError):
+            note, link = self.say("Could not check for updates"), None
+
+        def done():
+            self.update_note = {"note": note, "link": link}
+            self.changed()
+
+        idle(done)
+
+    def ui_report(self, _view):
+        s = self.settings
+        report = {
+            "version": self.version, "system": platform.platform(), "desktop": os.environ.get("XDG_CURRENT_DESKTOP", ""),
+            "session": os.environ.get("XDG_SESSION_TYPE", ""), "composited": self.screen.is_composited(),
+            "webkit": f"{WebKit2.get_major_version()}.{WebKit2.get_minor_version()}", "mode": self.app.mode,
+            "provider": s["provider"], "model": s["model"], "status": self.app.status, "note": self.app.note,
+            "capture": self.app.capture_problem, "shortcuts": self.app.shortcut_note, "language": self.say.code,
+            "stop_key": self.here.needs_stop_key and self.here.stop_key,
+        }  # fmt: skip
+        self.app.port.copy(json.dumps(report, indent=1))
+        self.reported = True
+        self.changed()
+
+    # ---- what the pages show
+
+    def changed(self):
+        """Redraw once, after everything that is happening now."""
+        if self.started and not self.queued:
+            self.queued = True
+            GLib.idle_add(self.push, priority=GLib.PRIORITY_DEFAULT_IDLE)
+
+    def give(self, view, state):
+        if view.page.ready and self.sent.get(view) != state:
+            self.sent[view] = state
+            view.page.call("show", state)
+
+    def push(self):
+        self.queued = False
+        if not self.started:
+            return False
+        s, v = self.settings, self.app.view()
+        self.give(self.hud, v)
+        self.give(self.talk, v)
+        self.focus(v)
+        self.talk.show(v["dialogue"])
+        plan = self.app.plan
+        note = bool(s["showPlanNote"] and plan and len(plan["steps"]) > 2 and plan["state"] not in ("review", "drafting"))
+        self.note.show(note)
+        self.preview.show(bool(s["showPreview"] and self.app.current and self.preview_seen))
+        for floating in (self.note, self.preview):
+            if floating.shown:
+                self.give(floating, {k: v[k] for k in ("plan", "run", "doing", "bound")})
+        self.companion.update(bool(s["showCompanion"] and (v["orb"] not in ("idle", "connecting", "error") or self.companion.flight)))
+        if self.companion.view.shown:
+            self.give(self.companion.view, {"orb": v["orb"], "doing": v["doing"], "pointing": self.companion.pointing, "flip": self.companion.flip})
+        if self.windows:
+            state = self.settings_state()
+            for name in ("settings", "setup"):
+                if name in self.windows:
+                    self.give(self.windows[name], state)
+            if "history" in self.windows:
+                self.give(self.windows["history"], {"tasks": self.app.history.tasks})
+        self.set_tray(v)
+        return False
+
+    preview_seen = False
+
+    def focus(self, v):
+        """The bar has the keyboard while it is open or asks something; otherwise it never takes it."""
+        q = v["prompt"]
+        wants = v["bar"] and not v["voice"] or bool(q)
+        if wants and v["focus"] != self.focused:
+            self.focused = v["focus"]
+            self.hud.take_keyboard()
+        elif not wants and self.hud.window.get_accept_focus():
+            self.hud.leave_keyboard()
+        if not v["dialogue"] and self.talk.window.get_accept_focus():
+            self.talk.leave_keyboard()
+
+    focused = 0
+
+    def settings_state(self):
+        s, w = self.settings, self.say
+        phone = self.app.phone
+        code = phone and phone.get("code")
+        if code and code != self.qr_code:
+            self.qr_code = code
+            self.qr = desktop.qr(f"{phone['url']}/app#code={code}" if phone.get("hosted") else phone.get("url") or "")
+        display = Gdk.Display.get_default()
+        monitors = [display.get_monitor(i) for i in range(display.get_n_monitors())]
+        engines = (self.app.team or {}).get("engines") or []
+        team = self.app.team
+        if self.app.status == "connected" and team is None and self.app.ready.get("team") is False:
+            team = {"unavailable": w("Colleagues need a newer Linux kernel.")}
+        return {
+            **self.app.settings_view(), "team": team, "login": self.here.autostart.exists(), "version": self.version,
+            "languages": [[c, n] for c, n in words.NAMES], "microphones": self.mics, "apps": self.running_apps,
+            "permissions": self.here.permissions(self.mics, w), "stopKey": "Ctrl + Alt + Esc" if self.here.needs_stop_key else None,
+            "update": self.update_note, "reported": self.reported, "pane": "general", "disclosure": self.disclosure(),
+            "qr": self.qr if code else None,
+            "tools": [
+                {"id": t, "name": n, "ready": t in engines or bool(computer.shutil.which(t)), "note": None} for t, n, _ in TOOLS
+            ],
+            "screens": [
+                {"name": m.get_model() or f"{i + 1}", "w": m.get_geometry().width, "h": m.get_geometry().height, "primary": m.is_primary()}
+                for i, m in enumerate(monitors)
+            ],
+        }  # fmt: skip
+
+    qr_code, qr = None, None
+
+    def disclosure(self):
+        """Who gets what, by the settings. The client asks again with the brain's own list."""
+        name = self.settings["provider"]
+        if models.provider(name)[1] in ("ollama", "fake"):
+            return self.say("Colleo reads your screen, your voice and the text of the app you are using on this Mac only, while it is running.")
+        company = "OpenAI" if name == "ChatGPT plan" else name
+        local = self.settings["voiceSource"] == "computer"
+        return self.say(
+            "Colleo sends your screen and the text of the app you are using to {0}, while it is running. Your voice stays on this Mac."
+            if local else "Colleo sends your screen, your voice and the text of the app you are using to {0}, while it is running.",
+            company,
+        )  # fmt: skip
+
+    def look_around(self):
+        """What takes a moment to find out, on a thread."""
+
+        def look():
+            apps = sorted({a["name"] for a in computer.apps()} - {"colleo-app", "python3"})
+            mics = computer.microphones()
+
+            def done():
+                self.running_apps, self.mics = apps, mics
+                self.changed()
+
+            idle(done)
+
+        threading.Thread(target=look, daemon=True).start()
+
+    def speech_changed(self, ready):
+        self.app.speech, self.app.speech_working = dict(self.speech.states), self.speech.working
+        if ready:
+            self.app.change("speechModel", ready)
+        self.changed()
+
+    def setting(self, key, value):
+        """A setting that is about the windows."""
+        if key == "language":
+            self.set_words()
+            self.app.words = self.say
+            for view in [self.hud, self.talk, self.note, self.preview, self.canvas, self.companion.view, *self.windows.values()]:
+                view.page.call("words", self.word_message())
+        if key in ("talk", "open", "call", "walkie"):
+            if key == "open" and self.here.stop_key:
+                self.here.install_stop_key(value)
+            self.app.shortcut_note = ""
+            self.stop_client()
+            self.start_client()
+            self.app.reconnect()
+
+    # ---- windows
+
+    def open_window(self, name):
+        if name in self.windows:
+            return self.windows[name].present()
+        self.look_around()
+        title, size = {"settings": ("Settings", (760, 560)), "setup": ("Colleo", (720, 760)), "history": ("History", (780, 520))}[name]
+        self.windows[name] = Window(self, name, self.say(title), size)
+
+    def open_team(self, other_screen=False):
+        if "team" in self.windows:
+            return self.windows["team"].present()
+        w = Window.__new__(Window)
+        w.ui, w.part = self, "team"
+        w.window = Gtk.Window(title=self.say("Your team"), icon_name=APP_ID)
+        w.window.set_default_size(1100, 760)
+        w.window.set_wmclass(APP_ID, APP_ID)
+        w.page = Page(self, "hud", "", self.team_heard, clear=False)
+        w.page.load_uri("colleo://app/")
+        w.window.add(w.page)
+        w.window.connect("delete-event", w.closed)
+        w.window.show_all()
+        display = Gdk.Display.get_default()
+        others = [display.get_monitor(i) for i in range(display.get_n_monitors()) if not display.get_monitor(i).is_primary()]
+        if other_screen and others:
+            area = others[0].get_geometry()
+            w.window.move(area.x, area.y)
+            w.window.fullscreen()
+        self.windows["team"] = w
+        w.present()
+        if self.app.status != "connected":
+            self.app.act_connect()
+
+    def window_closed(self, name):
+        view = self.windows.pop(name, None)
+        self.sent.pop(view, None)
+        if name == "setup":
+            self.app.end_practice()
+        self.changed()
+
+    # ---- the team's page: the phone app, here
+
+    def team_heard(self, value):
+        view = self.windows.get("team")
+        try:
+            m = json.loads(value.to_json(0))
+        except ValueError:
+            return
+        if not isinstance(m, dict) or not view:
+            return
+        kind = m.get("t")
+        if kind == "open":
+            view.page.loaded()
+        if kind == "talk":
+            self.app.do({"a": "talk", "on": m.get("on") is True, "why": "walkie"})
+        elif kind == "file":
+            self.keep_file(m)
+        elif kind in ("open", "do", "frame"):
+            self.app.team_command("phone.local", text=json.dumps(m))
+
+    def keep_file(self, m):
+        """A drawing on its way to the board: only a name the page may make up, only into the inbox."""
+        name = m.get("name")
+        if not self.inbox or not isinstance(name, str) or not re.fullmatch(r"[0-9a-f]{32}\.(png|jpg)", name):
+            return
+        try:
+            data = computer.base64.b64decode(str(m.get("data", "")).rpartition(",")[2], validate=True)
+            self.inbox.mkdir(parents=True, exist_ok=True, mode=0o700)
+            (self.inbox / name).write_bytes(data)
+        except (ValueError, OSError):
+            pass
+
+    def to_team(self, message):
+        view = self.windows.get("team")
+        if message is None:  # a new session: ask for everything again
+            if view and view.page.ready:
+                self.app.team_command("phone.local", text=json.dumps({"t": "open"}))
+            return
+        message = dict(message)
+        files = message.get("files")
+        if isinstance(files, dict):
+            self.files.update(files)
+            message["files"] = list(files)
+        if isinstance(message.get("inbox"), str):
+            self.inbox = Path(message.pop("inbox"))
+        if view:
+            view.page.call("fromMac", message)
+
+    # ---- the client and the brain
+
+    def shortcuts(self):
+        return [(k, self.settings[k]) for k in ("talk", "open", "call", "walkie") if self.settings[k]]
+
+    def start_client(self):
+        try:
+            client = computer.Client(
+                self.brain, self.shortcuts(),
+                lambda e: idle(self.from_client, client, e), lambda err: idle(self.client_gone, client, err[0]),
+            )  # fmt: skip
+        except OSError as e:
+            return self.app.show_problem(f"Colleo's client does not start: {e.strerror}")
+        self.client = client
+
+    def stop_client(self):
+        """End the session at once; the client stays for its shortcuts."""
+        if self.client:
+            self.client.close()
+            self.client = None
+            self.start_client()
+
+    def from_client(self, client, e):
+        if client is not self.client:
+            return
+        kind = e.get("event")
+        if kind == "frame":
+            if self.settings["showPreview"]:
+                first, self.preview_seen = not self.preview_seen, True
+                self.preview.page.call("picture", e["jpeg"])
+                if first:
+                    self.changed()
+            return
+        if kind == "log":
+            return print(e["text"], file=sys.stderr)
+        if kind == "shortcut_problem" and e["text"].startswith("CTRL+space") and self.settings["talk"] == "ctrl+space":
+            # An input method often has these keys. The Mac app falls back the same way.
+            self.app.change("talk", "ctrl+shift+space")
+            return
+        self.app.handle(e)
+
+    def client_gone(self, client, error):
+        if client is not self.client:
+            return
+        self.client = None
+        self.app.lost(error or "Colleo's client ended.", again=False)
+        now = time.monotonic()
+        if now - self.client_died > 10:  # not in a loop
+            self.start_client()
+        self.client_died = now
+
+    client_died = -60.0
+
+    def send(self, op):
+        if op["op"] == "hello":
+            op = {**op, "stop_key": self.here.stop_key}
+        if self.client:
+            self.client.send(op)
+
+    def start_brain(self, spec, options, done):
+        options, env = options
+        keys = dict(self.keyring.keys)
+
+        def start():
+            why = self.brain.ensure(spec, options, env, keys)
+            idle(done, self.brain.url, why)
+
+        threading.Thread(target=start, daemon=True).start()
+
+    def desk(self, d):
+        """A colleague works in one app beside the others: a Background session of its own."""
+        old = self.desks.pop(d["who"], None)
+        if old:
+            old.close()
+        if not d["open"] or self.app.status != "connected":
+            return
+        hello = {
+            "op": "hello", "brain": self.brain.url, "mode": "background", "private": d["app"], "colleague": d["who"],
+            "confirmations": self.settings["confirmRisky"], "stop_key": self.here.stop_key, "capabilities": [],
+        }  # fmt: skip
+        desk = None
+
+        def heard(e):
+            if e["event"] == "consent":  # the same brain and people the user agreed to a moment ago
+                same = self.app.ready.get("recipients") == e["recipients"]
+                desk.send({"op": "consent", "ok": same})
+            elif e["event"] == "user" and e["what"] == "stop":
+                idle(self.app.act_stop)
+            elif e["event"] == "closed":
+                desk.close()
+
+        desk = computer.Client(self.brain, [], heard, lambda _: None)
+        self.desks[d["who"]] = desk
+        desk.send(hello)
+
+    # ---- sound
+
+    def microphone(self, on, why):
+        if self.mic:
+            self.mic.close()
+            self.mic = None
+        self.set_level(0)
+        if not on:
+            return
+
+        def heard(pcm):
+            loud = computer.level(pcm)
+            idle(self.set_level, loud)
+            idle(self.send_audio, pcm)
+
+        def failed():
+            idle(self.app.show_problem, "The microphone gives no sound. Check it in Settings, Sound.")
+
+        try:
+            self.mic = computer.Microphone(self.settings["microphone"], why == "live", heard, failed)
+        except OSError:
+            self.app.show_problem("The microphone needs the pulseaudio-utils package.")
+
+    def send_audio(self, pcm):
+        if self.mic and not self.app.muted:
+            self.send({"op": "audio", "pcm": computer.b64(pcm)})
+
+    def set_level(self, value):
+        self.last_level = value if value > self.last_level else self.last_level * 0.7 + value * 0.3
+        for view in (self.hud, self.companion.view):
+            if view.shown:
+                view.page.call("level", round(self.last_level, 2))
+
+    # ---- drawings and the companion
+
+    def draw(self, e):
+        now = time.monotonic()
+        if e.get("clear"):
+            self.board.items.clear()
+        elif "line" in e:
+            k, area = self.scale, self.monitor()
+            screen = [area.x * k, area.y * k, area.width * k, area.height * k]
+            goal = self.board.line(e, screen, now)
+            if goal:
+                self.companion.go(goal[0] / k, goal[1] / k, goal[2])
+                self.changed()
+        else:
+            return
+        self.push_board()
+
+    def push_board(self):
+        now = time.monotonic()
+        fading = self.board.expire(now)
+        area, k = self.monitor(), self.scale
+
+        def here(points, size=False):
+            if points is None:
+                return None
+            x, y = points[0] / k - area.x, points[1] / k - area.y
+            return [x, y, points[2] / k, points[3] / k] if size else [x, y]
+
+        items = [
+            {
+                **i, "rect": here(i["rect"], True), "anchor": here(i["anchor"]), "points": [here(p) for p in i["points"]],
+                "left": None if i["until"] is None else i["until"] - now,
+            }
+            for i in self.board.items
+        ]  # fmt: skip
+        self.canvas.show(bool(items))
+        self.canvas.page.call("show", {"items": items})
+        if self.board_timer:
+            self.board_timer.cancel()
+        self.board_timer = Timer(1, self.push_board) if fading else None
+
+    def pointer(self):
+        _, x, y = Gdk.Display.get_default().get_default_seat().get_pointer().get_position()
+        return x, y
+
+    # ---- the app the user is in
+
+    def ours(self):
+        all_ = [self.hud, self.talk, self.note, self.preview, self.canvas, self.companion.view, *self.windows.values()]
+        return {v.window.get_window().get_xid(): v for v in all_ if v.window.get_window()}
+
+    def watch_front(self):
+        w = self.screen.get_active_window()
+        if w and w.get_xid() not in self.ours():
+            self.last_app = w
+        self.tell_windows()
+        return self.started
+
+    def front_app(self):
+        """The name of the app the user is in, or was before one of our windows. None where the desktop does not say."""
+        if not self.last_app or desktop.wayland():
+            return None
+        pid = window_pid(self.last_app)
+        return next((a["name"] for a in computer.apps() if a["pid"] == pid), None)
+
+    def focus_back(self):
+        """The keyboard returns to the app the user was in."""
+        w = self.last_app
+        self.hud.leave_keyboard()
+        self.talk.leave_keyboard()
+        active = self.screen.get_active_window()
+        if w and active and active.get_xid() in (self.hud.window.get_window().get_xid(), self.talk.window.get_window().get_xid()):
+            w.focus(GdkX11.x11_get_server_time(self.hud.window.get_window()))
+
+    def tell_windows(self):
+        """Where our own windows are, so the client never takes a click on them for one of the user's in an app."""
+        if not self.started or not self.client:
+            return
+        rects = [r for v in (self.hud, self.talk, self.note, self.preview, self.canvas) for r in v.screen_rects()]
+        k = self.scale
+        for v in self.windows.values():
+            if v.window.get_window():
+                f = v.window.get_window().get_frame_extents()
+                rects.append([f.x * k, f.y * k, f.width * k, f.height * k])
+        active = self.screen.get_active_window()
+        focused = bool(active and active.get_xid() in self.ours())
+        told = (rects, focused)
+        if told != self.told:
+            self.told = told
+            self.send({"op": "windows", "rects": rects, "focused": focused})
+
+    told = None
+
+    # ---- the tray and notifications
+
+    def make_tray(self):
+        self.menu = Gtk.Menu()
+        self.tray = None
+        try:
+            gi.require_version("AyatanaAppIndicator3", "0.1")
+            from gi.repository import AyatanaAppIndicator3 as Tray
+        except (ValueError, ImportError):
+            return
+        self.tray = Tray.Indicator.new(APP_ID, APP_ID, Tray.IndicatorCategory.APPLICATION_STATUS)
+        icon = UI / "icon.svg"
+        self.tray.set_icon_full(str(icon), "Colleo")
+        self.tray.set_title("Colleo")
+        self.tray.set_status(Tray.IndicatorStatus.ACTIVE)
+
+    def set_tray(self, v):
+        now = (v["orb"], bool(v["prompt"]), v["run"]["paused"], bool(v["task"]), v["call"], self.settings["onboarded"], self.say.code)
+        if now != self.tray_state:
+            self.tray_state = now
+            self.fill_menu()
+            if self.tray:
+                self.tray.set_menu(self.menu)
+
+    tray_state = None
+
+    def fill_menu(self):
+        a, w = self.app, self.say
+        first = None
+        if not self.settings["onboarded"]:
+            first = (w("Finish setting up…"), lambda: self.open_window("setup"))
+        elif a.prompt:
+            first = (w("Answer Colleo…"), self.hud.take_keyboard)
+        elif a.run_state["paused"]:
+            first = (w("Resume"), lambda: a.do({"a": "resume"}))
+        elif a.current:
+            first = (w("Pause"), lambda: a.do({"a": "pause"}))
+        rows = [
+            *([first, None] if first else []),
+            (w("Ask Colleo…"), lambda: a.do({"a": "open"})),
+            (w("Hang up") if a.call else w("Start a call"), lambda: a.do({"a": "call"})),
+            *([(w("Stop"), lambda: a.do({"a": "stop"}))] if a.current else []),
+            None,
+            (w("Your team") + "…", self.open_team),
+            (w("Settings") + "…", lambda: self.open_window("settings")),
+            None,
+            (w("Quit Colleo"), self.finish),
+        ]
+        for child in self.menu.get_children():
+            self.menu.remove(child)
+        for row in rows:
+            item = Gtk.MenuItem(label=row[0]) if row else Gtk.SeparatorMenuItem()
+            if row:
+                item.connect("activate", lambda _i, fn=row[1]: fn())
+            self.menu.append(item)
+        self.menu.show_all()
+
+    def notify(self, title, text):
+        n = Gio.Notification.new(title)
+        n.set_body(text)
+        n.set_icon(Gio.ThemedIcon.new(APP_ID))
+        self.send_notification(None, n)
+        if self.settings["teamSounds"]:
+            Gdk.beep()
+
+    # ---- the end
+
+    def finish(self):
+        self.started = False
+        if self.mic:
+            self.mic.close()
+        self.voice.stop()
+        for client in [self.client, *self.desks.values()]:
+            if client:
+                client.close()
+        self.brain.stop()
+        self.quit()
+
+
+def window_pid(gdk_window):
+    """_NET_WM_PID of someone else's window."""
+    out = subprocess.run(
+        ["xprop", "-id", str(gdk_window.get_xid()), "_NET_WM_PID"], capture_output=True, text=True, timeout=2
+    ).stdout
+    m = re.search(r"= (\d+)", out)
+    return int(m[1]) if m else 0
+
+
+def read_version():
+    init = Path(ink.brain_module("commands").__file__).parent / "__init__.py"
+    m = re.search(r'__version__ = "([^"]+)"', init.read_text(encoding="utf-8"))
+    return m[1] if m else "0"
+
+
+if __name__ == "__main__":
+    GLib.set_prgname(APP_ID)
+    GLib.set_application_name("Colleo")
+    ui = Ui()
+    # Ctrl+C and the session's end: release what is held, stop the brain.
+    for sig in (2, 15):
+        GLib.unix_signal_add(GLib.PRIORITY_HIGH, sig, lambda: (ui.finish() if ui.started else ui.quit()) or False)
+    sys.exit(ui.run(sys.argv))

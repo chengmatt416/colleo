@@ -5,6 +5,7 @@
 #                                      none is running, then the client
 #   Colleo.AppImage brain [flags]    run only the brain (loopback)
 #   Colleo.AppImage client [flags]   run only the client
+#   Colleo.AppImage speech-model ... the speech models on this computer
 #
 # Client flags: colleo-linux --help. Dry-run is the default mode; full
 # screen is the default capture, --private NAME binds one app instead.
@@ -55,6 +56,7 @@ need_pipewire() {
 case "${1:-}" in
   brain) shift; brain "$@" ;;
   client) shift; need_pipewire; exec "$CLIENT" "$@" ;;
+  speech-model) exec "$PY" -I -c 'import sys; from colleo.cli import main; sys.argv[0] = "colleo"; sys.exit(main())' "$@" ;;
 esac
 
 need_pipewire

@@ -11,6 +11,9 @@ use crate::keysyms;
 
 pub const TALK: &str = "colleo-talk";
 pub const OPEN: &str = "colleo-open";
+pub const CALL: &str = "colleo-call";
+/// Hold to talk to the whole team.
+pub const WALKIE: &str = "colleo-walkie";
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Shortcut {

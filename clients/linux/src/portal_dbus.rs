@@ -508,10 +508,11 @@ pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pr
     let mut shortcuts = vec![(monitor::STOP_SHORTCUT_ID, props)];
     let triggers: Vec<(&str, String)> = extra.iter().map(|(id, s)| (*id, s.trigger())).collect();
     for (id, trigger) in &triggers {
-        let what = if *id == hotkeys::TALK {
-            "Hold to talk to Colleo"
-        } else {
-            "Open Colleo"
+        let what = match *id {
+            hotkeys::TALK => "Hold to talk to Colleo",
+            hotkeys::WALKIE => "Hold to talk to your team",
+            hotkeys::CALL => "Start or end a call with Colleo",
+            _ => "Open Colleo",
         };
         let props = HashMap::from([
             ("description", Value::from(what)),
