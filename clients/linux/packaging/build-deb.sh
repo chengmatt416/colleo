@@ -73,6 +73,9 @@ fi
 
 echo "deb 2/3 control"
 VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' "$ROOT/pyproject.toml" | head -n 1)
+# apt leaves a package alone that has the version it already installed. To try a
+# newer build of the same version: COLLEO_DEB_REVISION=2 makes it 0.4.1-2.
+VERSION=$VERSION${COLLEO_DEB_REVISION:+-$COLLEO_DEB_REVISION}
 # The client's libraries (C library, PipeWire) with the versions it needs.
 # dpkg-shlibdeps wants a debian/control beside it.
 mkdir -p "$OUT/shlibs/debian"
