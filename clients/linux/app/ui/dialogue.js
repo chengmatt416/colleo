@@ -59,13 +59,6 @@ function asked(s) {
   return [said, h("div.chips", chip(T("No"), reply(false), { key: "esc", picked: s.highlight === 0 }), chip(T("Approve"), reply(true), { key: "↩", filled: true, picked: s.highlight === 1 }))];
 }
 
-function consent(c) {
-  const what = c.recipients ? T("Colleo sends your screen, your voice and the text of the app you are using to {0}, while it is running.", c.recipients)
-    : T("Colleo reads your screen, your voice and the text of the app you are using on this Mac only, while it is running.");
-  return h("div.consent.glass.solid-edge", { "data-hit": true }, h("b", what), h("p", T("Nothing leaves your Mac until you agree."), c.added ? " " + T("New since you last agreed: {0}.", c.added) : ""),
-    h("div.chips", chip(T("No"), () => post("consent", { ok: false })), chip(T("I understand"), () => post("consent", { ok: true }), { filled: true })));
-}
-
 // ---- the plan card
 
 let edits = null; // the waiting steps as the user is changing them
@@ -74,7 +67,15 @@ let change = "";
 let planId = "";
 const waiting = (p) => edits || p.steps.filter((x) => x.status === "pending").map((x) => ({ id: x.id, title: x.title, ...(x.who ? { who: x.who } : {}) }));
 const kept = (rows) => rows.filter((x) => x.title.trim());
-const MARK = { done: "✓", active: "◉", failed: "✕", skipped: "–", pending: "▸" };
+const RING = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z";
+const MARK = { done: [RING, "M7.8 12.3l3 3 5.6-6.4"], active: [RING, "M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7Z"], failed: [RING, "M9 9l6 6M15 9l-6 6"], skipped: [RING, "M8 12h8"], pending: [RING] };
+const MARK_SAYS = { done: "Done", active: "Working on it", failed: "Did not work", skipped: "Skipped", pending: "Not started" };
+const planMark = (status) => svg("0 0 24 24", 15, 15, MARK[status], 2.2, status === "done" ? "solid" : status === "active" ? "dotted" : "");
+const triangle = () => svg("0 0 10 10", 9, 9, "M2.2 1.2L8.6 5L2.2 8.8Z", 0, "tri");
+window.stepMenu = (id, does) => {
+  const at = S.plan ? waiting(S.plan).findIndex((x) => x.id === id) : -1;
+  if (at >= 0) changeRows(S.plan, (r) => (does ? r.splice(at + does, 0, ...r.splice(at, 1)) : r.splice(at, 1)), true);
+};
 
 function saveEdits(p) {
   if (!["review", "drafting"].includes(p.state) && edits) post("plan_edit", { steps: kept(edits), rev: p.rev });
@@ -99,14 +100,15 @@ function planRow(p, x, title, at) {
   const shown = open.has(x.id) || x.status === "active";
   const details = title === x.title ? x.details || [] : [];
   const move = (by) => changeRows(p, (r) => r.splice(at + by, 0, ...r.splice(at, 1)), true);
-  const e = h("div.step." + x.status, h("div.row",
-    h("span.grip", { title: T("Drag to reorder") }, at === null ? "" : "≡"),
-    h("button.turn" + (shown && at !== null ? ".open" : ""), { style: x.status === "done" ? { color: "var(--ok)" } : x.status === "failed" ? { color: "var(--cutaway)" } : {}, onclick: () => { post("plan_hold"); if (!open.delete(x.id)) open.add(x.id); shape = ""; render(S); } }, MARK[x.status]),
+  const calm = p.state === "review" || x.status === "pending", last = at !== null && at === waiting(p).length - 1;
+  const e = h("div.step." + x.status, { oncontextmenu: () => { if (at !== null) post("step_menu", { id: x.id, first: !at, last }); } }, h("div.row",
+    h("span.grip", { title: T("Drag to reorder"), "aria-hidden": "true" }, at === null ? "" : "≡"),
+    h("button.turn" + (shown && calm ? ".open" : "") + (calm && !details.length ? ".bare" : ""), { "aria-label": `${title}, ${T(MARK_SAYS[x.status])}`, "aria-description": details.length ? T("Shows the details") : null, style: x.status === "done" ? { color: "var(--ok)" } : x.status === "failed" ? { color: "var(--cutaway)" } : {}, onclick: () => { post("plan_hold"); if (!open.delete(x.id)) open.add(x.id); shape = ""; render(S); } }, calm ? triangle() : planMark(x.status)),
     at === null ? h("span.title", title) : h("input", { value: title, "aria-label": T("Step"), onfocus: () => post("typing"), oninput: (ev) => { const v = ev.target.value; changeRows(p, (r) => { r[at].title = v; }); }, onchange: () => saveEdits(p),
       onkeydown: (ev) => { if (ev.altKey && ev.key === "ArrowUp" && at) move(-1); if (ev.altKey && ev.key === "ArrowDown" && at < waiting(p).length - 1) move(1); if (ev.key === "Enter" && !ev.isComposing) ev.target.blur(); } }),
     ["fix", "added"].includes(x.origin) ? h("span.tag", T(x.origin)) : null,
     whoDoes(p, x, title, at),
-    at === null ? null : h("button.bin", { title: T("Remove this step"), onclick: () => changeRows(p, (r) => r.splice(at, 1), true) }, icon.cancel(9))),
+    at === null ? null : h("button.bin", { title: T("Remove this step"), "aria-label": T("Remove {0}", title), onclick: () => changeRows(p, (r) => r.splice(at, 1), true) }, svg("0 0 24 24", 13, 13, "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5", 1.8))),
   shown && details.length ? h("ul", details.map((d) => h("li" + (d.done ? ".done" : ""), h("i", d.done ? "✓" : "•"), d.text))) : null);
   if (at !== null) {
     e.querySelector(".grip").onpointerdown = (down) => {
@@ -135,12 +137,12 @@ function plan(s) {
   const done = counted.filter((x) => x.status === "done").length;
   const rows = waiting(p);
   const start = () => { post("plan_start", edits ? { steps: kept(edits) } : {}); edits = null; };
-  return h("div.plan.glass.solid-edge" + (drafting ? ".busy" : ""), { "data-hit": true, onpointerdown: () => post("plan_hold") },
-    h("header", h("div", h("h1", p.title), h("button.x", { title: T(review ? "Drop this plan (Esc)" : "Close the plan"), onclick: () => (review ? post("plan_cancel") : post("plan_open", { on: false })) }, icon.cancel(11))),
+  return h("div.plan.glass.solid-edge" + (drafting ? ".busy" : ""), { "data-hit": true, role: "group", "aria-label": T(review ? "Proposed plan" : "Plan"), inert: drafting, onpointerdown: () => post("plan_hold") },
+    h("header", h("div", h("h1", p.title), h("button.x", { title: T(review ? "Drop this plan (Esc)" : "Close the plan"), "aria-label": T(review ? "Drop this plan" : "Close the plan"), onclick: () => (review ? post("plan_cancel") : post("plan_open", { on: false })) }, review ? icon.cancel(11) : svg("0 0 24 24", 14, 14, "M6 15l6-6 6 6", 2.5))),
       h("p", drafting ? T("Changing the plan…") : p.note || (review ? p.summary : T("{0} of {1} done", done, counted.length)))),
     h("div.steps", p.steps.filter((x) => x.status !== "pending").map((x) => planRow(p, x, x.title, null)),
       rows.map((r, i) => { const x = p.steps.find((y) => y.id === r.id); return x ? planRow(p, x, r.title, i) : null; }),
-      review && p.assumptions.length ? h("div.assumed", "💡 " + T("I assumed:") + " " + p.assumptions.join(" · ")) : null),
+      review && p.assumptions.length ? h("div.assumed", svg("0 0 24 24", 13, 13, "M9 18h6M10 21h4M9 15c0-2-3-3.5-3-7a6 6 0 0 1 12 0c0 3.5-3 5-3 7Z", 1.8), " " + T("I assumed:") + " " + p.assumptions.join(" · ")) : null),
     h("footer", h("input", { value: change, placeholder: T(review ? "Ask for a change…" : "Add something…"), onfocus: () => post("typing"), oninput: (e) => { change = e.target.value; post("plan_hold"); },
       onkeydown: (e) => { if (e.key === "Enter" && !e.isComposing && change.trim()) { if (edits) post("plan_edit", { steps: kept(edits), rev: p.rev }); post("plan_revise", { text: change }); change = ""; e.target.value = ""; } } }),
     review || drafting ? h("button.main.picked", { id: "start", disabled: !kept(rows).length || drafting, onclick: start }, T("Start"))
@@ -148,7 +150,6 @@ function plan(s) {
 }
 
 function build(s) {
-  if (s.consent) return [consent(s.consent)];
   if (s.prompt) return asked(s);
   if (s.problem && s.answer) return [h("div.bubble.glass.solid-edge.error", { "data-hit": true }, s.answer), h("div.chips", chip(T("Dismiss"), () => post("dismiss")), s.status === "unreachable" ? chip(T("Try again"), () => post("connect"), { filled: true }) : null)];
   if (s.planCard) return [plan(s)];
@@ -158,7 +159,7 @@ function build(s) {
     const counted = p.steps.filter((x) => x.status !== "skipped");
     out.push(chip(T("Plan · {0} of {1}", counted.filter((x) => x.status === "done").length, counted.length), () => post("plan_open", { on: true })));
   }
-  if (s.run.paused) out.push(h("div.chips", chip(T("Stop"), () => post("stop")), chip(T("Resume"), () => post("resume"), { filled: true })));
+  if (s.run.paused) out.push(h("div.chips", chip(T("Stop"), () => post("stop")), s.handsOn ? chip(T("Hand back"), () => post("preview_take"), { filled: true }) : chip(T("Resume"), () => post("resume"), { filled: true })));
   else if (s.run.takeover) out.push(h("div.hint.glass", { "data-hit": true }, T("Move the mouse to pause · Esc twice stops")));
   else if (s.answer && !s.busy && s.answer.length > 60) {
     out.push(h("div.bubble.glass", { "data-hit": true, style: { "text-align": "left" } }, markdown(s.answer)),
@@ -173,8 +174,8 @@ render = (s, again) => {
   const p = s.plan;
   if (p && `${p.plan_id}#${p.rev}` !== planId) { planId = `${p.plan_id}#${p.rev}`; if (p.state === "review" || !box.contains(document.activeElement)) edits = null; }
   const typing = box.contains(document.activeElement) && document.activeElement.localName === "input";
-  const next = JSON.stringify([s.consent, s.prompt && [s.prompt.id, s.highlight], s.problem && s.answer, s.planCard && p, !s.busy && s.answer, s.orb, s.busy, s.run, !!s.task, p && !s.planCard && p.steps.map((x) => x.status)]);
-  if ((next !== shape && !(typing && s.planCard && !again && JSON.parse(shape || "[]")[1] === null)) || again) {
+  const next = JSON.stringify([s.prompt && [s.prompt.id, s.highlight], s.problem && s.answer, s.planCard && p, !s.busy && s.answer, s.orb, s.busy, s.run, s.handsOn, !!s.task, p && !s.planCard && p.steps.map((x) => x.status)]);
+  if ((next !== shape && !(typing && s.planCard && !again && !JSON.parse(shape || "[]")[0])) || again) {
     shape = next;
     words = "";
     box.replaceChildren(...build(s));

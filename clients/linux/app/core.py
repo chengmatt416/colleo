@@ -13,6 +13,7 @@ import time
 
 import judge
 import models
+import notices
 import store as stores
 from choosing import Choosing
 from team import Teaming
@@ -21,7 +22,8 @@ from wizard import Wizard
 CAPABILITIES = ["draw", "draw.visible", "task.pause", "task.steer", "plan", "team", "team.desk", "live", "voice.out"]
 # An approval in the first half second was already on its way (BuddyModel.approveSettle).
 SETTLE = 0.5
-RETRIES = (1, 2, 4, 8, 15)
+RETRIES = (0.5, 1, 2, 4, 8)
+SILENT, SILENT_STOP = 2, 12  # seconds without sound: a warning, and the microphone closes
 STAY = 4  # seconds a result stays on the orb
 STATES = {
     "Listening": "idle", "Thinking": "thinking", "Working": "working", "Waiting": "waiting",
@@ -38,9 +40,12 @@ DONE = {
     "click": "Clicked", "double": "Double-clicked", "scroll": "Scrolled", "drag": "Dragged", "move": "Moved",
     "inspect": "Looked closer", "focus": "Focused", "box": "Highlighted", "highlight": "Highlighted",
     "circle": "Circled", "ellipse": "Circled", "line": "Drew a line", "arrow": "Drew an arrow", "stroke": "Drew",
-    "pen": "Drew", "marker": "Marked", "step": "Showed a step", "label": "Labelled", "text": "Labelled",
+    "react": "Played by itself for up to {0} s", "pen": "Drew", "marker": "Marked", "step": "Showed a step", "label": "Labelled", "text": "Labelled",
     "card": "Showed a note", "erase": "Erased a drawing", "answer": "Answered", "clear": "Cleared the drawings",
 }  # fmt: skip
+
+
+DRAWN = ("box", "highlight", "circle", "ellipse", "line", "arrow", "stroke", "pen", "marker", "step", "label", "text")
 
 
 class Port:
@@ -102,6 +107,14 @@ def step_words(line):
         return ("Pressed", "") if rest.startswith("#") else ("Pressed {0}", rest)
     if verb == "wait":
         return "Waited {0} ms", rest
+    if verb == "react":
+        return DONE["react"], rest.partition("s ")[0]
+    if verb == "drag" and len(re.match(r"[-\d.\s,]*", rest)[0].split()) > 4:
+        return "Drew a stroke", ""
+    if verb == "step" and not text:
+        return "Showed step {0}", rest.partition(" ")[0]
+    if verb in DRAWN and text:
+        return DONE[verb] + ' "{0}"', text[:40]
     if verb in SAID:
         said = text or ("" if verb == "point" else rest)
         plain = {"done": "Done", "point": "Pointed"}.get(verb, SAID[verb])
@@ -242,6 +255,8 @@ class App(Choosing, Teaming, Wizard):
             if not self.bound:
                 self.wanted.clear()
                 return self.show_problem("Background works in one app. Open the app first, or pick it in Settings.")
+        if self.agreeing and self.settings["captureMode"] == "app" and not self.settings["privateApp"]:
+            return  # its app is being picked
         if self.missing_key and not self.looking and not (self.demo or {}).get("instant"):
             self.wanted.clear()
             return self.show_problem(f"{self.settings['provider']} needs a key. Add it in Settings, Model & Voice.")
@@ -268,7 +283,7 @@ class App(Choosing, Teaming, Wizard):
         if self.retry:
             self.retry.cancel()
             self.retry = None
-        was = self.status in ("connected", "connecting")
+        was = self.status in ("connected", "connecting") or self.agreeing
         self.end_live()
         self.drop_session()
         self.status = "off"
@@ -298,10 +313,15 @@ class App(Choosing, Teaming, Wizard):
             self.attempt += 1
             self.live_wanted = "call" if in_call else None
             self.retry = self.port.later(delay, self.connect_again)
-            self.show_problem(f"The connection to Colleo was lost: {why} Trying again.")
-        else:
+            self.notify(notices.reconnecting(why, self.attempt, len(RETRIES)))
+        elif self.attempt:
             self.attempt = 0
+            self.notify(notices.gave_up(why, len(RETRIES)))
+        else:
             self.show_problem(why)
+            if in_call or self.live_wanted:
+                self.live_wanted = None
+                self.set_state("error", "No brain to talk to: Live is off")
 
     def connect_again(self):
         self.retry = None
@@ -326,10 +346,13 @@ class App(Choosing, Teaming, Wizard):
         }  # fmt: skip
         self.status = "connecting"
         self.note = ""
-        self.dialogue = self.dialogue or not self.in_wizard
+        if not self.in_wizard:
+            self.agreeing = True
+            self.port.open_window("disclosure")
 
     def on_ready(self, e):
         self.status, self.note, self.ready, self.consent = "connected", "", e, None
+        self.agreed()
         self.remembered.clear()
         self.send("memory.set", text=self.memory.context() if self.settings["memory"] else "")
         self.send_settings()
@@ -340,7 +363,7 @@ class App(Choosing, Teaming, Wizard):
         self.team_command("memory", ok=self.settings["memory"])
         if self.attempt:
             self.attempt = 0
-            self.set_state("done", "Connected again")
+            self.set_state("done", "Back online")
         wanted, self.wanted = self.wanted, []
         for text, replay in wanted:
             self.port.send({"op": "text", "text": text, "replay": replay})
@@ -352,6 +375,7 @@ class App(Choosing, Teaming, Wizard):
     def on_closed(self, e):
         why = e.get("error") or "The session ended."
         if self.consent or "did not accept" in why:  # core/src/consent.rs
+            self.agreed()
             self.drop_session()
             self.status, self.note = "off", ""
             self.wanted.clear()
@@ -450,10 +474,9 @@ class App(Choosing, Teaming, Wizard):
             self.port.speak(d["text"])
 
     def brain_error(self, d):
-        text = d["message"]
         if d.get("code") == "team":
-            self.port.page({"t": "problem", "text": text})
-        self.show_problem(text)
+            self.port.page({"t": "problem", "text": d["message"]})
+        self.notify(notices.error(d.get("code"), d["message"]))
 
     def brain_run_state(self, d):
         self.run_state = {"reason": None, **d}
@@ -741,6 +764,18 @@ class App(Choosing, Teaming, Wizard):
             self.change("mode", "dry-run")
             self.act_ask(task["title"], replay=True)
 
+    agreeing = False  # the window that says who gets what is open
+
+    def act_agree(self, ok):
+        """I understand, or its window was closed."""
+        self.act_consent(ok)
+        self.agreed()
+
+    def agreed(self):
+        if self.agreeing:
+            self.agreeing = False
+            self.port.close_window("disclosure")
+
     def act_consent(self, ok):
         if self.consent:
             self.consent = None
@@ -840,6 +875,11 @@ class App(Choosing, Teaming, Wizard):
     def act_takeover(self):
         """Colleo works with the real mouse and keyboard, where the user can watch."""
         on = not (self.run_state["takeover"] or self.takeover_wanted)
+        if on and self.mode != "background":
+            why = "Drive mode uses your mouse already."
+            if self.mode != "drive":
+                why = "Switch to Background mode first: this mode never acts."
+            return self.show_problem(why, "Takeover works in Background mode")
         if on and not self.settings["driveConsent"]:
             return self.show_problem(
                 "Turn on “Allow Drive mode” in Settings, Safety & Privacy, to let Colleo use your mouse."
@@ -972,8 +1012,16 @@ class App(Choosing, Teaming, Wizard):
         key = "GEMINI_API_KEY" if spec.startswith("gemini") else "OPENAI_API_KEY"
         return spec if key in (self.port.keys() or ()) else "voice:provider"
 
+    @property
+    def voice_stays(self):
+        """The voice becomes text on this computer, so nobody else hears it."""
+        s = self.settings
+        return s["voiceLocal"] or (s["voiceSource"] == "computer" and bool(s["speechModel"]))
+
     def start_live(self, call):
         spec = self.live_provider
+        if self.settings["voiceSource"] == "provider" and self.settings["voiceLocal"]:
+            return self.notify(notices.live_refused("", True))
         if self.status != "connected":
             self.live_wanted = "call" if call else "live"
             self.live_named = not spec.startswith("voice:")
@@ -989,7 +1037,27 @@ class App(Choosing, Teaming, Wizard):
         self.port.microphone(True, "live")
         self.set_state("listening")
 
+    def silent(self, seconds):
+        """An open microphone that has given nothing for that long. In a call it is opened again."""
+        if self.call and seconds >= SILENT and self.mic_restarts < 5:
+            self.mic_restarts += 1
+            return self.port.microphone(True, "live")
+        if seconds >= SILENT_STOP:
+            if self.live:
+                self.end_live()
+                self.set_state("error", "Microphone stopped: Live is off")
+            elif self.listening:
+                self.talk(False)
+                self.set_state("error", "Microphone stopped: no sound")
+        elif seconds >= SILENT and not self.prompt and self.label != "No microphone audio":
+            self.set_state("error", "No microphone audio")
+        self.port.changed()
+        return None
+
+    mic_restarts = 0
+
     def start_call(self):
+        self.mic_restarts = 0
         self.start_live(call=True)
 
     def act_call(self):
@@ -1044,6 +1112,8 @@ class App(Choosing, Teaming, Wizard):
             self.hold_plan()
         if key in self.BRAIN:
             self.port.stop_brain()
+        if key == "mode":
+            self.end_look("Stopped: the mode changed.")
         if key in self.BRAIN or key in self.SESSION:
             self.reconnect()
         self.port.setting(key, value)
@@ -1162,10 +1232,14 @@ class App(Choosing, Teaming, Wizard):
         if text.strip():
             self.answer, self.problem = text.strip(), False
 
-    def show_problem(self, text):
+    def notify(self, notice):
+        """What went wrong, as (the label, the card)."""
+        self.show_problem(notice[1], notice[0])
+
+    def show_problem(self, text, short=None):
         self.answer, self.problem = text.strip(), True
         self.dialogue = True
-        self.set_state("error", text)
+        self.set_state("error", short or notices.fit(text))
         self.port.changed()
 
     # ---- what the pages show
@@ -1190,9 +1264,13 @@ class App(Choosing, Teaming, Wizard):
     def doing(self):
         """What the agent does right now, never what the user typed."""
         w, r = self.words, self.run_state
+        if self.companion == "error" and self.label:
+            return w(self.label)  # also over an open microphone: it may give no sound
         if self.listening:
             return w("Listening…")
         if r["paused"]:
+            if self.hands_on:
+                return w("Your turn. Hand back when you are done")
             return w("Paused: you moved the mouse" if r.get("reason") == "input" else "Paused")
         work = self.work
         if r["takeover"]:
@@ -1239,13 +1317,13 @@ class App(Choosing, Teaming, Wizard):
                 recent.append(t["title"])
         return {
             "status": self.status, "note": w(self.note) if self.note else "", "orb": self.orb,
-            "consent": None if self.in_wizard else self.consent, "prompt": shown, "highlight": self.highlight, "focus": self.focus,
+            "prompt": shown, "highlight": self.highlight, "focus": self.focus,
             "bar": bool(self.expanded or self.listening or self.call or q),
             "voice": bool(self.listening or self.live), "listening": bool(self.listening), "live": self.live,
-            "call": self.call, "muted": self.muted, "dialogue": self.dialogue or bool(q or self.consent and not self.in_wizard or self.plan_card),
+            "call": self.call, "muted": self.muted, "dialogue": self.dialogue or bool(q or self.plan_card),
             "doing": self.doing, "busy": bool(self.listening or self.live or task or self.companion in ("thinking", "working")),
             "answer": w(self.answer) if self.problem else self.answer, "problem": self.problem,
-            "run": self.run_state, "takeover": self.run_state["takeover"] or self.takeover_wanted,
+            "run": self.run_state, "handsOn": self.hands_on, "takeover": self.run_state["takeover"] or self.takeover_wanted,
             "planNext": self.plan_next, "planPossible": self.mode != "guide",
             "people": [{k: c.get(k) or "" for k in ("id", "name", "role", "color")} for c in self.colleagues],
             "plan": self.plan, "planCard": self.plan_card,
@@ -1263,5 +1341,5 @@ class App(Choosing, Teaming, Wizard):
             "memory": {"tasks": self.memory.tasks, "preferences": self.memory.preferences},
             "facts": self.team_memory, "phone": self.phone, "team": self.team, "shortcutNote": self.shortcut_note,
             "judge": self.judge.missing and self.words(*self.judge.missing), "judgeModel": self.judge.model,
-            "consent": self.consent, "recipients": ", ".join(self.ready.get("recipients") or []), "bound": self.bound,
+            "consent": self.consent, "note": self.note and self.words(self.note), "recipients": ", ".join(self.ready.get("recipients") or []), "bound": self.bound,
         }  # fmt: skip

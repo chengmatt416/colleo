@@ -237,7 +237,7 @@ const PAGES = {
     const shown = p.steps.slice(from, from + 8), after = p.steps.length - from - shown.length;
     const boxed = "M10 16Q48 7 86 12Q93 50 88 90Q50 97 8 92Q5 52 12 10";
     const pen = { done: "M24 48Q38 60 46 76Q66 22 110 -10", failed: "M26 28Q54 48 74 76M74 26Q46 54 24 76", skipped: "M26 54Q50 47 74 50", active: "M24 52Q50 47 74 51M54 31Q68 40 75 51Q67 62 53 72" };
-    root.replaceChildren(h("div.note", { "data-hit": true, title: p.title }, h("header", h("span", p.title), h("small", status)),
+    root.replaceChildren(h("div.note", { "data-hit": true, title: p.title, "aria-label": T("Plan progress: {0}, {1}", p.title, status) }, h("header", h("span", p.title), h("small", status)),
       from ? h("small", T("{0} earlier", from)) : null,
       shown.map((x) => h("div", h("div.item." + x.status, svg("0 0 100 100", 12, 12, [boxed, ...(pen[x.status] ? [pen[x.status]] : [])], 11), h("span" + (["done", "failed", "skipped"].includes(x.status) ? ".gone" : x.status === "active" ? ".active" : ""), x.title), ["fix", "added"].includes(x.origin) ? h("small", `(${T(x.origin)})`) : null),
         x.status === "active" ? (x.details || []).slice(0, 6).map((d) => h("div.sub", (d.done ? "✓ " : "– ") + d.text)) : null)),

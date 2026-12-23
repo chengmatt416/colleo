@@ -37,6 +37,10 @@ NAMES = (
     "screens",
     "voices",
     "wizard",
+    "notices",
+    "disclosure",
+    "report",
+    "updates",
 )
 
 
@@ -63,6 +67,7 @@ class Port(app.core.Port):
         self.ops, self.timers, self.brains, self.stops, self.spoken, self.mic = [], [], [], 0, [], []
         self.has_keyboard = True
         self.found, self.tools, self.forward = [], ("codex", "antigravity"), False  # what the threads say
+        self.opened, self.shut = [], []  # windows
 
     def send(self, op):
         self.ops.append(op)
@@ -103,6 +108,12 @@ class Port(app.core.Port):
 
     def come_forward(self):
         self.forward = True
+
+    def open_window(self, name):
+        self.opened.append(name)
+
+    def close_window(self, name):
+        self.shut.append(name)
 
     def typing(self):
         return self.has_keyboard
@@ -177,10 +188,11 @@ def test_consent_names_who_and_a_no_forgets_the_request(tmp_path):
     a, port = make(tmp_path, provider="OpenAI")
     a.act_ask("hello")
     a.handle({"event": "consent", "recipients": ["OpenAI (api.openai.com)"], "question": "Send?"})
-    assert a.view()["consent"]["recipients"] == "OpenAI (api.openai.com)"
+    assert a.settings_view()["consent"]["recipients"] == "OpenAI (api.openai.com)"
+    assert port.opened == ["disclosure"]
     assert not [o for o in port.ops if o.get("op") in ("consent", "text")], "nothing goes before the answer"
-    a.do({"a": "consent", "ok": False})
-    assert port.ops[-1] == {"op": "consent", "ok": False}
+    a.do({"a": "agree", "ok": False})
+    assert port.ops[-1] == {"op": "consent", "ok": False} and port.shut == ["disclosure"]
     a.handle({"event": "closed", "error": "you did not accept"})
     assert a.status == "off" and not a.wanted and not a.problem
 
@@ -219,7 +231,7 @@ def test_nothing_is_sent_before_the_share_page_is_agreed_to(tmp_path):
     assert a.settings["onboardingStep"] == "share", "what is sent comes first"
     assert port.hello()["mode"] == "dry-run"
     a.handle({"event": "consent", "recipients": ["OpenAI"], "added": ["OpenAI"], "question": "Send?"})
-    assert a.view()["consent"] is None, "the page asks, not the bar as well"
+    assert not port.opened, "the page asks, no other window"
     assert not [o for o in port.ops if o.get("op") == "consent"]
     a.act_understood(["Someone else"])
     assert not [o for o in port.ops if o.get("op") == "consent"], "only for the companies the page named"
@@ -1261,3 +1273,201 @@ def test_a_desktop_that_asks_for_the_pointer_asks_when_the_user_allows_phones(tm
     assert a.status == "connected", "once is enough"
     a.brain_team_phone({"state": "off", "control": False})
     assert a.settings["phoneControl"], "not known yet: what was stays"
+
+
+# ---- what it says when something goes wrong
+
+
+def test_an_error_has_a_short_line_and_the_next_step():
+    error = app.notices.error
+    short, full = error("provider", "Provider error: 401 unauthorized from the service at the other end")
+    assert (short, full[-38:]) == ("The model refused the key", "Re-enter the key in Settings > Models.")
+    assert error("stuck", "x" * 50)[0] == "Stuck on the same step, so I stopped"
+    assert error("timeout", "It took longer than 300 seconds, so the task was stopped")[1].endswith("stopped")
+    assert error("provider", "Wait a minute, " + "the quota is used up for this key")[1].count("Wait a minute") == 1
+    assert (
+        app.notices.fit("one two three four five six seven eight nine ten")
+        == "one two three four five six seven eight…"
+    )
+
+
+def test_a_lost_connection_says_which_try_it_is_and_when_it_gives_up(tmp_path):
+    a, port = connected(tmp_path)
+    for n in range(1, 6):
+        a.handle({"event": "closed", "error": "gone"})
+        assert f"(try {n} of 5)" in a.answer and a.label == "Lost the brain. Reconnecting"
+        port.timers[-1].fn()
+        a.status = "connected"  # as far as the next loss goes
+    a.handle({"event": "closed", "error": "gone"})
+    assert "after 5 tries (gone)" in a.answer and a.label == "Can't reach the brain"
+
+
+def test_live_says_which_setting_keeps_it_off(tmp_path):
+    a, port = connected(tmp_path, voiceSource="provider", voiceLocal=True)
+    a.act_voice()
+    assert not a.live and not port.mic and "turn off Voice stays on this Mac" in a.answer
+
+
+def test_a_microphone_that_gives_nothing_is_named_and_closed(tmp_path):
+    a, port = connected(tmp_path, voiceSource="provider")
+    a.live = True
+    a.silent(2.5)
+    assert a.live and a.doing == "No microphone audio"
+    a.silent(12)
+    assert not a.live and port.mic[-1] == (False, "live") and a.label == "Microphone stopped: Live is off"
+    a.start_call()
+    a.silent(2.5)
+    assert port.mic[-1] == (True, "live") and a.live, "a call opens it again first"
+
+
+def test_a_step_says_what_it_did():
+    words = app.core.step_words
+    assert words("react 20s when object 1 2 30 40 press space every 300") == (
+        "Played by itself for up to {0} s", "20"
+    )  # fmt: skip
+    assert words("drag 1 2 3 4 5 6 smooth")[0] == "Drew a stroke" and words("drag 1 2 3 4")[0] == "Dragged"
+    assert words('circle 5 5 20 "Save"') == ('Circled "{0}"', "Save") and words("step 2 40 50") == (
+        "Showed step {0}",
+        "2",
+    )
+
+
+def test_sentences_put_together_are_translated_whole_or_not_at_all(tmp_path):
+    (tmp_path / "xx.json").write_text(
+        json.dumps({"One.": "Eins.", "You have {0} left.": "Noch {0} da.", "Key": "Schl\u00fcssel"}), encoding="utf-8"
+    )
+    w = app.words.Words("xx", (tmp_path,))
+    assert w("One. You have 3 left.") == "Eins. Noch 3 da."
+    assert w("One. Nobody knows this.") == "One. Nobody knows this."
+    assert w("Key: One.") == "Schl\u00fcssel: Eins." and w("Key \u00b7 580 MB") == "Schl\u00fcssel \u00b7 580 MB"
+
+
+# ---- what is shared
+
+
+def test_the_sharing_line_says_what_goes_to_whom_and_when():
+    say, w = app.disclosure.indicator, app.words.Words()
+    assert say(False, "", [], True, False, w) == "Your screen, voice and app text stay on this computer"
+    assert say(False, "", ["OpenAI", "Google"], False, False, w).startswith(
+        "Shared with OpenAI and Google when you ask"
+    )
+    assert say(True, "Notes", ["OpenAI"], True, True, w) == (
+        "Private: sending only Notes to OpenAI; your voice stays on this computer"
+    )
+    assert "pick an app" in say(True, "", ["OpenAI"], True, True, w)
+
+
+def test_one_app_can_be_chosen_before_anything_is_agreed_to(tmp_path):
+    a, port = make(tmp_path, provider="OpenAI")
+    a.act_ask("hello")
+    a.handle({"event": "consent", "recipients": ["OpenAI"], "question": "Send?"})
+    a.change("captureMode", "app")
+    hellos = len([o for o in port.ops if o.get("op") == "hello"])
+    assert a.agreeing and a.status == "off", "it waits for the app"
+    a.change("privateApp", "gedit")
+    assert len([o for o in port.ops if o.get("op") == "hello"]) == hellos + 1
+    a.handle({"event": "consent", "recipients": ["OpenAI"], "question": "Send?"})
+    a.do({"a": "agree", "ok": True})
+    assert port.ops[-1] == {"op": "consent", "ok": True} and not a.agreeing
+
+
+def test_a_report_holds_no_key_and_no_request():
+    log = """brain listening on 127.0.0.1:1
+hello sk-secret
+task 3 done: Wrote to mum about the party
+task 4 stopped: Task stopped: he said "no"
+ERROR typed "my password" with sk-secret in /home/me/x
+Traceback (most recent call last):
+  File "/home/me/a.py", line 1
+ValueError: 'private words'
+"""
+    text = app.report.make([("App", "1")], None, "", [("brain.log", log)], ["sk-secret"], "/home/me")
+    for hidden in ("sk-secret", "mum", "password", "private words", "/home/me", "he said"):
+        assert hidden not in text
+    assert "task 3 done\n" in text and "task 4 stopped: Task stopped\n" in text
+    assert '  File "~/a.py", line 1' in text and "7 lines kept, 1 left out" in text
+
+
+# ---- updates
+
+
+OFFER = {
+    "status": "available", "version": "0.5.0", "tag": "v0.5.0", "notes_url": "https://github.com/x",
+    "asset": {"name": "a.deb", "size": 5000000, "sha256": "a" * 64},
+}  # fmt: skip
+
+
+class Desk:
+    """updates.Updates' port: `picks` are the buttons the user presses."""
+
+    def __init__(self, *picks):
+        self.picks, self.asked, self.left, self.working = list(picks), [], 0, False
+        self.words = lambda text: text
+        self.changed = lambda: None
+        self.open = self.asked.append
+        self.soon = lambda fn, *args: fn(*args)
+        self.work = lambda fn, done: done(fn())
+
+    def ask(self, title, text, buttons, safe):
+        self.asked.append(title)
+        return self.picks.pop(0) if self.picks else None
+
+    def busy(self):
+        return self.working
+
+    def leave(self):
+        self.left += 1
+
+
+def updater(tmp_path, desk, answers, current="0.4.1"):
+    said = tmp_path / "said"
+    said.mkdir()
+    for name, d in answers.items():
+        (said / name).write_text(json.dumps(d))
+    tool = tmp_path / "tool"
+    tool.write_text(f"#!/bin/sh\ncat {said}/$2\n")
+    tool.chmod(0o755)
+    u = app.updates.Updates(lambda: str(tool), desk, current, tmp_path / "u", "/nowhere", tmp_path / "previous.deb")
+    u.done = []
+    u.root = lambda *argv: u.done.append(argv) or ""
+    return u
+
+
+def test_an_update_asks_twice_and_never_starts_during_a_task(tmp_path):
+    deb = tmp_path / "a.deb"
+    deb.write_bytes(b"x")
+    answers = {"check": OFFER, "download": {**OFFER, "status": "downloaded", "path": str(deb)}}
+    desk = Desk(0, 0)
+    desk.working = True
+    u = updater(tmp_path, desk, answers)
+    u.step()
+    assert u.phase == "ready" and not u.done and desk.asked[-1] == app.updates.STOP_FIRST
+    desk.working, desk.picks = False, [0]
+    u.step()
+    assert u.done == [("install", str(deb), "a" * 64, "0.5.0")] and desk.left == 1 and not deb.exists()
+
+
+def test_an_older_or_odd_answer_is_refused():
+    parse = app.updates.parse
+    assert parse("noise", "0.4.1")["error"] == app.updates.UNREADABLE
+    assert "not be newer" in parse(json.dumps({**OFFER, "version": "0.4.1", "tag": "v0.4.1"}), "0.4.1")["error"]
+    assert parse(json.dumps({**OFFER, "tag": "v9.9.9"}), "0.4.1")["status"] == "error"
+    assert parse("note\n" + json.dumps(OFFER), "0.4.1")["version"] == "0.5.0"
+
+
+def test_two_failed_starts_after_an_update_offer_the_version_before(tmp_path):
+    desk = Desk(0)
+    u = updater(tmp_path, desk, {}, "0.5.0")
+    u.previous.write_bytes(b"x")
+    u.brain(False)
+    assert u.back_to is None, "no update put this version here"
+    u.save({"from": "0.4.1", "to": "0.5.0", "failed": 0, "well": False})
+    u.brain(False)
+    assert u.back_to is None and not desk.asked
+    u.brain(False)
+    assert desk.asked == ["Go back to Colleo 0.4.1?"] and u.done == [("back",)] and desk.left == 1
+    u.save({"from": "0.4.1", "to": "0.5.0", "failed": 0, "well": False})
+    u.brain(True)
+    u.brain(False)
+    u.brain(False)
+    assert u.back_to is None, "it has worked"

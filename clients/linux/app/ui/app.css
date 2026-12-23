@@ -148,7 +148,8 @@ button.lead:hover { transform: scale(1.12); }
 .step .grip { width: 16px; color: var(--ink3); opacity: 0; cursor: grab; }
 .step:hover .grip { opacity: 1; }
 .step .turn { width: 18px; height: 24px; display: grid; place-items: center; color: var(--ink2); font-size: 9px; }
-.step .turn.open { transform: rotate(90deg); }
+.step .turn.open .tri { transform: rotate(90deg); } .step .turn.bare .tri { opacity: .25; } .step .tri path { fill: currentColor; stroke: none; }
+.step .solid path:first-child, .step .dotted path + path { fill: currentColor; } .step .solid path + path { stroke: #fff; } .step .dotted path:first-child { stroke-dasharray: .1 3.9; stroke-linecap: round; } .step .turn svg { display: block; } .assumed svg { display: inline; vertical-align: -2px; }
 .step input, .step .title { flex: 1; font-size: 14px; font-weight: 500; }
 .step .title { color: var(--ink2); }
 .step.active .title { color: var(--ink); }
@@ -336,3 +337,8 @@ select.field { padding: 0 6px; max-width: 200px; } input.field:focus { border-co
 .screen { padding: 14px; display: grid; gap: 10px; justify-items: start; }
 .screen > div { display: flex; gap: 8px; align-items: baseline; }
 .screen b { font-size: 14px; } .screen small { color: var(--w-ink2); }
+
+.window.before { display: flex; flex-direction: column; gap: 10px; padding: 26px 28px; }
+.before header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; } .before header img { width: 28px; height: 28px; } .before h1 { font-size: 20px; margin: 0; }
+.before p { margin: 0; line-height: 1.45; } .before .val { display: flex; align-items: center; gap: 10px; } .selectable { user-select: text; -webkit-user-select: text; }
+.brainline .short { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

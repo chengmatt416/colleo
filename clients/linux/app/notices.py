@@ -1,0 +1,87 @@
+"""What the companion says when something goes wrong (app/Sources/ColleoCore/CompanionNotice.swift):
+a plain line for the label, and the full reason with the next step for the answer card."""
+
+LIMIT = 40  # characters on the label
+SHORT = {
+    "timeout": "Took too long, so I stopped", "stuck": "Stuck on the same step, so I stopped",
+    "max_turns": "Ran out of steps before finishing", "unverified": "Done, but I could not confirm it",
+    "instant": "That command did not run", "insert": "Insert did not run", "agent_acting": "Another agent is acting",
+    "acting_lock": "Cannot create the acting lock", "audio": "I could not hear that",
+    "audio_busy": "I could not hear that", "audio_empty": "I could not hear that",
+    "capture_start": "Screen capture stopped",
+}  # fmt: skip
+# How a model fails: words in the message, the plain line, and what to do next.
+MODEL = [
+    (("401", "403", "api key", "unauthorized"), "The model refused the key", "Re-enter the key in Settings > Models."),
+    (("429", "quota", "rate limit"), "The model is busy or out of quota", "Wait a minute or pick another model."),
+    (("timed out", "took longer", "timeout"), "The model took too long", "Try again, or pick a faster model."),
+    (("connect", "network", "offline"), "Could not reach the model", "Check your connection or proxy, then try again."),
+]  # fmt: skip
+KNOWN = [s for *_, s in MODEL] + [
+    "Re-enter the key", "Wait a minute", "Try again in a minute", "Check your connection",
+]  # fmt: skip
+WHY_LIVE = " Live streams your voice to its model."
+
+
+def fit(text, limit=LIMIT):
+    """`text` on one line of at most `limit` characters: whole words, then "…"."""
+    one = " ".join(text.split())
+    if len(one) <= limit:
+        return one
+    cut = one[:limit].rpartition(" ")[0] or one[: limit - 1]
+    return cut.rstrip(",;:-") + "…"
+
+
+def model_problem(text):
+    low = text.lower()
+    return next(((short, step) for words, short, step in MODEL if any(w in low for w in words)), None)
+
+
+def error(code, message):
+    """(the label, the card) for an `error` event."""
+    text = message.strip()
+    short = text
+    if not text or len(text) > LIMIT:
+        short = SHORT.get(code) or (model_problem(text) or ["That did not work"])[0]
+    full = text or short
+    problem = None if code in SHORT else model_problem(full)
+    if problem and not any(k in full for k in KNOWN):
+        full += (" " if full.endswith(".") else ". ") + problem[1]
+    return short, full
+
+
+def reconnecting(why, attempt, total):
+    why = f" ({why.strip()})" if why.strip() else ""
+    return (
+        "Lost the brain. Reconnecting",
+        f"Colleo lost its connection to the brain{why}. It is reconnecting by itself (try {attempt} of {total}). "
+        "Nothing runs until it is back.",
+    )
+
+
+def gave_up(why, tries):
+    why = f" ({why.strip()})" if why.strip() else ""
+    return (
+        "Can't reach the brain",
+        f"Colleo could not reach the brain after {tries} tries{why}. "
+        "Check Settings > Brain, or ask again to try once more.",
+    )
+
+
+def live_refused(model, voice_local):
+    """Live stays off while the voice stays on this computer. Says which setting keeps it off."""
+    if model:
+        full = (
+            "To use Live, in Settings > Voice choose Cloud for Speech recognition and turn off Voice stays on this Mac."
+            if voice_local
+            else f"To use Live, choose Cloud instead of {model} in Settings > Voice > Speech recognition."
+        )
+        return fit(f"{model} is picked: Live is off"), full + WHY_LIVE
+    if voice_local:
+        full = "To use Live, turn off Voice stays on this Mac in Settings > Voice."
+        return "Voice stays on this Mac: Live is off", full + WHY_LIVE
+    return (
+        "The brain keeps voice local: Live is off",
+        "To use Live, start the brain with a cloud --stt, or set stt in ~/.config/colleo/config.toml. "
+        "If you just changed Settings > Voice, try again in a moment.",
+    )

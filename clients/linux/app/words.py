@@ -86,15 +86,17 @@ class Words:
                 self.exact.update(json.loads((Path(folder) / f"{code}.json").read_text(encoding="utf-8")))
             except (OSError, ValueError):
                 pass
-        self._patterns = []
+        self._patterns, self._seen = [], {}
         for english, own in self.exact.items():
             if "{0}" not in english:
                 continue
-            letters = sum(c.isalpha() for c in re.sub(r"\{\d\}", "", english))
-            if letters >= 8:  # fewer would catch text that somebody else wrote
-                parts = re.split(r"\{\d\}", english)
-                self._patterns.append((letters, re.compile("(.+?)".join(map(re.escape, parts)), re.S), own))
-        self._patterns.sort(key=lambda p: -p[0])
+            # A pattern needs words of its own, or it would catch text that somebody else wrote.
+            parts = re.split(r"\{\d\}", english)
+            letters = sum(c.isalpha() for c in "".join(parts))
+            if letters >= 2:
+                pattern = "(.+?)".join(map(re.escape, parts[:-1])) + ("(.+)" if parts[-1] else "(.*)")
+                self._patterns.append((parts, re.compile(pattern + re.escape(parts[-1]), re.S), own, letters < 8))
+        self._patterns.sort(key=lambda p: (-len("".join(p[0])), "".join(p[0])))
 
     def here(self, text):
         for mac, own in computer(self.code):
@@ -103,12 +105,66 @@ class Words:
 
     def look(self, text):
         """The translation, still naming the Mac; None when there is none."""
+        core = text.strip(" ")
+        if self.code == "en" or not core:
+            return None
+        if core not in self._seen:
+            if len(self._seen) > 2000:
+                self._seen.clear()
+            self._seen[core] = self._look(core)
+        out = self._seen[core]
+        return out and text.replace(core, out, 1)
+
+    def _look(self, text):
         if text in self.exact:
             return self.exact[text]
-        for _, pattern, own in self._patterns:
-            if len(text) <= 600 and (m := pattern.fullmatch(text)):
-                return re.sub(r"\{(\d)\}", lambda n: m[int(n[1]) + 1] if int(n[1]) < len(m.groups()) else "", own)
+        # "Included in your plan · 580 MB": each side on its own.
+        if " · " in text and self._whole(text) is None:
+            return " · ".join(self._whole(x) or x for x in text.split(" · "))
+        # "Works with: Codex": a label and its value.
+        label, colon, value = text.partition(": ")
+        if colon and label in self.exact and self._whole(text) is None and self._pieces(text) is None:
+            gap = "：" if self.code.startswith(("zh", "ja")) else ": "
+            return self.exact[label] + gap + (self._whole(value) or self._pieces(value) or value)
+        return self._whole(text) or self._pieces(text) or self._whole(text, loose=True)
+
+    def _whole(self, text, loose=False):
+        """`loose`: a part that changes may hold more than one sentence, such as an error a tool reported."""
+        if text in self.exact:
+            return self.exact[text]
+        if len(text) > 600:
+            return None
+        for _, pattern, own, short in self._patterns:
+            if not (m := pattern.fullmatch(text)):
+                continue
+            parts = m.groups()
+            if short and any(len(p.split()) > 3 for p in parts):
+                continue  # "Use {0}" is for "Use Parakeet v3", not for a sentence that somebody wrote
+            if not loose and any(". " in p or " · " in p for p in parts):
+                continue
+            return re.sub(
+                r"\{(\d)\}",
+                lambda n, p=parts: self.exact.get(p[int(n[1])], p[int(n[1])]) if int(n[1]) < len(p) else "",
+                own,
+            )
         return None
+
+    def _pieces(self, text):
+        """Sentences that the code put together: each one translated, or all of it stays in English,
+        so that nobody reads half of what they agree to."""
+        ends = [m.end() for m in re.finditer(r"[.?!:](?= )", text)]
+        if not ends or len(ends) > 12:
+            return None
+        out, at = [], 0
+        while at < len(text):
+            for end in [len(text)] * bool(at) + [e for e in reversed(ends) if e > at]:
+                if made := self._whole(text[at:end]):
+                    out.append(made)
+                    at = end + 1
+                    break
+            else:
+                return None
+        return ("" if self.code.startswith(("zh", "ja")) else " ").join(out)
 
     def __call__(self, text, *parts):
         """`text` in the person's language, its `{0}`, `{1}` filled with `parts`."""

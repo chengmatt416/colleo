@@ -40,7 +40,7 @@ const flick = (title, detail, on, act, hint) => h("button.flick", { role: "switc
 const cap = (text, mini) => h("kbd" + (mini ? ".mini" : ""), text);
 const headline = (text) => h("h3", T(text));
 const quote = (text) => `“${text}”`;
-const mini = (size, kind = "cursor", ringed = false) => h("span.miniorb" + (ringed ? ".ringed" : ""), { style: { "--d": `${size}px` } }, icon[kind === "check" ? "confirm" : kind](Math.round(size * .44)));
+const mini = (size, kind = "cursor", ringed = false, status = null) => h("span.miniorb" + (ringed ? ".ringed" : "") + (status ? ".marked" : ""), { style: { "--d": `${size}px`, "--status": status || "none" } }, icon[kind === "check" ? "confirm" : kind](Math.round(size * .44)));
 
 // ---- 1. the agent
 

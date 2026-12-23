@@ -25,8 +25,8 @@ function flip(title, detail, on, act) {
 }
 const toggle = (title, detail, key) => flip(title, detail, S.values[key], (on) => set(key, on));
 
-function segs(options, value, act, why) {
-  return h("span.segs", { role: "group" }, options.map(([v, title]) => h("button" + (v === value ? ".on" : ""), { disabled: !!(why && why[v]), title: (why && why[v]) || null, "aria-pressed": String(v === value), onclick: () => act(v) }, T(title))));
+function segs(options, value, act, why, notes = {}) {
+  return h("span.segs", { role: "group" }, options.map(([v, title]) => h("button" + (v === value ? ".on" : ""), { disabled: !!(why && why[v]), title: (why && why[v]) || (notes[v] && T(notes[v])) || null, "aria-pressed": String(v === value), onclick: () => act(v) }, T(title))));
 }
 function menu(options, value, act, width = 190) {
   return h("select.field", { style: { width: `${width}px` }, onchange: (e) => act(e.target.value) }, options.map(([v, title]) => h("option", { value: v, selected: v === value }, title)));
@@ -48,6 +48,7 @@ const stepper = (value, unit, low, high, by, act) => [h("span.mono", `${value} $
 
 const STATUS = { connected: "Connected", connecting: "Connecting…", unreachable: "Offline", off: "Idle" };
 const MODES = [["dry-run", "Dry-run"], ["background", "Background"], ["drive", "Drive"], ["guide", "Guide"]];
+const MODE_NOTES = { "dry-run": "Shows what it would do. Nothing is clicked.", background: "Acts in your apps while you keep working. Your pointer stays put.", drive: "Uses your real mouse and keyboard. Move to take over.", guide: "Explains, points and draws. You do the clicking; it never acts." };
 const PANES = [
   ["general", "General", "How Colleo works for you."],
   ["model", "Model & Voice", "What thinks, listens and speaks."],
@@ -66,19 +67,20 @@ const onPlan = () => ["chatgpt", "antigravity", "colleo"].includes(provider().ve
 function general() {
   const v = S.values;
   return [
-    card(line(`${v.provider} · ${v.model}`, STATUS[S.status], btn("Change…", () => { own.pane = "model"; again(); }))),
+    card(h("div.line.brainline", mini(28, "cursor", false, { connected: "var(--ok)", unreachable: "var(--cutaway)" }[S.status]), h("span.what", h("b", `${v.provider} · ${v.model}`), h("small.short", T(STATUS[S.status]) + (S.note ? ` — ${S.note}` : ""))),
+      h("span.val", btn("Change…", () => { own.pane = "model"; again(); })))),
     sect("Control", card(
-      line("Input mode", null, segs(MODES, v.mode, (m) => set("mode", m), v.driveConsent ? null : { drive: T("Turn on Allow Drive mode in Safety & Privacy first") })),
+      line("Input mode", null, segs(MODES, v.mode, (m) => set("mode", m), v.driveConsent ? {} : { drive: T("Turn on Allow Drive mode in Safety & Privacy first") }, MODE_NOTES)),
       line("Speed", null, h("small.faint", T("Careful")), h("input", { type: "range", min: "0", max: "1", step: "0.5", value: String(v.speed), "aria-label": T("Speed"), onchange: (e) => set("speed", Number(e.target.value)) }), h("small.faint", T("Fast"))),
       flip("Open Colleo at login", null, S.login, (on) => post("login", { on })),
       line("Language", null, menu([["", T("Same as this Mac")], ...S.languages], v.language, (c) => set("language", c))))),
     more("general",
-      card(toggle("Draw guidance on screen", "Arrows, highlights, and notes. Esc clears them.", "drawingOn"), toggle("Return focus after sending", null, "dismissOnSubmit"), toggle("Show the companion", "The small pointer that shows where Colleo works.", "showCompanion")),
+      card(toggle("Draw guidance on screen", "Arrows, highlights, and notes. Esc clears them.", "drawingOn"), toggle("Return focus after sending", null, "dismissOnSubmit")),
       sect("Work plans", card(toggle("Start plans by themselves", "Off: a plan waits for you. Risky steps ask either way.", "planAutoAccept"),
         v.planAutoAccept ? line("Time to review", null, stepper(v.planAutoSeconds, "s", 3, 120, 1, (n) => set("planAutoSeconds", n))) : null,
         toggle("Show the progress note", "A sticky note at the top right while a plan runs.", "showPlanNote"))),
       sect("Preview, updates & help", card(toggle("Show a live preview", "A small window with the app Colleo works in.", "showPreview"),
-        line("Updates", S.update ? S.update.note : null, btn(S.update && S.update.link ? "Get the update" : "Check for updates", () => post("update"))),
+        line("Updates", null, S.update.back ? btn(T("Go back to {0}…", S.update.back), () => post("update_back")) : null, btn(S.update.title, () => post("update"), "", { disabled: !S.update.on })),
         line("What you asked before", null, btn("Open history", () => post("history"))),
         line("Diagnostics", null, S.reported ? h("small.faint", T("Copied")) : null, btn("Copy report", () => post("report")))))),
   ];
@@ -222,7 +224,6 @@ function safety() {
         v.captureMode === "app" ? line("App", null, menu([["", T("Pick an app")], ...[...new Set([v.privateApp, ...S.apps])].filter(Boolean).map((a) => [a, a])], v.privateApp, (a) => set("privateApp", a))) : null,
         toggle("Remember recent tasks", null, "memory"),
         S.memory.tasks.length || S.memory.preferences.length ? h("div.line", h("span.what", T("{0} saved tasks", S.memory.tasks.length)), btn("Clear", () => post("forget"))) : null))),
-    S.recipients ? note("Data goes to {0}", S.recipients) : null,
   ];
 }
 
@@ -423,6 +424,17 @@ function history(s) {
   ];
 }
 
+// Once, before any picture is sent, and again when somebody new would get one (ShareView.swift).
+function disclosure(s) {
+  const app = s.values.captureMode === "app", c = s.consent;
+  return [h("header", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("h1", T("Before Colleo starts"))),
+    h("p.selectable", s.disclosure), c && c.added && c.added !== c.recipients ? h("p", h("b", T("New since you last agreed: {0}.", c.added))) : null,
+    app ? [h("div.val", h("span.faint", T("App to share")), h("select.field", { "aria-label": T("App to share in Private mode"), style: { width: "200px" }, onchange: (e) => set("privateApp", e.target.value) },
+      h("option", { value: "" }, T("Pick an app")), [...new Set([s.values.privateApp, ...s.apps])].filter(Boolean).map((a) => h("option", { value: a, selected: a === s.values.privateApp }, a)))), h("p.faint", s.sharing)]
+      : note("Private mode sends only the windows of one app you pick."),
+    h("div.val", btn("I understand", () => post("agree", { ok: true }), "go", { disabled: !c }), small(app ? "Share the whole screen" : "Use Private mode instead", () => set("captureMode", app ? "screen" : "app")))];
+}
+
 render = (s) => {
   const next = JSON.stringify([s, own]);
   if (next === shape) return;
@@ -430,7 +442,9 @@ render = (s) => {
   const at = document.activeElement, key = at && at.dataset && at.dataset.key, from = key && at.selectionStart;
   const scroll = [...document.querySelectorAll(".panes, .mid, .list")].map((e) => e.scrollTop);
   root.classList.toggle("setup", PAGE === "setup");
-  root.replaceChildren(...{ settings, setup, history }[PAGE](s).flat(9).filter(Boolean));
+  root.classList.toggle("before", PAGE === "disclosure");
+  root.replaceChildren(...{ settings, setup, history, disclosure }[PAGE](s).flat(9).filter(Boolean));
+  if (PAGE === "disclosure") { const last = root.lastElementChild.getBoundingClientRect(); post("fit", { h: Math.ceil(last.bottom + 28) }); }
   const lists = document.querySelectorAll(".panes, .mid, .list");
   if (own.pane === own.shownPane) scroll.forEach((y, i) => { if (lists[i]) lists[i].scrollTop = y; });
   own.shownPane = own.pane;

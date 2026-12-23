@@ -17,7 +17,6 @@ import subprocess
 import sys
 import threading
 import time
-import urllib.request
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -47,18 +46,20 @@ from gi.repository import Atspi, Gdk, GdkX11, Gio, GLib, Gtk, Secret, Soup, WebK
 import computer  # noqa: E402
 import core  # noqa: E402
 import desktop  # noqa: E402
+import disclosure  # noqa: E402
 import ink  # noqa: E402
 import models  # noqa: E402
 import plans  # noqa: E402
 import preview  # noqa: E402
+import report  # noqa: E402
 import store  # noqa: E402
 import team_windows  # noqa: E402
+import updates  # noqa: E402
 import voices  # noqa: E402
 import words  # noqa: E402
 
 APP_ID = desktop.APP_ID
 UI = HERE / "ui"
-RELEASES = "https://api.github.com/repos/chengmatt416/colleo/releases/latest"
 CSP = (
     "default-src 'none'; script-src colleo:; style-src colleo:; img-src colleo: blob: data:; connect-src colleo:; "
     "media-src colleo: blob:; form-action 'none'; base-uri 'none'"
@@ -536,6 +537,47 @@ class Port(core.Port):
         self.ui.setting(key, value)
 
 
+class UpdatePort:
+    """What updates.Updates needs from the windows."""
+
+    def __init__(self, ui):
+        self.ui = ui
+        self.words = lambda text: ui.say(text)
+        self.open, self.soon = open_link, idle
+        self.work = lambda fn, done: ui.app.port.work(fn, done)
+        self.changed = ui.changed
+
+    def busy(self):
+        """Restarting waits while anything is under way."""
+        a = self.ui.app
+        working = a.orb in ("listening", "thinking", "working", "waiting")
+        return bool(a.status == "connected" and a.current or a.prompt or a.wanted or working)
+
+    def ask(self, title, text, buttons, safe):
+        """The button's number, None when closed. `safe`: the one Return presses, for a question that opens by itself."""
+        w = self.ui.say
+        box = Gtk.MessageDialog(
+            transient_for=self.ui.windows["settings"].window if "settings" in self.ui.windows else None,
+            modal=True, text=w(title), secondary_text=w(text), icon_name=APP_ID,
+        )  # fmt: skip
+        for i, b in reversed(list(enumerate(buttons))):
+            box.add_button(w(b), i)
+        box.set_default_response(safe or 0)
+        box.get_widget_for_response(safe or 0).grab_focus()
+        box.set_keep_above(True)
+        box.present_with_time(Gtk.get_current_event_time())
+        pick = box.run()
+        box.destroy()
+        return pick if pick >= 0 else None
+
+    def leave(self):
+        """Quits, and opens the app again once this process has ended."""
+        wait = 'while kill -0 "$1" 2>/dev/null; do sleep 0.2; done; exec "$2"'
+        command = os.environ.get("COLLEO_APP_COMMAND") or "/usr/bin/colleo-app"
+        subprocess.Popen(["/bin/sh", "-c", wait, "sh", str(os.getpid()), command], start_new_session=True)
+        self.ui.finish()
+
+
 class Ui(team_windows.TeamPages, Gtk.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
@@ -553,7 +595,6 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.board = ink.Board()
         self.board_timer = None
         self.files, self.inbox = {}, None
-        self.update_note = None
         self.reported = False
         self.running_apps = []
         self.app_names = {}  # pid to the name the client knows an app by
@@ -622,6 +663,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.watch_front()
         if desktop.wayland():
             self.hear_front()
+        self.updates = updates.Updates(computer.launcher, UpdatePort(self), self.version, store.data_dir() / "updates")
         self.make_tray()
         self.speech.refresh()
         self.start_client()
@@ -822,8 +864,19 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.talk.take_keyboard()
 
     def ui_menu(self, _view):
-        self.fill_menu()
+        self.fill_menu(self.menu_rows())
         self.menu.popup_at_pointer(None)
+
+    def ui_step_menu(self, view, id, first, last):  # noqa: A002
+        """The menu of a step that waits: PlanViews.swift's contextMenu."""
+        menu = Gtk.Menu()
+        for name, does, on in (("Move up", -1, not first), ("Move down", 1, not last), ("Remove", 0, True)):
+            item = Gtk.MenuItem(label=self.say(name), sensitive=on)
+            item.connect("activate", lambda _i, does=does: view.page.call("stepMenu", id, does))
+            menu.append(item)
+        menu.show_all()
+        menu.connect("selection-done", lambda m: idle(m.destroy))
+        menu.popup_at_pointer(None)
 
     def ui_close(self, view):
         view.closed()
@@ -941,42 +994,42 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.app.port.speak(self.say("Found one result: Jev Lindqvist."))
 
     def ui_update(self, _view):
-        if self.update_note and self.update_note.get("link"):
-            return open_link(self.update_note["link"])
-        self.update_note = {"note": self.say("Checking"), "link": None}
-        threading.Thread(target=self.check_update, daemon=True).start()
-        self.changed()
+        self.updates.step()
 
-    def check_update(self):
-        try:
-            request = urllib.request.Request(
-                RELEASES, headers={"Accept": "application/vnd.github+json", "User-Agent": "Colleo"}
-            )
-            with urllib.request.urlopen(request, timeout=15) as r:
-                newest = json.load(r)["tag_name"].lstrip("v")
-            newer = tuple(map(int, newest.split(".")[:3])) > tuple(map(int, self.version.split(".")[:3]))
-            note = self.say("Version {0} is available", newest) if newer else self.say("Colleo is up to date")
-            link = "https://github.com/chengmatt416/colleo/releases/latest" if newer else None
-        except (OSError, ValueError, KeyError):
-            note, link = self.say("Could not check for updates"), None
+    def ui_fit(self, view, h):
+        """A window as tall as what it says."""
+        view.window.resize(view.window.get_size()[0], int(h))
 
-        def done():
-            self.update_note = {"note": note, "link": link}
-            self.changed()
-
-        idle(done)
+    def ui_update_back(self, _view):
+        self.updates.ask_back()
 
     def ui_report(self, _view):
-        s = self.settings
-        report = {
-            "version": self.version, "system": platform.platform(), "desktop": os.environ.get("XDG_CURRENT_DESKTOP", ""),
-            "session": os.environ.get("XDG_SESSION_TYPE", ""), "composited": self.screen.is_composited(),
-            "webkit": f"{WebKit2.get_major_version()}.{WebKit2.get_minor_version()}", "mode": self.app.mode,
-            "provider": s["provider"], "model": s["model"], "status": self.app.status, "note": self.app.note,
-            "capture": self.app.capture_problem, "shortcuts": self.app.shortcut_note, "language": self.say.code,
-            "stop_key": self.here.stop_key,
-        }  # fmt: skip
-        self.app.port.copy(json.dumps(report, indent=1))
+        s, app = self.settings, self.app
+        account = models.provider(s["provider"])[2]
+        keys = self.keyring.keys
+        allowed = [(p["name"], "on" if p["ok"] else "off") for p in self.here.permissions(self.mics, words.Words())]
+        facts = [
+            ("App", self.version), ("System", platform.platform()),
+            ("Desktop", f"{os.environ.get('XDG_CURRENT_DESKTOP', '')} on {os.environ.get('XDG_SESSION_TYPE', '')}, "
+                        f"composited {self.screen.is_composited()}, stop key {self.here.stop_key or 'Esc twice'}"),
+            ("WebKit", f"{WebKit2.get_major_version()}.{WebKit2.get_minor_version()}, language {self.say.code}"),
+            ("Mode", f"{app.mode}, capture: {s['captureMode']}"),
+            ("Model", f"{s['provider']} / {s['model']}, key: "
+                      + ("not-needed" if not account else "saved" if account in keys else "missing")),
+            ("Brain", f"{app.status} ({app.note or '-'}) at {self.brain.url}"), *allowed,
+            ("Capture", app.capture_problem or "works"), ("Shortcuts", app.shortcut_note or "all work"),
+        ]  # fmt: skip
+        last = next(iter(app.history.tasks), None)
+        if last:
+            long = (last.get("ended") or time.time()) - last["started"]
+            last = (last["state"], last["mode"], len(last.get("steps", [])), long)
+        logs = []
+        for path in (computer.log_path(), computer.log_path().with_suffix(".1.log")):
+            try:
+                logs.append((path.name, path.read_bytes()[-65536:].decode("utf-8", "replace")))
+            except OSError:
+                continue
+        app.port.copy(report.make(facts, last, app.answer if app.problem else "", logs, keys.values()))
         self.reported = True
         self.changed()
 
@@ -1041,9 +1094,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.give(self.hands, {"name": self.app.hands})
         self.hands.show(bool(self.app.hands))
         self.teamwork.update()
-        if any(name in self.windows for name in ("settings", "setup")):
+        if any(name in self.windows for name in ("settings", "setup", "disclosure")):
             state = self.settings_state()
-            for name in ("settings", "setup"):
+            for name in ("settings", "setup", "disclosure"):
                 if name in self.windows:
                     self.give(self.windows[name], state)
         if "history" in self.windows:
@@ -1090,7 +1143,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             **self.app.settings_view(), "team": team, "login": self.here.autostart.exists(), "version": self.version,
             "languages": [[c, n] for c, n in words.NAMES], "microphones": self.mics, "apps": self.running_apps,
             "permissions": self.here.permissions(self.mics, w), "stopKey": desktop.shown(self.here.stop_key or self.here.free_stop_key) if self.here.needs_stop_key else None,
-            "reserved": self.reserved, "update": self.update_note, "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
+            "reserved": self.reserved, "update": self.updates.view(), "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sharing": self.sharing(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
             "qr": self.qr if code else None,
             "screens": self.teamwork.screen_list(), "voices": self.voice_list, "sharedScreen": self.teamwork.unshared(), "teamProblem": self.app.team_problem and w(self.app.team_problem),
         }  # fmt: skip
@@ -1110,26 +1163,21 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             {models.CHATGPT: "OpenAI", models.AGY: "Google", models.HOSTED: "Colleo and OpenRouter"}.get(name, name)
         ]
 
-    def disclosure(self):
-        """What leaves this computer, and to whom (Disclosure.firstRun)."""
-        w, names, memory = self.say, self.sends_to(), self.settings["memory"]
-        gap = " " if memory and not w.code.startswith(("zh", "ja")) else ""
-        if not names:
-            text = w(
-                "Colleo reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
-            )
-            return text + gap + (w("Memory is on: your recent tasks and stated preferences are kept only on this Mac.") if memory else "")  # fmt: skip
-        local = self.app.ready.get("voice_local") if self.app.status == "connected" else self.voice_stays()
-        text = w(
-            "Colleo sends your screen and the text of the app you are using to {0}, while it is running. Your voice stays on this Mac."
-            if local else "Colleo sends your screen, your voice and the text of the app you are using to {0}, while it is running.",
-            ", ".join(names),
-        )  # fmt: skip
-        return text + gap + (w("Memory is on: your requests also carry a short list of your recent tasks and stated preferences, kept only on this Mac.") if memory else "")  # fmt: skip
+    @property
+    def voice_local(self):
+        """What the brain says it does with the voice, else what it will do by the settings."""
+        return self.app.ready.get("voice_local") if self.app.status == "connected" else self.app.voice_stays
 
-    def voice_stays(self):
+    def disclosure(self):
+        return disclosure.first_run(self.sends_to(), self.voice_local, self.settings["memory"], self.say)
+
+    def sharing(self):
+        """What is sent, and to whom, in one line (Disclosure.indicator)."""
         s = self.settings
-        return s["voiceLocal"] or (s["voiceSource"] == "computer" and bool(s["speechModel"]))
+        busy = self.app.orb in ("listening", "thinking", "working", "waiting")
+        return disclosure.indicator(
+            s["captureMode"] == "app", s["privateApp"], self.sends_to(), busy, self.voice_local, self.say
+        )
 
     voice_list = ()
 
@@ -1220,6 +1268,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             "settings": ("Settings", (760, 560)),
             "setup": ("Colleo", (720, 784)),
             "history": ("History", (780, 520)),
+            "disclosure": ("Before Colleo starts", (480, 270)),
         }[name]
         self.windows[name] = Window(self, name, self.say(title), size)
         if name == "setup":
@@ -1255,6 +1304,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.teamwork.watching.pop(view, None)
         if name == "setup":
             self.app.end_wizard()
+        if name == "disclosure" and self.app.agreeing:
+            self.app.act_agree(False)
         self.changed()
 
     # ---- the team's page: the phone app, here
@@ -1363,6 +1414,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
         def start():
             why = self.brain.ensure(spec, options, env, keys)
+            idle(self.updates.brain, not why)
             idle(done, self.brain.url, why)
 
         threading.Thread(target=start, daemon=True).start()
@@ -1377,18 +1429,34 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         if not on:
             return
 
+        self.heard_at = time.monotonic()
+        if not self.listens:
+            self.listens = GLib.timeout_add(500, self.check_sound)
+
         def heard(pcm):
             loud = computer.level(pcm)
+            self.heard_at = time.monotonic()
             idle(self.set_level, loud)
             idle(self.send_audio, pcm)
 
         def failed():
-            idle(self.app.show_problem, "The microphone gives no sound. Check it in Settings, Sound.")
+            idle(self.app.set_state, "error", "Microphone unavailable")
 
         try:
             self.mic = computer.Microphone(self.settings["microphone"], why in ("live", "meeting"), heard, failed)
         except OSError:
             self.app.show_problem("The microphone needs the pulseaudio-utils package.")
+
+    heard_at, listens = 0, 0
+
+    def check_sound(self):
+        """Warns when an open microphone gives nothing; quiet sound still arrives."""
+        if not self.mic:
+            self.listens = 0
+            return False
+        if (gone := time.monotonic() - self.heard_at) >= core.SILENT:
+            self.app.silent(gone)
+        return True
 
     def send_audio(self, pcm):
         if self.app.team_audio(pcm):
@@ -1595,52 +1663,63 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             from gi.repository import AyatanaAppIndicator3 as Tray
         except (ValueError, ImportError):
             return
-        self.tray = Tray.Indicator.new(APP_ID, APP_ID, Tray.IndicatorCategory.APPLICATION_STATUS)
-        icon = UI / "icon.svg"
-        self.tray.set_icon_full(str(icon), "Colleo")
+        self.tray = Tray.Indicator.new_with_path(
+            APP_ID, "colleo-auto-symbolic", Tray.IndicatorCategory.APPLICATION_STATUS, str(UI / "tray")
+        )
         self.tray.set_title("Colleo")
         self.tray.set_status(Tray.IndicatorStatus.ACTIVE)
 
     def set_tray(self, v):
-        now = (
-            v["orb"],
-            bool(v["prompt"]),
-            v["run"]["paused"],
-            bool(v["task"]),
-            v["call"],
-            self.settings["onboarded"],
-            self.say.code,
-        )
+        busy = v["orb"] in ("listening", "thinking", "working", "waiting")
+        rows, tip = self.menu_rows(), self.tray_words(v["orb"])
+        icon = "colleo-asks-symbolic" if self.settings["confirmRisky"] else "colleo-auto-symbolic"
+        icon = "colleo-working" if busy else icon
+        now = ([r and r[0] for r in rows], tip, icon)
         if now != self.tray_state:
             self.tray_state = now
-            self.fill_menu()
+            self.fill_menu(rows)
             if self.tray:
+                self.tray.set_icon_full(icon, tip)
+                self.tray.set_title(tip)
                 self.tray.set_menu(self.menu)
 
     tray_state = None
 
-    def fill_menu(self):
+    def tray_words(self, orb):
+        """What the pointer or a screen reader is told about the icon."""
+        w, talk = self.say, desktop.shown(self.settings["talk"])
+        mode = w("Permission mode" if self.settings["confirmRisky"] else "Auto mode")
+        opens = " " + w("Press {0} to type,", desktop.shown(self.settings["open"])) if self.settings["open"] else ""
+        if self.app.status == "connected":
+            return w("Colleo · {0} — {1}.{2} hold {3} to talk. Right-click for the menu.", mode, self.sharing(), opens, talk)  # fmt: skip
+        return w("Colleo · {0}.{1} hold {2} to talk. Right-click for the menu.", mode, opens, talk)
+
+    def menu_rows(self):
+        """First the one thing that matters now, if there is one, then always the same five."""
         a, w = self.app, self.say
-        first = None
+        first, ask = None, a.pending_ask
         if not self.settings["onboarded"]:
             first = (w("Finish setting up…"), lambda: self.open_window("setup"))
         elif a.prompt:
-            first = (w("Answer Colleo…"), self.hud.take_keyboard)
+            first = (w("Answer {0}…", "Colleo"), self.hud.take_keyboard)
+        elif ask:
+            first = (w("Answer {0}…", a.name_of(ask["who"])), lambda: a.do({"a": "team_answer", "id": ask["id"]}))
         elif a.run_state["paused"]:
             first = (w("Resume"), lambda: a.do({"a": "resume"}))
         elif a.current:
             first = (w("Pause"), lambda: a.do({"a": "pause"}))
-        rows = [
+        elif self.updates.phase == "ready":
+            first = (w(self.updates.title), self.updates.step)
+        return [
             *([first, None] if first else []),
             (w("Ask Colleo…"), lambda: a.do({"a": "open"})),
             (w("Hang up") if a.call else w("Start a call"), lambda: a.do({"a": "call"})),
-            *([(w("Stop"), lambda: a.do({"a": "stop"}))] if a.current else []),
-            None,
-            (w("Your team") + "…", lambda: self.open_window("dashboard")),
-            (w("Settings") + "…", lambda: self.open_window("settings")),
-            None,
+            (w("Your team…"), lambda: self.open_window("dashboard")),
+            (w("Settings…"), lambda: self.open_window("settings")),
             (w("Quit Colleo"), self.finish),
         ]
+
+    def fill_menu(self, rows):
         for child in self.menu.get_children():
             self.menu.remove(child)
         for row in rows:

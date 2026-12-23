@@ -42,7 +42,8 @@ cp -a "$ROOT/clients/linux/app" "$LIB/app"
 rm -rf "$LIB/app/__pycache__"
 mkdir "$LIB/app/lang"
 cp "$ROOT"/src/colleo/lang/*.json "$LIB/app/lang/"
-install -m 0755 "$PACKAGING/deb/lock" "$LIB/lock"
+install -m 0755 "$PACKAGING/deb/lock" "$PACKAGING/deb/update" "$LIB/"
+install -D -m 0644 "$PACKAGING/deb/ai.colleo.app.policy" "$STAGE/usr/share/polkit-1/actions/ai.colleo.app.policy"
 install -m 0755 "$PACKAGING/deb/colleo-app" "$STAGE/usr/bin/colleo-app"
 install -D -m 0644 "$PACKAGING/deb/colleo-lock" "$STAGE/etc/apparmor.d/colleo-lock"
 echo /etc/apparmor.d/colleo-lock >"$STAGE/DEBIAN/conffiles"
@@ -87,7 +88,7 @@ Version: $VERSION
 Architecture: amd64
 Maintainer: Colleo contributors <https://github.com/chengmatt416/colleo/issues>
 Installed-Size: $(du -sk --exclude=DEBIAN "$STAGE" | cut -f 1)
-Depends: $LIBS, python3 (>= 3.10), python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gir1.2-soup-3.0, gir1.2-ayatanaappindicator3-0.1, gir1.2-secret-1, gir1.2-atspi-2.0, at-spi2-core, bubblewrap, libglib2.0-bin, poppler-utils, libxss1, sound-theme-freedesktop, pulseaudio-utils, qrencode, x11-utils, xdg-utils
+Depends: $LIBS, python3 (>= 3.10), python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gir1.2-soup-3.0, gir1.2-ayatanaappindicator3-0.1, gir1.2-secret-1, gir1.2-atspi-2.0, at-spi2-core, bubblewrap, libglib2.0-bin, poppler-utils, libxss1, pkexec, sound-theme-freedesktop, pulseaudio-utils, qrencode, x11-utils, xdg-utils
 Recommends: git, speech-dispatcher, xdg-desktop-portal, xwayland
 Section: utils
 Priority: optional
