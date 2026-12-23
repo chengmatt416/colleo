@@ -1343,7 +1343,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         """What takes a moment to find out, on a thread."""
 
         def look():
-            apps = sorted({a["name"] for a in computer.apps()} - {"colleo-app", "python3"})
+            own = {"colleo-app", "python3", os.path.basename(sys.executable)}
+            apps = sorted({a["name"] for a in computer.apps()} - own)
             mics = computer.microphones()
             heard = self.teamwork.voices.known()
             self.app.judge.look()
