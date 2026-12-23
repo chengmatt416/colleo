@@ -521,12 +521,91 @@ def test_a_task_the_app_did_not_see_end_is_stopped(tmp_path):
 def test_a_drawing_lands_where_its_frame_was():
     board = app.ink.Board()
     event = {"region": [100, 50, 800, 400], "frame": [400, 200], "element": None}
-    assert board.line({**event, "line": "box 10 20 30 40"}, [0, 0, 1600, 900], 0) is None
+
+    def screen(x, y):
+        return [0, 0, 1600, 900]
+
+    assert board.line({**event, "line": "box 10 20 30 40"}, screen, 0) is None
     assert board.items[0]["rect"] == [120, 90, 60, 80]
-    x, y, label = board.line({**event, "line": 'point 10 20 "Here"'}, [0, 0, 1600, 900], 0)
+    x, y, label = board.line({**event, "line": 'point 10 20 "Here"'}, screen, 0)
     assert (x, y, label) == (120, 90, "Here")
-    assert board.line({**event, "line": "not a line"}, [0, 0, 1600, 900], 0) is None
+    assert board.line({**event, "line": "not a line"}, screen, 0) is None
     assert board.expire(0) and not board.expire(1000) and not board.items
+
+
+def drawn(*lines, board=None, **event):
+    """A board after those lines, and what the brain heard from it."""
+    heard = []
+    board = board or app.ink.Board(lambda *said: heard.append(said))
+    event = {"region": [0, 0, 1600, 900], "frame": [1600, 900], "element": None, "cmd_id": "c1", **event}
+    for text in lines:
+        board.line({**event, "line": text}, lambda x, y: [0, 0, 1600, 900], 0, lambda x, y: (7, 100, 100))
+    return board, heard
+
+
+def test_ink_goes_where_its_moves_say():
+    board, _ = drawn("pen 700 600 50 60 70 -40 80 80")
+    assert board.items[0]["points"] == [[700.5, 600.5], [750.5, 660.5], [820.5, 620.5], [900.5, 700.5]]
+
+
+def test_what_the_user_kept_is_never_pushed_out():
+    board, _ = drawn(*(f"box {n}0 10 20 20 @k{n} keep" for n in range(1, 9)))
+    with pytest.raises(app.ink.Refused, match="draw_limit: at most 8 kept"):
+        drawn("box 500 10 20 20 keep", board=board)
+    for n in range(30):
+        drawn(f"box {n}1 200 20 20", board=board)
+    assert len(board.items) == 24 and sum(i["keep"] for i in board.items) == 8
+    drawn("box 900 10 20 20 @k1 keep", board=board)  # the same name: in its place
+    assert board.items[0]["rect"][0] == 900 and len(board.items) == 24
+
+
+def test_nothing_is_drawn_over_a_password_or_while_drawing_is_off():
+    with pytest.raises(app.ink.Refused, match="draw_secure_field"):
+        drawn("box 100 100 200 40", covered=[[0.1, 0.12, 0.05, 0.03]])
+    board, _ = drawn("box 600 600 200 40", covered=[[0.1, 0.12, 0.05, 0.03]])
+    assert len(board.items) == 1
+    heard = []
+    board.tell = lambda *said: heard.append(said)
+    board.pause(True)
+    with pytest.raises(app.ink.Refused, match="draw_paused"):
+        drawn("box 600 600 200 40", board=board)
+    board.pause(False)
+    assert not board.items and heard == [("paused", [], "user"), ("resumed", [], "user")]
+
+
+def test_drawings_move_with_their_window_and_go_with_it():
+    def screen(x, y):
+        return [0, 0, 1600, 900]
+
+    board, heard = drawn("box 200 200 50 50 @a", "arrow 300 300 400 400 @b", 'label 600 600 "Here"')
+    board.follow({7: (130, 90)}, {}, screen, 1)
+    board.follow({7: (130, 90)}, {}, screen, 1.2)
+    assert board.items[0]["rect"][:2] == [230, 190] and board.items[1]["points"][0] == [330.5, 290.5]
+    board.settle(1.4)
+    assert heard == []  # one word, once they stand still
+    board.settle(1.6)
+    assert heard == [("moved", ["a", "b"], "client"), ("moved", [], "client")]
+    board.follow({7: None}, {}, screen, 2)
+    assert not board.items and heard[-1] == ("dismissed", ["a", "b"], "client")
+
+
+def test_a_drawing_on_an_element_follows_that_instead():
+    def screen(x, y):
+        return [0, 0, 1600, 900]
+
+    board, heard = drawn("box #3 @a", element=[100, 100, 40, 20])
+    assert board.items[0]["rect"] == [96, 96, 48, 28] and board.windows == {7}
+    board.follow({}, {"c1": [100, 150, 40, 20]}, screen, 1)
+    assert board.items[0]["rect"] == [96, 146, 48, 28] and not board.windows
+    board.follow({}, {"c1": None}, screen, 2)
+    assert not board.items and heard == [("dismissed", ["a"], "client")]
+
+
+def test_a_pointed_out_element_gets_a_box_and_its_words_under_it():
+    board, _ = drawn('point #3 "Press"', element=[100, 100, 40, 20])
+    box, label = board.items
+    assert (box["shape"], box["rect"]) == ("box", [96, 96, 48, 28])
+    assert (label["text"], label["anchor"]) == ("Press", [120, 144])
 
 
 # ---- the programs behind it

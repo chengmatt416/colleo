@@ -71,6 +71,8 @@ const STARTS_WORK: [&str; 5] = [
 
 /// The live preview's pictures, small in the corner and enlarged.
 const PEEK_EVERY: Duration = Duration::from_millis(100);
+/// Drawings follow their element, looked at this often.
+const FOLLOW_EVERY: Duration = Duration::from_millis(125);
 const PEEK_LARGE: Duration = Duration::from_millis(45);
 /// Between frames while something looks at the screen.
 const FRAME_EVERY: Duration = Duration::from_millis(500);
@@ -196,9 +198,19 @@ pub enum Op {
         #[serde(default)]
         hide: Vec<[f64; 4]>,
     },
-    /// The displays the user set aside, in global points: the agent neither sees nor uses them.
+    /// A drawing is up, or why it was refused.
+    Drawn {
+        cmd_id: String,
+        #[serde(default)]
+        error: Option<String>,
+    },
+    /// The commands whose drawings follow an element.
+    Follow {
+        cmds: Vec<String>,
+    },
     /// The user takes the mouse and keyboard back from their phone.
     StopHands,
+    /// The displays the user set aside, in global points: the agent neither sees nor uses them.
     Screens {
         reserved: Vec<[f64; 4]>,
     },
@@ -435,6 +447,9 @@ struct Loop {
     /// How often the preview wants a picture.
     preview: Option<Duration>,
     next_peek: Instant,
+    next_follow: Instant,
+    /// Where the followed elements were at the last look.
+    places: Vec<(String, Option<[f64; 4]>)>,
     next_frame: Instant,
     next_state: Instant,
     /// The last capture problem, said once.
@@ -449,6 +464,8 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
         watch: false,
         preview: None,
         next_peek: now,
+        next_follow: now,
+        places: Vec::new(),
         next_frame: now,
         next_state: now,
         problem: None,
@@ -500,6 +517,14 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
                 }));
             }
             l.next_peek = Instant::now() + every;
+        }
+        if now >= l.next_follow {
+            let places = c.followed();
+            if !places.is_empty() && places != l.places {
+                emit(json!({ "event": "followed", "places": places }));
+                l.places = places;
+            }
+            l.next_follow = Instant::now() + FOLLOW_EVERY;
         }
         if now >= l.next_state {
             c.publish_state()?;
@@ -573,6 +598,8 @@ impl Loop {
                 *HIDDEN.lock().unwrap_or_else(|e| e.into_inner()) = hide;
                 c.set_own_windows(rects, focused);
             }
+            Op::Drawn { cmd_id, error } => c.drawn(cmd_id, error)?,
+            Op::Follow { cmds } => c.follow(cmds),
             Op::StopHands => c.stop_hands("Stopped on your Mac.")?,
             Op::Screens { reserved } => c.set_reserved(reserved),
             Op::Watch { on } => self.watch = on,
@@ -604,12 +631,17 @@ fn wire(f: Feed) -> Value {
             region,
             frame,
             element,
+            covered,
         } => {
-            json!({ "event": "line", "cmd_id": cmd_id, "line": line, "region": region, "frame": frame, "element": element })
+            json!({
+                "event": "line", "cmd_id": cmd_id, "line": line, "region": region, "frame": frame, "element": element,
+                "covered": covered,
+            })
         }
         Feed::Done { cmd_id, ok, error } => json!({ "event": "done", "cmd_id": cmd_id, "ok": ok, "error": error }),
         Feed::Hands { name } => json!({ "event": "hands", "name": name }),
         Feed::Voice(pcm) => json!({ "event": "voice", "pcm": base64(&pcm) }),
+        Feed::Escape => json!({ "event": "user", "what": "escape" }),
         Feed::User(d) => {
             json!({ "event": "user", "what": if d == Decision::KillAll { "stop" } else { "interrupt" } })
         }

@@ -298,7 +298,7 @@ fn a_screen_the_user_keeps_is_neither_seen_nor_used() {
 #[test]
 fn an_app_opens_by_name_and_drawings_are_the_interfaces() {
     let (r, _) = drive(
-        &[],
+        &[json!({"op": "drawn", "cmd_id": "c3"})],
         json!([
             {"cmd_id": "c1", "line": "open \"Files\"", "frame_seq": 1, "mode": "drive"},
             {"cmd_id": "c2", "line": "open \"Nothing\"", "frame_seq": 1, "mode": "drive"},
@@ -311,6 +311,19 @@ fn an_app_opens_by_name_and_drawings_are_the_interfaces() {
     );
     assert_eq!(r[1]["error"], "open_not_found");
     assert_eq!(r[2]["observed"], json!({"via": "overlay"}));
+}
+
+#[test]
+fn the_brain_hears_why_a_drawing_was_refused_and_the_rest_goes_on() {
+    let (r, _) = drive(
+        &[json!({"op": "drawn", "cmd_id": "c1", "error": "draw_limit: at most 8 kept drawings"})],
+        json!([
+            {"cmd_id": "c1", "line": "box 1 2 30 40 keep", "frame_seq": 1, "mode": "drive"},
+            {"cmd_id": "c2", "line": "click 100 100", "frame_seq": 1, "mode": "drive"},
+        ]),
+    );
+    assert_eq!(r[0]["error"], "draw_limit: at most 8 kept drawings");
+    assert_eq!(r[1]["ok"], true);
 }
 
 #[test]

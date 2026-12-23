@@ -34,7 +34,7 @@ function bend(i) {
 // The shape as points, so any part of it can be drawn while it grows.
 function outline(i) {
   const [x, y, w, k] = i.rect, out = [];
-  if (i.shape === "box") {
+  if (["box", "highlight"].includes(i.shape)) {
     const r = Math.min(8, Math.min(w, k) / 3);
     out.push([x + r, y]);
     for (const [cx, cy, from] of [[x + w - r, y + r, -90], [x + w - r, y + k - r, 0], [x + r, y + k - r, 90], [x + r, y + r, 180]]) {
@@ -70,21 +70,48 @@ function trace(c, points, k) {
   }
 }
 
-function pill(c, i, text, x, y) {
-  const glyph = GLYPHS[i.icon] || "", color = colorOf(i);
-  c.font = "600 12.5px Ubuntu, system-ui, 'Noto Sans CJK TC', sans-serif";
-  const label = (glyph ? glyph + " " : "") + text;
-  const w = Math.min(420, c.measureText(label).width) + 38, height = 24;
-  const left = Math.max(4, Math.min(innerWidth - w - 4, x - w / 2)), top = Math.max(4, Math.min(innerHeight - height - 4, y));
+const LABEL = "600 12.5px Ubuntu, system-ui, 'Noto Sans CJK TC', sans-serif", TEXT = LABEL.replace("12.5", "15");
+const ruler = document.createElement("canvas").getContext("2d");
+const wide = (text, font) => { ruler.font = font; return Math.ceil(ruler.measureText(text).width); };
+const inside = ([x, y, w, k], [px, py]) => px >= x && py >= y && px < x + w && py < y + k;
+// The display a drawing is on.
+const screenOf = (i) => S.screens.find((s) => inside(s, i.anchor || S.pointer)) || S.screens[0];
+
+// A label's frame, its top in the middle of `at`, kept on the display.
+function labelRect(i, text, at, glyph = i.icon) {
+  const w = Math.min(420, wide(text, LABEL)) + 38 + (GLYPHS[glyph] ? 18 : 0), k = 23, [x, y, sw, sh] = screenOf(i);
+  return [Math.max(x + 4, Math.min(x + sw - w - 4, at[0] - w / 2)), Math.max(y + 4, Math.min(y + sh - k - 4, at[1])), w, k];
+}
+
+// Beside the shape when there is room, else under it, else over it: beside covers the least of the app.
+function labelAt(i) {
+  const [w, k] = labelRect(i, i.text, [0, 0], null).slice(2), [sx, sy, sw, sh] = screenOf(i);
+  if (["arrow", "line"].includes(i.shape)) {
+    const a = i.points[0], b = i.points[i.points.length - 1];
+    return [a[0], a[1] <= b[1] ? a[1] - k - 8 : a[1] + 8]; // at the tail, away from the head
+  }
+  if (i.shape === "step") {
+    const [x, y] = i.anchor, left = x - 19 - w / 2;
+    return [(left - w / 2 >= sx + 8 ? left : x + 19 + w / 2) + (GLYPHS[i.icon] ? 9 : 0), y - k / 2];
+  }
+  const [x, y, rw, rh] = i.rect, side = x + rw + 10 + w / 2;
+  if (side + w / 2 <= sx + sw - 8) return [side, y + rh / 2 - k / 2];
+  return [x + rw / 2, y + rh + 16 + k > sy + sh ? y - k - 8 : y + rh + 8];
+}
+
+function pill(c, i, [left, top, w, k], glyph = i.icon) {
+  const color = colorOf(i), mark = GLYPHS[glyph];
   c.save();
   Object.assign(c, { shadowColor: "rgba(0,0,0,.25)", shadowBlur: 8, shadowOffsetY: 2, fillStyle: color });
-  c.beginPath(); c.roundRect(left, top, w, height, height / 2); c.fill();
+  c.beginPath(); c.roundRect(left, top, w, k, k / 2); c.fill();
   c.restore();
   Object.assign(c, { strokeStyle: "rgba(255,255,255,.85)", lineWidth: 1 });
   c.stroke();
-  brand(c, left + 15, top + height / 2, "#fff", color);
-  Object.assign(c, { font: "600 12.5px Ubuntu, system-ui, 'Noto Sans CJK TC', sans-serif", fillStyle: "#fff", textAlign: "left", textBaseline: "middle" });
-  c.fillText(label, left + 28, top + height / 2 + 0.5, 420);
+  brand(c, left + 15, top + k / 2, "#fff", color);
+  Object.assign(c, { font: LABEL, fillStyle: "#fff", textAlign: "center", textBaseline: "middle" });
+  if (mark) c.fillText(mark, left + 35, top + k / 2 + 0.5);
+  c.textAlign = "left";
+  c.fillText(i.text, left + (mark ? 46 : 28), top + k / 2 + 0.5, 420);
 }
 
 // Colleo's own mark: a drawing never passes for the app under it.
@@ -108,19 +135,19 @@ function one(c, i, t) {
     c.stroke();
     Object.assign(c, { font: `700 ${13 * s}px Ubuntu, system-ui, sans-serif`, fillStyle: "#fff", textAlign: "center", textBaseline: "middle" });
     c.fillText(String(i.step || 1), x, y + 0.5);
-    if (i.text && k > 0.5) pill(c, i, i.text, x, y + 19);
+    if (i.text && k > 0.5) pill(c, i, labelRect(i, i.text, labelAt(i)));
     return;
   }
-  if (i.shape === "label") return pill(c, i, i.text, ...i.anchor);
+  if (i.shape === "label") return pill(c, i, labelRect(i, i.text, i.anchor));
   if (i.shape === "text") {
     brand(c, i.anchor[0] + 7, i.anchor[1], color, "#fff");
     c.save();
-    Object.assign(c, { font: "600 15px Ubuntu, system-ui, 'Noto Sans CJK TC', sans-serif", fillStyle: color, textAlign: "left", textBaseline: "middle", shadowColor: "rgba(0,0,0,.55)", shadowBlur: 4 });
+    Object.assign(c, { font: TEXT, fillStyle: color, textAlign: "left", textBaseline: "middle", shadowColor: "rgba(0,0,0,.55)", shadowBlur: 4 });
     c.fillText(i.text, i.anchor[0] + 18, i.anchor[1]);
     c.restore();
     return;
   }
-  const w = i.width || { marker: 16, arrow: 3.5, stroke: 3.5, pen: 3.5 }[i.shape] || 3, points = outline(i);
+  const w = inkWidth(i), points = outline(i);
   Object.assign(c, { lineCap: "round", lineJoin: "round" });
   if (i.shape === "marker") {
     trace(c, points, k);
@@ -136,7 +163,7 @@ function one(c, i, t) {
   trace(c, points, k); c.stroke();
   Object.assign(c, { strokeStyle: color, lineWidth: w });
   c.stroke();
-  if (i.shape === "box" && k >= 1) { c.globalAlpha = alpha * 0.08; c.fillStyle = color; c.fill(); c.globalAlpha = alpha; }
+  if (["box", "highlight"].includes(i.shape) && k >= 1) { c.globalAlpha = alpha * 0.08; c.fillStyle = color; c.fill(); c.globalAlpha = alpha; }
   if (i.shape === "arrow" && k > 0.8) {
     const from = bend(i) || i.points[0], b = i.points[1], a = Math.atan2(b[1] - from[1], b[0] - from[0]), size = 11 + w * 1.6;
     c.globalAlpha = alpha * Math.min(1, (k - 0.8) / 0.2);
@@ -148,30 +175,147 @@ function one(c, i, t) {
   }
   if (i.text && k > 0.6) {
     c.globalAlpha = alpha * Math.min(1, (k - 0.6) / 0.4);
-    const down = i.points.length && i.points[0][1] > i.points[i.points.length - 1][1];
-    const [x, y] = i.points.length ? [i.points[0][0], i.points[0][1] + (down ? 8 : -32)] : [i.rect[0] + i.rect[2] / 2, i.rect[1] + i.rect[3] + 6];
-    pill(c, i, i.text, x, y + 30 > innerHeight && i.rect ? i.rect[1] - 30 : y);
+    pill(c, i, labelRect(i, i.text, labelAt(i), null), null);
   }
 }
 
-// A note or the answer: beside its target, never over it, never off the screen.
-function callout(i) {
-  const answer = i.shape === "answer";
-  const e = h("div.sheet.glass.solid-edge" + (answer ? ".answer" : ""), { "data-hit": answer || null },
-    h("header", h("i.mark", { style: { background: colorOf(i) } }, "F"), h("span", answer ? "Colleo" : ""),
-      answer ? [h("button.mini", { onclick: () => post("copy", { text: i.text }) }, T("Copy")), h("button.mini", { title: T("Dismiss"), onclick: () => post("drop", { id: i.id }) }, "✕")] : null),
-    h("div.body", answer ? markdown(i.text) : i.text.split("\n").map((l) => h("div", l))));
-  root.append(e);
-  const [w, height] = [e.offsetWidth, e.offsetHeight], r = i.anchor ? (i.onElement ? i.rect : [...i.anchor, 0, 0]) : null;
-  let x = innerWidth - w - 40, y = 90;
-  if (r) {
-    x = r[0] + r[2] + 14 + w < innerWidth ? r[0] + r[2] + 14 : r[0] - w - 14;
-    y = r[1];
-    if (x < 8) { x = Math.max(8, Math.min(innerWidth - w - 8, r[0])); y = r[1] + r[3] + 14 + height < innerHeight ? r[1] + r[3] + 14 : r[1] - height - 14; }
+// ---- what the pointer is on
+
+const isCard = (i) => ["card", "answer"].includes(i.shape);
+const inkWidth = (i) => i.width || { marker: 16, arrow: 3.5, stroke: 3.5, pen: 3.5 }[i.shape] || 3;
+const age = (i) => performance.now() / 1000 - born.get(i.id);
+let hover = null;
+
+function closeRect(i) {
+  const [x, y] = ["arrow", "line"].includes(i.shape) ? i.points[0] : ["step", "label", "text"].includes(i.shape) ? [i.anchor[0] + 14, i.anchor[1] - 14] : [i.rect[0] + i.rect[2], i.rect[1]];
+  return [x - 9, y - 9, 18, 18];
+}
+
+// Badge, label and text: all of it.
+function solids(i) {
+  const [x, y] = i.anchor;
+  if (i.shape === "step") return [[x - 13, y - 13, 26, 26], ...(i.text ? [labelRect(i, i.text, labelAt(i))] : [])];
+  if (i.shape === "label") return [labelRect(i, i.text, i.anchor)];
+  if (i.shape === "text") return [[x, y - 9, wide(i.text, TEXT) + 18, 18]];
+  return i.text ? [labelRect(i, i.text, labelAt(i), null)] : [];
+}
+
+// A shape: a band along its line, so what is inside a box still takes the clicks.
+function band(i) {
+  if (["step", "label", "text"].includes(i.shape)) return [];
+  const by = Math.max(12, inkWidth(i) + 8) / 2;
+  if (["box", "highlight"].includes(i.shape)) {
+    const [x, y, w, k] = i.rect;
+    return [[x - by, y - by, w + 2 * by, 2 * by], [x - by, y + k - by, w + 2 * by, 2 * by], [x - by, y - by, 2 * by, k + 2 * by], [x + w - by, y - by, 2 * by, k + 2 * by]];
   }
-  e.style.left = `${x}px`;
-  e.style.top = `${Math.max(8, Math.min(innerHeight - height - 8, y))}px`;
+  const points = outline(i), out = [points[0]];
+  for (let n = 1; n < points.length; n++) {
+    const a = points[n - 1], b = points[n], steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / by);
+    for (let m = 1; m <= steps; m++) out.push([a[0] + ((b[0] - a[0]) * m) / steps, a[1] + ((b[1] - a[1]) * m) / steps]);
+  }
+  const apart = out.filter((p, n) => !n || n === out.length - 1 || n % 2 === 0 || Math.hypot(p[0] - out[n - 1][0], p[1] - out[n - 1][1]) > by * 0.7);
+  return apart.map(([x, y]) => [x - by, y - by, 2 * by, 2 * by]);
+}
+
+const solid = (i) => born.has(i.id) && opacity(i, age(i)) > 0.3;
+const grown = ([x, y, w, k], by) => [x - by, y - by, w + 2 * by, k + 2 * by];
+const closing = () => S.items.find((i) => i.id === hover && !isCard(i));
+
+// The drawing there, the last one drawn first. `close`: it is on its button.
+function hit(p) {
+  const over = closing();
+  if (over && inside(grown(closeRect(over), 3), p)) return { id: over.id, close: true };
+  const i = [...S.items].reverse().find((x) => solid(x) && (isCard(x) ? inside(cards.get(x.id).at, p) : [...solids(x), ...band(x)].some((r) => inside(r, p))));
+  return i ? { id: i.id, card: isCard(i) } : null;
+}
+
+// The window is only there where something is drawn; the rest goes to the app under it.
+let told = "";
+function touchable() {
+  const over = closing(), all = [];
+  for (const i of S.items) if (solid(i)) all.push(...(isCard(i) ? [cards.get(i.id).at] : [...solids(i), ...band(i)]));
+  if (over) all.push(grown(closeRect(over), 3));
+  const list = all.map(([x, y, w, k]) => [Math.floor(x), Math.floor(y), Math.ceil(w), Math.ceil(k), 0]), now = JSON.stringify(list);
+  if (now !== told) post("rects", { rects: list });
+  told = now;
+}
+
+function point(at) {
+  const found = at && hit(at), id = found && !found.card ? found.id : null;
+  if (id === hover) return;
+  hover = id;
+  touchable();
+  if (!frame) frame = requestAnimationFrame(paint);
+}
+
+function closeButton(c, [x, y, w]) {
+  const look = getComputedStyle(document.documentElement), ink = look.getPropertyValue("--ink-rgb").trim(), r = w / 2;
+  c.save();
+  Object.assign(c, { shadowColor: "rgba(0,0,0,.3)", shadowBlur: 6, shadowOffsetY: 1, fillStyle: look.getPropertyValue("--card").trim() || "#fff" });
+  c.beginPath(); c.arc(x + r, y + r, r, 0, 7); c.fill();
+  c.restore();
+  Object.assign(c, { strokeStyle: `rgba(${ink}, .15)`, lineWidth: 0.5 });
+  c.stroke();
+  c.beginPath(); c.moveTo(x + 5.5, y + 5.5); c.lineTo(x + 12.5, y + 12.5); c.moveTo(x + 12.5, y + 5.5); c.lineTo(x + 5.5, y + 12.5);
+  Object.assign(c, { strokeStyle: `rgba(${ink}, .8)`, lineWidth: 1.6, lineCap: "round" });
+  c.stroke();
+}
+
+// ---- notes and the answer
+
+const target = (i) => (i.anchor ? (i.onElement ? i.rect : [...i.anchor, 0, 0]) : null);
+
+// To the right of its target, else to the left, else under it; the answer without one in the corner by the pointer.
+function placeCard(i, w, k) {
+  const answer = i.shape === "answer", [sx, sy, sw, sh] = screenOf(i), side = answer ? 16 : 8, top = answer ? 40 : 8;
+  const area = [sx + side, sy + top, sw - 2 * side, sh - top - side], right = area[0] + area[2], t = target(i);
+  let at = [right - w, area[1]];
+  if (t) {
+    const r = answer ? t : i.anchor ? grown([...i.anchor, 0, 0], 1) : t;
+    const places = [[r[0] + r[2] + 14, r[1]], [r[0] - 14 - w, r[1]], [r[0], r[1] + r[3] + 14]];
+    at = places.find(([x, y]) => inside(area, [x, y]) && inside(area, [x + w, y])) || places[0];
+  }
+  return [Math.max(area[0], Math.min(right - w, at[0])), Math.max(area[1], Math.min(Math.max(area[1], area[1] + area[3] - k), at[1])), w, k];
+}
+
+// Where the line from `p` to the middle of `r` meets its edge.
+function edgeOf([x, y, w, k], p) {
+  const m = [x + w / 2, y + k / 2], d = [p[0] - m[0], p[1] - m[1]];
+  const t = Math.min(1, d[0] ? w / 2 / Math.abs(d[0]) : Infinity, d[1] ? k / 2 / Math.abs(d[1]) : Infinity);
+  return [m[0] + d[0] * t, m[1] + d[1] * t];
+}
+
+// A thin dashed line from a card to what it is about.
+function connector(c, i, t) {
+  const r = target(i), card = cards.get(i.id).at;
+  if (!r) return;
+  const from = edgeOf(card, [r[0] + r[2] / 2, r[1] + r[3] / 2]), to = edgeOf(grown(r, 4), from);
+  if (Math.hypot(to[0] - from[0], to[1] - from[1]) <= 12) return;
+  Object.assign(c, { globalAlpha: opacity(i, t) * 0.8, strokeStyle: colorOf(i), fillStyle: colorOf(i), lineWidth: 1.5, lineCap: "round" });
+  c.setLineDash([4, 4]);
+  c.beginPath(); c.moveTo(...from); c.lineTo(...to); c.stroke();
+  c.setLineDash([]);
+  c.beginPath(); c.arc(...to, 3, 0, 7); c.fill();
+}
+
+function callout(i) {
+  const answer = i.shape === "answer", mark = GLYPHS[i.icon], color = colorOf(i);
+  const bubble = svg("0 0 24 24", 13, 13, "M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z", 1, "fill");
+  const small = (d, w = 2.2) => svg("0 0 24 24", 11, 11, d, w);
+  const copy = h("button.mini", { title: T("Copy the answer"), "aria-label": T("Copy the answer") }, small("M9 8h11v12H9ZM5 16V4h11"), T("Copy"));
+  copy.onclick = (e) => { e.stopPropagation(); post("copy", { text: i.text.trim() }); copy.replaceChildren(small("M4 12l6 6L20 6", 3), T("Copied")); };
+  const e = h("div.sheet.glass.solid-edge" + (answer ? ".answer" : ""), { role: answer ? "group" : "note", "aria-label": answer ? T("Colleo's answer") : T("Colleo note: {0}", i.text), style: { "--accent": color } },
+    h("header", h("i.sign", mark || bubble), h("span", "Colleo"),
+      answer ? [copy, h("button.mini", { title: T("Dismiss the answer (Esc)"), "aria-label": T("Dismiss the answer (Esc)") }, small("M5 5L19 19M19 5L5 19", 3))] : null),
+    h("div.body", answer ? markdown(i.text) : i.text.split("\n").map((l) => h("div", l))));
+  if (answer) e.onclick = () => post("drop", { id: i.id });
+  root.append(e);
   return e;
+}
+function settle(i) {
+  const e = cards.get(i.id);
+  e.at = placeCard(i, e.offsetWidth, e.offsetHeight);
+  Object.assign(e.style, { left: `${e.at[0]}px`, top: `${e.at[1]}px` });
 }
 
 function paint() {
@@ -187,21 +331,35 @@ function paint() {
     if (cards.has(i.id)) cards.get(i.id).style.opacity = opacity(i, t);
     else one(c, i, t);
   }
+  for (const i of S.items) if (isCard(i)) connector(c, i, now - born.get(i.id));
+  c.globalAlpha = 1;
+  const over = closing();
+  if (over) closeButton(c, closeRect(over));
+  touchable();
   if (moving) frame = requestAnimationFrame(paint);
 }
 
 const PAGES = {
   draw(s) {
-    if (!layer) { root.className = "board"; layer = h("canvas"); layer.style.cssText = "width:100%;height:100%"; root.append(layer); watchRects(root); }
+    if (!layer) { root.className = "board"; layer = h("canvas"); layer.style.cssText = "width:100%;height:100%"; root.append(layer);
+      document.addEventListener("mousemove", (e) => point([e.clientX, e.clientY]));
+      document.documentElement.addEventListener("mouseleave", () => point(null));
+      document.addEventListener("mousedown", (e) => {
+        const found = hit([e.clientX, e.clientY]);
+        if (!found) return;
+        if (e.button === 2 || (e.button === 0 && e.ctrlKey)) post("draw_menu", { id: found.id });
+        else if (e.button === 0 && !found.card) post("drop", { id: found.id });
+      });
+    }
     const now = performance.now() / 1000, ids = new Set(s.items.map((i) => i.id));
     for (const i of s.items) {
       if (!born.has(i.id)) born.set(i.id, now);
-      if (["card", "answer"].includes(i.shape) && !cards.has(i.id)) cards.set(i.id, callout(i));
+      if (isCard(i)) { if (!cards.has(i.id)) cards.set(i.id, callout(i)); settle(i); }
     }
     for (const [id, e] of cards) if (!ids.has(id)) { e.remove(); cards.delete(id); }
     for (const id of born.keys()) if (!ids.has(id)) born.delete(id);
+    if (!ids.has(hover)) hover = null;
     if (!frame) frame = requestAnimationFrame(paint);
-    rects();
   },
 
   companion(s) {

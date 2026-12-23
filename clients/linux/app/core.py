@@ -58,7 +58,7 @@ class Port:
     def changed(self): ...
     def bring_forward(self, pid): ...  # the window of that program
     def front_app(self): ...  # -> the app the user is in, as (name, pid), or None
-    def draw(self, event): ...  # a line, its end, or {"clear": True}
+    def draw(self, event): ...  # a line, its end, {"clear": True}, {"pause": on} or where followed elements are now
     def fly(self, x, y): ...
     def notify(self, title, text, sound=False): ...
     def focus_back(self): ...
@@ -209,7 +209,7 @@ class App(Choosing, Teaming, Wizard):
         s = self.settings
         if self.looking:
             return {"op": "hello", "mode": "dry-run", "look": True, "capabilities": ["draw", "draw.visible"]}
-        can = [c for c in CAPABILITIES if s["drawingOn"] or not c.startswith("draw")]
+        can = [c for c in CAPABILITIES if c != "draw.visible" or not self.bound]
         if s["smartSafety"] and s["confirmRisky"] and not self.judge.missing:
             can.append("judge")
             self.port.work(self.judge.warm, lambda _: self.port.changed())
@@ -388,8 +388,9 @@ class App(Choosing, Teaming, Wizard):
         self.capture_problem = e.get("problem")
 
     def on_user(self, e):
-        self.port.quiet()
-        self.port.draw({"clear": True})
+        if e["what"] != "interrupt":  # Esc, once or twice
+            self.port.quiet()
+            self.port.draw({"clear": True})
         if e["what"] == "stop":
             self.stopped()
 
@@ -418,6 +419,9 @@ class App(Choosing, Teaming, Wizard):
             step["error"] = e.get("error")
             if (since := self.confirm_waits.pop(e["cmd_id"], None)) is not None:
                 step["waited"] = round((self.port.now() - since) * 1000)
+
+    def on_followed(self, e):
+        self.port.draw(e)
 
     def on_shortcut(self, e):
         name, down = e["id"], e["down"]
@@ -1085,7 +1089,7 @@ class App(Choosing, Teaming, Wizard):
     # ---- settings
 
     # A session is made with these; the others count at once.
-    SESSION = {"mode", "driveConsent", "confirmRisky", "smartSafety", "captureMode", "privateApp", "drawingOn"}
+    SESSION = {"mode", "driveConsent", "confirmRisky", "smartSafety", "captureMode", "privateApp"}
     BRAIN = {"provider", "model", "speechModel", "voiceSource", "voiceLanguage", "voiceLocal", "paidFallback"}
     # A paired phone may see and change these (PhoneSettings.swift): never
     # what gives away the real pointer, a key, or "do not ask me" (confirmRisky only decides what is listed).
@@ -1110,6 +1114,8 @@ class App(Choosing, Teaming, Wizard):
             self.team_command("memory", ok=value)
         if key == "planAutoAccept" and not value:
             self.hold_plan()
+        if key == "drawingOn":
+            self.port.draw({"pause": not value})
         if key in self.BRAIN:
             self.port.stop_brain()
         if key == "mode":

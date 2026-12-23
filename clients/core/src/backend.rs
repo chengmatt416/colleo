@@ -57,6 +57,14 @@ pub trait Accessibility {
     /// Act on an element without the pointer (invoke, focus, set value).
     /// Returns the `observed.via` value: ax-press, ax-focus, ax-insert, ax-value.
     fn act(&mut self, target: TargetBinding, element: &AxElement, action: &AxAction) -> Result<&'static str, String>;
+    /// Remember an element of the last tree, so that a drawing can follow it.
+    /// `rect` is where it is now, in global points.
+    fn hold(&mut self, _name: &str, _target: TargetBinding, _element: &AxElement, _rect: [f64; 4]) {}
+    /// Where the elements remembered by `hold` are now, None for one that is
+    /// gone. Every other name is forgotten.
+    fn held(&mut self, _names: &[String]) -> Vec<(String, Option<[f64; 4]>)> {
+        Vec::new()
+    }
 }
 
 pub trait Input {

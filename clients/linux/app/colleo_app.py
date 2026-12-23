@@ -8,6 +8,7 @@ input and the safety rules; the brain plans. Only GTK and WebKit from Ubuntu
 itself are used, with the system's Python.
 """
 
+import ctypes
 import json
 import mimetypes
 import os
@@ -592,7 +593,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.last_pid = 0  # and the program it belongs to
         self.titles = {}  # pid -> the name its launcher shows
         self.sent = {}
-        self.board = ink.Board()
+        self.board = ink.Board(self.drew)
+        self.followed_cmds, self.following = [], 0
         self.board_timer = None
         self.files, self.inbox = {}, None
         self.reported = False
@@ -642,6 +644,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.web.set_cache_model(WebKit2.CacheModel.DOCUMENT_VIEWER)
         self.web.register_uri_scheme("colleo", self.serve)
         self.web.get_security_manager().register_uri_scheme_as_secure("colleo")
+        self.board.paused = not self.settings["drawingOn"]
         self.app = core.App(Port(self), self.settings, store.History(), store.Memory(), self.say)
         self.screen = Gdk.Screen.get_default()
         GLib.timeout_add(400, self.watch_front)  # GTK tells no one when the active window changes
@@ -680,6 +683,23 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         return self.teamwork.shared().get_geometry()
 
     @staticmethod
+    def displays():
+        display = Gdk.Display.get_default()
+        return [display.get_monitor(i).get_geometry() for i in range(display.get_n_monitors())]
+
+    def everywhere(self):
+        """All displays together: drawings can be on any of them."""
+        first, *more = self.displays()
+        for m in more:
+            first = Gdk.rectangle_union(first, m)
+        return first
+
+    def display_at(self, x, y):
+        """The display at that place of the screen, or the nearest."""
+        m = Gdk.Display.get_default().get_monitor_at_point(int(x / self.scale), int(y / self.scale)).get_geometry()
+        return [n * self.scale for n in (m.x, m.y, m.width, m.height)]
+
+    @staticmethod
     def monitor_number(monitor):
         display = Gdk.Display.get_default()
         return next(i for i in range(display.get_n_monitors()) if display.get_monitor(i) == monitor)
@@ -712,7 +732,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.work = a
         self.hands.move(a.x + (a.width - HANDS[0]) // 2, a.y + a.height - HANDS[1])
         self.pip.place()
-        area = self.monitor()
+        area = self.everywhere()
         self.canvas.resize(area.width, area.height)
         self.canvas.move(area.x, area.y)
         self.tell_windows()
@@ -863,9 +883,17 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def ui_typing(self, _view):
         self.talk.take_keyboard()
 
-    def ui_menu(self, _view):
+    def ui_menu(self, view):
         self.fill_menu(self.menu_rows())
-        self.menu.popup_at_pointer(None)
+        self.pop_up(self.menu, view)
+
+    def pop_up(self, menu, view):
+        """At the pointer. The page's message comes after the click, so there is no event to open it with."""
+        at, corner = self.pointer(), view.window.get_window().get_origin()
+        spot = Gdk.Rectangle()
+        spot.x, spot.y, spot.width, spot.height = at[0] - corner[1], at[1] - corner[2], 1, 1
+        corners = Gdk.Gravity.SOUTH_EAST, Gdk.Gravity.NORTH_WEST
+        menu.popup_at_rect(view.window.get_window(), spot, *corners, None)
 
     def ui_step_menu(self, view, id, first, last):  # noqa: A002
         """The menu of a step that waits: PlanViews.swift's contextMenu."""
@@ -876,7 +904,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             menu.append(item)
         menu.show_all()
         menu.connect("selection-done", lambda m: idle(m.destroy))
-        menu.popup_at_pointer(None)
+        self.pop_up(menu, view)
 
     def ui_close(self, view):
         view.closed()
@@ -892,6 +920,22 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def ui_drop(self, _view, id):  # noqa: A002
         self.board.drop(id)
         self.push_board()
+
+    def ui_draw_menu(self, view, id):  # noqa: A002
+        """DrawOverlay.swift's menu of a drawing."""
+        window = next((i["window"] for i in self.board.items if i["id"] == id), None)
+        rows = [("Erase this drawing", lambda: self.board.drop(id))]
+        if window:
+            rows.append(("Erase drawings in this window", lambda: self.board.drop_window(window)))
+        rows.append(("Erase all drawings", self.board.clear))
+        menu = Gtk.Menu()
+        for name, does in rows:
+            item = Gtk.MenuItem(label=self.say(name))
+            item.connect("activate", lambda _i, does=does: (does(), self.push_board()))
+            menu.append(item)
+        menu.show_all()
+        menu.connect("selection-done", lambda m: idle(m.destroy))
+        self.pop_up(menu, view)
 
     def ui_copy(self, _view, text):
         self.app.port.copy(text)
@@ -1475,11 +1519,19 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def draw(self, e):
         now = time.monotonic()
         if e.get("clear"):
-            self.board.items.clear()
+            self.board.clear()
+        elif "pause" in e:
+            self.board.pause(e["pause"])
+        elif "places" in e:
+            self.board.follow({}, dict(e["places"]), self.display_at, now)
         elif "line" in e:
-            k, area = self.scale, self.monitor()
-            screen = [area.x * k, area.y * k, area.width * k, area.height * k]
-            goal = self.board.line(e, screen, now)
+            k, goal, error = self.scale, None, None
+            try:
+                goal = self.board.line(e, self.display_at, now, self.window_at)
+            except ink.Refused as why:
+                error = str(why)
+            if self.client:
+                self.client.send({"op": "drawn", "cmd_id": e.get("cmd_id"), "error": error})
             if goal:
                 self.companion.go(goal[0] / k, goal[1] / k, goal[2])
                 self.agent_cursor = list(goal[:2])
@@ -1491,7 +1543,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def push_board(self):
         now = time.monotonic()
         fading = self.board.expire(now)
-        area, k = self.monitor(), self.scale
+        area, k = self.everywhere(), self.scale
 
         def here(points, size=False):
             if points is None:
@@ -1507,10 +1559,55 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             for i in self.board.items
         ]  # fmt: skip
         self.canvas.show(bool(items))
-        self.canvas.page.call("show", {"items": items})
+        screens = [[m.x - area.x, m.y - area.y, m.width, m.height] for m in self.displays()]
+        at = self.pointer()
+        self.canvas.page.call("show", {"items": items, "screens": screens, "pointer": [at[0] - area.x, at[1] - area.y]})
+        cmds = [i["cmd"] for i in self.board.items if i["cmd"]]
+        if cmds != self.followed_cmds and self.client:
+            self.followed_cmds = cmds
+            self.client.send({"op": "follow", "cmds": cmds})
+        if (self.board.windows or self.board.moved) and not self.following:
+            self.following = GLib.timeout_add(125, self.follow_windows)
         if self.board_timer:
             self.board_timer.cancel()
         self.board_timer = Timer(1, self.push_board) if fading else None
+
+    def drew(self, kind, names, by):
+        self.app.send("draw.event", kind=kind, ids=names[:32], by=by)
+
+    def others(self):
+        """The windows of other programs in view here, the front one first."""
+        here = self.screen.get_current_desktop()
+        for w in reversed(self.screen.get_window_stack() or []):
+            kind = w.get_type_hint()
+            if kind in (Gdk.WindowTypeHint.DESKTOP, Gdk.WindowTypeHint.DOCK) or w.get_xid() in self.ours():
+                continue
+            if w.get_desktop() in (here, 0xFFFFFFFF) and not hidden(w):
+                yield w
+
+    def window_at(self, x, y):
+        k = self.scale
+        for w in self.others():
+            f = w.get_frame_extents()
+            if f.x * k <= x < (f.x + f.width) * k and f.y * k <= y < (f.y + f.height) * k:
+                return w.get_xid(), f.x * k, f.y * k
+        return None
+
+    def follow_windows(self):
+        """Eight times a second while a window has drawings: they move with it, and go when it does."""
+        now, before = time.monotonic(), len(self.board.items)
+        if self.board.windows:
+            places = {w.get_xid(): w.get_frame_extents() for w in self.others()}
+            k = self.scale
+            at = {i: (places[i].x * k, places[i].y * k) if i in places else None for i in self.board.windows}
+            self.board.follow(at, {}, self.display_at, now)
+        if len(self.board.items) != before or now in self.board.moved.values():
+            self.push_board()
+        self.board.settle(now)
+        if self.board.windows or self.board.moved:
+            return True
+        self.following = 0
+        return False
 
     def pointer(self):
         _, x, y = Gdk.Display.get_default().get_default_seat().get_pointer().get_position()
@@ -1747,6 +1844,28 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.client.close()
         self.brain.stop()
         self.quit()
+
+
+def hidden(gdk_window):
+    """Minimized. (Gdk.property_get cannot be called from Python.)"""
+    ptr, size = ctypes.c_void_p, ctypes.c_ulong
+    gdk = ctypes.CDLL("libgdk-3.so.0")
+    gdk.gdk_atom_intern.restype = ptr
+    gdk.gdk_property_get.argtypes = [ptr, ptr, ptr, size, size, ctypes.c_int, ptr, ptr, ptr, ptr]
+    glib = ctypes.CDLL("libglib-2.0.so.0")
+    glib.g_free.argtypes = [ptr]
+    count, data = ctypes.c_int(), ptr()
+    state, kind, wanted = (gdk.gdk_atom_intern(n, 0) for n in (b"_NET_WM_STATE", b"ATOM", b"_NET_WM_STATE_HIDDEN"))
+    Gdk.error_trap_push()  # it may be gone by now
+    there = gdk.gdk_property_get(
+        hash(gdk_window), state, kind, 0, 1024, 0, None, None, ctypes.byref(count), ctypes.byref(data)
+    )
+    Gdk.error_trap_pop_ignored()
+    if not there:
+        return False
+    states = ctypes.cast(data, ctypes.POINTER(ptr))[: count.value // ctypes.sizeof(ptr)]
+    glib.g_free(data)
+    return wanted in states
 
 
 def window_facts(gdk_window):

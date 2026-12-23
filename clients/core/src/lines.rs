@@ -17,11 +17,9 @@
 //! `type hello` arrive like that and must mean here what the brain checked.
 //! Element lines always arrive in the form above.
 //!
-//! TODO(draw): drawing on screen (box, circle, arrow, step, label, card, pen,
-//! marker, erase, clear, answer; `x-draw` in protocol/colleo-protocol.v1.json
-//! and docs/draw.md) is not implemented on Windows and Linux yet. These clients
-//! do not send the `draw` capability, so the brain sends them only `point` and
-//! the v1 ink lines; an overlay per display, the checks and `draw.event` come later.
+//! Drawings (docs/draw.md) are the interface's: an app that says it can `draw`
+//! gets the line and answers `drawn`. The clients without an interface do not
+//! send that capability, so the brain sends them only `point` and the v1 ink.
 
 use crate::reflex::Reflex;
 use crate::strokes::Stroke;

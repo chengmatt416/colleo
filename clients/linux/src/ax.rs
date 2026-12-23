@@ -6,7 +6,7 @@ use colleo_client_core::backend::{Accessibility, AxAction};
 use colleo_client_core::privacy::{AxNode, ProcessProbe, TargetBinding};
 use colleo_client_core::protocol::AxElement;
 
-use crate::atspi::{self, Listed, PRESS_ACTIONS, Placed, Source};
+use crate::atspi::{self, Listed, ObjRef, PRESS_ACTIONS, Placed, Source, has_state, state};
 
 /// The windows of a process as the display server places them.
 pub type Places = Box<dyn Fn(u32) -> Vec<Placed> + Send>;
@@ -19,6 +19,19 @@ pub struct AtspiAx<S: Source> {
     /// Objects behind the last tree read (the session re-reads right before acting).
     listed: Vec<Listed>,
     last_target: Option<TargetBinding>,
+    held: Vec<Held>,
+}
+
+/// An element that a drawing follows.
+struct Held {
+    name: String,
+    target: TargetBinding,
+    obj: ObjRef,
+    /// Where it was on the screen, and what the app said about its place then.
+    rect: [f64; 4],
+    said: [i32; 4],
+    /// The app only knows places in its window: that window, and where it was.
+    window: Option<Placed>,
 }
 
 impl<S: Source> AtspiAx<S> {
@@ -29,7 +42,39 @@ impl<S: Source> AtspiAx<S> {
             places,
             listed: Vec::new(),
             last_target: None,
+            held: Vec::new(),
         }
+    }
+
+    /// The target's window that is this one: the same title, else the nearest in size.
+    fn window(&self, pid: u32, near: &dyn Fn(&Placed) -> i32) -> Option<Placed> {
+        self.places.as_ref()?(pid).into_iter().min_by_key(near)
+    }
+
+    fn place_of(&mut self, h: &Held) -> Option<[f64; 4]> {
+        if self.probe.start_time(h.target.pid) != Some(h.target.start_time) {
+            return None;
+        }
+        let showing = has_state(&self.src.states(&h.obj).ok()?, state::SHOWING);
+        let (said, by) = match &h.window {
+            None => (self.src.screen_extents(&h.obj)?, [0, 0]),
+            Some(was) => {
+                let size = |p: &Placed| (p.rect[2] - was.rect[2]).abs() + (p.rect[3] - was.rect[3]).abs();
+                let now = self.window(h.target.pid, &|p| {
+                    size(p) + if p.title == was.title { 0 } else { 100_000 }
+                })?;
+                let by = [now.rect[0] - was.rect[0], now.rect[1] - was.rect[1]];
+                (self.src.window_extents(&h.obj)?, by)
+            }
+        };
+        (showing && said[2] > 0 && said[3] > 0).then(|| {
+            [
+                h.rect[0] + (said[0] - h.said[0] + by[0]) as f64,
+                h.rect[1] + (said[1] - h.said[1] + by[1]) as f64,
+                h.rect[2] + (said[2] - h.said[2]) as f64,
+                h.rect[3] + (said[3] - h.said[3]) as f64,
+            ]
+        })
     }
 }
 
@@ -62,6 +107,50 @@ impl<S: Source> Accessibility for AtspiAx<S> {
             AxAction::Focus => self.src.grab_focus(&found).map(|_| "ax-focus"),
             AxAction::Insert(text) => self.src.insert_text(&found, text).map(|_| "ax-insert"),
         }
+    }
+
+    fn hold(&mut self, name: &str, target: TargetBinding, element: &AxElement, rect: [f64; 4]) {
+        let at = [element.x, element.y, element.w, element.h];
+        let (title, label) = (element.title.as_ref(), element.label.as_ref());
+        let Some(found) = atspi::find(&self.listed, &element.role, title, label, at) else {
+            return;
+        };
+        let obj = found.obj.clone();
+        let within = self.src.apps().unwrap_or_default().into_iter().any(|a| {
+            // The application's own object answers for its toolkit.
+            a.bus == obj.bus && self.src.within_window_only(&a)
+        });
+        let (said, window) = if within {
+            let (x, y) = ((rect[0] + rect[2] / 2.0) as i32, (rect[1] + rect[3] / 2.0) as i32);
+            let holds = |p: &Placed| {
+                let r = p.rect;
+                i32::from(!(x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3]))
+            };
+            let window = self.window(target.pid, &holds);
+            (self.src.window_extents(&obj), window)
+        } else {
+            (self.src.screen_extents(&obj), None)
+        };
+        let (Some(said), false) = (said, within && window.is_none()) else {
+            return;
+        };
+        self.held.retain(|h| h.name != name);
+        self.held.push(Held {
+            name: name.into(),
+            target,
+            obj,
+            rect,
+            said,
+            window,
+        });
+    }
+
+    fn held(&mut self, names: &[String]) -> Vec<(String, Option<[f64; 4]>)> {
+        self.held.retain(|h| names.contains(&h.name));
+        let held = std::mem::take(&mut self.held);
+        let places = held.iter().map(|h| (h.name.clone(), self.place_of(h))).collect();
+        self.held = held;
+        places
     }
 }
 
@@ -119,5 +208,50 @@ mod tests {
             ax.act(target, &pw, &AxAction::Insert("x".into())),
             Err("stale_target".into())
         );
+    }
+
+    #[test]
+    fn a_drawing_follows_its_element_until_that_is_gone() {
+        let target = TargetBinding { pid: 10, start_time: 7 };
+        let at = |x: i32| Placed {
+            title: "Window".into(),
+            rect: [x, 100, 400, 300],
+        };
+        for gtk4 in [false, true] {
+            let x = std::sync::Arc::new(std::sync::atomic::AtomicI32::new(100));
+            let window = x.clone();
+            let bus = FakeBus {
+                gtk4,
+                ..FakeBus::fixture()
+            };
+            let places: Places = Box::new(move |_| vec![at(window.load(std::sync::atomic::Ordering::SeqCst))]);
+            let mut ax = AtspiAx::new(bus, Box::new(Alive(HashMap::from([(10, 7)]))), Some(places));
+            let roots = ax.tree(target, [100.0, 100.0, 400.0, 300.0], [400, 300]).unwrap();
+            let (table, _) = element_table(&roots, target, [400, 300]);
+            let go = table.iter().find(|e| e.title.as_deref() == Some("Go")).unwrap();
+            let rect = [go.x as f64 + 100.0, go.y as f64 + 100.0, go.w as f64, go.h as f64];
+            ax.hold("c1", target, go, rect);
+            let names = ["c1".to_string(), "c2".to_string()];
+            assert_eq!(ax.held(&names), vec![("c1".to_string(), Some(rect))], "gtk4: {gtk4}");
+            // GTK 4 only tells the place in the window, so the window's own move counts.
+            if gtk4 {
+                x.store(130, std::sync::atomic::Ordering::SeqCst);
+            } else {
+                ax.src
+                    .nodes
+                    .get_mut(&obj(":1.5", "/go"))
+                    .unwrap()
+                    .0
+                    .extents
+                    .as_mut()
+                    .unwrap()[0] += 30;
+            }
+            let moved = [rect[0] + 30.0, rect[1], rect[2], rect[3]];
+            assert_eq!(ax.held(&names), vec![("c1".to_string(), Some(moved))], "gtk4: {gtk4}");
+            ax.src.nodes.remove(&obj(":1.5", "/go"));
+            assert_eq!(ax.held(&names), vec![("c1".to_string(), None)]);
+            assert_eq!(ax.held(&[]), vec![]);
+            assert_eq!(ax.held(&names), vec![], "forgotten");
+        }
     }
 }

@@ -69,7 +69,11 @@ pub enum Feed {
         region: Option<[f64; 4]>,
         frame: Option<[u32; 2]>,
         element: Option<[i64; 4]>,
+        /// For a drawing: the password fields in the last frame, as parts of it.
+        covered: Vec<[f64; 4]>,
     },
+    /// Esc once: be quiet and wipe the drawings.
+    Escape,
     Done {
         cmd_id: String,
         ok: bool,
@@ -217,6 +221,10 @@ pub struct Client<T: Transport> {
     wake: Option<Instant>,
     /// The front command goes on over time (a stroke, a `react` line).
     acting: Option<Acting>,
+    /// What the app said about its last drawing: the command, and why it was refused.
+    drawn: Option<(String, Option<String>)>,
+    /// Elements that drawings follow.
+    followed: Vec<String>,
     /// Results not sent yet.
     finished: Vec<CommandResult>,
     stopped: bool,
@@ -262,13 +270,22 @@ enum Acting {
         due: Instant,
     },
     React(Box<React>),
+    /// The app draws it and says so, or why not (`drawn`).
+    Drawing {
+        cmd_id: String,
+        due: Instant,
+    },
 }
+
+/// An app that does not answer holds nothing up for longer.
+const DRAWN_WITHIN: Duration = Duration::from_millis(700);
 
 impl Acting {
     fn due(&self) -> Instant {
         match self {
             Acting::Stroke { due, .. } => *due,
             Acting::React(r) => r.due,
+            Acting::Drawing { due, .. } => *due,
         }
     }
 }
@@ -330,6 +347,8 @@ impl<T: Transport> Client<T> {
             queue: VecDeque::new(),
             wake: None,
             acting: None,
+            drawn: None,
+            followed: Vec::new(),
             finished: Vec::new(),
             stopped: false,
             monitor: None,
@@ -585,7 +604,26 @@ impl<T: Transport> Client<T> {
 
     /// A stroke or a `react` line runs: pictures for others may wait.
     pub fn underway(&self) -> bool {
-        self.acting.is_some()
+        matches!(self.acting, Some(Acting::Stroke { .. } | Acting::React(_)))
+    }
+
+    /// The app drew that command, or refused to (`draw_limit`, `draw_secure_field`, `draw_paused`).
+    pub fn drawn(&mut self, cmd_id: String, error: Option<String>) -> Result<(), String> {
+        self.drawn = Some((cmd_id, error));
+        self.run_queue()
+    }
+
+    /// The drawings that follow an element, by their command.
+    pub fn follow(&mut self, cmds: Vec<String>) {
+        self.followed = cmds;
+    }
+
+    /// Where the elements with a drawing are now.
+    pub fn followed(&mut self) -> Vec<(String, Option<[f64; 4]>)> {
+        if self.followed.is_empty() {
+            return Vec::new();
+        }
+        self.b.ax.held(&self.followed)
     }
 
     /// Drop what is queued and let go of everything held.
@@ -1134,14 +1172,24 @@ impl<T: Transport> Client<T> {
         let element = c.element.as_ref().and_then(|r| {
             let (_, table) = self.tables.iter().find(|(t, _)| *t == r.table)?;
             let e = table.iter().find(|e| e.n == Some(r.n))?;
-            Some([e.x, e.y, e.w, e.h])
+            Some((e.clone(), [e.x, e.y, e.w, e.h]))
         });
+        let drawing = lines::is_drawing(&c.line);
+        if drawing
+            && let (Some((e, _)), Some(m), Some(target)) = (&element, mapping, self.binding())
+            && let (Ok((x, y)), Ok((x2, y2))) = (m.to_global(e.x, e.y), m.to_global(e.x + e.w, e.y + e.h))
+        {
+            self.b.ax.hold(&c.cmd_id, target, e, [x, y, x2 - x, y2 - y]);
+        }
+        let element = element.map(|(_, rect)| rect);
+        let covered = if drawing { self.b.capture.covered() } else { Vec::new() };
         self.feed.push(Feed::Line {
             cmd_id: c.cmd_id.clone(),
             line: c.line.clone(),
             region: mapping.map(|m| m.region),
             frame: mapping.map(|m| m.frame),
             element,
+            covered,
         });
     }
 
@@ -1170,7 +1218,11 @@ impl<T: Transport> Client<T> {
             return Err("bad_command: stopped by the user".into());
         }
         if self.cfg.ui.is_some() && lines::is_drawing(&c.line) {
-            return Ok(json!({ "via": "overlay" })); // announced; the app draws it
+            self.acting = Some(Acting::Drawing {
+                cmd_id: c.cmd_id.clone(),
+                due: Instant::now() + DRAWN_WITHIN,
+            });
+            return Ok(Value::Null); // announced; the app draws it and answers
         }
         let line = lines::parse(&c.line).map_err(|e| format!("bad_command: {e}"))?;
         if !line.posts_input() {
@@ -1302,6 +1354,14 @@ impl<T: Transport> Client<T> {
                 }
                 Ok(json!({ "via": "hid-events" }))
             }
+            Acting::Drawing { cmd_id, due } => match self.drawn.take_if(|(id, _)| *id == cmd_id) {
+                Some((_, Some(error))) => Err(error),
+                None if Instant::now() < due => {
+                    self.acting = Some(Acting::Drawing { cmd_id, due });
+                    return None;
+                }
+                _ => Ok(json!({ "via": "overlay" })),
+            },
             Acting::React(mut r) => {
                 let outcome = if Instant::now() >= r.due {
                     self.react(&mut r)
@@ -1619,6 +1679,12 @@ impl<T: Transport> Client<T> {
         let interrupts = !matches!(self.mode(), Mode::Background | Mode::Guide);
         let busy = interrupts && (!self.queue.is_empty() || !self.b.input.held().is_empty());
         let d = self.arbiter.observe(e, busy);
+        if e.kind == (safety::UserEventKind::KeyDown { escape: true })
+            && e.tag != safety::EVENT_TAG
+            && d != Decision::KillAll
+        {
+            self.tell(Feed::Escape);
+        }
         self.end_run(d)
     }
 

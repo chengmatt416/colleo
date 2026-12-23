@@ -203,13 +203,14 @@ button.lead:hover { transform: scale(1.12); }
 
 /* ---- drawings */
 .board, .board canvas { position: absolute; inset: 0; }
-.sheet { position: absolute; border-radius: 14px; padding: 12px 14px; width: 260px; font-size: 12.5px; animation: arrive .3s var(--spring); }
-.sheet.answer { width: 380px; max-height: 420px; padding: 14px 16px; display: flex; flex-direction: column; }
-.sheet header { display: flex; align-items: center; gap: 7px; font-weight: 600; margin-bottom: 8px; }
+.sheet { position: absolute; border-radius: 14px; padding: 11px 14px; width: max-content; min-width: 120px; max-width: 280px; font-size: 12.5px; animation: arrive .3s var(--spring); }
+.sheet:not(.answer)::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--accent); }
+.sheet.answer { width: 380px; max-width: none; max-height: 420px; padding: 10px 14px 14px; display: flex; flex-direction: column; font-size: 13px; }
+.sheet header { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; min-height: 16px; font-size: 11px; color: var(--ink2); }
+.sheet .sign { display: grid; place-items: center; font: 600 12px/1 Ubuntu, system-ui; color: var(--accent); } .sheet .md li::marker { color: var(--accent); font-weight: 700; }
 .sheet header span { flex: 1; }
-.mark { width: 14px; height: 14px; border-radius: 50%; background: var(--canopy); color: #fff; font: 800 9.5px/14px Ubuntu, system-ui; text-align: center; }
-.sheet .body { overflow: auto; user-select: text; -webkit-user-select: text; }
-.mini { height: 22px; padding: 0 8px; border-radius: 11px; background: rgba(var(--ink-rgb), .06); color: var(--ink2); font-size: 11px; }
+.sheet .body { overflow: auto; }
+.mini { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 11px; background: rgba(var(--ink-rgb), .06); color: var(--ink2); font-size: 11px; }
 .mini:hover { background: rgba(var(--ink-rgb), .12); }
 .md h3 { font-size: 15px; margin: 6px 0; } .md h4 { font-size: 13.5px; margin: 6px 0; } .md p { margin: 4px 0; white-space: pre-wrap; }
 .md ul, .md ol { margin: 4px 0; padding-left: 20px; } .md pre { background: rgba(var(--ink-rgb), .06); border-radius: 8px; padding: 8px 10px; overflow: auto; font: 12px/1.45 "Ubuntu Mono", monospace; margin: 6px 0; }
