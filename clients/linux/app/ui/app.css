@@ -95,6 +95,7 @@ button.lead:hover { transform: scale(1.12); }
 .round:hover { transform: scale(1.06); }
 .round:active, .round.flash { transform: scale(.9); }
 .round.picked, .option.picked .round { background: linear-gradient(rgba(var(--ink-rgb), .14), rgba(var(--ink-rgb), .14)), var(--glass); }
+.round .count { position: absolute; inset: 0; }
 .round .ring { position: absolute; inset: 0; transform: rotate(-90deg); }
 .options { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .option { display: flex; gap: 10px; align-items: center; animation: pop .34s var(--spring) backwards; }
