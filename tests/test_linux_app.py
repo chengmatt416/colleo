@@ -970,7 +970,7 @@ def test_a_sign_in_shows_only_the_makers_own_page(tmp_path):
     p.SignIn("codex", pages.append, lambda *how: (ended.append(how), over.set()), launch=(exe, {"PATH": "/bin:/usr/bin"}))  # fmt: skip
     assert over.wait(10)
     assert pages == ["https://auth.openai.com/oauth?x=1"] and ended == [(3, False)]
-    for bad in ("http://auth.openai.com/", "https://auth.openai.com.evil.example/", "https://a@auth.openai.com/", "https://auth.openai.com:8443/"):  # fmt: skip
+    for bad in ("http://auth.openai.com/", "https://auth.openai.com.evil.example/", "https://a@" + "auth.openai.com/", "https://auth.openai.com:8443/"):  # fmt: skip
         assert p.sign_in_page("codex", bad) is None, bad
 
 
@@ -1486,13 +1486,13 @@ def test_a_report_holds_no_key_and_no_request():
 hello sk-secret
 task 3 done: Wrote to mum about the party
 task 4 stopped: Task stopped: he said "no"
-ERROR typed "my password" with sk-secret in /home/me/x
+ERROR typed "my password" with sk-secret in /srv/me/x
 Traceback (most recent call last):
-  File "/home/me/a.py", line 1
+  File "/srv/me/a.py", line 1
 ValueError: 'private words'
 """
-    text = app.report.make([("App", "1")], None, "", [("brain.log", log)], ["sk-secret"], "/home/me")
-    for hidden in ("sk-secret", "mum", "password", "private words", "/home/me", "he said"):
+    text = app.report.make([("App", "1")], None, "", [("brain.log", log)], ["sk-secret"], "/srv/me")
+    for hidden in ("sk-secret", "mum", "password", "private words", "/srv/me", "he said"):
         assert hidden not in text
     assert "task 3 done\n" in text and "task 4 stopped: Task stopped\n" in text
     assert '  File "~/a.py", line 1' in text and "7 lines kept, 1 left out" in text
