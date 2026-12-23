@@ -53,6 +53,10 @@ pub fn resolve_waiting(
     }
 }
 
+/// The Ubuntu app itself, as AT-SPI and X11 call it. It runs on Python: without
+/// this, an app the user has that shows as "python3" would seem to run twice.
+const OWN: &str = "ai.colleo.app";
+
 /// The instances `query` names, sorted and without duplicates.
 fn hits(query: &str, candidates: &[Candidate]) -> Result<Vec<TargetBinding>, String> {
     let q = query.trim();
@@ -69,6 +73,7 @@ fn hits(query: &str, candidates: &[Candidate]) -> Result<Vec<TargetBinding>, Str
             candidates
                 .iter()
                 .filter(|c| c.names.iter().any(|n| n.trim().to_lowercase() == q))
+                .filter(|c| !c.names.iter().any(|n| n == OWN))
                 .map(|c| c.binding),
         );
     }
@@ -135,6 +140,13 @@ mod tests {
         assert!(resolve("pid:x", &list).is_err());
         assert!(resolve("vim", &list).is_err());
         assert!(resolve(" ", &list).is_err());
+    }
+
+    #[test]
+    fn colleos_own_app_is_never_the_other_python_app() {
+        let list = merge(vec![c(10, &["python3.14", "ai.colleo.app"]), c(20, &["python3.14"])]);
+        assert_eq!(resolve("python3.14", &list).unwrap().pid, 20);
+        assert!(resolve("python3.14", &list[..1]).is_err());
     }
 
     const POLL: Duration = Duration::from_millis(1);
