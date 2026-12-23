@@ -1108,7 +1108,7 @@ class App:
         if self.status == "connecting":
             return w("Connecting…")
         if self.answer and not self.problem:
-            return self.answer
+            return re.sub(r"\*\*(.+?)\*\*", r"\1", self.answer)  # one plain line
         return w("Ready")
 
     def view(self):
