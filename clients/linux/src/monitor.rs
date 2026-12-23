@@ -65,7 +65,9 @@ pub enum Signal {
 }
 
 pub fn shortcut_activated(id: &str) -> Option<Signal> {
-    [STOP_SHORTCUT_ID, crate::hotkeys::STOP].contains(&id).then_some(Signal::Stop)
+    [STOP_SHORTCUT_ID, crate::hotkeys::STOP]
+        .contains(&id)
+        .then_some(Signal::Stop)
 }
 
 /// The stop shortcut only counts when the compositor says which keys trigger

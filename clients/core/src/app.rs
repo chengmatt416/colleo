@@ -9,7 +9,7 @@
 //! and the owner proof. The interface only shows and answers.
 //!
 //! Operations: `hello` (open a session), `consent`, `text`, `send` (one of
-//! [`USER_EVENTS`]), `audio`, `stop`, `windows`, `watch`, `preview`, `quit`.
+//! [`USER_EVENTS`]), `audio`, `stop`, `windows`, `screens`, `watch`, `preview`, `quit`.
 //! End of input is `quit`: an interface that dies takes the session with it.
 
 use std::io::BufRead;
@@ -179,6 +179,10 @@ pub enum Op {
         /// what is behind them where the desktop allows that ([`hidden`]).
         #[serde(default)]
         hide: Vec<[f64; 4]>,
+    },
+    /// The displays the user set aside, in global points: the agent neither sees nor uses them.
+    Screens {
+        reserved: Vec<[f64; 4]>,
     },
     /// Keep sending frames while nothing runs (a call, a phone that watches).
     Watch {
@@ -520,6 +524,7 @@ impl Loop {
                 *HIDDEN.lock().unwrap_or_else(|e| e.into_inner()) = hide;
                 c.set_own_windows(rects, focused);
             }
+            Op::Screens { reserved } => c.set_reserved(reserved),
             Op::Watch { on } => self.watch = on,
             Op::Preview { on, large } => self.preview = on.then_some(if large { PEEK_LARGE } else { PEEK_EVERY }),
         }

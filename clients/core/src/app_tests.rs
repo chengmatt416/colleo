@@ -117,7 +117,10 @@ fn whoever_takes_over_a_chore_is_named_before_anything_leaves() {
     (r.run)().unwrap_err();
     assert_eq!(kinds(&sent(&mut r.brain)), ["session.create"]);
     let names = r.said.borrow()[0]["recipients"].clone();
-    assert_eq!(names, json!(["OpenAI", "Anthropic", "Colleo and OpenRouter (Zhipu AI model)"]));
+    assert_eq!(
+        names,
+        json!(["OpenAI", "Anthropic", "Colleo and OpenRouter (Zhipu AI model)"])
+    );
 }
 
 #[test]
@@ -238,6 +241,36 @@ fn the_agent_never_uses_colleos_own_windows() {
     assert!(r[0]["error"].as_str().unwrap().contains("has the keyboard"), "{r:?}");
     let (r, _) = drive(&[], key);
     assert_eq!(r[0]["ok"], true, "{r:?}");
+}
+
+#[test]
+fn a_screen_the_user_keeps_is_neither_seen_nor_used() {
+    let click = json!([{"cmd_id": "c1", "line": "click 100 100", "frame_seq": 1, "mode": "drive"}]);
+    // Set aside after the frame the click was planned on.
+    let mut r = rig(json!({"op": "hello", "mode": "drive", "drive_consent": true}));
+    for o in [
+        json!({"op": "consent", "ok": true}),
+        json!({"op": "text", "text": "go"}),
+        json!({"op": "screens", "reserved": [[0, 0, 1280, 800]]}),
+    ] {
+        r.ops.send(op(o)).unwrap();
+    }
+    tell(&mut r.brain, "computer.commands", json!({ "cmds": click }));
+    let ops = r.ops.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(300));
+        let _ = ops.send(op(json!({"op": "quit"})));
+    });
+    (r.run)().unwrap();
+    let all = sent(&mut r.brain);
+    let result = all.iter().find(|(k, _)| k == "computer.command.results").unwrap();
+    let error = result.1["results"][0]["error"].as_str().unwrap();
+    assert!(error.starts_with("user_screen"), "{error}");
+    assert!(r.handles.posted.borrow().is_empty());
+    // Set aside from the start: no picture of it leaves this computer.
+    let (results, h) = drive(&[json!({"op": "screens", "reserved": [[0, 0, 1280, 800]]})], click);
+    assert_eq!(results[0]["error"], "no_frame_mapping");
+    assert_eq!(*h.grabs.borrow(), 0);
 }
 
 #[test]

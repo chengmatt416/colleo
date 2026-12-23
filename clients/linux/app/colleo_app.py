@@ -666,6 +666,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         area = self.monitor()
         self.canvas.resize(area.width, area.height)
         self.canvas.move(area.x, area.y)
+        self.tell_windows()
+        self.changed()
 
     def set_words(self):
         own = UI.parent / "lang"  # the package's copy: the brain's wheel has none
@@ -1493,10 +1495,16 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             if c.shown
             else []
         )
-        told = (rects, focused, [] if self.settings["seeColleo"] else seen)
-        if told != self.told:
-            self.told = told
-            self.send({"op": "windows", "rects": rects, "focused": focused, "hide": told[2]})
+        told = (rects, focused, [] if self.settings["seeColleo"] else seen, self.teamwork.reserved())
+        if told == self.told:
+            return
+        ops = [{"op": "windows", "rects": rects, "focused": focused, "hide": told[2]}]
+        if not self.told or self.told[3] != told[3]:
+            ops.append({"op": "screens", "reserved": told[3]})
+        self.told = told
+        for op in ops:
+            self.send(op)
+            self.teamwork.tell(op)
 
     told = None
 

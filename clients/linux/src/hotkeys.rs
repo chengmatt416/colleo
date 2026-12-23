@@ -99,7 +99,16 @@ mod tests {
         let open = Shortcut::parse("super+shift+space").unwrap();
         assert_eq!((open.mask(), open.trigger().as_str()), (65, "SHIFT+LOGO+space"));
         assert_eq!(Shortcut::parse("f9").unwrap().mask(), 0);
-        for bad in ["f", "f13", "space", "shift+a", "ctrl+", "ctrl+a+b", "ctrl+escape", "ctrl+nokey"] {
+        for bad in [
+            "f",
+            "f13",
+            "space",
+            "shift+a",
+            "ctrl+",
+            "ctrl+a+b",
+            "ctrl+escape",
+            "ctrl+nokey",
+        ] {
             assert!(Shortcut::parse(bad).is_err(), "{bad}");
         }
     }

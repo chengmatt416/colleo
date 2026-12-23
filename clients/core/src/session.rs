@@ -16,7 +16,7 @@ use crate::lines::{self, Line};
 use crate::media::{self, MediaKind};
 use crate::owner;
 use crate::plan::{self, Mapping};
-use crate::privacy::{self, CaptureScope, FrameGuard, TargetBinding};
+use crate::privacy::{self, CaptureScope, FrameGuard, TargetBinding, WindowInfo};
 use crate::protocol::*;
 use crate::safety::{self, ConfirmPolicy, Decision, InputArbiter, UserEvent};
 use crate::transport::{Incoming, Transport};
@@ -167,6 +167,13 @@ fn refusal_hint(events: &[plan::PlannedEvent]) -> Option<&'static str> {
     }
 }
 
+/// The refusal the Mac app gives (Displays.reservedRefusal).
+const USERS_SCREEN: &str = "user_screen: the user keeps that screen for themselves. Work in a window on another screen, or ask them to move this one.";
+
+fn within(r: &[f64; 4], x: f64, y: f64) -> bool {
+    x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3]
+}
+
 /// See [`Client::peek`].
 pub struct Peek {
     pub jpeg: Vec<u8>,
@@ -223,6 +230,10 @@ pub struct Client<T: Transport> {
     takeover: bool,
     /// Colleo's own windows, in global points: Drive never clicks there.
     own_windows: Vec<[f64; 4]>,
+    /// Displays the user keeps for themselves or for a page of the app.
+    reserved: Vec<[f64; 4]>,
+    /// Full screen: the display this session looks at.
+    looks_at: Option<u32>,
     /// One of Colleo's own windows has the keyboard.
     own_focus: bool,
     audio_seq: u32,
@@ -263,6 +274,8 @@ impl<T: Transport> Client<T> {
             takeover_allowed: false,
             takeover: false,
             own_windows: Vec::new(),
+            reserved: Vec::new(),
+            looks_at: None,
             own_focus: false,
             audio_seq: 0,
         }
@@ -297,6 +310,88 @@ impl<T: Transport> Client<T> {
     pub fn set_own_windows(&mut self, rects: Vec<[f64; 4]>, focused: bool) {
         self.own_windows = rects;
         self.own_focus = focused;
+    }
+
+    pub fn set_reserved(&mut self, rects: Vec<[f64; 4]>) {
+        self.reserved = rects;
+    }
+
+    fn is_reserved(&self, r: [f64; 4]) -> bool {
+        let (x, y) = (r[0] + r[2] / 2.0, r[1] + r[3] / 2.0);
+        self.reserved.iter().any(|a| within(a, x, y))
+    }
+
+    /// The display to capture and its bounds. One app: where its front window
+    /// is. The whole screen: where the user was when the session began. Never
+    /// one that is set aside.
+    fn look_at(&mut self, windows: &[WindowInfo]) -> Result<(u32, [f64; 4]), String> {
+        let displays = self.b.capture.displays();
+        let chosen = self.cfg.scope.display();
+        let display = match self.binding() {
+            _ if self.cfg.ui.is_none() => chosen, // the headless clients said which
+            Some(target) => privacy::private_display(target, &displays, windows).unwrap_or(chosen),
+            None => {
+                let pointer = match self.looks_at {
+                    None => self.desktop.as_mut().map(|d| d().0),
+                    Some(_) => None,
+                };
+                let bounds = |d: &DisplayInfo| [d.origin[0], d.origin[1], d.width_pt, d.height_pt];
+                let free: Vec<_> = displays.iter().filter(|d| !self.is_reserved(bounds(d))).collect();
+                let one = |id: u32| free.iter().find(|d| d.id == id);
+                let there = pointer.and_then(|p| free.iter().find(|d| within(&bounds(d), p.x, p.y)));
+                let id = self
+                    .looks_at
+                    .and_then(one)
+                    .or(there)
+                    .or_else(|| one(chosen))
+                    .or(free.first());
+                self.looks_at = id.map(|d| d.id);
+                self.looks_at.unwrap_or(chosen)
+            }
+        };
+        let bounds = self.b.capture.display_bounds(display).ok_or("unknown display")?;
+        if self.is_reserved(bounds) {
+            return Err(USERS_SCREEN.into());
+        }
+        Ok((display, bounds))
+    }
+
+    /// Input for a display that is set aside is refused, whatever the brain planned.
+    fn refuse_reserved(&mut self, events: &[plan::PlannedEvent]) -> Result<(), String> {
+        use plan::PlannedEvent as E;
+        if self.reserved.is_empty() {
+            return Ok(());
+        }
+        let keys = events
+            .iter()
+            .any(|e| matches!(e, E::KeyDown { .. } | E::Unicode { .. }));
+        let points = events.iter().any(|e| match e {
+            E::MouseMove { x, y } => self.reserved.iter().any(|a| within(a, *x, *y)),
+            _ => false,
+        });
+        if points || (keys && self.typing_there()) {
+            return Err(USERS_SCREEN.into());
+        }
+        Ok(())
+    }
+
+    /// The front window of the app that gets the keys is on a display that is set aside.
+    fn typing_there(&mut self) -> bool {
+        if self.reserved.is_empty() {
+            return false;
+        }
+        let front = match self.mode() {
+            Mode::Drive => self.desktop.as_mut().and_then(|d| d().1),
+            _ => None,
+        };
+        let Some(app) = front.or(self.binding()) else {
+            return false;
+        };
+        let windows = self.b.capture.windows();
+        let window = windows
+            .iter()
+            .find(|w| w.owner == app && w.on_screen && w.rect[2] >= 120.0 && w.rect[3] >= 90.0);
+        window.is_some_and(|w| self.is_reserved(w.rect))
     }
 
     /// An event the user caused in the app. The caller checks the kind
@@ -390,9 +485,10 @@ impl<T: Transport> Client<T> {
             return Ok(None);
         }
         self.b.capture.refresh();
-        let display = self.cfg.scope.display();
-        let bounds = self.b.capture.display_bounds(display).ok_or("unknown display")?;
         let windows = self.b.capture.windows();
+        let Ok((display, bounds)) = self.look_at(&windows) else {
+            return Ok(None);
+        };
         let Ok(plan) = privacy::plan_capture(&self.cfg.scope, bounds, &windows) else {
             return Ok(None);
         };
@@ -542,9 +638,15 @@ impl<T: Transport> Client<T> {
         // Live layout first (#748): bounds, windows and input must agree
         // with the OS right now, not with startup coordinates.
         self.b.capture.refresh();
-        let display = self.cfg.scope.display();
-        let bounds = self.b.capture.display_bounds(display).ok_or("unknown display")?;
         let windows = self.b.capture.windows();
+        let (display, bounds) = match self.look_at(&windows) {
+            Ok(found) => found,
+            Err(why) if why == USERS_SCREEN => {
+                self.log.push(format!("no frame: {why}"));
+                return Ok(false);
+            }
+            Err(why) => return Err(why),
+        };
         let plan = match privacy::plan_capture(&self.cfg.scope, bounds, &windows) {
             Ok(p) => p,
             Err(why) => {
@@ -928,6 +1030,9 @@ impl<T: Transport> Client<T> {
         if mode == Mode::Drive {
             self.refuse_own_windows(&events)?;
         }
+        if mode != Mode::DryRun {
+            self.refuse_reserved(&events)?;
+        }
         if mode == Mode::DryRun {
             let planned: Vec<String> = events.iter().map(ToString::to_string).collect();
             return Ok(json!({ "via": "dry-run", "planned": planned }));
@@ -963,8 +1068,7 @@ impl<T: Transport> Client<T> {
         for e in events {
             match e {
                 E::MouseMove { x, y } => {
-                    let inside = |r: &[f64; 4]| *x >= r[0] && *y >= r[1] && *x < r[0] + r[2] && *y < r[1] + r[3];
-                    if self.own_windows.iter().any(inside) {
+                    if self.own_windows.iter().any(|r| within(r, *x, *y)) {
                         return Err("bad_command: that is Colleo's own window, which only the user may use".into());
                     }
                 }
@@ -1116,6 +1220,9 @@ impl<T: Transport> Client<T> {
                 AxAction::Insert(_) => "insert",
             };
             return Ok(json!({ "via": "dry-run", "planned": [format!("ax {verb} #{n}")], "element": read_back }));
+        }
+        if self.typing_there() {
+            return Err(USERS_SCREEN.into());
         }
         let via = self.b.ax.act(target, &current, &action)?;
         Ok(json!({ "via": via, "element": read_back }))

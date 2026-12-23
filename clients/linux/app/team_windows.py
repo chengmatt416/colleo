@@ -81,6 +81,12 @@ class TeamWindows:
         all_, _, key, _ = self.plan()
         return next(d["monitor"] for d in all_ if d["key"] == key)
 
+    def reserved(self):
+        """The displays agents leave alone, as the client counts: in pixels."""
+        all_, _, _, keys = self.plan()
+        k = self.ui.scale
+        return [[d[n] * k for n in ("x", "y", "w", "h")] for d in all_ if d["key"] in keys]
+
     def screen_list(self):
         """For the settings: what each display is for."""
         all_, roles, _, _ = self.plan()
@@ -200,6 +206,11 @@ class TeamWindows:
 
     # ---- the apps colleagues work in
 
+    def tell(self, op):
+        """Where our own windows are and which displays to leave alone, for their sessions too."""
+        for desk in self.desks.values():
+            desk.client.send(op)
+
     def desk(self, d):
         """A colleague works in one app beside the others: a Background session of its own."""
         ui, who = self.ui, d["who"]
@@ -235,8 +246,8 @@ class TeamWindows:
             desk.ratio = w[3] / max(1, w[2])
             return self.show_picture(who, e)
         if e["event"] == "ready":
-            ui = self.ui
-            client.send({"op": "windows", "rects": [], "focused": False, "hide": (ui.told or ([], False, []))[2]})
+            self.ui.told = None  # it knows nothing about our windows
+            self.ui.tell_windows()
         self.ui.app.desk_event(who, e)
 
     def gone(self, who, client):
