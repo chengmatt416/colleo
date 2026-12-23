@@ -47,7 +47,10 @@ NOT_OURS = re.compile("sky" + "dive|free" + "fall|open" + "sky|hey" + "clicky", 
 def test_no_page_leans_on_another_products_name():
     root = Path(__file__).resolve().parents[1]
     files = [*pages(), root / "README.md", root / "CONTRIBUTING.md", root / "SECURITY.md"]
-    assert [p.name for p in files if NOT_OURS.search(p.read_text(encoding="utf-8"))] == []
+    # One line says what Colleo is based on. The name stands nowhere else.
+    credit = re.compile(r"^Colleo is based on the open-source project \[.*$", re.M)
+    assert len(credit.findall((root / "README.md").read_text(encoding="utf-8"))) == 1
+    assert [p.name for p in files if NOT_OURS.search(credit.sub("", p.read_text(encoding="utf-8")))] == []
 
 
 def test_llms_txt_says_colleo_is_not_macos_only():
