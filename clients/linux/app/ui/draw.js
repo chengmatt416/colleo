@@ -1,7 +1,7 @@
 "use strict";
 // Drawings over the screen, the companion, the plan's sticky note and the live
 // preview (DrawLayer.swift, BuddyViews.swift, PlanViews.swift). The page to be
-// is in the address: #draw, #companion, #note, #preview.
+// is in the address: #draw, #companion, #note, #preview, #hands.
 
 const PAGE = location.hash.slice(1);
 const root = h("div");
@@ -245,6 +245,14 @@ const PAGES = {
     rects();
   },
 
+  // A phone has the mouse and keyboard, with a way to end it (HandsPill.swift).
+  hands(s) {
+    root.replaceChildren(h("div.hands.glass", { "data-hit": true, role: "status", onmousedown: (e) => { if (e.button === 0 && !e.target.closest("button")) post("drag"); } },
+      s.name === "iPad" ? svg("0 0 24 24", 17, 17, "M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM10 18h4") : icon.device(),
+      h("span", T("{0} controls this Mac", s.name)), h("button.btn", { onclick: () => post("hands_stop") }, T("Stop"))));
+    rects();
+  },
+
   preview(s) {
     if (!surface) root.append((surface = new Surface(s.who ? desk : own, { who: s.who, drag: () => post("drag") })).el);
     surface.show(s);
@@ -270,5 +278,5 @@ function projectNote({ project: p, others, people }) {
 let surface;
 const own = (what, more) => ({ size: () => post("preview_size"), take: () => post("preview_take"), hide: () => post("preview_hide"), steer: () => post("preview_nudge", more), nudge: () => post("ask", more), pause: () => post("pause"), resume: () => post("resume") })[what]();
 const desk = (what, more) => ({ size: () => post("desk_size"), steer: () => post("preview_nudge", more), nudge: () => post("team", { action: "say", text: more.text, to: [S.who] }) }[what] || (() => post("desk", { who: S.who, what: what === "resume" ? "pause" : what })))();
-if (PAGE === "note" || PAGE === "preview") watchRects(root);
+if (["note", "preview", "hands"].includes(PAGE)) watchRects(root);
 render = (s) => PAGES[PAGE](s);

@@ -179,7 +179,7 @@ fn xvfb_end_to_end() {
     let (mut monitor, tx) = ChannelMonitor::new();
     start_monitor(tx).unwrap();
     std::thread::sleep(Duration::from_millis(200));
-    let mut xtest = XTestInput::new(X11::connect().unwrap()).unwrap();
+    let mut xtest = colleo_linux::input::SystemInput::new(XTestInput::new(X11::connect().unwrap()).unwrap());
     let esc = [
         PlannedEvent::KeyDown { key: "escape".into() },
         PlannedEvent::KeyUp { key: "escape".into() },

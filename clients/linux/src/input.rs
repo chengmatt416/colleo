@@ -9,7 +9,7 @@
 
 use colleo_client_core::backend::Input;
 use colleo_client_core::lines::Button;
-use colleo_client_core::plan::PlannedEvent;
+use colleo_client_core::plan::{Held, PlannedEvent};
 use colleo_client_core::privacy::TargetBinding;
 use colleo_client_core::protocol::Mode;
 
@@ -98,6 +98,113 @@ impl Input for ElementsOnly {
             Mode::Background => Err(BACKGROUND_REFUSAL.into()),
             Mode::Drive => Err("bad_command: drive mode was not set up for this session".into()),
             Mode::DryRun | Mode::Guide => Err("bad_command: this mode posts nothing".into()),
+        }
+    }
+}
+
+/// A way to post system input: XTest or the RemoteDesktop portal.
+pub trait Post {
+    fn name(&self) -> &'static str;
+    fn op(&mut self, op: Op) -> Result<(), String>;
+    fn flush(&mut self) -> Result<(), String> {
+        Ok(())
+    }
+    /// Whether the user holds a modifier key; `ours` are held from here.
+    fn user_holds_modifier(&mut self, _ours: &[u32]) -> Result<bool, String> {
+        Ok(false)
+    }
+}
+
+/// Drive-mode input that knows what it holds down, so that a stop, a takeover,
+/// a failed post and the end of the session let go of it.
+pub struct SystemInput<P: Post> {
+    out: P,
+    held: Held,
+    /// The user's own input, from a paired phone: keys they hold are no reason to refuse.
+    pub theirs: bool,
+}
+
+impl<P: Post> SystemInput<P> {
+    pub fn new(out: P) -> Self {
+        SystemInput {
+            out,
+            held: Held::default(),
+            theirs: false,
+        }
+    }
+
+    fn send(&mut self, events: &[PlannedEvent]) -> Result<(), String> {
+        for e in events {
+            for op in ops(std::slice::from_ref(e))? {
+                self.out.op(op)?;
+            }
+            self.held.apply(e);
+        }
+        self.out.flush()
+    }
+
+    fn drop_held(&mut self, events: Vec<PlannedEvent>) -> Result<Vec<String>, String> {
+        let names = self.held.names();
+        // One that fails does not keep the others down.
+        let mut failed = Ok(());
+        for e in events {
+            failed = self.send(&[e]).and(failed);
+        }
+        self.held.clear();
+        failed.map(|()| names)
+    }
+}
+
+impl<P: Post> Input for SystemInput<P> {
+    fn name(&self) -> &'static str {
+        self.out.name()
+    }
+
+    fn post(
+        &mut self,
+        events: &[PlannedEvent],
+        mode: Mode,
+        target: Option<TargetBinding>,
+    ) -> Result<&'static str, String> {
+        if mode != Mode::Drive {
+            return ElementsOnly.post(events, mode, target);
+        }
+        ops(events)?; // nothing is posted when one of them can not be
+        if !self.theirs {
+            let ours: Vec<u32> = self
+                .held
+                .keys()
+                .iter()
+                .filter_map(|k| keysyms::keysym(k).ok())
+                .collect();
+            if self.out.user_holds_modifier(&ours)? {
+                return Err("bad_command: the user holds a modifier key".into());
+            }
+        }
+        if let Err(e) = self.send(events) {
+            let _ = self.let_go();
+            return Err(e);
+        }
+        Ok("hid-events")
+    }
+
+    fn held(&self) -> Vec<String> {
+        self.held.names()
+    }
+
+    fn release_all(&mut self) -> Result<Vec<String>, String> {
+        self.drop_held(self.held.release_events())
+    }
+
+    fn let_go(&mut self) -> Result<Vec<String>, String> {
+        self.drop_held(self.held.let_go_events())
+    }
+}
+
+impl<P: Post> Drop for SystemInput<P> {
+    fn drop(&mut self) {
+        if !self.held.is_empty() {
+            let _ = self.let_go();
         }
     }
 }
@@ -192,5 +299,101 @@ mod tests {
         let r = i.post(&[PlannedEvent::MouseMove { x: 1.0, y: 1.0 }], Mode::Background, None);
         assert_eq!(r, Err(BACKGROUND_REFUSAL.into()));
         assert!(i.post(&[], Mode::Guide, None).is_err());
+    }
+
+    #[derive(Default)]
+    struct Out {
+        ops: Vec<Op>,
+        user: Vec<u32>,
+        fail: Option<usize>,
+    }
+
+    impl Post for Out {
+        fn name(&self) -> &'static str {
+            "test"
+        }
+        fn op(&mut self, op: Op) -> Result<(), String> {
+            if self.fail == Some(self.ops.len()) {
+                self.fail = None;
+                return Err("gone".into());
+            }
+            self.ops.push(op);
+            Ok(())
+        }
+        fn user_holds_modifier(&mut self, ours: &[u32]) -> Result<bool, String> {
+            Ok(self.user.iter().any(|k| !ours.contains(k)))
+        }
+    }
+
+    fn down_at(x: f64) -> [PlannedEvent; 2] {
+        [
+            PlannedEvent::MouseMove { x, y: 5.0 },
+            PlannedEvent::MouseDown { button: Button::Left },
+        ]
+    }
+
+    #[test]
+    fn a_stop_lets_go_of_the_button_where_it_went_down_and_of_every_key() {
+        let mut i = SystemInput::new(Out::default());
+        i.post(&down_at(10.0), Mode::Drive, None).unwrap();
+        let ctrl = PlannedEvent::KeyDown { key: "ctrl".into() };
+        i.post(&[PlannedEvent::MouseMove { x: 90.0, y: 5.0 }, ctrl], Mode::Drive, None)
+            .unwrap();
+        assert_eq!(i.held(), ["ctrl", "mouse_left"]);
+        i.out.ops.clear();
+        assert_eq!(i.let_go().unwrap().len(), 2);
+        assert_eq!(
+            i.out.ops,
+            [
+                Op::Motion { x: 10.0, y: 5.0 },
+                Op::Button {
+                    button: Button::Left,
+                    press: false
+                },
+                Op::Key {
+                    keysym: 0xffe3,
+                    press: false
+                },
+            ]
+        );
+        assert!(i.held().is_empty());
+    }
+
+    #[test]
+    fn a_post_that_fails_part_way_leaves_nothing_down() {
+        let mut i = SystemInput::new(Out {
+            fail: Some(3),
+            ..Out::default()
+        });
+        let mut all = down_at(10.0).to_vec();
+        all.extend([
+            PlannedEvent::MouseMove { x: 20.0, y: 5.0 },
+            PlannedEvent::MouseMove { x: 30.0, y: 5.0 },
+        ]);
+        assert_eq!(i.post(&all, Mode::Drive, None), Err("gone".into()));
+        assert!(i.held().is_empty());
+        assert_eq!(
+            i.out.ops.last(),
+            Some(&Op::Button {
+                button: Button::Left,
+                press: false
+            })
+        );
+    }
+
+    #[test]
+    fn only_a_modifier_that_the_user_holds_stops_the_agent() {
+        let mut i = SystemInput::new(Out::default());
+        i.post(&[PlannedEvent::KeyDown { key: "ctrl".into() }], Mode::Drive, None)
+            .unwrap();
+        i.out.user = vec![0xffe3];
+        assert!(
+            i.post(&down_at(1.0), Mode::Drive, None).is_ok(),
+            "ctrl is held from here"
+        );
+        i.out.user = vec![0xffe1];
+        assert!(i.post(&down_at(1.0), Mode::Drive, None).is_err());
+        i.theirs = true;
+        assert!(i.post(&down_at(1.0), Mode::Drive, None).is_ok());
     }
 }

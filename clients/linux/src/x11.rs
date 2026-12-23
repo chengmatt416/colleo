@@ -11,10 +11,9 @@ use std::collections::{HashMap, HashSet};
 use std::sync::mpsc::Sender;
 use std::time::Instant;
 
-use colleo_client_core::backend::{Capture, Frame, Input};
-use colleo_client_core::plan::PlannedEvent;
+use colleo_client_core::backend::{Capture, Frame};
 use colleo_client_core::privacy::{CapturePlan, ProcessProbe, TargetBinding, WindowInfo};
-use colleo_client_core::protocol::{DisplayInfo, Mode};
+use colleo_client_core::protocol::DisplayInfo;
 use x11rb::connection::{Connection, RequestConnection};
 use x11rb::protocol::Event;
 use x11rb::protocol::composite::{self, ConnectionExt as _};
@@ -777,9 +776,9 @@ impl XTestInput {
         Ok(XTestInput { x })
     }
 
-    fn user_holds_modifier(&self) -> Result<bool, String> {
+    fn modifier_down(&self, ours: &[u32]) -> Result<bool, String> {
         let keys = self.x.conn.query_keymap().map_err(e)?.reply().map_err(e)?.keys;
-        for sym in keysyms::MODIFIERS {
+        for sym in keysyms::MODIFIERS.into_iter().filter(|s| !ours.contains(s)) {
             for (code, _) in self.x.keycodes_for(sym)? {
                 if keys[(code / 8) as usize] & (1 << (code % 8)) != 0 {
                     return Ok(true);
@@ -850,51 +849,45 @@ impl XTestInput {
     }
 }
 
-impl Input for XTestInput {
+impl input::Post for XTestInput {
     fn name(&self) -> &'static str {
         "xtest"
     }
 
-    fn post(
-        &mut self,
-        events: &[PlannedEvent],
-        mode: Mode,
-        target: Option<TargetBinding>,
-    ) -> Result<&'static str, String> {
-        if mode != Mode::Drive {
-            return input::ElementsOnly.post(events, mode, target);
-        }
-        if self.user_holds_modifier()? {
-            return Err("bad_command: the user holds a modifier key".into());
-        }
-        for op in input::ops(events)? {
-            match op {
-                Op::Motion { x, y } => {
-                    self.fake(xproto::MOTION_NOTIFY_EVENT, 0, x.floor() as i16, y.floor() as i16)?;
-                }
-                Op::Button { button, press } => {
-                    let kind = if press {
-                        xproto::BUTTON_PRESS_EVENT
-                    } else {
-                        xproto::BUTTON_RELEASE_EVENT
-                    };
-                    self.fake(kind, keysyms::x_button(button), 0, 0)?;
-                }
-                Op::Scroll { x_button, count } => {
-                    for _ in 0..count {
-                        self.fake(xproto::BUTTON_PRESS_EVENT, x_button, 0, 0)?;
-                        self.fake(xproto::BUTTON_RELEASE_EVENT, x_button, 0, 0)?;
-                    }
-                }
-                Op::Key { keysym, press } => self.key(keysym, press)?,
-                Op::Sleep { ms } => {
-                    self.x.conn.flush().map_err(e)?;
-                    std::thread::sleep(std::time::Duration::from_millis(ms));
+    fn user_holds_modifier(&mut self, ours: &[u32]) -> Result<bool, String> {
+        self.modifier_down(ours)
+    }
+
+    fn op(&mut self, op: Op) -> Result<(), String> {
+        match op {
+            Op::Motion { x, y } => {
+                self.fake(xproto::MOTION_NOTIFY_EVENT, 0, x.floor() as i16, y.floor() as i16)?;
+            }
+            Op::Button { button, press } => {
+                let kind = if press {
+                    xproto::BUTTON_PRESS_EVENT
+                } else {
+                    xproto::BUTTON_RELEASE_EVENT
+                };
+                self.fake(kind, keysyms::x_button(button), 0, 0)?;
+            }
+            Op::Scroll { x_button, count } => {
+                for _ in 0..count {
+                    self.fake(xproto::BUTTON_PRESS_EVENT, x_button, 0, 0)?;
+                    self.fake(xproto::BUTTON_RELEASE_EVENT, x_button, 0, 0)?;
                 }
             }
+            Op::Key { keysym, press } => self.key(keysym, press)?,
+            Op::Sleep { ms } => {
+                self.x.conn.flush().map_err(e)?;
+                std::thread::sleep(std::time::Duration::from_millis(ms));
+            }
         }
-        self.x.conn.sync().map_err(e)?;
-        Ok("hid-events")
+        Ok(())
+    }
+
+    fn flush(&mut self) -> Result<(), String> {
+        self.x.conn.sync().map_err(e)
     }
 }
 

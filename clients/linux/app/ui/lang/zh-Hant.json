@@ -50,6 +50,7 @@
  "Highlighted": "標示了",
  "Hold to talk.": "按住說話。",
  "Install Codex": "安裝 Codex",
+ "Install Ollama and a small model, such as llama3.2, to use this.": "要使用這項功能，請先安裝 Ollama 和一個小型模型，例如 llama3.2。",
  "Its log is in {0}": "紀錄檔在 {0}",
  "Kept as {0} in your login keyring.": "以 {0} 存在你的登入鑰匙圈。",
  "Key checked and saved in your keyring.": "金鑰檢查過了，已存進你的鑰匙圈。",
@@ -127,8 +128,10 @@
  "Your talk shortcut is now {0}. This computer uses {1} already. Change it in Settings > Shortcuts.": "你的說話鍵現在是 {0}。這台電腦已經用掉 {1}。可以在「設定」>「快速鍵」更改。",
  "Your team starts with Colleo. Connect first.": "你的團隊會和 Colleo 一起啟動，請先連線。",
  "Your turn": "換你了",
+ "{0} is not sure enough about simple steps. Try another model in Ollama.": "{0} 連簡單的步驟都判斷不準。請在 Ollama 換一個模型試試。",
  "{0} is used by this Mac for {1}.": "這台電腦用 {0} 來做這件事：{1}。",
  "{0} of {1} allowed": "已允許 {0} 項，共 {1} 項",
+ "{0} on this computer decides which steps need your OK. Turn it off on a slower computer; simple word rules decide then.": "由這台電腦上的 {0} 決定哪些步驟需要你同意。電腦比較慢的話可以關掉，改由簡單的文字規則決定。",
  "{0} stops everything. Colleo adds it to your keyboard shortcuts; without it, it only plans and points.": "{0} 可停止一切。Colleo 會把它加到你的鍵盤快速鍵；沒有它，Colleo 只能規劃和指引。",
  "{0}: {1} measured in the planner benchmark through another provider ({2}).": "{0}：{1} 是透過另一家服務在規劃基準測試中測得的（{2}）。",
  "“{0}” already means something here. Choose another name.": "「{0}」在這裡已經有別的意思，請換一個名字。"

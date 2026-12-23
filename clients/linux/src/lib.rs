@@ -41,6 +41,7 @@ pub mod portal;
 pub mod proc;
 pub mod secure;
 pub mod target;
+pub mod typing;
 pub mod windows;
 
 #[cfg(target_os = "linux")]
@@ -85,6 +86,7 @@ pub fn disclosure(a: &Args) -> String {
 /// The real backends for one run, with the app instance `--private` resolved
 /// to and the user-input monitor (None when none could start).
 pub struct Real {
+    pub hands: colleo_client_core::session::LendHands,
     pub backends: Backends,
     pub target: Option<TargetBinding>,
     pub monitor: Option<ChannelMonitor>,
@@ -221,7 +223,7 @@ pub fn main() -> i32 {
 pub fn real_backends(mode: Mode, private: Option<&str>) -> Result<Real, String> {
     #[cfg(target_os = "linux")]
     {
-        linux::build(mode, private, false)
+        linux::build(mode, private, false, false)
     }
     #[cfg(not(target_os = "linux"))]
     {
@@ -238,7 +240,12 @@ mod linux {
     use colleo_client_core::privacy::{AxNode, ProcessProbe};
     use colleo_client_core::protocol::AxElement;
 
+    use colleo_client_core::hands::HandsBackend;
+    use colleo_client_core::session::LendHands;
+    use std::time::{Duration, Instant};
+
     use crate::display::{self, DisplayServer};
+    use crate::input::SystemInput;
     use crate::proc::ProcProbe;
     use crate::target::{self, Candidate};
 
@@ -310,7 +317,7 @@ mod linux {
 
     /// The OS side of one app session.
     pub fn app_parts(hello: &colleo_client_core::app::Hello) -> Result<colleo_client_core::app::Parts, String> {
-        let real = build(hello.mode, hello.private.as_deref(), hello.takeover)?;
+        let real = build(hello.mode, hello.private.as_deref(), hello.takeover, hello.hands)?;
         let on_x11 = display::detect(&|k| std::env::var(k).ok()) == DisplayServer::X11;
         let monitor = match real.monitor {
             // The app bound a system shortcut that stops the agent.
@@ -340,10 +347,46 @@ mod linux {
             // Lending the pointer needs XTest and a view of the user's own
             // input, so that touching the mouse takes it back.
             takeover: on_x11,
+            hands: Some(real.hands),
         })
     }
 
-    pub fn build(mode: Mode, private: Option<&str>, lend_pointer: bool) -> Result<Real, String> {
+    fn hands_with<P: input::Post + 'static>(mut input: SystemInput<P>) -> HandsBackend {
+        input.theirs = true;
+        let (mut asked, mut locked) = (None::<Instant>, false);
+        let mut method = crate::typing::InputMethod::default();
+        HandsBackend {
+            input: Box::new(input),
+            locked: Box::new(move || {
+                // A phone sends sixty things a second.
+                if asked.is_none_or(|t| t.elapsed() > Duration::from_millis(300)) {
+                    locked = screen_locked();
+                    asked = Some(Instant::now());
+                }
+                locked
+            }),
+            plain: Box::new(move |on| method.rest(on)),
+        }
+    }
+
+    /// The lock screen takes no input from a phone. What the login manager says.
+    fn screen_locked() -> bool {
+        let ask = || -> zbus::Result<bool> {
+            let conn = zbus::blocking::connection::Builder::system()?
+                .method_timeout(Duration::from_millis(500))
+                .build()?;
+            zbus::blocking::Proxy::new(
+                &conn,
+                "org.freedesktop.login1",
+                "/org/freedesktop/login1/session/auto",
+                "org.freedesktop.login1.Session",
+            )?
+            .get_property("LockedHint")
+        };
+        ask().unwrap_or(false)
+    }
+
+    pub fn build(mode: Mode, private: Option<&str>, lend_pointer: bool, hands: bool) -> Result<Real, String> {
         let server = display::detect(&|k| std::env::var(k).ok());
         let probe = ProcProbe;
         let (monitor, tx) = ChannelMonitor::new();
@@ -380,7 +423,7 @@ mod linux {
                 // XTest refuses anything but Drive itself, so a Background
                 // session that may be lent the pointer still acts on elements.
                 let input: Box<dyn Input> = if mode == Mode::Drive || (lend_pointer && mode == Mode::Background) {
-                    Box::new(x11::XTestInput::new(x11::X11::connect()?)?)
+                    Box::new(SystemInput::new(x11::XTestInput::new(x11::X11::connect()?)?))
                 } else {
                     Box::new(input::ElementsOnly)
                 };
@@ -390,6 +433,10 @@ mod linux {
                 };
                 let places = x11::X11::connect()?;
                 Ok(Real {
+                    hands: Box::new(|| {
+                        let xtest = x11::XTestInput::new(x11::X11::connect()?)?;
+                        Ok(hands_with(SystemInput::new(xtest)))
+                    }),
                     backends: Backends {
                         capture: Box::new(capture),
                         ax: ax_backend(atspi, Some(Box::new(move |pid| places.placed(pid)))),
@@ -408,12 +455,18 @@ mod linux {
                     })?),
                     _ => None,
                 };
-                let mut session = portal_dbus::Portal::connect()?.start(target.is_some(), mode == Mode::Drive)?;
+                let mut session =
+                    portal_dbus::Portal::connect()?.start(target.is_some(), mode == Mode::Drive || hands)?;
                 let frames = frame_source(session.fd.take().ok_or("no PipeWire remote")?, &session.stream)?;
                 let session = std::rc::Rc::new(session);
+                let theirs = (mode == Mode::Drive || hands).then(|| session.clone());
+                let lend: LendHands = Box::new(move || {
+                    let session = theirs.clone().ok_or("the desktop was not asked for the pointer")?;
+                    Ok(hands_with(SystemInput::new(portal_dbus::RemoteInput::new(session))))
+                });
                 let capture = portal_dbus::PortalCapture::new(session.clone(), frames, target, Some(watched(None)));
                 let input: Box<dyn Input> = if mode == Mode::Drive {
-                    Box::new(portal_dbus::RemoteInput::new(session))
+                    Box::new(SystemInput::new(portal_dbus::RemoteInput::new(session)))
                 } else {
                     Box::new(input::ElementsOnly)
                 };
@@ -424,6 +477,7 @@ mod linux {
                         Err(err) => (None, Some(err)),
                     };
                 Ok(Real {
+                    hands: lend,
                     backends: Backends {
                         capture: Box::new(capture),
                         ax: ax_backend(atspi, None),

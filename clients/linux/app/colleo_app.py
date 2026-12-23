@@ -70,6 +70,7 @@ PAGES = {
 }  # fmt: skip
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
 BAR = (728, 28 + 57 + 4 * 67 + 48)
+HANDS = (460, 84)  # the pill that says a phone has the mouse
 TALK = (584, 760)
 
 
@@ -419,6 +420,9 @@ class Port(core.Port):
     def changed(self):
         self.ui.changed()
 
+    def asks_for_pointer(self):
+        return desktop.wayland()
+
     def front_app(self):
         return self.ui.front_app()
 
@@ -606,6 +610,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.note = Floating(self, "draw", "note", (306, 560), through=True)
         self.preview = Floating(self, "draw", "preview", [n + 2 * preview.EDGE for n in preview.SMALL], focusable=True)
         self.pip = preview.Preview(self, self.preview)
+        self.hands = Floating(self, "draw", "hands", HANDS)
         area = (
             Gdk.Display.get_default().get_primary_monitor() or Gdk.Display.get_default().get_monitor(0)
         ).get_geometry()
@@ -663,6 +668,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         else:
             self.talk.move(a.x + a.width - TALK[0], a.y + 24)
         self.work = a
+        self.hands.move(a.x + (a.width - HANDS[0]) // 2, a.y + a.height - HANDS[1])
         self.pip.place()
         area = self.monitor()
         self.canvas.resize(area.width, area.height)
@@ -801,7 +807,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         if view is self.preview:
             self.pip.start_drag()
             GLib.timeout_add(16, self.pip.dragged)
-        elif self.teamwork.desk_of(view):
+        elif view is self.hands or self.teamwork.desk_of(view):
             x, y = self.pointer()
             grip = (x - view.place[0], y - view.place[1])
 
@@ -1031,6 +1037,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                     "flip": self.companion.flip,
                 },
             )
+        if self.app.hands:
+            self.give(self.hands, {"name": self.app.hands})
+        self.hands.show(bool(self.app.hands))
         self.teamwork.update()
         if any(name in self.windows for name in ("settings", "setup")):
             state = self.settings_state()
@@ -1131,6 +1140,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             apps = sorted({a["name"] for a in computer.apps()} - {"colleo-app", "python3"})
             mics = computer.microphones()
             heard = self.teamwork.voices.known()
+            self.app.judge.look()
 
             def done():
                 self.running_apps, self.mics = apps, mics
@@ -1158,6 +1168,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                 self.talk,
                 self.note,
                 self.preview,
+                self.hands,
                 self.canvas,
                 self.companion.view,
                 *self.teamwork.pages_open(),
@@ -1457,6 +1468,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.talk,
             self.note,
             self.preview,
+            self.hands,
             self.canvas,
             self.companion.view,
             *self.windows.values(),
@@ -1536,7 +1548,15 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         """Where our own windows are, so the client never takes a click on them for one of the user's in an app."""
         if not self.started or not self.client:
             return
-        own = (self.hud, self.talk, self.note, self.preview, self.canvas, *self.teamwork.pages_open(floating=True))
+        own = (
+            self.hud,
+            self.talk,
+            self.note,
+            self.preview,
+            self.hands,
+            self.canvas,
+            *self.teamwork.pages_open(floating=True),
+        )
         rects = [r for v in own for r in v.screen_rects()]
         k = self.scale
         for v in [*self.windows.values(), *(v for _, v in self.teamwork.filled.values())]:

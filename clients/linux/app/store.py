@@ -22,7 +22,9 @@ DEFAULTS = {
     "riskyConnections": [],
     "colleoAI": False,  # the signed-in account has the included AI
     "driveConsent": False,
+    "phoneControl": False,  # paired phones may use the mouse and keyboard (the brain keeps the real answer)
     "confirmRisky": False,  # Auto mode, as on the Mac
+    "smartSafety": True,  # a model on this computer names what a step does (judge.py)
     "countdown": 120,
     "showCompanion": True,
     "dismissOnSubmit": True,

@@ -12,6 +12,7 @@ use serde::Serialize;
 use serde_json::{Value, json};
 
 use crate::backend::{AxAction, Backends};
+use crate::hands::{Hands, HandsBackend};
 use crate::lines::{self, Line};
 use crate::media::{self, MediaKind};
 use crate::owner;
@@ -78,11 +79,15 @@ pub enum Feed {
     Voice(Vec<u8>),
     /// The user stopped or interrupted the agent on this computer.
     User(Decision),
+    /// This phone has the mouse and keyboard now; None: no phone has.
+    Hands { name: Option<String> },
 }
 
 /// Runs an `open "name"` line: Ok is what was opened (app, folder, url) and
 /// the app's name when it is one.
 pub type Opener = Box<dyn FnMut(&str) -> Result<(&'static str, Option<String>), String>>;
+/// System input for the user's own paired phone, or why there is none.
+pub type LendHands = Box<dyn FnMut() -> Result<HandsBackend, String>>;
 /// The pointer and the app instance in front.
 pub type Desktop = Box<dyn FnMut() -> (Point, Option<TargetBinding>, Option<String>)>;
 
@@ -243,6 +248,9 @@ pub struct Client<T: Transport> {
     looks_at: Option<u32>,
     /// One of Colleo's own windows has the keyboard.
     own_focus: bool,
+    /// The user's paired phone at this computer's mouse and keyboard.
+    hands: Option<Hands>,
+    lend_hands: Option<LendHands>,
     audio_seq: u32,
 }
 
@@ -340,6 +348,8 @@ impl<T: Transport> Client<T> {
             reserved: Vec::new(),
             looks_at: None,
             own_focus: false,
+            hands: None,
+            lend_hands: None,
             audio_seq: 0,
         }
     }
@@ -373,6 +383,87 @@ impl<T: Transport> Client<T> {
     pub fn set_own_windows(&mut self, rects: Vec<[f64; 4]>, focused: bool) {
         self.own_windows = rects;
         self.own_focus = focused;
+    }
+
+    pub fn set_hands(&mut self, lend: LendHands) {
+        self.lend_hands = Some(lend);
+    }
+
+    pub fn has_hands(&self) -> bool {
+        self.hands.is_some()
+    }
+
+    fn phone_hands(&mut self, data: &Value) -> Result<(), String> {
+        match data["on"].as_bool() {
+            Some(true) => {
+                self.let_go_of_hands();
+                let lent = match self.lend_hands.as_mut() {
+                    Some(lend) => lend().map(Hands::new).map(|mut h| (h.locked(), h)),
+                    None => Err("this client cannot".into()),
+                };
+                let problem = match lent {
+                    Err(why) => {
+                        self.log.push(format!("phone hands: {why}"));
+                        "Colleo may not use the mouse and keyboard yet. On your Mac, allow it in Settings, Permissions."
+                    }
+                    Ok((true, _)) => "Your Mac is locked. Unlock it there first.",
+                    Ok(_) if self.frames.is_empty() => "Your Mac does not send its screen yet. Try again in a moment.",
+                    Ok((_, hands)) => {
+                        self.hands = Some(hands);
+                        let name = data["name"].as_str().unwrap_or("Your phone").to_string();
+                        self.tell(Feed::Hands { name: Some(name) });
+                        return self.answer_phone(true, None);
+                    }
+                };
+                self.answer_phone(false, Some(problem))
+            }
+            Some(false) => {
+                self.let_go_of_hands();
+                Ok(())
+            }
+            None => {
+                let (Some(mut hands), Some(area)) = (self.hands.take(), self.frames.back().map(|f| f.1.region)) else {
+                    return Ok(());
+                };
+                if hands.locked() {
+                    self.hands = Some(hands);
+                    return self.stop_hands("Your Mac is locked.");
+                }
+                let t = self.now();
+                let mut outcome = Ok(());
+                let events = data["events"].as_array().map_or(&[][..], Vec::as_slice);
+                hands.play(events, area, &mut |kind| {
+                    if let Err(e) = self.on_user_event(UserEvent { kind, tag: 0, t }) {
+                        outcome = Err(e);
+                    }
+                });
+                self.hands = Some(hands);
+                outcome
+            }
+        }
+    }
+
+    /// Ended here: the phone is told why.
+    pub fn stop_hands(&mut self, why: &str) -> Result<(), String> {
+        if self.hands.is_none() {
+            return Ok(());
+        }
+        self.let_go_of_hands();
+        self.answer_phone(false, Some(why))
+    }
+
+    fn let_go_of_hands(&mut self) {
+        if self.hands.take().is_some() {
+            self.tell(Feed::Hands { name: None });
+        }
+    }
+
+    fn answer_phone(&mut self, ok: bool, text: Option<&str>) -> Result<(), String> {
+        let mut data = json!({ "action": "phone.hands", "ok": ok });
+        if let Some(text) = text {
+            data["text"] = json!(text);
+        }
+        self.send(ev::TEAM_COMMAND, &data)
     }
 
     pub fn set_reserved(&mut self, rects: Vec<[f64; 4]>) {
@@ -861,6 +952,14 @@ impl<T: Transport> Client<T> {
             Some(Incoming::Text(t)) => t,
         };
         let event = BrainEvent::parse(&text)?;
+        if let BrainEvent::Other(kind) = &event
+            && kind == ev::PHONE_HANDS
+        {
+            // What a phone types is for nobody else, not the interface either.
+            let env: Envelope = serde_json::from_str(&text).map_err(|e| format!("bad envelope: {e}"))?;
+            self.phone_hands(&env.data)?;
+            return Ok(Some(event));
+        }
         if self.cfg.ui.is_some()
             && !matches!(
                 event,

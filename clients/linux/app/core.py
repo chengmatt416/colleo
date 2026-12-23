@@ -11,6 +11,7 @@ Behaviour follows app/Sources/ColleoApp/AppState.swift and BuddyModel.swift.
 import re
 import time
 
+import judge
 import models
 import store as stores
 from choosing import Choosing
@@ -56,6 +57,9 @@ class Port:
     def fly(self, x, y): ...
     def notify(self, title, text, sound=False): ...
     def focus_back(self): ...
+    def asks_for_pointer(self):  # the desktop puts it to the user when a session starts
+        return False
+
     def typing(self): ...  # -> whether the bar has the keyboard
     def speak(self, text): ...
     def voice(self, pcm): ...
@@ -148,11 +152,13 @@ class App(Choosing, Teaming, Wizard):
         self.remembered = set()
         self.stopped_by_user = set()
         self.phone = None
+        self.hands = None  # the phone that has the mouse and keyboard
         self.team_memory = []
         self.speech = {}  # model id -> missing, ready, failed or 0..1
         self.speech_working = None
         self.capture_problem = None
         self.focus = 0  # goes up when the bar should take the keyboard
+        self.judge = judge.Judge()
         self.init_wizard()
         self.confirm_waits = {}
         self.init_choosing()
@@ -190,12 +196,16 @@ class App(Choosing, Teaming, Wizard):
         s = self.settings
         if self.looking:
             return {"op": "hello", "mode": "dry-run", "look": True, "capabilities": ["draw", "draw.visible"]}
+        can = [c for c in CAPABILITIES if s["drawingOn"] or not c.startswith("draw")]
+        if s["smartSafety"] and s["confirmRisky"] and not self.judge.missing:
+            can.append("judge")
+            self.port.work(self.judge.warm, lambda _: self.port.changed())
         return {
             "op": "hello", "mode": self.mode, "private": self.private, "private_name": self.bound,
             "drive_consent": s["driveConsent"],
             "takeover": self.mode == "background" and s["driveConsent"], "confirmations": s["confirmRisky"],
-            "app_notes": True, "also": self.also(),
-            "capabilities": [c for c in CAPABILITIES if s["drawingOn"] or not c.startswith("draw")],
+            "app_notes": True, "also": self.also(), "hands": s["phoneControl"],
+            "capabilities": can,
         }  # fmt: skip
 
     def also(self):
@@ -272,7 +282,7 @@ class App(Choosing, Teaming, Wizard):
         self.set_prompt(None)
         self.run_state = {"paused": False, "takeover": False, "reason": None}
         self.drop_plan()
-        self.consent = self.understood = None
+        self.consent = self.understood = self.hands = None
 
     def lost(self, why, again):
         if self.wizard_failed(why):
@@ -358,6 +368,12 @@ class App(Choosing, Teaming, Wizard):
         self.port.draw({"clear": True})
         if e["what"] == "stop":
             self.stopped()
+
+    def on_hands(self, e):
+        self.hands = e["name"]
+
+    def act_hands_stop(self):
+        self.port.send({"op": "stop_hands"})
 
     def on_voice(self, e):
         self.port.voice(e["pcm"])
@@ -564,9 +580,24 @@ class App(Choosing, Teaming, Wizard):
     def brain_team_phone(self, d):
         self.phone = d
         self.included_ai()
+        if d.get("state") == "on":
+            control = bool(d.get("screen") and d.get("control"))
+            if (
+                self.settings.set("phoneControl", control)
+                and control
+                and self.port.asks_for_pointer()
+                and not self.current
+            ):
+                self.reconnect()  # the desktop asks now, while the user is here
 
     def brain_phone_local(self, d):
         self.port.page(d["message"])
+
+    def brain_judge_request(self, d):
+        def said(kind):
+            self.send("judge.reply", judge_id=d["judge_id"], kind=kind)
+
+        self.port.work(lambda: self.judge.judge(d["step"], d["task"]), said)
 
     def brain_settings_set(self, d):
         """A paired phone changed one of the settings it was offered."""
@@ -576,6 +607,8 @@ class App(Choosing, Teaming, Wizard):
         value = d["value"]
         if item["kind"] == "pick":
             if value not in [o["value"] for o in item["options"]]:
+                return
+            if d["key"] == "mode" and value not in ("background", "guide"):
                 return
             default = stores.DEFAULTS.get(d["key"])
             value = type(default)(float(value)) if isinstance(default, (int, float)) else value
@@ -718,7 +751,8 @@ class App(Choosing, Teaming, Wizard):
 
     def act_begin(self):
         """The app's own start: first which model works here, then the session."""
-        self.pick_first_model(lambda: self.act_connect(quiet=True))
+        begin = lambda _=None: self.pick_first_model(lambda: self.act_connect(quiet=True))  # noqa: E731
+        self.port.work(self.judge.look, begin)
 
     def act_connect(self, quiet=False):
         """`quiet`: at the app's own start, where having no app to work in yet is no problem."""
@@ -983,12 +1017,13 @@ class App(Choosing, Teaming, Wizard):
     # ---- settings
 
     # A session is made with these; the others count at once.
-    SESSION = {"mode", "driveConsent", "confirmRisky", "captureMode", "privateApp", "drawingOn"}
+    SESSION = {"mode", "driveConsent", "confirmRisky", "smartSafety", "captureMode", "privateApp", "drawingOn"}
     BRAIN = {"provider", "model", "speechModel", "voiceSource", "voiceLanguage", "voiceLocal", "paidFallback"}
     # A paired phone may see and change these (PhoneSettings.swift): never
-    # what gives away the real pointer, a key, or "do not ask me".
+    # what gives away the real pointer, a key, or "do not ask me" (confirmRisky only decides what is listed).
     ON_PHONE = {"mode", "provider", "speed", "countdown", "planAutoAccept", "planAutoSeconds", "showPlanNote",
-                "showPreview", "drawingOn", "voiceOn", "memory"}  # fmt: skip
+                "showPreview", "drawingOn", "voiceOn", "memory", "confirmRisky", "smartSafety", "showIsland",
+                "dashboardMotion", "dashboardSounds"}  # fmt: skip
 
     def act_set(self, key, value):
         self.change(key, value)
@@ -1034,7 +1069,7 @@ class App(Choosing, Teaming, Wizard):
                 "options": [{"value": v, "title": t} for v, t in options],
             }  # fmt: skip
 
-        def switch(key, group, title, note=""):
+        def switch(key, group, title, note="", restarts=False):
             return {
                 "key": key,
                 "group": group,
@@ -1042,7 +1077,7 @@ class App(Choosing, Teaming, Wizard):
                 "note": note,
                 "kind": "switch",
                 "value": s[key],
-                "restarts": False,
+                "restarts": restarts,
             }
 
         modes = [("background", "Background"), ("guide", "Guide only")]
@@ -1060,8 +1095,11 @@ class App(Choosing, Teaming, Wizard):
             pick("speed", "How it works", "Speed", [("0", "Careful"), ("0.5", "Normal"), ("1", "Fast")]),
             pick("countdown", "Safety", "Wait for my answer",
                  [("30", "30 seconds"), ("60", "1 minute"), ("90", "90 seconds"), ("120", "2 minutes")]),
-            switch("planAutoAccept", "Work plans", "Start plans by themselves", "Risky steps ask either way."),
         ]  # fmt: skip
+        if s["confirmRisky"] and not self.judge.missing:
+            note = "Off: simple word rules decide what needs your OK."
+            out.append(switch("smartSafety", "Safety", "Smart safety check", note, True))
+        out.append(switch("planAutoAccept", "Work plans", "Start plans by themselves", "Risky steps ask either way."))
         if s["planAutoAccept"]:
             known = sorted({5, 10, 30, 60, 120, s["planAutoSeconds"]})
             out.append(
@@ -1070,18 +1108,23 @@ class App(Choosing, Teaming, Wizard):
         return [
             *out,
             switch("showPlanNote", "On the computer's screen", "Progress note"),
+            switch("showIsland", "On the computer's screen", "Island at the top"),
             switch("showPreview", "On the computer's screen", "Live preview"),
+            pick("dashboardMotion", "On the computer's screen", "Dashboard animations",
+                 [(m, m.capitalize()) for m in stores.CHOICES["dashboardMotion"]]),
+            switch("dashboardSounds", "On the computer's screen", "Sound for big moments",
+                   "When a project is finished or needs you."),
             switch("drawingOn", "On the computer's screen", "Draw guidance"),
             switch("voiceOn", "Voice and memory", "Speak answers aloud on the computer"),
             switch("memory", "Voice and memory", "Remember what matters to you"),
-        ]
+        ]  # fmt: skip
 
     def send_settings(self):
         self.send("settings.state", items=self.phone_settings())
 
     # ---- small helpers
 
-    def send(self, kind, **data):
+    def send(self, kind, /, **data):
         if self.status == "connected":
             self.port.send({"op": "send", "kind": kind, "data": data})
 
@@ -1219,5 +1262,6 @@ class App(Choosing, Teaming, Wizard):
             "speechTip": models.suggested_speech(), "ready": self.ready_engines, "speechWorking": self.speech_working, "spoken": models.SPOKEN, "status": self.status, "mode": self.mode,
             "memory": {"tasks": self.memory.tasks, "preferences": self.memory.preferences},
             "facts": self.team_memory, "phone": self.phone, "team": self.team, "shortcutNote": self.shortcut_note,
+            "judge": self.judge.missing and self.words(*self.judge.missing), "judgeModel": self.judge.model,
             "consent": self.consent, "recipients": ", ".join(self.ready.get("recipients") or []), "bound": self.bound,
         }  # fmt: skip

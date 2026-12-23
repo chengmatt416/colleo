@@ -202,10 +202,17 @@ function model() {
 }
 const btnSaid = (title, act) => h("button.btn.go", { onclick: act }, title);
 
+// Off and dim, with the reason under it, while no model on this computer can do it.
+function smart(v) {
+  const row = toggle("Smart safety check", S.judge || T("{0} on this computer decides which steps need your OK. Turn it off on a slower computer; simple word rules decide then.", S.judgeModel || ""), "smartSafety");
+  if (S.judge) { row.disabled = true; row.querySelector(".switch").classList.remove("on"); row.setAttribute("aria-checked", "false"); }
+  return row;
+}
 function safety() {
   const v = S.values;
   return [
-    sect("Approval mode", card(line("Action mode", null, segs([[true, "Permission (asks)"], [false, "Auto (runs)"]], v.confirmRisky, (x) => set("confirmRisky", x))))),
+    sect("Approval mode", card(line("Action mode", null, segs([[true, "Permission (asks)"], [false, "Auto (runs)"]], v.confirmRisky, (x) => set("confirmRisky", x))),
+      v.confirmRisky ? smart(v) : null)),
     sect("Permissions", card(S.permissions.map((p) => line(p.name, p.why, tag(p.ok, "Allowed", "Not yet"), p.act ? btn(p.act, () => post("permission", { id: p.id }), p.ok ? "" : "go") : null)))),
     more("safety",
       card(line("Wait for my answer", null, stepper(v.countdown, "s", 30, 120, 30, (n) => set("countdown", n))),

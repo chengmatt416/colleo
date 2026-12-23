@@ -107,7 +107,7 @@ impl Accessibility for FakeAccessibility {
 /// Records what would be posted and what the agent would hold. `fail_after`
 /// makes the next post stop after that many events, like a SendInput call
 /// that Windows cuts short; the fake then releases, as a real backend must.
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub struct FakeInput {
     pub posted: Rc<RefCell<Vec<(Mode, PlannedEvent)>>>,
     pub held: Rc<RefCell<Held>>,

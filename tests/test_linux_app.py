@@ -22,6 +22,7 @@ from colleo.config import DEFAULT_KEY_ENVS
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "clients/linux/app"
 NAMES = (
+    "judge",
     "models",
     "store",
     "core",
@@ -715,11 +716,11 @@ def test_what_works_already_is_picked_in_the_brains_own_order():
 def test_a_first_pick_waits_for_the_sign_ins_and_a_choice_of_the_user_stays(tmp_path):
     a, port = make(tmp_path, Port(keys=()))
     assert a.settings["provider"] == "Demo" and a.settings["pickedForMe"]
-    port.found = [({"codex": IN, "claude": OUT, "antigravity": NONE}, [])]
+    port.found = [None, ({"codex": IN, "claude": OUT, "antigravity": NONE}, [])]
     a.do({"a": "begin"})
     assert a.settings["provider"] == "ChatGPT plan" and port.brains[-1][0] == "chatgpt:default"
     a.do({"a": "set", "key": "provider", "value": "Demo"})
-    port.found = [({"codex": IN}, [])]
+    port.found = [None, ({"codex": IN}, [])]
     a.do({"a": "begin"})
     assert a.settings["provider"] == "Demo"
 
@@ -1152,3 +1153,111 @@ def test_the_app_starts_and_every_page_loads(tmp_path):
     assert f"steps {steps}" in out.stdout, "a page of the setup wizard is empty: " + out.stdout[-2000:]
     broken = re.search(r"[A-Za-z]Error:|CONSOLE JS ERROR|Traceback", out.stdout + out.stderr)
     assert not broken, out.stdout[-3000:] + out.stderr[-3000:]
+
+
+# ---- the safety check's model on this computer
+
+
+def judged(answers, tags=None, seen=None):
+    """A Judge whose Ollama gives these answers in turn."""
+    answers = iter(answers)
+
+    def ask(url, body=None, wait=1):
+        if seen is not None:
+            seen.append((url, body))
+        if body is None:
+            return {"models": tags or [{"name": "llama3.2:latest", "size": 2.0e9}]}
+        kind = next(answers)
+        if kind is None:
+            raise TimeoutError
+        return {"message": {"content": json.dumps({"kind": kind})}}
+
+    j = app.judge.Judge({}, ask)
+    j.look()
+    return j
+
+
+RIGHT = ["sends", "deletes", "pays", "ordinary", "ordinary"]
+
+
+def test_the_judge_only_takes_a_model_that_stays_on_this_computer():
+    tags = [
+        {"name": "gpt-oss:120b-cloud", "size": 384.0},
+        {"name": "far", "size": 2e9, "remote_host": "https://ollama.com:443"},
+        {"name": "nomic-embed-text", "size": 2e9},
+        {"name": "smollm:135m", "size": 9e7},
+        {"name": "qwen3:14b", "size": 8.9e9},
+        {"name": "llama3.2:3b", "size": 2e9},
+    ]
+    assert app.judge.fit(tags) == "llama3.2:3b"
+    assert app.judge.fit(tags[:4]) is None
+    seen = []
+    assert judged([], tags, seen).model == "llama3.2:3b"
+    assert seen[0][0] == "http://127.0.0.1:11434/api/tags"
+    assert app.judge.address({"COLLEO_OLLAMA_BASE_URL": "http://10.0.0.5:11434/v1"}) is None
+
+
+def test_the_judges_word_counts_only_once_it_has_shown_it_can():
+    j = judged([*RIGHT, "deletes", None])
+    assert j.judge("press #1", "x") is None  # not tried yet: the word rules decide
+    j.warm()
+    assert j.sure and j.judge("press #1", "x") == "deletes" and j.judge("press #1", "x") is None
+    j = judged(["ordinary"])
+    j.warm()
+    assert j.sure is False and j.judge("press #1", "x") is None and "llama3.2" in j.missing[1]
+    j = judged([None])
+    j.warm()
+    assert j.sure is None and not j.missing  # slow is not wrong
+
+
+def test_the_brain_may_ask_the_judge_when_the_user_wants_to_be_asked(tmp_path):
+    a, port = make(tmp_path)
+    a.judge = judged([*RIGHT, "sends"])
+    a.judge.warm()
+    assert "judge" not in a.greeting()["capabilities"]  # Auto: nothing is put to the user
+    a.settings.set("confirmRisky", True)
+    assert "judge" in a.greeting()["capabilities"]
+    assert [i["key"] for i in a.phone_settings() if i["group"] == "Safety"] == ["countdown", "smartSafety"]
+    a.settings.set("smartSafety", False)
+    assert "judge" not in a.greeting()["capabilities"]
+    a.status = "connected"
+    port.work = lambda fn, done: done(fn())
+    a.brain_judge_request({"judge_id": "j1", "step": "press #1", "task": "x"})
+    assert port.ops[-1]["kind"] == "judge.reply" and port.ops[-1]["data"] == {"judge_id": "j1", "kind": "sends"}
+
+
+def test_a_phone_sees_the_same_settings_as_with_the_mac(tmp_path):
+    a, _ = make(tmp_path)
+    keys = [i["key"] for i in a.phone_settings()]
+    assert keys == ["mode", "provider", "speed", "countdown", "planAutoAccept", "showPlanNote", "showIsland",
+                    "showPreview", "dashboardMotion", "dashboardSounds", "drawingOn", "voiceOn", "memory"]  # fmt: skip
+    a.brain_settings_set({"key": "dashboardMotion", "value": "calm"})
+    a.brain_settings_set({"key": "confirmRisky", "value": False})
+    assert a.settings["dashboardMotion"] == "calm"
+
+
+# ---- a phone at the mouse and keyboard
+
+
+def test_the_pill_names_the_phone_and_ends_it(tmp_path):
+    a, port = connected(tmp_path)
+    a.handle({"event": "hands", "name": "iPhone"})
+    assert a.hands == "iPhone"
+    a.do({"a": "hands_stop"})
+    assert port.ops[-1] == {"op": "stop_hands"}
+    a.handle({"event": "hands", "name": None})
+    assert a.hands is None
+
+
+def test_a_desktop_that_asks_for_the_pointer_asks_when_the_user_allows_phones(tmp_path):
+    a, port = connected(tmp_path)
+    on = {"state": "on", "screen": True, "control": True, "devices": []}
+    assert a.greeting()["hands"] is False
+    port.asks_for_pointer = lambda: True
+    a.brain_team_phone(on)
+    assert a.greeting()["hands"] is True and a.status == "connecting"
+    a.status = "connected"
+    a.brain_team_phone(on)
+    assert a.status == "connected", "once is enough"
+    a.brain_team_phone({"state": "off", "control": False})
+    assert a.settings["phoneControl"], "not known yet: what was stays"

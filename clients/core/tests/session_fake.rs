@@ -712,6 +712,65 @@ fn react_ends_with_its_stop_rule_and_lets_go_of_what_it_holds() {
 }
 
 #[test]
+fn a_phone_has_the_mouse_until_it_or_the_user_ends_it() {
+    use colleo_client_core::fakes::FakeInput;
+    use colleo_client_core::hands::HandsBackend;
+    use std::cell::RefCell;
+    use std::rc::Rc;
+    let ((mut c, mut brain, h), _) = drive_session_on(Some("linux"));
+    let (theirs, locked) = (FakeInput::default(), Rc::new(RefCell::new(true)));
+    let (input, lock) = (theirs.clone(), locked.clone());
+    c.set_hands(Box::new(move || {
+        let lock = lock.clone();
+        Ok(HandsBackend {
+            input: Box::new(input.clone()),
+            locked: Box::new(move || *lock.borrow()),
+            plain: Box::new(|_| {}),
+        })
+    }));
+    let say = |c: &mut Client<MemTransport>, brain: &mut Brain, data: Value| {
+        brain.say(ev::PHONE_HANDS, data);
+        c.pump(T).unwrap();
+        while let Some(Incoming::Text(t)) = brain.0.recv(Duration::from_millis(20)).unwrap() {
+            let v: Value = serde_json::from_str(&t).unwrap();
+            if v["type"] == ev::TEAM_COMMAND {
+                return v["data"].clone();
+            }
+        }
+        Value::Null
+    };
+    let r = say(&mut c, &mut brain, json!({"on": true, "name": "iPhone"}));
+    assert_eq!(
+        (r["action"].as_str(), r["ok"].as_bool()),
+        (Some("phone.hands"), Some(false))
+    );
+    assert!(r["text"].as_str().unwrap().contains("locked"));
+    *locked.borrow_mut() = false;
+    assert_eq!(
+        say(&mut c, &mut brain, json!({"on": true, "name": "iPhone"}))["ok"],
+        true
+    );
+
+    // The agent draws; the user's finger takes over.
+    let slow = "drag 100 100 900 100 100 500 900 500 smooth speed=50";
+    brain.say(ev::COMMANDS, json!({"cmds": [cmd("c1", slow)]}));
+    for _ in 0..8 {
+        c.pump(Duration::from_millis(5)).unwrap();
+    }
+    assert!(c.underway());
+    say(&mut c, &mut brain, json!({"events": [["d", 0, 0.5, 0.5, 1]]}));
+    assert!(!c.underway() && h.held.borrow().is_empty(), "the agent let go");
+    assert_eq!(theirs.held.borrow().names(), ["mouse_left"]);
+
+    *locked.borrow_mut() = true;
+    let r = say(&mut c, &mut brain, json!({"events": [["k", "a", 1]]}));
+    assert_eq!(r["text"], "Your Mac is locked.");
+    assert!(!c.has_hands() && theirs.held.borrow().is_empty());
+    say(&mut c, &mut brain, json!({"events": [["k", "a", 1]]}));
+    assert!(theirs.held.borrow().is_empty(), "it has them no more");
+}
+
+#[test]
 fn react_only_plans_in_a_dry_run_and_stays_off_what_is_the_users() {
     let line = "react 5s when object 10 10 40 40 click 30 30";
     let (mut c, mut brain, _h) = session(Mode::DryRun, false);

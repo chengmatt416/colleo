@@ -168,6 +168,7 @@ button.lead:hover { transform: scale(1.12); }
 .main.picked { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px rgba(var(--ink-rgb), .35); }
 
 /* ---- the sticky note */
+.hands { display: flex; align-items: center; gap: 10px; width: max-content; margin: 14px auto; padding: 7px 7px 7px 16px; border-radius: 22px; font-size: 13px; font-weight: 500; white-space: nowrap; }
 .note { width: 248px; margin: 8px 14px 22px 16px; padding: 15px 14px 13px; border-radius: 2px 2px 14px 2px; color: #332a0d; transform: rotate(.8deg); background: linear-gradient(rgba(0, 0, 0, .045) 9px, transparent 9px), linear-gradient(#ffed8f, #fce073); box-shadow: 1px 6px 9px rgba(0, 0, 0, .24); font: 15px/1.25 "Comic Neue", "Patrick Hand", "Klee One", "URW Chancery L", "Z003", Ubuntu, sans-serif; }
 .note header { display: flex; justify-content: space-between; gap: 6px; font-size: 17px; margin-bottom: 7px; }
 .note small { font-size: 13px; color: #614f1c; white-space: nowrap; }

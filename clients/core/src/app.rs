@@ -28,13 +28,13 @@ use crate::owner;
 use crate::privacy::{CaptureScope, TargetBinding};
 use crate::protocol::{DEFAULT_BRAIN_URL, Mode, ev};
 use crate::safety::{ConfirmPolicy, Decision};
-use crate::session::{Client, ClientConfig, Desktop, Feed, Opener, Ui, UserMonitor};
+use crate::session::{Client, ClientConfig, Desktop, Feed, LendHands, Opener, Ui, UserMonitor};
 use crate::transport::{Transport, WsTransport};
 
 /// What the interface may send to the brain as it is. Everything else a
 /// client says (frames, command results, element tables, state, the session
 /// itself) comes only from this side.
-pub const USER_EVENTS: [&str; 22] = [
+pub const USER_EVENTS: [&str; 23] = [
     ev::INPUT_AUDIO_END,
     ev::TASK_ACTIVATE,
     ev::TASK_DISMISS,
@@ -47,6 +47,7 @@ pub const USER_EVENTS: [&str; 22] = [
     ev::TASK_PAUSE,
     ev::TASK_RESUME,
     ev::SPEECH_RESULT,
+    ev::JUDGE_REPLY,
     ev::SETTINGS_STATE,
     ev::PLAN_SET,
     ev::PLAN_REPLY,
@@ -73,6 +74,8 @@ const PEEK_EVERY: Duration = Duration::from_millis(100);
 const PEEK_LARGE: Duration = Duration::from_millis(45);
 /// Between frames while something looks at the screen.
 const FRAME_EVERY: Duration = Duration::from_millis(500);
+/// While a phone has the mouse: twelve pictures a second.
+const HANDS_EVERY: Duration = Duration::from_millis(83);
 /// After a command, so the brain sees its result soon.
 const FRAME_AFTER_COMMAND: Duration = Duration::from_millis(120);
 const STATE_EVERY: Duration = Duration::from_millis(250);
@@ -118,6 +121,10 @@ pub struct Hello {
     /// a fixed picture instead of this computer, with a brain that sends to nobody.
     #[serde(default)]
     pub look: bool,
+    /// Paired phones may control this computer: a desktop that asks for the
+    /// pointer asks now, while someone is there to answer.
+    #[serde(default)]
+    pub hands: bool,
 }
 
 fn default_brain() -> String {
@@ -126,7 +133,7 @@ fn default_brain() -> String {
 
 /// The capabilities an interface may claim. The others (ax.query,
 /// ax.elements, takeover) are this side's to decide.
-const UI_CAPABILITIES: [&str; 9] = [
+const UI_CAPABILITIES: [&str; 10] = [
     "live",
     "voice.out",
     "draw",
@@ -136,6 +143,7 @@ const UI_CAPABILITIES: [&str; 9] = [
     "plan",
     "team",
     "team.desk",
+    "judge",
 ];
 
 impl Hello {
@@ -189,6 +197,8 @@ pub enum Op {
         hide: Vec<[f64; 4]>,
     },
     /// The displays the user set aside, in global points: the agent neither sees nor uses them.
+    /// The user takes the mouse and keyboard back from their phone.
+    StopHands,
     Screens {
         reserved: Vec<[f64; 4]>,
     },
@@ -214,6 +224,8 @@ pub struct Parts {
     pub desktop: Option<Desktop>,
     /// The real pointer can be lent to a Background task.
     pub takeover: bool,
+    /// System input for the user's own paired phone.
+    pub hands: Option<LendHands>,
 }
 
 static HIDDEN: std::sync::Mutex<Vec<[f64; 4]>> = std::sync::Mutex::new(Vec::new());
@@ -288,6 +300,7 @@ fn nothing() -> Parts {
         target: None,
         monitor: Box::new(Vec::new),
         opener: None,
+        hands: None,
         desktop: None,
         takeover: false,
     }
@@ -355,6 +368,9 @@ fn session<T: Transport>(
     }
     let mut c = Client::new(cfg, transport, parts.backends);
     c.set_user_monitor(parts.monitor);
+    if let Some(h) = parts.hands {
+        c.set_hands(h);
+    }
     if let Some(o) = parts.opener {
         c.set_opener(o);
     }
@@ -451,11 +467,13 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
             }
         }
         c.poll_user()?;
-        c.pump(Duration::from_millis(if l.looking() || l.preview.is_some() {
-            15
-        } else {
-            40
-        }))?;
+        c.pump(Duration::from_millis(
+            if l.looking() || l.preview.is_some() || c.has_hands() {
+                15
+            } else {
+                40
+            },
+        ))?;
         for f in c.take_feed() {
             l.hear(&f);
             emit(wire(f));
@@ -466,8 +484,11 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
             l.next_frame = l.next_frame.max(now + FRAME_AFTER_COMMAND);
             l.next_peek = l.next_peek.max(now + PEEK_EVERY);
         }
-        if l.looking() && now >= l.next_frame {
+        if (l.looking() || c.has_hands()) && now >= l.next_frame {
             l.frame(c, emit);
+            if c.has_hands() {
+                l.next_frame = now + HANDS_EVERY;
+            }
         }
         if let Some(every) = l.preview
             && now >= l.next_peek
@@ -552,6 +573,7 @@ impl Loop {
                 *HIDDEN.lock().unwrap_or_else(|e| e.into_inner()) = hide;
                 c.set_own_windows(rects, focused);
             }
+            Op::StopHands => c.stop_hands("Stopped on your Mac.")?,
             Op::Screens { reserved } => c.set_reserved(reserved),
             Op::Watch { on } => self.watch = on,
             Op::Preview { on, large } => self.preview = on.then_some(if large { PEEK_LARGE } else { PEEK_EVERY }),
@@ -586,6 +608,7 @@ fn wire(f: Feed) -> Value {
             json!({ "event": "line", "cmd_id": cmd_id, "line": line, "region": region, "frame": frame, "element": element })
         }
         Feed::Done { cmd_id, ok, error } => json!({ "event": "done", "cmd_id": cmd_id, "ok": ok, "error": error }),
+        Feed::Hands { name } => json!({ "event": "hands", "name": name }),
         Feed::Voice(pcm) => json!({ "event": "voice", "pcm": base64(&pcm) }),
         Feed::User(d) => {
             json!({ "event": "user", "what": if d == Decision::KillAll { "stop" } else { "interrupt" } })

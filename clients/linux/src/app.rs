@@ -47,6 +47,7 @@ fn fake(hello: &Hello) -> Result<Parts, String> {
         opener: None,
         desktop: None,
         takeover: true,
+        hands: None,
     })
 }
 
