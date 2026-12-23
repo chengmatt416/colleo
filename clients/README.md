@@ -101,16 +101,35 @@ drops pip's `direct_url.json`, and fails if the home or repo path appears in
 the client, the brain or its metadata.
 
 The Ubuntu package (`packaging/build-deb.sh`) is the AppImage's AppDir in
-`/usr/lib/colleo`, `colleo` in `/usr/bin`, and `ai.colleo.app.desktop`. The
-installed `.desktop` file is what GNOME's portal checks before it binds the
-Wayland stop shortcut. The menu entry opens `packaging/deb/colleo_window.py`
-(GTK 4 on the distribution's Python). It starts AppRun on a pseudo-terminal
-and turns the client's consent question into two buttons; it never passes
-`--yes`. That terminal is the run's controlling one, so a window that crashes
-takes the client and the brain with it. `tests/test_linux_deb.py` covers it
-with a stand-in launcher. What has run where: the package installs on Ubuntu
-24.04 and the window was used under Xvfb (X11). A real GNOME desktop and the
-Wayland portals have not been tried.
+`/usr/lib/colleo`, `colleo` and `colleo-app` in `/usr/bin`, and
+`ai.colleo.app.desktop`, which GNOME's portal wants installed before it binds
+the Wayland stop shortcut. `colleo-app` is the Mac app's interface for Ubuntu
+(`linux/app`): the bar at the top, the companion, the dialogue, plans and
+drawings, settings, history and the team window. It runs on the
+distribution's Python with GTK 3 and WebKitGTK; `linux/app/core.py` holds what
+it does and imports neither, so `tests/test_linux_app.py` covers it on any
+computer. It starts AppRun's `brain` with its own port and owner token and
+`colleo-linux app`, which speaks JSON lines (`core/src/app.rs`). Both end when
+their stdin closes, so with the app, however that ends. Consent is a card
+naming who receives data; the app never accepts for the user. Keys are in the
+login keyring. `make linux-app` runs it from a checkout and needs:
+
+    sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
+      gir1.2-soup-3.0 gir1.2-ayatanaappindicator3-0.1 gir1.2-secret-1 qrencode \
+      pulseaudio-utils speech-dispatcher x11-utils bubblewrap libpipewire-0.3-dev clang
+
+- Its windows go through X11 (XWayland on Wayland): Wayland gives no app a
+  place on the screen or a window above the others.
+- GNOME before 48 lets no app bind a shortcut, so the app offers to add
+  Ctrl+Alt+Esc (`colleo-app --stop`) to the user's own keyboard shortcuts.
+  Without a stop key Colleo only plans and points.
+- Colleagues and chores run in bubblewrap plus Landlock
+  (`src/colleo/team/lock_linux.py`) and need Linux 6.12; Ubuntu 24.04 gets it
+  with `linux-generic-hwe-24.04`. Without it they do not start, and say why.
+- What has run where: everything above under Xvfb with openbox on Ubuntu
+  24.04. A real GNOME desktop, the Wayland portals, a microphone and the
+  AppArmor profile (`packaging/deb/colleo-lock`, parsed but never loaded) have
+  not been tried.
 
 Hosted services (public #1250): the brain the AppImage or the Windows client
 starts by itself keeps the shell's keys but runs with `serve

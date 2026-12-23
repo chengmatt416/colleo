@@ -86,7 +86,7 @@ clean:
 # .venv for tests only.
 CLIENTS := clients/Cargo.toml
 
-.PHONY: venv test-all test-brain test-protocol test-gate-parity test-lines-parity test-clients test-windows check-windows test-linux test-macos build-clients check-linux e2e-linux appimage-linux deb-linux
+.PHONY: venv test-all test-brain test-protocol test-gate-parity test-lines-parity test-clients test-windows check-windows test-linux test-macos build-clients check-linux e2e-linux appimage-linux deb-linux linux-app
 
 # The Windows backends type-check from any OS: `rustup target add
 # x86_64-pc-windows-msvc` for the pinned toolchain first (no linker needed).
@@ -162,9 +162,14 @@ appimage-linux:
 	clients/linux/packaging/build-appimage.sh
 
 # Ubuntu x86_64 only: builds .scratch/deb/colleo_<version>_amd64.deb, with the
-# app menu entry and window. Never installs or publishes.
+# Ubuntu app and its menu entry. Never installs or publishes.
 deb-linux:
 	clients/linux/packaging/build-deb.sh
+
+# Runs the Ubuntu app from this checkout (its GTK and WebKit packages: clients/README.md).
+linux-app: venv
+	cargo build --locked --manifest-path $(CLIENTS) -p colleo-linux --features pipewire
+	scripts/linux-app.sh
 
 test-macos:
 	app/scripts/test.sh

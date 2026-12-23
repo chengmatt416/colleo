@@ -97,11 +97,24 @@ class Brain:
             path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
             if path.exists():
                 os.replace(path, path.with_suffix(".1.log"))
-            argv = [self.run(), "brain", "--port", str(self.port), "--only-named-hosted", "--app-provider", spec, *options]
+            argv = [
+                self.run(),
+                "brain",
+                "--port",
+                str(self.port),
+                "--only-named-hosted",
+                "--app-provider",
+                spec,
+                *options,
+            ]
             with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as log:
                 try:
                     self.process = subprocess.Popen(
-                        argv, stdin=subprocess.PIPE, stdout=log, stderr=log, env=child_env(os.environ, keys, self.token, extra)
+                        argv,
+                        stdin=subprocess.PIPE,
+                        stdout=log,
+                        stderr=log,
+                        env=child_env(os.environ, keys, self.token, extra),
                     )
                 except OSError as e:
                     return f"Could not start the brain: {e.strerror}"
@@ -150,7 +163,9 @@ class Client:
         argv = [run(), "client", "app", *more]
         for name, keys in shortcuts:
             argv += [f"--{name}", keys]
-        self.process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+        self.process = subprocess.Popen(
+            argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env
+        )
         self._write = threading.Lock()
         self.errors = b""
         threading.Thread(target=self._read, args=(heard, gone), daemon=True).start()
@@ -324,7 +339,9 @@ class SpeechModels:
         self.process = None
 
     def _tool(self, *args):
-        return subprocess.Popen([self.run(), "speech-model", *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        return subprocess.Popen(
+            [self.run(), "speech-model", *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+        )
 
     def refresh(self):
         def read():

@@ -130,7 +130,7 @@ def test_nothing_that_runs_commands_can_be_reached(place):
     other = subprocess.Popen(["sleep", "30"])
     try:
         for address in (f"@{name}", f"/tmp/{name}"):
-            code = connect.replace("'", "\"")
+            code = connect.replace("'", '"')
             here = subprocess.run([sys.executable, "-c", code, address])
             assert here.returncode == 0, address  # open for everyone else
             r = sh(place, f"/usr/bin/python3 -c '{code}' {address}")

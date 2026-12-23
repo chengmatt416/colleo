@@ -207,7 +207,9 @@ class App:
                 return self.lost(why, again=False)
             self.port.send({**hello, "brain": url})
 
-        self.port.start_brain(models.spec(self.settings["provider"], self.settings["model"]), self.brain_options(), started)
+        self.port.start_brain(
+            models.spec(self.settings["provider"], self.settings["model"]), self.brain_options(), started
+        )
 
     def reconnect(self):
         """A setting that a session is made with has changed."""
@@ -291,7 +293,7 @@ class App:
 
     def on_closed(self, e):
         why = e.get("error") or "The session ended."
-        if self.consent or "consent" in why.lower() or "not accepted" in why.lower():
+        if self.consent or "did not accept" in why:  # core/src/consent.rs
             self.drop_session()
             self.status, self.note = "off", ""
             self.wanted.clear()
@@ -585,7 +587,7 @@ class App:
         elif kind == "takeover":
             self.send("takeover.reply", takeover_id=ident, approved=value is True)
         elif kind == "decision":
-            if value is not None and not (isinstance(value, int) and 1 <= value <= len(q["options"])):
+            if value is not None and not (type(value) is int and 1 <= value <= len(q["options"])):
                 return
             label = q["options"][value - 1] if value else None
             self.send("decision.reply", decision_id=ident, choice=value, label=label)
@@ -722,9 +724,13 @@ class App:
         """Colleo works with the real mouse and keyboard, where the user can watch."""
         on = not (self.run_state["takeover"] or self.takeover_wanted)
         if on and not self.settings["driveConsent"]:
-            return self.show_problem("Turn on “Allow Drive mode” in Settings, Safety & Privacy, to let Colleo use your mouse.")
+            return self.show_problem(
+                "Turn on “Allow Drive mode” in Settings, Safety & Privacy, to let Colleo use your mouse."
+            )
         if on and self.status == "connected" and not self.ready.get("takeover"):
-            return self.show_problem("Colleo cannot use your mouse here. It needs Background mode and an Ubuntu on Xorg session.")
+            return self.show_problem(
+                "Colleo cannot use your mouse here. It needs Background mode and an Ubuntu on Xorg session."
+            )
         self.takeover_wanted = on
         self.send("takeover.set", on=on)
 
@@ -956,7 +962,15 @@ class App:
             }  # fmt: skip
 
         def switch(key, group, title, note=""):
-            return {"key": key, "group": group, "title": title, "note": note, "kind": "switch", "value": s[key], "restarts": False}
+            return {
+                "key": key,
+                "group": group,
+                "title": title,
+                "note": note,
+                "kind": "switch",
+                "value": s[key],
+                "restarts": False,
+            }
 
         modes = [("background", "Background"), ("guide", "Guide only")]
         modes += [("drive", "Your mouse")] if s["mode"] == "drive" else []
@@ -973,7 +987,9 @@ class App:
         ]  # fmt: skip
         if s["planAutoAccept"]:
             known = sorted({5, 10, 30, 60, 120, s["planAutoSeconds"]})
-            out.append(pick("planAutoSeconds", "Work plans", "Time to review", [(str(n), f"{n} seconds") for n in known]))
+            out.append(
+                pick("planAutoSeconds", "Work plans", "Time to review", [(str(n), f"{n} seconds") for n in known])
+            )
         return [
             *out,
             switch("showPlanNote", "On the computer's screen", "Progress note"),
@@ -1090,7 +1106,9 @@ class App:
         if q:
             left = q["left"] if q.get("held") else max(0, q["left"] - (now - q["since"]))
             shown = {k: q[k] for k in ("kind", "id", "text", "total")}
-            shown.update(left=left, held=bool(q.get("held")), options=q.get("options", []), folder=q.get("folder", False))
+            shown.update(
+                left=left, held=bool(q.get("held")), options=q.get("options", []), folder=q.get("folder", False)
+            )
             if q["kind"] == "takeover":
                 shown["text"] = w("Let Colleo use your mouse and keyboard?") + " " + q["text"]
         task = self.current

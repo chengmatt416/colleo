@@ -30,7 +30,14 @@ os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")  # black windows wi
 
 import gi  # noqa: E402
 
-for name, version in (("Gtk", "3.0"), ("Soup", "3.0"), ("Gdk", "3.0"), ("GdkX11", "3.0"), ("WebKit2", "4.1"), ("Secret", "1")):
+for name, version in (
+    ("Gtk", "3.0"),
+    ("Soup", "3.0"),
+    ("Gdk", "3.0"),
+    ("GdkX11", "3.0"),
+    ("WebKit2", "4.1"),
+    ("Secret", "1"),
+):
     gi.require_version(name, version)
 import cairo  # noqa: E402
 from gi.repository import Gdk, GdkX11, Gio, GLib, Gtk, Secret, Soup, WebKit2  # noqa: E402
@@ -111,7 +118,7 @@ class Keyring:
                 self.keys[name] = key
 
     def save(self, name, key):
-        """"" or why it is kept only until the app ends."""
+        """ "" or why it is kept only until the app ends."""
         if key:
             self.keys[name] = key  # used by this run even when the keyring refuses it
         else:
@@ -533,7 +540,9 @@ class Ui(Gtk.Application):
         self.hud.move(a.x + (a.width - BAR[0]) // 2, a.y - 18)
         at = self.settings["dialogue"]
         if isinstance(at, list) and len(at) == 2 and all(isinstance(n, (int, float)) for n in at):
-            self.talk.move(min(max(at[0], a.x - 200), a.x + a.width - 300), min(max(at[1], a.y - 28), a.y + a.height - 120))
+            self.talk.move(
+                min(max(at[0], a.x - 200), a.x + a.width - 300), min(max(at[1], a.y - 28), a.y + a.height - 120)
+            )
         else:
             self.talk.move(a.x + a.width - TALK[0], a.y + 24)
         self.work = a
@@ -560,7 +569,9 @@ class Ui(Gtk.Application):
         path = path.partition("?")[0].partition("#")[0]
         data, kind = self.resource(host, path)
         if data is None:
-            return request.finish_error(GLib.Error.new_literal(Gio.io_error_quark(), "not found", Gio.IOErrorEnum.NOT_FOUND))
+            return request.finish_error(
+                GLib.Error.new_literal(Gio.io_error_quark(), "not found", Gio.IOErrorEnum.NOT_FOUND)
+            )
         headers = request.get_http_headers()
         spread = re.fullmatch(r"bytes=(\d+)-(\d*)", (headers and headers.get_one("Range")) or "")
         size = len(data)
@@ -596,7 +607,9 @@ class Ui(Gtk.Application):
                 "icon.png": ("icon.png", "image/png"),
             }  # fmt: skip
             if path == "app.js":
-                return words.for_team_page((worker / "app.js.txt").read_text(encoding="utf-8"), self.say.code).encode(), "text/javascript"
+                return words.for_team_page(
+                    (worker / "app.js.txt").read_text(encoding="utf-8"), self.say.code
+                ).encode(), "text/javascript"
             if path in names:
                 return (worker / names[path][0]).read_bytes(), names[path][1]
             file = self.files.get(path.removeprefix("file/"))
@@ -732,7 +745,9 @@ class Ui(Gtk.Application):
 
     def check_update(self):
         try:
-            request = urllib.request.Request(RELEASES, headers={"Accept": "application/vnd.github+json", "User-Agent": "Colleo"})
+            request = urllib.request.Request(
+                RELEASES, headers={"Accept": "application/vnd.github+json", "User-Agent": "Colleo"}
+            )
             with urllib.request.urlopen(request, timeout=15) as r:
                 newest = json.load(r)["tag_name"].lstrip("v")
             newer = tuple(map(int, newest.split(".")[:3])) > tuple(map(int, self.version.split(".")[:3]))
@@ -784,16 +799,28 @@ class Ui(Gtk.Application):
         self.focus(v)
         self.talk.show(v["dialogue"])
         plan = self.app.plan
-        note = bool(s["showPlanNote"] and plan and len(plan["steps"]) > 2 and plan["state"] not in ("review", "drafting"))
+        note = bool(
+            s["showPlanNote"] and plan and len(plan["steps"]) > 2 and plan["state"] not in ("review", "drafting")
+        )
         self.note.show(note)
         self.place_note()
         self.preview.show(bool(s["showPreview"] and self.app.current and self.preview_seen))
         for floating in (self.note, self.preview):
             if floating.shown:
                 self.give(floating, {k: v[k] for k in ("plan", "run", "doing", "bound")})
-        self.companion.update(bool(s["showCompanion"] and (v["orb"] not in ("idle", "connecting", "error") or self.companion.flight)))
+        self.companion.update(
+            bool(s["showCompanion"] and (v["orb"] not in ("idle", "connecting", "error") or self.companion.flight))
+        )
         if self.companion.view.shown:
-            self.give(self.companion.view, {"orb": v["orb"], "doing": v["doing"], "pointing": self.companion.pointing, "flip": self.companion.flip})
+            self.give(
+                self.companion.view,
+                {
+                    "orb": v["orb"],
+                    "doing": v["doing"],
+                    "pointing": self.companion.pointing,
+                    "flip": self.companion.flip,
+                },
+            )
         if self.windows:
             state = self.settings_state()
             for name in ("settings", "setup"):
@@ -830,7 +857,7 @@ class Ui(Gtk.Application):
     focused = 0
 
     def settings_state(self):
-        s, w = self.settings, self.say
+        w = self.say
         phone = self.app.phone
         code = phone and phone.get("code")
         if code and code != self.qr_code:
@@ -863,7 +890,9 @@ class Ui(Gtk.Application):
         """Who gets what, by the settings. The client asks again with the brain's own list."""
         name = self.settings["provider"]
         if models.provider(name)[1] in ("ollama", "fake"):
-            return self.say("Colleo reads your screen, your voice and the text of the app you are using on this Mac only, while it is running.")
+            return self.say(
+                "Colleo reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
+            )
         company = "OpenAI" if name == "ChatGPT plan" else name
         local = self.settings["voiceSource"] == "computer"
         return self.say(
@@ -898,7 +927,15 @@ class Ui(Gtk.Application):
         if key == "language":
             self.set_words()
             self.app.words = self.say
-            for view in [self.hud, self.talk, self.note, self.preview, self.canvas, self.companion.view, *(v for k, v in self.windows.items() if k != "team")]:
+            for view in [
+                self.hud,
+                self.talk,
+                self.note,
+                self.preview,
+                self.canvas,
+                self.companion.view,
+                *(v for k, v in self.windows.items() if k != "team"),
+            ]:
                 view.page.call("words", self.word_message())
             if "team" in self.windows:
                 self.windows["team"].page.reload()
@@ -916,7 +953,11 @@ class Ui(Gtk.Application):
         if name in self.windows:
             return self.windows[name].present()
         self.look_around()
-        title, size = {"settings": ("Settings", (760, 560)), "setup": ("Colleo", (720, 760)), "history": ("History", (780, 520))}[name]
+        title, size = {
+            "settings": ("Settings", (760, 560)),
+            "setup": ("Colleo", (720, 760)),
+            "history": ("History", (780, 520)),
+        }[name]
         self.windows[name] = Window(self, name, self.say(title), size)
 
     def open_team(self, other_screen=False):
@@ -933,7 +974,9 @@ class Ui(Gtk.Application):
         w.window.connect("delete-event", w.closed)
         w.window.show_all()
         display = Gdk.Display.get_default()
-        others = [display.get_monitor(i) for i in range(display.get_n_monitors()) if not display.get_monitor(i).is_primary()]
+        others = [
+            display.get_monitor(i) for i in range(display.get_n_monitors()) if not display.get_monitor(i).is_primary()
+        ]
         if other_screen and others:
             area = others[0].get_geometry()
             w.window.move(area.x, area.y)
@@ -1200,7 +1243,11 @@ class Ui(Gtk.Application):
         self.hud.leave_keyboard()
         self.talk.leave_keyboard()
         active = self.screen.get_active_window()
-        if w and active and active.get_xid() in (self.hud.window.get_window().get_xid(), self.talk.window.get_window().get_xid()):
+        if (
+            w
+            and active
+            and active.get_xid() in (self.hud.window.get_window().get_xid(), self.talk.window.get_window().get_xid())
+        ):
             w.focus(GdkX11.x11_get_server_time(self.hud.window.get_window()))
 
     def tell_windows(self):
@@ -1217,7 +1264,11 @@ class Ui(Gtk.Application):
         focused = bool(active and active.get_xid() in self.ours())
         c = self.companion.view
         seen = [[r[0] - 2, r[1] - 2, r[2] + 4, r[3] + 14] for r in rects]  # with their shadow
-        seen += [[c.place[0] * k, c.place[1] * k, self.companion.SIZE[0] * k, self.companion.SIZE[1] * k]] if c.shown else []
+        seen += (
+            [[c.place[0] * k, c.place[1] * k, self.companion.SIZE[0] * k, self.companion.SIZE[1] * k]]
+            if c.shown
+            else []
+        )
         told = (rects, focused, [] if self.settings["seeColleo"] else seen)
         if told != self.told:
             self.told = told
@@ -1242,7 +1293,15 @@ class Ui(Gtk.Application):
         self.tray.set_status(Tray.IndicatorStatus.ACTIVE)
 
     def set_tray(self, v):
-        now = (v["orb"], bool(v["prompt"]), v["run"]["paused"], bool(v["task"]), v["call"], self.settings["onboarded"], self.say.code)
+        now = (
+            v["orb"],
+            bool(v["prompt"]),
+            v["run"]["paused"],
+            bool(v["task"]),
+            v["call"],
+            self.settings["onboarded"],
+            self.say.code,
+        )
         if now != self.tray_state:
             self.tray_state = now
             self.fill_menu()

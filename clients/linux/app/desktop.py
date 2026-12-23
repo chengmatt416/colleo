@@ -113,7 +113,9 @@ class Desktop:
         if self.needs_stop_key:
             has = self.stop_key
             why = "Ctrl + Alt + Esc stops everything. Colleo adds it to your keyboard shortcuts; without it, it only plans and points."
-            rows.append({"id": "stop", "name": w("Stop shortcut"), "ok": has, "why": w(why), "act": None if has else "Allow"})
+            rows.append(
+                {"id": "stop", "name": w("Stop shortcut"), "ok": has, "why": w(why), "act": None if has else "Allow"}
+            )
         return rows
 
     # ---- start at login
@@ -138,6 +140,8 @@ def qr(text):
     """The code as rows of "#" and " ", or None without the `qrencode` tool."""
     if not shutil.which("qrencode"):
         return None
-    done = subprocess.run(["qrencode", "-t", "ASCII", "-m", "1", "-o", "-", text], capture_output=True, text=True, timeout=5)
+    done = subprocess.run(
+        ["qrencode", "-t", "ASCII", "-m", "1", "-o", "-", text], capture_output=True, text=True, timeout=5
+    )
     # Two characters wide and one high for each square.
     return [row[::2] for row in done.stdout.splitlines()] or None

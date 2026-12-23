@@ -134,7 +134,9 @@ def _pin(home: Path, state: tuple[str, ...], files: tuple[str, ...], dirs: tuple
         if not _plain(path, top):
             from .lock import LockUnavailable
 
-            raise LockUnavailable(f"~/{name} is a link. Colleagues need the real file there, so none of them can replace it")
+            raise LockUnavailable(
+                f"~/{name} is a link. Colleagues need the real file there, so none of them can replace it"
+            )
         if name in dirs:
             path.mkdir(parents=True, exist_ok=True)
         elif not path.exists():

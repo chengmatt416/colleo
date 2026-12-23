@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Build colleo_<version>_amd64.deb for Ubuntu: the AppImage's own content (the
-# Linux client plus the brain on a standalone CPython), with an app menu entry
-# and a small window. Builds only; never installs, uploads or publishes.
+# Linux client plus the brain on a standalone CPython), with the Ubuntu app
+# (clients/linux/app) and its menu entry. Builds only; never installs, uploads or publishes.
 #
 #   clients/linux/packaging/build-deb.sh
 #
 # What the package adds over the AppImage: ai.colleo.app.desktop is installed,
 # so GNOME accepts Colleo's app id and binds the Wayland stop shortcut that
-# Background mode needs (src/monitor.rs), and apt installs PipeWire's library.
+# Background mode needs (src/monitor.rs), apt installs PipeWire's library, and
+# an AppArmor profile lets colleagues run in their sandbox (deb/lock).
 #
 # Ubuntu x86_64 only. Needs what build-appimage.sh needs, plus dpkg-dev. The
 # package runs on the Ubuntu release it was built on and later ones: its C
@@ -32,12 +33,18 @@ command -v dpkg-shlibdeps >/dev/null || {
 
 echo "deb 1/3 files"
 rm -rf "$STAGE"
-mkdir -p "$LIB/window" "$STAGE/usr/bin" "$STAGE/DEBIAN"
+mkdir -p "$STAGE/usr/bin" "$STAGE/DEBIAN"
 cp -a "$APPDIR/AppRun" "$APPDIR/python" "$APPDIR/usr" "$LIB/"
 # pip's console scripts start with the build folder's Python, which exists on
 # no other machine: they cannot run, and AppRun never uses them.
 grep -rlIF "#!$APPDIR/" "$LIB/python/bin" | xargs -r rm -f
-install -m 0755 "$PACKAGING/deb/colleo_window.py" "$LIB/window/colleo_window.py"
+cp -a "$ROOT/clients/linux/app" "$LIB/app"
+rm -rf "$LIB/app/__pycache__"
+install -m 0755 "$PACKAGING/deb/lock" "$LIB/lock"
+install -m 0755 "$PACKAGING/deb/colleo-app" "$STAGE/usr/bin/colleo-app"
+install -D -m 0644 "$PACKAGING/deb/colleo-lock" "$STAGE/etc/apparmor.d/colleo-lock"
+echo /etc/apparmor.d/colleo-lock >"$STAGE/DEBIAN/conffiles"
+install -m 0755 "$PACKAGING/deb/postinst" "$PACKAGING/deb/prerm" "$STAGE/DEBIAN/"
 ln -s ../lib/colleo/AppRun "$STAGE/usr/bin/colleo"
 install -D -m 0644 "$PACKAGING/deb/ai.colleo.app.desktop" "$STAGE/usr/share/applications/ai.colleo.app.desktop"
 install -D -m 0644 "$PACKAGING/colleo.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/ai.colleo.app.svg"
@@ -78,8 +85,8 @@ Version: $VERSION
 Architecture: amd64
 Maintainer: Colleo contributors <https://github.com/chengmatt416/colleo/issues>
 Installed-Size: $(du -sk --exclude=DEBIAN "$STAGE" | cut -f 1)
-Depends: $LIBS, python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0, gir1.2-secret-1, at-spi2-core
-Recommends: xdg-desktop-portal
+Depends: $LIBS, python3 (>= 3.10), python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gir1.2-soup-3.0, gir1.2-ayatanaappindicator3-0.1, gir1.2-secret-1, at-spi2-core, bubblewrap, libglib2.0-bin, pulseaudio-utils, qrencode, x11-utils, xdg-utils
+Recommends: git, speech-dispatcher, xdg-desktop-portal, xwayland
 Section: utils
 Priority: optional
 Homepage: https://github.com/chengmatt416/colleo

@@ -126,7 +126,9 @@ def locked(
         return lock_linux.argv(argv, copy, tmp, socket, home, _STATE, steering, _SECRET, tools)
     more = only_tools(tools, home) if tools else ""
     if sys.platform != "darwin" or not os.access(SANDBOX, os.X_OK):
-        raise LockUnavailable("colleagues need macOS or Linux: this computer has no sandbox to keep them in their own copy")
+        raise LockUnavailable(
+            "colleagues need macOS or Linux: this computer has no sandbox to keep them in their own copy"
+        )
     return [SANDBOX, "-p", "\n".join(filter(None, [profile(copy, tmp, socket, home), more])), *argv]
 
 
