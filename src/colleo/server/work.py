@@ -27,7 +27,7 @@ from ..providers.base import Message
 from ..redact import redact
 from ..safety.acting import AgentActing
 from ..team import copies
-from . import commander
+from . import commander, intent
 
 ANSWER_S = 300  # a question before the plan; after it the model decides
 STUCK_S = 600  # a question about a stuck step; after it the plan pauses
@@ -588,7 +588,7 @@ class WorkControl:
         elif action == "revise":
             await self.work_words(text)
 
-    async def work_words(self, text, spoken=False):
+    async def work_words(self, text, spoken=False, meant=None):
         """Typed or spoken words while a plan is made or worked on."""
         w = self.work
         text = text.strip()
@@ -597,17 +597,27 @@ class WorkControl:
             return "stop"
         if self.answer_prompt(text):
             return "answer"
+        meant = meant or await intent.judge(self, text, task=w.title, review=w.state == "review", spoken=spoken)
+        if meant == "stop":
+            await self.stop()
+            return "stop"
         if w.state in STATES_WAITING:
-            if w.state == "review" and _GO.match(text.strip(" .!。！,，")):
+            if meant == "approve" and w.state == "review":
                 self.work_replies.put_nowait(("start", {"rev": w.rev, "steps": None}))
                 return "start"
-            if spoken and (await self._route(text, w)).kind == "ignore":
+            if meant == "ignore":
+                return "ignore"
+            if meant is None and w.state == "review" and _GO.match(text.strip(" .!。！,，")):
+                self.work_replies.put_nowait(("start", {"rev": w.rev, "steps": None}))
+                return "start"
+            if spoken and meant is None and (await self._route(text, w)).kind == "ignore":
                 return "ignore"
             if self.work is w:
                 self.work_replies.put_nowait(("revise", {"text": text}))
                 await self.emit("voice.routed", route="steer", text=text[:300])
             return "steer"
-        r = await self._route(text, w, spoken)
+        known = meant in commander.ROUTES
+        r = commander.judged(text, meant) if known else await self._route(text, w, spoken)
         if r.kind == "stop":
             await self.stop()
         elif r.kind == "question":

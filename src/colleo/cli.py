@@ -132,6 +132,7 @@ def _key_vendor(spec: str) -> str | None:
         "codex",
         "antigravity",
         "agy",
+        "claude-plan",
         "agent",  # a whole chore for Claude Code or AGY (server/chores.py)
         "antigravity-live",
         "agy-live",

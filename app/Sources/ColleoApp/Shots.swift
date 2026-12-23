@@ -98,7 +98,7 @@ enum Shots {
              "spotlight-voice", "spotlight-voice-confirm", "spotlight-voice-decision",
              "spotlight-orb", "spotlight-orb-working", "spotlight-orb-thinking",
              "spotlight-orb-listening", "spotlight-orb-done", "spotlight-orb-error",
-             "spotlight-clarify", "spotlight-long-decision":
+             "spotlight-clarify", "spotlight-call", "spotlight-long-decision":
             let isVoice = name.hasPrefix("spotlight-voice")
             let isOrb = name.hasPrefix("spotlight-orb")
             state.overlay.model.confirm = nil
@@ -139,6 +139,7 @@ enum Shots {
                 default: orbStatus = .idle
                 }
             }
+            if name == "spotlight-call" { state.callSince = Date().addingTimeInterval(-83); state.overlay.model.setMicLevel(0.65) }
             if isVoice {
                 state.overlay.model.setMicLevel(0.65)
             }

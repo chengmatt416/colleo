@@ -12,7 +12,8 @@ License: MIT
 
 - Platforms: Colleo is not macOS only. The Mac app needs macOS 14 or later on Apple silicon. Windows and Linux are previews with fewer features.
 - Main model: an API key (OpenRouter, OpenAI, Anthropic, Gemini, DeepSeek, Groq, Mistral, xAI, Qwen, Moonshot, Z.ai, Together, Fireworks, Cerebras, Vercel), your ChatGPT plan, or a local model with Ollama.
-- Chores (Mac): AGY, or Claude Code after a switch marked risky, can do a whole chore with your own sign-in.
+- Chores (Mac): AGY or Claude Code can do a whole chore with your own sign-in.
+- Quick call (Mac): one press opens a voice line that stays open until you hang up.
 - Colleagues (Mac): work through Claude Code, Codex or AGY on your own account.
 - Safety: Esc twice stops everything. Permission mode asks before sending, deleting, buying or entering passwords. Auto mode, the default in the Mac app, does not ask.
 - Privacy: no telemetry. It names every hosted service that gets your screen, text or audio.

@@ -44,8 +44,9 @@ DECIDERS: dict[str, str] = {
 
 
 def tap_decider(config: Config) -> Decider | None:
-    """The decision model that finds what to tap (`chooser`), or None. Only
-    taps use it: permissions, safety, routing and "is it done" never do.
+    """The decision model that finds what to tap (`chooser`), or None. It also
+    judges what the user's words mean (server/intent.py), as the user decided.
+    Permissions, safety and "is it done" never use it.
     "auto" sends nothing to a new company: it follows the main model."""
     spec = config.chooser.strip().lower()
     if spec == "auto":

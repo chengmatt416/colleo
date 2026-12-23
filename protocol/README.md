@@ -103,6 +103,13 @@ the user's own mouse and keyboard from a paired phone, and
 `settings.set` is a change from a phone; the app applies only what it listed.
 Clients without the capability never see any of this.
 
+With the `decide` capability the brain sends `decide.request` (one question with
+its options) to the decision model on the user's own computer, and the client
+answers `decide.reply` with one probability for each option. It picks the
+control to press and says what the user's words mean; it is never asked about
+permissions or safety. No answer, or an unsure one: the online decision model
+is asked when there is one, else the main model decides.
+
 With the `judge` capability the brain sends `judge.request` (one step and its
 task) for the safety check, and the client answers `judge.reply` with what its
 own on-device model says the step does. No answer in 2.4 seconds: the brain's

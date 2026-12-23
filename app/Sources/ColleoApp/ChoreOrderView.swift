@@ -3,8 +3,9 @@ import SwiftUI
 
 extension AppState {
     var choreEntries: [ChoreOrder.Entry] {
-        ChoreOrder.available(provider: provider, model: model, claudeOn: claudeChores,
+        ChoreOrder.available(provider: provider, model: model, claude: agentAccounts[.claude] == .signedIn || choreOrder.contains(ChoreOrder.claude),
                              chatGPT: chatgptSignIn == .chatgpt, agy: agentAccounts[.antigravity] == .signedIn || antigravitySignIn == .signedIn || choreOrder.contains(ChoreOrder.agy),
+                             risky: riskyConnections,
                              keySaved: keyIsSaved)
     }
 
@@ -28,10 +29,11 @@ extension AppState {
         setChoreOrder(ids)
     }
 
-    func setClaudeChores(_ on: Bool) {
-        claudeChores = on
-        let ids = choreList.map(\.id).filter { $0 != ChoreOrder.claude }
-        setChoreOrder(on ? ids + [ChoreOrder.claude] : ids)
+    /// RISKY on also puts the plan in the list, so the switch does something.
+    func setRiskyConnection(_ id: String, _ on: Bool) {
+        if on { riskyConnections.insert(id) } else { riskyConnections.remove(id) }
+        let ids = choreList.map(\.id)
+        setChoreOrder(on && !ids.contains(id) ? ids + [id] : ids)
     }
 }
 
@@ -49,7 +51,10 @@ struct ChoreOrderCard: View {
                     if i > 0 { SettingsDivider() }
                     HStack(spacing: 10) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(e.title).font(.system(size: 13, weight: .medium)).foregroundStyle(OB.ink)
+                            HStack(spacing: 6) {
+                                Text(e.title).font(.system(size: 13, weight: .medium)).foregroundStyle(OB.ink)
+                                if let kind = e.connection { ConnectionTag(kind: kind) }
+                            }
                             Text(e.detail).font(.caption).foregroundStyle(OB.ink2)
                         }
                         Spacer(minLength: 8)
@@ -59,7 +64,8 @@ struct ChoreOrderCard: View {
                         }
                         if e.id != ChoreOrder.main {
                             step("xmark", "Remove \(e.title)", true) {
-                                if e.id == ChoreOrder.claude { state.setClaudeChores(false) } else { state.setChoreOrder(list.map(\.id).filter { $0 != e.id }) }
+                                state.riskyConnections.remove(e.id)
+                                state.setChoreOrder(list.map(\.id).filter { $0 != e.id })
                             }
                         }
                     }
@@ -67,7 +73,7 @@ struct ChoreOrderCard: View {
                 }
                 if more.isEmpty, list.count == 1 {
                     SettingsDivider()
-                    Text("Sign in to AGY, or save an API key, to let another one take over.")
+                    Text("Sign in to AGY or Claude Code, or save an API key, to let another one take over.")
                         .font(.caption).foregroundStyle(OB.ink2).frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 14).padding(.vertical, 9)
                 }
@@ -103,6 +109,21 @@ struct ChoreOrderCard: View {
             Image(systemName: symbol).font(.system(size: 11, weight: .semibold)).frame(width: 24, height: 24).contentShape(Rectangle())
         }
         .buttonStyle(.plain).foregroundStyle(OB.ink2).opacity(on ? 1 : 0.25).disabled(!on).accessibilityLabel(label)
+    }
+}
+
+/// How a plan is reached: STABLE is quiet, RISKY is red.
+struct ConnectionTag: View {
+    let kind: String
+
+    var body: some View {
+        let risky = kind == "RISKY"
+        Text(kind)
+            .font(.system(size: 9, weight: .heavy))
+            .foregroundStyle(risky ? AnyShapeStyle(.white) : AnyShapeStyle(OB.ink2))
+            .padding(.horizontal, 6).padding(.vertical, 2)
+            .background(Capsule().fill(risky ? AnyShapeStyle(Color(red: 0.80, green: 0.10, blue: 0.12)) : AnyShapeStyle(OB.ink2.opacity(0.14))))
+            .accessibilityLabel(risky ? "Risky connection" : "Stable connection")
     }
 }
 

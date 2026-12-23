@@ -27,6 +27,7 @@ from ..clock import ActionTiming
 from ..commands import NORM1000, Command, LineParser, Rejected
 from ..config import split_spec
 from ..platforms import PLATFORM_NAMES, resolve_platform
+from ..providers import AGY_REFUSED, AGY_VENDORS, CLAUDE_REFUSED, agy_plan_allowed, claude_plan_allowed
 from ..redact import redact
 from ..team import engines, lock
 
@@ -431,6 +432,11 @@ class ChoreControl:
             if self.mode == "guide":
                 return "Guide draws on the screen, which only a model of Colleo's own can do"
             return self.chores.missing(spec)
+        vendor = split_spec(spec)[0]
+        if vendor in AGY_VENDORS and not agy_plan_allowed():
+            return AGY_REFUSED
+        if vendor == "claude-plan" and not claude_plan_allowed():
+            return CLAUDE_REFUSED
         try:
             self.require_key(spec)
         except ValueError as exc:
@@ -441,6 +447,7 @@ class ChoreControl:
     def helper_name(spec: str) -> str:
         which = engine_of(spec)
         names = {"chatgpt": "ChatGPT", "codex": "ChatGPT", "colleo": "Colleo AI", "openrouter": "OpenRouter"}
+        names |= {"antigravity": "AGY", "agy": "AGY", "claude-plan": "Claude Code"}
         vendor = split_spec(spec)[0]
         return engines.ENGINES[which].name if which else names.get(vendor, vendor.capitalize())
 

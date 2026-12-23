@@ -72,11 +72,11 @@
       "properties": {
         "type": {"enum": [
           "session.create", "input.text.append", "input.audio.end", "computer.command.results", "computer.input.nack",
-          "task.activate", "task.dismiss", "task.finish", "confirm.reply", "decision.reply", "clarify.reply", "takeover.reply", "takeover.set", "task.pause", "task.resume", "speech.result", "judge.reply", "settings.state", "plan.set", "plan.reply", "team.command", "client.state", "media.frame.meta",
+          "task.activate", "task.dismiss", "task.finish", "confirm.reply", "decision.reply", "clarify.reply", "takeover.reply", "takeover.set", "task.pause", "task.resume", "speech.result", "judge.reply", "decide.reply", "settings.state", "plan.set", "plan.reply", "team.command", "client.state", "media.frame.meta",
           "live.start", "live.stop", "ax.result", "ax.elements", "memory.set", "answer.insert", "draw.event", "routines.set",
           "session.created", "computer.label.updated", "computer.commands", "computer.safety.started",
           "computer.safety.finished", "confirm.request", "decision.request", "clarify.request", "ink.draw", "say", "task.updated", "clock.report", "error",
-          "live.state", "live.transcript", "live.activity", "ax.query", "run.state", "takeover.request", "voice.routed", "speech.request", "judge.request", "settings.set", "plan.updated",
+          "live.state", "live.transcript", "live.activity", "ax.query", "run.state", "takeover.request", "voice.routed", "speech.request", "judge.request", "decide.request", "settings.set", "plan.updated",
           "team.updated", "team.news", "team.voice", "team.desk", "team.memory", "team.phone", "phone.local", "phone.hands", "request.closed"
         ]},
         "id": {"type": "string", "minLength": 1, "maxLength": 128},
@@ -123,8 +123,10 @@
         {"if": {"properties": {"type": {"const": "takeover.set"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/TakeoverSet"}}}},
         {"if": {"properties": {"type": {"const": "task.pause"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/Empty"}}}},
         {"if": {"properties": {"type": {"const": "task.resume"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/Empty"}}}},
+        {"if": {"properties": {"type": {"const": "decide.reply"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/DecideReply"}}}},
         {"if": {"properties": {"type": {"const": "judge.reply"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/JudgeReply"}}}},
         {"if": {"properties": {"type": {"const": "settings.state"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/SettingsState"}}}},
+        {"if": {"properties": {"type": {"const": "decide.request"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/DecideRequest"}}}},
         {"if": {"properties": {"type": {"const": "judge.request"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/JudgeRequest"}}}},
         {"if": {"properties": {"type": {"const": "settings.set"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/SettingsSet"}}}},
         {"if": {"properties": {"type": {"const": "speech.result"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/SpeechResult"}}}},
@@ -370,9 +372,10 @@
       "type": "object", "additionalProperties": false,
       "properties": {
         "provider": {"type": ["string", "null"]},
-        "speak": {"type": ["boolean", "null"], "description": "Play the live model's voice. Spoken replies are opt-in: anything but true keeps it silent (transcripts still arrive)."}
+        "speak": {"type": ["boolean", "null"], "description": "Play the live model's voice. Spoken replies are opt-in: anything but true keeps it silent (transcripts still arrive)."},
+        "call": {"type": ["boolean", "null"], "description": "A quick call: the line stays open until the user hangs up, and what they say is meant for Colleo."}
       },
-      "examples": [{}, {"provider": "gemini-live", "speak": true}]
+      "examples": [{}, {"provider": "gemini-live", "speak": true}, {"provider": "voice:mac", "speak": true, "call": true}]
     },
     "AXElement": {
       "x-swift": "AXElementInfo", "x-direction": "client-to-brain",
@@ -870,6 +873,19 @@
       "type": "object", "required": ["judge_id"], "additionalProperties": false,
       "properties": {"judge_id": {"type": "string"}, "kind": {"type": ["string", "null"], "description": "ordinary, sends, deletes, pays or password. null: the model could not answer."}},
       "examples": [{"judge_id": "9f2c", "kind": "sends"}]
+    },
+    "DecideRequest": {
+      "x-events": ["decide.request"], "x-direction": "brain-to-client", "x-swift": "DecideRequest",
+      "description": "One choice for the decision model on the user's own computer: which control to press, or what the user's words mean. Never permissions or safety. Only to clients with decide.",
+      "type": "object", "required": ["decide_id", "question", "options", "text"], "additionalProperties": false,
+      "properties": {"decide_id": {"type": "string"}, "question": {"type": "string"}, "options": {"type": "array", "items": {"type": "string"}}, "text": {"type": "string"}},
+      "examples": [{"decide_id": "9f2c", "question": "Which control should be pressed?", "options": ["button \"Reply\"", "none of these"], "text": "answer Ben"}]
+    },
+    "DecideReply": {
+      "x-events": ["decide.reply"], "x-direction": "client-to-brain", "x-swift": "DecideReply",
+      "type": "object", "required": ["decide_id"], "additionalProperties": false,
+      "properties": {"decide_id": {"type": "string"}, "probabilities": {"type": ["array", "null"], "items": {"type": "number"}, "description": "One for each option, in the same order. null: the model could not answer."}},
+      "examples": [{"decide_id": "9f2c", "probabilities": [0.91, 0.09]}]
     },
     "SettingsState": {
       "x-events": ["settings.state"], "x-direction": "client-to-brain", "x-swift": "SettingsState",

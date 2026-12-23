@@ -31,7 +31,7 @@ extension AppState {
             if before?.plan_id == p.plan_id, before?.steps.isEmpty == false, before?.rev != p.rev {
                 holdPlan()  // the user changed it, so they are reading it
             }
-            if planAutoAccept, planHeld != p.plan_id, planDeadline == nil { countDown(p) }
+            if planAutoAccept || inCall, planHeld != p.plan_id, planDeadline == nil { countDown(p) }
         } else {
             overlay.model.review = nil
             stopCountdown()

@@ -40,16 +40,26 @@ import Testing
         }
     }
 
-    @Test func claudeNeedsItsRiskySwitch() {
+    @Test func stableIsTheDefaultAndRiskyTheUsersChoice() {
         state { s in
-            #expect(!s.choreEntries.contains { $0.id == ChoreOrder.claude })
+            s.agentAccounts = [.claude: .signedIn, .antigravity: .signedIn]
             s.setChoreOrder([ChoreOrder.claude, ChoreOrder.main])
-            #expect(s.choreList.map(\.id) == [ChoreOrder.main])
-            s.setClaudeChores(true)
-            #expect(ChoreOrder.environment["COLLEO_CLAUDE_CHORES"] == "1")
+            #expect(s.choreList.first?.connection == "STABLE")
+            var env = BrainLaunch.childEnvironment(base: [:], keys: [:])
+            #expect(env["COLLEO_CHORE_ORDER"]?.hasPrefix("agent:claude,") == true)
+            #expect(env["COLLEO_CLAUDE_CHORES"] == "1" && env["COLLEO_RISKY_CLAUDE"] == nil && env["COLLEO_RISKY_AGY"] == nil)
             #expect(s.recipients(includeLive: false).contains("Anthropic"))
-            s.setClaudeChores(false)
-            #expect(ChoreOrder.environment.isEmpty)
+
+            s.setRiskyConnection(ChoreOrder.claude, true)
+            s.setRiskyConnection(ChoreOrder.agy, true)  // joins the list
+            env = BrainLaunch.childEnvironment(base: [:], keys: [:])
+            #expect(env["COLLEO_CHORE_ORDER"] == "claude-plan:haiku,openai:gpt-6-luna,antigravity:auto")
+            #expect(env["COLLEO_RISKY_CLAUDE"] == "1" && env["COLLEO_RISKY_AGY"] == "1" && env["COLLEO_CLAUDE_CHORES"] == nil)
+
+            s.setRiskyConnection(ChoreOrder.claude, false)
+            s.setRiskyConnection(ChoreOrder.agy, false)
+            #expect(s.choreList.compactMap(\.connection) == ["STABLE", "STABLE"])
+            #expect(BrainLaunch.childEnvironment(base: [:], keys: [:])["COLLEO_RISKY_AGY"] == nil)
         }
     }
 }

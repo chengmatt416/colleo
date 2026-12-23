@@ -74,7 +74,7 @@ struct PopoverView: View {
         if let forced = initialExpanded {
             return forced || isPromptActive
         }
-        return state.spotlightExpanded || state.listening || isPromptActive
+        return state.spotlightExpanded || state.listening || state.inCall || isPromptActive
     }
 
     private var orbStatus: SpotlightOrbStatus {
@@ -352,7 +352,13 @@ struct PopoverView: View {
             time: time,
             onToggleMode: toggleMode
         ) {
-            if activeMode == .voice {
+            if state.inCall {
+                HStack(spacing: 10) {
+                    SpotlightWaveform(level: state.callMuted ? 0 : overlayModel.micLevel, time: time, active: !state.callMuted)
+                    CallControls(state: state)
+                }
+                .transition(.opacity.combined(with: .scale(scale: 0.96)))
+            } else if activeMode == .voice {
                 SpotlightWaveform(
                     level: overlayModel.micLevel,
                     time: time,
@@ -382,12 +388,25 @@ struct PopoverView: View {
                         return .handled
                     }
                     .accessibilityLabel("Ask Colleo")
+                callButton
                 planButton
                 takeoverButton
                 }
                     .transition(.opacity.combined(with: .offset(y: 2)))
             }
         }
+    }
+
+    /// Opens the line until the user hangs up.
+    private var callButton: some View {
+        Button { state.startCall() } label: {
+            Image(systemName: "phone.fill")
+                .font(.system(size: 13, weight: .semibold)).foregroundStyle(P.ink3)
+                .frame(width: 28, height: 28).contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .help("Start a call\(state.companion.call.map { " (\($0.display))" } ?? "")")
+        .accessibilityLabel("Start a call")
     }
 
     /// The next request gets a plan to review first, whatever its size.

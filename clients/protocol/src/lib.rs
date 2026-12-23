@@ -47,6 +47,7 @@ pub mod ev {
     pub const TAKEOVER_REPLY: &str = "takeover.reply";
     pub const TAKEOVER_SET: &str = "takeover.set";
     pub const SPEECH_RESULT: &str = "speech.result";
+    pub const DECIDE_REPLY: &str = "decide.reply";
     pub const JUDGE_REPLY: &str = "judge.reply";
     pub const SETTINGS_STATE: &str = "settings.state";
     pub const PLAN_SET: &str = "plan.set";
@@ -75,6 +76,7 @@ pub mod ev {
     pub const RUN_STATE: &str = "run.state";
     pub const VOICE_ROUTED: &str = "voice.routed";
     pub const SPEECH_REQUEST: &str = "speech.request";
+    pub const DECIDE_REQUEST: &str = "decide.request";
     pub const JUDGE_REQUEST: &str = "judge.request";
     pub const SETTINGS_SET: &str = "settings.set";
     pub const PLAN_UPDATED: &str = "plan.updated";
@@ -89,7 +91,7 @@ pub mod ev {
     pub const REQUEST_CLOSED: &str = "request.closed";
 }
 
-pub const CLIENT_TO_BRAIN: [&str; 31] = [
+pub const CLIENT_TO_BRAIN: [&str; 32] = [
     ev::SESSION_CREATE,
     ev::INPUT_TEXT_APPEND,
     ev::INPUT_AUDIO_END,
@@ -116,13 +118,14 @@ pub const CLIENT_TO_BRAIN: [&str; 31] = [
     ev::TAKEOVER_REPLY,
     ev::TAKEOVER_SET,
     ev::SPEECH_RESULT,
+    ev::DECIDE_REPLY,
     ev::JUDGE_REPLY,
     ev::SETTINGS_STATE,
     ev::PLAN_SET,
     ev::PLAN_REPLY,
     ev::TEAM_COMMAND,
 ];
-pub const BRAIN_TO_CLIENT: [&str; 33] = [
+pub const BRAIN_TO_CLIENT: [&str; 34] = [
     ev::SESSION_CREATED,
     ev::LABEL_UPDATED,
     ev::COMMANDS,
@@ -144,6 +147,7 @@ pub const BRAIN_TO_CLIENT: [&str; 33] = [
     ev::RUN_STATE,
     ev::VOICE_ROUTED,
     ev::SPEECH_REQUEST,
+    ev::DECIDE_REQUEST,
     ev::JUDGE_REQUEST,
     ev::SETTINGS_SET,
     ev::PLAN_UPDATED,

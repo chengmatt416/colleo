@@ -6,11 +6,16 @@ import Foundation
 public enum ChoreOrder {
     public static let setting = "choreOrder"
     public static let paySetting = "paidFallbackAllowed"
-    public static let claudeSetting = "claudeChores"
+    public static let riskySetting = "riskyConnections"
     public static let main = "main"
     public static let agy = "agent:agy"
     public static let claude = "agent:claude"
-    public static let claudeWarning = "Anthropic has not said yet whether an app may hand chores to Claude Code on a Claude plan, so it could limit or close your account. Claude Code runs unchanged, with your own sign-in, one chore at a time."
+    /// STABLE: the official program does the whole chore. RISKY: it only
+    /// answers and Colleo runs the loop, which the plans' terms may not allow.
+    public static let riskyClaude = "claude-plan:haiku"
+    public static let riskyAgy = "antigravity:auto"
+    public static let claudeWarning = "For power users only. Colleo asks your Claude plan for every step itself, which is about a third faster. Anthropic does not clearly allow this and could limit or close your account. You use it at your own risk. Off: the STABLE connection."
+    public static let agyWarning = "For power users only. Colleo asks your Google plan for every step itself. Google's terms do not allow this and it can suspend your Google account. It is hardly faster than STABLE. You use it at your own risk. Off: the STABLE connection."
 
     /// What the brain the app starts is told; empty: only the main model.
     nonisolated(unsafe) public static var environment: [String: String] = [:]
@@ -21,18 +26,22 @@ public enum ChoreOrder {
         public let detail: String
         public let spec: String
         public let paid: Bool
+        /// "STABLE" or "RISKY" for a plan used through its own program.
+        public var connection: String?
     }
 
     /// Everything that could take a chore on this Mac.
-    public static func available(provider: String, model: String, claudeOn: Bool, chatGPT: Bool, agy agyReady: Bool,
-                                 keySaved: (String) -> Bool) -> [Entry] {
+    public static func available(provider: String, model: String, claude claudeReady: Bool, chatGPT: Bool, agy agyReady: Bool,
+                                 risky: Set<String> = [],                                 keySaved: (String) -> Bool) -> [Entry] {
         func entry(_ id: String, _ p: BrainLaunch.Provider, model: String) -> Entry {
             Entry(id: id, title: p.name, detail: p.keyAccount != nil ? "API key, costs money" : p.vendor == "ollama" ? "On this Mac" : "Included in your plan",
                   spec: BrainLaunch.spec(provider: p.name, model: model), paid: p.keyAccount != nil)
         }
         var out = [entry(main, BrainLaunch.provider(named: provider), model: model)]
-        if agyReady { out.append(Entry(id: agy, title: "AGY", detail: "Included in your plan", spec: agy, paid: false)) }
-        if claudeOn { out.append(Entry(id: claude, title: "Claude Code", detail: "Included in your plan, risky", spec: claude, paid: false)) }
+        for (id, title, ready, fast) in [(agy, "AGY", agyReady, riskyAgy), (claude, "Claude Code", claudeReady, riskyClaude)] where ready {
+            let isRisky = risky.contains(id)
+            out.append(Entry(id: id, title: title, detail: "Included in your plan", spec: isRisky ? fast : id, paid: false, connection: isRisky ? "RISKY" : "STABLE"))
+        }
         for p in BrainLaunch.providers where p.name != provider && !p.scripted && !p.defaultModel.isEmpty && p.vendor != "ollama" {
             if p.name == ChatGPTPlan.providerName ? chatGPT : p.keyAccount.map(keySaved) ?? true {
                 out.append(entry(p.name, p, model: p.defaultModel))
@@ -53,7 +62,10 @@ public enum ChoreOrder {
     public static func environment(_ list: [Entry], payAllowed: Bool) -> [String: String] {
         guard list.contains(where: { $0.id != main }) else { return [:] }
         var env = ["COLLEO_CHORE_ORDER": list.map(\.spec).joined(separator: ","), "COLLEO_PAID_FALLBACK": payAllowed ? "yes" : "ask"]
-        if list.contains(where: { $0.id == claude }) { env["COLLEO_CLAUDE_CHORES"] = "1" }
+        let specs = list.map(\.spec)
+        if specs.contains(claude) { env["COLLEO_CLAUDE_CHORES"] = "1" }
+        if specs.contains(riskyClaude) { env["COLLEO_RISKY_CLAUDE"] = "1" }
+        if specs.contains(riskyAgy) { env[AntigravityPlan.plannerEnv] = "1" }
         return env
     }
 

@@ -540,8 +540,10 @@ struct SettingsView: View {
                     }
                 }
                 if onPlan { apiKey }
-                RiskRow(title: "Let Claude Code do chores", tag: "RISKY", warning: ChoreOrder.claudeWarning,
-                        isOn: Binding(get: { state.claudeChores }, set: { state.setClaudeChores($0) }))
+                RiskRow(title: "Faster connection to Claude Code", tag: "RISKY", warning: ChoreOrder.claudeWarning,
+                        isOn: Binding(get: { state.riskyConnections.contains(ChoreOrder.claude) }, set: { state.setRiskyConnection(ChoreOrder.claude, $0) }))
+                RiskRow(title: "Direct connection to AGY", tag: "RISKY", warning: ChoreOrder.agyWarning,
+                        isOn: Binding(get: { state.riskyConnections.contains(ChoreOrder.agy) }, set: { state.setRiskyConnection(ChoreOrder.agy, $0) }))
                 RiskyAgyRow(state: state)
             }
         }
@@ -766,6 +768,16 @@ struct SettingsView: View {
                         HStack(spacing: 4) {
                             OBKeycap(text: "esc", small: true)
                             OBKeycap(text: "esc", small: true)
+                        }
+                    }
+                    SettingsDivider()
+                    SettingsRow("Start or end a call") {
+                        if isStatic {
+                            OBKeycap(text: state.companion.call?.display ?? "None", small: true)
+                        } else {
+                            ShortcutRecorder(current: state.companion.call,
+                                             others: [state.companion.talk, state.companion.stop, state.companion.open, state.companion.walkie],
+                                             clearable: true) { s in state.companion.call = s }
                         }
                     }
                     SettingsDivider()

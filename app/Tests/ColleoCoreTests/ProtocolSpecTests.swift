@@ -63,6 +63,8 @@ import Testing
         "RunState": { _ = try JSONDecoder().decode(RunState.self, from: $0) },
         "SpeechRequest": { _ = try JSONDecoder().decode(SpeechRequest.self, from: $0) },
         "SpeechResult": { _ = try JSONDecoder().decode(SpeechResult.self, from: $0) },
+        "DecideRequest": { _ = try JSONDecoder().decode(DecideRequest.self, from: $0) },
+        "DecideReply": { _ = try JSONDecoder().decode(DecideReply.self, from: $0) },
         "JudgeRequest": { _ = try JSONDecoder().decode(JudgeRequest.self, from: $0) },
         "JudgeReply": { _ = try JSONDecoder().decode(JudgeReply.self, from: $0) },
         "SettingsState": { _ = try JSONDecoder().decode(SettingsState.self, from: $0) },

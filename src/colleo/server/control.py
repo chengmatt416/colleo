@@ -17,7 +17,7 @@ from ..brain.prompt import BACKGROUND_HINT
 from ..decide import get_decider
 from ..providers import get_provider
 from ..providers.base import Message
-from . import commander
+from . import commander, intent
 from .work import STATES_WAITING
 
 MAX_QUEUED = 8
@@ -167,13 +167,13 @@ class TaskControl:
                 await self.emit_run_state()
 
     # ------------------------------------------------------------ words while working
-    async def take_words(self, text, spoken=False):
+    async def take_words(self, text, spoken=False, call=False, meant=None):
         """Something the user typed or said. Starts a task when nothing runs,
         otherwise the auto-commander sorts it. Returns the route taken."""
         if spoken and commander.is_echo(text, list(self.said_lines), self.clock.now()):
             return "ignore"
         if self.work is not None:
-            return await self.work_words(text, spoken=spoken)
+            return await self.work_words(text, spoken=spoken, meant=meant)
         b = self.planning
         if not self.turn_busy() or b is None:
             if commander.is_stop(text):
@@ -181,13 +181,20 @@ class TaskControl:
                 return "stop"
             await self.start(text, user=True)
             return "start"
+        if commander.is_stop(text):
+            await self.stop()
+            return "stop"
         current = self.tasks.get(self.current) if self.current else None
         title = current.title if current else ""
         try:
             decider = get_decider(self.cfg.decider, self.cfg)
         except Exception:
             decider = None
-        r = await commander.route(text, title, decider, spoken=spoken)
+        meant = meant or await intent.judge(self, text, task=title or "a task", spoken=spoken, call=call)
+        if meant in commander.ROUTES:
+            r = commander.judged(text, meant)
+        else:
+            r = await commander.route(text, title, decider, spoken=spoken and not call)
         if r.kind == "stop":
             await self.stop()
         elif r.kind == "question":
@@ -297,5 +304,3 @@ class TaskControl:
             text = ""
             self.last_error = f"answer: {type(exc).__name__}"
         await self.emit("say", text=text or "I could not answer that right now. I am still working on the task.")
-        if text:
-            self.said_lines.append((self.clock.now(), text))

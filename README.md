@@ -6,7 +6,7 @@ Colleo is an agent for Mac, Windows and Linux (Windows and Linux in preview). It
 
 ## Install
 
-Version 0.3.2 (23 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
+Version 0.4.0 (23 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
 
 One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
 
@@ -284,6 +284,15 @@ Swift tests run offline (no capture, no microphone, no posted input; one test st
 cd app && ./scripts/test.sh                # use this rather than plain `swift test` with only the Command Line Tools
 ```
 
+### Quick call
+
+Press ⌃⇧C, the phone in the bar, or Start a call in the menu, and talk. The line stays open until you hang up, also while a task runs and after it ends. Nothing has to be held or pressed.
+
+- A model judges what you mean, in any language: a new request, a change to the running task, something for later, a question, "go ahead" for a plan, stop, or the end of the call. Small talk and words for someone else are ignored. If no model answers in time, simple word rules decide.
+- A bare "stop" while a task runs never waits for a model.
+- Colleo answers aloud and is quiet as soon as you speak. Mute and hang up are in the bar. Hanging up leaves a running task running.
+- Plans start by themselves after the countdown. Allowing a risky step still takes a click or a key.
+
 ### Colleagues
 
 Open Your team from the menu bar and add your colleagues one by one, then ask for project work as usual, for example "Add a contact form to my website". Say a name first ("Mia, fix the login") to give it to one colleague.
@@ -374,7 +383,7 @@ Run `colleo serve` with the app connected and the MCP server drives the app thro
 | `ollama:<model>`, `lmstudio:<model>`, `vllm:<model>`, `openai-compatible:<model>` | local or self-hosted servers |
 | `chatgpt:` or `chatgpt:<model>` | your ChatGPT plan, no API key: runs the Codex CLI you installed and signed in with (`codex login`), locked down (no shell, apps, web search or MCP servers, read-only, ephemeral) to one tool that returns command lines. In the app: Settings > Models > Use my ChatGPT plan |
 
-**Subscriptions.** The main model takes an API key, a ChatGPT plan (through Codex, with your own sign-in) or a local model. Claude plans are not accepted there, because Anthropic allows them only in its own tools. The same is true of an Antigravity (AGY) plan: it is off, and Settings > Model & Voice > More options can turn it on, marked **SUPER RISKY**, because Google may suspend your account for it. **Whole chores** are different: under Settings > Model & Voice > Who does chores, AGY can take a chore from start to finish. The official program runs unmodified, with your own sign-in, one chore at a time, and works through Colleo's safety gate. Claude Code can do the same after you turn it on under More options, where it is marked **RISKY**: Anthropic has not said whether an app may do this. You choose the order; when a plan is used up the next one takes over, and a paid API key asks first. Colleagues run those tools themselves (Claude Code, Codex, AGY), unmodified and on your own account. **Settings > Colleagues** installs each one with its maker's installer and opens its sign-in. Check your plan's terms and limits before leaving a team to work alone.
+**Subscriptions.** The main model takes an API key, a ChatGPT plan (through Codex, with your own sign-in) or a local model. Claude plans are not accepted there, because Anthropic allows them only in its own tools. The same is true of an Antigravity (AGY) plan: it is off, and Settings > Model & Voice > More options can turn it on, marked **SUPER RISKY**, because Google may suspend your account for it. **Whole chores** are different: under Settings > Model & Voice > Who does chores, AGY and Claude Code can take a chore from start to finish. This is the **STABLE** connection: the official program runs unmodified, with your own sign-in, one chore at a time, and works through Colleo's safety gate. Anthropic has not said whether an app may start Claude Code this way. More options also has a **RISKY** connection for each, off by default: the program only answers and Colleo does the steps itself. With Claude Code that is about a third faster; with AGY it gains little. Google's terms do not allow it and Anthropic's may not, so either company may limit or close your account. You choose the order; when a plan is used up the next one takes over, and a paid API key asks first. Colleagues run those tools themselves (Claude Code, Codex, AGY), unmodified and on your own account. **Settings > Colleagues** installs each one with its maker's installer and opens its sign-in. Check your plan's terms and limits before leaving a team to work alone.
 
 **When it stops.** A task has no turn or time limit: the agent ends it, or you do. Set `max_turns` or `max_seconds` in the config if you want one.
 
@@ -528,7 +537,7 @@ Replace the example URL with your gateway URL; for a gateway on another host, us
 
 **The app says it cannot find its brain.** Run `make app` in the Colleo folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.3.2 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
+**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.4.0 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 <a id="intel-mac"></a>**Intel Mac?** Not supported, and not tested; Colleo says so plainly instead of failing. `Colleo-macOS.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). Colleo does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
 

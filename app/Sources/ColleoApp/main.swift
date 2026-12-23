@@ -180,6 +180,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var indicatorObserver: AnyCancellable?
     private var teamWindows: TeamWindows?
     private var walkieHotkey: Hotkey?
+    var callHotkey: Hotkey?
     private var visibilityObserver: AnyCancellable?
     private var autoHideTask: Task<Void, Never>?
     private var panelRestOrigin: NSPoint?
@@ -1135,6 +1136,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
                            up: { [weak self] in self?.state.team.stopWalkie() })
             if w.registered { walkieHotkey = w } else { taken.append(walkie.display) }
         }
+        callHotkey = nil
+        if let call = c.call {
+            let q = Hotkey(id: 5, keyCode: UInt32(call.keyCode), modifiers: call.carbonModifiers,
+                           down: { [weak self] in self?.state.toggleCall() }, up: {})
+            if q.registered { callHotkey = q } else { taken.append(call.display) }
+        }
         let held = systemHolds(talk)
         state.shortcutNote = !taken.isEmpty
             ? "\(taken.joined(separator: " and ")) is already used by another app. Pick another shortcut."
@@ -1194,15 +1201,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     /// One line of the menu-bar menu.
     struct MenuLine: Equatable {
-        enum Does: String { case finishSetup, answer, pause, resume, installUpdate, ask, team, settings, quit }
+        enum Does: String { case finishSetup, answer, pause, resume, installUpdate, ask, call, team, settings, quit }
         var title: String
         var does: Does
     }
 
     /// What the menu offers: first the one thing that matters now, if there is
-    /// one, then always the same four. Everything else lives in Settings, the
+    /// one, then always the same five. Everything else lives in Settings, the
     /// search bar or the dashboard.
-    static func menuLines(setUp: Bool, question: String?, running: Bool, paused: Bool, update: String?) -> [MenuLine] {
+    static func menuLines(setUp: Bool, question: String?, running: Bool, paused: Bool, update: String?, inCall: Bool = false) -> [MenuLine] {
         var first: MenuLine?
         if !setUp { first = MenuLine(title: "Finish setting up…", does: .finishSetup) }
         else if let who = question { first = MenuLine(title: "Answer \(who)…", does: .answer) }
@@ -1210,7 +1217,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         else if running { first = MenuLine(title: "Pause", does: .pause) }
         else if let update { first = MenuLine(title: update, does: .installUpdate) }
         return (first.map { [$0] } ?? []) + [
-            MenuLine(title: "Ask Colleo…", does: .ask), MenuLine(title: "Your team…", does: .team),
+            MenuLine(title: "Ask Colleo…", does: .ask),
+            MenuLine(title: inCall ? "Hang up" : "Start a call", does: .call), MenuLine(title: "Your team…", does: .team),
             MenuLine(title: "Settings…", does: .settings), MenuLine(title: "Quit Colleo", does: .quit),
         ]
     }
@@ -1222,13 +1230,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         var ready: String?
         if let u = updates, case .ready = u.phase { ready = u.menuTitle }
         let lines = Self.menuLines(setUp: state.onboarded, question: state.team.pendingAsk.map { state.team.name($0.who) },
-                                   running: state.current?.state == "active", paused: state.runState.paused, update: ready)
+                                   running: state.current?.state == "active", paused: state.runState.paused, update: ready, inCall: state.inCall)
         for l in lines {
             let i = NSMenuItem(title: l.title, action: #selector(menuChosen(_:)), keyEquivalent: l.does == .settings ? "," : l.does == .quit ? "q" : "")
             i.target = self
             i.representedObject = l.does.rawValue
             m.addItem(i)
-            if lines.count == 5, l == lines[0] { m.addItem(.separator()) }
+            if lines.count == 6, l == lines[0] { m.addItem(.separator()) }
         }
         return m
     }
@@ -1241,6 +1249,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         case .resume: state.resumeTask()
         case .installUpdate: updates?.menuAction()
         case .ask: focusSpotlightForTyping()
+        case .call: state.toggleCall()
         case .team: state.team.open("dashboard")
         case .settings: show("settings")
         case .quit: NSApp.terminate(nil)

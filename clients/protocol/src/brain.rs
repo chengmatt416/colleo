@@ -218,6 +218,9 @@ pub struct LiveStart {
     /// Spoken replies are opt-in: anything but true keeps the voice silent.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub speak: Option<bool>,
+    /// A call: listening goes on until someone hangs up.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub call: Option<bool>,
 }
 
 /// One row of the accessibility table. Role and names are untrusted app text.
@@ -436,6 +439,7 @@ impl ClientEvent {
             ev::TAKEOVER_REPLY => ClientEvent::MacOnly(ev::TAKEOVER_REPLY),
             ev::TAKEOVER_SET => ClientEvent::MacOnly(ev::TAKEOVER_SET),
             ev::SPEECH_RESULT => ClientEvent::MacOnly(ev::SPEECH_RESULT),
+            ev::DECIDE_REPLY => ClientEvent::MacOnly(ev::DECIDE_REPLY),
             ev::JUDGE_REPLY => ClientEvent::MacOnly(ev::JUDGE_REPLY),
             ev::SETTINGS_STATE => ClientEvent::MacOnly(ev::SETTINGS_STATE),
             ev::PLAN_SET => ClientEvent::MacOnly(ev::PLAN_SET),

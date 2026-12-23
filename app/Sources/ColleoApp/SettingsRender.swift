@@ -28,7 +28,8 @@ enum SettingsRender {
         state.status = .connected
         state.keyIsSaved = { $0 == "OPENROUTER_API_KEY" || $0 == "OPENAI_API_KEY" }
         state.agentAccounts = [.antigravity: .signedIn]
-        state.choreOrder = [ChoreOrder.agy, ChoreOrder.main, "OpenRouter"]
+        state.choreOrder = [ChoreOrder.agy, ChoreOrder.main, ChoreOrder.claude]
+        state.riskyConnections = [ChoreOrder.claude]
         state.consent = Disclosure.Consent(accepted: Set(state.recipients(includeLive: false)))
 
         var ok = true

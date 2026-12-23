@@ -277,10 +277,10 @@ final class AppState: ObservableObject {
 
     /// The Live model's voice plays only with Speak replies on (opt-in, off by
     /// default) and never in a quiet session.
-    var liveVoice: Bool { voiceOn && !quietSessions }
+    var liveVoice: Bool { (voiceOn || inCall) && !quietSessions }
 
     var speechSettings: SpeechSettings {
-        SpeechSettings(enabled: voiceOn, engine: voiceEngine, voice: voiceName.isEmpty ? nil : voiceName, rate: voiceRate)
+        SpeechSettings(enabled: voiceOn || inCall, engine: voiceEngine, voice: voiceName.isEmpty ? nil : voiceName, rate: voiceRate)
     }
 
     /// The running session keeps its engine; swap it for the new settings.
@@ -327,7 +327,7 @@ final class AppState: ObservableObject {
                 sendMemory()
                 if status == .connected { team.send(TeamCommand("memory", ok: companion.memoryEnabled)) }
             }
-            if companion.walkie != oldValue.walkie { shortcutsChanged?() }
+            if companion.walkie != oldValue.walkie || companion.call != oldValue.call { shortcutsChanged?() }
         }
     }
     /// Set by the app delegate: re-register the global shortcuts.
@@ -435,6 +435,11 @@ final class AppState: ObservableObject {
     @Published var toolSetupProblem: String?
     /// Each service's own list of models, once its key is saved.
     @Published var modelLists: [String: [ModelInfo]] = [:]
+    /// When the quick call began; nil when there is none.
+    @Published var callSince: Date?
+    @Published var callMuted = false
+    var callWanted = false
+    var micRestarts = 0
     /// Normalized remaining quota snapshot from `agy usage --output-format json` (percentages and reset times only).
     @Published var antigravityQuota: AntigravityPlan.Quota?
     @Published var antigravityQuotaRefreshing = false
@@ -443,7 +448,8 @@ final class AppState: ObservableObject {
     /// Who takes a chore, first to last (`ChoreOrder` ids).
     @Published var choreOrder: [String] = [ChoreOrder.main] { didSet { defaults.set(choreOrder, forKey: ChoreOrder.setting) } }
     @Published var paidFallback = false { didSet { defaults.set(paidFallback, forKey: ChoreOrder.paySetting) } }
-    @Published var claudeChores = false { didSet { defaults.set(claudeChores, forKey: ChoreOrder.claudeSetting) } }
+    /// Plans reached the RISKY way (`ChoreOrder` ids); the rest are STABLE.
+    @Published var riskyConnections: Set<String> = [] { didSet { defaults.set(riskyConnections.sorted(), forKey: ChoreOrder.riskySetting) } }
     /// The onboarding page a first run left off on (`OnboardingStep.key`), so a
     /// relaunch (macOS asks to quit and reopen after Screen Recording) resumes there.
     var onboardingResumeStep: String? {
@@ -601,7 +607,7 @@ final class AppState: ObservableObject {
         }
         choreOrder = d.stringArray(forKey: ChoreOrder.setting) ?? [ChoreOrder.main]
         paidFallback = d.bool(forKey: ChoreOrder.paySetting)
-        claudeChores = d.bool(forKey: ChoreOrder.claudeSetting)
+        riskyConnections = Set(d.stringArray(forKey: ChoreOrder.riskySetting) ?? [])
         driveConsent = d.bool(forKey: "driveConsent")
         confirmRisky = d.object(forKey: "confirmRisky") as? Bool ?? false  // Auto mode
         // A new key: the old "countdown" gave 1 to 10 seconds to read and answer,
@@ -787,7 +793,7 @@ final class AppState: ObservableObject {
         needsDisclosure = false
         wantsLive = false
         if liveWanted {
-            setLive(true)  // connects too when needed
+            if callWanted { callWanted = false; startCall() } else { setLive(true) }  // connects too when needed
         } else if wanted || !pendingText.isEmpty || demo == .running {
             connect()
         }
@@ -1125,9 +1131,12 @@ final class AppState: ObservableObject {
             }
             // A reconnect keeps Live on, unless the voice now stays on this Mac.
             if self.live && (self.voiceSource == .mac || (!self.voiceKeptLocal && !self.voiceStaysLocal)) {
-                s.startLive(provider: self.effectiveLiveProvider)
+                s.startLive(provider: self.effectiveLiveProvider, call: self.inCall)
             } else if self.live {
                 self.endLive(notify: false)
+            } else if self.callWanted {
+                self.callWanted = false
+                self.startCall()
             }
         }
         s.events.disconnected = { [weak self, weak s] why in
@@ -1142,8 +1151,10 @@ final class AppState: ObservableObject {
             let lost = self.status == .connected || self.reconnectAttempt > 0
             self.status = .unreachable(why)
             self.failPending(why)
+            let inCall = self.inCall
             if self.live { self.endLive(notify: false) }
             if lost { self.recover(after: why) }
+            self.callWanted = inCall && lost  // the call goes on when the connection is back
         }
         s.events.liveState = { [weak self, weak s] l in
             guard let self, let s, self.session === s else { return }
@@ -1409,6 +1420,7 @@ final class AppState: ObservableObject {
             self.audioWatchLock.unlock()
             guard current == gen else { return }
             if requiresLive && !self.live { return }
+            let c = self.callMuted ? Data(count: c.count) : c  // muted: silence, so the line stays open
             self.audioSeq &+= 1
             self.session?.sendAudio(c, seq: self.audioSeq)
             self.noteAudio(gen, at: self.audioClock())
@@ -1474,6 +1486,13 @@ final class AppState: ObservableObject {
         let stalled = audioWatch.check(now: now)
         let stalledFor = audioWatch.stalledFor(now: now)
         audioWatchLock.unlock()
+        if stalled, inCall, micRestarts < 5 {  // a call stays open: open the microphone again
+            micRestarts += 1
+            mic.stop()
+            endAudioCapture()
+            beginAudioCapture(requiresLive: true)
+            if (try? mic.start()) != nil { return }
+        }
         if let stalledFor, stalledFor >= Self.micStopAfter {
             if live {
                 endLive(notify: true)
@@ -1528,7 +1547,7 @@ final class AppState: ObservableObject {
         }
         live = true
         liveDetail = "Starting"
-        if let session, status == .connected { session.startLive(provider: effectiveLiveProvider) } else if status != .connecting { connect() }
+        if let session, status == .connected { session.startLive(provider: effectiveLiveProvider, call: inCall) } else if status != .connecting { connect() }
         overlay.model.hear()
     }
 
@@ -1536,6 +1555,7 @@ final class AppState: ObservableObject {
         guard live else { return }
         live = false
         liveDetail = nil
+        callEnded()
         mic.stop()
         endAudioCapture()
         if notify { session?.stopLive() }

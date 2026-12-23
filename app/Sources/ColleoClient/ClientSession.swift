@@ -68,6 +68,8 @@ public struct SessionConfig {
     public var onDeviceSpeech: OnDeviceRecognizer?
     /// The language model on this Mac that names what a step does (step, task), for the safety check.
     public var judge: (@Sendable (String, String) async -> String?)?
+    /// The decision model on this Mac: question, options, text to one probability for each option. nil: none is in use.
+    public var decide: (@Sendable (String, [String], String) async -> [Double]?)?
     /// The language Apple's on-device speech listens for.
     public var speechLocale: Locale = .current
     /// Install the listen-only takeover tap. Drive always installs it; only
@@ -326,6 +328,7 @@ public final class ClientSession {
         if config.captureEnabled, config.mode == .background || config.mode == .drive { c.append("react") }
         if config.onDeviceSpeech != nil { c.append("speech.local") }
         if config.judge != nil { c.append("judge") }
+        if config.decide != nil { c.append("decide") }
         return c
     }
 
@@ -882,10 +885,10 @@ public final class ClientSession {
 
     /// Start the always-on live session (voice + screen). Audio then goes to
     /// the live model continuously via `sendAudio`; no `endAudio` needed.
-    public func startLive(provider: String? = nil) {
+    public func startLive(provider: String? = nil, call: Bool = false) {
         stopped = false
         tap?.resetKillSwitch()
-        send(EventType.liveStart, LiveStart(provider: provider, speak: speakLive))
+        send(EventType.liveStart, LiveStart(provider: provider, speak: speakLive, call: call ? true : nil))
     }
 
     public func stopLive() {
@@ -1230,6 +1233,13 @@ public final class ClientSession {
                     await MainActor.run { self.send(EventType.judgeReply, JudgeReply(judgeID: r.judge_id, kind: kind)) }
                 }
             }
+        case EventType.decideRequest:
+            if let r = try? env.payload(DecideRequest.self), let decide = config.decide {
+                Task {
+                    let p = await decide(r.question, r.options, r.text)
+                    await MainActor.run { self.send(EventType.decideReply, DecideReply(decideID: r.decide_id, probabilities: p)) }
+                }
+            }
         case EventType.settingsSet:
             if let v = try? env.payload(SettingsSet.self) { events.setting(v) }
         case EventType.speechRequest:
@@ -1255,7 +1265,10 @@ public final class ClientSession {
             }
         case EventType.liveTranscript:
             if let t = try? env.payload(LiveTranscript.self) {
-                if t.role == "user" { overlay?.model.transcript(t.text) } else { overlay?.model.say(t.text) }
+                if t.role == "user" {
+                    if !t.text.isEmpty { stopSpeaking() }  // the user talks over Colleo: it listens
+                    overlay?.model.transcript(t.text)
+                } else { overlay?.model.say(t.text) }
                 events.liveTranscript(t)
             }
         case EventType.liveActivity:

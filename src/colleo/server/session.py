@@ -419,6 +419,8 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
             self.telemetry = Telemetry(cfg.runs_dir, self.clock, session_id=self.id)
 
     async def emit(self, kind, /, **data):
+        if kind == "say" and data.get("text"):
+            self.said_lines.append((self.clock.now(), data["text"]))  # its own voice, when the microphone hears it
         if self.team_hub is not None and self.team_hub.session is self:
             self.team_hub.phone.told_app(kind, data)
         if self.ws is not None:
@@ -940,6 +942,8 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
                 if d["utterance_id"].startswith("u_"):
                     text = d.get("text")
                     self.resolve(d["utterance_id"], text if isinstance(text, str) else None)
+            case "decide.reply":
+                self.resolve(d["decide_id"], d.get("probabilities"))
             case "judge.reply":
                 self.resolve(d["judge_id"], d.get("kind"))
             case "settings.state":
@@ -993,7 +997,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
                 # The client already has a live.state with the reason; keep the
                 # session open so it can retry. Direct callers (bench) still get it.
                 with suppress(LiveStartError):
-                    await self.live_start(d.get("provider"), speak=d.get("speak") is True)
+                    await self.live_start(d.get("provider"), speak=d.get("speak") is True, call=d.get("call") is True)
             case "live.stop":
                 await self.live_stop()
             case "ax.result":
@@ -1099,12 +1103,22 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
         """Frames show only the target app's windows (Private mode)."""
         return bool(self.target_app) and self.capture_mode == "app" and not self.local
 
+    def tap_model(self):
+        """The model that picks a control, and what words mean: the one on the
+        user's own computer first, the online one when that is unsure."""
+        online = tap_decider(self.cfg)
+        if "decide" not in self.capabilities or self.local:
+            return online
+        from ..decide.device import DeviceDecider
+
+        return DeviceDecider(self, online)
+
     def pointer(self):
         """The pointer lane, only for a remote client capturing one target app
         (Private mode). Screen capture and local sessions never get one.
         """
         if not self.cfg.pointer or not self.private_capture:
-            chooser = tap_decider(self.cfg)
+            chooser = self.tap_model()
             if chooser is None or self.local:
                 return None
             from ..point.chooser import ChooserPointer
@@ -1617,7 +1631,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
             return False
         return self.owner or getattr(self.cfg, "drive_allowed", False) is True
 
-    async def live_start(self, provider=None, speak=False):
+    async def live_start(self, provider=None, speak=False, call=False):
         from ..live import LiveAgent, ProviderGrounder, Resolver, fallbacks, make_backend
 
         if self.live is not None or self.guard_tripped():
@@ -1637,7 +1651,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
                 await self.emit("live.state", on=False, provider=redact(provider[:256]), error=str(exc))
                 raise LiveStartError(str(exc)) from None
         if source_of(spec) is not None:
-            await self.hands_free_start(spec)
+            await self.hands_free_start(spec, call)
             return
         if voice_stays_local(cfg) and split_spec(spec)[0] != "fake":
             # Live streams the microphone to its model; "voice stays on this
@@ -1676,7 +1690,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
                         grounder = None
                 ax = self.ax_query if "ax.query" in self.capabilities else None
                 decider = get_decider(cfg.decider, cfg)
-                chooser = tap_decider(cfg)  # which control was meant, nothing else
+                chooser = self.tap_model()  # which control was meant, nothing else
                 elements = self.elements if self.target_app and not self.local else None
                 resolver = Resolver(ax, grounder, self.ring.newest, chooser=chooser, elements=elements, ring=self.ring)
                 agent = LiveAgent(self, backend, resolver, decider, speak=speak)
@@ -1706,11 +1720,11 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
         if not self.turn_busy():
             await self.label("Listening")
 
-    async def hands_free_start(self, spec):
+    async def hands_free_start(self, spec, call=False):
         """Continuous voice for any model (server/voice.py). A task that is
         already running goes on."""
         try:
-            agent = HandsFree(self, spec)
+            agent = HandsFree(self, spec, call)
         except Exception as exc:
             reason = " ".join(redact(str(exc) or type(exc).__name__).split())[:300]
             await self.emit("live.state", on=False, provider=redact(spec), error=reason)

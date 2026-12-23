@@ -176,17 +176,29 @@ import Testing
         for bad in ["file:///etc/passwd", "javascript:alert(1)", "colleo://x", ""] { p.link = bad; #expect(p.url == nil) }
     }
 
-    @Test func theMenuHasFourLinesAndOneMoreWhenSomethingMatters() {
+    @Test func theMenuHasFiveLinesAndOneMoreWhenSomethingMatters() {
         func does(_ setUp: Bool = true, _ q: String? = nil, _ run: Bool = false, _ pause: Bool = false, _ up: String? = nil) -> [AppDelegate.MenuLine.Does] {
             AppDelegate.menuLines(setUp: setUp, question: q, running: run, paused: pause, update: up).map(\.does)
         }
-        let always: [AppDelegate.MenuLine.Does] = [.ask, .team, .settings, .quit]
+        let always: [AppDelegate.MenuLine.Does] = [.ask, .call, .team, .settings, .quit]
         #expect(does() == always)
         #expect(does(false, "Ines", true) == [.finishSetup] + always)
         #expect(does(true, "Ines", true, false, "Restart") == [.answer] + always)
         #expect(does(true, nil, true, true) == [.resume] + always)
         #expect(does(true, nil, true) == [.pause] + always)
         #expect(does(true, nil, false, false, "Restart") == [.installUpdate] + always)
+        let line = AppDelegate.menuLines(setUp: true, question: nil, running: false, paused: false, update: nil, inCall: true)[1]
+        #expect(line.title == "Hang up" && line.does == .call)
+    }
+
+    @Test func theCallShortcutIsSavedAndCanBeTurnedOff() throws {
+        var c = CompanionSettings()
+        #expect(c.call?.keyCode == 8)
+        #expect(try JSONDecoder().decode(CompanionSettings.self, from: Data("{}".utf8)).call == c.call)
+        c.call = nil
+        #expect(try JSONDecoder().decode(CompanionSettings.self, from: JSONEncoder().encode(c)).call == nil)
+        c.call = c.talk  // never the same as another
+        #expect(try JSONDecoder().decode(CompanionSettings.self, from: JSONEncoder().encode(c)).call == nil)
     }
 
     @Test func screenChoicesAreSavedAndReservedForTheAgents() {

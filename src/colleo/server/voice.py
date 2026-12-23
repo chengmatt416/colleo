@@ -34,11 +34,12 @@ from ..config import split_spec
 from ..decide import base as dq
 from ..decide import get_decider
 from ..redact import redact
-from . import commander
+from . import commander, intent
 
 RATE = 24000
 HANGOVER_MS = 600
 UNFINISHED_WAIT_S = 2.5  # how long an unfinished sentence waits for its rest
+BUSY_WAIT_S = 20.0  # the last step may still be ending when the user speaks
 JUDGE_TIMEOUT_S = 2.5
 APPLE_TIMEOUT_S = 12.0  # plus a quarter of the recording's length
 MAX_SPEECH_S = 120  # as push to talk; a longer recording would not fit one message to the app
@@ -151,8 +152,9 @@ def pick_stt(session, source: str):
 class HandsFree:
     """One continuous voice session."""
 
-    def __init__(self, session, spec: str):
+    def __init__(self, session, spec: str, call: bool = False):
         self.s = session
+        self.call = call  # a quick call: what is said is meant for Colleo
         self.source = source_of(spec) or "mac"
         self.stt = pick_stt(session, self.source)
         self.backend = SimpleNamespace(name=f"voice:{self.source}", max_fps=1.0)
@@ -260,7 +262,7 @@ class HandsFree:
         s = self.s
         if commander.is_echo(text, list(s.said_lines), s.clock.now()):
             return
-        if is_stop(text):
+        if is_stop(text) and (not self.call or s.turn_busy() or s.work is not None):
             self._drop_held()
             await self._show(text)
             await s.stop()
@@ -270,18 +272,37 @@ class HandsFree:
             return
         text, self.held = f"{self.held} {text}".strip(), ""
         self._cancel_flush()
-        meant, complete = await self._judge(text)
-        if not meant:
-            return
-        if not complete:
+        work, busy = s.work, s.turn_busy()
+        task = work.title if work is not None else ""
+        if not task and busy:
+            current = s.tasks.get(s.current) if s.current else None
+            task = current.title if current else "a task"
+        review = work is not None and work.state == "review"
+        kind = await intent.judge(s, text, task=task, review=review, call=self.call)
+        if kind is None:  # no model could say: the words decide
+            meant, complete = await self._judge(text)
+            if self.call and commander.hangs_up(text):
+                kind = "hang_up"
+            elif not meant:
+                return
+            elif not complete:
+                kind = "unfinished"
+        if kind == "hang_up":
+            s._spawn(s.live_stop())  # a running task goes on
+        elif kind == "unfinished":
             self.held = text
             self.flusher = asyncio.create_task(self._flush_later())
-            return
-        await self._send(text)
+        elif kind == "stop":
+            await self._show(text)
+            await s.stop()
+        elif kind != "ignore":
+            await self._send(text, kind)
 
     async def _judge(self, text):
         """(meant for Colleo, a finished request)."""
         trails_off = _TRAILS_OFF.search(text) is not None
+        if self.call and self.s.work is None and commander.small_talk(text):
+            return False, True
         if self.s.planning is not None:
             return True, not trails_off  # the auto-commander decides what it is
         if self.decider is not None:
@@ -291,11 +312,13 @@ class HandsFree:
                 p = {a.name: a.probability for a in answers}
                 if p.get("addressed_to_agent") is not None:
                     done = p.get(INTENT_COMPLETE.name)
-                    return p["addressed_to_agent"] >= 0.5, not trails_off and (done is None or done >= 0.35)
+                    return p["addressed_to_agent"] >= (0.2 if self.call else 0.5), not trails_off and (
+                        done is None or done >= 0.35
+                    )
             except Exception:
                 pass
         # Nobody could judge it: only clear instructions start a task.
-        return commander.instruction(text), not trails_off
+        return self.call and not commander.small_talk(text) or commander.instruction(text), not trails_off
 
     async def _flush_later(self):
         await asyncio.sleep(UNFINISHED_WAIT_S)
@@ -304,16 +327,20 @@ class HandsFree:
         if text:
             await self._send(text)
 
-    async def _send(self, text):
+    async def _send(self, text, kind=None):
         s = self.s
         try:
+            waited = 0.0
+            while s.turn_busy() and s.planning is None and s.work is None and waited < BUSY_WAIT_S:
+                await asyncio.sleep(0.1)  # between two steps: wait, the words are not lost
+                waited += 0.1
             if s.turn_busy() and s.planning is None and s.work is None:
                 await s.emit("error", code="busy", message="Still finishing the last step. Say that again.")
                 return
             busy = s.planning is not None or s.work is not None
             if not busy:
                 await self._show(text)
-            route = await s.take_words(text, spoken=True)
+            route = await s.take_words(text, spoken=True, call=self.call, meant=kind if busy else None)
             if busy and route != "ignore":
                 await self._show(text)
         except Exception as exc:

@@ -141,6 +141,29 @@ def instruction(text: str) -> bool:
     )
 
 
+_SMALL_TALK = re.compile(
+    r"^(?:(?:um+|uh+|hm+|mm+|oh|ah|ok(?:ay)?|yeah|yes|yep|right|well|so|cool|nice|great|good|thanks?(?: you)?|hello|hi|hey|"
+    r"嗯+|喔+|哦+|好|好的|謝謝|谢谢|對|对|是)[\s,.!?，。！？]*)+$",
+    re.I,
+)
+
+
+def small_talk(text: str) -> bool:
+    """Words that ask for nothing ("okay, thanks")."""
+    return not text.strip() or _SMALL_TALK.match(text.strip()) is not None
+
+
+_HANG_UP = re.compile(
+    r"^(?:(?:ok(?:ay)?|thanks?(?: you)?|please|and|now|col+[ei]+o)[\s,.!]*)*(?:hang up|end (?:the|this) call|(?:good)?bye(?: bye)?|"
+    r"掛斷|挂断|掛電話|挂电话|結束通話|结束通话|再見|再见)(?:[\s,.!]*(?:now|please|col+[ei]+o))*[\s.!。！]*$",
+    re.I,
+)
+
+
+def hangs_up(text: str) -> bool:
+    return _HANG_UP.match(text.strip()) is not None
+
+
 def fallback(text: str, spoken: bool) -> Route:
     bare = _NAMED.sub("", text).strip(" ,.!:;")
     named = bool(_NAMED.search(text))
@@ -149,6 +172,12 @@ def fallback(text: str, spoken: bool) -> Route:
     if spoken and not instruction(text):
         return Route("ignore", "fallback")
     return Route("steer", "fallback")
+
+
+def judged(text: str, kind: str) -> Route:
+    """The route for what a model said the words are (intent.py)."""
+    bare = _NAMED.sub("", text).strip(" ,.!:;、，")
+    return Route(kind, "model", urgent=kind == "steer" and _CORRECTION.match(bare) is not None)
 
 
 async def route(text: str, task: str, decider=None, spoken: bool = True) -> Route:

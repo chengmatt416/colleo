@@ -45,6 +45,7 @@ VENDORS: dict[str, str] = {
     "codex": "chatgpt",
     "antigravity": "antigravity",
     "agy": "antigravity",
+    "claude-plan": "claude_plan",
     "fake": "fake",
 }
 
@@ -82,15 +83,27 @@ def agy_plan_allowed() -> bool:
     return os.environ.get("COLLEO_RISKY_AGY") == "1"
 
 
+CLAUDE_REFUSED = (
+    "the RISKY connection to a Claude plan is off: Anthropic does not clearly allow it and could close your account. "
+    "Settings > Model & Voice > More options, or COLLEO_RISKY_CLAUDE=1"
+)
+
+
+def claude_plan_allowed() -> bool:
+    return os.environ.get("COLLEO_RISKY_CLAUDE") == "1"
+
+
 def get_provider(spec: str, config: Config | None = None) -> Provider:
     config = config or Config()
     vendor, model = split_spec(spec)
     if vendor in AGY_VENDORS and not agy_plan_allowed():
         raise ConfigError(AGY_REFUSED)
+    if vendor == "claude-plan" and not claude_plan_allowed():
+        raise ConfigError(CLAUDE_REFUSED)
     mod_name = VENDORS.get(vendor)
     if mod_name is None:
         raise ConfigError(f"unknown provider vendor {vendor!r}; known: {', '.join(sorted(VENDORS))}")
-    if not model and vendor not in ("fake", "chatgpt", "codex", "antigravity", "agy"):
+    if not model and vendor not in ("fake", "chatgpt", "codex", "antigravity", "agy", "claude-plan"):
         raise ConfigError(f"provider spec {spec!r} needs a model, e.g. {vendor}:<model>")
     try:
         module = importlib.import_module(f"{__name__}.{mod_name}")

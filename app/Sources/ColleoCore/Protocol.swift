@@ -23,6 +23,7 @@ public enum EventType {
     public static let taskPause = "task.pause"
     public static let taskResume = "task.resume"
     public static let speechResult = "speech.result"
+    public static let decideReply = "decide.reply"
     public static let judgeReply = "judge.reply"
     public static let settingsState = "settings.state"
     public static let mediaFrameMeta = "media.frame.meta"
@@ -64,6 +65,7 @@ public enum EventType {
     public static let phoneHands = "phone.hands"
     public static let requestClosed = "request.closed"
     public static let speechRequest = "speech.request"
+    public static let decideRequest = "decide.request"
     public static let judgeRequest = "judge.request"
     public static let settingsSet = "settings.set"
     public static let inkDraw = "ink.draw"
@@ -274,9 +276,12 @@ public struct LiveStart: Codable, Equatable, Sendable {
     /// Play the live model's voice. Spoken replies are opt-in: the brain sends
     /// no voice unless this is true.
     public var speak: Bool?
-    public init(provider: String? = nil, speak: Bool? = nil) {
+    /// A quick call: the line stays open and what the user says is meant for Colleo.
+    public var call: Bool?
+    public init(provider: String? = nil, speak: Bool? = nil, call: Bool? = nil) {
         self.provider = provider
         self.speak = speak
+        self.call = call
     }
 }
 
@@ -652,6 +657,25 @@ public struct JudgeReply: Codable, Equatable, Sendable {
     }
 }
 
+/// One choice for the decision model on this Mac: which control to press, or
+/// what the user's words mean.
+public struct DecideRequest: Codable, Equatable, Sendable {
+    public var decide_id: String
+    public var question: String
+    public var options: [String]
+    public var text: String
+}
+
+public struct DecideReply: Codable, Equatable, Sendable {
+    public var decide_id: String
+    /// One for each option, in the same order; nil when the model gave no answer.
+    public var probabilities: [Double]?
+    public init(decideID: String, probabilities: [Double]?) {
+        self.decide_id = decideID
+        self.probabilities = probabilities
+    }
+}
+
 /// The settings a paired phone may see and change.
 public struct SettingsState: Codable, Equatable, Sendable {
     public var items: [JSONValue]
@@ -1001,7 +1025,7 @@ public struct ErrorEvent: Codable, Equatable, Sendable {
 }
 
 public enum Colleo {
-    public static let version = "0.3.2"
+    public static let version = "0.4.0"
     public static let clientName = "Colleo.app/0.3"
     /// Value put in kCGEventSourceUserData on every event Colleo posts, so the
     /// listen-only tap can tell agent input from user input. Same as the Python core.
