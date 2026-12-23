@@ -175,6 +175,37 @@ pub trait Source {
     fn grab_focus(&mut self, obj: &ObjRef) -> Result<(), String>;
     /// EditableText.InsertText at the caret (the end when there is none).
     fn insert_text(&mut self, obj: &ObjRef, text: &str) -> Result<(), String>;
+    /// The app cannot say where on the screen its elements are (GTK 4 answers
+    /// 0 0 for each), only where in their window.
+    fn within_window_only(&mut self, _app: &ObjRef) -> bool {
+        false
+    }
+    /// Component.GetExtents in window coordinates.
+    fn window_extents(&mut self, _obj: &ObjRef) -> Option<[i32; 4]> {
+        None
+    }
+}
+
+/// A window of the target as the display server places it, without its shadow.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Placed {
+    pub title: String,
+    pub rect: [i32; 4],
+}
+
+/// Where the window called `title` of `size` starts on the screen: the one
+/// with that title nearest in size, else any nearest in size. Without a list
+/// (Wayland names no positions) it is centered in what the frame shows.
+pub fn window_origin(placed: &[Placed], title: &str, size: [i32; 2], region: [f64; 4]) -> [i32; 2] {
+    let off = |p: &&Placed| (p.rect[2] - size[0]).abs() + (p.rect[3] - size[1]).abs();
+    let named = placed.iter().filter(|p| p.title == title).min_by_key(off);
+    match named.or_else(|| placed.iter().min_by_key(off)) {
+        Some(p) => [p.rect[0], p.rect[1]],
+        None => [
+            (region[0] + (region[2] - size[0] as f64) / 2.0).round() as i32,
+            (region[1] + (region[3] - size[1] as f64) / 2.0).round() as i32,
+        ],
+    }
 }
 
 pub const MAX_NODES: usize = 3000;
@@ -257,6 +288,10 @@ struct Walk<'a> {
     frame: [u32; 2],
     nodes: usize,
     listed: Vec<Listed>,
+    placed: Option<Vec<Placed>>,
+    /// Where the window being read starts, for an app that only knows places in its window.
+    origin: Option<[i32; 2]>,
+    within: bool,
 }
 
 impl Walk<'_> {
@@ -278,7 +313,16 @@ impl Walk<'_> {
             return None;
         }
         self.nodes += 1;
-        let info = self.src.info(obj).ok()?;
+        let mut info = self.src.info(obj).ok()?;
+        if self.within && info.extents.is_some() {
+            let e = self.src.window_extents(obj).unwrap_or_default();
+            if depth == 1 {
+                let placed = self.placed.as_deref().unwrap_or_default();
+                self.origin = Some(window_origin(placed, &info.name, [e[2], e[3]], self.region));
+            }
+            let [x, y] = self.origin.unwrap_or_default();
+            info.extents = Some([e[0] + x, e[1] + y, e[2], e[3]]);
+        }
         // The application root has no SHOWING state; below it, hidden
         // subtrees (other tabs, closed menus) are skipped.
         if depth > 0 && !has_state(&info.states, state::SHOWING) {
@@ -342,6 +386,7 @@ pub fn read_tree(
     probe: &dyn ProcessProbe,
     region: [f64; 4],
     frame: [u32; 2],
+    placed: Option<Vec<Placed>>,
 ) -> Result<(Vec<AxNode>, Vec<Listed>), String> {
     let apps = target_apps(src, target, probe)?;
     let buses = apps.iter().map(|a| (a.bus.clone(), true)).collect();
@@ -354,9 +399,14 @@ pub fn read_tree(
         frame,
         nodes: 0,
         listed: Vec::new(),
+        placed,
+        origin: None,
+        within: false,
     };
     let mut roots = Vec::new();
     for app in &apps {
+        // Wayland tells no app where its windows are, so none can say it.
+        w.within = w.placed.is_none() || w.src.within_window_only(app);
         if let Some(a) = w.node(app, 0) {
             roots.push(to_ax(&a, target));
         }
@@ -507,6 +557,8 @@ pub mod tests {
         pub text_reads: Vec<ObjRef>,
         pub info_reads: Vec<ObjRef>,
         pub acted: Vec<(String, ObjRef)>,
+        /// As GTK 4: 0 0 on the screen, the fixture's places within its window at 100 100.
+        pub gtk4: bool,
     }
 
     pub fn obj(bus: &str, path: &str) -> ObjRef {
@@ -680,6 +732,13 @@ pub mod tests {
     }
 
     impl Source for FakeBus {
+        fn within_window_only(&mut self, _app: &ObjRef) -> bool {
+            self.gtk4
+        }
+        fn window_extents(&mut self, o: &ObjRef) -> Option<[i32; 4]> {
+            let [x, y, w, h] = self.nodes.get(o)?.0.extents?;
+            Some([x - 100, y - 100, w, h])
+        }
         fn apps(&mut self) -> Result<Vec<ObjRef>, String> {
             let root = "/org/a11y/atspi/accessible/root";
             let mut apps: Vec<ObjRef> = self
@@ -732,7 +791,15 @@ pub mod tests {
         let target = TargetBinding { pid: 10, start_time: 7 };
         let probe = Alive(HashMap::from([(10, 7), (20, 9)]));
         // Frame shows global [100,100,400,300] at 800x600 (scale 2).
-        let (roots, listed) = read_tree(&mut bus, target, &probe, [100.0, 100.0, 400.0, 300.0], [800, 600]).unwrap();
+        let (roots, listed) = read_tree(
+            &mut bus,
+            target,
+            &probe,
+            [100.0, 100.0, 400.0, 300.0],
+            [800, 600],
+            Some(vec![]),
+        )
+        .unwrap();
         assert!(
             bus.info_reads.iter().all(|o| o.bus != ":1.9"),
             "the other app's objects are never read, even embedded"
@@ -784,7 +851,8 @@ pub mod tests {
             pid: 10,
             start_time: 99,
         };
-        let (roots, listed) = read_tree(&mut bus, reused, &probe, [0.0, 0.0, 10.0, 10.0], [10, 10]).unwrap();
+        let (roots, listed) =
+            read_tree(&mut bus, reused, &probe, [0.0, 0.0, 10.0, 10.0], [10, 10], Some(vec![])).unwrap();
         assert!(roots.is_empty() && listed.is_empty() && bus.info_reads.is_empty());
     }
 
@@ -826,7 +894,15 @@ pub mod tests {
             .push(obj(":1.5", "/dlg"));
         let target = TargetBinding { pid: 10, start_time: 7 };
         let probe = Alive(HashMap::from([(10, 7)]));
-        let (roots, _) = read_tree(&mut bus, target, &probe, [100.0, 100.0, 400.0, 300.0], [400, 300]).unwrap();
+        let (roots, _) = read_tree(
+            &mut bus,
+            target,
+            &probe,
+            [100.0, 100.0, 400.0, 300.0],
+            [400, 300],
+            Some(vec![]),
+        )
+        .unwrap();
         let (table, _) = element_table(&roots, target, [400, 300]);
         let dialog = |t: &str| {
             table
@@ -856,5 +932,31 @@ pub mod tests {
             ..Default::default()
         };
         assert!(info.secure(), "the numeric role wins over a translated name");
+    }
+
+    #[test]
+    fn an_app_that_only_knows_places_in_its_window_gets_the_window_s_place() {
+        let target = TargetBinding { pid: 10, start_time: 7 };
+        let probe = Alive(HashMap::from([(10, 7)]));
+        let at = |title: &str, rect| Placed {
+            title: title.into(),
+            rect,
+        };
+        let two = vec![
+            at("Another", [0, 0, 400, 300]),
+            at("Colleo Fixture", [900, 500, 402, 300]),
+        ];
+        // The frame shows 10 px around the window (its shadow).
+        for (placed, region) in [
+            (Some(two), [890.0, 490.0, 420.0, 320.0]),
+            (None, [0.0, 0.0, 420.0, 320.0]), // Wayland: no list
+        ] {
+            let mut bus = FakeBus::fixture();
+            bus.gtk4 = true;
+            let (roots, _) = read_tree(&mut bus, target, &probe, region, [420, 320], placed).unwrap();
+            let (table, _) = element_table(&roots, target, [420, 320]);
+            let go = table.iter().find(|e| e.title.as_deref() == Some("Go")).unwrap();
+            assert_eq!([go.x, go.y, go.w, go.h], [20, 80, 80, 30]);
+        }
     }
 }

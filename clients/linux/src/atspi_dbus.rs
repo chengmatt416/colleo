@@ -21,8 +21,11 @@ const COMPONENT: &str = "org.a11y.atspi.Component";
 const TEXT: &str = "org.a11y.atspi.Text";
 const EDITABLE: &str = "org.a11y.atspi.EditableText";
 const ACTION: &str = "org.a11y.atspi.Action";
+const APPLICATION: &str = "org.a11y.atspi.Application";
 /// ATSPI_COORD_TYPE_SCREEN.
 const COORD_SCREEN: u32 = 0;
+/// ATSPI_COORD_TYPE_WINDOW.
+const COORD_WINDOW: u32 = 1;
 /// A busy application must not stall the client.
 const CALL_TIMEOUT: Duration = Duration::from_millis(1500);
 
@@ -92,6 +95,11 @@ impl DbusSource {
         T::try_from(v).map_err(e)
     }
 
+    fn extents(&self, o: &ObjRef, coords: u32) -> Option<[i32; 4]> {
+        let place = self.call::<_, (i32, i32, i32, i32)>(&o.bus, &o.path, COMPONENT, "GetExtents", &(coords,));
+        place.ok().map(<[i32; 4]>::from)
+    }
+
     /// Application names for `--private`, with each application's pid.
     pub fn app_names(&mut self) -> Vec<(u32, String)> {
         let mut out = Vec::new();
@@ -134,9 +142,7 @@ impl Source for DbusSource {
         let (b, p) = (o.bus.as_str(), o.path.as_str());
         let interfaces: Vec<String> = self.call(b, p, ACCESSIBLE, "GetInterfaces", &())?;
         let extents = if interfaces.iter().any(|i| i == COMPONENT) {
-            self.call::<_, (i32, i32, i32, i32)>(b, p, COMPONENT, "GetExtents", &(COORD_SCREEN,))
-                .ok()
-                .map(|(x, y, w, h)| [x, y, w, h])
+            self.extents(o, COORD_SCREEN)
         } else {
             None
         };
@@ -149,6 +155,18 @@ impl Source for DbusSource {
             interfaces,
             extents,
         })
+    }
+
+    fn within_window_only(&mut self, app: &ObjRef) -> bool {
+        let of = |name| {
+            self.prop::<String>(&app.bus, &app.path, APPLICATION, name)
+                .unwrap_or_default()
+        };
+        of("ToolkitName").eq_ignore_ascii_case("gtk") && of("Version").starts_with("4.")
+    }
+
+    fn window_extents(&mut self, o: &ObjRef) -> Option<[i32; 4]> {
+        self.extents(o, COORD_WINDOW)
     }
 
     fn children(&mut self, o: &ObjRef) -> Result<Vec<ObjRef>, String> {

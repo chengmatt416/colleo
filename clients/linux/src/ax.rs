@@ -6,21 +6,27 @@ use colleo_client_core::backend::{Accessibility, AxAction};
 use colleo_client_core::privacy::{AxNode, ProcessProbe, TargetBinding};
 use colleo_client_core::protocol::AxElement;
 
-use crate::atspi::{self, Listed, PRESS_ACTIONS, Source};
+use crate::atspi::{self, Listed, PRESS_ACTIONS, Placed, Source};
+
+/// The windows of a process as the display server places them.
+pub type Places = Box<dyn Fn(u32) -> Vec<Placed>>;
 
 pub struct AtspiAx<S: Source> {
     pub src: S,
     probe: Box<dyn ProcessProbe>,
+    /// None on Wayland, which tells nobody.
+    places: Option<Places>,
     /// Objects behind the last tree read (the session re-reads right before acting).
     listed: Vec<Listed>,
     last_target: Option<TargetBinding>,
 }
 
 impl<S: Source> AtspiAx<S> {
-    pub fn new(src: S, probe: Box<dyn ProcessProbe>) -> Self {
+    pub fn new(src: S, probe: Box<dyn ProcessProbe>, places: Option<Places>) -> Self {
         AtspiAx {
             src,
             probe,
+            places,
             listed: Vec::new(),
             last_target: None,
         }
@@ -29,7 +35,8 @@ impl<S: Source> AtspiAx<S> {
 
 impl<S: Source> Accessibility for AtspiAx<S> {
     fn tree(&mut self, target: TargetBinding, region: [f64; 4], frame: [u32; 2]) -> Result<Vec<AxNode>, String> {
-        let (roots, listed) = atspi::read_tree(&mut self.src, target, self.probe.as_ref(), region, frame)?;
+        let placed = self.places.as_ref().map(|p| p(target.pid));
+        let (roots, listed) = atspi::read_tree(&mut self.src, target, self.probe.as_ref(), region, frame, placed)?;
         self.listed = listed;
         self.last_target = Some(target);
         Ok(roots)
@@ -68,7 +75,11 @@ mod tests {
     #[test]
     fn acts_on_the_listed_object_and_refuses_stale_ones() {
         let target = TargetBinding { pid: 10, start_time: 7 };
-        let mut ax = AtspiAx::new(FakeBus::fixture(), Box::new(Alive(HashMap::from([(10, 7)]))));
+        let mut ax = AtspiAx::new(
+            FakeBus::fixture(),
+            Box::new(Alive(HashMap::from([(10, 7)]))),
+            Some(Box::new(|_| vec![])),
+        );
         let region = [100.0, 100.0, 400.0, 300.0];
         let roots = ax.tree(target, region, [400, 300]).unwrap();
         let (table, _) = element_table(&roots, target, [400, 300]);

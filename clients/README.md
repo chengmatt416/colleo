@@ -115,7 +115,7 @@ naming who receives data; the app never accepts for the user. Keys are in the
 login keyring. `make linux-app` runs it from a checkout and needs:
 
     sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
-      gir1.2-soup-3.0 gir1.2-ayatanaappindicator3-0.1 gir1.2-secret-1 qrencode \
+      gir1.2-soup-3.0 gir1.2-ayatanaappindicator3-0.1 gir1.2-secret-1 gir1.2-atspi-2.0 qrencode \
       pulseaudio-utils speech-dispatcher x11-utils bubblewrap libpipewire-0.3-dev clang
 
 - Its windows go through X11 (XWayland on Wayland): Wayland gives no app a

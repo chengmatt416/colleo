@@ -40,9 +40,10 @@ app = load()
 
 
 class Port(app.core.Port):
-    def __init__(self, keys=("OPENAI_API_KEY",), front="gedit"):
+    def __init__(self, keys=("OPENAI_API_KEY",), front=("gedit", 7)):
         self.saved, self.front, self.time = keys, front, 100.0
         self.ops, self.timers, self.brains, self.stops, self.spoken, self.mic = [], [], [], 0, [], []
+        self.has_keyboard = True
 
     def send(self, op):
         self.ops.append(op)
@@ -65,6 +66,9 @@ class Port(app.core.Port):
 
     def keys(self):
         return self.saved
+
+    def typing(self):
+        return self.has_keyboard
 
     def speak(self, text):
         self.spoken.append(text)
@@ -120,7 +124,7 @@ def test_a_script_never_acts_and_drive_needs_the_users_yes(tmp_path):
 def test_background_names_one_app_or_does_not_start(tmp_path):
     a, port = make(tmp_path, provider="OpenAI")
     a.act_ask("write it down")
-    assert port.hello()["private"] == "gedit" and port.hello()["takeover"] is False
+    assert port.hello()["private"] == "pid:7" and a.view()["bound"] == "gedit" and port.hello()["takeover"] is False
     b, nothing = make(tmp_path / "b", Port(front=None), provider="OpenAI")
     b.act_ask("write it down")
     assert not nothing.brains and not nothing.ops and b.problem and not b.wanted
@@ -155,6 +159,23 @@ def test_a_request_waits_for_its_session(tmp_path):
     assert not [o for o in port.ops if o["op"] == "text"]
     a.handle({"event": "ready", "session": "s1"})
     assert {"op": "text", "text": "hello", "replay": False} in port.ops
+
+
+def test_the_open_shortcut_closes_only_a_bar_that_has_the_keyboard(tmp_path):
+    a, port = connected(tmp_path)
+    a.do({"a": "open"})
+    port.has_keyboard, before = False, a.focus
+    a.do({"a": "open"})
+    assert a.expanded and a.focus == before + 1, "it takes the keyboard"
+    port.has_keyboard = True
+    a.do({"a": "open"})
+    assert not a.expanded
+
+
+def test_starting_without_an_app_open_is_no_problem(tmp_path):
+    a, port = make(tmp_path, Port(front=None), provider="OpenAI")
+    a.do({"a": "connect", "quiet": True})
+    assert not a.problem and not port.brains
 
 
 # ---- questions

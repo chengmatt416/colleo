@@ -369,10 +369,11 @@ mod linux {
                     Ok(()) => (Some(monitor), None),
                     Err(err) => (None, Some(err)),
                 };
+                let places = x11::X11::connect()?;
                 Ok(Real {
                     backends: Backends {
                         capture: Box::new(capture),
-                        ax: ax_backend(atspi),
+                        ax: ax_backend(atspi, Some(Box::new(move |pid| places.placed(pid)))),
                         input,
                         probe: Box::new(ProcProbe),
                     },
@@ -406,7 +407,7 @@ mod linux {
                 Ok(Real {
                     backends: Backends {
                         capture: Box::new(capture),
-                        ax: ax_backend(atspi),
+                        ax: ax_backend(atspi, None),
                         input,
                         probe: Box::new(ProcProbe),
                     },
@@ -418,9 +419,9 @@ mod linux {
         }
     }
 
-    fn ax_backend(atspi: Option<atspi_dbus::DbusSource>) -> Box<dyn Accessibility> {
+    fn ax_backend(atspi: Option<atspi_dbus::DbusSource>, places: Option<ax::Places>) -> Box<dyn Accessibility> {
         match atspi {
-            Some(src) => Box::new(ax::AtspiAx::new(src, Box::new(ProcProbe))),
+            Some(src) => Box::new(ax::AtspiAx::new(src, Box::new(ProcProbe), places)),
             None => Box::new(NoAccessibility),
         }
     }

@@ -5,7 +5,8 @@ use colleo_client_core::app::{self, Hello, Parts};
 
 use crate::hotkeys::{Bindings, CALL, OPEN, Shortcut, TALK, WALKIE};
 
-pub const USAGE: &str = "usage: colleo-linux app [--talk ctrl+space] [--open super+shift+space] [--call KEYS] [--walkie KEYS] [--fake]";
+pub const USAGE: &str =
+    "usage: colleo-linux app [--talk ctrl+space] [--open super+shift+space] [--call KEYS] [--walkie KEYS] [--fake]";
 
 #[derive(Debug, Default, PartialEq)]
 pub struct AppArgs {

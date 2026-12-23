@@ -26,6 +26,7 @@ def test_the_menu_entry_has_the_app_id_the_portal_checks():
 def test_the_command_the_stop_key_runs_is_installed():
     assert '"/usr/bin/colleo-app"' in (LINUX / "app/colleo_app.py").read_text(encoding="utf-8")
     assert "$STAGE/usr/bin/colleo-app" in BUILD and '"$LIB/app"' in BUILD
+    assert "src/colleo/lang/*.json" in BUILD, "or the app speaks only English"
     # Isolated: nothing from the folder it starts in or the user's site-packages.
     assert "exec /usr/bin/python3 -I /usr/lib/colleo/app/colleo_app.py" in (DEB / "colleo-app").read_text(
         encoding="utf-8"

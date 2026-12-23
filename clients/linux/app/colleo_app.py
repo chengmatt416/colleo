@@ -37,10 +37,11 @@ for name, version in (
     ("GdkX11", "3.0"),
     ("WebKit2", "4.1"),
     ("Secret", "1"),
+    ("Atspi", "2.0"),
 ):
     gi.require_version(name, version)
 import cairo  # noqa: E402
-from gi.repository import Gdk, GdkX11, Gio, GLib, Gtk, Secret, Soup, WebKit2  # noqa: E402
+from gi.repository import Atspi, Gdk, GdkX11, Gio, GLib, Gtk, Secret, Soup, WebKit2  # noqa: E402
 
 import computer  # noqa: E402
 import core  # noqa: E402
@@ -412,6 +413,10 @@ class Port(core.Port):
     def focus_back(self):
         self.ui.focus_back()
 
+    def typing(self):
+        active = self.ui.screen.get_active_window()
+        return bool(active and active.get_xid() == self.ui.hud.window.get_window().get_xid())
+
     def speak(self, text):
         s = self.ui.settings
         key = self.ui.keyring.keys.get("OPENAI_API_KEY", "") if s["voiceEngine"] == "openai" else ""
@@ -455,7 +460,8 @@ class Ui(Gtk.Application):
         self.desks = {}
         self.mic = None
         self.last_level = 0
-        self.last_app = None  # (pid, window) of the app the user was in last
+        self.last_app = None  # the window the user was in last (X11)
+        self.last_pid = 0  # and the program it belongs to
         self.sent = {}
         self.board = ink.Board()
         self.board_timer = None
@@ -463,6 +469,7 @@ class Ui(Gtk.Application):
         self.update_note = None
         self.reported = False
         self.running_apps = []
+        self.app_names = {}  # pid to the name the client knows an app by
         self.mics = []
 
     # ---- start
@@ -501,6 +508,7 @@ class Ui(Gtk.Application):
         self.speaker = computer.Speaker()
         self.voice = computer.Voice(self.speaker)
         self.speech = computer.SpeechModels(lambda name: idle(self.speech_changed, name))
+        self.follow_colors()
         self.web = WebKit2.WebContext.new_ephemeral()
         self.web.set_cache_model(WebKit2.CacheModel.DOCUMENT_VIEWER)
         self.web.register_uri_scheme("colleo", self.serve)
@@ -519,11 +527,14 @@ class Ui(Gtk.Application):
         self.arrange()
         self.hud.show()
         self.watch_front()
+        if desktop.wayland():
+            self.hear_front()
         self.make_tray()
         self.speech.refresh()
         self.start_client()
         if self.settings["onboarded"]:
-            self.app.act_connect()  # what the user agreed to before is asked again only when it changed
+            # What the user agreed to before is asked again only when it changed.
+            self.name_apps(lambda: self.app.do({"a": "connect", "quiet": True}))
 
     @property
     def scale(self):
@@ -550,7 +561,8 @@ class Ui(Gtk.Application):
         self.canvas.move(self.monitor().x, self.monitor().y)
 
     def set_words(self):
-        folder = Path(ink.brain_module("commands").__file__).parent / "lang"
+        own = UI.parent / "lang"  # the package's copy: the brain's wheel has none
+        folder = own if own.is_dir() else UI.parents[3] / "src/colleo/lang"
         have = {p.stem for p in folder.glob("*.json")}
         code = words.pick(self.settings["language"], words.system_languages(), have)
         self.say = words.Words(code, (folder, UI / "lang"))
@@ -949,6 +961,21 @@ class Ui(Gtk.Application):
 
     # ---- windows
 
+    def follow_colors(self):
+        """Dark with the desktop's own Dark style. GTK 3 only knows it from the name of the theme."""
+        source = Gio.SettingsSchemaSource.get_default()
+        schema = source and source.lookup("org.gnome.desktop.interface", True)
+        if not (schema and schema.has_key("color-scheme")):
+            return
+        self.style = Gio.Settings.new("org.gnome.desktop.interface")
+
+        def follow(*_):
+            dark = self.style.get_string("color-scheme") == "prefer-dark"
+            Gtk.Settings.get_default().set_property("gtk-application-prefer-dark-theme", dark)
+
+        self.style.connect("changed::color-scheme", follow)
+        follow()
+
     def open_window(self, name):
         if name in self.windows:
             return self.windows[name].present()
@@ -1226,16 +1253,54 @@ class Ui(Gtk.Application):
     def watch_front(self):
         w = self.screen.get_active_window()
         if w and w.get_xid() not in self.ours():
+            changed = not self.last_app or w.get_xid() != self.last_app.get_xid()
             self.last_app = w
+            if changed:
+                self.last_pid = window_pid(w)
+                self.name_apps()
         self.tell_windows()
         return self.started
 
     def front_app(self):
-        """The name of the app the user is in, or was before one of our windows. None where the desktop does not say."""
-        if not self.last_app or desktop.wayland():
+        """The app the user is in, or was in before one of our windows: (name, pid). None where the desktop does not say."""
+        pid = self.last_pid
+        if not pid:
             return None
-        pid = window_pid(self.last_app)
-        return next((a["name"] for a in computer.apps() if a["pid"] == pid), None)
+        if pid not in self.app_names:
+            self.app_names = {a["pid"]: a["name"] for a in computer.apps()}
+        name = self.app_names.get(pid)
+        return (name, pid) if name else None
+
+    def hear_front(self):
+        """Wayland tells no app which window is active; the accessibility bus says when one becomes it."""
+
+        def activated(event):
+            if not event.detail1:
+                return  # it stopped being the active one
+            try:
+                pid = event.source.get_process_id()
+                name = Path(f"/proc/{pid}/comm").read_text().strip()
+            except (GLib.Error, OSError):
+                return
+            if name != "gnome-shell" and pid not in (os.getpid(), self.last_pid):
+                self.last_pid = pid
+                self.name_apps()
+
+        self.listener = Atspi.EventListener.new(activated)
+        self.listener.register("object:state-changed:active")
+
+    def name_apps(self, then=None):
+        """Ask on a thread: the list asks every open app, this one too, and that has to answer meanwhile."""
+
+        def known(names):
+            self.app_names = names
+            if then:
+                then()
+
+        def look():
+            idle(known, {a["pid"]: a["name"] for a in computer.apps()})
+
+        threading.Thread(target=look, daemon=True).start()
 
     def focus_back(self):
         """The keyboard returns to the app the user was in."""

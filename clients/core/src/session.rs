@@ -178,6 +178,8 @@ pub struct Client<T: Transport> {
     frames: VecDeque<(u32, Mapping)>,
     guard: FrameGuard,
     tables: VecDeque<(String, Vec<AxElement>)>,
+    /// Which table went with which frame.
+    shown: VecDeque<(u32, String)>,
     last_table: Option<(Vec<AxElement>, [u32; 2])>,
     table_serial: u32,
     arbiter: InputArbiter,
@@ -231,6 +233,7 @@ impl<T: Transport> Client<T> {
             frames: VecDeque::new(),
             guard,
             tables: VecDeque::new(),
+            shown: VecDeque::new(),
             last_table: None,
             table_serial: 0,
             arbiter: InputArbiter::new(),
@@ -568,6 +571,7 @@ impl<T: Transport> Client<T> {
             && let Some((table, _)) = self.tables.back()
         {
             let table = table.clone();
+            self.note_table(seq, &table);
             return self.send(
                 ev::AX_ELEMENTS,
                 &AxElements {
@@ -587,6 +591,7 @@ impl<T: Transport> Client<T> {
             self.tables.pop_front();
         }
         self.last_table = Some((elements.clone(), size));
+        self.note_table(seq, &table);
         self.send(
             ev::AX_ELEMENTS,
             &AxElements {
@@ -598,6 +603,28 @@ impl<T: Transport> Client<T> {
                 unchanged: None,
             },
         )
+    }
+
+    fn note_table(&mut self, seq: u32, table: &str) {
+        self.shown.push_back((seq, table.to_string()));
+        while self.shown.len() > KEEP_FRAMES {
+            self.shown.pop_front();
+        }
+    }
+
+    /// The control under a point of frame `seq`: the smallest one that holds
+    /// it in the table that went with that frame.
+    fn under(&self, seq: u32, x: i64, y: i64) -> Option<ElementRef> {
+        let (_, table) = self.shown.iter().find(|(s, _)| *s == seq)?;
+        let (_, elements) = self.tables.iter().find(|(t, _)| t == table)?;
+        let holds = |e: &&AxElement| {
+            !matches!(e.role.as_str(), "text" | "image") && x >= e.x && y >= e.y && x < e.x + e.w && y < e.y + e.h
+        };
+        let n = elements.iter().filter(holds).min_by_key(|e| e.w * e.h)?.n?;
+        Some(ElementRef {
+            table: table.clone(),
+            n,
+        })
     }
 
     /// Receive and handle at most one message, and carry on after a `wait`
@@ -848,6 +875,25 @@ impl<T: Transport> Client<T> {
             .map(|(_, m)| *m)
             .ok_or("no_frame_mapping")?;
         let events = plan::plan(&line, &mapping)?;
+        // Linux posts no pointer events in the background: a click there is a
+        // press of the control it points at.
+        if self.cfg.platform.as_deref() == Some("linux")
+            && mode == Mode::Background
+            && let Line::Click {
+                x,
+                y,
+                button: lines::Button::Left,
+                count: 1,
+            } = line
+            && let Some(element) = self.under(seq, x, y)
+        {
+            let press = Line::PressElement { n: element.n };
+            let c = WireCommand {
+                element: Some(element),
+                ..c.clone()
+            };
+            return self.run_element(&c, &press);
+        }
         if mode == Mode::Drive {
             self.refuse_own_windows(&events)?;
         }

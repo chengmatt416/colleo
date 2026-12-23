@@ -47,11 +47,12 @@ class Port:
     def stop_brain(self): ...
     def later(self, seconds, fn): ...  # -> something with cancel()
     def changed(self): ...
-    def front_app(self): ...  # -> the name of the app the user is in, or None
+    def front_app(self): ...  # -> the app the user is in, as (name, pid), or None
     def draw(self, event): ...  # a line, its end, or {"clear": True}
     def fly(self, x, y): ...
     def notify(self, title, text): ...
     def focus_back(self): ...
+    def typing(self): ...  # -> whether the bar has the keyboard
     def speak(self, text): ...
     def voice(self, pcm): ...
     def quiet(self): ...
@@ -151,12 +152,19 @@ class App:
         """The one app this session sees: the user's choice, or the app they are in for Background."""
         if self.settings["captureMode"] == "app":
             return self.settings["privateApp"] or None
-        return self.front if self.mode == "background" else None
+        return self.front[0] if self.front and self.mode == "background" else None
+
+    @property
+    def private(self):
+        """The same for the client: by process, as two copies of an app share a name."""
+        chosen = self.settings["captureMode"] == "app"
+        return self.bound if chosen or not self.bound else f"pid:{self.front[1]}"
 
     def greeting(self):
         s = self.settings
         return {
-            "op": "hello", "mode": self.mode, "private": self.bound, "drive_consent": s["driveConsent"],
+            "op": "hello", "mode": self.mode, "private": self.private, "private_name": self.bound,
+            "drive_consent": s["driveConsent"],
             "takeover": self.mode == "background" and s["driveConsent"], "confirmations": s["confirmRisky"],
             "app_notes": True,
             "capabilities": [c for c in CAPABILITIES if s["drawingOn"] or not c.startswith("draw")],
@@ -656,12 +664,15 @@ class App:
                 self.wanted.clear()
                 self.status = "off"
 
-    def act_connect(self):
+    def act_connect(self, quiet=False):
+        """`quiet`: at the app's own start, where having no app to work in yet is no problem."""
+        if quiet and self.mode == "background" and not self.bound and not self.port.front_app():
+            return
         self.attempt = 0
         self.connect()
 
     def act_open(self):
-        if self.expanded:
+        if self.expanded and self.port.typing():
             return self.act_collapse()
         if self.mode == "background" and self.settings["captureMode"] == "screen" and not self.current:
             self.front = self.port.front_app() or self.front  # before the bar takes the keyboard

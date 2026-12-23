@@ -29,6 +29,7 @@ use x11rb::protocol::xtest::ConnectionExt as _;
 use x11rb::rust_connection::RustConnection;
 use x11rb::wrapper::ConnectionExt as _;
 
+use crate::atspi::Placed;
 use crate::hotkeys::{Bindings, Pressed};
 use crate::input::{self, Op};
 use crate::keysyms;
@@ -49,6 +50,8 @@ struct Atoms {
     wm_pid: u32,
     wm_state: u32,
     wm_state_hidden: u32,
+    wm_name: u32,
+    frame_extents: u32,
 }
 
 /// One X connection with what every backend needs from it.
@@ -73,6 +76,8 @@ impl X11 {
             wm_pid: atom(b"_NET_WM_PID")?,
             wm_state: atom(b"_NET_WM_STATE")?,
             wm_state_hidden: atom(b"_NET_WM_STATE_HIDDEN")?,
+            wm_name: atom(b"_NET_WM_NAME")?,
+            frame_extents: atom(b"_GTK_FRAME_EXTENTS")?,
         };
         Ok(X11 {
             conn,
@@ -135,6 +140,31 @@ impl X11 {
             viewable: attrs.map_state == MapState::VIEWABLE,
             hidden,
         })
+    }
+
+    /// The visible windows of `pid`, each without the shadow its app draws around it.
+    pub fn placed(&self, pid: u32) -> Vec<Placed> {
+        let mine = |w: &X11Window| w.pid == Some(pid) && w.viewable && !w.hidden;
+        self.list()
+            .into_iter()
+            .filter(mine)
+            .map(|w| {
+                let shadow = self.prop32(w.id, self.atoms.frame_extents, AtomEnum::CARDINAL, 4);
+                let [l, r, t, b] = <[u32; 4]>::try_from(shadow).unwrap_or_default().map(|v| v as i32);
+                Placed {
+                    title: self.title(w.id),
+                    rect: [w.rect[0] + l, w.rect[1] + t, w.rect[2] - l - r, w.rect[3] - t - b],
+                }
+            })
+            .collect()
+    }
+
+    fn title(&self, w: Window) -> String {
+        let asked = self
+            .conn
+            .get_property(false, w, self.atoms.wm_name, AtomEnum::ANY, 0, 1024);
+        let raw = asked.ok().and_then(|c| c.reply().ok()).map(|r| r.value);
+        String::from_utf8_lossy(&raw.unwrap_or_default()).into_owned()
     }
 
     /// Managed windows bottom to top (`_NET_CLIENT_LIST_STACKING`, else
@@ -498,11 +528,22 @@ impl X11Capture {
             // Where only the desktop's background is behind.
             let mut part = Canvas::black((x2 - x1).max(0) as u32, (y2 - y1).max(0) as u32);
             part.fill([0, 0, part.width as i64, part.height as i64], [64, 64, 64]);
-            if behind.iter().try_for_each(|w| self.lay_window(&mut part, [x1, y1], w)).is_none() {
+            if behind
+                .iter()
+                .try_for_each(|w| self.lay_window(&mut part, [x1, y1], w))
+                .is_none()
+            {
                 return;
             }
             let (w, h) = (part.width, part.height);
-            canvas.paste(&part.rgb, w, h, x1 - at[0], y1 - at[1], [x1 - at[0], y1 - at[1], w as i64, h as i64]);
+            canvas.paste(
+                &part.rgb,
+                w,
+                h,
+                x1 - at[0],
+                y1 - at[1],
+                [x1 - at[0], y1 - at[1], w as i64, h as i64],
+            );
         }
     }
 

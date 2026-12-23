@@ -2,7 +2,8 @@
 //!
 //! Background mode never touches the pointer or the keyboard: on Linux it
 //! acts only through AT-SPI on the bound target's elements (`press #N`,
-//! `type #N`, `focus #N`), so coordinate input is refused there. Drive mode
+//! `type #N`, `focus #N`; the session turns `click X Y` on a control into its
+//! press), so other pointer and key input is refused there. Drive mode
 //! posts system input through XTest (X11) or the RemoteDesktop portal
 //! (Wayland); both use the operations below.
 

@@ -87,6 +87,9 @@ pub struct Hello {
     /// The one app this session sees and acts in (Private mode).
     #[serde(default)]
     pub private: Option<String>,
+    /// What to call it, when `private` is `pid:N`.
+    #[serde(default)]
+    pub private_name: Option<String>,
     /// The user turned Drive on after the app said what it means.
     #[serde(default)]
     pub drive_consent: bool,
@@ -310,7 +313,7 @@ fn session<T: Transport>(
         app_notes: hello.app_notes,
         confirmations: hello.confirmations,
     });
-    if let Some(name) = &hello.private {
+    if let Some(name) = hello.private_name.as_ref().or(hello.private.as_ref()) {
         cfg.scope = CaptureScope::Private {
             display: 1,
             binding: parts.target.ok_or_else(|| format!("{name} is not open"))?,

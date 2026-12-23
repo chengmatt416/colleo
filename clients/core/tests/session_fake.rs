@@ -267,6 +267,39 @@ fn private_background_session_acts_on_the_target_without_the_pointer() {
 }
 
 #[test]
+fn on_linux_a_background_click_presses_the_control_it_was_aimed_at() {
+    let (mut c, mut brain, h) = session(Mode::Background, true);
+    c.cfg.platform = Some("linux".into());
+    let label = AxNode {
+        role: "text".into(),
+        ..button("Seven", [25, 25, 20, 10], true)
+    };
+    let row = AxNode {
+        role: "row".into(),
+        ..button("Digits", [0, 0, 400, 60], true)
+    };
+    *h.tree.borrow_mut() = vec![row, button("7", [20, 20, 40, 30], true), label];
+    c.capture_once().unwrap();
+    let aim = |id: &str, line: &str| json!([{"cmd_id": id, "line": line, "frame_seq": 1, "mode": "background"}]);
+    for _ in 0..3 {
+        brain.next(); // the frame, its meta, its table
+    }
+    let r = command(&mut brain, &mut c, aim("c1", "click 30 30"));
+    assert_eq!(r[0]["observed"]["via"], json!("ax-press"), "{r:?}");
+    assert_eq!(r[0]["observed"]["element"]["title"], json!("7"));
+    assert!(h.posted.borrow().is_empty(), "no pointer event");
+    // Something else stands there now: what the brain saw is gone.
+    h.tree.borrow_mut()[1] = button("Delete", [20, 20, 40, 30], true);
+    let r = command(&mut brain, &mut c, aim("c2", "click 30 30"));
+    assert_eq!(r[0]["error"], json!("stale_target"));
+    assert_eq!(h.acted.borrow().len(), 1);
+    // A right click has no such meaning and goes to the input backend, which refuses it.
+    command(&mut brain, &mut c, aim("c3", "click 30 30 right"));
+    assert_eq!(h.acted.borrow().len(), 1);
+    assert!(!h.posted.borrow().is_empty());
+}
+
+#[test]
 fn background_refuses_focus_stealing_element_lines_and_says_why() {
     // #747: in Background mode a focus line, or a press on a text field (which
     // focuses it), would pull the target to the front. The client refuses it

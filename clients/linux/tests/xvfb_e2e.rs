@@ -132,7 +132,11 @@ fn xvfb_end_to_end() {
     );
 
     // 4. Accessibility: the target only; the password is never listed.
-    let mut ax = AtspiAx::new(DbusSource::connect().unwrap(), Box::new(ProcProbe));
+    let mut ax = AtspiAx::new(
+        DbusSource::connect().unwrap(),
+        Box::new(ProcProbe),
+        Some(Box::new(|_| vec![])),
+    );
     let size = [canvas.width, canvas.height];
     let tree = ax.tree(target, plan.region, size).unwrap();
     let (table, _) = element_table(&tree, target, size);
