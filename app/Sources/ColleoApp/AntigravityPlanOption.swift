@@ -13,7 +13,6 @@ struct AgyLaunch: Equatable {
 
 extension AppState {
     /// The plan's automatic choices and every model AGY offers.
-    var antigravityPresets: [AntigravityPlan.RouterPreset] { AntigravityPlan.RouterPreset.with(team.now?.models?["agy"] ?? []) }
 
     var useAntigravityPlan: Bool { provider == AntigravityPlan.providerName }
 
@@ -34,10 +33,8 @@ extension AppState {
                 defaults.set(model, forKey: "modelBeforeAntigravity")
             }
             provider = AntigravityPlan.providerName
-            if model.isEmpty || model == "default" || model == "demo"
-                || !antigravityPresets.contains(where: { $0.id == model }) {
-                model = AntigravityPlan.defaultModel
-            }
+            let known = team.models(of: "agy")  // empty until AGY has answered
+            model = known.isEmpty || known.contains { $0.id == model } ? AntigravityPlan.named(model) : AntigravityPlan.defaultModel
         } else {
             let before = defaults.string(forKey: "providerBeforeAntigravity")
             provider = ModelChoice.providerAfterAntigravityOff(previous: before)
@@ -46,17 +43,6 @@ extension AppState {
         }
         brainSettingsChanged()
         if on { refreshAntigravityQuota() }
-    }
-
-    func setAntigravityRouter(_ presetOrModel: String) {
-        let next = presetOrModel.trimmingCharacters(in: .whitespacesAndNewlines)
-        let target = next.isEmpty ? AntigravityPlan.defaultModel : next
-        guard AntigravityPlan.planner, provider != AntigravityPlan.providerName || model != target else { return }
-        if provider != AntigravityPlan.providerName {
-            provider = AntigravityPlan.providerName
-        }
-        model = target
-        brainSettingsChanged()
     }
 
     /// Check `agy login --status` (and optionally `agy usage --output-format json`).
@@ -227,18 +213,9 @@ struct RiskyAgyRow: View {
     }
 }
 
-/// Settings > Models row for Antigravity subscription, Auto Router preset, and live quota bar.
+/// Settings > Models row for Antigravity subscription and its live quota bar.
 struct AntigravityPlanRow: View {
     @ObservedObject var state: AppState
-
-    private var activePresetID: String {
-        let m = state.model.trimmingCharacters(in: .whitespacesAndNewlines)
-        let key = m.isEmpty || m == "default" ? "auto" : m
-        if let hit = state.antigravityPresets.first(where: { $0.id.caseInsensitiveCompare(key) == .orderedSame }) {
-            return hit.id
-        }
-        return "__custom__"
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -250,34 +227,6 @@ struct AntigravityPlanRow: View {
 
             Text(AntigravityPlan.explainer).font(T.callout).foregroundStyle(P.ink2)
                 .fixedSize(horizontal: false, vertical: true)
-
-            if state.useAntigravityPlan {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 8) {
-                        Text("Auto Router").font(T.label).foregroundStyle(P.ink)
-                        Picker("Auto Router", selection: Binding(
-                            get: { activePresetID },
-                            set: { picked in
-                                guard picked != "__custom__" else { return }
-                                state.setAntigravityRouter(picked)
-                            }
-                        )) {
-                            ForEach(state.antigravityPresets) { preset in
-                                Text(preset.title).tag(preset.id)
-                            }
-                            if activePresetID == "__custom__" {
-                                Text("Custom (\(state.model))").tag("__custom__")
-                            }
-                        }
-                        .labelsHidden()
-                    }
-                    Text(AntigravityPlan.RouterPreset.detail(for: state.model))
-                        .font(T.caption).foregroundStyle(P.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(8)
-                .background(RoundedRectangle(cornerRadius: Theme.Radius.card).fill(P.surfaceSunken))
-            }
 
             if let q = state.antigravityQuota, state.antigravitySignIn.usable {
                 AntigravityQuotaMeter(quota: q, refreshing: state.antigravityQuotaRefreshing) {

@@ -782,18 +782,28 @@ function planCard(w) {
   return h(".ask", {}, h("small", {}, "The plan"), h("p", {}, raw(w.title)), h("ol", {}, w.steps.map((s) => h("li", {}, raw(s.title + (s.who ? ` (${nameOf(s.who)})` : ""))))),
     h(".options", {}, h("button.go.wide", { type: "button", onclick: () => act({ action: "plan", go: true, rev: w.rev }) }, "Start"), h("button.go.wide.quiet", { type: "button", onclick: () => act({ action: "plan", go: false, rev: w.rev }) }, "Do not do it")));
 }
+// What the coordinator does now, or what it found: what is missing comes first.
+function found(s) {
+  if (s.checking) return h(".found", { role: "status" }, h("b", {}, "The coordinator is testing the work"), h("small", {}, raw(s.checking)));
+  const f = s.report || [], met = f.filter((x) => x.result === "met").length;
+  if (!f.length) return null;
+  const say = { met: "Works", missing: "Missing", unsure: "Could not be tested" };
+  return h(".found", {}, h("b", {}, f.some((x) => !x.what) ? "The coordinator could not test the work" : met === f.length ? "The coordinator tried everything you asked for, and it works" : `The coordinator tested the work: ${met} of ${f.length} things are right`),
+    h("ul", {}, ["missing", "unsure", "met"].flatMap((r) => f.filter((x) => x.result === r)).map((x) => h(`li.${x.result}`, {}, h("span.sr", {}, say[x.result]), x.what ? h("span", {}, raw(x.what)) : null, x.how ? h("small", {}, raw(x.how)) : null))));
+}
 function plan(p, s) {
   if (!s) return h(".empty", {}, h("b", {}, { new: "No plan yet", merged: "Merged" }[p.state] || "Stopped"), "Write below what should be done.");
   const done = s.steps.filter((x) => x.status === "done").length, open = asks().filter((a) => a.project === p.id), small = [];
   return [
     h(".track", { role: "progressbar", "aria-valuenow": done, "aria-valuemax": s.steps.length, "aria-label": `${done} of ${s.steps.length} steps done` }, (() => { const b = h("div"); b.style.width = `${(p.progress || 0) * 100}%`; return b; })()),
     planCard(docs.mac?.plan),
-    s.state === "ready" ? h(".ask", {}, h(".crew", {}, members().map((c) => tag(orb(c.id, 40), "face", `face:${c.id}`))), h("p", {}, "Every step is done"), h("small", {}, s.changes ? `${s.changes.files} files changed. Your folder is unchanged until you merge.` : "Your folder is unchanged until you merge."), h(".options", {}, h("button.go.wide", { type: "button", onclick: () => mergeSheet(p) }, "Merge into my folder"))) : null,
+    s.state === "ready" ? h(".ask", {}, h(".crew", {}, members().map((c) => tag(orb(c.id, 40), "face", `face:${c.id}`))), h("p", {}, (s.report || []).some((x) => x.result === "missing") ? "Not everything you asked for is there" : "Every step is done"), h("small", {}, s.changes ? `${s.changes.files} files changed. Your folder is unchanged until you merge.` : "Your folder is unchanged until you merge."), h(".options", {}, h("button.go.wide", { type: "button", onclick: () => mergeSheet(p) }, "Merge into my folder"))) : null,
     open.map((a) => askCard(a)),
+    found(s),
     mark1(h(".steps", {}, s.steps.map((x, i) => {
       const d = s.colleagues.find((c) => c.step === x.id), ok = x.status === "done";
       const e = h(`div.step${ok ? ".done" : d ? ".now" : ""}`, {}, h("span.mark", {}, tag(...dot(x, i, 20, d)), d && !ok ? tag(orb(d.id, 44, moodOf(d)), "face", `face:${d.id}`) : null),
-        h(".what", {}, h("b", {}, raw(x.title)), h("p", {}, d && !ok ? `${nameOf(d.id)}: ${doing(d)}` : nameOf(x.who)), d && !ok && x.details.length ? h("ul", {}, x.details.map((t) => h(`li${t.done ? ".ok" : ""}`, {}, raw(t.text)))) : null,
+        h(".what", {}, h("b", {}, raw(x.title)), h("p", {}, d && !ok ? `${nameOf(d.id)}: ${doing(d)}` : nameOf(x.who), ok && x.proof ? h(`span.proof.${x.proof}`, {}, x.proof === "passed" ? "Tested" : "Not tested") : null), ok && x.unproven ? h("small", {}, raw(x.unproven)) : null, d && !ok && x.details.length ? h("ul", {}, x.details.map((t) => h(`li${t.done ? ".ok" : ""}`, {}, raw(t.text)))) : null,
           d && !ok && !desk.matches && atWork(d.id) && small.push(d.id) <= 2 ? tile(person(d.id)) : null));
       e.style.setProperty("--i", i);
       return sits(mark1(e, `${p.id}/${x.id}`), `step:${x.id}`);
@@ -947,12 +957,15 @@ function colleagueForm(c, then) {
   const model = picker("Model"), fill = (e, now) => model.fill([["", `Chosen by ${ENGINES.find((x) => x.value === e).title}`], ...(lists?.[e] || []).map((m) => [m.id, raw(m.title)])], now);
   const engine = choice("Works with", has.length ? has : ENGINES, [c?.engine || has[0]?.value || "claude"], false, (e) => fill(e, e === c?.engine ? c.model : ""));
   fill(engine.value[0], c?.model);
-  const spare = COLORS.find((x) => !team().colleagues.some((y) => y.color === x)) || "coral";
-  const color = choice("Colour", COLORS.map((x) => ({ value: x, title: h("span.sr", {}, x), sign: h(`span.orb.${x}`, { "aria-hidden": "true" }) })), [c?.color || spare]);
+  const other = picker("When that plan is used up"), others = [["", "Ask me"], ...ENGINES.filter((e) => lists?.[e.value]).flatMap((e) => [[`${e.value}|`, e.title], ...lists[e.value].map((m) => [`${e.value}|${m.id}`, raw(`${e.title}: ${m.title}`)])])];
+  other.fill(others, c?.spare ? `${c.spare}|${c.spare_model || ""}` : "");
+  const helps = lists && (!c || c.spare !== undefined);  // an older Mac does not know it
+  const free = COLORS.find((x) => !team().colleagues.some((y) => y.color === x)) || "coral";
+  const color = choice("Colour", COLORS.map((x) => ({ value: x, title: h("span.sr", {}, x), sign: h(`span.orb.${x}`, { "aria-hidden": "true" }) })), [c?.color || free]);
   const rule = choice("Use the whole screen", [{ value: "ask", title: "Asks you first" }, { value: "never", title: "Never" }, ...(c?.screen === "allow" ? [{ value: "allow", title: "Without asking" }] : [])], [c?.screen || "ask"]);
-  form(c ? c.name : "New colleague", c ? "Save" : "Add", [name, role, engine, lists && model, color, rule], async () => {
+  form(c ? c.name : "New colleague", c ? "Save" : "Add", [name, role, engine, lists && model, helps && other, color, rule], async () => {
     if (!name.value) { name.field.focus(); return { error: "Give your colleague a name." }; }
-    const r = await act({ action: "colleague.save", id: c?.id || "", name: name.value, role: role.value, engine: engine.value[0], ...(lists ? { model: model.value } : {}), color: color.value[0], screen: rule.value[0] });
+    const r = await act({ action: "colleague.save", id: c?.id || "", name: name.value, role: role.value, engine: engine.value[0], ...(lists ? { model: model.value } : {}), ...(helps ? { spare: other.value.split("|")[0], spare_model: other.value.split("|")[1] || "" } : {}), color: color.value[0], screen: rule.value[0] });
     if (r.ok && then) setTimeout(then, 600);
     return r;
   }, c ? h("button.text.wide.bad", { type: "button", onclick: () => ask(`Remove ${c.name} from your team?`, null, "Remove", () => act({ action: "colleague.remove", id: c.id })) }, "Remove colleague") : null);

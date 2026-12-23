@@ -411,3 +411,5 @@ Pagină negăsită
 Această pagină nu există.
 Mergi la pagina de start
 Întoarce telefonul vertical
+Finalizat înseamnă testat
+Colleo rulează singur testul fiecărui pas. Apoi, un coordonator care nu a făcut nimic din acea muncă încearcă tot ce ai cerut.

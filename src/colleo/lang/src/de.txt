@@ -1882,3 +1882,62 @@ Dein Ordner ändert sich erst, wenn der Button voll ist.
 Kein Modell hier passt dazu. Wähle eines im Menü neben dem Namen des Kollegen.
 halte den Zusammenführen-Button zum Zusammenführen
 das ist kein Modellname
+Zeigt nur, wie es funktioniert
+{0}, seine Einstellung
+Nicht eingerichtet
+Suchen oder Modellnamen eingeben
+Deine Einstellung in {0}
+Das Modell, das du dort selbst eingerichtet hast.
+#1801
+„{0}“ verwenden
+Genau dieser Name.
+Dieser Dienst hat keine Liste geliefert. Gib oben den Namen eines Modells ein.
+Noch keine Liste. Sie erscheint, sobald das Tool geantwortet hat.
+Jetzt gewählt
+Nur Text
+Denkt
+{0} ist auf diesem Mac nicht eingerichtet.
+Installiere es oder melde dich unter Einstellungen > Kollegen an, dann erscheinen seine Modelle hier.
+Speichere seinen API-Schlüssel unter Einstellungen > Modelle, dann erscheinen seine Modelle hier.
+Nichts ändert sich ohne dich
+Noch keine Kollegen. Füge unter Kollegen einen hinzu.
+Wenn dieser Plan aufgebraucht ist
+Jeder Schritt zählt nur, wenn sein eigener Test auf diesem Mac besteht. Niemand sonst prüft ihn.
+Der Koordinator testet auch nach jedem abgeschlossenen Schritt. Bestes Ergebnis, verbraucht aber am meisten von deinem Plan.
+Jeder Schritt braucht einen bestandenen Test, und am Ende probiert der Koordinator alles aus, worum du gebeten hast, und schickt zurück, was fehlt.
+Koordinator
+Hat nichts davon selbst gemacht und glaubt niemandem. Ein anderes Modell als das deines Teams findet mehr.
+Wie das Team
+Das Modell des ersten Kollegen
+#1821
+Wie sorgfältig
+Ausgewogen
+Gründlich
+Du wählst, wer mit welchem Modell denkt.
+Wie Colleo zuhört und spricht.
+Colleo selbst
+Plant, antwortet und nutzt deinen Mac
+Das Modell, mit dem du sprichst.
+Wer die Arbeit prüft
+Nicht getestet: {0}
+Es ist nicht alles da, worum du gebeten hast
+Getestet
+Nicht getestet
+Colleo hat den Test selbst ausgeführt und er wurde bestanden.
+Es konnte nichts ausgeführt werden, um diesen Schritt zu belegen.
+Der Koordinator testet die Arbeit
+Der Koordinator hat alles ausprobiert, worum du gebeten hast, und es funktioniert
+Der Koordinator hat die Arbeit getestet: {0} von {1} Dingen stimmen
+Funktioniert
+Fehlt
+#1841
+Konnte nicht getestet werden
+Minimal
+Niedrig
+Mittel
+Hoch
+Sehr hoch
+Max
+Der Koordinator konnte die Arbeit nicht testen
+Plant mit deinem Antigravity-Abo über die agy CLI, immer mit dem gewählten Modell. Kein API-Schlüssel.
+Nutzt deine eigene Antigravity CLI (agy login), kein API-Schlüssel

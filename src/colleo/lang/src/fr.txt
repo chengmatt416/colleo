@@ -1882,3 +1882,62 @@ Votre dossier ne change que lorsque le bouton est plein.
 Aucun modèle ici ne correspond. Choisissez-en un dans le menu à côté du nom du collègue.
 maintenez le bouton Fusionner pour fusionner
 ce n’est pas le nom d’un modèle
+Montre seulement comment ça marche
+{0}, son réglage
+Non configuré
+Rechercher ou saisir un nom de modèle
+Votre réglage dans {0}
+Le modèle que vous y avez configuré.
+#1801
+Utiliser « {0} »
+Exactement ce nom.
+Ce service n’a fourni aucune liste. Saisissez le nom d’un modèle ci-dessus.
+Pas encore de liste. Elle apparaîtra dès que l’outil aura répondu.
+Choisi maintenant
+Texte uniquement
+Réfléchit
+{0} n’est pas configuré sur ce Mac.
+Installez-le ou connectez-vous dans Réglages > Collègues, puis ses modèles apparaîtront ici.
+Enregistrez sa clé API dans Réglages > Modèles, puis ses modèles apparaîtront ici.
+Rien ne change sans vous
+Aucun collègue pour l’instant. Ajoutez-en un dans Collègues.
+Lorsque ce forfait est épuisé
+Chaque étape ne compte que si son propre test réussit sur ce Mac. Personne d’autre ne la vérifie.
+Le coordinateur teste aussi après chaque étape terminée. Meilleur résultat, mais consomme le plus votre forfait.
+Chaque étape doit réussir son test, et à la fin le coordinateur essaie tout ce que vous avez demandé et renvoie ce qui manque.
+Coordinateur
+N’a rien fait du travail et ne croit personne. Un modèle différent de celui de votre équipe en trouve plus.
+Identique à l’équipe
+Le modèle du premier collègue
+#1821
+Avec quel soin
+Équilibré
+Approfondi
+Vous choisissez qui réfléchit avec quel modèle.
+Comment Colleo écoute et parle.
+Colleo lui-même
+Planifie, répond et utilise votre Mac
+Le modèle avec lequel vous parlez.
+Qui vérifie le travail
+Non testé : {0}
+Tout ce que vous avez demandé n’est pas là
+Testé
+Non testé
+Colleo a exécuté le test lui-même et il a réussi.
+Rien n’a pu être exécuté pour prouver cette étape.
+Le coordinateur teste le travail
+Le coordinateur a essayé tout ce que vous avez demandé, et ça fonctionne
+Le coordinateur a testé le travail : {0} sur {1} éléments sont corrects
+Fonctionne
+Manquant
+#1841
+N’a pas pu être testé
+Minimal
+Faible
+Moyen
+Élevé
+Très élevé
+Max
+Le coordinateur n’a pas pu tester le travail
+Planifie avec votre abonnement Antigravity via agy CLI, toujours avec le modèle de votre choix. Sans clé API.
+Utilise votre propre Antigravity CLI (agy login), sans clé API

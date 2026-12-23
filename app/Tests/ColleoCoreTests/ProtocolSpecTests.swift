@@ -85,6 +85,7 @@ import Testing
         "TeamPhone": { _ = try JSONDecoder().decode(TeamPhone.self, from: $0) },
         "PhoneLocal": { _ = try JSONDecoder().decode(PhoneLocal.self, from: $0) },
         "PhoneFilmCommand": { _ = try JSONDecoder().decode(PhoneFilmCommand.self, from: $0) },
+        "TeamCoordinator": { _ = try JSONDecoder().decode(TeamCoordinator.self, from: $0) },
         "PhoneHands": { _ = try JSONDecoder().decode(PhoneHands.self, from: $0) },
         "RequestClosed": { _ = try JSONDecoder().decode(RequestClosed.self, from: $0) },
         "VoiceRouted": { _ = try JSONDecoder().decode(VoiceRouted.self, from: $0) },

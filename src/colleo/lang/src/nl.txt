@@ -1882,3 +1882,62 @@ Je map verandert pas als de knop vol is.
 Geen model hier past daarbij. Kies er een in het menu naast de naam van de collega.
 houd de samenvoegknop ingedrukt om samen te voegen
 dat is geen naam van een model
+Laat alleen zien hoe het werkt
+{0}, de instelling
+Niet ingesteld
+Zoek of typ een modelnaam
+Je instelling in {0}
+Het model dat je daar zelf hebt ingesteld.
+#1801
+Gebruik “{0}”
+Precies deze naam.
+Deze dienst gaf geen lijst. Typ hierboven de naam van een model.
+Nog geen lijst. Deze verschijnt zodra de tool heeft geantwoord.
+Nu gekozen
+Alleen tekst
+Denkt na
+{0} is niet ingesteld op deze Mac.
+Installeer het of log in via Instellingen > Collega's, dan verschijnen de modellen hier.
+Bewaar de API-sleutel via Instellingen > Modellen, dan verschijnen de modellen hier.
+Er verandert niets zonder jou
+Nog geen collega's. Voeg er een toe bij Collega's.
+Als dat abonnement op is
+Elke stap telt pas als de eigen test op deze Mac slaagt. Niemand anders kijkt ernaar.
+De coördinator test ook na elke voltooide stap. Beste resultaat, en verbruikt het meeste van je abonnement.
+Elke stap moet een test doorstaan, en aan het eind probeert de coördinator alles wat je vroeg en stuurt terug wat ontbreekt.
+Coördinator
+Heeft niets van het werk gedaan en gelooft niemand. Een ander model dan dat van je team vindt meer.
+Zelfde als het team
+Het model van de eerste collega
+#1821
+Hoe zorgvuldig
+Gebalanceerd
+Grondig
+Jij kiest wie met welk model denkt.
+Hoe Colleo luistert en spreekt.
+Colleo zelf
+Plant, antwoordt en gebruikt je Mac
+Het model waarmee je praat.
+Wie het werk controleert
+Niet getest: {0}
+Niet alles wat je vroeg is er
+Getest
+Niet getest
+Colleo heeft de test zelf uitgevoerd en die is geslaagd.
+Er kon niets worden uitgevoerd om deze stap te bewijzen.
+De coördinator test het werk
+De coördinator heeft alles geprobeerd wat je vroeg, en het werkt
+De coördinator heeft het werk getest: {0} van de {1} dingen kloppen
+Werkt
+Ontbreekt
+#1841
+Kon niet worden getest
+Minimaal
+Laag
+Gemiddeld
+Hoog
+Zeer hoog
+Maximaal
+De coördinator kon het werk niet testen
+Plant met je Antigravity-abonnement via de agy CLI, altijd met het model dat jij kiest. Geen API-sleutel.
+Gebruikt je eigen Antigravity CLI (agy login), geen API-sleutel

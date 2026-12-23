@@ -315,7 +315,7 @@ dependencies = [
 
 [[package]]
 name = "colleo-client-core"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "colleo-protocol",
  "getrandom",
@@ -326,7 +326,7 @@ dependencies = [
 
 [[package]]
 name = "colleo-gate"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "colleo-lines",
  "colleo-pycompat",
@@ -338,7 +338,7 @@ dependencies = [
 
 [[package]]
 name = "colleo-lines"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "colleo-pycompat",
  "serde_json",
@@ -346,7 +346,7 @@ dependencies = [
 
 [[package]]
 name = "colleo-linux"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "colleo-client-core",
  "jpeg-encoder",
@@ -359,7 +359,7 @@ dependencies = [
 
 [[package]]
 name = "colleo-protocol"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -367,14 +367,14 @@ dependencies = [
 
 [[package]]
 name = "colleo-pycompat"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "fancy-regex",
 ]
 
 [[package]]
 name = "colleo-windows"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "colleo-client-core",
  "windows",

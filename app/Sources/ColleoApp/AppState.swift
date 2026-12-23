@@ -454,6 +454,8 @@ final class AppState: ObservableObject {
     @Published var agentAccounts: [AgentCLI: AgentAccount] = [:]
     /// Who takes a chore, first to last (`ChoreOrder` ids).
     @Published var choreOrder: [String] = [ChoreOrder.main] { didSet { defaults.set(choreOrder, forKey: ChoreOrder.setting) } }
+    /// The model each helper uses for chores, by its id.
+    @Published var choreModels: [String: String] = [:] { didSet { defaults.set(choreModels, forKey: ChoreOrder.modelsSetting) } }
     @Published var paidFallback = false { didSet { defaults.set(paidFallback, forKey: ChoreOrder.paySetting) } }
     /// Plans reached the RISKY way (`ChoreOrder` ids); the rest are STABLE.
     @Published var riskyConnections: Set<String> = [] { didSet { defaults.set(riskyConnections.sorted(), forKey: ChoreOrder.riskySetting) } }
@@ -589,7 +591,8 @@ final class AppState: ObservableObject {
         ColleoAI.ready = d.bool(forKey: ColleoAI.setting)
         if let saved = d.string(forKey: "provider"), saved != AntigravityPlan.providerName || AntigravityPlan.planner {
             provider = saved
-            model = d.string(forKey: "model") ?? BrainLaunch.provider(named: saved).defaultModel
+            let kept = d.string(forKey: "model") ?? BrainLaunch.provider(named: saved).defaultModel
+            model = saved == AntigravityPlan.providerName ? AntigravityPlan.named(kept) : kept
         } else if d.string(forKey: "provider") == nil, Self.existingInstall(d) {
             // An install from before the first-model pick saved the provider
             // only when it changed: its implicit choice was OpenAI. Keep it
@@ -615,6 +618,7 @@ final class AppState: ObservableObject {
             d.set(true, forKey: "providerPickedForMe")
         }
         choreOrder = d.stringArray(forKey: ChoreOrder.setting) ?? [ChoreOrder.main]
+        choreModels = d.dictionary(forKey: ChoreOrder.modelsSetting) as? [String: String] ?? [:]
         paidFallback = d.bool(forKey: ChoreOrder.paySetting)
         riskyConnections = Set(d.stringArray(forKey: ChoreOrder.riskySetting) ?? [])
         driveConsent = d.bool(forKey: "driveConsent")
@@ -872,7 +876,10 @@ final class AppState: ObservableObject {
     /// Plain-words check before a real run: does the picked provider have a key?
     var missingKey: String? {
         let p = BrainLaunch.provider(named: provider)
-        guard let account = p.keyAccount, !KeychainStore.has(account: account) else { return nil }
+        guard let account = p.keyAccount, !KeychainStore.has(account: account) else {
+            // Only the user chooses a model, so without a choice there is nothing to ask.
+            return BrainLaunch.spec(provider: provider, model: model).hasSuffix(":") ? "Choose a model for \(p.name) in Settings > Models." : nil
+        }
         return "\(p.name) needs a key. Paste it in Settings > Models."
     }
 
@@ -1134,6 +1141,7 @@ final class AppState: ObservableObject {
             if self.takeoverWanted { s.setTakeover(true) }
             if self.planNext { s.setPlanNext(true) }
             if s.config.team { self.team.connected(s) }
+            s.colleagueOnScreen = { [weak self] in self?.team.screenAllowedHere == true }
             queued.forEach { self.session?.sendText($0.text, replay: $0.replay) }
             if self.reconnectAttempt > 0 {  // back after a drop: say so
                 self.reconnectAttempt = 0

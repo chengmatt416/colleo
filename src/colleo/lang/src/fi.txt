@@ -1882,3 +1882,62 @@ Kansiosi muuttuu vasta, kun painike on täynnä.
 Mikään täkäläinen malli ei sovi siihen. Valitse yksi kollegan nimen vieressä olevasta valikosta.
 pidä yhdistämispainiketta painettuna yhdistääksesi
 tuo ei ole mallin nimi
+Näyttää vain, miten se toimii
+{0}, sen asetus
+Ei määritetty
+Etsi tai kirjoita mallin nimi
+Asetuksesi kohteessa {0}
+Malli, jonka määritit sinne itse.
+#1801
+Käytä ”{0}”
+Juuri tämä nimi.
+Palvelu ei antanut luetteloa. Kirjoita mallin nimi ylle.
+Ei vielä luetteloa. Se tulee näkyviin, kun työkalu vastaa.
+Valittuna nyt
+Vain teksti
+Ajattelee
+{0} ei ole määritetty tällä Macilla.
+Asenna se tai kirjaudu sisään kohdassa Asetukset > Kollegat, niin sen mallit näkyvät tässä.
+Tallenna sen API-avain kohtaan Asetukset > Mallit, niin sen mallit näkyvät tässä.
+Mikään ei muutu ilman sinua
+Ei vielä kollegoja. Lisää kollega kohdassa Kollegat.
+Kun tilaus on käytetty loppuun
+Jokainen vaihe hyväksytään vasta, kun sen oma testi menee läpi tällä Macilla. Kukaan muu ei tarkista sitä.
+Koordinaattori testaa myös jokaisen valmiin vaiheen jälkeen. Paras tulos, ja se kuluttaa tilaustasi eniten.
+Jokaisen vaiheen testin on mentävä läpi, ja lopuksi koordinaattori kokeilee kaikkea pyytämääsi ja palauttaa puuttuvat kohdat.
+Koordinaattori
+Ei tehnyt työstä mitään eikä luota kehenkään. Eri malli kuin tiimilläsi löytää enemmän.
+Sama kuin tiimillä
+Ensimmäisen kollegan malli
+#1821
+Kuinka tarkasti
+Tasapainoinen
+Perusteellinen
+Valitset, kuka ajattelee milläkin mallilla.
+Miten Colleo kuuntelee ja puhuu.
+Colleo itse
+Suunnittelee, vastaa ja käyttää Maciasi
+Malli, jolle puhut.
+Kuka tarkistaa työn
+Ei testattu: {0}
+Kaikki pyytämäsi ei ole vielä mukana
+Testattu
+Ei testattu
+Colleo ajoi testin itse ja se meni läpi.
+Mitään ei voitu ajaa tämän vaiheen todentamiseksi.
+Koordinaattori testaa työtä
+Koordinaattori kokeili kaikkea pyytämääsi, ja se toimii
+Koordinaattori testasi työn: {0}/{1} asiaa on oikein
+Toimii
+Puuttuu
+#1841
+Ei voitu testata
+Minimaalinen
+Matala
+Keskitaso
+Korkea
+Erittäin korkea
+Maksimi
+Koordinaattori ei voinut testata työtä
+Suunnittelee Antigravity-tilauksellasi agy CLI:n kautta, aina valitsemallasi mallilla. Ei API-avainta.
+Käyttää omaa Antigravity CLI:täsi (agy login), ei API-avainta

@@ -1882,3 +1882,62 @@ Vaše složka se změní až po naplnění tlačítka.
 Žádný model zde tomu neodpovídá. Vyberte některý v nabídce vedle jména kolegy.
 pro sloučení podržte tlačítko sloučit
 toto není název modelu
+Jen ukazuje, jak to funguje
+{0}, vlastní nastavení
+Nenastaveno
+Hledejte nebo zadejte název modelu
+Vaše nastavení v {0}
+Model, který jste si tam sami nastavili.
+#1801
+Použít „{0}“
+Přesně tento název.
+Tato služba neposkytla žádný seznam. Zadejte název modelu výše.
+Zatím žádný seznam. Objeví se, jakmile nástroj odpoví.
+Právě vybráno
+Jen text
+Přemýšlí
+{0} není na tomto Macu nastaveno.
+Nainstalujte ho nebo se přihlaste v Nastavení > Kolegové, pak se tu objeví jeho modely.
+Uložte jeho klíč API v Nastavení > Modely, pak se tu objeví jeho modely.
+Bez vás se nic nezmění
+Zatím žádní kolegové. Přidejte někoho v sekci Kolegové.
+Když se tento tarif vyčerpá
+Každý krok se počítá, až když jeho vlastní test projde na tomto Macu. Nikdo jiný se na něj nedívá.
+Koordinátor testuje i po každém dokončeném kroku. Nejlepší výsledek, ale spotřebuje nejvíc z vašeho tarifu.
+Každý krok musí projít testem a na konci koordinátor vyzkouší vše, o co jste žádali, a vrátí, co chybí.
+Koordinátor
+Neudělal žádnou práci a nikomu nevěří. Jiný model než ten týmový najde víc.
+Stejný jako tým
+Model prvního kolegy
+#1821
+Jak pečlivě
+Vyváženě
+Důkladně
+Vy vybíráte, kdo přemýšlí s jakým modelem.
+Jak Colleo poslouchá a mluví.
+Samo Colleo
+Plánuje, odpovídá a používá váš Mac
+Model, se kterým mluvíte.
+Kdo kontroluje práci
+Netestováno: {0}
+Není tam všechno, o co jste žádali
+Otestováno
+Netestováno
+Colleo samo spustilo test a prošel.
+Nebylo co spustit, aby se tento krok ověřil.
+Koordinátor testuje práci
+Koordinátor vyzkoušel vše, o co jste žádali, a funguje to
+Koordinátor práci otestoval: {0} z {1} věcí je v pořádku
+Funguje
+Chybí
+#1841
+Nepodařilo se otestovat
+Minimální
+Nízká
+Střední
+Vysoká
+Velmi vysoká
+Maximum
+Koordinátor nemohl práci otestovat
+Plánuje s vaším předplatným Antigravity přes agy CLI, vždy s modelem, který si vyberete. Bez API klíče.
+Používá vaše vlastní Antigravity CLI (agy login), bez API klíče

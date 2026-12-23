@@ -1882,3 +1882,62 @@ Folder anda hanya berubah apabila butang penuh.
 Tiada model di sini yang sepadan. Pilih satu dalam menu di sebelah nama rakan sekerja.
 tahan butang gabung untuk menggabungkan
 itu bukan nama model
+Hanya tunjuk cara ia berfungsi
+{0}, setingnya
+Belum disediakan
+Cari, atau taip nama model
+Seting anda dalam {0}
+Model yang anda sediakan sendiri di situ.
+#1801
+Guna “{0}”
+Tepat seperti nama ini.
+Perkhidmatan ini tidak memberi senarai. Taip nama model di atas.
+Belum ada senarai. Ia akan muncul sebaik sahaja alat itu menjawab.
+Dipilih sekarang
+Teks sahaja
+Berfikir
+{0} belum disediakan pada Mac ini.
+Pasang atau daftar masuk di Seting > Rakan Sekerja, kemudian modelnya akan muncul di sini.
+Simpan kunci API di Seting > Model, kemudian modelnya akan muncul di sini.
+Tiada apa berubah tanpa anda
+Belum ada rakan sekerja. Tambah seorang di Rakan Sekerja.
+Apabila pelan itu habis
+Setiap langkah hanya dikira apabila ujiannya sendiri lulus pada Mac ini. Tiada orang lain melihatnya.
+Penyelaras juga menguji selepas setiap langkah selesai. Hasil terbaik, dan ia paling banyak menggunakan pelan anda.
+Setiap langkah perlu lulus ujian, dan pada akhirnya penyelaras mencuba semua yang anda minta serta memulangkan apa yang kurang.
+Penyelaras
+Tidak melakukan sebarang kerja dan tidak mempercayai sesiapa. Model yang berbeza daripada pasukan anda menemui lebih banyak.
+Sama seperti pasukan
+Model rakan sekerja pertama
+#1821
+Tahap ketelitian
+Seimbang
+Teliti
+Anda pilih siapa berfikir dengan model mana.
+Cara Colleo mendengar dan bercakap.
+Colleo sendiri
+Merancang, menjawab dan menggunakan Mac anda
+Model yang anda ajak bercakap.
+Siapa yang menyemak kerja
+Belum diuji: {0}
+Tidak semua yang anda minta ada di situ
+Diuji
+Belum diuji
+Colleo menjalankan ujian sendiri dan ia lulus.
+Tiada apa dapat dijalankan untuk membuktikan langkah ini.
+Penyelaras sedang menguji kerja
+Penyelaras telah mencuba semua yang anda minta, dan ia berfungsi
+Penyelaras telah menguji kerja: {0} daripada {1} perkara adalah betul
+Berfungsi
+Tiada
+#1841
+Tidak dapat diuji
+Minimum
+Rendah
+Sederhana
+Tinggi
+Sangat tinggi
+Maksimum
+Penyelaras tidak dapat menguji kerja
+Merancang dengan langganan Antigravity anda melalui agy CLI, sentiasa dengan model pilihan anda. Tiada kunci API.
+Menggunakan Antigravity CLI anda sendiri (agy login), tiada kunci API

@@ -1882,3 +1882,62 @@ Tu carpeta cambia solo cuando el botón se llena.
 Ningún modelo aquí coincide con eso. Elige uno en el menú junto al nombre del colega.
 mantén presionado el botón de fusionar para fusionar
 ese no es el nombre de un modelo
+Solo muestra cómo funciona
+{0}, su ajuste
+Sin configurar
+Busca o escribe un nombre de modelo
+Tu ajuste en {0}
+El modelo que configuraste allí.
+#1801
+Usar “{0}”
+Exactamente este nombre.
+Este servicio no envió una lista. Escribe arriba el nombre de un modelo.
+Aún no hay lista. Aparecerá en cuanto responda la herramienta.
+Elegido ahora
+Solo texto
+Piensa
+{0} no está configurado en este Mac.
+Instálalo o inicia sesión en Ajustes > Colegas y sus modelos aparecerán aquí.
+Guarda su clave de API en Ajustes > Modelos y sus modelos aparecerán aquí.
+Nada cambia sin ti
+Aún no hay colegas. Agrega uno en Colegas.
+Cuando se agote ese plan
+Cada paso cuenta solo cuando su propia prueba pasa en este Mac. Nadie más lo revisa.
+El coordinador también prueba después de cada paso terminado. Es el mejor resultado, y usa más de tu plan.
+Cada paso necesita una prueba aprobada, y al final el coordinador prueba todo lo que pediste y devuelve lo que falta.
+Coordinador
+No hizo nada del trabajo y no le cree a nadie. Un modelo distinto al de tu equipo encuentra más.
+Igual que el equipo
+El modelo del primer colega
+#1821
+Con qué cuidado
+Equilibrado
+Exhaustivo
+Tú eliges quién piensa con qué modelo.
+Cómo escucha y habla Colleo.
+El propio Colleo
+Planifica, responde y usa tu Mac
+El modelo con el que hablas.
+Quién revisa el trabajo
+Sin probar: {0}
+No está todo lo que pediste
+Probado
+Sin probar
+Colleo ejecutó la prueba y pasó.
+No se pudo ejecutar nada para comprobar este paso.
+El coordinador está probando el trabajo
+El coordinador probó todo lo que pediste y funciona
+El coordinador probó el trabajo: {0} de {1} cosas están bien
+Funciona
+Falta
+#1841
+No se pudo probar
+Mínimo
+Bajo
+Medio
+Alto
+Muy alto
+Máximo
+El coordinador no pudo probar el trabajo
+Planifica con tu suscripción de Antigravity mediante la CLI agy, siempre con el modelo que elijas. Sin clave de API.
+Usa tu propia CLI de Antigravity (agy login), sin clave de API

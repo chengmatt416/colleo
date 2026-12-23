@@ -121,6 +121,7 @@ struct OnboardingView: View {
         guideTask?.cancel()
         state.testVoice?.stop()
         state.onboarded = true
+        state.providerPickedForMe = false  // seen and kept: from now on only the user changes it
         state.onboardingResumeStep = nil
         finish()
     }

@@ -411,3 +411,5 @@ Stránka nenalezena
 Tato stránka neexistuje.
 Přejít na úvodní stránku
 Otočte telefon na výšku
+Hotovo znamená otestováno
+Colleo samo otestuje každý krok. Koordinátor, který na tom nepracoval, pak vyzkouší vše, o co jste požádali.

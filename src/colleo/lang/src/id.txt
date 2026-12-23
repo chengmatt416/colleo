@@ -1882,3 +1882,62 @@ Folder Anda hanya berubah saat tombol penuh.
 Tidak ada model di sini yang cocok. Pilih satu di menu sebelah nama rekan.
 tahan tombol gabung untuk menggabungkan
 itu bukan nama model
+Hanya menampilkan cara kerjanya
+{0}, pengaturannya
+Belum diatur
+Cari, atau ketik nama model
+Pengaturan Anda di {0}
+Model yang Anda atur sendiri di sana.
+#1801
+Gunakan “{0}”
+Persis nama ini.
+Layanan ini tidak memberikan daftar. Ketik nama model di atas.
+Belum ada daftar. Akan muncul begitu alat ini merespons.
+Dipilih sekarang
+Hanya teks
+Berpikir
+{0} belum diatur di Mac ini.
+Instal atau masuk di Pengaturan > Rekan Kerja, lalu modelnya akan muncul di sini.
+Simpan kunci API-nya di Pengaturan > Model, lalu modelnya akan muncul di sini.
+Tidak ada yang berubah tanpa Anda
+Belum ada rekan kerja. Tambahkan di Rekan Kerja.
+Saat paket itu habis
+Setiap langkah hanya dihitung jika pengujiannya sendiri lulus di Mac ini. Tidak ada yang lain yang memeriksanya.
+Koordinator juga menguji setelah setiap langkah selesai. Hasil terbaik, dan paling banyak menggunakan paket Anda.
+Setiap langkah memerlukan pengujian yang lulus, dan di akhir koordinator mencoba semua yang Anda minta lalu mengembalikan apa yang kurang.
+Koordinator
+Tidak mengerjakan apa pun dan tidak memercayai siapa pun. Model yang berbeda dari tim Anda menemukan lebih banyak.
+Sama dengan tim
+Model rekan kerja pertama
+#1821
+Seberapa teliti
+Seimbang
+Menyeluruh
+Anda memilih siapa yang berpikir dengan model mana.
+Cara Colleo mendengar dan berbicara.
+Colleo sendiri
+Merencanakan, menjawab, dan menggunakan Mac Anda
+Model yang Anda ajak bicara.
+Siapa yang memeriksa pekerjaan
+Belum diuji: {0}
+Tidak semua yang Anda minta tersedia
+Sudah diuji
+Belum diuji
+Colleo menjalankan pengujiannya sendiri dan lulus.
+Tidak ada yang bisa dijalankan untuk membuktikan langkah ini.
+Koordinator sedang menguji pekerjaan
+Koordinator telah mencoba semua yang Anda minta, dan berhasil
+Koordinator menguji pekerjaan: {0} dari {1} hal sudah benar
+Berhasil
+Kurang
+#1841
+Tidak dapat diuji
+Minimal
+Rendah
+Sedang
+Tinggi
+Sangat tinggi
+Maks
+Koordinator tidak dapat menguji pekerjaan
+Merencanakan dengan langganan Antigravity Anda melalui agy CLI, selalu dengan model yang Anda pilih. Tanpa kunci API.
+Menggunakan Antigravity CLI Anda sendiri (agy login), tanpa kunci API

@@ -1882,3 +1882,62 @@ Din mappe ændres først, når knappen er fuld.
 Ingen model her passer til det. Vælg en i menuen ud for kollegaens navn.
 hold flet-knappen inde for at flette
 det er ikke navnet på en model
+Viser kun, hvordan det virker
+{0}, dens indstilling
+Ikke indstillet
+Søg, eller skriv et modelnavn
+Din indstilling i {0}
+Den model, du selv har indstillet der.
+#1801
+Brug “{0}”
+Præcis dette navn.
+Tjenesten gav ingen liste. Skriv navnet på en model ovenfor.
+Ingen liste endnu. Den vises, så snart værktøjet har svaret.
+Valgt nu
+Kun tekst
+Tænker
+{0} er ikke indstillet på denne Mac.
+Installer den, eller log ind under Indstillinger > Kolleger, så vises dens modeller her.
+Gem dens API-nøgle under Indstillinger > Modeller, så vises dens modeller her.
+Intet ændres uden dig
+Ingen kolleger endnu. Tilføj en under Kolleger.
+Når det abonnement er brugt op
+Hvert trin tæller kun, når dets egen test består på denne Mac. Ingen andre ser på det.
+Koordinatoren tester også efter hvert færdigt trin. Bedste resultat, og det bruger mest af dit abonnement.
+Hvert trin skal bestå en test, og til sidst prøver koordinatoren alt, hvad du bad om, og sender det tilbage, der mangler.
+Koordinator
+Har ikke lavet noget af arbejdet og tror på ingen. En anden model end dit teams finder mere.
+Samme som teamet
+Den første kollegas model
+#1821
+Hvor grundigt
+Balanceret
+Grundig
+Du vælger, hvem der tænker med hvilken model.
+Hvordan Colleo lytter og taler.
+Colleo selv
+Planlægger, svarer og bruger din Mac
+Den model, du taler med.
+Hvem tjekker arbejdet
+Ikke testet: {0}
+Ikke alt, hvad du bad om, er der
+Testet
+Ikke testet
+Colleo kørte selv testen, og den bestod.
+Intet kunne køres for at bevise dette trin.
+Koordinatoren tester arbejdet
+Koordinatoren prøvede alt, hvad du bad om, og det virker
+Koordinatoren testede arbejdet: {0} af {1} ting er rigtige
+Virker
+Mangler
+#1841
+Kunne ikke testes
+Minimal
+Lav
+Mellem
+Høj
+Meget høj
+Maks
+Koordinatoren kunne ikke teste arbejdet
+Planer med dit Antigravity-abonnement via agy CLI, altid med den model, du vælger. Ingen API-nøgle.
+Bruger din egen Antigravity CLI (agy login), ingen API-nøgle

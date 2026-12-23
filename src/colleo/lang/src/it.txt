@@ -1882,3 +1882,62 @@ La tua cartella cambia solo quando il pulsante è pieno.
 Nessun modello qui corrisponde. Scegline uno dal menu accanto al nome del collega.
 tieni premuto il pulsante Unisci per unire
 questo non è il nome di un modello
+Mostra solo come funziona
+{0}, la sua impostazione
+Non configurato
+Cerca o scrivi il nome di un modello
+La tua impostazione in {0}
+Il modello che hai configurato lì.
+#1801
+Usa “{0}”
+Esattamente questo nome.
+Questo servizio non ha fornito alcun elenco. Scrivi il nome di un modello qui sopra.
+Nessun elenco ancora. Apparirà appena lo strumento risponde.
+Scelto ora
+Solo testo
+Ragiona
+{0} non è configurato su questo Mac.
+Installalo o accedi in Impostazioni > Colleghi, poi i suoi modelli appariranno qui.
+Salva la sua chiave API in Impostazioni > Modelli, poi i suoi modelli appariranno qui.
+Nulla cambia senza di te
+Ancora nessun collega. Aggiungine uno in Colleghi.
+Quando quel piano è esaurito
+Ogni passaggio conta solo se il suo test passa su questo Mac. Nessun altro lo controlla.
+Il coordinatore esegue un test anche dopo ogni passaggio completato. Risultato migliore, ma consuma di più il tuo piano.
+Ogni passaggio richiede un test superato e alla fine il coordinatore prova tutto ciò che hai chiesto e rimanda indietro ciò che manca.
+Coordinatore
+Non ha svolto il lavoro e non si fida di nessuno. Un modello diverso da quello del tuo team trova di più.
+Come il team
+Il modello del primo collega
+#1821
+Con quanta attenzione
+Bilanciato
+Accurato
+Scegli tu chi ragiona con quale modello.
+Come Colleo ascolta e parla.
+Colleo stesso
+Pianifica, risponde e usa il tuo Mac
+Il modello con cui parli.
+Chi controlla il lavoro
+Non testato: {0}
+Non c'è tutto quello che hai chiesto
+Testato
+Non testato
+Colleo ha eseguito il test da solo ed è passato.
+Non è stato possibile eseguire nulla per verificare questo passaggio.
+Il coordinatore sta testando il lavoro
+Il coordinatore ha provato tutto ciò che hai chiesto e funziona
+Il coordinatore ha testato il lavoro: {0} su {1} cose sono giuste
+Funziona
+Manca
+#1841
+Impossibile testare
+Minimo
+Basso
+Medio
+Alto
+Molto alto
+Massimo
+Il coordinatore non ha potuto testare il lavoro
+Piani con il tuo abbonamento Antigravity tramite la CLI agy, sempre con il modello che scegli. Nessuna chiave API.
+Usa la tua CLI Antigravity (agy login), nessuna chiave API

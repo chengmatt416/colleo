@@ -34,6 +34,8 @@ class Colleague:
     color: str = "coral"
     voice: str = ""
     screen: str = "ask"  # taking the front screen: ask, allow, never
+    spare: str = ""  # the tool that takes over when the plan is used up; empty: the user is asked
+    spare_model: str = ""
 
 
 @dataclass
@@ -46,6 +48,9 @@ class TeamStep:
     status: str = TODO
     ticked: int = 0  # details done
     note: str = ""
+    checks: list[dict] = field(default_factory=list)  # {command, ok, out}, run by Colleo
+    unproven: str = ""  # why nothing could be run
+    seen: bool = False  # the coordinator has looked at it
 
 
 @dataclass
@@ -61,6 +66,8 @@ class Project:
     sessions: dict[str, str] = field(default_factory=dict)  # colleague -> engine session
     created: float = 0.0
     members: list[str] = field(default_factory=list)  # colleague ids; empty: everyone
+    report: list[dict] = field(default_factory=list)  # the coordinator's last look: {what, result, how}
+    rounds: int = 0  # how often the coordinator sent work back
 
     @property
     def under_way(self) -> bool:
@@ -70,6 +77,11 @@ class Project:
     def open(self) -> bool:
         """People can talk, meet and change things: also after a merge."""
         return self.under_way or self.state == "merged"
+
+    @property
+    def members_open(self) -> bool:
+        """Work can be added: also the first of a new project."""
+        return self.open or self.state == "new"
 
     def step(self, key) -> TeamStep | None:
         return next((s for s in self.steps if s.id == key), None)
@@ -170,7 +182,11 @@ class TeamStore:
             text("color", 10) or COLORS[len(known) % len(COLORS)],
             text("voice", 200),
             text("screen", 10) or "ask",
+            spare := text("spare", 10),
+            text("spare_model", 80) if spare else "",
         )
+        if (c.spare and c.spare not in ENGINES) or not valid(c.spare_model):
+            raise TeamError("unknown tool or model for when the plan is used up")
         if c.engine not in ENGINES or c.color not in COLORS or c.screen not in SCREEN:
             raise TeamError("unknown engine, colour or screen setting")
         with self.db:
@@ -278,12 +294,24 @@ def mentioned(text: str, team: list[Colleague]) -> list[str]:
 def addressed(text: str, team: list[Colleague]) -> tuple[list[str], str]:
     """Who a spoken or typed line is for: "Mia, use the blue one" -> ([mia], "use the blue one").
     No name at the start: ([], text)."""
-    m = re.match(r"\s*(?:hey |hi |ok |okay )?@?([\w'-]+)\s*(?:[,:，、：]|\s-\s)\s*(.+)", text, re.I | re.S)
-    if m:
+    by_name = {c.name.casefold(): c.id for c in team}
+    rest = re.sub(r"^\s*(?:hey |hi |ok |okay )", "", text, flags=re.I).strip()
+    to: list[str] = []
+    last = ""
+    while m := re.match(
+        r"@?([\w'-]+?)(\s*[,:，、：]\s*(?:(?:and|und|y|et|和|跟)\s+)?|\s+-\s+|\s*(?:&|和|跟)\s*|\s+(?:and|und|y|et)\s+)(.+)",
+        rest,
+        re.I | re.S,
+    ):
         word = m[1].casefold()
-        if word in ("everyone", "everybody", "team", "all", "大家", "各位"):
-            return [c.id for c in team], m[2].strip()
-        for c in team:
-            if c.name.casefold() == word:
-                return [c.id], m[2].strip()
-    return [], text.strip()
+        if not to and word in ("everyone", "everybody", "team", "all", "大家", "各位"):
+            return [c.id for c in team], m[3].strip()
+        if word not in by_name:
+            break
+        to.append(by_name[word])
+        rest, last = m[3].strip(), m[2].strip()
+        if last[:1] in tuple(":：-"):
+            break
+    if last[:1] not in tuple(",，、:：-"):
+        return [], text.strip()  # "Mia and I talked": nobody is spoken to
+    return list(dict.fromkeys(to)), rest

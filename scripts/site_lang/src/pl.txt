@@ -411,3 +411,5 @@ Nie znaleziono strony
 Ta strona nie istnieje.
 Przejdź do strony głównej
 Obróć telefon pionowo
+Gotowe znaczy przetestowane
+Colleo samo testuje każdy krok. Koordynator, który nie wykonywał pracy, sprawdza potem wszystko, o co prosisz.

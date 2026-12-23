@@ -411,3 +411,5 @@ Sivua ei löytynyt
 Tätä sivua ei ole olemassa.
 Siirry aloitussivulle
 Käännä puhelin pystyasentoon
+Valmis tarkoittaa testattua
+Colleo testaa jokaisen vaiheen itse. Koordinaattori, joka ei tehnyt työtä itse, kokeilee sitten kaiken pyytämäsi.

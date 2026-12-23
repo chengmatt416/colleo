@@ -411,3 +411,5 @@ Pagina non trovata
 Questa pagina non esiste.
 Vai alla pagina iniziale
 Tieni il telefono in verticale
+Fatto vuol dire testato
+Colleo esegue da solo il test di ogni passaggio. Poi un coordinatore che non ha svolto il lavoro prova tutto quello che hai chiesto.

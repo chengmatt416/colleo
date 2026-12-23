@@ -411,3 +411,5 @@ Page introuvable
 Cette page n’existe pas.
 Aller à la page d’accueil
 Tenez votre téléphone à la verticale
+Terminé veut dire testé
+Colleo teste lui-même chaque étape. Un coordinateur qui n’a pas fait le travail essaie ensuite tout ce que vous avez demandé.

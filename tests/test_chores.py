@@ -357,3 +357,49 @@ def test_an_unreadable_plan_is_asked_for_once_more(monkeypatch):
             assert "JSON object only" in Program.asked[1]
 
     asyncio.run(go())
+
+
+def test_going_round_in_circles_is_said_aloud(monkeypatch):
+    seen = []
+
+    async def work(p):
+        for _ in range(4):
+            seen.append((await p.tool("do", lines=["note x"]))["value"]["text"])
+        return engines.Finished(True, "I could not print it: the printer is not there.")
+
+    async def go():
+        async with session(monkeypatch, Turns()) as (c, s):
+            order(s, "agent:claude")
+            Program.turns = [work, work]
+            await ended(c, s, await s.start("print it", user=True))
+            assert "in a row" not in seen[0]
+            assert "clearly different way" in seen[1] and "clearly different way" in seen[2]
+            assert "tell the user what is blocking you" in seen[3]
+            await ended(c, s, await s.start("print it again", user=True))
+            assert "in a row" not in seen[4]  # a new chore starts fresh
+
+    asyncio.run(go())
+
+
+def test_steps_that_change_nothing_count_and_a_change_starts_over(monkeypatch):
+    seen, still = [], [True, True, False, True]
+
+    async def work(p):
+        for i in range(4):
+            seen.append((await p.tool("do", lines=[f"click {300 + i * 40} 500"]))["value"]["text"])
+        return engines.Finished(True, "ok")
+
+    async def go():
+        async with session(monkeypatch, Turns()) as (c, s):
+            order(s, "agent:claude")
+
+            async def settle(self):
+                self._last_mutating_cmd = None  # as the real one does
+                return still.pop(0)
+
+            monkeypatch.setattr("colleo.brain.loop.Brain._settle", settle)
+            Program.turns = [work]
+            await ended(c, s, await s.start("press it", user=True))
+            assert ["in a row" in x for x in seen] == [False, True, False, False]
+
+    asyncio.run(go())

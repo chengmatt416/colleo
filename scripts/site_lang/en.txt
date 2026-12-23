@@ -391,3 +391,5 @@ Page not found
 This page does not exist.
 Go to the start page
 Turn your phone upright
+Done means tested
+Colleo runs the test of every step itself. A coordinator who did none of the work then tries everything you asked for.

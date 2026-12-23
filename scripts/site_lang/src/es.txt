@@ -411,3 +411,5 @@ Página no encontrada
 Esta página no existe.
 Ir a la página de inicio
 Pon el teléfono en vertical
+Terminado significa probado
+Colleo ejecuta la prueba de cada paso por sí mismo. Luego, un coordinador que no hizo nada del trabajo prueba todo lo que pediste.

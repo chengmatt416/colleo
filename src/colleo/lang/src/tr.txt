@@ -1882,3 +1882,62 @@ Klasörün yalnızca düğme dolduğunda değişir.
 Burada buna uyan bir model yok. İş arkadaşının adının yanındaki menüden birini seç.
 birleştirmek için birleştir düğmesini basılı tut
 bu bir model adı değil
+Yalnızca nasıl çalıştığını gösterir
+{0}, kendi ayarı
+Ayarlanmadı
+Arayın veya bir model adı yazın
+{0} içindeki ayarınız
+Orada kendiniz ayarladığınız model.
+#1801
+“{0}” kullan
+Tam olarak bu ad.
+Bu servis liste vermedi. Yukarıya bir model adı yazın.
+Henüz liste yok. Araç yanıt verir vermez görünür.
+Şu an seçili
+Yalnızca metin
+Düşünür
+{0} bu Mac'te ayarlı değil.
+Ayarlar > İş Arkadaşları altında yükleyin veya giriş yapın, ardından modelleri burada görünür.
+API anahtarını Ayarlar > Modeller altında kaydedin, ardından modelleri burada görünür.
+Siz olmadan hiçbir şey değişmez
+Henüz iş arkadaşı yok. İş Arkadaşları altından ekleyin.
+O plan tükendiğinde
+Her adım yalnızca kendi testi bu Mac'te geçtiğinde sayılır. Başka kimse bakmaz.
+Koordinatör de tamamlanan her adımdan sonra test eder. En iyi sonuçtur ve planınızdan en çok bu kullanır.
+Her adımın testten geçmesi gerekir ve sonunda koordinatör istediğiniz her şeyi dener, eksik olanları geri gönderir.
+Koordinatör
+İşi kendisi yapmadı ve kimseye inanmaz. Ekibinizinkinden farklı bir model daha fazlasını bulur.
+Ekiple aynı
+İlk iş arkadaşının modeli
+#1821
+Ne kadar dikkatli
+Dengeli
+Kapsamlı
+Kimin hangi modelle düşüneceğini siz seçersiniz.
+Colleo'nun nasıl dinleyip konuştuğu.
+Colleo'nun kendisi
+Planlar, yanıtlar ve Mac'inizi kullanır
+Konuştuğunuz model.
+İşi kim kontrol eder
+Test edilmedi: {0}
+İstediğiniz her şey burada değil
+Test edildi
+Test edilmedi
+Colleo testi kendisi çalıştırdı ve geçti.
+Bu adımı kanıtlamak için hiçbir şey çalıştırılamadı.
+Koordinatör işi test ediyor
+Koordinatör istediğiniz her şeyi denedi ve çalışıyor
+Koordinatör işi test etti: {1} şeyden {0} tanesi doğru
+Çalışıyor
+Eksik
+#1841
+Test edilemedi
+En az
+Düşük
+Orta
+Yüksek
+Çok yüksek
+Maks
+Koordinatör işi test edemedi
+Antigravity aboneliğinizle agy CLI üzerinden, her zaman seçtiğiniz modelle planlar. API anahtarı gerekmez.
+Kendi Antigravity CLI'ınızı (agy login) kullanır, API anahtarı gerekmez

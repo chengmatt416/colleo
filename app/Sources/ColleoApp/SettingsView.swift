@@ -7,7 +7,8 @@ import SwiftUI
 struct SettingsView: View {
     enum Pane: String, CaseIterable, Identifiable {
         case general = "General"
-        case modelVoice = "Model & Voice"
+        case models = "Models"
+        case voice = "Voice"
         case safetyPrivacy = "Safety & Privacy"
         case colleagues = "Colleagues"
         case browser = "Browser"
@@ -23,7 +24,8 @@ struct SettingsView: View {
         var icon: String {
             switch self {
             case .general: return "slider.horizontal.3"
-            case .modelVoice: return "sparkles"
+            case .models: return "sparkles"
+            case .voice: return "waveform"
             case .safetyPrivacy: return "shield"
             case .colleagues: return "person.2"
             case .browser: return "globe"
@@ -37,7 +39,8 @@ struct SettingsView: View {
         var subtitle: String {
             switch self {
             case .general: return "How Colleo works for you."
-            case .modelVoice: return "What thinks, listens and speaks."
+            case .models: return "You choose who thinks with which model."
+            case .voice: return "How Colleo listens and speaks."
             case .safetyPrivacy: return "When Colleo asks you, and what macOS lets it do."
             case .colleagues: return "Who works on your projects, and with which tool."
             case .browser: return "Where your team works on websites."
@@ -247,7 +250,8 @@ struct SettingsView: View {
     @ViewBuilder var paneBody: some View {
         switch pane {
         case .general: generalPane
-        case .modelVoice: modelVoicePane
+        case .models: modelsPane
+        case .voice: voicePane
         case .safetyPrivacy: safetyPrivacyPane
         case .colleagues: TeamPane(team: state.team)
         case .browser: BrowserPane(plugin: state.browser)
@@ -275,7 +279,7 @@ struct SettingsView: View {
                             .lineLimit(1)
                     }
                     Spacer()
-                    Button("Change…") { pane = .modelVoice }
+                    Button("Change…") { pane = .models }
                         .buttonStyle(OBSecondaryButton())
                 }
                 .padding(.horizontal, 14)
@@ -409,33 +413,16 @@ struct SettingsView: View {
     /// A plan needs no key; a provider with an API does.
     var onPlan: Bool { [AntigravityPlan.providerName, ChatGPTPlan.providerName, ColleoAI.providerName].contains(state.provider) }
 
-    var modelVoicePane: some View {
+    var modelsPane: some View {
         VStack(alignment: .leading, spacing: 16) {
-            SettingsSection("Model") {
+            SettingsSection("Colleo itself") {
                 SettingsCard {
                     VStack(spacing: 0) {
-                        SettingsRow("Provider & model") {
-                            HStack(spacing: 8) {
-                                if isStatic {
-                                    OBFieldLook(text: state.provider, menu: true).frame(width: 130)
-                                    OBFieldLook(text: state.model, mono: true).frame(width: 130)
-                                } else {
-                                    Picker("", selection: Binding(get: { state.provider }, set: { name in
-                                        state.provider = name
-                                        state.model = ModelChoice.preselectedModel(provider: name)
-                                        state.brainSettingsChanged()
-                                    })) {
-                                        ForEach(BrainLaunch.providers, id: \.name) { Text($0.name == AntigravityPlan.providerName ? "\($0.name) (SUPER RISKY)" : $0.name).tag($0.name) }
-                                    }
-                                    .labelsHidden()
-                                    .frame(width: 130)
-                                    TextField("", text: $state.model)
-                                        .font(.system(size: 12, design: .monospaced))
-                                        .textFieldStyle(.roundedBorder)
-                                        .frame(width: 130)
-                                        .onSubmit { state.brainSettingsChanged() }
-                                    ModelMenu(state: state)
-                                }
+                        RoleRow("Plans, answers and uses your Mac", "The model you talk to.") {
+                            ModelPicker(state: state, sources: state.mainSources, source: state.provider, model: state.model) { name, model in
+                                state.provider = name
+                                state.model = model
+                                state.brainSettingsChanged()
                             }
                         }
                         SettingsDivider()
@@ -465,8 +452,25 @@ struct SettingsView: View {
 
             SettingsSection("Who does chores") { ChoreOrderCard(state: state) }
 
+            SettingsSection("Your team") { TeamModelsCard(state: state, team: state.team) }
+
+            SettingsSection("Who checks the work") { CoordinatorCard(state: state, team: state.team) }
+
             if !onPlan { apiKey }
 
+            SettingsMore {
+                if onPlan { apiKey }
+                RiskRow(title: "Faster connection to Claude Code", tag: "RISKY", warning: ChoreOrder.claudeWarning,
+                        isOn: Binding(get: { state.riskyConnections.contains(ChoreOrder.claude) }, set: { state.setRiskyConnection(ChoreOrder.claude, $0) }))
+                RiskRow(title: "Direct connection to AGY", tag: "RISKY", warning: ChoreOrder.agyWarning,
+                        isOn: Binding(get: { state.riskyConnections.contains(ChoreOrder.agy) }, set: { state.setRiskyConnection(ChoreOrder.agy, $0) }))
+                RiskyAgyRow(state: state)
+            }
+        }
+    }
+
+    var voicePane: some View {
+        VStack(alignment: .leading, spacing: 16) {
             if AntigravityPlan.planner, state.antigravitySignIn.usable || state.provider == AntigravityPlan.providerName {
                 SettingsCard {
                     HStack(spacing: 12) {
@@ -545,12 +549,6 @@ struct SettingsView: View {
                         }
                     }
                 }
-                if onPlan { apiKey }
-                RiskRow(title: "Faster connection to Claude Code", tag: "RISKY", warning: ChoreOrder.claudeWarning,
-                        isOn: Binding(get: { state.riskyConnections.contains(ChoreOrder.claude) }, set: { state.setRiskyConnection(ChoreOrder.claude, $0) }))
-                RiskRow(title: "Direct connection to AGY", tag: "RISKY", warning: ChoreOrder.agyWarning,
-                        isOn: Binding(get: { state.riskyConnections.contains(ChoreOrder.agy) }, set: { state.setRiskyConnection(ChoreOrder.agy, $0) }))
-                RiskyAgyRow(state: state)
             }
         }
     }

@@ -2,7 +2,6 @@ import Foundation
 
 /// "Use my Antigravity plan": the brain plans through the Antigravity CLI (`agy`)
 /// the user installed and signed in with (`agy login`), using the Quota-Smart
-/// Auto Router by default (`antigravity:auto`).
 ///
 /// Same boundary as `ChatGPTPlan`: Colleo never installs or downloads `agy`,
 /// never opens `~/.gemini/antigravity-cli` credential files or tokens, and strips
@@ -19,72 +18,17 @@ public enum AntigravityPlan {
     public static let warning = "Google allows an Antigravity plan only in its own tools. Using it here can get your Google account suspended, with everything in it. A Gemini API key does the same job without this risk."
     /// Name in `BrainLaunch.providers` and in `UserDefaults`.
     public static let providerName = "Antigravity plan"
-    public static let defaultModel = "auto"
+    public static let defaultModel = "gemini-4-carbon-low"
 
     /// One-line explanation shown in Settings > Models.
     public static let explainer =
-        "Plans with your Antigravity subscription through the agy CLI, with Quota-Smart Auto Routing across Hydrogen, Helium, Carbon and Neon. No API key."
+        "Plans with your Antigravity subscription through the agy CLI, always with the model you choose. No API key."
 
-    public struct RouterPreset: Equatable, Sendable, Identifiable {
-        public let id: String  // model field value (`auto`, `auto-max`, `auto-saver`, or model slug)
-        public let title: String
-        public let detail: String
-
-        public static let all: [RouterPreset] = [
-            .init(id: "auto", title: "Auto · Balanced (Recommended)",
-                  detail: "Hydrogen/Helium Low for fast actions, Carbon Low for visual grounding, Neon Medium/High for deep reasoning and recovery; adapts automatically as 5h/weekly quota drops."),
-            .init(id: "auto-max", title: "Auto · Max Capability",
-                  detail: "Carbon Low for quick steps and Carbon High / Neon High for complex reasoning and Guide mode; steps down only when quota falls below 12%."),
-            .init(id: "auto-saver", title: "Auto · Quota Saver",
-                  detail: "Keeps routine and standard turns on Hydrogen/Helium Low to stretch quota furthest, escalating to Carbon Low only on friction."),
-            .init(id: "gemini-4-carbon-low", title: "Pinned · Gemini Carbon (Low)",
-                  detail: "Frontier visual comprehension with minimal thinking-token overhead on every turn."),
-            .init(id: "gemini-4-neon-medium", title: "Pinned · Gemini Neon (Medium)",
-                  detail: "Flagship reasoning model on every turn; best accuracy, higher quota use."),
-            .init(id: "gemini-4-neon-high", title: "Pinned · Gemini Neon (High)",
-                  detail: "Deep flagship reasoning on every turn."),
-            .init(id: "gemini-helium-low", title: "Pinned · Gemini Helium (Low)",
-                  detail: "Fast high-efficiency execution model available on every Antigravity tier."),
-            .init(id: "gemini-4-hydrogen-low", title: "Pinned · Gemini Hydrogen (Low)",
-                  detail: "Fastest response and lowest quota cost per turn."),
-            .init(id: "gemini-pro-orchestrator-neon", title: "Pinned · Orchestrator (Neon)",
-                  detail: "Antigravity's built-in Neon planner paired with a fast executor."),
-            pinned("gemini-4-neon-xhigh", "Gemini Neon (XHigh)"),
-            pinned("gemini-4-neon-low", "Gemini Neon (Low)"),
-            pinned("gemini-4-carbon-medium", "Gemini Carbon (Medium)"),
-            pinned("gemini-4-carbon-high", "Gemini Carbon (High)"),
-            pinned("gemini-helium-high", "Gemini Helium (High)"),
-            pinned("gemini-helium-xhigh", "Gemini Helium (XHigh)"),
-            pinned("gemini-helium-medium", "Gemini Helium (Medium)"),
-            pinned("gemini-4-hydrogen-high", "Gemini Hydrogen (High)"),
-            pinned("gemini-4-hydrogen-xhigh", "Gemini Hydrogen (XHigh)"),
-            pinned("gemini-4-hydrogen-medium", "Gemini Hydrogen (Medium)"),
-            pinned("gemini-pro-orchestrator", "Orchestrator (Carbon)"),
-            pinned("claude-opus-5-5-low", "Claude Opus 5.5 (Low)"),
-            pinned("claude-opus-5-5-medium", "Claude Opus 5.5 (Medium)"),
-            pinned("claude-opus-5-5-high", "Claude Opus 5.5 (High)"),
-            pinned("claude-sonnet-5-5-low", "Claude Sonnet 5.5 (Low)"),
-            pinned("claude-sonnet-5-5-medium", "Claude Sonnet 5.5 (Medium)"),
-            pinned("claude-sonnet-5-5-high", "Claude Sonnet 5.5 (High)"),
-        ]
-
-        private static func pinned(_ id: String, _ title: String) -> RouterPreset {
-            .init(id: id, title: "Pinned · \(title)", detail: "\(title) on every turn.")
-        }
-
-        /// `all`, and what AGY itself lists beyond it: a new model is there the day AGY has it.
-        public static func with(_ live: [TeamUpdated.Model]) -> [RouterPreset] {
-            all + live.filter { m in !all.contains { $0.id == m.id } }.map { pinned($0.id, $0.title) }
-        }
-
-        public static func detail(for model: String) -> String {
-            let trimmed = model.trimmingCharacters(in: .whitespacesAndNewlines)
-            let key = trimmed.isEmpty || trimmed.lowercased() == "default" ? "auto" : trimmed
-            if let hit = all.first(where: { $0.id.caseInsensitiveCompare(key) == .orderedSame }) {
-                return hit.detail
-            }
-            return "Pinned to Antigravity model \"\(key)\"."
-        }
+    /// Colleo never changes models by itself: a setting from when it could
+    /// ("auto", "auto-max", "auto-saver") becomes one model the user sees and can change.
+    public static func named(_ model: String) -> String {
+        let m = model.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return ["", "default", "demo"].contains(m) || m.hasPrefix("auto") ? defaultModel : model
     }
 
     public enum SignIn: Equatable, Sendable {

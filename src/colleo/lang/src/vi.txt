@@ -1882,3 +1882,62 @@ Thư mục của bạn chỉ thay đổi khi nút đầy.
 Không có mô hình nào ở đây phù hợp. Hãy chọn một mô hình trong menu cạnh tên đồng nghiệp.
 giữ nút hợp nhất để hợp nhất
 đó không phải là tên của một mô hình
+Chỉ minh họa cách hoạt động
+{0}, cài đặt của nó
+Chưa thiết lập
+Tìm kiếm hoặc nhập tên mô hình
+Cài đặt của bạn trong {0}
+Mô hình bạn tự thiết lập ở đó.
+#1801
+Dùng “{0}”
+Chính xác tên này.
+Dịch vụ này không cung cấp danh sách. Nhập tên mô hình ở trên.
+Chưa có danh sách. Danh sách sẽ hiện ngay khi công cụ phản hồi.
+Đang chọn
+Chỉ văn bản
+Có suy luận
+{0} chưa được thiết lập trên máy Mac này.
+Cài đặt hoặc đăng nhập trong Cài đặt > Đồng nghiệp, sau đó các mô hình sẽ hiện ở đây.
+Lưu khóa API trong Cài đặt > Mô hình, sau đó các mô hình sẽ hiện ở đây.
+Không có gì thay đổi nếu thiếu bạn
+Chưa có đồng nghiệp nào. Thêm trong mục Đồng nghiệp.
+Khi gói đó dùng hết
+Mỗi bước chỉ được tính khi bài kiểm tra của nó đạt trên máy Mac này. Không ai khác xem xét.
+Điều phối viên cũng kiểm tra sau mỗi bước hoàn thành. Kết quả tốt nhất và tốn nhiều gói của bạn nhất.
+Mỗi bước cần đạt bài kiểm tra, và cuối cùng điều phối viên sẽ thử mọi thứ bạn yêu cầu rồi gửi lại phần còn thiếu.
+Điều phối viên
+Không trực tiếp làm việc và không tin ai. Một mô hình khác với nhóm của bạn sẽ tìm ra nhiều lỗi hơn.
+Giống cả nhóm
+Mô hình của đồng nghiệp đầu tiên
+#1821
+Mức độ kỹ lưỡng
+Cân bằng
+Kỹ lưỡng
+Bạn chọn ai suy nghĩ bằng mô hình nào.
+Cách Colleo lắng nghe và nói.
+Chính Colleo
+Lập kế hoạch, trả lời và sử dụng máy Mac của bạn
+Mô hình bạn trò chuyện cùng.
+Người kiểm tra công việc
+Chưa kiểm tra: {0}
+Chưa có đủ mọi thứ bạn yêu cầu
+Đã kiểm tra
+Chưa kiểm tra
+Colleo đã tự chạy kiểm tra và đạt.
+Không thể chạy gì để chứng minh bước này.
+Điều phối viên đang kiểm tra công việc
+Điều phối viên đã thử mọi thứ bạn yêu cầu và mọi thứ đều hoạt động
+Điều phối viên đã kiểm tra công việc: {0}/{1} mục đạt
+Hoạt động
+Còn thiếu
+#1841
+Không thể kiểm tra
+Tối thiểu
+Thấp
+Trung bình
+Cao
+Rất cao
+Tối đa
+Điều phối viên không thể kiểm tra công việc
+Lên kế hoạch bằng gói Antigravity của bạn qua agy CLI, luôn dùng mô hình bạn chọn. Không cần khóa API.
+Dùng Antigravity CLI của bạn (agy login), không cần khóa API

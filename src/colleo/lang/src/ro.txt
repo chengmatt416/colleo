@@ -1882,3 +1882,62 @@ Dosarul tău se modifică doar când butonul este plin.
 Niciun model de aici nu se potrivește. Alege unul din meniul de lângă numele colegului.
 ține apăsat butonul de îmbinare pentru a îmbina
 acesta nu este numele unui model
+Arată doar cum funcționează
+{0}, configurarea sa
+Neconfigurat
+Caută sau scrie numele unui model
+Configurarea ta din {0}
+Modelul configurat de tine acolo.
+#1801
+Folosește „{0}”
+Exact acest nume.
+Acest serviciu nu a oferit o listă. Scrie mai sus numele unui model.
+Încă nu există o listă. Va apărea imediat ce instrumentul răspunde.
+Ales acum
+Doar text
+Gândește
+{0} nu este configurat pe acest Mac.
+Instalează-l sau autentifică-te în Configurări > Colegi, apoi modelele sale vor apărea aici.
+Salvează cheia sa API în Configurări > Modele, apoi modelele sale vor apărea aici.
+Nimic nu se schimbă fără tine
+Încă nu ai colegi. Adaugă unul în Colegi.
+Când planul respectiv se epuizează
+Fiecare pas contează doar când propriul său test trece pe acest Mac. Nimeni altcineva nu îl verifică.
+Coordonatorul testează și după fiecare pas finalizat. Cel mai bun rezultat, dar consumă cel mai mult din plan.
+Fiecare pas are nevoie de un test reușit, iar la final coordonatorul încearcă tot ce ai cerut și trimite înapoi ce lipsește.
+Coordonator
+Nu a făcut nimic din muncă și nu crede pe nimeni. Un model diferit de cel al echipei găsește mai multe.
+La fel ca echipa
+Modelul primului coleg
+#1821
+Cât de atent
+Echilibrat
+Minuțios
+Tu alegi cine gândește cu ce model.
+Cum ascultă și vorbește Colleo.
+Colleo însuși
+Planifică, răspunde și folosește Mac-ul tău
+Modelul cu care vorbești.
+Cine verifică munca
+Netestat: {0}
+Nu este acolo tot ce ai cerut
+Testat
+Netestat
+Colleo a rulat singur testul și a trecut.
+Nu s-a putut rula nimic pentru a dovedi acest pas.
+Coordonatorul testează munca
+Coordonatorul a încercat tot ce ai cerut și funcționează
+Coordonatorul a testat munca: {0} din {1} lucruri sunt în regulă
+Funcționează
+Lipsește
+#1841
+Nu a putut fi testat
+Minim
+Scăzut
+Mediu
+Ridicat
+Foarte ridicat
+Maxim
+Coordonatorul nu a putut testa munca
+Planifică cu abonamentul tău Antigravity prin agy CLI, mereu cu modelul ales de tine. Fără cheie API.
+Folosește propriul tău Antigravity CLI (agy login), fără cheie API

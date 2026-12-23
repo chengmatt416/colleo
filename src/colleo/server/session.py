@@ -44,7 +44,7 @@ from ..tasks import TaskStore
 from ..tasks.routines import Recording
 from ..elements import ElementStore
 from ..types import Frame
-from .dispatch import MAX_REFUSALS, DryRunOnly, MissingKey, SessionBrain, WireGate, WireSink, refusal, scripted
+from .dispatch import BLOCKED, MAX_REFUSALS, DryRunOnly, MissingKey, SessionBrain, WireGate, WireSink, refusal, scripted
 from . import routines
 from .chores import ChoreControl, engine_of
 from .control import TaskControl
@@ -1566,7 +1566,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
         "open_not_found": "no app or folder by that name",
         "off_target_app": "this session only acts in its target app",
         "stale_target": "the screen changed; try again",
-        "mode_unavailable": "that mode is not available",
+        **BLOCKED,
         "guide_mode": "Guide mode never acts; switch to Background or Drive to run it",
     }
     # An instant scroll the app accepted, but the screen did not show it.

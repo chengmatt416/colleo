@@ -32,7 +32,35 @@ enum SettingsRender {
         state.riskyConnections = [ChoreOrder.claude]
         state.consent = Disclosure.Consent(accepted: Set(state.recipients(includeLive: false)))
 
+        let sample = #"{"colleagues": [{"id": "a", "name": "Mia", "role": "Design and front end", "engine": "agy", "model": "neon-high", "color": "coral", "spare": "claude", "spare_model": "sonnet"}, {"id": "b", "name": "Theo", "role": "Server", "engine": "claude", "model": "", "color": "teal", "spare": ""}], "engines": ["claude", "agy"], "models": {"agy": [{"id": "neon-low", "title": "Gemini Neon (Low)"}, {"id": "neon-medium", "title": "Gemini Neon (Medium)"}, {"id": "neon-high", "title": "Gemini Neon (High)"}, {"id": "helium-low", "title": "Gemini Helium (Low)"}, {"id": "helium-high", "title": "Gemini Helium (High)"}, {"id": "opus-high", "title": "Claude Opus 5.5 (High)"}], "claude": [{"id": "opus", "title": "Opus 5.6"}, {"id": "sonnet", "title": "Sonnet 5.6"}]}, "coordinator": {"care": "balanced", "engine": "claude", "model": "opus"}, "projects": [], "posts": [], "board": [], "others": []}"#
+        state.team.now = try? JSONDecoder().decode(TeamUpdated.self, from: Data(sample.utf8))
+
         var ok = true
+        for scheme in [ColorScheme.light, .dark] {
+            let r = ImageRenderer(content: ModelChoiceList(state: state, sources: state.team.sources, source: "agy", model: "neon-high") { _, _, _ in }
+                .environment(\.onboardingStatic, true).environment(\.colorScheme, scheme))
+            r.scale = 2
+            app.appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
+            var image: CGImage?
+            app.appearance?.performAsCurrentDrawingAppearance { image = r.cgImage }
+            guard let image, let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else { ok = false; continue }
+            try? png.write(to: out.appendingPathComponent("model-list-\(scheme == .dark ? "dark" : "light").png"))
+        }
+        let step = TeamProject.Finding(what: "The QR code opens the menu", result: "missing", how: "A scanner reads nothing from the picture"), met = TeamProject.Finding(what: "The form sends a message", result: "met", how: "Sent one and found it in the list")
+        for scheme in [ColorScheme.light, .dark] {
+            let r = ImageRenderer(content: VStack(alignment: .leading, spacing: 16) {
+                TeamModelsCard(state: state, team: state.team)
+                CoordinatorCard(state: state, team: state.team)
+                FindingsList(found: [met, step], ready: true)
+                HStack { ProofBadge(passed: true); ProofBadge(passed: false) }
+            }.padding(20).frame(width: 540).background(OB.card).environment(\.onboardingStatic, true).environment(\.colorScheme, scheme))
+            r.scale = 2
+            app.appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
+            var image: CGImage?
+            app.appearance?.performAsCurrentDrawingAppearance { image = r.cgImage }
+            guard let image, let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else { ok = false; continue }
+            try? png.write(to: out.appendingPathComponent("models-team-\(scheme == .dark ? "dark" : "light").png"))
+        }
         for pane in SettingsView.Pane.allCases {
             for scheme in [ColorScheme.light, .dark] {
                 let appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)

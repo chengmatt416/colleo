@@ -411,3 +411,5 @@ Không tìm thấy trang
 Trang này không tồn tại.
 Về trang đầu
 Xoay dọc điện thoại
+Xong là đã kiểm thử
+Colleo tự chạy bài kiểm thử cho từng bước. Sau đó, một điều phối viên không tham gia làm sẽ thử lại mọi thứ bạn đã yêu cầu.

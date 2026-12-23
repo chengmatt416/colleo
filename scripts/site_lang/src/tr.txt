@@ -411,3 +411,5 @@ Sayfa bulunamadı
 Bu sayfa mevcut değil.
 Başlangıç sayfasına git
 Telefonunuzu dik tutun
+Bitti demek, test edildi demektir
+Colleo her adımın testini kendi çalıştırır. Ardından işi hiç yapmamış bir koordinatör, istediğiniz her şeyi dener.

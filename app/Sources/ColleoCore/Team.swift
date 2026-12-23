@@ -10,8 +10,13 @@ public struct TeamColleague: Codable, Equatable, Sendable, Identifiable {
     public var color: String?
     public var voice: String?
     public var screen: String?  // ask | allow | never
+    /// The tool and model that go on when the plan of the first is used up; empty: the user is asked.
+    public var spare: String?
+    public var spare_model: String?
     public init(id: String? = nil, name: String, role: String? = nil, engine: String? = nil, model: String? = nil,
-                color: String? = nil, voice: String? = nil, screen: String? = nil) {
+                color: String? = nil, voice: String? = nil, screen: String? = nil, spare: String? = nil, spare_model: String? = nil) {
+        self.spare = spare
+        self.spare_model = spare_model
         self.id = id
         self.name = name
         self.role = role
@@ -22,6 +27,18 @@ public struct TeamColleague: Codable, Equatable, Sendable, Identifiable {
         self.screen = screen
     }
     public var key: String { id ?? "" }
+}
+
+/// Who checks the colleagues' work, and how carefully.
+public struct TeamCoordinator: Codable, Equatable, Sendable {
+    public var care: String  // fast | balanced | thorough
+    public var engine: String  // empty: the tool of the first colleague
+    public var model: String
+    public init(care: String = "balanced", engine: String = "", model: String = "") {
+        self.care = care
+        self.engine = engine
+        self.model = model
+    }
 }
 
 public struct TeamCommand: Codable, Equatable, Sendable {
@@ -41,10 +58,12 @@ public struct TeamCommand: Codable, Equatable, Sendable {
     public var secret: String?
     public var email: String?
     public var account: String?
+    public var coordinator: TeamCoordinator?
     public init(_ action: String, id: String? = nil, text: String? = nil, to: [String]? = nil, ok: Bool? = nil,
                 colleague: TeamColleague? = nil, project: String? = nil, folder: String? = nil, work: String? = nil,
                 title: String? = nil, link: String? = nil, file: String? = nil,
-                secret: String? = nil, email: String? = nil, account: String? = nil) {
+                secret: String? = nil, email: String? = nil, account: String? = nil, coordinator: TeamCoordinator? = nil) {
+        self.coordinator = coordinator
         self.action = action
         self.id = id
         self.text = text
@@ -124,6 +143,8 @@ public struct TeamUpdated: Codable, Equatable, Sendable {
     public var engines: [String]
     /// What each tool offers this user; an older brain does not say.
     public var models: [String: [Model]]?
+    /// How work is checked; an older brain does not say.
+    public var coordinator: TeamCoordinator?
     public var projects: [Listed]
     public var posts: [Post]
     /// The shown project's board, the newest first.
@@ -140,7 +161,7 @@ public struct TeamUpdated: Codable, Equatable, Sendable {
 
     public func colleague(_ id: String?) -> TeamColleague? { id.flatMap { i in colleagues.first { $0.id == i } } }
     public func name(_ id: String) -> String {
-        colleague(id)?.name ?? (id == "you" ? "You" : id == "everyone" ? "Everyone" : "Colleo")
+        colleague(id)?.name ?? (["you": "You", "everyone": "Everyone", "coordinator": "Coordinator"][id] ?? "Colleo")
     }
 }
 
@@ -158,6 +179,20 @@ public struct TeamProject: Codable, Equatable, Sendable, Identifiable {
         public var status: String  // todo | working | done
         public var note: String
         public var details: [PlanDetail]
+        public var proof: String?  // of a finished step: passed | none
+        public var unproven: String?  // why nothing could be run
+        public var checks: [String]?
+    }
+    /// One thing the user asked for, as the coordinator found it.
+    public struct Finding: Codable, Equatable, Sendable {
+        public var what: String  // empty: it could not check at all
+        public var result: String  // met | missing | unsure
+        public var how: String
+        public init(what: String, result: String, how: String) {
+            self.what = what
+            self.result = result
+            self.how = how
+        }
     }
     public struct Problem: Codable, Equatable, Sendable, Identifiable {
         public var id: String
@@ -191,6 +226,9 @@ public struct TeamProject: Codable, Equatable, Sendable, Identifiable {
     public var steps: [Step]
     public var problems: [Problem]
     public var asks: [Ask]
+    public var report: [Finding]?
+    /// What the coordinator does now; empty while it rests.
+    public var checking: String?
     public var changes: Changes?
 
     public var id: String { project_id }

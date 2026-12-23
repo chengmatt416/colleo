@@ -1882,3 +1882,62 @@ Twój folder zmieni się dopiero, gdy przycisk się zapełni.
 Żaden model tu nie pasuje. Wybierz inny w menu obok imienia współpracownika.
 przytrzymaj przycisk scalania, aby scalić
 to nie jest nazwa modelu
+Pokazuje tylko, jak to działa
+{0}, jego ustawienie
+Nie skonfigurowano
+Szukaj lub wpisz nazwę modelu
+Twoje ustawienie w {0}
+Model, który sam tam ustawiłeś.
+#1801
+Użyj „{0}”
+Dokładnie ta nazwa.
+Ta usługa nie podała listy. Wpisz nazwę modelu powyżej.
+Brak listy. Pojawi się, gdy tylko narzędzie odpowie.
+Wybrano teraz
+Tylko tekst
+Myśli
+{0} nie jest skonfigurowany na tym Macu.
+Zainstaluj go lub zaloguj się w Ustawienia > Współpracownicy, a jego modele pojawią się tutaj.
+Zapisz jego klucz API w Ustawienia > Modele, a jego modele pojawią się tutaj.
+Nic się nie zmienia bez Ciebie
+Brak współpracowników. Dodaj jednego w sekcji Współpracownicy.
+Gdy ten plan się wyczerpie
+Każdy krok liczy się tylko wtedy, gdy jego własny test przejdzie na tym Macu. Nikt inny na niego nie patrzy.
+Koordynator testuje też po każdym ukończonym kroku. Najlepszy wynik, ale zużywa najwięcej z Twojego planu.
+Każdy krok wymaga zaliczonego testu, a na końcu koordynator sprawdza wszystko, o co prosiłeś, i odsyła to, czego brakuje.
+Koordynator
+Nie wykonywał żadnej pracy i nikomu nie wierzy. Inny model niż ten w Twoim zespole znajduje więcej.
+Taki sam jak w zespole
+Model pierwszego współpracownika
+#1821
+Jak dokładnie
+Zrównoważony
+Dokładny
+Wybierasz, kto myśli którym modelem.
+Jak Colleo słucha i mówi.
+Samo Colleo
+Planuje, odpowiada i używa Twojego Maca
+Model, z którym rozmawiasz.
+Kto sprawdza pracę
+Nieprzetestowane: {0}
+Nie wszystko, o co prosiłeś, jest na miejscu
+Przetestowane
+Nieprzetestowane
+Colleo samo uruchomiło test i przeszedł pomyślnie.
+Nie udało się uruchomić niczego, co potwierdziłoby ten krok.
+Koordynator testuje pracę
+Koordynator sprawdził wszystko, o co prosiłeś, i działa
+Koordynator przetestował pracę: {0} z {1} rzeczy się zgadza
+Działa
+Brakuje
+#1841
+Nie udało się przetestować
+Minimalny
+Niski
+Średni
+Wysoki
+Bardzo wysoki
+Maks.
+Koordynator nie mógł przetestować pracy
+Planuje w ramach Twojej subskrypcji Antigravity przez agy CLI, zawsze z wybranym przez Ciebie modelem. Bez klucza API.
+Używa Twojego własnego Antigravity CLI (agy login), bez klucza API

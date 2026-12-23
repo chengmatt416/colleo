@@ -186,6 +186,9 @@ public final class ClientSession {
     /// The user allowed the real pointer for this task, here in this app. The
     /// brain saying so is never enough.
     private var takeoverAllowed = false
+    /// The colleague at the front screen has the user's permission, given in
+    /// this app: an answered question or a setting. Never the brain's word alone.
+    public var colleagueOnScreen: () -> Bool = { false }
     /// The agent's question on screen now.
     private var takeoverAsk: String?
     /// The user's real pointer and keyboard are the agent's for this task.
@@ -223,6 +226,12 @@ public final class ClientSession {
         guard command.mode == activeMode.rawValue,
               activeMode != .drive || takeover || config.driveConsent else { return nil }
         return executor
+    }
+
+    /// Why no input runs now, by its true name (`BLOCKED` in dispatch.py).
+    func blocked(_ command: WireCommand) -> String {
+        if stopped { return "input_stopped" }
+        return command.mode == activeMode.rawValue ? "drive_not_allowed" : "mode_changed"
     }
 
     var queue: [WireCommand] = []
@@ -468,7 +477,7 @@ public final class ClientSession {
     }
 
     func runState(_ r: RunState) {
-        if r.takeover, takeoverAllowed, canTakeOver, !takeover {
+        if r.takeover, takeoverAllowed || colleagueOnScreen(), canTakeOver, !takeover {
             takeover = true
             work.sync { executor.mode = .drive }
             tap?.tolerance = config.pointerTolerance.effective(for: .drive)
@@ -1633,7 +1642,7 @@ public final class ClientSession {
             }
         }
         guard let backend = backend(for: cmd) else {
-            finish(cmd, ExecOutcome(ok: false, error: "mode_unavailable", via: "none"))
+            finish(cmd, ExecOutcome(ok: false, error: blocked(cmd), via: "none"))
             return
         }
         let ticket = generation

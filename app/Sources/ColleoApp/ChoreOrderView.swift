@@ -5,7 +5,7 @@ extension AppState {
     var choreEntries: [ChoreOrder.Entry] {
         ChoreOrder.available(provider: provider, model: model, claude: agentAccounts[.claude] == .signedIn || choreOrder.contains(ChoreOrder.claude),
                              chatGPT: chatgptSignIn == .chatgpt, agy: agentAccounts[.antigravity] == .signedIn || antigravitySignIn == .signedIn || choreOrder.contains(ChoreOrder.agy),
-                             risky: riskyConnections,
+                             risky: riskyConnections, models: choreModels,
                              keySaved: keyIsSaved)
     }
 
@@ -58,6 +58,14 @@ struct ChoreOrderCard: View {
                             Text(e.detail).font(.caption).foregroundStyle(OB.ink2)
                         }
                         Spacer(minLength: 8)
+                        if e.id == ChoreOrder.main {
+                            Text(state.modelTitle(source: state.provider, model: state.model)).font(.system(size: 12)).foregroundStyle(OB.ink2).lineLimit(1)
+                        } else {
+                            ModelPicker(state: state, sources: [state.choreSource(e)], source: e.id, model: e.model, width: 170) { _, m in
+                                state.choreModels[e.id] = m
+                                state.setChoreOrder(list.map(\.id))
+                            }
+                        }
                         if list.count > 1 {
                             step("chevron.up", "Move \(e.title) up", i > 0) { state.moveChore(e.id, by: -1) }
                             step("chevron.down", "Move \(e.title) down", i < list.count - 1) { state.moveChore(e.id, by: 1) }

@@ -39,6 +39,26 @@ import Testing
         #expect(!s.takeover)
     }
 
+    @Test func aColleagueTheUserAllowedMayUseTheRealPointer() {
+        let s = session()
+        s.colleagueOnScreen = { true }  // the app noted the user's yes
+        #expect(s.blocked(command("drive")) == "mode_changed")
+        say(s, "run.state", ["paused": false, "takeover": true])
+        #expect(s.takeover && s.backend(for: command("drive")) != nil)
+        s.colleagueOnScreen = { false }
+        say(s, "run.state", ["paused": false, "takeover": false])
+        say(s, "run.state", ["paused": false, "takeover": true])
+        #expect(!s.takeover)
+    }
+
+    @Test func anOldStopIsNamedAndOnlyTheUserEndsIt() {
+        let s = session()
+        s.userStop()
+        #expect(s.backend(for: command("background")) == nil && s.blocked(command("background")) == "input_stopped")
+        s.resumeInput()
+        #expect(s.backend(for: command("background")) != nil)
+    }
+
     @Test func theAgentsQuestionIsAPromptAndANoKeepsBackground() {
         let s = session()
         s.start0()

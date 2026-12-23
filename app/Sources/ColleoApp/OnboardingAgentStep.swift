@@ -356,17 +356,12 @@ extension OnboardingView {
     var modelRow: some View {
         HStack(spacing: 10) {
             Text("Model").font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink2)
-            Group {
-                if isStatic {
-                    OBFieldLook(text: state.model, mono: true).frame(width: 220)
-                } else {
-                    TextField("Model", text: $state.model).font(.system(.body, design: .monospaced))
-                        .textFieldStyle(.roundedBorder).frame(width: 220)
-                        .onSubmit { state.applyBrainSettings() }  // as in Settings: a running brain picks it up
-                }
+            ModelPicker(state: state, sources: state.mainSources.filter { $0.id == chosen.name }.map { var x = $0; x.ready = true; return x },
+                        source: chosen.name, model: state.model, width: 300) { _, m in
+                state.model = m
+                state.applyBrainSettings()  // as in Settings: a running brain picks it up
             }
-            .obControl("Model name", hint: "The model id for \(chosen.name)")
-            ModelMenu(state: state)
+            .onAppear { if !isStatic { state.loadModels(chosen.name) } }
         }
     }
 

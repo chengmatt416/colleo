@@ -411,3 +411,5 @@ Siden blev ikke fundet
 Denne side findes ikke.
 Gå til startsiden
 Vend din telefon lodret
+Færdig betyder testet
+Colleo kører selv testen for hvert trin. En koordinator, der ikke har lavet arbejdet, afprøver derefter alt, hvad du bad om.

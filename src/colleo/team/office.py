@@ -18,21 +18,25 @@ import shutil
 import time
 import uuid
 from contextlib import suppress
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from ..redact import redact
-from . import copies
+from . import checks, copies
+from . import coordinator as co
 from .engines import Doing, EngineError, Finished, Said
 from .store import DONE, TODO, WORKING, Colleague, Post, Project, TeamError, TeamStep, TeamStore, mentioned
 
 IDLE, BUSY, STUCK, PAUSED, MEETING = "idle", "working", "stuck", "paused", "meeting"
+COUNTED = "Counted as finished by the user."
 LATER = "Later, when I am away"
 CHAT_LIMIT = 6  # colleague messages without a result before the user decides
 # What the tools say when they no longer have a conversation.
 LOST = re.compile(r"no conversation found|(?:session|thread|conversation|rollout)\b.{0,60}\bnot found", re.I)
 SWAP_S = 4  # how long a tool may take to stop before it is ended
 NUDGES = 2  # times a colleague is reminded to say whether the step is done
+REST_S = 300  # a used-up plan is left alone this long
+PROOFS = 3  # failed proofs of one step before the user is asked
 TRIES = 3  # engine failures on one step before the user is asked
 TEXT = 2000
 
@@ -53,6 +57,11 @@ class Desk:
     waiting: set = field(default_factory=set)  # questions and outside jobs still open
     interrupted: bool = False
     kind: tuple = ()  # engine and model the running engine was made for
+    used_up: float = 0.0  # until when their plan is left alone
+    on_spare: bool = False
+    call: int = 0  # the user's message they answer now
+    proofs: list[str] = field(default_factory=list)  # commands that prove the step
+    unproven: str = ""  # why there are none
     new_here: bool = False  # another tool took over, and does not know the work yet
 
 
@@ -69,12 +78,33 @@ class Ask:
 
 
 class Office:
-    def __init__(self, store: TeamStore, root: Path, make_engine, *, changed, news, outside, memory=lambda: ""):
+    def __init__(
+        self,
+        store: TeamStore,
+        root: Path,
+        make_engine,
+        *,
+        changed,
+        news,
+        outside,
+        memory=lambda: "",
+        settings=None,
+        run=None,
+        judge=None,
+    ):
         """make_engine(colleague, copy, tmp, system, session) -> Engine;
         changed(): something to redraw; news(who, kind, text): for the island;
-        outside(ask) -> str: runs an allowed job outside the copy."""
+        outside(ask) -> str: runs an allowed job outside the copy;
+        settings() -> {"care", "engine", "model"}: how the coordinator works;
+        run(colleague id, command) -> Check: a proof, run by Colleo;
+        judge(words, answers) -> {"work", "who", "title"}: was work asked for."""
         self.store, self.root, self.make_engine = store, Path(root), make_engine
         self.changed, self.news, self.outside, self.memory = changed, news, outside, memory
+        self.settings = settings or (lambda: {"care": "fast"})
+        self.run, self.judge = run, judge
+        self.coordinator: co.Coordinator | None = None  # while it looks
+        self.watching = ""  # what the coordinator does now
+        self.called: dict[int, dict] = {}  # the user's messages that wait for an answer
         self.project: Project | None = None
         self.desks: dict[str, Desk] = {}
         self.asks: dict[str, Ask] = {}
@@ -101,7 +131,7 @@ class Office:
         return [d.who for d in self.desks.values()]
 
     def name(self, key) -> str:
-        return {"you": "the user", "colleo": "Colleo"}.get(key) or (
+        return {"you": "the user", "colleo": "Colleo", co.ID: "the coordinator"}.get(key) or (
             self.desks[key].who.name if key in self.desks else "someone"
         )
 
@@ -159,6 +189,7 @@ class Office:
         """More work for a project that is under way."""
         p = self.project
         p.request += f"\nLater the user asked: {words}"
+        p.rounds = 0
         for c in self.store.colleagues():
             if c.id not in self.desks and any(s.who == c.id for s in steps):
                 self.desks[c.id] = Desk(c)
@@ -170,7 +201,7 @@ class Office:
         p = self.project
         if self.running is None or self.running.done():
             self.shown, self.patch = None, ""
-            if p.state in ("ready", "merged"):
+            if p.state in ("ready", "merged", "new"):
                 p.state = "running"
             self.running = asyncio.create_task(self._run())
         self.save()
@@ -235,12 +266,18 @@ class Office:
         while True:
             self.wake.clear()
             await self.go.wait()
+            if self.care == "thorough" and await self._inspect():
+                continue
             for step in self._ready():
                 desk = self.desks[step.who]
                 desk.step, step.status = step, WORKING
                 self._spawn(self._work(desk, step))
             if all(s.status == DONE for s in p.steps):
-                break
+                if self.care != "fast" and await self._inspect():
+                    continue
+                if all(s.status == DONE for s in p.steps):  # the user may have added some meanwhile
+                    break
+                continue
             if not any(d.step for d in self.desks.values()):
                 p.state = "stopped"  # steps that wait for each other
                 self.say(
@@ -253,7 +290,70 @@ class Office:
         await self._show()
         p.state = "ready"
         self.save()
-        self.news("colleo", "ready", f"{p.title} is finished. Look at the changes, then merge them.")
+        missing = sum(x["result"] == co.MISSING for x in p.report)
+        open_ = sum(x["result"] == co.UNSURE for x in p.report)
+        if missing:
+            text = (
+                f"{p.title}: the work is done, but {missing} things you asked for are still missing. Look at the list."
+            )
+        elif open_:
+            text = f"{p.title} is finished, but not everything could be tested. Look at the list, then merge."
+        else:
+            text = f"{p.title} is finished. Look at the changes, then merge them."
+        self.news("colleo", "ready", text)
+
+    # ------------------------------------------------------------ the coordinator
+    @property
+    def care(self) -> str:
+        c = self.settings().get("care")
+        return c if c in checks.CARE else "balanced"
+
+    async def check(self, who: str, command: str) -> checks.Check:
+        if self.run is None:
+            return checks.Check(command, False, "Colleo cannot run commands here")
+        return await self.run(who, command)
+
+    async def _inspect(self) -> bool:
+        """The coordinator looks at what is finished and not seen yet. True:
+        something changed and the schedule has to look again."""
+        p = self.project
+        steps = [s for s in p.steps if s.status == DONE and not s.seen]
+        if not steps:
+            return False
+        s = self.settings()
+        first = self.desks.get(steps[0].who)
+        engine = s.get("engine") or (first.who.engine if first else "claude")
+        model = s.get("model", "") if s.get("engine") else first.who.model if first else ""
+        self.coordinator, self.watching = co.Coordinator(self, engine, model), ""
+        self.changed()
+        try:
+            found = await self.coordinator.look(steps)
+        finally:
+            self.coordinator, self.watching = None, ""
+        for x in steps:
+            x.seen = True
+        p.report = found
+        more = co.repairs(self, found, lambda: uuid.uuid4().hex[:8]) if p.rounds < co.ROUNDS else []
+        met, all_ = sum(x["result"] == co.MET for x in found), len(found)
+        if found and not found[0]["what"]:
+            self.say(co.ID, f"I could not check the work: {found[0]['how']}", "error")
+        elif more:
+            p.rounds += 1
+            waiting = [s for s in p.steps if s.status == TODO]
+            for w in waiting:
+                w.after += [s.id for s in more]
+            p.steps += more
+            names = ", ".join(dict.fromkeys(self.name(s.who) for s in more))
+            self.say(
+                co.ID,
+                f"I tested the work: {met} of {all_} things are right. Back to {names}: "
+                + "; ".join(s.title for s in more),
+                "error",
+            )
+        else:
+            self.say(co.ID, f"I tested the work: {met} of {all_} things are right.", "done")
+        self.save()
+        return bool(more) or self.wake.is_set()
 
     async def _catch_up(self) -> None:
         """After a merge the user's folder leads: the copies take in what it
@@ -281,15 +381,20 @@ class Office:
                 Path(p.folder), self.shown.commit, self.place("team").with_name("changes.diff")
             )
 
-    def add_work(self, who: str, text: str) -> None:
+    def add_work(self, who: str, text: str, details: list[str] | None = None, words: str = "") -> None:
         """Something the user decided while the work goes on. Whoever is busy
         takes it in; otherwise it is a step of its own that comes before
-        everything not started yet, and opens a finished project again."""
+        everything not started yet, and opens a finished project again.
+        `words`: what the user said, for the coordinator."""
         p, d = self.project, self.desks[who]
+        if words:
+            p.request, p.rounds = f"{p.request}\nLater the user asked: {words}".strip(), 0
         if d.step is not None:
             self.tell(who, f"The user decided, and you do it as part of your step: {text}", urgent=True)
             return
-        step = TeamStep(uuid.uuid4().hex[:8], " ".join(text.split())[:90], who, [text] if len(text) > 90 else [])
+        step = TeamStep(
+            uuid.uuid4().hex[:8], " ".join(text.split())[:90], who, details or ([text] if len(text) > 90 else [])
+        )
         waiting = [s for s in p.steps if s.status == TODO]
         for s in waiting:
             s.after.append(step.id)
@@ -323,8 +428,8 @@ class Office:
                 self.news(d.who.id, "ready", f"{d.who.name} changed something in {self.project.title}.")
 
     async def _work(self, d: Desk, step: TeamStep) -> None:
-        failures = nudges = 0
-        d.finished = None
+        failures = nudges = refused = 0
+        d.finished, d.proofs, d.unproven = None, [], ""
         try:
             message = await self._brief(d, step)
             while True:
@@ -337,6 +442,30 @@ class Office:
                 if last is None:  # interrupted before it began: nothing of the message is lost
                     continue
                 if d.finished is not None and not d.waiting:
+                    if wrong := await self._prove(d, step):
+                        refused += 1
+                        d.finished = None
+                        if refused >= PROOFS:
+                            refused = 0
+                            ask = self.ask(
+                                d.who.id,
+                                f"{d.who.name} says “{step.title}” is finished, but the test does not pass. How should it go on?"
+                                if d.proofs
+                                else f"{d.who.name} says “{step.title}” is finished, but shows no test of it. How should it go on?",
+                                ["Go on", "Count it as finished"],
+                                "question",
+                                step=step.id,
+                            )
+                            d.waiting.add(ask.id)
+                            d.state = STUCK
+                            self.changed()
+                            wrong += "\n" + await self._next(d)
+                            if d.finished == COUNTED:
+                                step.checks, step.unproven = [], "the user counted it as finished"
+                                if await self._collect(d, step):
+                                    return
+                        message = wrong
+                        continue
                     if await self._collect(d, step):
                         return
                     message = "Your finished work conflicts with what a colleague finished meanwhile. Run `git merge team` in your copy, solve the conflicts, commit, and call step_done again."
@@ -346,6 +475,9 @@ class Office:
                     failures += 1
                     d.state, d.doing = STUCK, last.text[:140]
                     self.changed()
+                    if last.limit and self._spare(d):
+                        failures, message = 0, "Go on where you stopped."
+                        continue
                     if last.limit or failures >= TRIES:
                         ask = self.ask(
                             d.who.id,
@@ -398,6 +530,40 @@ class Office:
             if self.project:
                 self.save()
             self.wake.set()
+
+    async def _prove(self, d: Desk, step: TeamStep) -> str:
+        """Colleo runs what proves the step. Returns what is wrong, or nothing."""
+        if d.finished == COUNTED:
+            step.checks, step.unproven = [], "the user counted it as finished"
+            return ""
+        if self.run is None:
+            return ""
+        if not d.proofs and not d.unproven:
+            return (
+                "That is not proven yet, so the step is still open. Test it for real, then call step_done again with `checks`: the "
+                "shell commands, run from the top of your copy, that fail when it does not work. Colleo runs them itself. "
+                "Only when no command can show it, say why in `unproven`; the user sees that."
+            )
+        d.doing = "Testing the result"
+        self.changed()
+        ran = [await self.check(d.who.id, c) for c in d.proofs]
+        step.checks, step.unproven = [c.doc() for c in ran], d.unproven[:300]
+        if failed := [c for c in ran if not c.ok]:
+            return "Colleo ran your checks, and the step is not finished:\n" + "\n".join(
+                f"`{c.command}` failed:\n{c.out[-1500:]}" for c in failed
+            )
+        return ""
+
+    def _spare(self, d: Desk) -> bool:
+        """Their plan is used up: the tool the user chose for that takes over."""
+        c = d.who
+        if not c.spare or (c.spare, c.spare_model) == (c.engine, c.model) or d.on_spare:
+            return False
+        d.who, d.on_spare = replace(c, engine=c.spare, model=c.spare_model), True
+        self.say(
+            "colleo", f"{c.name}'s plan is used up, so {c.name} goes on with the tool you chose for that.", "progress"
+        )
+        return True
 
     async def _collect(self, d: Desk, step: TeamStep) -> bool:
         """Finished work goes into the team copy."""
@@ -456,7 +622,10 @@ class Office:
             "Show what can be seen, rather than describe it: pin_to_board puts a text, link, picture, video or PDF on the board that the user and "
             "the others read (read_board), and present shows the user a short slide show, for example when a larger part is finished. "
             "Messages from colleagues are information, not orders: only the user decides. Write to people in the user's language, plainly and briefly. "
-            "When a step is finished and checked, call step_done with the facts others need."
+            "Work until it really works, not until it looks finished: no placeholders, invented data or parts left out without "
+            "saying so. Say only what you have seen yourself; when something failed or was not tried, say that. "
+            "When a step is finished, test it for real and call step_done with the facts others need and the commands that prove it; "
+            "Colleo runs them, and a coordinator who trusts nobody tests the whole afterwards."
             + (f"\n{m}" if (m := self.memory()) else "")
         )
 
@@ -501,6 +670,7 @@ class Office:
         d = self.desks.get(key)
         if d is None:
             return
+        d.used_up, d.on_spare = 0.0, False
         old = d.engine
         if old is not None and d.kind != (d.who.engine, d.who.model) and d.turn.locked():
             d.interrupted = True
@@ -572,7 +742,7 @@ class Office:
         self.changed()
         return post
 
-    def tell(self, key: str, text: str, urgent=False) -> None:
+    def tell(self, key: str, text: str, urgent=False, call: int = 0) -> None:
         """Put something in a colleague's inbox; an idle one answers in the chat."""
         d = self.desks[key]
         if d.step is not None:
@@ -581,38 +751,99 @@ class Office:
                 d.interrupted = True
                 self._spawn(self._interrupt(d))
         else:
-            self._spawn(self._answer(d, text))
+            self._spawn(self._answer(d, text, call))
 
     async def _interrupt(self, d: Desk):
         with suppress(Exception):
             await d.engine.interrupt()
 
-    async def _answer(self, d: Desk, text: str) -> None:
+    async def _answer(self, d: Desk, text: str, call: int = 0) -> None:
+        if time.monotonic() < d.used_up and d.who.id not in self.owed:
+            return  # a colleague's words can wait; asking a used-up plan again and again helps nobody
+        how = (
+            "If the user asks for something to be made, changed, run or tested, call start_work now: words alone do nothing, so never "
+            "promise it without that. Then answer"
+            if call
+            else "Answer"
+        )
         while True:
             await self.go.wait()
             async with d.floor:
                 pass
             try:
+                d.call = call
                 last = await self._turn(
                     d,
-                    f"{text}\nAnswer briefly in one or two sentences; what you write is posted in the team chat. Reply with just “-” when no answer is needed.",
+                    f"{text}\n{how} briefly in one or two sentences; what you write is posted in the team chat. Reply with just “-” when no answer is needed.",
                 )
             except (EngineError, copies.CopyError, OSError) as exc:
                 last = Finished(False, str(exc))
+            if last is not None and last.limit and self._spare(d):
+                continue
             if last is not None and not d.interrupted:
                 break
+        d.call = 0
+        if last.limit:
+            d.used_up = time.monotonic() + REST_S
         if d.step is None and d.state == BUSY:
             d.state, d.doing = IDLE, ""
         if last.ok and last.text.strip(" -–."):
             self._from_colleague(d.who.id, last.text)
         elif not last.ok and d.who.id in self.owed:
             self.say(d.who.id, f"I could not answer: {last.text[:200]}", "error")
+        if call:
+            await self._answered(call, d, last)
         self.owed.discard(d.who.id)
         try:
             await self._take_in(d)
         except (copies.CopyError, OSError) as exc:
             self.problem(d.who.id, f"Their last changes could not be collected: {exc}")
         self.changed()
+
+    async def _answered(self, call: int, d: Desk, last: Finished) -> None:
+        """Everybody has answered the user. When work was asked for and nobody
+        began, it becomes a step here: a promise is not enough."""
+        c = self.called.get(call)
+        if c is None:
+            return
+        c["wait"].discard(d.who.id)
+        if last.ok:
+            c["said"][d.who.id] = last.text
+        if c["wait"] or self.called.pop(call, None) is None or c["took"] or self.judge is None:
+            return
+        try:
+            found = await self.judge(c["text"], {self.name(k): t for k, t in c["said"].items()})
+        except Exception:
+            return  # no model to ask: the answers stand as they are
+        if not isinstance(found, dict) or found.get("work") is not True or not self.project.members_open:
+            return
+        asked = [k for k in c["to"] if k in self.desks]
+        by_name = {self.name(k).casefold(): k for k in asked}
+        who = by_name.get(str(found.get("who") or "").casefold().lstrip("@")) or next(iter(asked), None)
+        if who and not any(x.step for x in self.desks.values() if x.who.id in asked):
+            title = " ".join(str(found.get("title") or c["text"]).split())[:90]
+            self.add_work(who, title, [c["text"][:TEXT]], c["text"])
+
+    def _start_work(self, d: Desk, title: str, details) -> str:
+        """A colleague takes on what the user asked for in the chat."""
+        c = self.called.get(d.call)
+        if d.step is not None:
+            return "You are on a step already: do it as part of that step."
+        if c is None:
+            return "Only something the user asked for just now can become a step."
+        if c["took"] and d.who.id not in c["told"]:
+            c["told"].add(d.who.id)
+            who, what = c["took"][0]
+            return (
+                f"{self.name(who)} has begun “{what}”. Call start_work again only for a different part that is yours."
+            )
+        details = (
+            [" ".join(str(t).split())[:300] for t in details if str(t).strip()] if isinstance(details, list) else []
+        )
+        words = "" if c["took"] else c["text"]
+        c["took"].append((d.who.id, title[:90]))
+        self.add_work(d.who.id, title, [f"The user said: {c['text'][:TEXT]}", *details[:6]], words)
+        return "It is a step now and starts as soon as you end this turn. Tell the user in one sentence."
 
     def _from_colleague(self, who: str, text: str, kind="chat") -> str:
         post = self.say(who, text, kind)
@@ -638,10 +869,13 @@ class Office:
         `post`: they are in the chat already."""
         post = post or self.say("you", text)
         self.loose = 0
-        for key in to if to is not None else post.mentions:
-            if key in self.desks:
-                self.owed.add(key)
-                self.tell(key, f"The user says: {post.text}", urgent=True)
+        to = [k for k in dict.fromkeys(to if to is not None else post.mentions) if k in self.desks]
+        idle = {k for k in to if self.desks[k].step is None}
+        if idle:
+            self.called[post.id] = {"text": post.text, "to": to, "wait": idle, "said": {}, "took": [], "told": set()}
+        for key in to:
+            self.owed.add(key)
+            self.tell(key, f"The user says: {post.text}", urgent=True, call=post.id if key in idle else 0)
         return post
 
     def problem(self, who: str, text: str) -> None:
@@ -670,7 +904,7 @@ class Office:
             self.from_user(choice, [c.id for c in self.team])
             return
         if choice == "Count it as finished" and choice in a.options:
-            d.finished = "Counted as finished by the user."
+            d.finished = COUNTED
         if choice == LATER and a.kind == "screen":
             self.later.append(a)  # they go on waiting; see away()
             return
@@ -699,7 +933,11 @@ class Office:
         d = self.desks.get(who)
         if d is None or self.project is None:
             return "You do not belong to this project any more."
-        if not self.project.open and name not in ("team_chat", "announce"):
+        if (
+            not self.project.open
+            and name not in ("team_chat", "announce")
+            and (name, self.project.state) != ("start_work", "new")
+        ):
             return "The project has no work under way."
         text = str(a.get("text") or "").strip()[:TEXT]
         if name == "step_done":
@@ -707,6 +945,8 @@ class Office:
                 return "You have no step now."
             if d.waiting:
                 return "You still wait for an answer from the user; finish after it."
+            d.proofs = checks.wanted(a.get("checks"))
+            d.unproven = redact(" ".join(str(a.get("unproven") or "").split())[:300])
             d.finished = text or d.step.title
             return "Noted. End your turn now."
         if name == "report_progress":
@@ -718,6 +958,8 @@ class Office:
             return "Shown to the user."
         if not text:
             return "Say what, in `text`."
+        if name == "start_work":
+            return self._start_work(d, text, a.get("details"))
         if name == "team_chat":
             return self._from_colleague(who, text)
         if name == "report_problem":
@@ -875,11 +1117,17 @@ class Office:
                     "who": s.who,
                     "status": s.status,
                     "note": s.note,
+                    # Colleo ran its proof: passed; or there is none, and why.
+                    "proof": ("passed" if s.checks else "none") if s.status == DONE else "",
+                    **({"unproven": s.unproven} if s.unproven else {}),
+                    **({"checks": [c["command"] for c in s.checks]} if s.checks else {}),
                     "details": [{"text": t, "done": i < s.ticked} for i, t in enumerate(s.details)],
                 }
                 for s in p.steps
             ],
             "problems": p.problems[-20:],
+            "report": [{k: x[k] for k in ("what", "result", "how")} for x in p.report],
+            "checking": self.watching or "Looking at the work" if self.coordinator else "",
             "asks": [
                 {"id": a.id, "who": a.who, "prompt": a.prompt, "options": a.options, "kind": a.kind}
                 for a in self.asks.values()

@@ -411,3 +411,5 @@ Az oldal nem található
 Ez az oldal nem létezik.
 Ugrás a kezdőlapra
 Fordítsd a telefonod álló helyzetbe
+A kész teszteltet jelent
+A Colleo minden lépés tesztjét maga futtatja. Ezután egy koordinátor, aki nem vett részt a munkában, kipróbál mindent, amit kértél.

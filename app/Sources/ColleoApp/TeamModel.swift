@@ -130,6 +130,8 @@ final class TeamModel: ObservableObject {
         showIsland = state.defaults.object(forKey: Self.islandKey) as? Bool ?? true
         feel = state.defaults.string(forKey: Self.feelKey).flatMap(MotionFeel.init) ?? .showy
         teamSounds = state.defaults.bool(forKey: Self.soundsKey)
+        let store = state.defaults
+        screenYes = ScreenYes(always: Set(store.stringArray(forKey: ScreenYes.key) ?? [])) { store.set($0.sorted(), forKey: ScreenYes.key) }
         boardOrder = state.defaults.dictionary(forKey: Self.orderKey) as? [String: [Int]] ?? [:]
         drafts = state.defaults.data(forKey: Self.draftsKey).flatMap { try? JSONDecoder().decode([TeamColleague].self, from: $0) } ?? []
         voice.speaking = { [weak self] line in
@@ -253,8 +255,17 @@ final class TeamModel: ObservableObject {
             state.connect()
             return
         }
+        screenYes.note(c, asks: underWay.flatMap(\.asks))
+        if c.action == "decide", let text = c.text, underWay.contains(where: { $0.asks.contains { $0.id == c.id && Self.letsAct($0, text) } }) {
+            s.resumeInput()  // the user wants it to happen, also after an earlier Stop
+        }
         s.team(c)
     }
+    /// Who may use the front screen, as the user said here.
+    private(set) var screenYes: ScreenYes
+    var screenAllowedHere: Bool { screenYes.allows(now?.screen) }
+    /// The answer gives a colleague the screen now: not "later", not "no".
+    static func letsAct(_ a: TeamProject.Ask, _ answer: String) -> Bool { a.kind == "screen" && a.options.prefix(2).contains(answer) }
 
     // MARK: From the brain
 
@@ -312,6 +323,7 @@ final class TeamModel: ObservableObject {
 
     func changed(_ t: TeamUpdated) {
         let before = now
+        screenYes.screen(t.screen)
         now = t
         if let a = arriving, t.project?.id == a.key { arriving = nil; turn(to: a.tab) }
         if teamSounds, let s = TeamSound.name(for: TeamHappening.between(before, t)) { playSound(s) }

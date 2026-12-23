@@ -411,3 +411,5 @@ Halaman tidak ditemukan
 Halaman ini tidak ada.
 Buka halaman awal
 Tegakkan ponsel Anda
+Selesai berarti sudah diuji
+Colleo menjalankan sendiri pengujian di setiap langkah. Koordinator yang tidak ikut mengerjakan lalu mencoba semua yang Anda minta.

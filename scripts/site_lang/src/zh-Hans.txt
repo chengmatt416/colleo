@@ -411,3 +411,5 @@ Colleo 与 OpenAI、Anthropic、Google、Apple 或 Cloudflare 无关。
 此页面不存在。
 前往首页
 请竖直握持手机
+完成即经过测试
+Colleo 会自行运行每一步的测试。随后，未参与实际工作的协调员会亲自试用你要求的所有内容。

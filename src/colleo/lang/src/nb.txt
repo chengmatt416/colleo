@@ -1882,3 +1882,62 @@ Mappen din endres først når knappen er full.
 Ingen modell her passer til det. Velg en i menyen ved siden av kollegaens navn.
 hold inne slå sammen-knappen for å slå sammen
 det er ikke navnet på en modell
+Viser bare hvordan det fungerer
+{0}, egen innstilling
+Ikke konfigurert
+Søk, eller skriv inn et modellnavn
+Innstillingen din i {0}
+Modellen du valgte der selv.
+#1801
+Bruk «{0}»
+Akkurat dette navnet.
+Denne tjenesten ga ingen liste. Skriv inn navnet på en modell ovenfor.
+Ingen liste ennå. Den dukker opp så snart verktøyet har svart.
+Valgt nå
+Bare tekst
+Tenker
+{0} er ikke konfigurert på denne Mac-en.
+Installer den eller logg på under Innstillinger > Kolleger, så dukker modellene opp her.
+Lagre API-nøkkelen under Innstillinger > Modeller, så dukker modellene opp her.
+Ingenting endres uten deg
+Ingen kolleger ennå. Legg til én under Kolleger.
+Når planen er brukt opp
+Hvert trinn teller bare når sin egen test består på denne Mac-en. Ingen andre ser på det.
+Koordinatoren tester også etter hvert fullførte trinn. Best resultat, og det bruker mest av planen din.
+Hvert trinn må bestå en test, og til slutt prøver koordinatoren alt du ba om og sender tilbake det som mangler.
+Koordinator
+Gjorde ingenting av arbeidet og stoler ikke på noen. En annen modell enn teamets finner mer.
+Samme som teamet
+Den første kollegaens modell
+#1821
+Hvor nøye
+Balansert
+Grundig
+Du velger hvem som tenker med hvilken modell.
+Hvordan Colleo lytter og snakker.
+Colleo selv
+Planlegger, svarer og bruker Mac-en din
+Modellen du snakker med.
+Hvem som sjekker arbeidet
+Ikke testet: {0}
+Ikke alt du ba om er på plass
+Testet
+Ikke testet
+Colleo kjørte testen selv, og den besto.
+Ingenting kunne kjøres for å bevise dette trinnet.
+Koordinatoren tester arbeidet
+Koordinatoren prøvde alt du ba om, og det fungerer
+Koordinatoren testet arbeidet: {0} av {1} ting er riktig
+Fungerer
+Mangler
+#1841
+Kunne ikke testes
+Minimal
+Lav
+Middels
+Høy
+Svært høy
+Maks
+Koordinatoren kunne ikke teste arbeidet
+Planlegger med Antigravity-abonnementet ditt via agy CLI, alltid med modellen du velger. Uten API-nøkkel.
+Bruker din egen Antigravity CLI (agy login), uten API-nøkkel

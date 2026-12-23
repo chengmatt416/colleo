@@ -1882,3 +1882,62 @@ A mappád csak akkor változik, ha a gomb megtelt.
 Egyik itteni modell sem felel meg ennek. Válassz egyet a kolléga neve melletti menüben.
 tartsd lenyomva az egyesítés gombot az egyesítéshez
 ez nem egy modell neve
+Csak a működést mutatja
+{0}, saját beállítása
+Nincs beállítva
+Keressen, vagy írjon be egy modellnevet
+Saját beállítás itt: {0}
+Az ott saját maga által beállított modell.
+#1801
+A(z) „{0}” használata
+Pontosan ez a név.
+Ez a szolgáltatás nem adott listát. Írja be fentebb egy modell nevét.
+Még nincs lista. Amint az eszköz válaszol, megjelenik.
+Most kiválasztva
+Csak szöveg
+Gondolkodik
+A(z) {0} nincs beállítva ezen a Macen.
+Telepítse vagy jelentkezzen be a Beállítások > Kollégák alatt, és a modelljei itt megjelennek.
+Mentse el az API-kulcsát a Beállítások > Modellek alatt, és a modelljei itt megjelennek.
+Ön nélkül semmi sem változik
+Még nincsenek kollégák. Adjon hozzá egyet a Kollégák alatt.
+Ha ez a csomag elfogy
+Minden lépés csak akkor számít, ha a saját tesztje sikeres ezen a Macen. Más nem nézi meg.
+A koordinátor minden kész lépés után is tesztel. A legjobb eredmény, de ez használja a legtöbbet a csomagjából.
+Minden lépéshez sikeres teszt kell, a végén pedig a koordinátor kipróbál mindent, amit kért, és visszaküldi, ami hiányzik.
+Koordinátor
+Semmit nem csinált a munkából, és senkinek nem hisz. A csapatétól eltérő modell többet talál.
+Ugyanaz, mint a csapaté
+Az első kolléga modellje
+#1821
+Milyen alaposan
+Kiegyensúlyozott
+Alapos
+Ön választja ki, ki melyik modellel gondolkodjon.
+Ahogyan a Colleo figyel és beszél.
+Maga a Colleo
+Tervez, válaszol és használja a Macet
+A modell, amellyel beszél.
+Ki ellenőrzi a munkát
+Nincs tesztelve: {0}
+Nincs meg minden, amit kért
+Tesztelve
+Nincs tesztelve
+A Colleo maga futtatta a tesztet, és az sikeres volt.
+Semmit nem sikerült futtatni a lépés igazolására.
+A koordinátor teszteli a munkát
+A koordinátor kipróbált mindent, amit kért, és működik
+A koordinátor tesztelte a munkát: {1}-ből {0} dolog rendben van
+Működik
+Hiányzik
+#1841
+Nem sikerült tesztelni
+Minimális
+Alacsony
+Közepes
+Magas
+Nagyon magas
+Maximum
+A koordinátor nem tudta tesztelni a munkát
+Az Antigravity-előfizetéseddel tervez az agy CLI-n keresztül, mindig az általad választott modellel. API-kulcs nélkül.
+A saját Antigravity CLI-det (agy login) használja, API-kulcs nélkül

@@ -647,10 +647,10 @@
     },
     "TeamCommand": {
       "x-events": ["team.command"], "x-direction": "client-to-brain", "x-swift": "TeamCommand",
-      "description": "What the user does with their virtual colleagues, from the app that started the brain only. colleague.save/remove edit the team, and another engine or model holds at once, also in the middle of a step; models: ask the tools for their models again; say: a chat message; walkie: spoken words, a name first or the last one heard; project.new: text is the title, to its colleagues, ok starts a version history in a folder without one; project.work: plan text for a project; project.save: its title and colleagues; open: show a project, which starts nothing; decide: the answer to a project ask by its id, in text; away: nobody is at the Mac, so screen work put off until then may start; merge brings the finished work the user was shown into their folder, only with ok, which the app sends after the user held the button; the project stays open afterwards; meeting.end without ok shows the minutes, with ok confirms them, a second end without ok drops them. memory.* view and edit what is remembered about the user; memory with ok turns it on or off. phone.setup puts the phone server into the user's own Cloudflare account, with secret as its API token (used once, never stored); phone.show asks for its state; phone.code makes a pairing code; phone.remove unpairs id; phone.screen with ok lets phones see this screen; phone.control with ok lets them use this mouse and keyboard; phone.hands answers phone.hands on (ok, or text says why not) and, with ok false, ends it here; phone.off removes all phones and their data. phone.local: text is a JSON message of the phone app shown on an iPad used as a second screen, as the phone server would pass it on. A refusal comes back as error with code team.",
+      "description": "What the user does with their virtual colleagues, from the app that started the brain only. colleague.save/remove edit the team, and another engine or model holds at once, also in the middle of a step; models: ask the tools for their models again; coordinator: how work is checked and by which tool and model; say: a chat message; walkie: spoken words, a name first or the last one heard; project.new: text is the title, to its colleagues, ok starts a version history in a folder without one; project.work: plan text for a project; project.save: its title and colleagues; open: show a project, which starts nothing; decide: the answer to a project ask by its id, in text; away: nobody is at the Mac, so screen work put off until then may start; merge brings the finished work the user was shown into their folder, only with ok, which the app sends after the user held the button; the project stays open afterwards; meeting.end without ok shows the minutes, with ok confirms them, a second end without ok drops them. memory.* view and edit what is remembered about the user; memory with ok turns it on or off. phone.setup puts the phone server into the user's own Cloudflare account, with secret as its API token (used once, never stored); phone.show asks for its state; phone.code makes a pairing code; phone.remove unpairs id; phone.screen with ok lets phones see this screen; phone.control with ok lets them use this mouse and keyboard; phone.hands answers phone.hands on (ok, or text says why not) and, with ok false, ends it here; phone.off removes all phones and their data. phone.local: text is a JSON message of the phone app shown on an iPad used as a second screen, as the phone server would pass it on. A refusal comes back as error with code team.",
       "type": "object", "required": ["action"], "additionalProperties": false,
       "properties": {
-        "action": {"enum": ["colleague.save", "colleague.remove", "models", "project.new", "project.work", "project.save", "project.remove", "board.add", "board.remove", "say", "walkie", "decide", "away", "pause", "resume", "stop", "merge", "open", "problem.close", "meeting.start", "meeting.say", "meeting.end", "memory", "memory.list", "memory.save", "memory.forget", "memory.clear", "phone.setup", "phone.hosted", "phone.cancel", "phone.show", "phone.code", "phone.remove", "phone.screen", "phone.control", "phone.film", "phone.hands", "phone.off", "phone.local"]},
+        "action": {"enum": ["colleague.save", "colleague.remove", "models", "coordinator", "project.new", "project.work", "project.save", "project.remove", "board.add", "board.remove", "say", "walkie", "decide", "away", "pause", "resume", "stop", "merge", "open", "problem.close", "meeting.start", "meeting.say", "meeting.end", "memory", "memory.list", "memory.save", "memory.forget", "memory.clear", "phone.setup", "phone.hosted", "phone.cancel", "phone.show", "phone.code", "phone.remove", "phone.screen", "phone.control", "phone.film", "phone.hands", "phone.off", "phone.local"]},
         "id": {"type": "string", "maxLength": 200},
         "text": {"type": "string", "maxLength": 12000},
         "to": {"type": "array", "maxItems": 8, "items": {"type": "string"}, "description": "Colleague ids."},
@@ -663,7 +663,8 @@
         "secret": {"type": "string", "maxLength": 400, "description": "phone.setup: the Cloudflare API token. Never logged."},
         "email": {"type": "string", "maxLength": 200, "description": "phone.setup: who may sign in."},
         "account": {"type": "string", "maxLength": 64, "description": "phone.setup: the Cloudflare account, when the token reaches several."},
-        "colleague": {"$ref": "#/$defs/TeamColleague"}
+        "colleague": {"$ref": "#/$defs/TeamColleague"},
+        "coordinator": {"$ref": "#/$defs/TeamCoordinator"}
       },
       "examples": [{"action": "say", "text": "@Mia keep the button dark"}, {"action": "decide", "id": "a1", "text": "Allow once"}]
     },
@@ -674,9 +675,20 @@
         "id": {"type": "string", "description": "Absent for a new colleague."},
         "name": {"type": "string"}, "role": {"type": "string"}, "engine": {"enum": ["claude", "agy", "codex"]},
         "model": {"type": "string"}, "color": {"type": "string"}, "voice": {"type": "string"},
-        "screen": {"enum": ["ask", "allow", "never"], "description": "Taking the front window and the real pointer."}
+        "screen": {"enum": ["ask", "allow", "never"], "description": "Taking the front window and the real pointer."},
+        "spare": {"enum": ["", "claude", "agy", "codex"], "description": "The tool that goes on when the plan of the first is used up. Empty: the user is asked."},
+        "spare_model": {"type": "string"}
       },
       "examples": [{"id": "c1", "name": "Mia", "role": "Front end", "engine": "claude", "model": "", "color": "coral", "voice": "", "screen": "ask"}]
+    },
+    "TeamCoordinator": {
+      "x-swift": "TeamCoordinator", "x-direction": "both",
+      "description": "Who checks the colleagues' work, and how carefully. fast: Colleo runs each step's own proof; balanced: and the coordinator tests the whole at the end; thorough: it tests after every step. An empty engine is the one of the first colleague.",
+      "type": "object", "required": ["care", "engine", "model"], "additionalProperties": false,
+      "properties": {
+        "care": {"enum": ["fast", "balanced", "thorough"]}, "engine": {"enum": ["", "claude", "agy", "codex"]}, "model": {"type": "string"}
+      },
+      "examples": [{"care": "balanced", "engine": "claude", "model": "opus"}]
     },
     "TeamUpdated": {
       "x-events": ["team.updated"], "x-direction": "brain-to-client", "x-swift": "TeamUpdated",
@@ -688,6 +700,7 @@
         "models": {"type": "object", "description": "The models each installed engine offers this user, as the engine itself lists them. A colleague's empty model is the engine's own choice.",
                    "additionalProperties": {"type": "array", "items": {"type": "object", "required": ["id", "title"], "additionalProperties": false,
                                                                       "properties": {"id": {"type": "string"}, "title": {"type": "string"}}}}},
+        "coordinator": {"$ref": "#/$defs/TeamCoordinator"},
         "projects": {"type": "array", "items": {
           "type": "object", "required": ["id", "title", "state", "folder", "progress", "members"], "additionalProperties": false,
           "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "state": {"type": "string"}, "folder": {"type": "string"},
@@ -696,7 +709,7 @@
         "posts": {"type": "array", "items": {
           "type": "object", "required": ["id", "who", "kind", "text", "at"], "additionalProperties": false,
           "properties": {
-            "id": {"type": "integer"}, "who": {"type": "string", "description": "A colleague id, you or colleo."},
+            "id": {"type": "integer"}, "who": {"type": "string", "description": "A colleague id, you, colleo or coordinator."},
             "kind": {"enum": ["chat", "progress", "error", "question", "done", "board"]}, "text": {"type": "string"}, "at": {"type": "number"}
           }
         }},
@@ -719,7 +732,8 @@
         "meeting": {"$ref": "#/$defs/TeamMeeting"}
       },
       "examples": [{
-        "colleagues": [{"id": "c1", "name": "Mia", "role": "Front end", "engine": "claude", "model": "", "color": "coral", "voice": "", "screen": "ask"}],
+        "colleagues": [{"id": "c1", "name": "Mia", "role": "Front end", "engine": "claude", "model": "", "color": "coral", "voice": "", "screen": "ask", "spare": "agy", "spare_model": ""}],
+        "coordinator": {"care": "balanced", "engine": "", "model": ""},
         "engines": ["claude"], "models": {"claude": [{"id": "opus", "title": "Opus 5.6"}]}, "projects": [{"id": "p1", "title": "Card payments", "state": "running", "folder": "site", "progress": 0.45, "members": ["c1"]}],
         "board": [{"id": 1, "who": "c1", "kind": "slides", "title": "The form", "text": "", "link": "", "file": "", "at": 1.5,
                    "slides": [{"title": "Done", "points": ["Works on phones"], "text": "", "image": "", "say": "It works."}]}],
@@ -728,8 +742,9 @@
         "project": {
           "project_id": "p1", "title": "Card payments", "summary": "", "folder": "site", "state": "running", "progress": 0.45, "at": 2.5,
           "colleagues": [{"id": "c1", "state": "working", "doing": "Editing form.ts", "step": "s1"}],
-          "steps": [{"id": "s1", "title": "Build the page", "who": "c1", "status": "working", "note": "", "details": [{"text": "Form", "done": true}]}],
+          "steps": [{"id": "s1", "title": "Build the page", "who": "c1", "status": "working", "note": "", "proof": "", "details": [{"text": "Form", "done": true}]}],
           "problems": [{"id": "x1", "who": "c1", "text": "The total is wrong", "open": true}],
+          "report": [{"what": "Pay by card", "result": "missing", "how": "The button does nothing"}], "checking": "",
           "asks": [{"id": "a1", "who": "c1", "prompt": "Which currency?", "options": ["Euro", "Dollar"], "kind": "question"}],
           "changes": {"files": 2, "added": 10, "removed": 1, "names": ["a.ts"]}
         },
@@ -751,12 +766,19 @@
           "type": "object", "required": ["id", "title", "who", "status", "note", "details"], "additionalProperties": false,
           "properties": {
             "id": {"type": "string"}, "title": {"type": "string"}, "who": {"type": "string"}, "status": {"enum": ["todo", "working", "done"]}, "note": {"type": "string"},
+            "proof": {"enum": ["", "passed", "none"], "description": "A finished step: Colleo ran its test and it passed, or there was none."},
+            "unproven": {"type": "string", "description": "Why there was no test."}, "checks": {"type": "array", "items": {"type": "string"}, "description": "The commands that were run."},
             "details": {"type": "array", "items": {
               "type": "object", "required": ["text", "done"], "additionalProperties": false,
               "properties": {"text": {"type": "string"}, "done": {"type": "boolean"}}
             }}
           }
         }},
+        "report": {"type": "array", "description": "What the coordinator found when it tested the work. An item without what: it could not check.", "items": {
+          "type": "object", "required": ["what", "result", "how"], "additionalProperties": false,
+          "properties": {"what": {"type": "string"}, "result": {"enum": ["met", "missing", "unsure"]}, "how": {"type": "string"}}
+        }},
+        "checking": {"type": "string", "description": "What the coordinator does now; empty when it rests."},
         "problems": {"type": "array", "items": {
           "type": "object", "required": ["id", "who", "text", "open"], "additionalProperties": false,
           "properties": {"id": {"type": "string"}, "who": {"type": "string"}, "text": {"type": "string"}, "open": {"type": "boolean"}}

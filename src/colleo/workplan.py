@@ -105,6 +105,7 @@ class WorkPlan:
     note: str = ""  # the newest change, in plain words
     folder: str = ""  # a team plan: the project folder
     project: str = ""  # and the project it adds to; empty: a new one
+    new_place: str = ""  # a folder the user named for a project of its own; made when they agree
     _ids: int = 0
 
     # ------------------------------------------------------------ reading

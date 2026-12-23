@@ -411,3 +411,5 @@ Sidan hittades inte
 Den här sidan finns inte.
 Gå till startsidan
 Vänd telefonen upprätt
+Klart betyder testat
+Colleo kör testet för varje steg själv. En koordinator som inte gjort något av arbetet provar sedan allt du bad om.

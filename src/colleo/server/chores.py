@@ -44,6 +44,7 @@ THIN = 5  # fewer named controls than this: the picture comes along
 NOT_HERE = frozenset({"done", "point", "inspect", "hold", "react", "note"})
 # Quick ones: a chore is many small looks. The user's own choice wins.
 MODELS = {"claude": "haiku", "agy": "gemini-helium-low"}
+OTHER_WAY, GIVE_WORD = 2, 4  # attempts without progress before the agent hears about it
 
 SYSTEM = """You are Colleo, doing small chores on the user's {computer} with the tools look and do. Use no other tool.
 
@@ -116,6 +117,7 @@ class Chores:
         self.dir: Path | None = None
         self.brain = None
         self.table = None
+        self.fruitless = 0  # attempts in a row without any progress
         self.busy = asyncio.Lock()
         self.closer: asyncio.TimerHandle | None = None
         self.no_change = False
@@ -221,6 +223,7 @@ class Chores:
         async with self.busy:
             with b.acting():
                 self.brain, self.table, self.no_change = b, None, False
+                self.fruitless = 0
                 self.noted = None
                 b.task = title
                 started = len(b.timings)
@@ -231,8 +234,11 @@ class Chores:
                     engine = await self._start(spec)
                     self.count += 1
                     end = await self._turn(engine, self._request(b, title, before))
+                    doubt = ""
                     if end.ok and (why := self._unproven(b)):
+                        self.no_change = False
                         end = await self._turn(engine, why)
+                        doubt = self._unproven(b)
                     while end.ok and b._steer and not b.killswitch.stopped:
                         words, b._steer[:] = list(b._steer), []  # said after its last look
                         end = await self._turn(engine, "\n".join(words))
@@ -258,6 +264,9 @@ class Chores:
             result.error = f"{name}'s plan is used up for now" if end.limit else said or f"{name} stopped"
         elif said in ("", "success"):
             result.status, result.error = "unverified", f"{name} ended without saying what it did"
+        elif doubt and not said.endswith(("?", "？")):
+            result.status, result.summary = "unverified", said[:600]
+            result.error = f"{name} says it is finished, but the screen does not show it"
         else:
             result.status = "asked" if said.endswith(("?", "？")) else "done"
             result.summary = said[:600]
@@ -386,7 +395,7 @@ class Chores:
         frame = b.ring.newest()
         if frame is None:
             raise ValueError("no screen frame")
-        begin, b.feedback = len(b.confirmed), []
+        begin, b.feedback, failed = len(b.confirmed), [], False
         b._turn_verbs, b._turn_actions, b._repeat_blocked = set(), [], []
         b._refused_turn = b._asked_turn = False
         b._client_stale = False
@@ -410,13 +419,28 @@ class Chores:
             timing = ActionTiming(1, i, cmd.raw, frame.t, t, t, t, t)
             await b._dispatch(cmd, timing, frame)
             if timing.extra.get("verdict") == "deny" or timing.extra.get("error") or b._stopping():
+                failed = True
                 break  # the rest was written as if this one had worked
         if not parsed:
             notes.append("No valid command line.")
         if b.killswitch.stopped:
             raise ValueError("the user stopped this chore; answer briefly and end")
-        if b._last_mutating_cmd is not None:
+        if acted := b._last_mutating_cmd is not None:
             self.no_change = await b._settle()
+        if failed or notes or acted and self.no_change:
+            self.fruitless += 1
+            if self.fruitless >= GIVE_WORD:
+                notes.append(
+                    f"{self.fruitless} attempts in a row got nowhere. Unless you know a way you have not tried, end now "
+                    "and tell the user what is blocking you and what they can do. Never say it is done."
+                )
+            elif self.fruitless >= OTHER_WAY:
+                notes.append(
+                    f"{self.fruitless} attempts in a row changed nothing. Do not repeat them: take a clearly different "
+                    "way, such as the menu bar, a key, another control or another app."
+                )
+        elif acted:
+            self.fruitless = 0
         happened = [*b.confirmed[begin:], *b.feedback, *notes]
         b.feedback = []
         return await self.look(False, "Done so far: " + " | ".join(happened))

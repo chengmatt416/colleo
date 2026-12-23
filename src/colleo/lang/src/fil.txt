@@ -1882,3 +1882,62 @@ Magbabago lang ang folder mo kapag puno na ang button.
 Walang model dito na tugma roon. Pumili sa menu sa tabi ng pangalan ng kasamahan.
 pindutin nang matagal ang merge button para i-merge
 hindi iyon pangalan ng isang model
+Ipinapakita lang kung paano ito gumagana
+{0}, setting nito
+Hindi naka-set up
+Maghanap, o mag-type ng pangalan ng model
+Ang setting mo sa {0}
+Ang model na ikaw mismo ang nag-set up doon.
+#1801
+Gamitin ang “{0}”
+Eksaktong pangalang ito.
+Walang ibinigay na listahan ang serbisyong ito. Mag-type ng pangalan ng model sa itaas.
+Wala pang listahan. Lalabas ito kapag sumagot na ang tool.
+Napili ngayon
+Text lang
+Nag-iisip
+Hindi naka-set up ang {0} sa Mac na ito.
+I-install ito o mag-sign in sa Mga Setting > Colleagues, pagkatapos ay lalabas dito ang mga model nito.
+I-save ang API key nito sa Mga Setting > Models, pagkatapos ay lalabas dito ang mga model nito.
+Walang magbabago nang wala ka
+Wala pang colleague. Magdagdag ng isa sa Colleagues.
+Kapag naubos na ang plan na iyon
+Bibilangin lang ang bawat hakbang kapag pumasa ang sarili nitong test sa Mac na ito. Walang ibang titingin dito.
+Magte-test din ang coordinator pagkatapos ng bawat natapos na hakbang. Pinakamagandang resulta, at pinakamaraming nagagamit sa plan mo.
+Kailangan ng pumapasang test sa bawat hakbang, at sa dulo, susubukan ng coordinator ang lahat ng hiningi mo at ibabalik ang kulang.
+Coordinator
+Hindi gumawa ng kahit anong trabaho at walang pinaniniwalaan. Mas maraming nahahanap ang ibang model kumpara sa team mo.
+Pareho sa team
+Model ng unang colleague
+#1821
+Gaano kaingat
+Balanse
+Masusi
+Ikaw ang pipili kung sino ang mag-iisip gamit ang aling model.
+Paano nakikinig at nagsasalita ang Colleo.
+Mismong Colleo
+Nagpaplano, sumasagot, at gumagamit ng Mac mo
+Ang model na kausap mo.
+Sino ang sumusuri sa trabaho
+Hindi na-test: {0}
+Hindi lahat ng hiningi mo ay nandiyan
+Na-test
+Hindi na-test
+Mismong Colleo ang nagpatakbo ng test at pumasa ito.
+Walang mapatakbo para patunayan ang hakbang na ito.
+Tine-test ng coordinator ang trabaho
+Sinubukan ng coordinator ang lahat ng hiningi mo, at gumagana ito
+Na-test ng coordinator ang trabaho: {0} sa {1} bagay ang tama
+Gumagana
+Kulang
+#1841
+Hindi ma-test
+Minimal
+Mababa
+Katamtaman
+Mataas
+Napakataas
+Max
+Hindi ma-test ng coordinator ang trabaho
+Nagpaplano gamit ang iyong subscription sa Antigravity sa pamamagitan ng agy CLI, palaging gamit ang model na pipiliin mo. Walang API key.
+Ginagamit ang sarili mong Antigravity CLI (agy login), walang API key

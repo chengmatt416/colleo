@@ -699,6 +699,8 @@ class Phone:
                         "color": c.color,
                         "engine": c.engine,
                         "model": c.model,
+                        "spare": c.spare,
+                        "spare_model": c.spare_model,
                         "screen": c.screen,
                     }
                     for c in hub.store.colleagues()
@@ -1025,8 +1027,9 @@ class Phone:
                     )
                 keep = ("id", "name", "role", "engine", "color", "screen")
                 value = {k: d[k] for k in keep if d.get(k)}
-                if isinstance(d.get("model"), str):  # "" is the tool's own choice
-                    value["model"] = d["model"]
+                for k in ("model", "spare", "spare_model"):  # "" is a choice too
+                    if isinstance(d.get(k), str):
+                        value[k] = d[k]
                 await hub.command({"action": action, "colleague": value})
             case "colleague.remove":
                 await hub.command({"action": action, "id": d.get("id")})

@@ -780,28 +780,13 @@ struct TeamPane: View {
                 SettingsDivider()
                 VStack(alignment: .leading, spacing: 4) {
                     row("Works with") {
-                        HStack(spacing: 4) {
-                            ForEach(["claude", "agy", "codex"], id: \.self) { e in
-                                let has = team.now?.engines.contains(e) == true, on = c.engine == e
-                                Button { team.work(c, with: e, "") } label: {
-                                    Text(Self.engineName(e)).font(.system(size: 12, weight: on ? .semibold : .medium))
-                                        .foregroundStyle(on ? OB.actionText : has ? OB.ink : OB.ink2.opacity(0.5))
-                                        .padding(.horizontal, 11).frame(height: 26).background(Capsule().fill(on ? OB.action : .clear)).contentShape(Capsule())
-                                }
-                                .buttonStyle(.plain).disabled(!has).help(has ? "" : "Not installed on this Mac").accessibilityAddTraits(on ? .isSelected : [])
-                            }
-                        }
+                        ModelPicker(state: team.state, sources: team.sources, source: c.engine ?? "", model: c.model ?? "") { team.work(c, with: $0, $1) }
                     }
                     Text("\(c.name) reads the project folder and sends what the work needs to \(Self.company(c.engine)), through your own account.")
                         .font(.caption).foregroundStyle(OB.ink2).padding(.horizontal, 14).padding(.bottom, 10)
                 }
                 SettingsDivider()
-                row("Model") {
-                    Menu(c.model?.isEmpty == false ? team.modelName(c) : "Chosen by \(Self.engineName(c.engine ?? ""))") {
-                        ModelChoices(team: team, engine: c.engine ?? "", picked: c.model ?? "") { team.work(c, with: c.engine ?? "", $0) }
-                    }
-                    .menuStyle(.borderlessButton).fixedSize()
-                }
+                row("When that plan is used up") { SparePicker(team: team, who: c) }
                 SettingsDivider()
                 row("Voice") {
                     Menu(SystemSpeech.voices.first { $0.id == c.voice }?.name ?? "Chosen by Colleo") {

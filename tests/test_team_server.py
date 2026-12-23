@@ -85,6 +85,7 @@ class World:
             return Script(who, copy, world.fns[who.name], world.log)
 
         self.hub.make_engine = engine
+        self.hub.coordinator["care"] = "fast"  # the coordinator has its own tests: test_team_proof.py
         self.mia = self.hub.store.save_colleague({"name": "Mia", "role": "page and design", "engine": "claude"})
         self.theo = self.hub.store.save_colleague({"name": "Theo", "role": "server", "engine": "codex"})
         self.monkeypatch = monkeypatch
@@ -94,6 +95,8 @@ class World:
         """Through the real private socket."""
         self.monkeypatch.setenv("COLLEAGUE_SOCKET", f"{self.hub.sock_dir}/t")
         self.monkeypatch.setenv("COLLEAGUE_TOKEN", f"token-{e.copy.parent.name}-{e.who.name}")
+        if name == "step_done" and not args.get("unproven"):
+            args.setdefault("checks", ['test -n "$(ls)"'])  # finished work comes with a proof
         return await colleague.call(name, **args)
 
 

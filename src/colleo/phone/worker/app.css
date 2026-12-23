@@ -87,6 +87,13 @@ h2 { font-size: 15px; font-weight: 600; color: var(--soft); }
 .step li { padding-inline-start: 20px; position: relative; }
 .step li::before { content: ""; position: absolute; inset-inline-start: 3px; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--soft); }
 .step li.ok::before { background: none; width: 5px; height: 10px; border: solid var(--ok); border-width: 0 2.2px 2.2px 0; border-radius: 0; transform: rotate(42deg); top: .3em; }
+.proof { font-size: 13px; font-weight: 600; margin-inline-start: 9px; } .proof.passed { color: var(--ok); }
+.step small { display: block; font-size: 13.5px; color: var(--soft); }
+.found { margin: 0 0 26px; } .found b { font-weight: 600; font-size: 17px; } .found small { display: block; font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+.found ul { list-style: none; padding: 12px 0 0; display: grid; gap: 11px; } .found li { padding-inline-start: 24px; position: relative; font-size: 15.5px; overflow-wrap: anywhere; }
+.found li::before { position: absolute; inset-inline-start: 2px; top: 0; font-weight: 700; content: "?"; color: var(--soft); }
+.found li.missing { font-weight: 600; } .found li.missing::before { content: "\00d7"; color: var(--red); font-size: 19px; line-height: 1.1; } .found li small { font-weight: 400; }
+.found li.met::before { content: ""; width: 5px; height: 11px; border: solid var(--ok); border-width: 0 2.2px 2.2px 0; transform: rotate(42deg); top: .22em; inset-inline-start: 5px; }
 .track { height: 5px; border-radius: 3px; background: var(--line); margin: 12px 0 26px; overflow: hidden; }
 .track div { height: 100%; border-radius: 3px; background: var(--ink); transition: width .4s var(--out); }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 26px; }

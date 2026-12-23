@@ -1882,3 +1882,62 @@ Din mapp ändras först när knappen är full.
 Ingen modell här passar det. Välj en i menyn bredvid kollegans namn.
 håll ned sammanfoga-knappen för att sammanfoga
 det är inte namnet på en modell
+Visar bara hur det fungerar
+{0}, dess inställning
+Inte inställd
+Sök eller skriv ett modellnamn
+Din inställning i {0}
+Modellen du ställde in där själv.
+#1801
+Använd ”{0}”
+Exakt detta namn.
+Tjänsten gav ingen lista. Skriv namnet på en modell ovan.
+Ingen lista ännu. Den visas så snart verktyget har svarat.
+Vald nu
+Endast text
+Tänker
+{0} är inte inställd på den här Mac-datorn.
+Installera den eller logga in under Inställningar > Kollegor så visas dess modeller här.
+Spara dess API-nyckel under Inställningar > Modeller så visas dess modeller här.
+Ingenting ändras utan dig
+Inga kollegor ännu. Lägg till en under Kollegor.
+När den planen är slut
+Varje steg räknas bara när dess eget test godkänns på den här Mac-datorn. Ingen annan tittar på det.
+Koordinatorn testar också efter varje avslutat steg. Bäst resultat, och det använder mest av din plan.
+Varje steg kräver ett godkänt test, och i slutet provar koordinatorn allt du bad om och skickar tillbaka det som saknas.
+Koordinator
+Gjorde inget av arbetet och litar inte på någon. En annan modell än ditt teams hittar mer.
+Samma som teamet
+Första kollegans modell
+#1821
+Hur noggrant
+Balanserad
+Noggrann
+Du väljer vem som tänker med vilken modell.
+Hur Colleo lyssnar och pratar.
+Colleo själv
+Planerar, svarar och använder din Mac
+Modellen du pratar med.
+Vem som kontrollerar arbetet
+Inte testad: {0}
+Allt du bad om finns inte där
+Testad
+Inte testad
+Colleo körde testet själv och det godkändes.
+Inget kunde köras för att bevisa detta steg.
+Koordinatorn testar arbetet
+Koordinatorn provade allt du bad om, och det fungerar
+Koordinatorn testade arbetet: {0} av {1} saker är rätt
+Fungerar
+Saknas
+#1841
+Kunde inte testas
+Minimal
+Låg
+Medel
+Hög
+Mycket hög
+Max
+Koordinatorn kunde inte testa arbetet
+Planerar med ditt Antigravity-abonnemang via agy CLI, alltid med den modell du väljer. Ingen API-nyckel.
+Använder ditt eget Antigravity CLI (agy login), ingen API-nyckel
