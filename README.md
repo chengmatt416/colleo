@@ -2,6 +2,10 @@
 
 <p align="center"><b>Your computer, with colleagues.</b></p>
 
+<p align="center"><a href="https://colleo.ideastone.tech"><img src="docs/img/demo.png" alt="Three colleagues build a bakery website. One of them asks how it should feel and offers four choices." width="760"></a></p>
+
+<p align="center"><a href="https://colleo.ideastone.tech"><b>Try it in your browser</b></a> (a one-minute demo with made-up jobs) · <a href="https://github.com/chengmatt416/colleo/releases/latest">Download</a></p>
+
 Colleo is an agent for Mac, Windows and Linux (Windows and Linux in preview). It does chores in your apps, and on the Mac it gives real projects to a team of colleagues you set up. It works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
 
 ## Install
