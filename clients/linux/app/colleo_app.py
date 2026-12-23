@@ -158,6 +158,9 @@ class Page(WebKit2.WebView):
         self.ready = False
         self.waiting = []
         self.connect("decide-policy", self.decide)
+        # A window that opens where XWayland last saw the pointer hears that it came in,
+        # wherever it is by now: only a move says so.
+        self.connect("enter-notify-event", lambda *_: desktop.wayland())
         self.connect("leave-notify-event", self.left)
         self.connect("web-process-terminated", lambda *_: self.reload())
         if clear:
@@ -250,7 +253,7 @@ class Floating:
         self.shown = False
         self.page = Page(ui, page, part, lambda v: ui.heard(self, v))
         self.under = False  # the pointer is over it
-        self.page.connect("enter-notify-event", lambda *_: setattr(self, "under", True) or False)
+        self.page.connect("motion-notify-event", lambda *_: setattr(self, "under", True) or False)
         self.page.connect("leave-notify-event", lambda *_: setattr(self, "under", False) or False)
         w.add(self.page)
         w.connect("realize", lambda *_: self.shape())
