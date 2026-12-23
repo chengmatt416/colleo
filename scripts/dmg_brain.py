@@ -674,6 +674,9 @@ def sign(app: Path, identity: str | None, work: Path) -> None:
             stderr=subprocess.DEVNULL,
         )
     subprocess.run(codesign_args(identity, ents) + [str(p) for p in exes], check=True, stderr=subprocess.DEVNULL)
+    # The apps inside the app (the WebKit browser) come first: the outer signature seals theirs.
+    for helper in sorted((app / "Contents/Helpers").glob("*.app")):
+        subprocess.run(codesign_args(identity) + [str(helper)], check=True, stderr=subprocess.DEVNULL)
     app_ents = ROOT / "app/Resources/Colleo.entitlements"
     subprocess.run(codesign_args(identity, app_ents) + [str(app)], check=True, stderr=subprocess.DEVNULL)
     subprocess.run(["codesign", "--verify", "--strict", "--deep", str(app)], check=True)

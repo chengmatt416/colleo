@@ -71,7 +71,9 @@ ditto "$ROOT/app/build/Colleo.app" "$STAGE/Colleo.app"
 APP="$STAGE/Colleo.app"
 # Debug symbols carry this machine's build paths (object files, home folder):
 # strip them before signing. check_dmg.sh greps the result for the build root.
-strip -S "$APP/Contents/MacOS/Colleo"
+for exe in "$APP/Contents/MacOS/Colleo" "$APP"/Contents/Helpers/*.app/Contents/MacOS/*; do
+  strip -S "$exe"
+done
 
 # ---------------------------------------------------------------- brain
 step "Bundled brain (pinned runtime and dependencies)"
