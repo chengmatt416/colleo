@@ -26,6 +26,13 @@ PICTURES = ("image/png", "image/jpeg", "image/gif", "image/webp", "image/heic", 
 SOUNDS = {"finished": "complete", "asks": "message-new-instant"}
 
 
+class ScreenSaverInfo(ctypes.Structure):
+    """XScreenSaverInfo; one class for every call, as ctypes takes no other of the same shape."""
+
+    _fields_ = [("window", ctypes.c_ulong), ("state", ctypes.c_int), ("kind", ctypes.c_int),
+                ("since", ctypes.c_ulong), ("idle", ctypes.c_ulong), ("mask", ctypes.c_ulong)]  # fmt: skip
+
+
 class Desk:
     """The session of one app a colleague works in, and its picture."""
 
@@ -393,20 +400,16 @@ class TeamWindows:
             return None
 
     def idle_x11(self):
-        class Info(ctypes.Structure):
-            _fields_ = [("window", ctypes.c_ulong), ("state", ctypes.c_int), ("kind", ctypes.c_int),
-                        ("since", ctypes.c_ulong), ("idle", ctypes.c_ulong), ("mask", ctypes.c_ulong)]  # fmt: skip
-
         try:
             if self.x11 is None:
                 x, xss = ctypes.CDLL("libX11.so.6"), ctypes.CDLL("libXss.so.1")
                 x.XOpenDisplay.restype = xss.XScreenSaverAllocInfo.restype = ctypes.c_void_p
                 x.XDefaultRootWindow.restype = ctypes.c_ulong
                 x.XDefaultRootWindow.argtypes = [ctypes.c_void_p]
-                xss.XScreenSaverQueryInfo.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.POINTER(Info)]
+                xss.XScreenSaverQueryInfo.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.POINTER(ScreenSaverInfo)]
                 self.x11 = (x, xss, x.XOpenDisplay(None))
             x, xss, display = self.x11
-            info = Info()
+            info = ScreenSaverInfo()
             if display and xss.XScreenSaverQueryInfo(display, x.XDefaultRootWindow(display), ctypes.byref(info)):
                 return info.idle / 1000
         except OSError:
