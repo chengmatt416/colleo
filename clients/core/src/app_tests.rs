@@ -110,6 +110,27 @@ fn nothing_leaves_before_the_user_accepts() {
 }
 
 #[test]
+fn a_first_look_sees_nothing_of_this_computer_and_sends_to_nobody() {
+    // The rig's brain reports OpenAI, so even with the user's word nothing goes out.
+    let mut r = rig(json!({"op": "hello", "mode": "dry-run", "look": true}));
+    r.ops.send(op(json!({"op": "consent", "ok": true}))).unwrap();
+    assert!((r.run)().unwrap_err().contains("sends nothing"));
+    assert_eq!(kinds(&sent(&mut r.brain)), ["session.create"]);
+    assert!(
+        hello(json!({"op": "hello", "mode": "background", "private": "Files", "look": true}))
+            .refusal()
+            .is_some()
+    );
+    assert!(
+        hello(json!({"op": "hello", "mode": "guide", "look": true}))
+            .refusal()
+            .is_some()
+    );
+    let none = nothing();
+    assert!(none.target.is_none() && !none.takeover && none.desktop.is_none() && none.opener.is_none());
+}
+
+#[test]
 fn whoever_takes_over_a_chore_is_named_before_anything_leaves() {
     let mut r = rig(json!({"op": "hello", "mode": "dry-run",
         "also": ["claude-plan:haiku", "chatgpt:default", "colleo:z-ai/glm-5.3-flash"]}));

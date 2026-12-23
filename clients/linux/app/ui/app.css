@@ -278,19 +278,6 @@ select.field { padding: 0 6px; max-width: 200px; } input.field:focus { border-co
 .bar { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; width: 120px; } .bar i { display: block; height: 100%; background: var(--action); }
 .qr { width: 190px; height: 190px; image-rendering: pixelated; background: #fff; border-radius: 12px; padding: 10px; }
 
-/* setup */
-.setup { flex-direction: column; }
-.setup .top { padding: 34px 48px 10px; text-align: center; } .setup .top img { width: 56px; height: 56px; }
-.setup h1 { font: 700 27px/1.2 Ubuntu, system-ui, sans-serif; letter-spacing: -.5px; margin: 14px 0 6px; } .setup .top p { margin: 0 auto; max-width: 480px; color: var(--w-ink2); font-size: 14px; }
-.setup .mid { flex: 1; overflow: auto; padding: 16px 48px; display: flex; flex-direction: column; gap: 14px; }
-.setup .end { display: flex; align-items: center; gap: 10px; padding: 16px 28px 22px; border-top: 1px solid var(--line); }
-.setup .dots { flex: 1; display: flex; gap: 6px; justify-content: center; } .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line); transition: width .2s; } .dots i.on { background: var(--action); width: 18px; }
-.setup .end .btn { height: 36px; border-radius: 18px; padding: 0 20px; font-size: 13.5px; }
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.choice { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 14px; text-align: left; }
-.choice.on { background: var(--card-on); border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
-.choice b { display: block; font-size: 13.5px; } .choice small { color: var(--w-ink2); font-size: 11.5px; }
-
 /* history */
 .past { width: 290px; flex: none; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
 .recorder { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .recorder small { max-width: 280px; text-align: end; }
@@ -311,7 +298,7 @@ select.field { padding: 0 6px; max-width: 200px; } input.field:focus { border-co
 .empty { flex: 1; display: grid; place-items: center; color: var(--w-ink2); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; } }
-.panes > .btn, .mid > .btn { align-self: flex-start; justify-self: start; }
+.panes > .btn { align-self: flex-start; justify-self: start; }
 
 /* ---- a colleague's face (ColleagueOrb), and setting colleagues up (TeamSetup.swift) */
 .orbface { position: relative; display: inline-block; width: var(--s); height: var(--s); border-radius: 50%; flex: none; overflow: hidden;
@@ -328,9 +315,12 @@ select.field { padding: 0 6px; max-width: 200px; } input.field:focus { border-co
 @keyframes ponder { 25% { translate: calc(var(--s) * .05); } 75% { translate: calc(var(--s) * -.05); } }
 @keyframes talk { 50% { scale: 1.035; } }
 .hire { display: flex; flex-direction: column; gap: 18px; } .joined { display: flex; flex-wrap: wrap; gap: 14px; } .joined span { display: flex; align-items: center; gap: 7px; font-weight: 500; } .hire p { margin: 0; color: var(--w-ink2); font-size: 13px; }
-.hireform { display: flex; gap: 34px; align-items: flex-start; } .hello { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 150px; flex: none; } .fields { flex: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; } .fields .val { display: flex; align-items: center; gap: 12px; } .fields small { color: var(--w-ink2); font-size: 11.5px; }
-.frow { display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; align-items: center; } .frow b { font-weight: 500; } .frow > small { grid-column: 2; } .frow .segs { justify-self: start; } .tfield { height: 32px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); padding: 0 11px; } .tfield:focus { border-color: var(--w-ink2); }
-.dots8 { display: flex; gap: 9px; } .dots8 button { width: 20px; height: 20px; border-radius: 50%; } .dots8 button.on { box-shadow: 0 0 0 2px var(--w-surface), 0 0 0 3.5px var(--w-ink); }
+.hire { gap: 16px; }
+.hireform { display: flex; gap: 26px; align-items: flex-start; padding: 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
+.hello { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 160px; flex: none; padding-top: 8px; } .fields { flex: 1; display: flex; flex-direction: column; gap: 13px; min-width: 0; } .fields .val { display: flex; align-items: center; gap: 12px; padding-top: 2px; } .fields small { color: var(--w-ink2); font-size: 12px; }
+.hire .btn { height: 34px; border-radius: 17px; padding: 0 16px; font-size: 13px; font-weight: 500; box-shadow: 0 1.5px 4px rgba(0, 0, 0, .05); }
+.frow { display: flex; flex-direction: column; gap: 6px; } .frow b { font-weight: 600; font-size: 12px; color: var(--w-ink2); } .frow .segs { align-self: flex-start; } .tfield { height: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--w-surface); padding: 0 12px; font-size: 15px; } .tfield:focus { border-color: var(--w-ink2); }
+.dots8 { display: flex; gap: 15px; padding: 3px; } .dots8 button { width: 22px; height: 22px; border-radius: 50%; } .dots8 button.on { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--w-ink); }
 
 /* ---- memory and screens in Settings */
 .branches { padding: 6px 0; }

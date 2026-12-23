@@ -65,7 +65,7 @@ CSP = (
 )
 PAGES = {
     "hud": ("base.js", "hud.js"), "dialogue": ("base.js", "faces.js", "dialogue.js"),
-    "draw": ("base.js", "faces.js", "surface.js", "draw.js"), "windows": ("base.js", "faces.js", "windows.js"),
+    "draw": ("base.js", "faces.js", "surface.js", "draw.js"), "windows": ("base.js", "faces.js", "setup.js", "windows.js"),
     "team": ("base.js", "faces.js", "surface.js", "motion.js", "team.js"),
 }  # fmt: skip
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
@@ -85,7 +85,8 @@ def idle(fn, *args):
 
 def page_html(page):
     scripts = "".join(f'<script src="colleo://ui/{s}"></script>' for s in PAGES[page])
-    more = '<link rel="stylesheet" href="colleo://ui/team.css">' if page == "team" else ""
+    sheet = {"team": "team.css", "windows": "setup.css"}.get(page)
+    more = f'<link rel="stylesheet" href="colleo://ui/{sheet}">' if sheet else ""
     return f'<!doctype html><html><head><meta charset="utf-8"><title>Colleo</title><link rel="stylesheet" href="colleo://ui/app.css">{more}</head><body>{scripts}</body></html>'
 
 
@@ -405,8 +406,8 @@ class Port(core.Port):
     def send(self, op):
         self.ui.send(op)
 
-    def start_brain(self, spec, options, done):
-        self.ui.start_brain(spec, options, done)
+    def start_brain(self, spec, options, done, keys=True):
+        self.ui.start_brain(spec, options, done, keys)
 
     def stop_brain(self):
         self.ui.stop_client()
@@ -843,13 +844,50 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.open_window("history")
 
     def ui_setup(self, _view):
-        self.app.change("onboardingStep", "agent")
+        self.app.settings.set("onboardingStep", "agent")
         self.open_window("setup")
+
+    def ui_step(self, _view, step, forward=False):
+        """The wizard's next page. With everything allowed already, that one has nothing left to do."""
+        if step == "permissions" and forward and all(p["ok"] for p in self.here.permissions(self.mics, self.say)):
+            step = "voice"
+        self.app.act_step(step)
+        self.look_around()
+        self.changed()
+
+    key_check = None  # the key being asked about, or what its company said
+
+    def ui_key_check(self, _view, provider, value, anyway=False):
+        """Ask the company whether the key works (one free request), then keep it."""
+        name, vendor, account, _, _ = models.provider(provider)
+        value = value.strip()
+        if not account or not value:
+            return
+
+        def said(verdict):
+            if self.key_check is not now:
+                return  # another provider or key by now
+            verdict = verdict or "unreachable"
+            saved = anyway or verdict in plans.SAVES
+            now.update(state="done", saves=saved, verdict=verdict, words=self.say(plans.VERDICTS[verdict]))
+            if saved:
+                self.ui_key(None, account, value)
+            self.changed()
+
+        self.key_check = now = {"provider": name, "state": "checking"}
+        if anyway:
+            return said("notVerified")
+        self.app.port.work(lambda: plans.check_key(vendor, value), said)
+        self.changed()
+
+    def ui_key_forget(self, _view):
+        self.key_check = None
+        self.changed()
 
     def ui_setup_done(self, _view):
         self.app.change("onboarded", True)
         self.app.change("onboardingStep", "")
-        self.app.end_practice()
+        self.app.end_wizard()
         if "setup" in self.windows:
             self.windows["setup"].closed()
         self.app.do({"a": "open"})
@@ -1043,29 +1081,46 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             **self.app.settings_view(), "team": team, "login": self.here.autostart.exists(), "version": self.version,
             "languages": [[c, n] for c, n in words.NAMES], "microphones": self.mics, "apps": self.running_apps,
             "permissions": self.here.permissions(self.mics, w), "stopKey": desktop.shown(self.here.stop_key or self.here.free_stop_key) if self.here.needs_stop_key else None,
-            "reserved": self.reserved, "update": self.update_note, "reported": self.reported, "pane": "general", "disclosure": self.disclosure(),
+            "reserved": self.reserved, "update": self.update_note, "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
             "qr": self.qr if code else None,
             "screens": self.teamwork.screen_list(), "voices": self.voice_list, "sharedScreen": self.teamwork.unshared(), "teamProblem": self.app.team_problem and w(self.app.team_problem),
         }  # fmt: skip
 
     qr_code, qr = None, None
 
-    def disclosure(self):
-        """Who gets what, by the settings. The client asks again with the brain's own list."""
+    def sends_to(self):
+        """Who gets data: the brain's own list once it has said it, else by the settings."""
+        if self.app.consent:
+            return self.app.consent["names"]
+        if self.app.status == "connected":
+            return self.app.ready.get("recipients") or []
         name = self.settings["provider"]
         if models.provider(name)[1] in ("ollama", "fake"):
-            return self.say(
+            return []
+        return [
+            {models.CHATGPT: "OpenAI", models.AGY: "Google", models.HOSTED: "Colleo and OpenRouter"}.get(name, name)
+        ]
+
+    def disclosure(self):
+        """What leaves this computer, and to whom (Disclosure.firstRun)."""
+        w, names, memory = self.say, self.sends_to(), self.settings["memory"]
+        gap = " " if memory and not w.code.startswith(("zh", "ja")) else ""
+        if not names:
+            text = w(
                 "Colleo reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
             )
-        company = {models.CHATGPT: "OpenAI", models.AGY: "Google", models.HOSTED: "Colleo and OpenRouter"}.get(
-            name, name
-        )
-        local = self.settings["voiceSource"] == "computer"
-        return self.say(
+            return text + gap + (w("Memory is on: your recent tasks and stated preferences are kept only on this Mac.") if memory else "")  # fmt: skip
+        local = self.app.ready.get("voice_local") if self.app.status == "connected" else self.voice_stays()
+        text = w(
             "Colleo sends your screen and the text of the app you are using to {0}, while it is running. Your voice stays on this Mac."
             if local else "Colleo sends your screen, your voice and the text of the app you are using to {0}, while it is running.",
-            company,
+            ", ".join(names),
         )  # fmt: skip
+        return text + gap + (w("Memory is on: your requests also carry a short list of your recent tasks and stated preferences, kept only on this Mac.") if memory else "")  # fmt: skip
+
+    def voice_stays(self):
+        s = self.settings
+        return s["voiceLocal"] or (s["voiceSource"] == "computer" and bool(s["speechModel"]))
 
     voice_list = ()
 
@@ -1152,10 +1207,12 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.look_around()
         title, size = {
             "settings": ("Settings", (760, 560)),
-            "setup": ("Colleo", (720, 760)),
+            "setup": ("Colleo", (720, 784)),
             "history": ("History", (780, 520)),
         }[name]
         self.windows[name] = Window(self, name, self.say(title), size)
+        if name == "setup":
+            self.app.act_step(self.settings["onboardingStep"] or "agent")
 
     def beside(self, view, other):
         """The chat next to the dashboard: right of it, else left, else over its right edge (AppWindows.place)."""
@@ -1186,7 +1243,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.sent.pop(view, None)
         self.teamwork.watching.pop(view, None)
         if name == "setup":
-            self.app.end_practice()
+            self.app.end_wizard()
         self.changed()
 
     # ---- the team's page: the phone app, here
@@ -1289,9 +1346,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         if self.client:
             self.client.send(op)
 
-    def start_brain(self, spec, options, done):
+    def start_brain(self, spec, options, done, keys=True):
         options, env = options
-        keys = dict(self.keyring.keys)
+        keys = dict(self.keyring.keys) if keys else {}
 
         def start():
             why = self.brain.ensure(spec, options, env, keys)

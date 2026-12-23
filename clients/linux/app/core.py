@@ -15,6 +15,7 @@ import models
 import store as stores
 from choosing import Choosing
 from team import Teaming
+from wizard import Wizard
 
 CAPABILITIES = ["draw", "draw.visible", "task.pause", "task.steer", "plan", "team", "team.desk", "live", "voice.out"]
 # An approval in the first half second was already on its way (BuddyModel.approveSettle).
@@ -45,7 +46,7 @@ class Port:
     """What the app needs from the computer. The window layer fills it in."""
 
     def send(self, op): ...
-    def start_brain(self, spec, options, done): ...
+    def start_brain(self, spec, options, done, keys=True): ...
     def stop_brain(self): ...
     def later(self, seconds, fn): ...  # -> something with cancel()
     def changed(self): ...
@@ -104,7 +105,7 @@ def step_words(line):
     return DONE.get(verb, line), ""
 
 
-class App(Choosing, Teaming):
+class App(Choosing, Teaming, Wizard):
     def __init__(self, port, settings, history, memory, words):
         self.port, self.settings, self.history, self.memory, self.words = port, settings, history, memory, words
         self.status = "off"  # off, connecting, connected, unreachable
@@ -152,7 +153,7 @@ class App(Choosing, Teaming):
         self.speech_working = None
         self.capture_problem = None
         self.focus = 0  # goes up when the bar should take the keyboard
-        self.practising = False  # the wizard's try-out: a dry run whatever the settings say
+        self.init_wizard()
         self.confirm_waits = {}
         self.init_choosing()
         self.init_team()
@@ -162,7 +163,7 @@ class App(Choosing, Teaming):
     @property
     def mode(self):
         """The mode a session really gets: a script never acts, Drive needs the user's yes."""
-        mode = "dry-run" if self.practising else self.settings["mode"]
+        mode = "dry-run" if self.practising or self.looking else self.settings["mode"]
         if models.scripted(self.settings["provider"]):
             return "guide" if mode == "guide" else "dry-run"
         return "background" if mode == "drive" and not self.settings["driveConsent"] else mode
@@ -187,6 +188,8 @@ class App(Choosing, Teaming):
 
     def greeting(self):
         s = self.settings
+        if self.looking:
+            return {"op": "hello", "mode": "dry-run", "look": True, "capabilities": ["draw", "draw.visible"]}
         return {
             "op": "hello", "mode": self.mode, "private": self.private, "private_name": self.bound,
             "drive_consent": s["driveConsent"],
@@ -229,7 +232,7 @@ class App(Choosing, Teaming):
             if not self.bound:
                 self.wanted.clear()
                 return self.show_problem("Background works in one app. Open the app first, or pick it in Settings.")
-        if self.missing_key:
+        if self.missing_key and not self.looking and not (self.demo or {}).get("instant"):
             self.wanted.clear()
             return self.show_problem(f"{self.settings['provider']} needs a key. Add it in Settings, Model & Voice.")
         self.status, self.note = "connecting", "Starting Colleo on this Mac"
@@ -244,6 +247,8 @@ class App(Choosing, Teaming):
                 return self.lost(why, again=False)
             self.port.send({**hello, "brain": url})
 
+        if self.looking:
+            return self.port.start_brain(self.wizard_spec(), ([], {}), started, keys=False)
         self.port.start_brain(
             models.spec(self.settings["provider"], self.settings["model"]), self.brain_options(), started
         )
@@ -267,9 +272,11 @@ class App(Choosing, Teaming):
         self.set_prompt(None)
         self.run_state = {"paused": False, "takeover": False, "reason": None}
         self.drop_plan()
-        self.consent = None
+        self.consent = self.understood = None
 
     def lost(self, why, again):
+        if self.wizard_failed(why):
+            return
         was_up = self.status == "connected" or self.attempt > 0
         in_call = self.call
         self.end_live()
@@ -302,10 +309,14 @@ class App(Choosing, Teaming):
 
     def on_consent(self, e):
         added = re.search(r"since you last accepted: (.+?) is new\.", e["question"])
-        self.consent = {"recipients": ", ".join(e["recipients"]), "added": added[1] if added else ""}
+        if self.agreed_already(e["recipients"]):
+            return self.port.send({"op": "consent", "ok": True})
+        self.consent = {
+            "recipients": ", ".join(e["recipients"]), "names": e["recipients"], "added": added[1] if added else "",
+        }  # fmt: skip
         self.status = "connecting"
         self.note = ""
-        self.dialogue = True
+        self.dialogue = self.dialogue or not self.in_wizard
 
     def on_ready(self, e):
         self.status, self.note, self.ready, self.consent = "connected", "", e, None
@@ -452,7 +463,10 @@ class App(Choosing, Teaming):
             self.plan_next = False  # the switch covers one request
             self.hands_on = self.preview_dismissed = False
             self.answer, self.problem = "", False
-        mine = d.get("origin", "user") == "user" and d["state"] == "active"
+        if self.wizard_task(task):
+            self.history.tasks.remove(task)  # a first look is no work of theirs
+            return
+        mine = d.get("origin", "user") == "user" and d["state"] == "active" and not self.practising
         if self.settings["memory"] and mine and run not in self.remembered:
             self.remembered.add(run)
             self.memory.record(d["title"])
@@ -694,16 +708,6 @@ class App(Choosing, Teaming):
             self.change("mode", "dry-run")
             self.act_ask(task["title"], replay=True)
 
-    def act_practice(self):
-        self.practising = True
-        self.reconnect()
-        self.act_ask("scroll down")
-
-    def end_practice(self):
-        if self.practising:
-            self.practising = False
-            self.reconnect()
-
     def act_consent(self, ok):
         if self.consent:
             self.consent = None
@@ -763,6 +767,7 @@ class App(Choosing, Teaming):
     def stopped(self):
         """Everything ends, as after Esc twice."""
         self.wanted.clear()
+        self.end_look("Stopped before it finished.")
         for t in self.history.tasks:
             if t["state"] in ("active", "queued"):
                 self.stopped_by_user.add(t["run"])
@@ -1191,10 +1196,10 @@ class App(Choosing, Teaming):
                 recent.append(t["title"])
         return {
             "status": self.status, "note": w(self.note) if self.note else "", "orb": self.orb,
-            "consent": self.consent, "prompt": shown, "highlight": self.highlight, "focus": self.focus,
+            "consent": None if self.in_wizard else self.consent, "prompt": shown, "highlight": self.highlight, "focus": self.focus,
             "bar": bool(self.expanded or self.listening or self.call or q),
             "voice": bool(self.listening or self.live), "listening": bool(self.listening), "live": self.live,
-            "call": self.call, "muted": self.muted, "dialogue": self.dialogue or bool(q or self.consent or self.plan_card),
+            "call": self.call, "muted": self.muted, "dialogue": self.dialogue or bool(q or self.consent and not self.in_wizard or self.plan_card),
             "doing": self.doing, "busy": bool(self.listening or self.live or task or self.companion in ("thinking", "working")),
             "answer": w(self.answer) if self.problem else self.answer, "problem": self.problem,
             "run": self.run_state, "takeover": self.run_state["takeover"] or self.takeover_wanted,
@@ -1210,8 +1215,8 @@ class App(Choosing, Teaming):
         s = self.settings
         keys = sorted(self.port.keys() or ())
         return {
-            **self.choosing_view(), "values": s.values, "keys": keys, "speech": [{"id": i, "name": n, "what": t, "state": self.speech.get(i, "missing")} for i, n, t in models.SPEECH],
-            "speechWorking": self.speech_working, "spoken": models.SPOKEN, "status": self.status, "mode": self.mode,
+            **self.choosing_view(), **self.wizard_view(), "values": dict(s.values), "keys": keys, "speech": [{"id": i, "name": n, "size": z, "what": t, "state": self.speech.get(i, "missing")} for i, n, z, t in models.SPEECH],
+            "speechTip": models.suggested_speech(), "ready": self.ready_engines, "speechWorking": self.speech_working, "spoken": models.SPOKEN, "status": self.status, "mode": self.mode,
             "memory": {"tasks": self.memory.tasks, "preferences": self.memory.preferences},
             "facts": self.team_memory, "phone": self.phone, "team": self.team, "shortcutNote": self.shortcut_note,
             "consent": self.consent, "recipients": ", ".join(self.ready.get("recipients") or []), "bound": self.bound,

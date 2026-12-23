@@ -35,6 +35,7 @@ NAMES = (
     "team",
     "screens",
     "voices",
+    "wizard",
 )
 
 
@@ -65,8 +66,9 @@ class Port(app.core.Port):
     def send(self, op):
         self.ops.append(op)
 
-    def start_brain(self, spec, options, done):
+    def start_brain(self, spec, options, done, keys=True):
         self.brains.append((spec, options))
+        self.given_keys = keys
         done("ws://127.0.0.1:1/v1/session", "")
 
     def stop_brain(self):
@@ -180,6 +182,78 @@ def test_consent_names_who_and_a_no_forgets_the_request(tmp_path):
     assert port.ops[-1] == {"op": "consent", "ok": False}
     a.handle({"event": "closed", "error": "you did not accept"})
     assert a.status == "off" and not a.wanted and not a.problem
+
+
+# ---- the setup wizard
+
+
+def test_the_first_look_has_no_key_no_app_and_leaves_nothing_behind(tmp_path):
+    a, port = make(tmp_path, Port(keys=("OPENAI_API_KEY",)), provider="OpenAI", mode="background")
+    a.act_step("agent")
+    assert not port.brains, "nothing starts by itself"
+    a.act_look()
+    hello = port.hello()
+    assert hello["look"] and hello["mode"] == "dry-run" and "private" not in hello and port.given_keys is False
+    assert port.brains[0][0][0] == app.models.spec("Demo", "")[0]
+    a.handle({"event": "ready", "session": "s1", "recipients": []})
+    port.time += 0.25
+    brain(a, "task.updated", task_id="1", title="scroll down", state="done")
+    assert a.look == {"state": "done", "ms": 250} and a.status == "off" and port.stops
+    assert a.look_possible and not a.looking and a.settings["provider"] == "OpenAI"
+
+
+def test_a_first_look_that_fails_says_why_and_esc_ends_it(tmp_path):
+    a, port = make(tmp_path, provider="OpenAI")
+    a.act_look()
+    a.handle({"event": "closed", "error": "it broke"})
+    assert a.look["state"] == "failed" and a.look["why"] and a.status == "off"
+    a.act_look()
+    a.stopped()
+    assert a.look["state"] == "failed" and not a.looking
+
+
+def test_nothing_is_sent_before_the_share_page_is_agreed_to(tmp_path):
+    a, port = make(tmp_path, provider="OpenAI")
+    a.act_step("voice")
+    assert a.settings["onboardingStep"] == "share", "what is sent comes first"
+    assert port.hello()["mode"] == "dry-run"
+    a.handle({"event": "consent", "recipients": ["OpenAI"], "added": ["OpenAI"], "question": "Send?"})
+    assert a.view()["consent"] is None, "the page asks, not the bar as well"
+    assert not [o for o in port.ops if o.get("op") == "consent"]
+    a.act_understood(["Someone else"])
+    assert not [o for o in port.ops if o.get("op") == "consent"], "only for the companies the page named"
+    a.act_understood(["OpenAI"])
+    assert port.ops[-1] == {"op": "consent", "ok": True}
+    a.act_step("voice")
+    assert a.settings["onboardingStep"] == "voice"
+
+
+def test_a_reader_faster_than_the_brain_is_not_asked_twice_but_new_names_are(tmp_path):
+    for names, answered in ((["OpenAI"], True), (["OpenAI", "Google"], False)):
+        a, port = make(tmp_path / str(answered), provider="OpenAI")
+        a.act_step("share")
+        a.act_understood(["OpenAI"])
+        a.handle({"event": "consent", "recipients": names, "added": names, "question": "Send?"})
+        assert ({"op": "consent", "ok": True} in port.ops) is answered
+
+
+def test_a_wizard_closed_halfway_leaves_nothing_running(tmp_path):
+    a, port = make(tmp_path, provider="OpenAI")
+    a.act_step("share")
+    a.end_wizard()
+    assert a.status == "off" and port.stops and not a.practising
+
+
+def test_the_practice_run_is_dry_and_counts_its_steps(tmp_path):
+    a, port = connected(tmp_path, provider="OpenAI", disclosed=True)
+    a.act_step("practice")
+    a.handle({"event": "ready", "session": "s2"})
+    a.act_practice()
+    assert port.hello()["mode"] == "dry-run"
+    brain(a, "task.updated", task_id="1", title="look", state="active")
+    a.handle({"event": "line", "cmd_id": "1", "line": "click 5 5"})
+    brain(a, "task.updated", task_id="1", title="look", state="done")
+    assert a.demo["state"] == "done" and a.demo["steps"] == 1
 
 
 def test_the_app_never_accepts_for_the_user():
@@ -1043,8 +1117,16 @@ def look():
     if not all(v.page.ready for v in views) and tries[0] < 100:
         return True
     print("ready", sum(v.page.ready for v in views), "of", len(views), flush=True)
-    ui.finish()
+    ui.windows["setup"].page.run_javascript(STEPS_, None, None)
+    GLib.timeout_add(8000, ui.finish)
     return False
+def drawn(self, view, text):
+    print("steps", text, flush=True)
+    ui.finish()
+a.Ui.ui_drawn = drawn
+STEPS_ = '''(() => { const out = []; for (const x of STEPS) try { S.values.onboardingStep = x;
+  const kids = setup().flat(9).filter(Boolean); out.push(x + ":" + (kids.length > 2 ? "ok" : "empty")); }
+  catch (e) { out.push(x + ":" + e); } post("drawn", { text: out.join(" ") }); })()'''
 GLib.timeout_add(300, open_all)
 GLib.timeout_add_seconds(40, lambda: os._exit(3))
 ui.run(["colleo_app.py", "--background"])
@@ -1066,4 +1148,7 @@ def test_the_app_starts_and_every_page_loads(tmp_path):
     argv = ["dbus-run-session", "--", "xvfb-run", "-a", PYTHON, "-I", "-c", START, str(APP)]
     out = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=120)
     assert "ready 12 of 12" in out.stdout, out.stdout[-3000:] + out.stderr[-3000:]
-    assert "Error" not in out.stdout and "Traceback" not in out.stderr, out.stdout[-3000:] + out.stderr[-3000:]
+    steps = " ".join(f"{s}:ok" for s in app.wizard.STEPS)
+    assert f"steps {steps}" in out.stdout, "a page of the setup wizard is empty: " + out.stdout[-2000:]
+    broken = re.search(r"[A-Za-z]Error:|CONSOLE JS ERROR|Traceback", out.stdout + out.stderr)
+    assert not broken, out.stdout[-3000:] + out.stderr[-3000:]

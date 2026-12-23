@@ -96,9 +96,9 @@ const spin = () => h("i.spin", { "aria-hidden": "true" });
 let looked = false;
 const TOOLS = [["claude", "Claude Code", "Claude account"], ["codex", "Codex", "ChatGPT account"], ["antigravity", "AGY", "Google account"]];
 // One line for each coding tool: ready, or the one button that gets it ready.
-function toolList() {
+function toolList(only) {
   if (!looked) { looked = true; post("accounts"); }
-  return [card(TOOLS.map(([cli, name, account]) => {
+  return [card(TOOLS.filter(([cli]) => !only || only.includes(cli)).map(([cli, name, account]) => {
     const at = S.accounts[cli], busy = S.settingUp === cli, needs = { missing: "Set up", "signed-out": "Sign in" }[at];
     const say = busy ? T("Finish in the Terminal window that opened. Colleo notices when it is done.") : T(at === "missing" ? "Works with your {0}. Not on this Mac yet." : at === "signed-out" ? "Sign in with your {0}." : "Works with your {0}.", T(account));
     return h("div.line", h("span.what", name, h("small", say)), h("span.val", busy ? [spin(), small("Cancel", () => post("tool_cancel"))] : !at ? h("small.faint", T("Checking")) : needs ? btn(needs, () => post("tool", { cli }), "", { disabled: !!S.settingUp, title: T("Opens Terminal, where {0} is installed if needed and signs you in", name) }) : tag(true, "Ready")));

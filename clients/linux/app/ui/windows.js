@@ -165,7 +165,7 @@ function chores() {
 function speech() {
   return S.speech.map((m) => {
     const on = m.state === "ready", used = on && S.values.speechModel === m.id, busy = S.speechWorking === m.id, bad = typeof m.state === "string" && m.state.startsWith("failed");
-    return h("div.line", h("span.what", m.name, h("small" + (bad ? ".warn" : ""), bad ? m.state.slice(8) : T(m.what))), h("span.val",
+    return h("div.line", h("span.what", m.name, h("small" + (bad ? ".warn" : ""), bad ? m.state.slice(8) : [m.id === S.speechTip ? T("Recommended · {0}", m.size) : m.size, h("br"), T(m.what)])), h("span.val",
       busy ? [h("span.bar", h("i", { style: { width: `${Math.round(m.state * 100)}%` } })), h("span.mono", `${Math.round(m.state * 100)}%`), btn("Cancel", () => post("speech", { what: "cancel" }))]
         : used ? [tag(true, "In use"), btn("Remove", () => post("speech", { what: "remove", id: m.id }))]
           : on ? [btn("Use", () => set("speechModel", m.id), "go"), btn("Remove", () => post("speech", { what: "remove", id: m.id }))]
@@ -389,67 +389,6 @@ function settings(s) {
   ];
 }
 
-// ---- setup
-
-const STEPS = ["agent", "share", "permissions", "voice", "team", "practice"];
-const COPY = {
-  agent: ["Pick your agent", "It plans every step. Use an account already on this Mac, or set one up."],
-  share: ["What is sent, and to whom", "Nothing leaves your Mac until you agree."],
-  permissions: ["Let Colleo see, hear and act", "What this computer allows. Each button opens the right place."],
-  voice: ["Talk to it", "Pick a speech model to keep your voice on this Mac. Answers appear written on screen."],
-  team: ["Meet your team", "Colleagues do the real project work. Set them up one by one; one is enough to start."],
-  practice: ["Try it safely", "Optional. A dry run on your own screen: Colleo plans and shows, and clicks nothing."],
-};
-
-const SETUP = {
-  agent() {
-    const v = S.values, p = provider(), manual = keep("manual", !["ChatGPT plan", "Demo"].includes(v.provider));
-    const choice = (name, detail, on, act) => h("button.choice" + (on ? ".on" : ""), { onclick: act }, h("b", name), h("small", detail));
-    return [
-      h("div.choices", choice("ChatGPT plan", S.signText.codex, v.provider === "ChatGPT plan", () => { own.manual = false; set("provider", "ChatGPT plan"); }),
-        choice(T("Configure manually"), T("An API key, kept in your keyring, or a model running on this Mac"), manual, () => { own.manual = true; if (onPlan() || p.vendor === "fake") set("provider", "OpenRouter"); again(); })),
-      onPlan() ? card(plan("codex")) : null,
-      manual ? card(line("Service", null, menu(S.providers.filter((x) => !["chatgpt", "fake"].includes(x.vendor)).map((x) => [x.name, x.name]), v.provider, (x) => { delete own.model; set("provider", x); }), p.where ? btn("Get a key", () => post("link", { url: "https://" + p.where })) : null),
-        p.key ? h("div.line", h("span.what", T("{0} API key", p.name)), keyRow(p.key, "Paste the key")) : null, line("Model", null, text("model", v.model, (m) => { delete own.model; set("model", m.trim()); }, { mono: true, width: 260 })),
-        p.key ? h("div.line", h("p.faint", T("Kept as {0} in your login keyring.", p.key))) : null) : null,
-      h("button.more", { onclick: () => { own.manual = false; set("provider", "Demo"); } }, (v.provider === "Demo" ? "✓ " : "") + T("Just looking? Use the Demo model")),
-      v.provider === "Demo" ? note("Demo runs on this Mac and never acts. It shows a plan and where it would act. Pick a real model to get work done.") : null,
-    ];
-  },
-  share() {
-    const v = S.values;
-    return [card(h("div", { style: { padding: "16px", "font-size": "14px", "line-height": "1.5" } }, S.disclosure)),
-      card(line("Share", null, segs([["screen", "Whole screen"], ["app", "One app"]], v.captureMode, (x) => set("captureMode", x))),
-        v.captureMode === "app" ? line("App to share", "Only this app's windows are sent. The rest is blacked out.", menu([["", T("Pick an app")], ...[...new Set([v.privateApp, ...S.apps])].filter(Boolean).map((a) => [a, a])], v.privateApp, (a) => set("privateApp", a))) : null),
-      note("The brain says again who receives your data when it connects, and nothing is sent before you answer.")];
-  },
-  permissions: () => [card(S.permissions.map((p) => line(p.name, p.why, tag(p.ok, "Allowed", "Not yet"), p.act ? btn(p.act, () => post("permission", { id: p.id }), p.ok ? "" : "go") : null)))],
-  voice: () => [sect("Speech to text", card(speech())), card(line("Microphone", null, menu([["", T("System default")], ...S.microphones.map((m) => [m.id, m.name])], S.values.microphone, (m) => set("microphone", m))), toggle("Speak replies out loud", null, "voiceOn")),
-    card(h("div.line", h("span.what", T("Hold")), h("span.keycap", shown(S.values.talk)), h("small.faint", T("Or press")), h("span.keycap", shown(S.values.open || "ctrl+space"))))],
-  team: () => [toolList(), note("Colleo only asks each tool whether it is signed in. It never opens their sign-in files.")],
-  practice() {
-    const v = S.values;
-    return [card(h("div.line", h("span.what", T("Or try “{0}” on your screen", "scroll down"), h("small", T("Dry run: Colleo looks and plans on your real screen, and clicks nothing. Uses the model you picked."))), btn("Show me", () => post("practice"), "go"))),
-      card(line("Mode", null, segs([["background", "Background: acts for you"], ["guide", "Guide: points, you click"]], v.mode, (m) => set("mode", m))),
-        h("div.line", S.stopKey ? h("span.keycap", S.stopKey) : [h("span.keycap", "Esc"), h("span.keycap", "Esc")], h("span.what", T(S.stopKey ? "Press it to stop everything, any time." : "Press Esc twice to stop everything, any time."))),
-        h("div.line", h("span.what", T(v.confirmRisky ? "It asks first before sends, deletes, purchases, payments and passwords." : "Auto mode is on: it works without asking. To approve sends, deletes and payments first, choose Permission in Settings > Safety.")))),
-      card(flip("Open Colleo at login", null, S.login, (on) => post("login", { on })), toggle("Remember my recent tasks", "Kept on this Mac. A short summary goes with each request.", "memory"))];
-  },
-};
-
-function setup() {
-  const at = STEPS.indexOf(S.values.onboardingStep) < 0 ? 0 : STEPS.indexOf(S.values.onboardingStep), id = STEPS[at];
-  const go = (n) => (n >= STEPS.length ? post("setup_done") : set("onboardingStep", STEPS[n]));
-  const last = at === STEPS.length - 1;
-  const missing = id === "agent" && !!provider().key && !S.keys.includes(provider().key);
-  return [
-    h("div.top", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("h1", T(COPY[id][0])), h("p", T(COPY[id][1]))),
-    h("div.mid", SETUP[id]()),
-    h("div.end", at ? btn("Back", () => go(at - 1)) : h("span", { style: { width: "70px" } }), h("span.dots", STEPS.map((_, i) => h("i" + (i === at ? ".on" : "")))),
-      ["agent", "voice", "team"].includes(id) ? btn("Skip", () => go(at + 1)) : null, btn(id === "share" ? "I understand" : last ? "Done" : "Continue", () => go(at + 1), "go", { disabled: missing })),
-  ];
-}
-
 // ---- history
 
 const CLOCKS = [["see", "See", "var(--ink3)"], ["send", "Send", "color-mix(in srgb, var(--ink3) 50%, transparent)"], ["think", "Think", "var(--canopy)"], ["act", "Act", "var(--canopy-hi)"], ["app", "App", "var(--sky)"], ["check", "Check", "color-mix(in srgb, var(--sky) 45%, transparent)"]];
@@ -488,6 +427,7 @@ render = (s) => {
   const lists = document.querySelectorAll(".panes, .mid, .list");
   if (own.pane === own.shownPane) scroll.forEach((y, i) => { if (lists[i]) lists[i].scrollTop = y; });
   own.shownPane = own.pane;
+  shape = JSON.stringify([s, own]);
   const e = key && document.querySelector(`[data-key="${CSS.escape(key)}"]`);
   if (e) { e.focus(); if (from !== null && e.setSelectionRange) e.setSelectionRange(from, from); }
 };

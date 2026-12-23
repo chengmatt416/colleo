@@ -2,6 +2,7 @@
 (app/Sources/ColleoCore: BrainLaunch, ModelChoice, ModelPicks, ModelList, ChoreOrder)."""
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -34,11 +35,20 @@ PROVIDERS = [
 ]
 KEYS = [p[2] for p in PROVIDERS if p[2]]
 SPEECH = [
-    ("parakeet:v3", "Parakeet v3", "25 European languages, English included"),
-    ("whisper:turbo", "Whisper turbo", "Nearly every language, with Chinese and Japanese"),
-    ("whisper:small", "Whisper small", "Nearly every language, for a slower computer"),
-    ("canary:180m-flash", "Canary flash", "English, German, French and Spanish"),
-]
+    ("parakeet:v3", "Parakeet v3", "670 MB", "Accurate and quick, 25 European languages."),
+    ("canary:180m-flash", "Canary 180M Flash", "580 MB",
+     "Fastest, but misses more words. English, French, German or Spanish. Uses your Mac's language by default."),
+    ("whisper:small", "Whisper Small", "250 MB", "Smallest, 99 languages. About 2 s a sentence on an Intel Mac; weak on single words."),
+    ("whisper:turbo", "Whisper Turbo", "1.1 GB",
+     "Accurate, 99 languages. Slow without a recent Mac: about 10 s a sentence on Intel. Uses up to 4 GB of memory."),
+]  # fmt: skip
+
+
+def suggested_speech():
+    """Below 16 GB of memory the Mac suggests its built-in model; here that is the smallest one."""
+    return SPEECH[2 if os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") < 15 << 30 else 0][0]
+
+
 SPOKEN = [
     ("", "Detect automatically"), ("en", "English"), ("es", "Spanish"), ("fr", "French"), ("de", "German"),
     ("pt", "Portuguese (Brazil)"), ("ar", "Arabic"), ("hi", "Hindi"), ("zh", "Chinese"), ("ja", "Japanese"),

@@ -30,6 +30,7 @@ DEFAULTS = {
     "drawingOn": True,
     "onboarded": False,
     "onboardingStep": "",
+    "disclosed": False,  # the wizard's page about what is sent was agreed to
     "captureMode": "screen",
     "privateApp": "",
     "speechModel": "",

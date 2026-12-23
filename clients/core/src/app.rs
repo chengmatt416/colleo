@@ -23,6 +23,7 @@ use serde_json::{Value, json};
 use crate::backend::Backends;
 use crate::consent::{self, Gate};
 use crate::disclosure;
+use crate::fakes;
 use crate::owner;
 use crate::privacy::{CaptureScope, TargetBinding};
 use crate::protocol::{DEFAULT_BRAIN_URL, Mode, ev};
@@ -113,6 +114,10 @@ pub struct Hello {
     /// Capabilities the interface has a screen for.
     #[serde(default)]
     pub capabilities: Vec<String>,
+    /// The first look, before the user agreed to anything: a dry run that sees
+    /// a fixed picture instead of this computer, with a brain that sends to nobody.
+    #[serde(default)]
+    pub look: bool,
 }
 
 fn default_brain() -> String {
@@ -136,6 +141,9 @@ const UI_CAPABILITIES: [&str; 9] = [
 impl Hello {
     /// Why this session may not start, in words for the user.
     pub fn refusal(&self) -> Option<&'static str> {
+        if self.look && (self.mode != Mode::DryRun || self.private.is_some()) {
+            return Some("A first look is a dry run and shares no app.");
+        }
         match self.mode {
             Mode::Drive if !self.drive_consent => {
                 Some("Drive uses your real mouse and keyboard, so turn it on in Settings first.")
@@ -273,6 +281,18 @@ fn serve(client_name: &str, build: Build, ops: Ops, emit: Emit) {
     }
 }
 
+/// None of this computer: no screen, no apps, no input, no watching the user.
+fn nothing() -> Parts {
+    Parts {
+        backends: fakes::backends(None).0,
+        target: None,
+        monitor: Box::new(Vec::new),
+        opener: None,
+        desktop: None,
+        takeover: false,
+    }
+}
+
 #[derive(Debug)]
 pub enum End {
     Quit,
@@ -283,7 +303,7 @@ fn open(client_name: &str, build: Build, hello: &Hello, ops: &Ops, emit: &Emit) 
     if let Some(why) = hello.refusal() {
         return Err(why.into());
     }
-    let parts = build(hello)?;
+    let parts = if hello.look { nothing() } else { build(hello)? };
     let transport = WsTransport::connect(&hello.brain, CONNECT_WAIT)?;
     let token = owner::from_env(&hello.brain);
     session(
@@ -346,6 +366,9 @@ fn session<T: Transport>(
     let mut recipients = disclosure::recipients(&created, &disclosure::env_base_url);
     disclosure::also(&mut recipients, &hello.also, &disclosure::env_base_url);
     recipients.extend(disclosure::brain_recipient(&hello.brain));
+    if hello.look && !recipients.is_empty() {
+        return Err("The first look needs a brain that sends nothing anywhere.".into());
+    }
     let again = Rc::new(std::cell::RefCell::new(None));
     let ask = {
         let (ops, emit, names, again) = (ops.clone(), emit.clone(), recipients.clone(), again.clone());
