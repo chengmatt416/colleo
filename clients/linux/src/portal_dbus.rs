@@ -19,6 +19,7 @@ use zbus::blocking::Connection;
 use zbus::proxy::CacheProperties;
 use zbus::zvariant::{ObjectPath, OwnedFd, OwnedObjectPath, OwnedValue, Value};
 
+use crate::hotkeys::{self, Bindings, Pressed};
 use crate::input::{self, Op};
 use crate::keysyms;
 use crate::monitor;
@@ -473,6 +474,12 @@ impl Input for RemoteInput {
 /// Bind the stop shortcut through the GlobalShortcuts portal and report its
 /// activations from a thread. Fails when the portal backend lacks it.
 pub fn start_shortcut_monitor(tx: Sender<monitor::Signal>) -> Result<(), String> {
+    start_shortcuts(tx, Vec::new(), std::sync::Arc::new(|_, _| {}))
+}
+
+/// The stop shortcut and the app's own in one portal session, so the desktop
+/// asks the user once. `pressed` hears the app's go down and up.
+pub fn start_shortcuts(tx: Sender<monitor::Signal>, extra: Bindings, pressed: Pressed) -> Result<(), String> {
     const GS: &str = "org.freedesktop.portal.GlobalShortcuts";
     let mut p = Portal::connect()?;
     // An unsandboxed client must name an app id on the bus before it can bind
@@ -498,7 +505,20 @@ pub fn start_shortcut_monitor(tx: Sender<monitor::Signal>) -> Result<(), String>
     let mut props: HashMap<&str, Value> = HashMap::new();
     props.insert("description", Value::from("Stop Colleo (everything it is doing)"));
     props.insert("preferred_trigger", Value::from(monitor::STOP_SHORTCUT_TRIGGER));
-    let shortcuts = vec![(monitor::STOP_SHORTCUT_ID, props)];
+    let mut shortcuts = vec![(monitor::STOP_SHORTCUT_ID, props)];
+    let triggers: Vec<(&str, String)> = extra.iter().map(|(id, s)| (*id, s.trigger())).collect();
+    for (id, trigger) in &triggers {
+        let what = if *id == hotkeys::TALK {
+            "Hold to talk to Colleo"
+        } else {
+            "Open Colleo"
+        };
+        let props = HashMap::from([
+            ("description", Value::from(what)),
+            ("preferred_trigger", Value::from(trigger.as_str())),
+        ]);
+        shortcuts.push((id, props));
+    }
     let results = p
         .request(
             GS,
@@ -521,6 +541,23 @@ pub fn start_shortcut_monitor(tx: Sender<monitor::Signal>) -> Result<(), String>
         .build()
         .map_err(e)?;
     let activated = proxy.receive_signal("Activated").map_err(e)?;
+    let released = proxy.receive_signal("Deactivated").map_err(e)?;
+    let (up, ours) = (pressed.clone(), session.clone());
+    std::thread::Builder::new()
+        .name("colleo-shortcut-up".into())
+        .spawn(move || {
+            for msg in released {
+                if let Ok((handle, id, _ts, _o)) = msg
+                    .body()
+                    .deserialize::<(OwnedObjectPath, String, u64, HashMap<String, OwnedValue>)>()
+                    && handle == ours
+                    && id != monitor::STOP_SHORTCUT_ID
+                {
+                    up(&id, false);
+                }
+            }
+        })
+        .map_err(|err| format!("shortcut thread: {err}"))?;
     std::thread::Builder::new()
         .name("colleo-stop-shortcut".into())
         .spawn(move || {
@@ -535,10 +572,13 @@ pub fn start_shortcut_monitor(tx: Sender<monitor::Signal>) -> Result<(), String>
                 if handle != session {
                     continue;
                 }
-                if let Some(ev) = monitor::shortcut_activated(&id)
-                    && tx.send(ev).is_err()
-                {
-                    return;
+                match monitor::shortcut_activated(&id) {
+                    Some(ev) => {
+                        if tx.send(ev).is_err() {
+                            return;
+                        }
+                    }
+                    None => pressed(&id, true),
                 }
             }
         })

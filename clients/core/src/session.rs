@@ -36,7 +36,54 @@ pub struct ClientConfig {
     /// the owner proof and fails unless the brain proves the same token, so
     /// nothing is captured for a program that only holds the port.
     pub owner_token: Option<String>,
+    /// Set when an app drives this session ([`crate::app`]): what its user
+    /// interface can do. None: the headless client.
+    pub ui: Option<Ui>,
 }
+
+/// What the app in front of a session offers.
+#[derive(Debug, Clone, Default)]
+pub struct Ui {
+    /// Capabilities beyond the headless client's (draw, plan, task.pause...).
+    pub capabilities: Vec<String>,
+    /// The user can lend the real pointer to a Background task.
+    pub takeover: bool,
+    /// Names the app and folder notes the brain may read. Off: none.
+    pub app_notes: bool,
+    /// Ask before sending, deleting, paying (Settings, Approval mode).
+    pub confirmations: bool,
+}
+
+/// What an app session hands to its user interface, in order.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Feed {
+    /// An event from the brain, except commands and element queries.
+    Brain { kind: String, data: Value },
+    /// A command about to run, with the frame it was planned on, so the
+    /// interface can point at the place in global points.
+    Line {
+        cmd_id: String,
+        line: String,
+        region: Option<[f64; 4]>,
+        frame: Option<[u32; 2]>,
+        element: Option<[i64; 4]>,
+    },
+    Done {
+        cmd_id: String,
+        ok: bool,
+        error: Option<String>,
+    },
+    /// PCM16 24 kHz mono from the brain (Live, calls).
+    Voice(Vec<u8>),
+    /// The user stopped or interrupted the agent on this computer.
+    User(Decision),
+}
+
+/// Runs an `open "name"` line: Ok is what was opened (app, folder, url) and
+/// the app's name when it is one.
+pub type Opener = Box<dyn FnMut(&str) -> Result<(&'static str, Option<String>), String>>;
+/// The pointer and the app instance in front.
+pub type Desktop = Box<dyn FnMut() -> (Point, Option<TargetBinding>, Option<String>)>;
 
 impl ClientConfig {
     pub fn new(client_name: &str) -> Self {
@@ -48,6 +95,7 @@ impl ClientConfig {
             confirm: ConfirmPolicy::Deny,
             platform: platform_of(client_name).map(str::to_string),
             owner_token: None,
+            ui: None,
         }
     }
 }
@@ -151,6 +199,22 @@ pub struct Client<T: Transport> {
     pub results: Vec<CommandResult>,
     /// Local Windows diagnostics, kept separate from the session log and wire results.
     refusals: Vec<InputRefusal>,
+    /// For the app's user interface (`cfg.ui` only).
+    feed: Vec<Feed>,
+    opener: Option<Opener>,
+    desktop: Option<Desktop>,
+    last_state: Option<Value>,
+    /// The user allowed the real pointer for this task, here on this
+    /// computer. The brain saying so is never enough.
+    takeover_allowed: bool,
+    takeover: bool,
+    /// Colleo's own windows, in global points: Drive never clicks there.
+    own_windows: Vec<[f64; 4]>,
+    /// One of Colleo's own windows has the keyboard.
+    own_focus: bool,
+    audio_seq: u32,
+    /// The newest frame sent, for the app's live preview.
+    last_frame: Option<Vec<u8>>,
 }
 
 impl<T: Transport> Client<T> {
@@ -180,7 +244,141 @@ impl<T: Transport> Client<T> {
             labels: Vec::new(),
             results: Vec::new(),
             refusals: Vec::new(),
+            feed: Vec::new(),
+            opener: None,
+            desktop: None,
+            last_state: None,
+            takeover_allowed: false,
+            takeover: false,
+            own_windows: Vec::new(),
+            own_focus: false,
+            audio_seq: 0,
+            last_frame: None,
         }
+    }
+
+    /// The mode commands run in now.
+    pub fn mode(&self) -> Mode {
+        if self.takeover { Mode::Drive } else { self.cfg.mode }
+    }
+
+    /// What the user interface has not been told yet.
+    pub fn take_feed(&mut self) -> Vec<Feed> {
+        std::mem::take(&mut self.feed)
+    }
+
+    fn tell(&mut self, f: Feed) {
+        if self.cfg.ui.is_some() {
+            self.feed.push(f);
+        }
+    }
+
+    pub fn set_opener(&mut self, opener: Opener) {
+        self.opener = Some(opener);
+    }
+
+    pub fn set_desktop(&mut self, desktop: Desktop) {
+        self.desktop = Some(desktop);
+    }
+
+    /// Where Colleo's own windows are, and whether one has the keyboard: the
+    /// agent never answers its own confirmation or changes its own settings.
+    pub fn set_own_windows(&mut self, rects: Vec<[f64; 4]>, focused: bool) {
+        self.own_windows = rects;
+        self.own_focus = focused;
+    }
+
+    /// An event the user caused in the app. The caller checks the kind
+    /// ([`crate::app::USER_EVENTS`]).
+    pub fn send_user(&mut self, kind: &str, data: &Value) -> Result<(), String> {
+        match kind {
+            ev::TAKEOVER_SET => self.allow_takeover(data["on"] == json!(true)),
+            ev::TAKEOVER_REPLY if data["approved"] == json!(true) => self.allow_takeover(true),
+            _ => {}
+        }
+        if kind == ev::TASK_PAUSE {
+            self.halt();
+        }
+        self.send(kind, data)
+    }
+
+    fn allow_takeover(&mut self, on: bool) {
+        let can = self.cfg.ui.as_ref().is_some_and(|u| u.takeover) && self.cfg.mode == Mode::Background;
+        self.takeover_allowed = on && can;
+        if !on {
+            self.end_takeover();
+        }
+    }
+
+    fn end_takeover(&mut self) {
+        if self.takeover {
+            self.halt(); // nothing meant for the real pointer runs later
+            self.takeover = false;
+        }
+    }
+
+    /// Drop what is queued and let go of everything held.
+    fn halt(&mut self) -> Vec<String> {
+        self.queue.clear();
+        self.wake = None;
+        self.release_input()
+    }
+
+    /// The user stopped the agent in the app: the same as Esc twice.
+    pub fn stop(&mut self) -> Result<(), String> {
+        self.end_run(Decision::KillAll).map(|_| ())
+    }
+
+    /// A new request after a stop: commands may run again (the app only; a
+    /// headless run ends with the stop).
+    pub fn resume(&mut self) {
+        if self.cfg.ui.is_some() {
+            self.stopped = false;
+            self.arbiter.kill.reset();
+        }
+    }
+
+    /// Microphone audio, PCM16 24 kHz mono, as the user speaks.
+    pub fn send_audio(&mut self, pcm: &[u8]) -> Result<(), String> {
+        self.audio_seq += 1;
+        let ts = self.now();
+        self.t
+            .send_binary(media::encode(MediaKind::AudioIn, ts, self.audio_seq, pcm))
+    }
+
+    /// `client.state`, when it changed. A no-op without [`Self::set_desktop`].
+    pub fn publish_state(&mut self) -> Result<(), String> {
+        let Some(desktop) = self.desktop.as_mut() else {
+            return Ok(());
+        };
+        let (pointer, front, name) = desktop();
+        let coarse = |v: f64| (v / 50.0).round() * 50.0;
+        let named = match self.cfg.scope {
+            CaptureScope::Private { .. } => privacy::frontmost_for_wire(front, &self.cfg.scope),
+            CaptureScope::FullScreen { .. } => name,
+        };
+        let held = self.b.input.held();
+        let mark = json!([held, named, coarse(pointer.x), coarse(pointer.y)]);
+        if self.last_state.as_ref() == Some(&mark) {
+            return Ok(());
+        }
+        self.last_state = Some(mark);
+        let state = ClientState {
+            held,
+            frontmost_app: named,
+            pointer,
+            drive_consent: (self.cfg.mode == Mode::Drive).then_some(self.cfg.drive_consent),
+        };
+        self.send(ev::CLIENT_STATE, &state)
+    }
+
+    pub fn last_frame(&self) -> Option<&[u8]> {
+        self.last_frame.as_deref()
+    }
+
+    /// Whether commands wait or run now.
+    pub fn acting(&self) -> bool {
+        !self.queue.is_empty()
     }
 
     pub fn now(&self) -> f64 {
@@ -215,6 +413,13 @@ impl<T: Transport> Client<T> {
         if target_app.is_some() {
             capabilities.push(CAPABILITIES[1].to_string()); // element tables need a bound target
         }
+        if let Some(ui) = &self.cfg.ui {
+            capabilities.extend(ui.capabilities.iter().cloned());
+            if ui.takeover && self.cfg.mode == Mode::Background {
+                capabilities.push("takeover".into());
+                modes.push(Mode::Drive);
+            }
+        }
         // The brain uses the first display until the frame metadata arrives.
         let mut displays = self.b.capture.displays();
         if self.cfg.platform.as_deref() == Some("windows")
@@ -237,6 +442,8 @@ impl<T: Transport> Client<T> {
             capabilities,
             drive_consent: (self.cfg.mode == Mode::Drive).then_some(self.cfg.drive_consent),
             platform: self.cfg.platform.clone(),
+            confirmations: self.cfg.ui.as_ref().map(|u| u.confirmations),
+            app_notes: self.cfg.ui.as_ref().filter(|u| !u.app_notes).map(|_| false),
             owner_nonce: None,
             owner_proof: None,
         };
@@ -322,6 +529,9 @@ impl<T: Transport> Client<T> {
         let size = [frame.width, frame.height];
         self.t
             .send_binary(media::encode(MediaKind::ScreenFrame, self.now(), seq, &frame.jpeg))?;
+        if self.cfg.ui.is_some() {
+            self.last_frame = Some(frame.jpeg.clone()); // the live preview shows what was sent
+        }
         let private = plan.keep.is_some();
         let meta = FrameMeta {
             seq,
@@ -398,13 +608,64 @@ impl<T: Transport> Client<T> {
         let text = match self.t.recv(timeout)? {
             // Only when nothing has arrived: a stop already sent comes first.
             None => return self.run_queue().map(|_| None),
-            Some(Incoming::Binary(_)) => return Ok(None), // agent voice: not in this skeleton
+            Some(Incoming::Binary(b)) => {
+                // The agent's voice: the app plays it, the headless client drops it.
+                if let Ok((MediaKind::VoiceOut, _, _, pcm)) = media::decode(&b) {
+                    self.tell(Feed::Voice(pcm.to_vec()));
+                }
+                return Ok(None);
+            }
             Some(Incoming::Closed) => return Err(closed(self.t.close_reason())),
             Some(Incoming::Text(t)) => t,
         };
         let event = BrainEvent::parse(&text)?;
+        if self.cfg.ui.is_some()
+            && !matches!(
+                event,
+                BrainEvent::Commands(_) | BrainEvent::AxQuery(_) | BrainEvent::SessionCreated(_)
+            )
+        {
+            let mut env: Envelope = serde_json::from_str(&text).map_err(|e| format!("bad envelope: {e}"))?;
+            if env.kind == ev::SAFETY_STARTED {
+                self.place(&mut env.data);
+            }
+            if env.kind == ev::RUN_STATE {
+                self.run_state(&env.data);
+            }
+            self.tell(Feed::Brain {
+                kind: env.kind,
+                data: env.data,
+            });
+        }
         self.handle(&event)?;
         Ok(Some(event))
+    }
+
+    /// The brain says takeover began or ended. It begins only when the user
+    /// allowed it here.
+    fn run_state(&mut self, data: &Value) {
+        let on = data["takeover"] == json!(true);
+        if on && self.takeover_allowed {
+            self.takeover = true;
+        } else if !on && self.takeover {
+            self.end_takeover();
+            self.takeover_allowed = false;
+        }
+    }
+
+    /// Adds the global point of a safety event's target, for the companion.
+    fn place(&self, data: &mut Value) {
+        let mapping = match data["frame_seq"].as_u64() {
+            Some(seq) => self.frames.iter().find(|(s, _)| *s as u64 == seq),
+            None => self.frames.back(),
+        };
+        let (Some((_, m)), Some(x), Some(y)) = (mapping, data["target"]["x"].as_f64(), data["target"]["y"].as_f64())
+        else {
+            return;
+        };
+        if let Ok((gx, gy)) = m.to_global(x.round() as i64, y.round() as i64) {
+            data["global"] = json!([gx, gy]);
+        }
     }
 
     fn handle(&mut self, event: &BrainEvent) -> Result<(), String> {
@@ -426,6 +687,8 @@ impl<T: Transport> Client<T> {
                 self.queue.extend(c.cmds.iter().cloned());
                 self.run_queue()?;
             }
+            // The app asks its user; the answer comes through `send_user`.
+            BrainEvent::ConfirmRequest(_) if self.cfg.confirm == ConfirmPolicy::Ask => {}
             BrainEvent::ConfirmRequest(r) => {
                 let approved = self.cfg.confirm == ConfirmPolicy::Approve && !self.stopped;
                 self.log.push(format!("confirm {:?}: {}", approved, r.summary));
@@ -483,7 +746,13 @@ impl<T: Transport> Client<T> {
                 }
                 self.wake = None;
             }
+            self.announce(&c);
             let result = self.execute(&c);
+            self.tell(Feed::Done {
+                cmd_id: result.cmd_id.clone(),
+                ok: result.ok,
+                error: result.error.clone(),
+            });
             self.finished.push(result);
             self.queue.pop_front();
         }
@@ -497,6 +766,29 @@ impl<T: Transport> Client<T> {
         let results = std::mem::take(&mut self.finished);
         self.results.extend(results.iter().cloned());
         self.send(ev::COMMAND_RESULTS, &CommandResults { results })
+    }
+
+    fn announce(&mut self, c: &WireCommand) {
+        if self.cfg.ui.is_none() {
+            return;
+        }
+        let mapping = match c.frame_seq.or(c.seq) {
+            Some(seq) => self.frames.iter().find(|(s, _)| *s == seq),
+            None => self.frames.back(),
+        }
+        .map(|(_, m)| *m);
+        let element = c.element.as_ref().and_then(|r| {
+            let (_, table) = self.tables.iter().find(|(t, _)| *t == r.table)?;
+            let e = table.iter().find(|e| e.n == Some(r.n))?;
+            Some([e.x, e.y, e.w, e.h])
+        });
+        self.feed.push(Feed::Line {
+            cmd_id: c.cmd_id.clone(),
+            line: c.line.clone(),
+            region: mapping.map(|m| m.region),
+            frame: mapping.map(|m| m.frame),
+            element,
+        });
     }
 
     fn execute(&mut self, c: &WireCommand) -> CommandResult {
@@ -524,17 +816,21 @@ impl<T: Transport> Client<T> {
         if self.stopped {
             return Err("bad_command: stopped by the user".into());
         }
+        if self.cfg.ui.is_some() && lines::is_drawing(&c.line) {
+            return Ok(json!({ "via": "overlay" })); // announced; the app draws it
+        }
         let line = lines::parse(&c.line).map_err(|e| format!("bad_command: {e}"))?;
         if !line.posts_input() {
             return Ok(json!({ "via": "noop" }));
         }
         let target = self.binding();
-        safety::check_mode(self.cfg.mode, c.mode, self.cfg.drive_consent, target.is_some())?;
+        let mode = self.mode();
+        safety::check_mode(mode, c.mode, self.cfg.drive_consent || self.takeover, target.is_some())?;
         if line.is_element() {
             return self.run_element(c, &line);
         }
         if matches!(&line, Line::Release { key } if key == "all") {
-            if self.cfg.mode == Mode::DryRun {
+            if mode == Mode::DryRun {
                 return Ok(json!({ "via": "dry-run", "planned": ["release all"] }));
             }
             // The brain's own `release all` ends a drag where the pointer is.
@@ -552,11 +848,14 @@ impl<T: Transport> Client<T> {
             .map(|(_, m)| *m)
             .ok_or("no_frame_mapping")?;
         let events = plan::plan(&line, &mapping)?;
-        if self.cfg.mode == Mode::DryRun {
+        if mode == Mode::Drive {
+            self.refuse_own_windows(&events)?;
+        }
+        if mode == Mode::DryRun {
             let planned: Vec<String> = events.iter().map(ToString::to_string).collect();
             return Ok(json!({ "via": "dry-run", "planned": planned }));
         }
-        match self.b.input.post(&events, self.cfg.mode, target) {
+        match self.b.input.post(&events, mode, target) {
             Ok(via) => Ok(json!({ "via": via })),
             Err(e) => {
                 // Part of the events may have gone out: let go of anything
@@ -566,7 +865,7 @@ impl<T: Transport> Client<T> {
                     self.log.push(format!("released after a failed post: {released:?}"));
                 }
                 if self.cfg.platform.as_deref() == Some("windows")
-                    && self.cfg.mode == Mode::Background
+                    && mode == Mode::Background
                     && e == "off_target_window"
                     && let Some(hint) = refusal_hint(&events)
                 {
@@ -580,6 +879,27 @@ impl<T: Transport> Client<T> {
         }
     }
 
+    /// Colleo's own windows are the user's alone: the agent never clicks its
+    /// own confirmation or types into its own settings.
+    fn refuse_own_windows(&self, events: &[plan::PlannedEvent]) -> Result<(), String> {
+        use plan::PlannedEvent as E;
+        for e in events {
+            match e {
+                E::MouseMove { x, y } => {
+                    let inside = |r: &[f64; 4]| *x >= r[0] && *y >= r[1] && *x < r[0] + r[2] && *y < r[1] + r[3];
+                    if self.own_windows.iter().any(inside) {
+                        return Err("bad_command: that is Colleo's own window, which only the user may use".into());
+                    }
+                }
+                E::KeyDown { .. } | E::Unicode { .. } if self.own_focus => {
+                    return Err("bad_command: Colleo's own window has the keyboard; click in the app first".into());
+                }
+                _ => {}
+            }
+        }
+        Ok(())
+    }
+
     /// Let go of every key and button the agent holds (drive mode), as a stop
     /// does: a held mouse button goes back to where it went down first.
     /// Returns the names released; a failure is logged, never fatal.
@@ -588,7 +908,7 @@ impl<T: Transport> Client<T> {
     }
 
     fn release(&mut self, back: bool) -> Vec<String> {
-        if self.cfg.mode.posts_nothing() {
+        if self.mode().posts_nothing() {
             return Vec::new();
         }
         let res = if back {
@@ -630,19 +950,27 @@ impl<T: Transport> Client<T> {
     }
 
     /// `open "name"`: no input events. A session with a target app opens only
-    /// that app (`Notepad` is `notepad.exe`). Dry-run plans it; the clients
-    /// have no launcher yet, so acting says so instead of acknowledging it.
-    fn open(&self, name: &str) -> Result<Value, String> {
+    /// that app (`Notepad` is `notepad.exe`). Dry-run plans it. Without an
+    /// opener (the headless clients) acting says so instead of acknowledging it.
+    fn open(&mut self, name: &str) -> Result<Value, String> {
         let app = |s: &str| s.trim().to_lowercase().trim_end_matches(".exe").to_string();
         if let CaptureScope::Private { name: target, .. } = &self.cfg.scope
             && app(name) != app(target)
         {
             return Err("off_target_app".into());
         }
-        if self.cfg.mode == Mode::DryRun {
+        if self.mode() == Mode::DryRun {
             return Ok(json!({ "via": "dry-run", "planned": ["open"] }));
         }
-        Err("bad_command: this client cannot open apps or folders yet".into())
+        let Some(opener) = self.opener.as_mut() else {
+            return Err("bad_command: this client cannot open apps or folders yet".into());
+        };
+        let (kind, opened) = opener(name)?;
+        let mut observed = json!({ "via": "workspace", "open": kind });
+        if let Some(opened) = opened.filter(|_| self.mode() == Mode::Drive) {
+            observed["opened_app"] = json!(opened);
+        }
+        Ok(observed)
     }
 
     fn run_element(&mut self, c: &WireCommand, line: &Line) -> Result<Value, String> {
@@ -693,7 +1021,7 @@ impl<T: Transport> Client<T> {
         // action (or Press on a text field, which focuses) is refused
         // recoverably so the planner can use coordinates or ask for Drive.
         // Dry-run above already planned it without posting anything.
-        if self.cfg.mode == Mode::Background
+        if self.mode() == Mode::Background
             && (matches!(action, AxAction::Focus)
                 || (matches!(action, AxAction::Press)
                     && matches!(current.role.as_str(), "field" | "combobox" | "document")))
@@ -704,7 +1032,7 @@ impl<T: Transport> Client<T> {
             );
         }
         let read_back = json!({ "role": current.role, "title": current.title, "label": current.label });
-        if self.cfg.mode == Mode::DryRun {
+        if self.mode() == Mode::DryRun {
             let verb = match action {
                 AxAction::Press => "press",
                 AxAction::Focus => "focus",
@@ -724,9 +1052,13 @@ impl<T: Transport> Client<T> {
     /// guide mode (the user keeps working elsewhere there). Esc twice applies
     /// in every mode. Both let go of whatever the agent holds.
     pub fn on_user_event(&mut self, e: UserEvent) -> Result<Decision, String> {
-        let interrupts = !matches!(self.cfg.mode, Mode::Background | Mode::Guide);
+        let interrupts = !matches!(self.mode(), Mode::Background | Mode::Guide);
         let busy = interrupts && (!self.queue.is_empty() || !self.b.input.held().is_empty());
         let d = self.arbiter.observe(e, busy);
+        self.end_run(d)
+    }
+
+    fn end_run(&mut self, d: Decision) -> Result<Decision, String> {
         let scope = match d {
             Decision::Ignore => return Ok(d),
             Decision::Interrupt => NackScope::UserInput,
@@ -753,6 +1085,11 @@ impl<T: Transport> Client<T> {
         };
         self.send(ev::INPUT_NACK, &nack)?;
         self.send_results()?;
+        self.tell(Feed::User(d));
+        if d == Decision::KillAll {
+            self.takeover = false;
+            self.takeover_allowed = false;
+        }
         Ok(d)
     }
 

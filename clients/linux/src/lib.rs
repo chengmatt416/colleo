@@ -27,11 +27,14 @@
 //! (pixels, ownership, paint tracking, the AT-SPI walk, key maps, event
 //! mapping, portal parsing) are pure and tested on any OS.
 
+pub mod app;
 pub mod atspi;
 pub mod ax;
 pub mod display;
+pub mod hotkeys;
 pub mod input;
 pub mod keysyms;
+pub mod launch;
 pub mod monitor;
 pub mod pixels;
 pub mod portal;
@@ -171,6 +174,15 @@ pub fn user_monitor(mut monitor: ChannelMonitor) -> UserMonitor {
 /// Linux backends (Linux only).
 pub fn main() -> i32 {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    match args.first().map(String::as_str) {
+        Some("app") => return app::main(&args[1..]),
+        #[cfg(target_os = "linux")]
+        Some("apps") => {
+            println!("{}", app::describe(linux::running_apps()));
+            return 0;
+        }
+        _ => {}
+    }
     let (args, max_width) = match take_max_width(args) {
         Ok(split) => split,
         Err(e) => {
@@ -208,7 +220,7 @@ pub fn main() -> i32 {
 pub fn real_backends(mode: Mode, private: Option<&str>) -> Result<Real, String> {
     #[cfg(target_os = "linux")]
     {
-        linux::build(mode, private)
+        linux::build(mode, private, false)
     }
     #[cfg(not(target_os = "linux"))]
     {
@@ -220,6 +232,7 @@ pub fn real_backends(mode: Mode, private: Option<&str>) -> Result<Real, String> 
 #[cfg(target_os = "linux")]
 mod linux {
     use super::*;
+    use colleo_client_core::app::print;
     use colleo_client_core::backend::{Accessibility, AxAction, Input};
     use colleo_client_core::privacy::{AxNode, ProcessProbe};
     use colleo_client_core::protocol::AxElement;
@@ -249,7 +262,77 @@ mod linux {
             .collect()
     }
 
-    pub fn build(mode: Mode, private: Option<&str>) -> Result<Real, String> {
+    /// Every running app this desktop lets us see, windows and accessibility.
+    pub fn running_apps() -> Vec<Candidate> {
+        let mut out = match display::detect(&|k| std::env::var(k).ok()) {
+            DisplayServer::X11 => x11::X11::connect()
+                .map(|x| x.candidates(&ProcProbe))
+                .unwrap_or_default(),
+            _ => Vec::new(),
+        };
+        if let Ok(mut src) = atspi_dbus::DbusSource::connect() {
+            out.extend(atspi_candidates(&mut src, &ProcProbe));
+        }
+        out
+    }
+
+    /// What the shortcuts say, as JSON lines next to the session's.
+    fn pressed() -> crate::hotkeys::Pressed {
+        std::sync::Arc::new(|id: &str, down: bool| {
+            print(&serde_json::json!({ "event": "shortcut", "id": id, "down": down }));
+        })
+    }
+
+    /// X11: grab them now. Wayland: kept for the stop shortcut's portal
+    /// session, so the desktop asks about all of them once.
+    pub fn bind_shortcuts(bindings: crate::hotkeys::Bindings) {
+        if display::detect(&|k| std::env::var(k).ok()) == DisplayServer::X11 {
+            for problem in x11::grab_shortcuts(bindings, pressed()) {
+                print(&serde_json::json!({ "event": "shortcut_problem", "text": problem }));
+            }
+        } else {
+            let _ = BINDINGS.set(bindings);
+        }
+    }
+
+    static BINDINGS: std::sync::OnceLock<crate::hotkeys::Bindings> = std::sync::OnceLock::new();
+
+    /// The OS side of one app session.
+    pub fn app_parts(hello: &colleo_client_core::app::Hello) -> Result<colleo_client_core::app::Parts, String> {
+        let real = build(hello.mode, hello.private.as_deref(), hello.takeover)?;
+        let on_x11 = display::detect(&|k| std::env::var(k).ok()) == DisplayServer::X11;
+        let monitor = match real.monitor {
+            // The app bound a system shortcut that stops the agent.
+            None if hello.stop_key => ChannelMonitor::idle(),
+            m => require_monitor(hello.mode, m).map_err(|why| with_cause(why, real.monitor_error))?,
+        };
+        let desktop: Option<colleo_client_core::session::Desktop> = if on_x11 {
+            let x = x11::X11::connect()?;
+            Some(Box::new(move || {
+                let (px, py) = x.pointer().unwrap_or_default();
+                let at = colleo_client_core::protocol::Point {
+                    x: px as f64,
+                    y: py as f64,
+                };
+                let (binding, name) = x.active(&ProcProbe);
+                (at, binding, name)
+            }))
+        } else {
+            None
+        };
+        Ok(colleo_client_core::app::Parts {
+            backends: real.backends,
+            target: real.target,
+            monitor: user_monitor(monitor),
+            opener: Some(Box::new(crate::launch::open)),
+            desktop,
+            // Lending the pointer needs XTest and a view of the user's own
+            // input, so that touching the mouse takes it back.
+            takeover: on_x11,
+        })
+    }
+
+    pub fn build(mode: Mode, private: Option<&str>, lend_pointer: bool) -> Result<Real, String> {
         let server = display::detect(&|k| std::env::var(k).ok());
         let probe = ProcProbe;
         let (monitor, tx) = ChannelMonitor::new();
@@ -275,7 +358,9 @@ mod linux {
                     _ => None,
                 };
                 let capture = x11::X11Capture::new(x, target)?;
-                let input: Box<dyn Input> = if mode == Mode::Drive {
+                // XTest refuses anything but Drive itself, so a Background
+                // session that may be lent the pointer still acts on elements.
+                let input: Box<dyn Input> = if mode == Mode::Drive || (lend_pointer && mode == Mode::Background) {
                     Box::new(x11::XTestInput::new(x11::X11::connect()?)?)
                 } else {
                     Box::new(input::ElementsOnly)
@@ -313,10 +398,11 @@ mod linux {
                     Box::new(input::ElementsOnly)
                 };
                 // No bound stop shortcut means no monitor: acting modes are refused.
-                let (monitor, monitor_error) = match portal_dbus::start_shortcut_monitor(tx) {
-                    Ok(()) => (Some(monitor), None),
-                    Err(err) => (None, Some(err)),
-                };
+                let (monitor, monitor_error) =
+                    match portal_dbus::start_shortcuts(tx, BINDINGS.get().cloned().unwrap_or_default(), pressed()) {
+                        Ok(()) => (Some(monitor), None),
+                        Err(err) => (None, Some(err)),
+                    };
                 Ok(Real {
                     backends: Backends {
                         capture: Box::new(capture),

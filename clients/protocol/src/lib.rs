@@ -259,6 +259,13 @@ pub struct SessionCreate {
     /// macos, windows or linux; absent: the brain assumes its own OS.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub platform: Option<String>,
+    /// false: never ask before sending, deleting or paying. Only the app that
+    /// started the brain turns it off. Absent in the headless clients.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub confirmations: Option<bool>,
+    /// false: the brain reads no app or folder notes.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub app_notes: Option<bool>,
     /// The owner proof of a client whose launcher started the brain: a
     /// fresh nonce and HMAC-SHA256(token, "colleo owner app\n" + nonce).
     #[serde(default, skip_serializing_if = "Option::is_none")]

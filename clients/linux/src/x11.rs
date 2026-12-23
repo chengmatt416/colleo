@@ -22,12 +22,14 @@ use x11rb::protocol::damage::{self, ConnectionExt as _};
 use x11rb::protocol::randr::ConnectionExt as _;
 use x11rb::protocol::xinput::{self, ConnectionExt as _};
 use x11rb::protocol::xproto::{
-    self, AtomEnum, ChangeWindowAttributesAux, ConnectionExt as _, EventMask, ImageFormat, ImageOrder, MapState, Window,
+    self, AtomEnum, ChangeWindowAttributesAux, ConnectionExt as _, EventMask, GrabMode, ImageFormat, ImageOrder,
+    MapState, Window,
 };
 use x11rb::protocol::xtest::ConnectionExt as _;
 use x11rb::rust_connection::RustConnection;
 use x11rb::wrapper::ConnectionExt as _;
 
+use crate::hotkeys::{Bindings, Pressed};
 use crate::input::{self, Op};
 use crate::keysyms;
 use crate::monitor;
@@ -43,6 +45,7 @@ fn e<E: std::fmt::Display>(err: E) -> String {
 struct Atoms {
     client_list_stacking: u32,
     client_list: u32,
+    active: u32,
     wm_pid: u32,
     wm_state: u32,
     wm_state_hidden: u32,
@@ -66,6 +69,7 @@ impl X11 {
         let atoms = Atoms {
             client_list_stacking: atom(b"_NET_CLIENT_LIST_STACKING")?,
             client_list: atom(b"_NET_CLIENT_LIST")?,
+            active: atom(b"_NET_ACTIVE_WINDOW")?,
             wm_pid: atom(b"_NET_WM_PID")?,
             wm_state: atom(b"_NET_WM_STATE")?,
             wm_state_hidden: atom(b"_NET_WM_STATE_HIDDEN")?,
@@ -271,6 +275,47 @@ impl X11 {
         Ok(out)
     }
 
+    /// The app instance in front and its name.
+    pub fn active(&self, probe: &dyn ProcessProbe) -> (Option<TargetBinding>, Option<String>) {
+        let Some(w) = self
+            .prop32(self.root, self.atoms.active, AtomEnum::WINDOW, 1)
+            .first()
+            .copied()
+            .filter(|w| *w != x11rb::NONE)
+        else {
+            return (None, None);
+        };
+        let Some(pid) = self
+            .prop32(w, self.atoms.wm_pid, AtomEnum::CARDINAL, 1)
+            .first()
+            .copied()
+        else {
+            return (None, None);
+        };
+        let binding = probe
+            .start_time(pid)
+            .map(|start_time| TargetBinding { pid, start_time });
+        (
+            binding,
+            self.class_names(w).pop().or_else(|| crate::proc::names(pid).pop()),
+        )
+    }
+
+    fn class_names(&self, w: Window) -> Vec<String> {
+        let class = self
+            .conn
+            .get_property(false, w, AtomEnum::WM_CLASS, AtomEnum::STRING, 0, 256)
+            .ok()
+            .and_then(|c| c.reply().ok())
+            .map(|r| r.value)
+            .unwrap_or_default();
+        class
+            .split(|b| *b == 0)
+            .filter(|s| !s.is_empty())
+            .map(|s| String::from_utf8_lossy(s).into_owned())
+            .collect()
+    }
+
     /// The pointer position in root coordinates.
     pub fn pointer(&self) -> Result<(i16, i16), String> {
         let p = self.conn.query_pointer(self.root).map_err(e)?.reply().map_err(e)?;
@@ -287,19 +332,7 @@ impl X11 {
                 continue;
             };
             let mut names = crate::proc::names(pid);
-            let class = self
-                .conn
-                .get_property(false, w.id, AtomEnum::WM_CLASS, AtomEnum::STRING, 0, 256)
-                .ok()
-                .and_then(|c| c.reply().ok())
-                .map(|r| r.value)
-                .unwrap_or_default();
-            names.extend(
-                class
-                    .split(|b| *b == 0)
-                    .filter(|s| !s.is_empty())
-                    .map(|s| String::from_utf8_lossy(s).into_owned()),
-            );
+            names.extend(self.class_names(w.id));
             out.push(Candidate {
                 binding: TargetBinding { pid, start_time },
                 names,
@@ -789,4 +822,82 @@ pub fn start_monitor(tx: Sender<monitor::Signal>) -> Result<(), String> {
         })
         .map_err(|err| format!("monitor thread: {err}"))?;
     Ok(())
+}
+
+// ------------------------------------------------------------------ shortcuts
+
+/// Caps Lock and Num Lock do not change a shortcut.
+const LOCKS: [u16; 4] = [0, 1 << 1, 1 << 4, 1 << 1 | 1 << 4];
+
+/// Grab `bindings` on the root window from one thread; `pressed` hears each
+/// key go down and up. Returns what could not be bound (another program holds
+/// the same shortcut).
+pub fn grab_shortcuts(bindings: Bindings, pressed: Pressed) -> Vec<String> {
+    let x = match X11::connect() {
+        Ok(x) => x,
+        Err(err) => return vec![format!("shortcuts: {err}")],
+    };
+    let mut problems = Vec::new();
+    let mut bound: Vec<(u8, u16, &'static str)> = Vec::new();
+    for (id, s) in bindings {
+        let code = s
+            .keysym()
+            .and_then(|k| x.keycodes_for(k))
+            .map(|c| c.first().map(|(c, _)| *c));
+        let Ok(Some(code)) = code else {
+            problems.push(format!("{}: this keyboard has no such key", s.trigger()));
+            continue;
+        };
+        let grab = |lock: u16| -> Result<(), String> {
+            x.conn
+                .grab_key(
+                    true,
+                    x.root,
+                    (s.mask() | lock).into(),
+                    code,
+                    GrabMode::ASYNC,
+                    GrabMode::ASYNC,
+                )
+                .map_err(e)?
+                .check()
+                .map_err(e)
+        };
+        if LOCKS.iter().all(|lock| grab(*lock).is_ok()) {
+            bound.push((code, s.mask(), id));
+        } else {
+            for lock in LOCKS {
+                let _ = x.conn.ungrab_key(code, x.root, (s.mask() | lock).into());
+            }
+            problems.push(format!("{}: another program uses this shortcut", s.trigger()));
+        }
+    }
+    if bound.is_empty() {
+        return problems;
+    }
+    let started = std::thread::Builder::new()
+        .name("colleo-shortcuts".into())
+        .spawn(move || {
+            while let Ok(event) = x.conn.wait_for_event() {
+                let Event::KeyPress(k) = event else { continue };
+                let mods = u16::from(k.state) & (1 | 1 << 2 | 1 << 3 | 1 << 6);
+                let Some((code, _, id)) = bound.iter().find(|(c, m, _)| *c == k.detail && *m == mods) else {
+                    continue;
+                };
+                pressed(id, true);
+                // Auto-repeat sends releases that are none, so ask for the key.
+                let down = || -> Option<bool> {
+                    let keys = x.conn.query_keymap().ok()?.reply().ok()?.keys;
+                    Some(keys[(code / 8) as usize] & (1 << (code % 8)) != 0)
+                };
+                while down() == Some(true) {
+                    std::thread::sleep(std::time::Duration::from_millis(20));
+                }
+                pressed(id, false);
+                while let Ok(Some(_)) = x.conn.poll_for_event() {} // the repeats
+            }
+        });
+    if let Err(err) = started {
+        problems.push(format!("shortcut thread: {err}"));
+    }
+    problems
 }

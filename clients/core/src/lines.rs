@@ -239,6 +239,35 @@ fn canonical(verb: &str) -> &str {
     }
 }
 
+/// Lines that only draw on the app's overlay (docs/draw.md).
+const DRAWINGS: [&str; 16] = [
+    "box",
+    "highlight",
+    "circle",
+    "ellipse",
+    "line",
+    "arrow",
+    "stroke",
+    "step",
+    "label",
+    "card",
+    "text",
+    "pen",
+    "marker",
+    "erase",
+    "answer",
+    "clear",
+];
+
+pub fn is_drawing(line: &str) -> bool {
+    let word = line
+        .trim()
+        .split(|c: char| !c.is_ascii_alphabetic())
+        .next()
+        .unwrap_or_default();
+    DRAWINGS.contains(&word)
+}
+
 pub fn parse(line: &str) -> Result<Line, String> {
     let line = line.trim();
     let end = line

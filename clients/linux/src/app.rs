@@ -1,0 +1,127 @@
+//! `colleo-linux app`: the Linux side of [`colleo_client_core::app`], and
+//! `colleo-linux apps`: the running apps, for the interface's picker.
+
+use colleo_client_core::app::{self, Hello, Parts};
+
+use crate::hotkeys::{Bindings, OPEN, Shortcut, TALK};
+
+pub const USAGE: &str = "usage: colleo-linux app [--talk ctrl+space] [--open super+shift+space] [--fake]";
+
+#[derive(Debug, Default, PartialEq)]
+pub struct AppArgs {
+    pub bindings: Bindings,
+    pub fake: bool,
+}
+
+pub fn parse_args(args: &[String]) -> Result<AppArgs, String> {
+    let mut out = AppArgs::default();
+    let mut it = args.iter();
+    while let Some(flag) = it.next() {
+        let id = match flag.as_str() {
+            "--fake" => {
+                out.fake = true;
+                continue;
+            }
+            "--talk" => TALK,
+            "--open" => OPEN,
+            other => return Err(format!("unknown argument {other}\n{USAGE}")),
+        };
+        let text = it.next().ok_or(format!("{flag} needs a shortcut"))?;
+        out.bindings.push((id, Shortcut::parse(text)?));
+    }
+    Ok(out)
+}
+
+/// The fixture frame and a recorder instead of this computer, for tests of an
+/// interface.
+fn fake(hello: &Hello) -> Result<Parts, String> {
+    use colleo_client_core::{fakes, runner::FAKE_TARGET};
+    let target = hello.private.as_ref().map(|_| FAKE_TARGET);
+    Ok(Parts {
+        backends: fakes::backends(target).0,
+        target,
+        monitor: Box::new(Vec::new),
+        opener: None,
+        desktop: None,
+        takeover: true,
+    })
+}
+
+pub fn main(args: &[String]) -> i32 {
+    let args = match parse_args(args) {
+        Ok(a) => a,
+        Err(e) => {
+            eprintln!("{e}");
+            return 2;
+        }
+    };
+    if args.fake {
+        return app::main(crate::CLIENT_NAME, fake);
+    }
+    #[cfg(target_os = "linux")]
+    {
+        crate::linux::bind_shortcuts(args.bindings);
+        app::main(crate::CLIENT_NAME, crate::linux::app_parts)
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        eprintln!("the real Linux backends run on Linux only; use --fake here");
+        2
+    }
+}
+
+/// One running app: the name to show and pass back, and its process.
+pub fn describe(candidates: Vec<crate::target::Candidate>) -> serde_json::Value {
+    let me = std::process::id();
+    let mut apps: Vec<(String, u32)> = Vec::new();
+    for c in crate::target::merge(candidates) {
+        // The longest name is the one people know ("Text Editor", not
+        // "gnome-text-edit").
+        let Some(name) = c.names.iter().max_by_key(|n| n.chars().count()) else {
+            continue;
+        };
+        let own = c.names.iter().any(|n| n.to_lowercase().contains("colleo"));
+        if c.binding.pid != me && !own {
+            apps.push((name.clone(), c.binding.pid));
+        }
+    }
+    apps.sort_by_key(|(n, _)| n.to_lowercase());
+    apps.into_iter()
+        .map(|(name, pid)| serde_json::json!({ "name": name, "pid": pid }))
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn arguments_name_only_shortcuts() {
+        let s = |v: &[&str]| parse_args(&v.iter().map(|x| x.to_string()).collect::<Vec<_>>());
+        let a = s(&["--talk", "ctrl+space", "--open", "super+shift+space"]).unwrap();
+        assert_eq!(a.bindings.iter().map(|(id, _)| *id).collect::<Vec<_>>(), [TALK, OPEN]);
+        assert!(s(&["--talk"]).is_err());
+        assert!(
+            s(&["--yes"]).is_err(),
+            "consent is asked in the interface, never skipped"
+        );
+    }
+
+    #[test]
+    fn the_picker_shows_other_apps_by_their_best_name() {
+        use colleo_client_core::privacy::TargetBinding;
+        let c = |pid, names: &[&str]| crate::target::Candidate {
+            binding: TargetBinding { pid, start_time: 1 },
+            names: names.iter().map(|n| n.to_string()).collect(),
+        };
+        let v = describe(vec![
+            c(9, &["gedit", "Text Editor"]),
+            c(8, &["python3", "ai.colleo.app"]),
+            c(7, &["Calculator"]),
+        ]);
+        assert_eq!(
+            v,
+            serde_json::json!([{"name": "Calculator", "pid": 7}, {"name": "Text Editor", "pid": 9}])
+        );
+    }
+}
