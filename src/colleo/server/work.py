@@ -115,9 +115,7 @@ class WorkControl:
         for last in (False, True):
             reply = ""
             async with asyncio.timeout(THINK_S):
-                async for part in get_provider(spec, self.cfg).stream(
-                    messages, images=images, max_tokens=4000
-                ):
+                async for part in get_provider(spec, self.cfg).stream(messages, images=images, max_tokens=4000):
                     reply += part
             try:
                 return wp.read_json(reply)

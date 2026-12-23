@@ -92,7 +92,9 @@ class Engine:
     def _holds_port(self, pid: int) -> bool:
         """Another program could sit on that port and play the browser."""
         p = f"-iTCP:{port(self.root)}"
-        out = subprocess.run(["/usr/sbin/lsof", "-nP", "-a", "-p", str(pid), p, "-sTCP:LISTEN", "-t"], capture_output=True)
+        out = subprocess.run(
+            ["/usr/sbin/lsof", "-nP", "-a", "-p", str(pid), p, "-sTCP:LISTEN", "-t"], capture_output=True
+        )
         return out.stdout.strip() == str(pid).encode()
 
     # --------------------------------------------------------- start and stop
@@ -144,7 +146,9 @@ class Engine:
         """WebKit keeps its files in the user's Library, under a number."""
         store, exe = settings(self.root).get("store"), webkit_program()
         if store and exe:
-            subprocess.run([str(exe), "--forget", "--store", store], stdin=subprocess.DEVNULL, capture_output=True, timeout=30)
+            subprocess.run(
+                [str(exe), "--forget", "--store", store], stdin=subprocess.DEVNULL, capture_output=True, timeout=30
+            )
         for name in ("webkit-session.json", "origins.json"):
             (self.root / name).unlink(missing_ok=True)
         if store:
@@ -174,7 +178,9 @@ class Engine:
             asyncio.run(go())
 
     def _run(self, how: str, argv: list[str], more: dict, ready) -> None:
-        env = {k: v for k, v in os.environ.items() if k in ("HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "PATH", "DISPLAY")} | more
+        env = {
+            k: v for k, v in os.environ.items() if k in ("HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "PATH", "DISPLAY")
+        } | more
         with (self.root / "engine.log").open("w") as log:
             proc = subprocess.Popen(
                 argv,
@@ -184,7 +190,9 @@ class Engine:
                 env=env,
                 start_new_session=True,
             )
-        (self.root / "running.json").write_text(json.dumps({"pid": proc.pid, "how": how, "core": self.core}), encoding="utf-8")
+        (self.root / "running.json").write_text(
+            json.dumps({"pid": proc.pid, "how": how, "core": self.core}), encoding="utf-8"
+        )
         end = time.monotonic() + START_S
         while how != SIGN_IN and not ready(proc.pid):
             if proc.poll() is not None or time.monotonic() > end:
@@ -219,7 +227,9 @@ class Engine:
         with self._lock():
             s = self.running()
             if s and s.get("how") == SIGN_IN:
-                raise EngineBusy("The user is signing in to websites in this browser now. Go on without it, or try later.")
+                raise EngineBusy(
+                    "The user is signing in to websites in this browser now. Go on without it, or try later."
+                )
             if not s or s.get("core", self.core) != self.core or not self.address():
                 self._stop()
                 self._start(HIDDEN, [])

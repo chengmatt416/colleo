@@ -64,7 +64,9 @@ def system() -> System:
     if sys.platform != "darwin":
         return System()
     sizes = _run("/usr/sbin/sysctl", "-n", "hw.memsize", "kern.memorystatus_vm_pressure_level").split()
-    memory, pressure = (int(x) for x in sizes) if len(sizes) == 2 and all(x.isdigit() for x in sizes) else (8 * GIB, NORMAL)
+    memory, pressure = (
+        (int(x) for x in sizes) if len(sizes) == 2 and all(x.isdigit() for x in sizes) else (8 * GIB, NORMAL)
+    )
     batt, power = _run("/usr/bin/pmset", "-g", "batt"), _run("/usr/bin/pmset", "-g")
     percent = re.search(r"(\d+)%", batt)
     return System(

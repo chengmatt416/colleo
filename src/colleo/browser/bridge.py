@@ -60,7 +60,9 @@ class Protocol:
         is held (see _on_page) are answered with an empty page meanwhile."""
         self.n += 1
         mine = self.n
-        await self.ws.send(json.dumps({"id": mine, "method": method, "params": params} | ({"sessionId": session} if session else {})))
+        await self.ws.send(
+            json.dumps({"id": mine, "method": method, "params": params} | ({"sessionId": session} if session else {}))
+        )
         async with asyncio.timeout(20):
             while True:
                 m = json.loads(await self.ws.recv())
@@ -70,7 +72,11 @@ class Protocol:
                     self.n += 1
                     p = {"requestId": m["params"]["requestId"], "responseCode": 200, "body": ""}
                     p["responseHeaders"] = [{"name": "Content-Type", "value": "text/html"}]
-                    await self.ws.send(json.dumps({"id": self.n, "method": "Fetch.fulfillRequest", "params": p, "sessionId": m["sessionId"]}))
+                    await self.ws.send(
+                        json.dumps(
+                            {"id": self.n, "method": "Fetch.fulfillRequest", "params": p, "sessionId": m["sessionId"]}
+                        )
+                    )
 
     async def page(self) -> tuple[str, str]:
         target = (await self.call("Target.createTarget", url="about:blank"))["targetId"]
@@ -105,7 +111,10 @@ def _places(root: Path) -> list[str]:
 
 
 def _neutral(c: dict) -> dict:
-    out = {k: c[k] for k in ("name", "value", "path")} | {"secure": bool(c.get("secure")), "httpOnly": bool(c.get("httpOnly"))}
+    out = {k: c[k] for k in ("name", "value", "path")} | {
+        "secure": bool(c.get("secure")),
+        "httpOnly": bool(c.get("httpOnly")),
+    }
     if c["domain"].startswith("."):
         out["domain"] = c["domain"]
     else:

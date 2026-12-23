@@ -167,8 +167,10 @@ def web_lines():
     from ..browser.tool import HELP
 
     return (
-        HELP.replace("browse works in", "`web STEP` works in").replace("up to 8 per call", "each on a line of its own that starts with web")
-        + '\n- Example: web open example.com, then next turn web click @e5. For anything on a website use web lines, not the '
+        HELP.replace("browse works in", "`web STEP` works in").replace(
+            "up to 8 per call", "each on a line of its own that starts with web"
+        )
+        + "\n- Example: web open example.com, then next turn web click @e5. For anything on a website use web lines, not the "
         "browser on the screen, unless the user wants to see it there. The answers come back next turn.\n"
     )
 

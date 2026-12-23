@@ -66,7 +66,12 @@ def test_return_is_judged_by_what_has_the_focus():
 
 @pytest.mark.parametrize(
     "facts",
-    [{"type": "password"}, {"type": "file"}, {"type": "text", "autocomplete": "cc-number"}, {"type": "text", "label": "CVV"}],
+    [
+        {"type": "password"},
+        {"type": "file"},
+        {"type": "text", "autocomplete": "cc-number"},
+        {"type": "text", "label": "CVV"},
+    ],
 )
 def test_secrets_are_never_filled_in(facts):
     with pytest.raises(Refused):
@@ -209,7 +214,9 @@ def test_a_colleague_cannot_reach_the_browser_past_the_check(tmp_path):
 
     home = tmp_path / "home"
     browser.save_settings(home / ".colleo" / "browser", port=4999)
-    assert '(deny network-outbound (remote tcp "localhost:4999"))' in lock.profile(tmp_path / "c", tmp_path / "t", home=home)
+    assert '(deny network-outbound (remote tcp "localhost:4999"))' in lock.profile(
+        tmp_path / "c", tmp_path / "t", home=home
+    )
 
 
 # --------------------------------------------------------------- the transfer

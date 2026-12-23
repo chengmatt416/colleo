@@ -15,7 +15,15 @@ pytestmark = pytest.mark.skipif(sys.platform != "darwin", reason="macOS sandbox"
 
 @pytest.fixture
 def place(tmp_path):
-    for d in ("home/.claude/hooks", "home/.ssh", "home/.colleo", "home/Library/WebKit/ai.colleo.app.webkit", "home/Documents", "copy", "tmp"):
+    for d in (
+        "home/.claude/hooks",
+        "home/.ssh",
+        "home/.colleo",
+        "home/Library/WebKit/ai.colleo.app.webkit",
+        "home/Documents",
+        "copy",
+        "tmp",
+    ):
         (tmp_path / d).mkdir(parents=True)
     (tmp_path / "home/.ssh/id").write_text("private")
     (tmp_path / "home/.claude/settings.json").write_text("{}")
@@ -75,7 +83,9 @@ def test_a_copy_where_colleo_really_keeps_it_can_be_used(place):
         argv = lock.locked(["/bin/sh", "-c", command], mine, tmp, home=place / "home")
         return subprocess.run(argv, cwd=mine, env=lock.child_env(tmp), capture_output=True, text=True, timeout=30)
 
-    ok = run(f"cat About.md && ls && cd '{mine}' && pwd -P && echo x > new && git init -q . && git add . && git status -s")
+    ok = run(
+        f"cat About.md && ls && cd '{mine}' && pwd -P && echo x > new && git init -q . && git add . && git status -s"
+    )
     assert ok.returncode == 0 and "bakery" in ok.stdout, ok.stderr
     for command in (
         "cat ../../../phone.json",

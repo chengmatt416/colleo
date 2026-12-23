@@ -1417,7 +1417,7 @@ class Brain:
         """One step in the background browser. What it answers comes back next
         turn; after a step that failed, the browser steps after it are left out."""
         # What is filled in stays out of the log, like typed text.
-        line = re.sub(r'(web\s+fill\s+\S+\s+).*', r"\1[text]", cmd.raw, flags=re.S)[:200]
+        line = re.sub(r"(web\s+fill\s+\S+\s+).*", r"\1[text]", cmd.raw, flags=re.S)[:200]
         if self.web is None:
             said = "the browser is not installed or is switched off; use the screen"
         elif self._web_failed:

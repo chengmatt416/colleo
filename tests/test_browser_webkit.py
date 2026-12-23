@@ -20,12 +20,21 @@ from colleo.browser import bridge, engine, saver
 from colleo.browser.tool import Browser, Web
 
 ROOT = Path(__file__).resolve().parents[1]
-PROGRAM = next((p for p in (ROOT / "app/.build/out/Products/Debug/colleo-webkit", ROOT / "app/.build/debug/colleo-webkit") if p.is_file()), None)
+PROGRAM = next(
+    (
+        p
+        for p in (ROOT / "app/.build/out/Products/Debug/colleo-webkit", ROOT / "app/.build/debug/colleo-webkit")
+        if p.is_file()
+    ),
+    None,
+)
 webkit = pytest.mark.skipif(sys.platform != "darwin" or PROGRAM is None, reason="the WebKit program was not built")
 
 
 def system(**k):
-    return saver.System(**({"memory": 8 << 30, "pressure": 1, "on_battery": False, "percent": 100, "low_power": False} | k))
+    return saver.System(
+        **({"memory": 8 << 30, "pressure": 1, "on_battery": False, "percent": 100, "low_power": False} | k)
+    )
 
 
 def test_only_helpers_that_wait_for_long_lose_their_pages():
@@ -38,7 +47,9 @@ def test_only_helpers_that_wait_for_long_lose_their_pages():
 
 
 def test_both_engines_give_the_safety_check_the_same_facts():
-    patch = "\n".join(x[1:] for x in (ROOT / "browser/colleo.patch").read_text(encoding="utf-8").splitlines() if x.startswith("+"))
+    patch = "\n".join(
+        x[1:] for x in (ROOT / "browser/colleo.patch").read_text(encoding="utf-8").splitlines() if x.startswith("+")
+    )
     swift = (ROOT / "app/Sources/colleo-webkit/PageScript.swift").read_text(encoding="utf-8")
     keys = r"\b(tag|type|role|name|title|label|placeholder|id|class|autocomplete|href|editable|inframe|dialog|form|method|fields|search|password|send|submits)\b(?=:|,)"
     ours = patch[patch.index("const FACTS_OF") : patch.index("}`;")]
@@ -54,7 +65,9 @@ def test_the_bridge_reads_where_chromium_keeps_something(tmp_path):
     (folder / "IndexedDB" / "http_127.0.0.1_8080").mkdir()
     db = sqlite3.connect(folder / "LocalStorage")
     db.execute("create table maps(row_id integer primary key, storage_key blob, last_accessed integer)")
-    for n, key in enumerate((b"https://a.example/", b"https://frame.example/^0https://a.example", b"chrome://settings/")):
+    for n, key in enumerate(
+        (b"https://a.example/", b"https://frame.example/^0https://a.example", b"chrome://settings/")
+    ):
         db.execute("insert into maps(storage_key, last_accessed) values(?, ?)", (key, n))
     db.commit()
     db.close()
@@ -86,7 +99,9 @@ class Pages(http.server.BaseHTTPRequestHandler):
         body = {
             "/in": "<script>localStorage.setItem('k','v')</script>stored",
             "/form": "<label>Name <input name=n></label><form method=post><input name=q placeholder=Q><button>Delete account</button></form>",
-        }.get(self.path) or "cookies:[" + (self.headers.get("Cookie") or "") + "] <script>document.write('local:'+localStorage.getItem('k'))</script>"
+        }.get(self.path) or "cookies:[" + (
+            self.headers.get("Cookie") or ""
+        ) + "] <script>document.write('local:'+localStorage.getItem('k'))</script>"
         self.wfile.write(f"<title>t</title><body>{body}</body>".encode())
 
 

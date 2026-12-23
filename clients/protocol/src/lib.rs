@@ -88,6 +88,8 @@ pub mod ev {
     pub const TEAM_PHONE: &str = "team.phone";
     pub const PHONE_LOCAL: &str = "phone.local";
     pub const PHONE_HANDS: &str = "phone.hands";
+    pub const PHONE_FILM: &str = "phone.film";
+    pub const BROWSER_VIEW: &str = "browser.view";
     pub const REQUEST_CLOSED: &str = "request.closed";
 }
 
@@ -125,7 +127,7 @@ pub const CLIENT_TO_BRAIN: [&str; 32] = [
     ev::PLAN_REPLY,
     ev::TEAM_COMMAND,
 ];
-pub const BRAIN_TO_CLIENT: [&str; 34] = [
+pub const BRAIN_TO_CLIENT: [&str; 36] = [
     ev::SESSION_CREATED,
     ev::LABEL_UPDATED,
     ev::COMMANDS,
@@ -159,6 +161,8 @@ pub const BRAIN_TO_CLIENT: [&str; 34] = [
     ev::TEAM_PHONE,
     ev::PHONE_LOCAL,
     ev::PHONE_HANDS,
+    ev::PHONE_FILM,
+    ev::BROWSER_VIEW,
     ev::REQUEST_CLOSED,
 ];
 

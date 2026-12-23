@@ -438,7 +438,9 @@ class TeamHub:
                 raise Refused("the user is not here to allow it. Ask with ask_user and go on with other work")
             key, left = uuid.uuid4().hex, 120
             what = f"{name}: {what}"
-            yes = await s.request(key, "confirm.request", left, confirm_id=key, cmd_id=None, summary=what, countdown_s=left)
+            yes = await s.request(
+                key, "confirm.request", left, confirm_id=key, cmd_id=None, summary=what, countdown_s=left
+            )
             return yes is True
 
         async def shown(now):

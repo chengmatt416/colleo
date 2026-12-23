@@ -1629,7 +1629,20 @@ def build_parser() -> argparse.ArgumentParser:
     web = sub.add_parser("browser", help="the browser plugin: install it, sign in to websites, or remove it")
     web.add_argument(
         "action",
-        choices=["status", "install", "remove", "use", "core", "show", "hide", "sign-in", "sources", "sites", "copy", "forget"],
+        choices=[
+            "status",
+            "install",
+            "remove",
+            "use",
+            "core",
+            "show",
+            "hide",
+            "sign-in",
+            "sources",
+            "sites",
+            "copy",
+            "forget",
+        ],
     )
     web.add_argument("more", nargs="*")
     web.set_defaults(func=cmd_browser)

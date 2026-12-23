@@ -104,8 +104,14 @@ def asks_key(keys: str, facts: dict, url: str) -> str:
     if facts.get("inframe"):
         return "it presses a key in an embedded page"
     tag, kind = facts.get("tag"), facts.get("type")
-    if tag in ("button", "a", "summary") or facts.get("role") in ("button", "link", "menuitem") or kind in ("submit", "button"):
-        return asks_click(facts | {"form": (facts.get("form") or {}) and {**facts["form"], "submits": kind == "submit"}}, url)
+    if (
+        tag in ("button", "a", "summary")
+        or facts.get("role") in ("button", "link", "menuitem")
+        or kind in ("submit", "button")
+    ):
+        return asks_click(
+            facts | {"form": (facts.get("form") or {}) and {**facts["form"], "submits": kind == "submit"}}, url
+        )
     if not parts & {"enter", "return"} or "shift" in parts:
         return ""
     if tag == "textarea" or facts.get("editable"):

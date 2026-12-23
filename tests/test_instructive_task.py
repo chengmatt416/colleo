@@ -162,7 +162,14 @@ def test_an_answer_stays_known_for_the_whole_task():
     brain.feedback = []  # what every turn does after it was sent
     for turn in (2, 40):
         text = build_context(
-            task=brain.task, frame=_frame(), turn=turn, max_turns=0, held="", confirmed=[], feedback=[], answers=brain.answers
+            task=brain.task,
+            frame=_frame(),
+            turn=turn,
+            max_turns=0,
+            held="",
+            confirmed=[],
+            feedback=[],
+            answers=brain.answers,
         )
         assert '"How to sort?": "By file type"' in text and '"What subject?": "Weekly sync"' in text
         assert "never ask it again" in text

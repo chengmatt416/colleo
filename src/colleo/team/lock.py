@@ -43,7 +43,16 @@ _STEERING_DIRS = (
     ".codex/skills",
     ".codex/plugins",
 )
-_SECRET = (".ssh", ".aws", ".gnupg", ".netrc", ".config/gh", ".colleo", "Library/WebKit/ai.colleo.app.webkit", "Library/HTTPStorages/ai.colleo.app.webkit")
+_SECRET = (
+    ".ssh",
+    ".aws",
+    ".gnupg",
+    ".netrc",
+    ".config/gh",
+    ".colleo",
+    "Library/WebKit/ai.colleo.app.webkit",
+    "Library/HTTPStorages/ai.colleo.app.webkit",
+)
 
 
 class LockUnavailable(RuntimeError):
