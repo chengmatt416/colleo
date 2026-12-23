@@ -49,10 +49,13 @@ import Testing
         let film = try #require(PhoneFilm(capturer: source, fps: 60, out: { box.add($0) }, failed: {}))
         #expect(film.startEncoder(2560, 1600))
         let papers = (0..<20).map { Self.paper(2560, 1600, step: $0) }
-        for p in papers {
-            film.give(p)
+        // A busy machine drops pictures on purpose: go on until enough arrived, not for a fixed time.
+        let end = ContinuousClock.now + .seconds(30)
+        for i in 0... where i < papers.count || (box.all.count < 12 && ContinuousClock.now < end) {
+            film.give(papers[i % papers.count])
             try await Task.sleep(nanoseconds: 33_000_000)
             for d in box.all { film.seen(Self.head(d)["n"] as? Int, key: false) }
+            if i >= papers.count - 1, box.all.count >= 12 || ContinuousClock.now >= end { break }
         }
         try await Task.sleep(nanoseconds: 900_000_000)
         let heads = box.all.map(Self.head)

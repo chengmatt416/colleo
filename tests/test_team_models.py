@@ -22,6 +22,8 @@ LISTS = {
     "codex": [("gpt-6-luna", "GPT-6-Luna")],
 }
 
+mac = pytest.mark.skipif(sys.platform == "win32", reason="colleagues need macOS")
+
 
 @pytest.mark.parametrize(
     "text, now, then",
@@ -106,6 +108,7 @@ def test_the_lists_come_from_the_tools_themselves(tmp_path):
     asyncio.run(go())
 
 
+@mac
 def test_a_switch_in_the_middle_goes_on_with_the_new_tool(world):  # noqa: F811
     w = world
 
@@ -133,6 +136,7 @@ def test_a_switch_in_the_middle_goes_on_with_the_new_tool(world):  # noqa: F811
     run(go())
 
 
+@mac
 def test_a_tool_that_does_not_stop_is_ended(world, monkeypatch):  # noqa: F811
     w = world
     monkeypatch.setattr("colleo.team.office.SWAP_S", 0.1)
@@ -164,6 +168,7 @@ def test_a_tool_that_does_not_stop_is_ended(world, monkeypatch):  # noqa: F811
     run(go())
 
 
+@mac
 def test_a_switch_answers_the_question_of_a_used_up_plan(world):  # noqa: F811
     w = world
 
@@ -187,6 +192,7 @@ def test_a_switch_answers_the_question_of_a_used_up_plan(world):  # noqa: F811
     run(go())
 
 
+@mac
 def test_the_team_stays_after_a_merge(world):  # noqa: F811
     w = world
 
@@ -235,6 +241,7 @@ def test_the_team_stays_after_a_merge(world):  # noqa: F811
     run(go())
 
 
+@mac
 def test_a_conversation_belongs_to_the_tool_that_had_it(world):  # noqa: F811
     w = world
 
