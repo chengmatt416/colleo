@@ -81,7 +81,18 @@ pub fn main(args: &[String]) -> i32 {
 }
 
 /// One running app: the name to show and pass back, and its process.
-pub fn describe(candidates: Vec<crate::target::Candidate>) -> serde_json::Value {
+/// Parts of the desktop that are on the accessibility bus as apps are. Their
+/// names in /proc end after 15 characters.
+const DESKTOP: [&str; 5] = [
+    "gnome-shell",
+    "mutter-x11-fram", // the title bars of X11 apps
+    "xdg-desktop-por",
+    "gsd-",
+    "ibus-",
+];
+
+/// The apps to pick from; `active`: the processes whose window has the keyboard.
+pub fn describe(candidates: Vec<crate::target::Candidate>, active: &[u32]) -> serde_json::Value {
     let me = std::process::id();
     let mut apps: Vec<(String, u32)> = Vec::new();
     for c in crate::target::merge(candidates) {
@@ -90,14 +101,15 @@ pub fn describe(candidates: Vec<crate::target::Candidate>) -> serde_json::Value 
         let Some(name) = c.names.iter().max_by_key(|n| n.chars().count()) else {
             continue;
         };
+        let desktop = |n: &String| DESKTOP.iter().any(|d| n.starts_with(d));
         let own = c.names.iter().any(|n| n.to_lowercase().contains("colleo"));
-        if c.binding.pid != me && !own {
+        if c.binding.pid != me && !own && !c.names.iter().any(desktop) {
             apps.push((name.clone(), c.binding.pid));
         }
     }
     apps.sort_by_key(|(n, _)| n.to_lowercase());
     apps.into_iter()
-        .map(|(name, pid)| serde_json::json!({ "name": name, "pid": pid }))
+        .map(|(name, pid)| serde_json::json!({ "name": name, "pid": pid, "active": active.contains(&pid) }))
         .collect()
 }
 
@@ -125,14 +137,20 @@ mod tests {
             binding: TargetBinding { pid, start_time: 1 },
             names: names.iter().map(|n| n.to_string()).collect(),
         };
-        let v = describe(vec![
+        let all = vec![
             c(9, &["gedit", "Text Editor"]),
             c(8, &["python3", "ai.colleo.app"]),
             c(7, &["Calculator"]),
-        ]);
+            c(6, &["mutter-x11-fram", "mutter-x11-frames"]),
+            c(5, &["xdg-desktop-por", "xdg-desktop-portal-gnome"]),
+        ];
+        let v = describe(all, &[5, 9]);
         assert_eq!(
             v,
-            serde_json::json!([{"name": "Calculator", "pid": 7}, {"name": "Text Editor", "pid": 9}])
+            serde_json::json!([
+                {"name": "Calculator", "pid": 7, "active": false},
+                {"name": "Text Editor", "pid": 9, "active": true}
+            ])
         );
     }
 }

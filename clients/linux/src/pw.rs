@@ -24,7 +24,7 @@ use pw::spa::pod::Pod;
 
 use crate::pixels::PixelFormat;
 use crate::portal::{
-    FIRST_FRAME_TIMEOUT, Link, RemoteNode, Stream, crop, link_target, publish_frame, stream_failed,
+    FIRST_FRAME_TIMEOUT, Link, RemoteNode, Stream, crop, goes_on, link_target, publish_frame, stream_failed,
     wait_for_first_frame,
 };
 use crate::portal_dbus::{FrameSource, RawFrame};
@@ -286,6 +286,8 @@ struct Negotiated {
     /// The format carries the linear modifier, so a DMA-BUF buffer is rows
     /// of pixels. A DMA-BUF under any other format is not read.
     linear: bool,
+    /// The crop past which the picture was seen to go on (`portal::finer`).
+    short: Option<[u32; 2]>,
 }
 
 impl PipeWireFrames {
@@ -318,6 +320,7 @@ impl PipeWireFrames {
                 // Stop works from here on, the registry roundtrip included.
                 let quit = mainloop.clone();
                 let _stop = stop_rx.attach(mainloop.loop_(), move |_| quit.quit());
+                let finer = portal_stream.finer;
                 let link = match remote_nodes(&mainloop, &core) {
                     Ok(Some(remote)) => link_target(&portal_stream, &remote),
                     Ok(None) => return,
@@ -355,6 +358,7 @@ impl PipeWireFrames {
                         format: None,
                         size: [0, 0],
                         linear: false,
+                        short: None,
                     })
                     .state_changed(move |_, _, _, new| {
                         // Format negotiation failing ("no more input formats",
@@ -399,7 +403,12 @@ impl PipeWireFrames {
                         let stride = if stride > 0 { stride as usize } else { w as usize * 4 };
                         let canvas = [w, h];
                         let (at, part) = part.unwrap_or(([0, 0], canvas));
-                        let [x, y, w, h] = crop(at, part, canvas);
+                        let [x, y, mut w, mut h] = crop(at, part, canvas);
+                        let said = [w, h];
+                        if let Some(f) = finer {
+                            let grown = |v: u32, most: u32| ((f64::from(v) * f).round() as u32).min(most);
+                            (w, h) = (grown(w, canvas[0] - x), grown(h, canvas[1] - y));
+                        }
                         let offset = start + y as usize * stride + x as usize * 4;
                         let needed = stride * (h as usize - 1) + w as usize * 4;
                         let data = if let Some(bytes) = d.data() {
@@ -417,6 +426,13 @@ impl PipeWireFrames {
                         } else {
                             return;
                         };
+                        if [w, h] != said && n.short != Some(said) {
+                            if goes_on(&data, stride, said, [w, h]) {
+                                n.short = Some(said);
+                            } else {
+                                [w, h] = said;
+                            }
+                        }
                         let frame = RawFrame {
                             width: w,
                             height: h,

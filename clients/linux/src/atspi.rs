@@ -179,6 +179,11 @@ pub trait Source {
     fn grab_focus(&mut self, obj: &ObjRef) -> Result<(), String>;
     /// EditableText.InsertText at the caret (the end when there is none).
     fn insert_text(&mut self, obj: &ObjRef, text: &str) -> Result<(), String>;
+    /// Have an app that keeps its tree to itself until it is asked show it.
+    /// False: it has windows and still says nothing of what is in them.
+    fn wake(&mut self, _app: &ObjRef) -> bool {
+        true
+    }
     /// The app cannot say where on the screen its elements are (GTK 4 answers
     /// 0 0 for each), only where in their window.
     fn within_window_only(&mut self, _app: &ObjRef) -> bool {
@@ -217,21 +222,106 @@ pub struct Placed {
     pub rect: [i32; 4],
 }
 
-/// Where the window called `title` of `size` starts on the screen: the one
-/// with that title nearest in size, else any nearest in size. Without a list
-/// (Wayland names no positions) it is centered in what the frame shows.
-pub fn window_origin(placed: &[Placed], title: &str, size: [i32; 2], region: [f64; 4]) -> [i32; 2] {
-    let off = |p: &&Placed| (p.rect[2] - size[0]).abs() + (p.rect[3] - size[1]).abs();
-    let named = placed.iter().filter(|p| p.title == title).min_by_key(off);
-    match named.or_else(|| placed.iter().min_by_key(off)) {
-        Some(p) => [p.rect[0], p.rect[1]],
-        None => [
-            (region[0] + (region[2] - size[0] as f64) / 2.0).round() as i32,
-            (region[1] + (region[3] - size[1] as f64) / 2.0).round() as i32,
-        ],
+/// The windows of a process, and how the picture shows them: `from` is the
+/// place of its corner in the coordinates of `placed`, `scale` its pixels per
+/// one of theirs. The whole screen starts at 0 0; on Wayland the picture is one
+/// window, and only an app that still speaks X11 knows places on the screen.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Layout {
+    pub placed: Vec<Placed>,
+    pub from: [i32; 2],
+    pub scale: f64,
+}
+
+impl Layout {
+    pub fn screen(placed: Vec<Placed>) -> Layout {
+        Layout {
+            placed,
+            from: [0, 0],
+            scale: 1.0,
+        }
+    }
+
+    /// The layout of a picture of `size` that shows the one of `windows` that
+    /// fits it best. Each comes with its outer place, frame and shadow included.
+    pub fn of_one(windows: Vec<([i32; 4], Placed)>, size: [f64; 2]) -> Option<Layout> {
+        let scale = |r: &[i32; 4], i: usize| size[i] / f64::from(r[i + 2].max(1));
+        // The same shape first; of two such, the one of the same size.
+        let off = |r: &[i32; 4]| (scale(r, 0) - scale(r, 1)).abs() + 0.1 * (scale(r, 0) - 1.0).abs();
+        let shown = windows
+            .iter()
+            .map(|(r, _)| *r)
+            .min_by(|a, b| off(a).total_cmp(&off(b)))?;
+        Some(Layout {
+            from: [shown[0], shown[1]],
+            scale: scale(&shown, 0),
+            placed: windows.into_iter().map(|(_, p)| p).collect(),
+        })
     }
 }
 
+/// The one of `placed` that an app calls `title` and gives `size`: the one with
+/// that title nearest in size, else any nearest in size.
+fn window<'a>(placed: &'a [Placed], title: &str, size: [i32; 2]) -> Option<&'a Placed> {
+    let off = |p: &&Placed| (p.rect[2] - size[0]).abs() + (p.rect[3] - size[1]).abs();
+    let named = placed.iter().filter(|p| p.title == title).min_by_key(off);
+    named.or_else(|| placed.iter().min_by_key(off))
+}
+
+/// The way from the places an app gives in one of its windows to the picture.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Way {
+    /// Pixels per one of the app's: on a fine screen GTK 3 and Chrome count in
+    /// points, while X11 has its windows in pixels.
+    unit: f64,
+    origin: [i32; 2],
+    from: [i32; 2],
+    scale: f64,
+}
+
+impl Way {
+    /// For the window called `title` that the app says has `size`. `within`: it
+    /// gives places in that window. Without a layout (Wayland names no
+    /// positions) the window is centered in the `region` the picture shows.
+    pub fn of(layout: Option<&Layout>, within: bool, title: &str, size: [i32; 2], region: [f64; 4]) -> Way {
+        // One larger than the screen is cut at its far end.
+        let middle = |i: usize| (region[i] + ((region[i + 2] - f64::from(size[i])) / 2.0).max(0.0)).round() as i32;
+        let found = layout.and_then(|l| window(&l.placed, title, size));
+        let unit = found.map_or(1, |p| (f64::from(p.rect[2]) / f64::from(size[0].max(1))).round() as i32);
+        let origin = match found {
+            _ if !within => [0, 0],
+            Some(p) => [p.rect[0], p.rect[1]],
+            None => [middle(0), middle(1)],
+        };
+        Way {
+            unit: f64::from(unit.clamp(1, 4)),
+            origin,
+            from: layout.map_or([0, 0], |l| l.from),
+            scale: layout.map_or(1.0, |l| l.scale),
+        }
+    }
+
+    pub fn place(&self, [x, y, w, h]: [i32; 4]) -> [i32; 4] {
+        let s = |v: i32, by: i32| ((f64::from(v) * self.unit + f64::from(by)) * self.scale).round() as i32;
+        let at = |v: i32, i: usize| s(v, self.origin[i] - self.from[i]);
+        [at(x, 0), at(y, 1), s(w, 0), s(h, 0)]
+    }
+
+    /// The way for what is in a page. On a fine screen Chrome gives the places
+    /// of its own buttons in points and those in a page in pixels; the `page`
+    /// fills the panel it is in, and so tells how many go into one.
+    pub fn into_page(&self, page: [i32; 4], panel: [i32; 4]) -> Way {
+        let [across, down] = [2, 3].map(|i| f64::from(page[i]) / f64::from(panel[i].max(1)));
+        let finer = across > 1.05 && (across - down).abs() < 0.02 * across;
+        Way {
+            unit: if finer { self.unit / across } else { self.unit },
+            ..self.clone()
+        }
+    }
+}
+
+/// The role of a page in a browser.
+pub const PAGE: &str = "document web";
 pub const MAX_NODES: usize = 3000;
 pub const MAX_DEPTH: usize = 48;
 pub const MAX_TEXT: i32 = 500;
@@ -313,9 +403,11 @@ struct Walk<'a> {
     frame: [u32; 2],
     nodes: usize,
     listed: Vec<Listed>,
-    placed: Option<Vec<Placed>>,
-    /// Where the window being read starts, for an app that only knows places in its window.
-    origin: Option<[i32; 2]>,
+    layout: Option<Layout>,
+    /// From the places in the window being read to the picture.
+    way: Option<Way>,
+    /// What is read is in a page.
+    paged: bool,
     within: bool,
 }
 
@@ -333,25 +425,36 @@ impl Walk<'_> {
         ok
     }
 
-    fn node(&mut self, obj: &ObjRef, depth: usize) -> Option<Accessible> {
+    /// `around`: where the app says the one it is in has its place.
+    fn node(&mut self, obj: &ObjRef, depth: usize, around: Option<[i32; 4]>) -> Option<Accessible> {
         if depth > MAX_DEPTH || self.nodes >= MAX_NODES {
             return None;
         }
         self.nodes += 1;
         let mut info = self.src.info(obj).ok()?;
         if self.within && info.extents.is_some() {
-            let e = self.src.window_extents(obj).unwrap_or_default();
-            if depth == 1 {
-                let placed = self.placed.as_deref().unwrap_or_default();
-                self.origin = Some(window_origin(placed, &info.name, [e[2], e[3]], self.region));
-            }
-            let [x, y] = self.origin.unwrap_or_default();
-            info.extents = Some([e[0] + x, e[1] + y, e[2], e[3]]);
+            info.extents = Some(self.src.window_extents(obj).unwrap_or_default());
+        }
+        if depth == 1 {
+            let [_, _, w, h] = info.extents.unwrap_or_default();
+            let way = Way::of(self.layout.as_ref(), self.within, &info.name, [w, h], self.region);
+            self.way = Some(way);
         }
         // The application root has no SHOWING state; below it, hidden
         // subtrees (other tabs, closed menus) are skipped.
         if depth > 0 && !has_state(&info.states, state::SHOWING) {
             return None;
+        }
+        let said = info.extents;
+        let outside = (self.way.clone(), self.paged);
+        if !self.paged && info.role_name == PAGE {
+            self.paged = true;
+            if let (Some(way), Some(page), Some(panel)) = (&self.way, said, around) {
+                self.way = Some(way.into_page(page, panel));
+            }
+        }
+        if let Some(way) = &self.way {
+            info.extents = info.extents.map(|e| way.place(e));
         }
         let secure = info.secure();
         let rect = info
@@ -396,9 +499,12 @@ impl Walk<'_> {
             if child.bus != obj.bus && !self.owned_by_target(&child.bus) {
                 continue;
             }
-            if let Some(c) = self.node(&child, depth + 1) {
+            if let Some(c) = self.node(&child, depth + 1, said) {
                 a.children.push(c);
             }
+        }
+        if self.paged && !outside.1 {
+            (self.way, self.paged) = outside;
         }
         Some(a)
     }
@@ -412,7 +518,7 @@ pub fn read_tree(
     probe: &dyn ProcessProbe,
     region: [f64; 4],
     frame: [u32; 2],
-    placed: Option<Vec<Placed>>,
+    layout: Option<Layout>,
 ) -> Result<(Vec<AxNode>, Vec<Listed>), String> {
     let apps = target_apps(src, target, probe)?;
     let buses = apps.iter().map(|a| (a.bus.clone(), true)).collect();
@@ -425,15 +531,17 @@ pub fn read_tree(
         frame,
         nodes: 0,
         listed: Vec::new(),
-        placed,
-        origin: None,
+        layout,
+        way: None,
+        paged: false,
         within: false,
     };
     let mut roots = Vec::new();
     for app in &apps {
-        // Wayland tells no app where its windows are, so none can say it.
-        w.within = w.placed.is_none() || w.src.within_window_only(app);
-        if let Some(a) = w.node(app, 0) {
+        w.src.wake(app);
+        // Wayland tells its apps nothing of where their windows are, so none can say it.
+        w.within = w.layout.is_none() || w.src.within_window_only(app);
+        if let Some(a) = w.node(app, 0, None) {
             roots.push(to_ax(&a, target));
         }
     }
@@ -698,6 +806,8 @@ pub mod tests {
         pub acted: Vec<(String, ObjRef)>,
         /// As GTK 4: 0 0 on the screen, the fixture's places within its window at 100 100.
         pub gtk4: bool,
+        /// As Chrome before anyone asked for its tree.
+        pub asleep: bool,
         /// Answers `passwords`.
         pub searches: bool,
     }
@@ -886,6 +996,9 @@ pub mod tests {
             })
         }
 
+        fn wake(&mut self, _app: &ObjRef) -> bool {
+            !self.asleep
+        }
         fn within_window_only(&mut self, _app: &ObjRef) -> bool {
             self.gtk4
         }
@@ -951,7 +1064,7 @@ pub mod tests {
             &probe,
             [100.0, 100.0, 400.0, 300.0],
             [800, 600],
-            Some(vec![]),
+            Some(Layout::screen(vec![])),
         )
         .unwrap();
         assert!(
@@ -1005,8 +1118,15 @@ pub mod tests {
             pid: 10,
             start_time: 99,
         };
-        let (roots, listed) =
-            read_tree(&mut bus, reused, &probe, [0.0, 0.0, 10.0, 10.0], [10, 10], Some(vec![])).unwrap();
+        let (roots, listed) = read_tree(
+            &mut bus,
+            reused,
+            &probe,
+            [0.0, 0.0, 10.0, 10.0],
+            [10, 10],
+            Some(Layout::screen(vec![])),
+        )
+        .unwrap();
         assert!(roots.is_empty() && listed.is_empty() && bus.info_reads.is_empty());
     }
 
@@ -1054,7 +1174,7 @@ pub mod tests {
             &probe,
             [100.0, 100.0, 400.0, 300.0],
             [400, 300],
-            Some(vec![]),
+            Some(Layout::screen(vec![])),
         )
         .unwrap();
         let (table, _) = element_table(&roots, target, [400, 300]);
@@ -1101,13 +1221,27 @@ pub mod tests {
             at("Colleo Fixture", [900, 500, 402, 300]),
         ];
         // The frame shows 10 px around the window (its shadow).
-        for (placed, region) in [
-            (Some(two), [890.0, 490.0, 420.0, 320.0]),
+        let framed = |p: &Placed| {
+            (
+                [p.rect[0] - 10, p.rect[1] - 10, p.rect[2] + 18, p.rect[3] + 20],
+                p.clone(),
+            )
+        };
+        let one = Layout::of_one(two.iter().map(framed).collect(), [420.0, 320.0]);
+        assert_eq!(
+            one.as_ref().map(|l| l.from),
+            Some([890, 490]),
+            "the window of that size"
+        );
+        assert_eq!(Layout::of_one(vec![], [420.0, 320.0]), None);
+        for (layout, region) in [
+            (Some(Layout::screen(two)), [890.0, 490.0, 420.0, 320.0]),
+            (one, [0.0, 0.0, 420.0, 320.0]),  // Wayland, an app that speaks X11
             (None, [0.0, 0.0, 420.0, 320.0]), // Wayland: no list
         ] {
             let mut bus = FakeBus::fixture();
             bus.gtk4 = true;
-            let (roots, _) = read_tree(&mut bus, target, &probe, region, [420, 320], placed).unwrap();
+            let (roots, _) = read_tree(&mut bus, target, &probe, region, [420, 320], layout).unwrap();
             let (table, _) = element_table(&roots, target, [420, 320]);
             let go = table.iter().find(|e| e.title.as_deref() == Some("Go")).unwrap();
             assert_eq!([go.x, go.y, go.w, go.h], [20, 80, 80, 30]);

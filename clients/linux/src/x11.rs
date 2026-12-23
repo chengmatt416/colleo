@@ -28,7 +28,7 @@ use x11rb::protocol::xtest::ConnectionExt as _;
 use x11rb::rust_connection::RustConnection;
 use x11rb::wrapper::ConnectionExt as _;
 
-use crate::atspi::Placed;
+use crate::atspi::{Layout, Placed};
 use crate::hotkeys::{Bindings, Pressed};
 use crate::input::{self, Op};
 use crate::keysyms;
@@ -152,6 +152,21 @@ impl X11 {
 
     /// The visible windows of `pid`, each without the shadow its app draws around it.
     pub fn placed(&self, pid: u32) -> Vec<Placed> {
+        self.windows_of(pid).into_iter().map(|(_, p)| p).collect()
+    }
+
+    /// Wayland shares one window in a picture of `size`. For an app that speaks
+    /// X11 there: how that picture shows its windows. None: it has none here.
+    pub fn streamed(&self, pid: u32, size: [f64; 2]) -> Option<Layout> {
+        let outer = |w: X11Window| {
+            let at = self.conn.get_geometry(w.frame).ok()?.reply().ok()?;
+            Some([at.x as i32, at.y as i32, at.width as i32, at.height as i32])
+        };
+        let windows = self.windows_of(pid).into_iter();
+        Layout::of_one(windows.filter_map(|(w, p)| Some((outer(w)?, p))).collect(), size)
+    }
+
+    fn windows_of(&self, pid: u32) -> Vec<(X11Window, Placed)> {
         let mine = |w: &X11Window| w.pid == Some(pid) && w.viewable && !w.hidden;
         self.list()
             .into_iter()
@@ -159,10 +174,11 @@ impl X11 {
             .map(|w| {
                 let shadow = self.prop32(w.id, self.atoms.frame_extents, AtomEnum::CARDINAL, 4);
                 let [l, r, t, b] = <[u32; 4]>::try_from(shadow).unwrap_or_default().map(|v| v as i32);
-                Placed {
+                let placed = Placed {
                     title: self.title(w.id),
                     rect: [w.rect[0] + l, w.rect[1] + t, w.rect[2] - l - r, w.rect[3] - t - b],
-                }
+                };
+                (w, placed)
             })
             .collect()
     }
@@ -688,7 +704,7 @@ impl X11Capture {
         if pid == std::os::unix::process::parent_id() {
             return Ok(()); // Colleo's own window, which is not in the frame
         }
-        self.covered = secure::black_out(canvas, region, &mask.fields(pid)?.rects);
+        self.covered = secure::black_out(canvas, region, &mask.fields(pid, [region[2], region[3]])?.rects);
         Ok(())
     }
 }

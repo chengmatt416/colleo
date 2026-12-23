@@ -82,7 +82,7 @@ class TeamWindows:
         return next(d["monitor"] for d in all_ if d["key"] == key)
 
     def reserved(self):
-        """The displays agents leave alone, as the client counts: in pixels."""
+        """The displays agents leave alone, as the client counts."""
         all_, _, _, keys = self.plan()
         k = self.ui.scale
         return [[d[n] * k for n in ("x", "y", "w", "h")] for d in all_ if d["key"] in keys]

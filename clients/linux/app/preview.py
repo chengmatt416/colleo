@@ -56,7 +56,7 @@ class Preview:
             self.agent = ui.agent_cursor = None
         show = wanted(
             ui.settings["showPreview"], app.mode, bool(app.current), app.hands_on, app.preview_dismissed,
-            self.agent, ui.last_pid,
+            self.agent, 0 if ui.unseen else ui.last_pid,
         )  # fmt: skip
         if show and not self.view.shown:
             self.place()

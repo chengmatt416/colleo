@@ -9,9 +9,10 @@
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::rc::Rc;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use colleo_client_core::backend::{Capture, Frame};
 use colleo_client_core::privacy::{CapturePlan, TargetBinding, WindowInfo};
@@ -159,6 +160,39 @@ impl Portal {
         Self::session_handle(&r)
     }
 
+    /// The monitors as GNOME lays them out; none from another desktop.
+    fn monitors(&self) -> Vec<portal::Monitor> {
+        type Spec = (String, String, String, String);
+        type Mode = (String, i32, i32, f64, f64, Vec<f64>, HashMap<String, OwnedValue>);
+        type Physical = (Spec, Vec<Mode>, HashMap<String, OwnedValue>);
+        type Logical = (i32, i32, f64, u32, bool, Vec<Spec>, HashMap<String, OwnedValue>);
+        type State = (u32, Vec<Physical>, Vec<Logical>, HashMap<String, OwnedValue>);
+        const DISPLAYS: &str = "org.gnome.Mutter.DisplayConfig";
+        let path = "/org/gnome/Mutter/DisplayConfig";
+        let asked = self
+            .conn
+            .call_method(Some(DISPLAYS), path, Some(DISPLAYS), "GetCurrentState", &());
+        let state = asked.ok().and_then(|m| m.body().deserialize::<State>().ok());
+        let Some((_, physical, logical, props)) = state else {
+            return Vec::new();
+        };
+        // 2: laid out in pixels, so nothing is to be turned into points.
+        if props.get("layout-mode").and_then(|v| u32::try_from(v).ok()) == Some(2) {
+            return Vec::new();
+        }
+        let current = |m: &&Mode| matches!(m.6.get("is-current").map(|v| &**v), Some(Value::Bool(true)));
+        let size = |(x, y, scale, transform, _, of, _): Logical| {
+            let (_, modes, _) = physical.iter().find(|p| Some(&p.0) == of.first())?;
+            let mode = modes.iter().find(current)?;
+            let (w, h) = (f64::from(mode.1) / scale, f64::from(mode.2) / scale);
+            // Odd ones are turned by a quarter.
+            let size = if transform % 2 == 1 { [h, w] } else { [w, h] };
+            let place = [x, y];
+            Some(portal::Monitor { place, size, scale })
+        };
+        logical.into_iter().filter_map(size).collect()
+    }
+
     /// Start a screencast (and, for drive mode, remote input in the same
     /// session). Shows the compositor's picker.
     pub fn start(mut self, private: bool, remote: bool) -> Result<PortalSession, String> {
@@ -201,7 +235,15 @@ impl Portal {
         o.insert("handle_token", Value::from(token.as_str()));
         let results = self.request(if remote { RD } else { SC }, "Start", &token, &(&handle, "", o))?;
         let streams = results.get("streams").map(|v| parse_streams(v)).unwrap_or_default();
-        let stream = streams.into_iter().next().ok_or("the portal started no stream")?;
+        let mut stream = streams.into_iter().next().ok_or("the portal started no stream")?;
+        if private && let Some(size) = stream.size {
+            let monitors = self.monitors();
+            stream.finer = portal::finer(size, &monitors);
+            stream.size = Some(portal::logical(size, &monitors));
+        }
+        if !private {
+            stream.per_point = portal::per_point(&stream, &self.monitors());
+        }
         // GNOME's dialog has a switch for this, off at first: without it every
         // click would fail later.
         let devices = results.get("devices").and_then(|v| u32::try_from(v).ok()).unwrap_or(0);
@@ -474,7 +516,8 @@ impl Capture for PortalCapture {
             (true, _) => return Err("Private mode without a window stream".into()),
         };
         if let Some(mask) = &self.mask {
-            let fields = mask.fields(self.target.map_or(secure::ACTIVE, |t| t.pid))?;
+            let [_, _, w, h] = self.bounds().ok_or("unknown stream size")?;
+            let fields = mask.fields(self.target.map_or(secure::ACTIVE, |t| t.pid), [w, h])?;
             // A window stream shows its window from the corner; on a whole
             // screen nobody says where a window is, so the frame is held.
             if self.target.is_none() && fields.focused {
@@ -504,12 +547,20 @@ impl Capture for PortalCapture {
 pub struct RemoteInput {
     session: Rc<PortalSession>,
     clipboard: Option<Clipboard>,
+    /// Where the pointer was last sent, and the buttons held there.
+    last: Option<[f64; 2]>,
+    down: u32,
 }
 
 impl RemoteInput {
     pub fn new(session: Rc<PortalSession>) -> Self {
         let clipboard = session.clipboard.then(|| Clipboard::new(&session).ok()).flatten();
-        RemoteInput { session, clipboard }
+        RemoteInput {
+            session,
+            clipboard,
+            last: None,
+            down: 0,
+        }
     }
 }
 
@@ -537,22 +588,33 @@ impl input::Post for RemoteInput {
     fn op(&mut self, op: Op) -> Result<(), String> {
         let s = &self.session;
         let handle = ObjectPath::from(&s.handle);
-        let origin = s.stream.position.unwrap_or([0, 0]);
         match op {
-            Op::Motion { x, y } => s.notify(
-                "NotifyPointerMotionAbsolute",
-                &(
-                    &handle,
-                    Options::new(),
-                    s.stream.node,
-                    x - origin[0] as f64,
-                    y - origin[1] as f64,
-                ),
-            )?,
-            Op::Button { button, press } => s.notify(
-                "NotifyPointerButton",
-                &(&handle, Options::new(), keysyms::evdev_button(button), press as u32),
-            )?,
+            Op::Motion { x, y } => {
+                let (put, rest) = s.stream.pointer(x, y);
+                // Not in two steps with a button down: it would draw both.
+                let drag = self.last.filter(|_| self.down > 0 && s.stream.per_point.is_some());
+                let rest = match drag {
+                    Some(from) => Some([x - from[0], y - from[1]]),
+                    None => {
+                        let body = (&handle, Options::new(), s.stream.node, put[0], put[1]);
+                        s.notify("NotifyPointerMotionAbsolute", &body)?;
+                        rest
+                    }
+                };
+                if let Some([dx, dy]) = rest {
+                    s.notify("NotifyPointerMotion", &(&handle, Options::new(), dx, dy))?;
+                }
+                self.last = Some([x, y]);
+            }
+            Op::Button { button, press } => {
+                let body = (&handle, Options::new(), keysyms::evdev_button(button), press as u32);
+                s.notify("NotifyPointerButton", &body)?;
+                self.down = if press {
+                    self.down + 1
+                } else {
+                    self.down.saturating_sub(1)
+                };
+            }
             Op::Scroll { x_button, count } => {
                 let axis: u32 = if x_button >= 6 { 1 } else { 0 };
                 let steps = if x_button == 4 || x_button == 6 {
@@ -638,6 +700,8 @@ struct Clipboard {
     offer: Arc<Mutex<Offer>>,
     /// The types of what another app copied; None while the clipboard is ours.
     theirs: Arc<Mutex<Option<Vec<String>>>>,
+    /// How often it changed hands.
+    changes: Arc<AtomicU32>,
     fetched: Receiver<()>,
 }
 
@@ -654,15 +718,17 @@ impl Clipboard {
             .cache_properties(CacheProperties::No)
             .build()
             .map_err(e)?;
-        let changes = proxy.receive_signal("SelectionOwnerChanged").map_err(e)?;
+        let owners = proxy.receive_signal("SelectionOwnerChanged").map_err(e)?;
         let transfers = proxy.receive_signal("SelectionTransfer").map_err(e)?;
         let (offer, theirs) = (Arc::new(Mutex::new(Offer::default())), Arc::new(Mutex::new(None)));
         let (told, fetched) = channel();
+        let changes = Arc::new(AtomicU32::new(0));
+        let count = changes.clone();
         let (known, ours) = (theirs.clone(), handle.clone());
         let thread = |name: &str| std::thread::Builder::new().name(name.into());
         thread("colleo-clipboard-owner")
             .spawn(move || {
-                for msg in changes {
+                for msg in owners {
                     if let Ok((h, o)) = msg
                         .body()
                         .deserialize::<(OwnedObjectPath, HashMap<String, OwnedValue>)>()
@@ -670,6 +736,7 @@ impl Clipboard {
                     {
                         let own = matches!(o.get("session_is_owner").map(|v| &**v), Some(Value::Bool(true)));
                         *lock(&known) = (!own).then(|| o.get("mime_types").map(|v| strings(v)).unwrap_or_default());
+                        count.fetch_add(1, Ordering::SeqCst);
                     }
                 }
             })
@@ -711,6 +778,7 @@ impl Clipboard {
             handle,
             offer,
             theirs,
+            changes,
             fetched,
         })
     }
@@ -768,18 +836,41 @@ impl Clipboard {
         Some(Offer { types, data })
     }
 
+    /// Offer `text`; answers what the user had. When they copied something a
+    /// moment before, the clipboard goes to that app instead, and its text would
+    /// be pasted: then once more, with what is there now.
+    fn offer(&self, text: &str) -> Result<Option<Offer>, String> {
+        let ours = || lock(&self.theirs).is_none() && !lock(&self.offer).types.is_empty();
+        if !ours() {
+            std::thread::sleep(Duration::from_millis(150)); // word of a copy just made
+        }
+        for _ in 0..4 {
+            let mine = ours();
+            let before = if mine {
+                Some(lock(&self.offer).clone())
+            } else {
+                self.read()
+            };
+            let was = self.changes.load(Ordering::SeqCst);
+            self.set(Offer::text(text))?;
+            // The app in front hears of the new clipboard a moment later.
+            std::thread::sleep(Duration::from_millis(80));
+            let until = Instant::now() + Duration::from_millis(300);
+            let told = || self.changes.load(Ordering::SeqCst) != was;
+            while !told() && lock(&self.theirs).is_some() && Instant::now() < until {
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            // Not every desktop tells whose it is now.
+            if !told() || lock(&self.theirs).is_none() {
+                return Ok(before);
+            }
+        }
+        Err("another app keeps the clipboard".into())
+    }
+
     /// Offer `text`, `paste` it, and give the user's own back.
     fn lend(&self, text: &str, paste: impl FnOnce() -> Result<(), String>) -> Result<(), String> {
-        let mine = || lock(&self.theirs).is_none() && !lock(&self.offer).types.is_empty();
-        let before = if mine() {
-            Some(lock(&self.offer).clone())
-        } else {
-            self.read()
-        };
-        while self.fetched.try_recv().is_ok() {}
-        self.set(Offer::text(text))?;
-        // The app in front hears of the new clipboard a moment later.
-        std::thread::sleep(Duration::from_millis(80));
+        let before = self.offer(text)?;
         while self.fetched.try_recv().is_ok() {} // a clipboard manager reads it at once
         let pasted = paste().and_then(|()| {
             self.fetched

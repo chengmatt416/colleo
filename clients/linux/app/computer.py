@@ -201,8 +201,12 @@ class Client:
             self.process.kill()
 
 
+# Parts of the desktop that say "active" as apps do; /proc cuts names after 15 characters.
+DESKTOP = ("gnome-shell", "mutter-x11-fram", "xdg-desktop-por", "gsd-", "ibus-")
+
+
 def apps(run=launcher):
-    """The running apps: [{"name", "pid"}]."""
+    """The running apps: [{"name", "pid", "active"}]."""
     try:
         out = subprocess.run([run(), "client", "apps"], capture_output=True, timeout=5).stdout
         return json.loads(out)

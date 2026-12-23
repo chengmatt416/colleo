@@ -93,6 +93,8 @@ pub struct Real {
     /// Why no monitor started; folded into the "needs a way to stop" refusal
     /// so a portal error (for example "An app id is required") is visible.
     pub monitor_error: Option<String>,
+    /// The pointer can be lent to a Background task (`Hello::takeover`).
+    pub lent: bool,
 }
 
 /// Acting modes need a way for the user to stop the agent.
@@ -181,7 +183,8 @@ pub fn main() -> i32 {
         Some("app") => return app::main(&args[1..]),
         #[cfg(target_os = "linux")]
         Some("apps") => {
-            println!("{}", app::describe(linux::running_apps()));
+            let (apps, active) = linux::running_apps();
+            println!("{}", app::describe(apps, &active));
             return 0;
         }
         _ => {}
@@ -244,6 +247,7 @@ mod linux {
     use colleo_client_core::session::LendHands;
     use std::time::{Duration, Instant};
 
+    use crate::atspi::Layout;
     use crate::display::{self, DisplayServer};
     use crate::input::SystemInput;
     use crate::proc::ProcProbe;
@@ -270,18 +274,23 @@ mod linux {
             .collect()
     }
 
-    /// Every running app this desktop lets us see, windows and accessibility.
-    pub fn running_apps() -> Vec<Candidate> {
+    /// Every running app this desktop lets us see, windows and accessibility,
+    /// and the processes that say their window is the active one.
+    pub fn running_apps() -> (Vec<Candidate>, Vec<u32>) {
         let mut out = match display::detect(&|k| std::env::var(k).ok()) {
             DisplayServer::X11 => x11::X11::connect()
                 .map(|x| x.candidates(&ProcProbe))
                 .unwrap_or_default(),
             _ => Vec::new(),
         };
+        let mut active = Vec::new();
         if let Ok(mut src) = atspi_dbus::DbusSource::connect() {
+            use crate::atspi::Source;
             out.extend(atspi_candidates(&mut src, &ProcProbe));
+            let in_front = crate::secure::of(&mut src, crate::secure::ACTIVE).unwrap_or_default();
+            active.extend(in_front.iter().filter_map(|a| src.pid(&a.bus)));
         }
-        out
+        (out, active)
     }
 
     /// What the shortcuts say, as JSON lines next to the session's.
@@ -370,7 +379,10 @@ mod linux {
         {
             // The whole screen is shared: the app in front can be asked about its controls.
             let places = x11::X11::connect()?;
-            real.backends.ax = ax_backend(Some(src), Some(Box::new(move |pid| places.placed(pid))));
+            real.backends.ax = ax_backend(
+                Some(src),
+                Some(Box::new(move |pid, _| Some(Layout::screen(places.placed(pid))))),
+            );
         }
         let monitor = match real.monitor {
             // The app bound a system shortcut that stops the agent.
@@ -397,11 +409,18 @@ mod linux {
             monitor: user_monitor(monitor),
             opener: Some(Box::new(crate::launch::open)),
             desktop,
-            // Lending the pointer needs XTest and a view of the user's own
-            // input, so that touching the mouse takes it back.
-            takeover: on_x11,
+            // X11: touching the mouse takes it back. Wayland shows no program the
+            // user's own input, so there the stop shortcut does, as in Drive.
+            takeover: real.lent,
             hands: Some(real.hands),
         })
+    }
+
+    /// Whether the active window belongs to `app`, by what the apps say.
+    fn in_front(src: &mut atspi_dbus::DbusSource, app: TargetBinding) -> bool {
+        use crate::atspi::Source;
+        let active = crate::secure::of(src, crate::secure::ACTIVE).unwrap_or_default();
+        active.iter().any(|a| src.pid(&a.bus) == Some(app.pid))
     }
 
     fn hands_with<P: input::Post + 'static>(mut input: SystemInput<P>) -> HandsBackend {
@@ -457,7 +476,7 @@ mod linux {
         // Every frame is checked for password fields, so without the bus there is none to send.
         let watched = |places| match atspi_dbus::DbusSource::connect() {
             Ok(src) => crate::secure::over(src, places),
-            Err(_) => crate::secure::Mask::new(|_, _| Err(crate::secure::NO_BUS.into())),
+            Err(_) => crate::secure::Mask::new(|_, _, _| Err(crate::secure::NO_BUS.into())),
         };
         match server {
             DisplayServer::None => Err("no graphical session (DISPLAY or WAYLAND_DISPLAY is not set)".into()),
@@ -473,7 +492,9 @@ mod linux {
                 };
                 let mut capture = x11::X11Capture::new(x, target)?;
                 let seen = x11::X11::connect()?;
-                capture.mask = Some(watched(Some(Box::new(move |pid| seen.placed(pid)))));
+                capture.mask = Some(watched(Some(Box::new(move |pid, _| {
+                    Some(Layout::screen(seen.placed(pid)))
+                }))));
                 // XTest refuses anything but Drive itself, so a Background
                 // session that may be lent the pointer still acts on elements.
                 let input: Box<dyn Input> = if mode == Mode::Drive || (lend_pointer && mode == Mode::Background) {
@@ -493,13 +514,17 @@ mod linux {
                     }),
                     backends: Backends {
                         capture: Box::new(capture),
-                        ax: ax_backend(atspi, Some(Box::new(move |pid| places.placed(pid)))),
+                        ax: ax_backend(
+                            atspi,
+                            Some(Box::new(move |pid, _| Some(Layout::screen(places.placed(pid))))),
+                        ),
                         input,
                         probe: Box::new(ProcProbe),
                     },
                     target,
                     monitor,
                     monitor_error,
+                    lent: true,
                 })
             }
             DisplayServer::Wayland => {
@@ -515,8 +540,9 @@ mod linux {
                     Ok(()) => (Some(monitor), None),
                     Err(err) => (None, Some(err)),
                 };
+                let lent = lend_pointer && mode == Mode::Background;
                 let mut session =
-                    portal_dbus::Portal::connect()?.start(target.is_some(), mode == Mode::Drive || hands)?;
+                    portal_dbus::Portal::connect()?.start(target.is_some(), mode == Mode::Drive || hands || lent)?;
                 if mode == Mode::Drive && !session.may_post {
                     return Err("the desktop did not allow remote interaction".into());
                 }
@@ -527,9 +553,15 @@ mod linux {
                     let session = theirs.clone().ok_or("the desktop was not asked for the pointer")?;
                     Ok(hands_with(SystemInput::new(portal_dbus::RemoteInput::new(session))))
                 });
-                let capture = portal_dbus::PortalCapture::new(session.clone(), frames, target, Some(watched(None)));
-                let input: Box<dyn Input> = if mode == Mode::Drive {
-                    Box::new(SystemInput::new(portal_dbus::RemoteInput::new(session)))
+                let capture =
+                    portal_dbus::PortalCapture::new(session.clone(), frames, target, Some(watched(streamed())));
+                let lent = lent && session.may_post;
+                let input: Box<dyn Input> = if mode == Mode::Drive || lent {
+                    let mut input = SystemInput::new(portal_dbus::RemoteInput::new(session));
+                    if let Ok(mut src) = atspi_dbus::DbusSource::connect() {
+                        input.front = Some(Box::new(move |app| in_front(&mut src, app)));
+                    }
+                    Box::new(input)
                 } else {
                     Box::new(input::ElementsOnly)
                 };
@@ -537,16 +569,24 @@ mod linux {
                     hands: lend,
                     backends: Backends {
                         capture: Box::new(capture),
-                        ax: ax_backend(atspi, None),
+                        ax: ax_backend(atspi, streamed()),
                         input,
                         probe: Box::new(ProcProbe),
                     },
                     target,
                     monitor,
                     monitor_error,
+                    lent,
                 })
             }
         }
+    }
+
+    /// Wayland: the windows of the apps that speak X11 there (XWayland). Each
+    /// reader has a connection of its own; without XWayland there are none.
+    fn streamed() -> Option<ax::Places> {
+        let x = x11::X11::connect().ok()?;
+        Some(Box::new(move |pid, size| x.streamed(pid, size)))
     }
 
     fn ax_backend(atspi: Option<atspi_dbus::DbusSource>, places: Option<ax::Places>) -> Box<dyn Accessibility> {

@@ -5,14 +5,15 @@
 //! Never run on real Linux by its author: cross-checked from macOS; the Xvfb
 //! end-to-end test exercises it against at-spi2-core and a GTK app.
 
-use std::time::Duration;
+use std::collections::HashMap;
+use std::time::{Duration, Instant};
 
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use zbus::blocking::Connection;
 use zbus::zvariant::{DynamicType, OwnedObjectPath, OwnedValue, Type, Value};
 
-use crate::atspi::{NodeInfo, ObjRef, Source, press_action_index, state};
+use crate::atspi::{NodeInfo, ObjRef, Source, has_state, press_action_index, state};
 
 const REGISTRY: &str = "org.a11y.atspi.Registry";
 const ROOT: &str = "/org/a11y/atspi/accessible/root";
@@ -30,12 +31,19 @@ const COORD_WINDOW: u32 = 1;
 /// A busy application must not stall the client.
 const CALL_TIMEOUT: Duration = Duration::from_millis(1500);
 
+/// How long an app that was just asked for its tree may take to show it,
+/// and after how long without one it counts as an app that has none.
+const WAKE: Duration = Duration::from_secs(1);
+const MUTE: Duration = Duration::from_secs(6);
+
 fn e<E: std::fmt::Display>(err: E) -> String {
     format!("at-spi: {err}")
 }
 
 pub struct DbusSource {
     conn: Connection,
+    /// The apps asked for their tree (`wake`), and since when one shows none.
+    woken: HashMap<String, Option<Instant>>,
 }
 
 impl DbusSource {
@@ -71,7 +79,10 @@ impl DbusSource {
             .method_timeout(CALL_TIMEOUT)
             .build()
             .map_err(e)?;
-        Ok(DbusSource { conn })
+        Ok(DbusSource {
+            conn,
+            woken: Default::default(),
+        })
     }
 
     fn call<B, R>(&self, dest: &str, path: &str, iface: &str, method: &str, body: &B) -> Result<R, String>
@@ -122,6 +133,20 @@ impl DbusSource {
     fn extents(&self, o: &ObjRef, coords: u32) -> Option<[i32; 4]> {
         let place = self.call::<_, (i32, i32, i32, i32)>(&o.bus, &o.path, COMPONENT, "GetExtents", &(coords,));
         place.ok().map(<[i32; 4]>::from)
+    }
+
+    /// Whether what is in the windows of `app` answers.
+    fn tells(&mut self, app: &ObjRef) -> bool {
+        let windows = self.children(app).unwrap_or_default();
+        windows.iter().all(|w| {
+            let shown = self.states(w).is_ok_and(|s| has_state(&s, state::SHOWING));
+            let inside = if shown {
+                self.children(w).unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            inside.first().is_none_or(|c| self.states(c).is_ok())
+        })
     }
 
     /// Application names for `--private`, with each application's pid.
@@ -179,6 +204,31 @@ impl Source for DbusSource {
             interfaces,
             extents,
         })
+    }
+
+    /// Chrome and the apps made with it answer with an empty window until
+    /// someone asks for attributes, which only a screen reader or a tool like
+    /// this one does. Asked once for each app, and again when it went back to that.
+    fn wake(&mut self, app: &ObjRef) -> bool {
+        let before = self.woken.get(&app.bus).copied();
+        if before.is_none() || !self.tells(app) {
+            let attributes: Result<HashMap<String, String>, _> =
+                self.call(&app.bus, &app.path, ACCESSIBLE, "GetAttributes", &());
+            let since = before.flatten().unwrap_or_else(Instant::now);
+            let until = Instant::now() + WAKE;
+            while !self.tells(app) {
+                if attributes.is_err() || since.elapsed() > MUTE {
+                    return true; // there is nothing to wake
+                }
+                if Instant::now() > until {
+                    self.woken.insert(app.bus.clone(), Some(since));
+                    return false;
+                }
+                std::thread::sleep(Duration::from_millis(40));
+            }
+        }
+        self.woken.insert(app.bus.clone(), None);
+        true
     }
 
     fn within_window_only(&mut self, app: &ObjRef) -> bool {

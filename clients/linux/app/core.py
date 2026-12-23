@@ -57,6 +57,16 @@ DESK_ASKS_ONE = (
     "Your desktop asks first: choose the window of {0} and press Share. If it asks about shortcuts, press Add."
 )
 
+# Background may borrow the mouse when the user lets it, for one task.
+DESK_ASKS_LENT = (
+    "Your desktop asks first: choose the window of {0} and press Share. To let Colleo borrow your mouse when you "
+    "agree to it, turn on “Allow Remote Interaction” there too. If it asks about shortcuts, press Add."
+)
+
+NO_APP = "Background works in one app. Open the app first, or pick it in Settings."
+# Chrome and apps made with it look once, at their start, whether anyone listens.
+UNSEEN = "Colleo cannot see into the app you are in. If it was open before Colleo, close it and open it again."
+
 
 class Port:
     """What the app needs from the computer. The window layer fills it in."""
@@ -68,6 +78,7 @@ class Port:
     def changed(self): ...
     def bring_forward(self, pid): ...  # the window of that program
     def front_app(self): ...  # -> the app the user is in, as (name, pid), or None
+    def front_unseen(self): ...  # they are in one that says nothing about itself
     def draw(self, event): ...  # a line, its end, {"clear": True}, {"pause": on} or where followed elements are now
     def fly(self, x, y): ...
     def notify(self, title, text, sound=False): ...
@@ -270,7 +281,7 @@ class App(Choosing, Teaming, Wizard):
             self.front = self.port.front_app()
             if not self.bound:
                 self.wanted.clear()
-                return self.show_problem("Background works in one app. Open the app first, or pick it in Settings.")
+                return self.show_problem(UNSEEN if self.port.front_unseen() else NO_APP)
         if self.agreeing and self.settings["captureMode"] == "app" and not self.settings["privateApp"]:
             return  # its app is being picked
         if self.missing_key and not self.looking and not (self.demo or {}).get("instant"):
@@ -299,11 +310,12 @@ class App(Choosing, Teaming, Wizard):
     def desk_asks(self, hello):
         """Say what the desktop's own dialogs wait for; nothing goes on until they are answered."""
         if hello is self.hello and self.status == "connecting" and not self.consent:
-            self.note = (
-                self.words(DESK_ASKS_ONE, self.bound)
-                if self.bound
-                else self.words(DESK_ASKS_HANDS if self.mode == "drive" else DESK_ASKS)
-            )
+            if self.mode == "drive":
+                self.note = self.words(DESK_ASKS_HANDS)
+            elif self.bound:
+                self.note = self.words(DESK_ASKS_LENT if hello.get("takeover") else DESK_ASKS_ONE, self.bound)
+            else:
+                self.note = self.words(DESK_ASKS)
             self.desk_waits = True
             self.port.changed()
 
@@ -824,6 +836,8 @@ class App(Choosing, Teaming, Wizard):
             self.port.focus_back()
         if self.mode == "background" and self.settings["captureMode"] == "screen":
             front = self.port.front_app()
+            if not front and self.port.front_unseen():
+                return self.show_problem(UNSEEN)  # never in the app from before instead
             if front and front != self.front:
                 self.front = front
                 if self.status == "connected" and not self.current:
@@ -965,7 +979,7 @@ class App(Choosing, Teaming, Wizard):
             )
         if on and self.status == "connected" and not self.ready.get("takeover"):
             return self.show_problem(
-                "Colleo cannot use your mouse here. It needs Background mode and an Ubuntu on Xorg session."
+                "Your desktop was not asked to lend the mouse, or said no. Connect again and turn on “Allow Remote Interaction” in its dialog."
             )
         self.takeover_wanted = on
         self.send("takeover.set", on=on)

@@ -8,15 +8,15 @@ use colleo_client_core::backend::{Accessibility, AxAction, Focus};
 use colleo_client_core::privacy::{AxNode, ProcessProbe, TargetBinding};
 use colleo_client_core::protocol::AxElement;
 
-use crate::atspi::{self, Listed, ObjRef, PRESS_ACTIONS, Placed, Source, has_state, state};
+use crate::atspi::{self, Layout, Listed, ObjRef, PRESS_ACTIONS, Placed, Source, has_state, state};
 
-/// The windows of a process as the display server places them.
-pub type Places = Box<dyn Fn(u32) -> Vec<Placed> + Send>;
+/// The windows of a process in a picture of that size. None: the display server
+/// says nothing about them (a Wayland window).
+pub type Places = Box<dyn Fn(u32, [f64; 2]) -> Option<Layout> + Send>;
 
 pub struct AtspiAx<S: Source> {
     pub src: S,
     probe: Box<dyn ProcessProbe>,
-    /// None on Wayland, which tells nobody.
     places: Option<Places>,
     /// Objects behind the last tree read (the session re-reads right before acting).
     listed: Vec<Listed>,
@@ -56,7 +56,8 @@ impl<S: Source> AtspiAx<S> {
 
     /// The target's window that is this one: the same title, else the nearest in size.
     fn window(&self, pid: u32, near: &dyn Fn(&Placed) -> i32) -> Option<Placed> {
-        self.places.as_ref()?(pid).into_iter().min_by_key(near)
+        let layout = self.places.as_ref()?(pid, [1.0, 1.0])?;
+        layout.placed.into_iter().min_by_key(near)
     }
 
     fn place_of(&mut self, h: &Held) -> Option<[f64; 4]> {
@@ -75,12 +76,18 @@ impl<S: Source> AtspiAx<S> {
                 (self.src.window_extents(&h.obj)?, by)
             }
         };
+        // Pixels per one of the app's own.
+        let unit = match h.rect[2] / f64::from(h.said[2].max(1)) {
+            u if (0.9..1.1).contains(&u) => 1.0,
+            u => u.clamp(0.25, 4.0),
+        };
+        let moved = |i: usize| f64::from(said[i] - h.said[i]) * unit;
         (showing && said[2] > 0 && said[3] > 0).then(|| {
             [
-                h.rect[0] + (said[0] - h.said[0] + by[0]) as f64,
-                h.rect[1] + (said[1] - h.said[1] + by[1]) as f64,
-                h.rect[2] + (said[2] - h.said[2]) as f64,
-                h.rect[3] + (said[3] - h.said[3]) as f64,
+                h.rect[0] + moved(0) + f64::from(by[0]),
+                h.rect[1] + moved(1) + f64::from(by[1]),
+                h.rect[2] + moved(2),
+                h.rect[3] + moved(3),
             ]
         })
     }
@@ -88,8 +95,9 @@ impl<S: Source> AtspiAx<S> {
 
 impl<S: Source> Accessibility for AtspiAx<S> {
     fn tree(&mut self, target: TargetBinding, region: [f64; 4], frame: [u32; 2]) -> Result<Vec<AxNode>, String> {
-        let placed = self.places.as_ref().map(|p| p(target.pid));
-        let (roots, listed) = atspi::read_tree(&mut self.src, target, self.probe.as_ref(), region, frame, placed)?;
+        let size = [region[2], region[3]];
+        let layout = self.places.as_ref().and_then(|p| p(target.pid, size));
+        let (roots, listed) = atspi::read_tree(&mut self.src, target, self.probe.as_ref(), region, frame, layout)?;
         self.listed = listed;
         self.last_target = Some(target);
         self.fresh = true;
@@ -188,7 +196,7 @@ mod tests {
         let mut ax = AtspiAx::new(
             FakeBus::fixture(),
             Box::new(Alive(HashMap::from([(10, 7)]))),
-            Some(Box::new(|_| vec![])),
+            Some(Box::new(|_, _| Some(Layout::screen(vec![])))),
         );
         let region = [100.0, 100.0, 400.0, 300.0];
         let roots = ax.tree(target, region, [400, 300]).unwrap();
@@ -245,7 +253,11 @@ mod tests {
                 gtk4,
                 ..FakeBus::fixture()
             };
-            let places: Places = Box::new(move |_| vec![at(window.load(std::sync::atomic::Ordering::SeqCst))]);
+            let places: Places = Box::new(move |_, _| {
+                Some(Layout::screen(vec![at(
+                    window.load(std::sync::atomic::Ordering::SeqCst)
+                )]))
+            });
             let mut ax = AtspiAx::new(bus, Box::new(Alive(HashMap::from([(10, 7)]))), Some(places));
             let roots = ax.tree(target, [100.0, 100.0, 400.0, 300.0], [400, 300]).unwrap();
             let (table, _) = element_table(&roots, target, [400, 300]);

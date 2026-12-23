@@ -142,7 +142,16 @@ pub struct SystemInput<P: Post> {
     pub theirs: bool,
     /// An input method for Chinese or Japanese rests while text is typed.
     method: InputMethod,
+    /// Wayland does not say what lies over a window, so an app's window has to
+    /// be the one in front before the pointer goes there.
+    pub front: Option<Front>,
 }
+
+/// Whether the active window is that app's.
+pub type Front = Box<dyn FnMut(TargetBinding) -> bool>;
+
+pub const NOT_IN_FRONT: &str =
+    "the app's window is not in front, and this desktop lets only the user bring it there: ask them to click it";
 
 impl<P: Post> SystemInput<P> {
     pub fn new(out: P) -> Self {
@@ -151,6 +160,7 @@ impl<P: Post> SystemInput<P> {
             held: Held::default(),
             theirs: false,
             method: InputMethod::default(),
+            front: None,
         }
     }
 
@@ -206,6 +216,11 @@ impl<P: Post> Input for SystemInput<P> {
             return ElementsOnly.post(events, mode, target);
         }
         ops(events)?; // nothing is posted when one of them can not be
+        if let (Some(front), Some(app)) = (&mut self.front, target)
+            && !front(app)
+        {
+            return Err(NOT_IN_FRONT.into());
+        }
         if !self.theirs {
             let ours: Vec<u32> = self
                 .held
@@ -388,6 +403,26 @@ mod tests {
         fn user_holds_modifier(&mut self, ours: &[u32]) -> Result<bool, String> {
             Ok(self.user.iter().any(|k| !ours.contains(k)))
         }
+    }
+
+    #[test]
+    fn a_window_that_is_not_in_front_gets_no_click() {
+        let app = TargetBinding { pid: 7, start_time: 1 };
+        let seen = std::rc::Rc::new(std::cell::Cell::new(false));
+        let mut input = SystemInput::new(Out::default());
+        let front = seen.clone();
+        input.front = Some(Box::new(move |a| a == app && front.get()));
+        assert_eq!(
+            input.post(&down_at(1.0), Mode::Drive, Some(app)),
+            Err(NOT_IN_FRONT.into())
+        );
+        assert!(input.out.ops.is_empty() && input.held().is_empty());
+        seen.set(true);
+        assert!(input.post(&down_at(1.0), Mode::Drive, Some(app)).is_ok());
+        seen.set(false);
+        // The whole screen is shared: there is no one window to be in front.
+        assert!(input.post(&down_at(2.0), Mode::Drive, None).is_ok());
+        assert!(input.release_all().is_ok(), "letting go never waits for a window");
     }
 
     fn down_at(x: f64) -> [PlannedEvent; 2] {

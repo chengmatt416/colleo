@@ -304,7 +304,7 @@ class Floating:
             gdk.shape_combine_region(solid, 0, 0)
 
     def screen_rects(self):
-        k = self.window.get_scale_factor()
+        k = self.ui.scale
         x, y = self.place
         return [[(x + r[0]) * k, (y + r[1]) * k, r[2] * k, r[3] * k] for r in self.rects] if self.shown else []
 
@@ -319,6 +319,14 @@ class Floating:
 
     def leave_keyboard(self):
         self.window.set_accept_focus(False)
+
+    def give_keyboard_back(self):
+        """Wayland lets no app choose the next window. When this one goes the desktop
+        picks the one the user was in, and it comes back without the keyboard."""
+        self.window.hide()
+        self.window.show()
+        self.window.move(*self.place)
+        self.shape()
 
 
 def rounded(x, y, w, h, r):
@@ -462,6 +470,11 @@ class Port(core.Port):
     def front_app(self):
         return self.ui.front_app()
 
+    def front_unseen(self):
+        pid = self.ui.last_pid
+        nameless = pid and os.path.exists(f"/proc/{pid}") and not self.ui.front_app()
+        return self.ui.unseen or bool(nameless)
+
     def draw(self, e):
         self.ui.draw(e)
 
@@ -482,7 +495,7 @@ class Port(core.Port):
         self.ui.focus_back()
 
     def typing(self):
-        active = self.ui.screen.get_active_window()
+        active = self.ui.active_window()
         return bool(active and active.get_xid() == self.ui.hud.window.get_window().get_xid())
 
     def speak(self, text):
@@ -636,7 +649,13 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.mic = None
         self.last_level = 0
         self.last_app = None  # the window the user was in last (X11)
+        self.last_app_pid = 0
         self.last_pid = 0  # and the program it belongs to
+        self.points = desktop.wayland()  # what `scale` is about
+        self.working = False  # on a task in Drive
+        self.unseen = False  # the one in front now is none that tells about itself
+        self.fronts = 0  # how often one said it is in front
+        self.asking = 0  # the desktop's own dialog in front, such as Share: the app is still the one from before
         self.titles = {}  # pid -> the name its launcher shows
         self.sent = {}
         self.board = ink.Board(self.drew)
@@ -694,7 +713,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.app = core.App(Port(self), self.settings, store.History(), store.Memory(), self.say)
         self.screen = Gdk.Screen.get_default()
         GLib.timeout_add(400, self.watch_front)  # GTK tells no one when the active window changes
-        self.screen.connect("monitors-changed", lambda *_: self.arrange())
+        self.count_points()
+        self.screen.connect("monitors-changed", lambda *_: (self.count_points(), self.arrange()))
         self.hud = Floating(self, "hud", "", BAR, focusable=True)
         self.talk = Floating(self, "dialogue", "", TALK, focusable=True)
         self.note = Floating(self, "draw", "note", (306, 560), through=True)
@@ -724,7 +744,26 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
     @property
     def scale(self):
-        return self.hud.window.get_scale_factor()
+        """How many of the client's units go into one of GTK's: pixels on X11, points on Wayland."""
+        return 1 if self.points else self.hud.window.get_scale_factor()
+
+    def count_points(self, *_):
+        """GNOME lays its displays out in points, or in pixels where an older one has no scales between 100 and 200 %."""
+        self.points = desktop.wayland()
+        try:
+            state = Gio.bus_get_sync(Gio.BusType.SESSION).call_sync(
+                "org.gnome.Mutter.DisplayConfig",
+                "/org/gnome/Mutter/DisplayConfig",
+                "org.gnome.Mutter.DisplayConfig",
+                "GetCurrentState",
+                None,
+                None,
+                Gio.DBusCallFlags.NO_AUTO_START,
+                1000,
+            )
+            self.points = self.points and state.unpack()[3].get("layout-mode") != 2
+        except GLib.Error:
+            pass  # another desktop
 
     def monitor(self):
         """The display Colleo shares with the user."""
@@ -1154,8 +1193,18 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.sent[view] = state
             view.page.call("show", state)
 
+    def make_way(self):
+        """A task in Drive clicks where our windows are only when they are gone: no desktop here says which one covers which."""
+        busy = self.app.current or self.app.companion in ("thinking", "working")
+        working = bool(busy) and self.app.mode == "drive"
+        if working and not self.working:
+            for view in self.windows.values():
+                view.window.iconify()
+        self.working = working
+
     def push(self):
         self.queued = False
+        self.make_way()
         if not self.started:
             return False
         s, v = self.settings, self.app.view()
@@ -1769,13 +1818,20 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         ]
         return {v.window.get_window().get_xid(): v for v in all_ if v.window.get_window()}
 
-    def watch_front(self):
+    def active_window(self):
+        """None while the user is in a Wayland window: GNOME then names a window of its own that no list has."""
         w = self.screen.get_active_window()
+        listed = {k.get_xid() for k in self.screen.get_window_stack() or []}
+        return w if w and (w.get_xid() in listed or w.get_xid() in self.ours()) else None
+
+    def watch_front(self):
+        w = self.active_window()
         if w and w.get_xid() not in self.ours():
             changed = not self.last_app or w.get_xid() != self.last_app.get_xid()
-            self.last_app = w
-            if changed:
-                self.last_pid, title = window_facts(w)
+            if changed or self.last_pid != self.last_app_pid:  # they were in a Wayland window in between
+                self.last_app = w
+                self.last_app_pid, title = window_facts(w)
+                self.last_pid, self.unseen = self.last_app_pid, False
                 if title:
                     self.titles[self.last_pid] = title
                 self.changed()
@@ -1786,7 +1842,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def front_app(self):
         """The app the user is in, or was in before one of our windows: (name, pid). None where the desktop does not say."""
         pid = self.last_pid
-        if not pid:
+        if self.unseen or not pid or not os.path.exists(f"/proc/{pid}"):
             return None
         if pid not in self.app_names:
             self.app_names = {a["pid"]: a["name"] for a in computer.apps()}
@@ -1797,19 +1853,51 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         """Wayland tells no app which window is active; the accessibility bus says when one becomes it."""
 
         def activated(event):
-            if not event.detail1:
-                return  # it stopped being the active one
             try:
                 pid = event.source.get_process_id()
                 name = Path(f"/proc/{pid}/comm").read_text().strip()
             except (GLib.Error, OSError):
                 return
-            if name != "gnome-shell" and pid not in (os.getpid(), self.last_pid):
+            if pid == os.getpid():
+                return
+            if name.startswith(computer.DESKTOP):
+                was, self.asking = self.asking, pid if event.detail1 else 0
+                if was and not self.asking:
+                    GLib.timeout_add(500, self.who_is_in_front)
+                return
+            if not event.detail1:
+                if pid == self.last_pid:  # what comes to the front next mostly says so itself
+                    GLib.timeout_add(500, self.who_is_in_front)
+                return
+            self.unseen = False
+            self.asking = 0
+            self.fronts += 1
+            if pid != self.last_pid:
                 self.last_pid = pid
                 self.name_apps()
 
         self.listener = Atspi.EventListener.new(activated)
         self.listener.register("object:state-changed:active")
+        GLib.timeout_add(2000, self.who_is_in_front)  # it was there before Colleo and says nothing new
+
+    def who_is_in_front(self):
+        """The app the user was in is not the active one any more, and no other has said it is."""
+
+        asked_at = self.fronts
+
+        def known(apps):
+            if self.fronts != asked_at or (self.asking and os.path.exists(f"/proc/{self.asking}")):
+                return  # one has said so meanwhile, and this is older
+            active = self.active_window()
+            if active and active.get_xid() in self.ours():
+                return  # the user is with Colleo; the app is still the one from before
+            pids = [a["pid"] for a in apps if a.get("active")]
+            self.unseen = not pids and not active
+            if pids and self.last_pid not in pids:
+                self.last_pid = pids[0]
+                self.name_apps()
+
+        threading.Thread(target=lambda: idle(known, computer.apps()), daemon=True).start()
 
     def name_apps(self, then=None):
         """Ask on a thread: the list asks every open app, this one too, and that has to answer meanwhile."""
@@ -1829,12 +1917,13 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         w = self.last_app
         self.hud.leave_keyboard()
         self.talk.leave_keyboard()
-        active = self.screen.get_active_window()
-        if (
-            w
-            and active
-            and active.get_xid() in [v.window.get_window().get_xid() for v in (self.hud, self.talk, self.preview)]
-        ):
+        active = self.active_window()
+        ours = {v.window.get_window().get_xid(): v for v in (self.hud, self.talk, self.preview)}
+        view = ours.get(active.get_xid()) if active else None
+        if view and desktop.wayland():
+            if view.shown:
+                view.give_keyboard_back()
+        elif view and w:
             w.focus(GdkX11.x11_get_server_time(self.hud.window.get_window()))
 
     def tell_windows(self):
@@ -1854,10 +1943,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         rects = [r for v in own for r in v.screen_rects()]
         k = self.scale
         for v in [*self.windows.values(), *(v for _, v in self.teamwork.filled.values())]:
-            if v.window.get_window():
-                f = v.window.get_window().get_frame_extents()
+            gdk = v.window.get_window()
+            if gdk and not gdk.get_state() & Gdk.WindowState.ICONIFIED:
+                f = gdk.get_frame_extents()
                 rects.append([f.x * k, f.y * k, f.width * k, f.height * k])
-        active = self.screen.get_active_window()
+        active = self.active_window()
         focused = bool(active and active.get_xid() in self.ours())
         c = self.companion.view
         seen = [[r[0] - 2, r[1] - 2, r[2] + 4, r[3] + 14] for r in rects]  # with their shadow

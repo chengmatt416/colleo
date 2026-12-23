@@ -90,6 +90,11 @@ class Port(app.core.Port):
     def front_app(self):
         return self.front
 
+    unseen = False
+
+    def front_unseen(self):
+        return self.unseen
+
     def keys(self):
         return self.saved
 
@@ -369,6 +374,23 @@ def test_the_real_mouse_is_lent_only_with_the_drive_switch(tmp_path):
     a.settings.set("driveConsent", True)
     a.do({"a": "takeover"})
     assert port.sent("takeover.set") == [{"on": True}]
+
+
+def test_an_app_that_says_nothing_about_itself_is_not_taken_for_the_one_before(tmp_path):
+    """Chrome that was open before Colleo: the work must not go to the app the user left."""
+    a, port = connected(tmp_path, mode="background")
+    port.front, port.unseen = None, True
+    sent = len(port.ops)
+    a.do({"a": "ask", "text": "press save"})
+    assert not [op for op in port.ops[sent:] if op["op"] == "text"]
+    assert "close it and open it again" in a.answer and a.problem
+
+
+def test_a_desktop_that_did_not_lend_the_mouse_is_said_with_the_way_to(tmp_path):
+    a, port = connected(tmp_path, driveConsent=True)
+    a.ready["takeover"] = False
+    a.do({"a": "takeover"})
+    assert not port.sent("takeover.set") and "Allow Remote Interaction" in a.answer
 
 
 # ---- plans

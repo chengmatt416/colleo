@@ -135,7 +135,7 @@ fn xvfb_end_to_end() {
     let mut ax = AtspiAx::new(
         DbusSource::connect().unwrap(),
         Box::new(ProcProbe),
-        Some(Box::new(|_| vec![])),
+        Some(Box::new(|_, _| Some(colleo_linux::atspi::Layout::screen(vec![])))),
     );
     let size = [canvas.width, canvas.height];
     let tree = ax.tree(target, plan.region, size).unwrap();
