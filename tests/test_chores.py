@@ -3,6 +3,7 @@ Real sockets on both sides; only the program itself is scripted."""
 
 import asyncio
 import json
+import sys
 
 import pytest
 
@@ -10,6 +11,9 @@ from colleo.config import Config
 from colleo.server import chores
 from colleo.team import engines
 from test_task_control import Turns, session
+
+
+pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="whole chores run on a Mac only")
 
 
 class Program(engines.Engine):
@@ -54,6 +58,7 @@ def programs(monkeypatch):
     monkeypatch.setitem(chores.KINDS, "claude", Program)
     monkeypatch.setitem(chores.KINDS, "agy", Program)
     monkeypatch.setattr(chores.Chores, "missing", lambda self, spec: "")
+    monkeypatch.setattr("colleo.server.team.find_engine", lambda key: f"/bin/{key}")  # not needed to be installed
 
 
 def order(s, *specs, pay="ask"):
