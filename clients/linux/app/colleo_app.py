@@ -1232,20 +1232,19 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         """The user holds something that moves. `click`: what it does when they let go without moving it."""
         moved = False
         if view is self.preview:
-            self.pip.start_drag()
+            self.pip.start_drag(self.pressed_at(view))
             GLib.timeout_add(16, self.pip.dragged)
         elif (
             view in (self.hud, self.talk, self.hands, self.stage.small)
             or view in self.bars
             or self.teamwork.desk_of(view)
         ):
-            first, place, since = self.pointer(), view.place, time.monotonic()
+            first, place = self.pressed_at(view), view.place
             self.dragging = view
 
             def follow():
-                nonlocal moved, first
-                if time.monotonic() - since < 0.06:  # the last of the way to it can come after the click
-                    first = self.pointer()
+                nonlocal moved
+                down = self.button_down()  # first: the last of the way comes with the release
                 x, y = self.pointer()
                 x, y = x - first[0], y - first[1]
                 if not moved and x * x + y * y < 16:  # a click that shook
@@ -1258,7 +1257,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                 else:
                     moved = True
                     view.move(place[0] + x, place[1] + y)
-                if self.button_down():
+                if down:
                     return True
                 self.dragging = None
                 if not moved:
@@ -2133,6 +2132,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             return True
         self.following = 0
         return False
+
+    def pressed_at(self, view):
+        """Where the button went down: the pointer can be further by the time the page's word comes."""
+        e = view.page.pressed
+        return (e.button.x_root, e.button.y_root) if e else self.pointer()
 
     def pointer(self):
         _, x, y = Gdk.Display.get_default().get_default_seat().get_pointer().get_position()

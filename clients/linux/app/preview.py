@@ -103,16 +103,16 @@ class Preview:
         self.expanded = not self.expanded
         self.place()
 
-    def start_drag(self):
+    def start_drag(self, at):
         """The window follows the pointer while its button is down."""
-        x, y = self.ui.pointer()
-        self.drag = (x - self.view.place[0], y - self.view.place[1])
+        self.drag = (at[0] - self.view.place[0], at[1] - self.view.place[1])
 
     def dragged(self):
         """Called again and again; False when it is let go."""
+        down = self.ui.button_down()  # first: the last of the way comes with the release
         x, y = self.ui.pointer()
-        if self.ui.button_down():
-            self.view.move(x - self.drag[0], y - self.drag[1])
+        self.view.move(x - self.drag[0], y - self.drag[1])
+        if down:
             return True
         if not self.expanded:
             left, top = self.view.place
