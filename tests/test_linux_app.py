@@ -1388,14 +1388,6 @@ def can_start():
 
 
 @pytest.mark.skipif(not can_start(), reason="needs Xvfb, GTK and WebKitGTK of the system")
-def test_an_xorg_session_is_told_that_the_app_needs_wayland(tmp_path):
-    env = {"PATH": os.environ["PATH"], "HOME": str(tmp_path), "XDG_SESSION_TYPE": "x11", "NO_AT_BRIDGE": "1"}
-    argv = ["xvfb-run", "-a", PYTHON, "-I", str(APP / "colleo_app.py"), "--background"]
-    out = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=60)
-    assert out.returncode == 1 and "Colleo needs Wayland" in out.stdout + out.stderr, "xvfb-run may join the two"
-
-
-@pytest.mark.skipif(not can_start(), reason="needs Xvfb, GTK and WebKitGTK of the system")
 def test_the_app_starts_and_every_page_loads(tmp_path):
     env = {
         "PATH": os.environ["PATH"], "HOME": str(tmp_path), "LANG": "C.UTF-8", "COLLEO_APPRUN": "/bin/true", "COLLEO_BRAIN_SOURCE": str(ROOT / "src"),

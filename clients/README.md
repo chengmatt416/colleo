@@ -118,9 +118,8 @@ login keyring. `make linux-app` runs it from a checkout and needs:
       gir1.2-soup-3.0 gir1.2-ayatanaappindicator3-0.1 gir1.2-secret-1 gir1.2-atspi-2.0 qrencode \
       pulseaudio-utils speech-dispatcher x11-utils bubblewrap libpipewire-0.3-dev clang
 
-- It runs on Wayland only, and says so in an Xorg session. Its own windows go
-  through XWayland: GNOME gives a Wayland app no place on the screen and no
-  window above the others.
+- Its windows go through X11 (XWayland on Wayland): Wayland gives no app a
+  place on the screen or a window above the others.
 - GNOME before 48 lets no app bind a shortcut, so the app offers to add
   Ctrl+Shift+Esc (`colleo-app --stop`) to the user's own keyboard shortcuts.
   Without a stop key Colleo only plans and points.

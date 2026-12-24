@@ -1099,7 +1099,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     plan_shown = False
 
     def set_words(self):
-        self.say = words_in(self.settings["language"])
+        own = UI.parent / "lang"  # the package's copy: the brain's wheel has none
+        folder = own if own.is_dir() else UI.parents[3] / "src/colleo/lang"
+        have = {p.stem for p in folder.glob("*.json")}
+        code = words.pick(self.settings["language"], words.system_languages(), have)
+        self.say = words.Words(code, (folder, UI / "lang"))
 
     def word_message(self):
         w = self.say
@@ -2502,36 +2506,9 @@ def read_version():
     return m[1] if m else "0"
 
 
-def words_in(language):
-    """The app's words in the user's choice, or in the system's language for ""."""
-    own = UI.parent / "lang"  # the package's copy: the brain's wheel has none
-    folder = own if own.is_dir() else UI.parents[3] / "src/colleo/lang"
-    code = words.pick(language, words.system_languages(), {p.stem for p in folder.glob("*.json")})
-    return words.Words(code, (folder, UI / "lang"))
-
-
-def refuse_xorg(quiet):
-    """Colleo is made and tested for Wayland alone."""
-    title, text = (
-        "Colleo needs Wayland",
-        "Log out, choose Ubuntu (not Ubuntu on Xorg) on the login screen, and log in again.",
-    )
-    w = words_in("")
-    print(f"{title}. {text}", file=sys.stderr)
-    if not quiet and Gtk.init_check()[0]:
-        box = Gtk.MessageDialog(
-            text=w(title), secondary_text=w(text), buttons=Gtk.ButtonsType.CLOSE, icon_name=APP_ID, title="Colleo"
-        )
-        box.run()
-        box.destroy()
-
-
 if __name__ == "__main__":
     GLib.set_prgname(APP_ID)
     GLib.set_application_name("Colleo")
-    if not desktop.wayland():
-        refuse_xorg("--background" in sys.argv)
-        sys.exit(1)
     ui = Ui()
     # Ctrl+C and the session's end: release what is held, stop the brain.
     for sig in (2, 15):
