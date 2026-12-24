@@ -73,6 +73,17 @@ class Desktop:
     def __init__(self, gio, command):
         self.gio, self.command = gio, command
         self.portal_shortcuts = self._portal_has("GlobalShortcuts") if wayland() else True
+        self.forgets_shapes = wayland() and gnome() and 0 < self._shell_version() < 46
+
+    def _shell_version(self):
+        try:
+            bus = self.gio.bus_get_sync(self.gio.BusType.SESSION, None)
+            shell = self.gio.DBusProxy.new_sync(
+                bus, 0, None, "org.gnome.Shell", "/org/gnome/Shell", "org.gnome.Shell", None
+            )
+            return int(shell.get_cached_property("ShellVersion").unpack().split(".")[0])
+        except Exception:  # noqa: BLE001 - another desktop, or one that does not say
+            return 0
 
     def _portal_has(self, name):
         try:

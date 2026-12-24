@@ -556,7 +556,11 @@ pub struct RemoteInput {
 
 impl RemoteInput {
     pub fn new(session: Rc<PortalSession>) -> Self {
-        let clipboard = session.clipboard.then(|| Clipboard::new(&session).ok()).flatten();
+        let clipboard = if session.clipboard {
+            Clipboard::new(&session).ok()
+        } else {
+            Clipboard::by_x11().ok()
+        };
         RemoteInput {
             session,
             clipboard,
@@ -642,7 +646,7 @@ const CLIPBOARD: &str = "org.freedesktop.portal.Clipboard";
 const TEXT: [&str; 4] = ["text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "STRING"];
 /// How long an app may take to fetch what it pastes. When this ends too soon
 /// the user's own clipboard is back, and that is what a slow app would paste.
-const PASTE: Duration = Duration::from_secs(3);
+pub(crate) const PASTE: Duration = Duration::from_secs(3);
 /// How long one that always read is waited for, on a busy computer.
 const LATE: Duration = Duration::from_millis(1500);
 /// How long the desktop's own readers get the first time, when nobody knows yet how many there are.
@@ -650,17 +654,41 @@ const FIRST: Duration = Duration::from_millis(600);
 /// Between the app's fetch and the user's own clipboard coming back.
 const AFTER: Duration = Duration::from_millis(250);
 /// A bigger clipboard of the user is not kept.
-const KEEP: u64 = 16 << 20;
+pub(crate) const KEEP: u64 = 16 << 20;
 
 /// What the clipboard offers: the same bytes under each type.
 #[derive(Clone, Default)]
-struct Offer {
-    types: Vec<String>,
-    data: Vec<u8>,
+pub(crate) struct Offer {
+    pub types: Vec<String>,
+    pub data: Vec<u8>,
+}
+
+/// What is known of the clipboard, by whatever way it is reached.
+#[derive(Clone, Default)]
+pub(crate) struct Known {
+    pub offer: Arc<Mutex<Offer>>,
+    /// The types of what another app copied; None while the clipboard is ours.
+    pub theirs: Arc<Mutex<Option<Vec<String>>>>,
+    /// How often it changed hands.
+    changes: Arc<AtomicU32>,
+}
+
+impl Known {
+    pub fn changed(&self) {
+        self.changes.fetch_add(1, Ordering::SeqCst);
+    }
+}
+
+/// A way to the clipboard.
+pub(crate) trait Board {
+    /// Offer these types from now on.
+    fn put(&self, types: &[String]) -> Result<(), String>;
+    /// What the user had copied, as this type.
+    fn read(&self, kind: &str) -> Option<Vec<u8>>;
 }
 
 impl Offer {
-    fn text(text: &str) -> Offer {
+    pub fn text(text: &str) -> Offer {
         Offer {
             types: TEXT.map(String::from).to_vec(),
             data: text.as_bytes().to_vec(),
@@ -703,14 +731,14 @@ impl Write for Patient {
 }
 
 /// The clipboard of a remote desktop session.
-struct Clipboard {
+struct PortalBoard {
     conn: Connection,
     handle: OwnedObjectPath,
-    offer: Arc<Mutex<Offer>>,
-    /// The types of what another app copied; None while the clipboard is ours.
-    theirs: Arc<Mutex<Option<Vec<String>>>>,
-    /// How often it changed hands.
-    changes: Arc<AtomicU32>,
+}
+
+struct Clipboard {
+    board: Box<dyn Board>,
+    known: Known,
     fetched: Receiver<()>,
     /// How many programs read whatever is offered, at once: GNOME keeps a copy,
     /// and so do clipboard histories. None of them is the app that pastes.
@@ -735,6 +763,49 @@ fn all_read(fetched: &Receiver<()>, expected: Option<usize>, first: Duration, la
     }
 }
 
+impl Board for PortalBoard {
+    fn put(&self, types: &[String]) -> Result<(), String> {
+        let types: Vec<&str> = types.iter().map(String::as_str).collect();
+        let o = HashMap::from([("mime_types", Value::from(types))]);
+        self.conn
+            .call_method(
+                Some(DESTINATION),
+                OBJECT,
+                Some(CLIPBOARD),
+                "SetSelection",
+                &(ObjectPath::from(&self.handle), o),
+            )
+            .map(|_| ())
+            .map_err(e)
+    }
+
+    fn read(&self, kind: &str) -> Option<Vec<u8>> {
+        let fd: OwnedFd = self
+            .conn
+            .call_method(
+                Some(DESTINATION),
+                OBJECT,
+                Some(CLIPBOARD),
+                "SelectionRead",
+                &(ObjectPath::from(&self.handle), kind),
+            )
+            .ok()?
+            .body()
+            .deserialize()
+            .ok()?;
+        // The app that owns it writes, and may never do so.
+        let (tx, rx) = channel();
+        std::thread::spawn(move || {
+            let mut data = Vec::new();
+            let from = std::fs::File::from(std::os::fd::OwnedFd::from(fd));
+            if Patient(from).take(KEEP + 1).read_to_end(&mut data).is_ok() {
+                let _ = tx.send(data);
+            }
+        });
+        rx.recv_timeout(PASTE).ok()
+    }
+}
+
 impl Clipboard {
     fn new(session: &PortalSession) -> Result<Clipboard, String> {
         let (conn, handle) = (session.conn.clone(), session.handle.clone());
@@ -750,11 +821,9 @@ impl Clipboard {
             .map_err(e)?;
         let owners = proxy.receive_signal("SelectionOwnerChanged").map_err(e)?;
         let transfers = proxy.receive_signal("SelectionTransfer").map_err(e)?;
-        let (offer, theirs) = (Arc::new(Mutex::new(Offer::default())), Arc::new(Mutex::new(None)));
+        let known = Known::default();
         let (told, fetched) = channel();
-        let changes = Arc::new(AtomicU32::new(0));
-        let count = changes.clone();
-        let (known, ours) = (theirs.clone(), handle.clone());
+        let (heard, ours) = (known.clone(), handle.clone());
         let thread = |name: &str| std::thread::Builder::new().name(name.into());
         thread("colleo-clipboard-owner")
             .spawn(move || {
@@ -765,13 +834,14 @@ impl Clipboard {
                         && h == ours
                     {
                         let own = matches!(o.get("session_is_owner").map(|v| &**v), Some(Value::Bool(true)));
-                        *lock(&known) = (!own).then(|| o.get("mime_types").map(|v| strings(v)).unwrap_or_default());
-                        count.fetch_add(1, Ordering::SeqCst);
+                        *lock(&heard.theirs) =
+                            (!own).then(|| o.get("mime_types").map(|v| strings(v)).unwrap_or_default());
+                        heard.changed();
                     }
                 }
             })
             .map_err(|err| format!("clipboard thread: {err}"))?;
-        let (serve, given, ours) = (conn.clone(), offer.clone(), handle.clone());
+        let (serve, given, ours) = (conn.clone(), known.offer.clone(), handle.clone());
         thread("colleo-clipboard")
             .spawn(move || {
                 for msg in transfers {
@@ -804,11 +874,20 @@ impl Clipboard {
             })
             .map_err(|err| format!("clipboard thread: {err}"))?;
         Ok(Clipboard {
-            conn,
-            handle,
-            offer,
-            theirs,
-            changes,
+            board: Box::new(PortalBoard { conn, handle }),
+            known,
+            fetched,
+            readers: Default::default(),
+        })
+    }
+
+    /// A desktop whose portal lends no clipboard shares the one of XWayland.
+    fn by_x11() -> Result<Clipboard, String> {
+        let known = Known::default();
+        let (told, fetched) = channel();
+        Ok(Clipboard {
+            board: Box::new(crate::xclip::XClip::new(known.clone(), told)?),
+            known,
             fetched,
             readers: Default::default(),
         })
@@ -828,51 +907,18 @@ impl Clipboard {
     }
 
     fn put(&self, offer: Offer) -> Result<(), String> {
-        let types: Vec<&str> = offer.types.iter().map(String::as_str).collect();
-        let o = HashMap::from([("mime_types", Value::from(types))]);
-        *lock(&self.offer) = offer.clone();
-        self.conn
-            .call_method(
-                Some(DESTINATION),
-                OBJECT,
-                Some(CLIPBOARD),
-                "SetSelection",
-                &(ObjectPath::from(&self.handle), o),
-            )
-            .map(|_| ())
-            .map_err(e)
+        *lock(&self.known.offer) = offer.clone();
+        self.board.put(&offer.types)
     }
 
     /// What the user had copied: its text, else its picture.
     fn read(&self) -> Option<Offer> {
-        let types = lock(&self.theirs).clone()?;
+        let types = lock(&self.known.theirs).clone()?;
         let kind = TEXT
             .into_iter()
             .chain(["image/png"])
             .find(|t| types.iter().any(|x| x == t))?;
-        let fd: OwnedFd = self
-            .conn
-            .call_method(
-                Some(DESTINATION),
-                OBJECT,
-                Some(CLIPBOARD),
-                "SelectionRead",
-                &(ObjectPath::from(&self.handle), kind),
-            )
-            .ok()?
-            .body()
-            .deserialize()
-            .ok()?;
-        // The app that owns it writes, and may never do so.
-        let (tx, rx) = channel();
-        std::thread::spawn(move || {
-            let mut data = Vec::new();
-            let from = std::fs::File::from(std::os::fd::OwnedFd::from(fd));
-            if Patient(from).take(KEEP + 1).read_to_end(&mut data).is_ok() {
-                let _ = tx.send(data);
-            }
-        });
-        let data = rx.recv_timeout(PASTE).ok().filter(|d| d.len() as u64 <= KEEP)?;
+        let data = self.board.read(kind).filter(|d| d.len() as u64 <= KEEP)?;
         let types = match kind {
             "image/png" => vec![kind.into()],
             _ => Offer::text("").types,
@@ -884,28 +930,28 @@ impl Clipboard {
     /// moment before, the clipboard goes to that app instead, and its text would
     /// be pasted: then once more, with what is there now.
     fn offer(&self, text: &str) -> Result<Option<Offer>, String> {
-        let ours = || lock(&self.theirs).is_none() && !lock(&self.offer).types.is_empty();
+        let ours = || lock(&self.known.theirs).is_none() && !lock(&self.known.offer).types.is_empty();
         if !ours() {
             std::thread::sleep(Duration::from_millis(150)); // word of a copy just made
         }
         for _ in 0..4 {
             let mine = ours();
             let before = if mine {
-                Some(lock(&self.offer).clone())
+                Some(lock(&self.known.offer).clone())
             } else {
                 self.read()
             };
-            let was = self.changes.load(Ordering::SeqCst);
+            let was = self.known.changes.load(Ordering::SeqCst);
             self.set(Offer::text(text))?;
             // The app in front hears of the new clipboard a moment later.
             std::thread::sleep(Duration::from_millis(80));
             let until = Instant::now() + Duration::from_millis(300);
-            let told = || self.changes.load(Ordering::SeqCst) != was;
-            while !told() && lock(&self.theirs).is_some() && Instant::now() < until {
+            let told = || self.known.changes.load(Ordering::SeqCst) != was;
+            while !told() && lock(&self.known.theirs).is_some() && Instant::now() < until {
                 std::thread::sleep(Duration::from_millis(10));
             }
             // Not every desktop tells whose it is now.
-            if !told() || lock(&self.theirs).is_none() {
+            if !told() || lock(&self.known.theirs).is_none() {
                 return Ok(before);
             }
         }
@@ -927,7 +973,7 @@ impl Clipboard {
     }
 }
 
-fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+pub(crate) fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
 }
 

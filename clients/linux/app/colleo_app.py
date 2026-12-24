@@ -28,7 +28,6 @@ sys.path.insert(0, str(HERE))  # -I leaves the script's own folder out
 # place or stay above the others, and Ubuntu runs XWayland beside it.
 os.environ["GDK_BACKEND"] = "x11"
 os.environ.setdefault("COLLEO_WEBKIT", os.path.join(os.path.dirname(os.path.realpath(__file__)), "colleo-webkit"))
-os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")  # black windows with NVIDIA's driver
 
 import gi  # noqa: E402
 
@@ -62,6 +61,12 @@ import team_windows  # noqa: E402
 import updates  # noqa: E402
 import voices  # noqa: E402
 import words  # noqa: E402
+
+# Shared graphics buffers give black windows with NVIDIA's driver. The way around them that WebKit
+# before 2.52 has (Ubuntu 22.04) never clears a see-through page: every shadow grows into a black box.
+os.environ.setdefault(
+    "WEBKIT_DISABLE_DMABUF_RENDERER" if WebKit2.get_minor_version() >= 52 else "WEBKIT_DMABUF_RENDERER_FORCE_SHM", "1"
+)
 
 APP_ID = desktop.APP_ID
 UI = HERE / "ui"
@@ -323,6 +328,8 @@ class Floating:
         self.page.connect("leave-notify-event", lambda *_: setattr(self, "under", False) or False)
         w.add(self.page)
         w.connect("realize", lambda *_: self.shape())
+        if ui.here.forgets_shapes:
+            w.connect_after("draw", lambda *_: self.shape(drawing=True))
         w.connect("configure-event", self.moved)
         w.connect("delete-event", lambda *_: True)
         self.page.show()
@@ -386,9 +393,16 @@ class Floating:
 
         GLib.timeout_add(16, step)
 
-    wanted = False
+    wanted, dot = False, 0
+    settling, settled = None, 0.0
 
-    def shape(self):
+    def settle(self):
+        """One more picture, for the rare time when the last one came before its shape."""
+        self.settling, self.settled = None, time.monotonic()
+        self.window.queue_draw()
+        return False
+
+    def shape(self, drawing=False):
         """The rest of the window is not there: clicks go to what is behind it."""
         gdk = self.window.get_window()
         if not gdk:
@@ -396,7 +410,24 @@ class Floating:
         region = cairo.Region()
         for x, y, w, h, _ in self.rects:
             region.union(cairo.RectangleInt(x, y, w, h))
-        gdk.input_shape_combine_region(cairo.Region() if self.through else region, 0, 0)
+        taken = cairo.Region() if self.through else region
+        if self.ui.here.forgets_shapes:
+            # GNOME 42 (Ubuntu 22.04) on Wayland forgets it with every new picture, and then the whole
+            # window takes the clicks. It listens again when the shape changes just before the picture,
+            # so a dot wanders: one left out in the corner, or outside the window, which counts where none is taken.
+            self.dot = self.dot % 8 + 1
+            if self.through or not self.rects:
+                taken.union(cairo.RectangleInt(-1 - self.dot, -2, 1, 1))
+            else:
+                x, y = self.rects[0][:2]
+                taken.subtract(cairo.RectangleInt(int(x) + self.dot, int(y), 1, 1))
+            if not drawing:
+                self.window.queue_draw()
+            elif not self.settling and time.monotonic() > self.settled + 0.1:
+                self.settling = GLib.timeout_add(150, self.settle)
+        gdk.input_shape_combine_region(taken, 0, 0)
+        if drawing:
+            return
         if not self.window.get_screen().is_composited():
             # Without a compositor the see-through part would be black.
             solid = cairo.Region()

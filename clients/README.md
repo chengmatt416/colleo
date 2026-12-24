@@ -130,6 +130,12 @@ login keyring. `make linux-app` runs it from a checkout and needs:
 - GNOME before 48 lets no app bind a shortcut, so the app offers to add
   Ctrl+Shift+Esc (`colleo-app --stop`) to the user's own keyboard shortcuts.
   Without a stop key Colleo only plans and points.
+- Ubuntu 22.04 needs care in four more places. PipeWire 0.3 links a stream by
+  `node.target`. Its portal lends no clipboard, so text no key has is pasted
+  through XWayland's (`xclip.rs`). `GetActions` ends a GTK 3 app there, so
+  Colleo asks for each name. GNOME 42 forgets with every picture where a window
+  takes clicks, so `Floating.shape` says it again each time; while Colleo's bar
+  moves, a click beside it can still be lost now and then.
 - Colleagues and chores run in bubblewrap plus Landlock
   (`src/colleo/team/lock_linux.py`) and need Linux 6.12; Ubuntu 24.04 gets it
   with `linux-generic-hwe-24.04`, 22.04 not at all. Without it they do not start, and say why.
@@ -141,7 +147,10 @@ login keyring. `make linux-app` runs it from a checkout and needs:
   and Takeover also need "Allow Remote Interaction" in that dialog.
 - A Drive task minimizes Colleo's ordinary windows, since it may not click on
   them and Wayland does not say what is behind them.
-- What has run where, with a scripted model: everything above on Ubuntu 26.10
+- What has run where, with a scripted model: Dry run, Guide, Background, Drive
+  with Chinese text, the stop key and the Sandboxes page on Ubuntu 22.04
+  (GNOME 42), 24.04 (GNOME 46), 26.04 (GNOME 50) and 26.10 (GNOME 51), all on
+  Wayland; the Sandboxes page not on 26.10. Everything above on Ubuntu 26.10
   (GNOME 51 on Wayland, software rendering, one virtual display at 100, 125
   and 200 %) with GTK 3, GTK 4 and Chrome windows, native and through XWayland,
   and with a Chinese input method on; and under Xvfb with openbox on Ubuntu

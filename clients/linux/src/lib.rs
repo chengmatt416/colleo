@@ -52,6 +52,7 @@ pub mod portal_dbus;
 pub mod pw;
 #[cfg(target_os = "linux")]
 pub mod x11;
+mod xclip;
 
 use colleo_client_core::backend::Backends;
 use colleo_client_core::consent::Gate;

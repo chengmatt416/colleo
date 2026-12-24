@@ -822,6 +822,31 @@ def test_keys_the_desktop_uses_itself_are_no_stop_key(monkeypatch):
     assert not d.stop_key and d.free_stop_key == "ctrl+shift+escape"
 
 
+def test_only_an_old_gnome_on_wayland_forgets_the_shape_of_a_window(monkeypatch):
+    said = SimpleNamespace(unpack=lambda: said.version)
+    proxy = SimpleNamespace(get_cached_property=lambda name: said)
+    gio = SimpleNamespace(
+        BusType=SimpleNamespace(SESSION=2), bus_get_sync=lambda *_: None, DBusProxy=SimpleNamespace(new_sync=lambda *_: proxy)
+    )  # fmt: skip
+    for version, desk, wayland, forgets in (
+        ("42.9", "ubuntu:GNOME", True, True),
+        ("46.2", "ubuntu:GNOME", True, False),
+        ("50.1", "ubuntu:GNOME", True, False),
+        ("42.9", "ubuntu:GNOME", False, False),
+        ("42.9", "KDE", True, False),
+    ):
+        said.version = version
+        monkeypatch.setenv("XDG_CURRENT_DESKTOP", desk)
+        monkeypatch.setattr(app.desktop, "wayland", lambda on=wayland: on)
+        assert app.desktop.Desktop(gio, "colleo-app").forgets_shapes is forgets, (version, desk, wayland)
+
+
+def test_no_app_is_asked_for_all_its_actions_at_once():
+    """That ends a GTK 3 app on Ubuntu 22.04: at-spi2-atk 2.38 writes a reply that D-Bus aborts on."""
+    code = (Path(__file__).parents[1] / "clients/linux/src/atspi_dbus.rs").read_text(encoding="utf-8")
+    assert '"NActions"' in code and '"GetActions"' not in code
+
+
 def test_a_task_ends_with_its_session(tmp_path):
     a, _ = connected(tmp_path, provider="OpenAI")
     a.handle({"event": "brain", "type": "task.updated", "data": {"task_id": "t1", "title": "wait", "state": "active"}})
