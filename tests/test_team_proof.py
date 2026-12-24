@@ -15,6 +15,7 @@ from colleo.team.store import Colleague, TeamStep, TeamStore, addressed
 from tests.test_team_office import run, until, world  # noqa: F401
 
 mac = pytest.mark.skipif(sys.platform == "win32", reason="colleagues need macOS")
+locked = pytest.mark.skipif(sys.platform != "darwin", reason="the lock is a Mac one")
 
 
 def test_commands_that_prove_nothing_are_not_proof():
@@ -387,7 +388,7 @@ def test_a_used_up_plan_is_not_asked_again_and_again(world):  # noqa: F811
     run(go())
 
 
-@mac
+@locked
 def test_the_proof_runs_for_real_inside_the_lock(tmp_path):
     copy, tmp = tmp_path / "copy", tmp_path / "tmp"
     copy.mkdir()

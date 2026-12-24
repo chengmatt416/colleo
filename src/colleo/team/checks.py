@@ -64,13 +64,14 @@ async def run(command: str, copy: Path, tmp: Path, env: dict[str, str], seconds:
     late, reading = False, asyncio.create_task(read())
     try:
         async with asyncio.timeout(seconds):
-            await p.wait()
+            # Not p.wait(): some Pythons also wait there for everything the command left running.
+            while p.returncode is None:
+                await asyncio.sleep(0.03)
     except TimeoutError:
         late = True
     finally:
         with suppress(ProcessLookupError, PermissionError):
             os.killpg(p.pid, signal.SIGKILL)  # and what it left running, such as a server
-        await p.wait()
         await asyncio.wait([reading], timeout=2)
         reading.cancel()
     text = redact(tail.decode(errors="replace").strip())[-3000:]

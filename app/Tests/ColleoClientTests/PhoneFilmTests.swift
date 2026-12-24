@@ -66,8 +66,10 @@ import Testing
         #expect(heads.first?["w"] as? Int == 2560)
         #expect(heads.dropFirst().allSatisfy { $0["key"] as? Bool == false })
         film.seen(nil, key: true)
-        try await Task.sleep(nanoseconds: 200_000_000)
-        #expect(box.all.dropFirst(heads.count).contains { Self.head($0)["key"] as? Bool == true })
+        let whole = { box.all.dropFirst(heads.count).contains { Self.head($0)["key"] as? Bool == true } }
+        let until = ContinuousClock.now + .seconds(20)  // a slow machine takes its time for a whole picture
+        while !whole(), ContinuousClock.now < until { try await Task.sleep(nanoseconds: 50_000_000) }
+        #expect(whole())
         film.stop()
         if let to = ProcessInfo.processInfo.environment["COLLEO_FILM_OUT"] {
             var d = Data()
