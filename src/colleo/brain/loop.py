@@ -509,6 +509,9 @@ class Brain:
         self.user_idle = user_idle
         self.confirmed: list[str] = []
         self.feedback: list[str] = []
+        # What the user answered in this task. Feedback is sent once and every
+        # turn may be a fresh conversation, so without this the model asks again.
+        self.answers: list[str] = []
         self.transcript: list[str] = []
         self.hints: list[str] = []
         # Hints that go to the model but stay out of run logs (the user's memory).
@@ -536,6 +539,7 @@ class Brain:
         self.helper: str | None = None  # who in the user's order runs this (server/chores.py)
         self.for_user = True
         self.step_line = None
+        self.web = None  # the background browser, when it is installed (browser/tool.py)
         self.user_memory = None  # answers `recall` and `remember` (server/session.py)
         self.takeovers = 0
         self.task_from_partial = False
@@ -555,6 +559,7 @@ class Brain:
         self.last_point = None  # PointResult of the last `point` line
         self._inspected = False  # guide: this turn asked to inspect, so another turn follows
         self._showed = False  # guide: this turn had a line that was not refused
+        self._web_failed = False  # a browser step failed: the ones after it wait for the next turn
         self._refused_turn = False  # background: a global shortcut was refused, skip the rest of the turn
         self._asked_turn = False  # instructive task: user was asked (`clarify`/`choose`); wait for next turn
         # Mouse drawing this turn (commands.MAX_STROKES_PER_TURN, MAX_STROKE_POINTS):
@@ -1408,6 +1413,26 @@ class Brain:
                 return front
         return front
 
+    async def _web_step(self, cmd: Command, timing: ActionTiming) -> None:
+        """One step in the background browser. What it answers comes back next
+        turn; after a step that failed, the browser steps after it are left out."""
+        # What is filled in stays out of the log, like typed text.
+        line = re.sub(r"(web\s+fill\s+\S+\s+).*", r"\1[text]", cmd.raw, flags=re.S)[:200]
+        if self.web is None:
+            said = "the browser is not installed or is switched off; use the screen"
+        elif self._web_failed:
+            said = "not run, because the step before it was not done"
+        else:
+            reply = await self.web.run(cmd.args["step"])
+            said = reply["text"]
+            self._web_failed = " was not done: " in said[:400]
+        timing.dispatched_t = self.clock.now()
+        timing.extra["verdict"] = "allow"
+        self.feedback.append(f"{line}: {said}")
+        self.confirmed.append(line)
+        self.print(f"  {line}")
+        self._finish_timing(timing)
+
     async def _dispatch(
         self,
         cmd: Command,
@@ -1461,6 +1486,11 @@ class Brain:
             if assessment is not None:
                 assessment.cancel()  # each line the pointer returns is gated on its own
             await self._point(cmd, timing, frame)
+            return
+        if cmd.verb == "web":
+            if assessment is not None:
+                assessment.cancel()  # the browser has its own check of each step
+            await self._web_step(cmd, timing)
             return
         # A note belongs to the task at dispatch, even if the active task
         # changes while we wait for the client to accept the command. A CLI
@@ -1618,6 +1648,7 @@ class Brain:
             if res.decision_choice is not None:
                 chosen = res.decision_label or str(res.decision_choice)
                 self.feedback.append(f'User chose option {res.decision_choice}: "{chosen}".')
+                self.answers.append(f'"{cmd.args["prompt"]}": "{chosen}"')
             else:
                 self.feedback.append("User dismissed the decision prompt without choosing an option.")
         if res.played:
@@ -1633,6 +1664,7 @@ class Brain:
             question = cmd.args["text"].strip()
             if res.clarify_text:
                 self.feedback.append(f'User answered "{question}": "{res.clarify_text}".')
+                self.answers.append(f'"{question}": "{res.clarify_text}"')
             else:
                 self.feedback.append(
                     f'User skipped "{question}" without answering; use a safe default or ask only if blocked.'
@@ -1929,6 +1961,7 @@ class Brain:
             held=self.executor.held.describe(),
             confirmed=self.confirmed,
             feedback=self.feedback,
+            answers=self.answers,
             tasks_summary=self.tasks.summary(),
             notes=self.tasks.notes(a.id) if a and a.status != "done" else [],  # notes(None) includes every task
             transcript=self.transcript,
@@ -2662,7 +2695,7 @@ class Brain:
                 early = asyncio.create_task(self._early_done())
             self._turn_mutated = False
             self.executor.target_moves = False
-            self._inspected = self._showed = self._refused_turn = self._asked_turn = False
+            self._inspected = self._showed = self._refused_turn = self._asked_turn = self._web_failed = False
             self._turn_strokes = self._stroke_points = 0
             self._stroke_capped = False
             self._last_verbs, self._turn_verbs = self._turn_verbs, set()

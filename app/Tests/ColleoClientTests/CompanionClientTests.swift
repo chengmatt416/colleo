@@ -49,7 +49,7 @@ final class FakeInputs: AudioInputListing {
     }
 
     /// Drive without consent: if the Insert guard ever failed, the backend
-    /// would refuse (`mode_unavailable`), so this test can never type.
+    /// would refuse (`drive_not_allowed`), so this test can never type.
     @Test func privateModeInsertInDriveIsRefusedOffTheSharedApp() async throws {
         var config = SessionConfig()
         config.mode = .drive
@@ -79,7 +79,7 @@ final class FakeInputs: AudioInputListing {
         // Shared app frontmost: the guard lets it through (here the backend then refuses: no consent).
         frontmost = true
         let passed = try await runInsert()
-        #expect(passed.error == "mode_unavailable")
+        #expect(passed.error == "drive_not_allowed")
 
         // A model's own `type` line (no Insert pending) is not the Insert's: the guard stays out.
         frontmost = false
@@ -87,7 +87,7 @@ final class FakeInputs: AudioInputListing {
         s.queue = [WireCommand(cmdID: "c_model", line: #"type "x""#, frameSeq: nil, mode: "drive")]
         s.pump()
         for _ in 0..<100 where done.isEmpty { try await Task.sleep(nanoseconds: 10_000_000) }
-        #expect(done.first?.error == "mode_unavailable")
+        #expect(done.first?.error == "drive_not_allowed")
     }
 
     @Test func copyKeepsTheExactAnswer() {

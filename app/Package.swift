@@ -44,6 +44,7 @@ let package = Package(
         .library(name: "ColleoClient", targets: ["ColleoClient"]),
         .executable(name: "ColleoApp", targets: ["ColleoApp"]),
         .executable(name: "colleo-client", targets: ["colleo-client"]),
+        .executable(name: "colleo-webkit", targets: ["colleo-webkit"]),
         .executable(name: "FixtureApp", targets: ["FixtureApp"]),
     ],
     targets: [
@@ -73,6 +74,8 @@ let package = Package(
             linkerSettings: [.linkedFramework("Carbon"), .linkedFramework("Security")]
         ),
         .executableTarget(name: "colleo-client", dependencies: ["ColleoCore", "ColleoClient"], swiftSettings: v5),
+        // The browser plugin's light engine, a program of its own.
+        .executableTarget(name: "colleo-webkit", swiftSettings: v5, linkerSettings: [.linkedFramework("AppKit"), .linkedFramework("WebKit")]),
         .executableTarget(name: "FixtureApp", swiftSettings: v5),
         .testTarget(name: "ColleoAppTests", dependencies: ["ColleoApp"], swiftSettings: testSwift, linkerSettings: testLink),
         .testTarget(name: "ColleoCoreTests", dependencies: ["ColleoCore"], swiftSettings: testSwift, linkerSettings: testLink),

@@ -1772,3 +1772,197 @@ A Colleo figyel, amíg nyomva tartod a beszédgombot, így hanggal is kérhetsz 
 A Colleo az Apple ezen a Macen futó beszédfelismerésével szöveggé alakítja a hangodat. Ehhez semmit sem küld el.
 A Colleo az Apple Events segítségével vezérli a Macen lévő appokat, amikor megkéred rá.
 A Colleo a Kisegítő lehetőségek segítségével nyom meg gombokat és gépel helyetted az appokban, és azonnal leáll, amint hozzáérsz az egérhez vagy a billentyűzethez.
+Hogyan működjön a Colleo?
+Colleo Browser
+Még nem érhető el ehhez a géphez.
+Letöltés… Közben nyugodtan folytathatod.
+Újabb verzió áll készen a telepítésre.
+Telepítve. A csapatod ezt használja a weboldalakhoz.
+Ajánlott. Körülbelül {0} MB, forrás: Google és Colleo.
+Leállítja a letöltést
+Telepítés
+A Colleo Browser frissítése
+A Colleo Browser telepítése
+#1701
+Letölti a böngészőt, amelyet a csapatod a weboldalakhoz használ
+Gyorsabb a weboldalakon
+A Colleo közvetlenül olvassa az oldalakat ahelyett, hogy a képernyődről készült képeket nézné.
+A háttérben működik
+A saját böngésződ és az egered a tiéd marad.
+Kérdez minden maradandó művelet előtt
+A küldés, vásárlás, közzététel és törlés megvárja az engedélyedet.
+Csak azt tudja, amit megadsz neki
+Kijelentkezve indul. A Beállításokban bejelentkezhetsz, vagy átmásolhatsz egyéni bejelentkezéseket a böngésződből.
+Melyik böngészőt használja a csapatod
+Saját böngésző a háttérben, a tiédtől elkülönítve.
+Saját Ardia
+Az általad használt Ardia böngészőben működik, az ottani bejelentkezéseiddel. Először engedélyezd az ardia parancsot az Ardia beállításaiban.
+A weboldalakat a képernyődön használja, mint bármely más alkalmazást.
+Összes bejelentkezés elfelejtése
+Elfelejtés most
+Elfelejtés…
+A böngésző és a bejelentkezések eltávolítása
+Weboldalak, amelyekbe be vagy jelentkezve
+Zárd be az ablakot, ha végeztél, hogy a csapatod folytathassa.
+#1721
+Jelentkezz be személyesen egy olyan ablakban, amelyet senki más nem lát és nem irányít
+Bejelentkezés…
+Egyéni bejelentkezések másolása a böngésződből
+Másolva: {0}. Néhány weboldal ettől még kérheti, hogy jelentkezz be újra.
+A csapatod minden olyan weboldalt használhat, amelybe itt be vagy jelentkezve. A bejelentkezések egy privát mappában maradnak ezen a Macen, nem a Kulcskarikában. Kapcsold be a FileVaultot, hogy senki ne olvashassa ki őket a lemezről.
+Bejelentkezések másolása
+Nem található olyan böngésző, amelyből a Colleo másolni tudna. A Safari és a Firefox nem támogatott.
+Melyik böngészőből másoljunk?
+Mely weboldalakat használhatja a csapatod a nevedben?
+Csak azt válaszd ki, ami a feladathoz kell. A bankodat és a fő e-mail-fiókodat jobb kihagyni.
+Weboldalak keresése
+{0} bejelentkezés másolása
+A macOS ezután elkéri a jelszavadat a(z) {0} kulcsának megnyitásához. A Colleo sosem látja ezt a jelszót. A(z) {1} adataiban semmi nem változik.
+A Colleo böngészője
+Oldal megnyitása ablakban
+Minden lépés kész. Gyakorlás, opcionális.
+Adj neki egy böngészőt
+Opcionális és ajánlott. A csapatod saját böngészőt kap a weboldalakhoz.
+Ahol a csapatod a weboldalakon dolgozik.
+Ajánlott. Egyszer töltődik le.
+#1741
+Használja inkább a könnyebb WebKit-verziót letöltés nélkül
+WebKit-verzió használata
+A Macen már meglévő motort használja
+Motor váltása. A bejelentkezései megmaradnak.
+Motor
+A legtöbb webhellyel működik.
+A legtöbb webhellyel működik. Körülbelül {0} MB letöltés.
+Már megvan ezen a Macen, és sokkal kevesebb memóriát használ. Néhány webhely eltérően viselkedhet.
+Motorváltáskor a bejelentkezései megmaradnak. Az oldalak pihennek, amíg senki sem használja őket, így memóriát és akkumulátort takarítanak meg.
+Colleo telepítése erre az eszközre
+Saját ikon, teljes képernyő és értesítések
+Oldal fel
+Oldal le
+Gépelés közben
+Előbb írj
+Nyílbillentyűk
+Billentyűzetbeállítások
+Billentyűk elrejtése
+Billentyűk megjelenítése
+Nyisd meg a Colleo appot a Főképernyőről, és add meg ott a Macen látható kódot.
+#1761
+Görgess le, és koppints a „Hozzáadás a Főképernyőhöz” elemre. Ha nem látod, koppints előbb a „Továbbiak” elemre.
+Hagyd bekapcsolva a „Megnyitás webalkalmazásként” opciót, majd koppints a Hozzáadás gombra.
+Ez az oldal egy másik appban van megnyitva. Nyisd meg Safariban: koppints az app menüjére, és válaszd a megnyitást böngészőben.
+Koppints a Megosztás gombra.
+Koppints a címsor melletti Megosztás gombra.
+Koppints a jobb felső sarokban lévő Megosztás gombra.
+Koppints az alul lévő Megosztás gombra. Ha helyette három pontot látsz, koppints előbb arra.
+Koppints a böngésző három pontjára.
+Koppints a „Hozzáadás a Főképernyőhöz” vagy az „Alkalmazás telepítése” elemre.
+Koppints a Telepítés gombra.
+Nyisd meg a Colleo appot a Főképernyőről.
+A Safari Fájl menüjében válaszd a „Hozzáadás a Dockhoz” lehetőséget.
+Kattints a Hozzáadás gombra.
+Nyisd meg a Colleo appot a Dockról.
+Kattints a címsor jobb szélén lévő telepítés ikonra.
+Kattints a Telepítés gombra.
+A Colleo telepítve van. Nyisd meg a Főképernyőről.
+A Colleo saját ikont kap, teljes képernyőn nyílik meg, és értesítéseket küldhet.
+Colleo telepítése
+Egyesítve
+#1781
+Eszköz vagy modell módosítása, amellyel {0} dolgozik
+{0} ezzel dolgozik: {1}
+Egyesítve a mappádba. A csapat még itt van: beszélj velük, vagy mondd meg, mi következik.
+Tartsd lenyomva a mappámba egyesítéshez
+{0} választotta
+Az eszköz melyik modelljét használja ez a kolléga
+Tartsd lenyomva, amíg megtelik
+Kitűzve · {0}
+{0} minden körben.
+Tartsd lenyomva az egyesítéshez
+A mappád csak akkor változik, ha a gomb megtelt.
+Egyik itteni modell sem felel meg ennek. Válassz egyet a kolléga neve melletti menüben.
+tartsd lenyomva az egyesítés gombot az egyesítéshez
+ez nem egy modell neve
+Csak a működést mutatja
+{0}, saját beállítása
+Nincs beállítva
+Keressen, vagy írjon be egy modellnevet
+Saját beállítás itt: {0}
+Az ott saját maga által beállított modell.
+#1801
+A(z) „{0}” használata
+Pontosan ez a név.
+Ez a szolgáltatás nem adott listát. Írja be fentebb egy modell nevét.
+Még nincs lista. Amint az eszköz válaszol, megjelenik.
+Most kiválasztva
+Csak szöveg
+Gondolkodik
+A(z) {0} nincs beállítva ezen a Macen.
+Telepítse vagy jelentkezzen be a Beállítások > Kollégák alatt, és a modelljei itt megjelennek.
+Mentse el az API-kulcsát a Beállítások > Modellek alatt, és a modelljei itt megjelennek.
+Ön nélkül semmi sem változik
+Még nincsenek kollégák. Adjon hozzá egyet a Kollégák alatt.
+Ha ez a csomag elfogy
+Minden lépés csak akkor számít, ha a saját tesztje sikeres ezen a Macen. Más nem nézi meg.
+A koordinátor minden kész lépés után is tesztel. A legjobb eredmény, de ez használja a legtöbbet a csomagjából.
+Minden lépéshez sikeres teszt kell, a végén pedig a koordinátor kipróbál mindent, amit kért, és visszaküldi, ami hiányzik.
+Koordinátor
+Semmit nem csinált a munkából, és senkinek nem hisz. A csapatétól eltérő modell többet talál.
+Ugyanaz, mint a csapaté
+Az első kolléga modellje
+#1821
+Milyen alaposan
+Kiegyensúlyozott
+Alapos
+Ön választja ki, ki melyik modellel gondolkodjon.
+Ahogyan a Colleo figyel és beszél.
+Maga a Colleo
+Tervez, válaszol és használja a Macet
+A modell, amellyel beszél.
+Ki ellenőrzi a munkát
+Nincs tesztelve: {0}
+Nincs meg minden, amit kért
+Tesztelve
+Nincs tesztelve
+A Colleo maga futtatta a tesztet, és az sikeres volt.
+Semmit nem sikerült futtatni a lépés igazolására.
+A koordinátor teszteli a munkát
+A koordinátor kipróbált mindent, amit kért, és működik
+A koordinátor tesztelte a munkát: {1}-ből {0} dolog rendben van
+Működik
+Hiányzik
+#1841
+Nem sikerült tesztelni
+Minimális
+Alacsony
+Közepes
+Magas
+Nagyon magas
+Maximum
+A koordinátor nem tudta tesztelni a munkát
+Az Antigravity-előfizetéseddel tervez az agy CLI-n keresztül, mindig az általad választott modellel. API-kulcs nélkül.
+A saját Antigravity CLI-det (agy login) használja, API-kulcs nélkül
+Ajánlott. Körülbelül {0} MB, forrás: Ardia és Colleo.
+Automatikus
+A csapatod minden webhelyhez kiválasztja a motort, és mindkettőben megőrzi a bejelentkezéseidet.
+Importálás másik böngészőből: könyvjelzők, előzmények, jelszavak és bejelentkezések
+Importálás…
+Az importáláshoz válaszd az Ardia › Importálás másik böngészőből menüpontot a menüsoron, amikor az ablak elöl van.
+{0} áthelyezte ezt az oldalt az Ardiádba, és vár rád.
+{0} vár. Kattints és gépelj ide.
+{0} innen folytatja
+Színpad bezárása. A munka folytatódik.
+#1861
+Színpad bezárása
+Az élő oldal. Kattints és gépelj a használatához.
+Backspace
+Használd te magad ezt az oldalt
+Különböző modellek
+Minden kolléga az alábbiak szerint
+Egy választás az egész csapatnak. Az egyes kollégákat vagy a terv egy-egy lépését továbbra is módosíthatod.
+Ki csinálja
+Modell ehhez a lépéshez
+Mint mindig
+Módosítsd, ki végzi ezt a lépést, vagy milyen modellel
+az a lépés vagy kolléga már nincs meg
+az a lépés már kész
+{0} éppen ezen dolgozik. Másik modell választható, másik kolléga nem

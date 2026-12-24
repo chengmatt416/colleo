@@ -26,8 +26,9 @@ from ..providers import get_provider
 from ..providers.base import Message
 from ..redact import redact
 from ..safety.acting import AgentActing
-from ..team import copies
+from ..team import copies, engines
 from . import commander, intent
+from .chores import REST_S, engine_of
 
 ANSWER_S = 300  # a question before the plan; after it the model decides
 STUCK_S = 600  # a question about a stuck step; after it the plan pauses
@@ -87,16 +88,36 @@ class WorkControl:
 
     # ------------------------------------------------------------ model
     async def think(self, system, user, see=True):
-        """One JSON answer from the planner model, asked again once if unreadable."""
+        """One JSON answer from the first helper in the user's order that can
+        give one."""
+        specs = self.writers()
+        for spec in specs:
+            try:
+                return await self._think(spec, system, user, see)
+            except Exception as exc:
+                if engines._is_limit(str(exc)):
+                    self.resting[spec] = self.clock.now() + REST_S
+                if spec == specs[-1]:
+                    raise
+
+    async def _think(self, spec, system, user, see):
+        """The same from one helper, asked again once if unreadable."""
+        if engine_of(spec) is not None:
+            async with asyncio.timeout(THINK_S):
+                try:
+                    return wp.read_json(await self.chores.write(system, user, spec))
+                except wp.PlanUnreadable:
+                    again = f"{user}\n\nReply with the JSON object only."
+                    return wp.read_json(await self.chores.write(system, again, spec))
+        if see:
+            await self.screen_ready()
         frame = self.ring.newest() if see else None
         images = [frame] if frame is not None and self.frame_hold(frame) is None else []
         messages = [Message("system", system), Message("user", user)]
         for last in (False, True):
             reply = ""
             async with asyncio.timeout(THINK_S):
-                async for part in get_provider(self.text_spec() or self.cfg.provider, self.cfg).stream(
-                    messages, images=images, max_tokens=4000
-                ):
+                async for part in get_provider(spec, self.cfg).stream(messages, images=images, max_tokens=4000):
                     reply += part
             try:
                 return wp.read_json(reply)

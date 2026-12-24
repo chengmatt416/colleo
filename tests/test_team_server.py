@@ -85,6 +85,7 @@ class World:
             return Script(who, copy, world.fns[who.name], world.log)
 
         self.hub.make_engine = engine
+        self.hub.coordinator["care"] = "fast"  # the coordinator has its own tests: test_team_proof.py
         self.mia = self.hub.store.save_colleague({"name": "Mia", "role": "page and design", "engine": "claude"})
         self.theo = self.hub.store.save_colleague({"name": "Theo", "role": "server", "engine": "codex"})
         self.monkeypatch = monkeypatch
@@ -94,6 +95,8 @@ class World:
         """Through the real private socket."""
         self.monkeypatch.setenv("COLLEAGUE_SOCKET", f"{self.hub.sock_dir}/t")
         self.monkeypatch.setenv("COLLEAGUE_TOKEN", f"token-{e.copy.parent.name}-{e.who.name}")
+        if name == "step_done" and not args.get("unproven"):
+            args.setdefault("checks", ['test -n "$(ls)"'])  # finished work comes with a proof
         return await colleague.call(name, **args)
 
 
@@ -213,7 +216,7 @@ def test_project_work_goes_from_the_request_to_the_merge(world):
             assert "page.txt is ready" in [x["text"] for x in snap["posts"]]
             assert any(k == "team.news" and "Next: Open it" in d["text"] for k, d in c.events)
             assert not (w.site / "page.txt").exists()
-            await send(c.ws, "team.command", action="merge")
+            await send(c.ws, "team.command", action="merge", ok=True)
             await until(lambda: (w.site / "page.txt").exists() and w.hub.office.project.state == "merged")
 
     go(run())
@@ -497,7 +500,7 @@ def test_more_work_joins_a_running_project_and_a_finished_one_starts_a_new_round
             assert p.members == [w.mia.id, w.theo.id] and "second thing" in p.request
             hold.set()
             await until(lambda: p.state == "ready")
-            await send(c.ws, "team.command", action="merge")
+            await send(c.ws, "team.command", action="merge", ok=True)
             await until(lambda: p.state == "merged")
             await w.hub.give(p, [step(w.theo, "Third", "s3")], "third")
             await until(lambda: p.state == "ready")
@@ -606,3 +609,101 @@ def test_a_folder_that_holds_everything_is_no_project(monkeypatch, tmp_path):
     for f in (tmp_path, tmp_path / "Documents", tmp_path.parent):
         with pytest.raises(st.copies.CopyError):
             asyncio.run(st.copies.begin(f))
+
+
+MODELS = {
+    "claude": [("opus", "Opus 5.6")],
+    "agy": [("gemini-4-neon-high", "Gemini Neon (High)"), ("gemini-helium-low", "Gemini Helium (Low)")],
+    "codex": [("gpt-6-luna", "GPT-6-Luna")],
+}
+
+
+def test_a_colleague_is_asked_for_another_model_from_anywhere(world):
+    def think(text):
+        kind = "faster" in text and {
+            "switch": True,
+            "engine": "agy",
+            "model": "gemini-helium-low",
+            "rest": "fix the menu",
+        }
+        return kind or {"switch": False}
+
+    w = world()
+    w.hub.models = MODELS
+
+    async def answer(e, text):
+        return f"{e.who.engine}/{e.who.model}"
+
+    async def run():
+        w.fns = {"Mia": answer, "Theo": answer}
+        async with connected(w) as (c, s):
+            asked = []
+
+            async def reads(system, user, see=True):
+                asked.append(user)
+                return think(user.split("The message: ")[1])
+
+            s.think = reads
+            await w.hub.start(st.Project("p1", "Pay", "pay", str(w.site), members=[w.mia.id, w.theo.id]))
+            now = lambda x: (w.hub.store.colleague(x.id).engine, w.hub.store.colleague(x.id).model)  # noqa: E731
+
+            await send(c.ws, "team.command", action="say", text="@Mia switch to Gemini Neon")
+            await until(lambda: now(w.mia) == ("agy", "gemini-4-neon-high"))
+            await until(
+                lambda: any("Mia now works with AGY, Gemini Neon (High)." in x["text"] for x in last(c)["posts"])
+            )
+            assert not asked and not w.log  # plain words need no model, and are not a task for her
+            assert last(c)["models"]["codex"] == [{"id": "gpt-6-luna", "title": "GPT-6-Luna"}]
+
+            await send(c.ws, "team.command", action="say", text="@Mia take a faster model and fix the menu")
+            await until(lambda: now(w.mia) == ("agy", "gemini-helium-low"))
+            await until(lambda: any(n == "Mia" and "fix the menu" in t for n, t in w.log))
+
+            await send(c.ws, "team.command", action="say", text="@Mia the data model needs a date")
+            await until(lambda: any("data model needs a date" in t for _, t in w.log))
+            assert now(w.mia) == ("agy", "gemini-helium-low")
+
+            await send(c.ws, "input.text.append", text="Theo, switch to Claude Code")  # the main bar
+            await until(lambda: now(w.theo) == ("claude", ""))
+            assert not s.turn_busy() and s.work is None
+
+            await send(c.ws, "team.command", action="walkie", text="Theo, use Codex")
+            await c.wait("team.voice", kind="walkie", text="Done. I work with Codex now.")
+            assert now(w.theo) == ("codex", "")
+
+            await send(
+                c.ws,
+                "team.command",
+                action="colleague.save",
+                colleague={"id": w.theo.id, "name": "Theo", "model": "gpt-6-luna"},
+            )
+            await until(lambda: now(w.theo) == ("codex", "gpt-6-luna"))
+
+    go(run())
+
+
+def test_a_merge_needs_more_than_the_command_and_a_meeting_works_after_it(world):
+    w = world()
+
+    async def mia(e, text):
+        if "live meeting" in text:
+            return "Looks good."
+        (e.copy / "page.txt").write_text("x")
+        await w.tool(e, "step_done", text="done")
+
+    async def run():
+        w.fns = {"Mia": mia}
+        async with connected(w) as (c, s):
+            p = st.Project("p1", "Pay", "pay", str(w.site), steps=[step(w.mia, "First")], members=[w.mia.id])
+            await w.hub.start(p)
+            await until(lambda: p.state == "ready")
+            await send(c.ws, "team.command", action="merge")
+            await c.wait("error", code="team")
+            assert p.state == "ready" and not (w.site / "page.txt").exists()
+            await send(c.ws, "team.command", action="merge", ok=True)
+            await until(lambda: p.state == "merged")
+            await send(c.ws, "team.command", action="meeting.start")
+            await send(c.ws, "team.command", action="meeting.say", text="Mia, how is it?")
+            await c.wait("team.voice", kind="meeting", text="Looks good.")
+
+    go(run())

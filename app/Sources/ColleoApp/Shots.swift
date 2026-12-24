@@ -281,7 +281,7 @@ enum Shots {
             let acts: [(String, () -> Void)] = name.hasPrefix("tour-live") ? live : [
                 ("plan", { team.show("p1") }), ("board", { team.tab = .board }), ("pin", {
                     var pin = team.now!.board[0]
-                    pin.id = 99; pin.kind = "text"; pin.who = "ines"; pin.title = "Works on the small phone too"; pin.text = "The button is large enough for a thumb."
+                    pin.id = 99; pin.kind = "text"; pin.who = "ines"; pin.title = sampleWords["Works on the small phone too"] ?? "Works on the small phone too"; pin.text = sampleWords["The button is large enough for a thumb."] ?? "The button is large enough for a thumb."
                     team.now?.board.insert(pin, at: 0)
                 }), ("stage", { team.tab = .showcase }), ("home", { team.home = true }), ("step", {
                     team.now?.project?.steps[2].status = "done"; team.now?.project?.steps[4].status = "working"; team.now?.project?.steps[4].who = "mia"
@@ -343,8 +343,16 @@ enum Shots {
     }
 
     private static func decode<T: Decodable>(_ json: String) -> T {
-        do { return try JSONDecoder().decode(T.self, from: Data(json.utf8)) } catch { fatalError("sample data: \(error)") }
+        let said = sampleWords.reduce(json) { $0.replacingOccurrences(of: "\"\($1.key)\"", with: "\"\($1.value)\"") }
+        do { return try JSONDecoder().decode(T.self, from: Data(said.utf8)) } catch { fatalError("sample data: \(error)") }
     }
+
+    /// `--sample-words FILE`: a JSON object from the sample project's English texts to another language, for films and pictures.
+    private static let sampleWords: [String: String] = {
+        let argv = CommandLine.arguments
+        guard let i = argv.firstIndex(of: "--sample-words"), i + 1 < argv.count, let d = FileManager.default.contents(atPath: argv[i + 1]) else { return [:] }
+        return (try? JSONDecoder().decode([String: String].self, from: d)) ?? [:]
+    }()
 
     /// A drawn picture for the sample board.
     static let samplePicture: String = {
@@ -366,11 +374,12 @@ enum Shots {
         var t: TeamUpdated = decode("""
         {"colleagues": [
           {"id": "mia", "name": "Mia", "role": "Design and front end", "engine": "claude", "color": "coral", "screen": "ask"},
-          {"id": "theo", "name": "Theo", "role": "Server and data", "engine": "agy", "color": "blue", "screen": "ask"},
+          {"id": "theo", "name": "Theo", "role": "Server and data", "engine": "agy", "model": "gemini-4-neon-high", "color": "blue", "screen": "ask"},
           {"id": "ines", "name": "Ines", "role": "Testing and review", "engine": "codex", "color": "green", "screen": "ask"},
           {"id": "noah", "name": "Noah", "role": "Research and writing", "engine": "claude", "color": "violet", "screen": "ask"},
           {"id": "lena", "name": "Lena", "role": "Apps for phones", "engine": "codex", "color": "amber", "screen": "ask"}],
          "engines": ["claude", "agy", "codex"],
+         "models": {"claude": [{"id": "opus", "title": "Opus 5.6"}, {"id": "sonnet", "title": "Sonnet 5.6"}], "agy": [{"id": "gemini-4-neon-high", "title": "Gemini Neon (High)"}], "codex": [{"id": "gpt-6-luna", "title": "GPT-6-Luna"}]},
          "projects": [{"id": "p1", "title": "Contact form for the website", "state": "running", "folder": "website", "progress": 0.5, "members": ["mia", "theo", "ines"]},
            {"id": "p2", "title": "Phone app", "state": "running", "folder": "app", "progress": 0.2, "members": ["noah", "lena"]},
            {"id": "p3", "title": "Price calculator", "state": "merged", "folder": "prices", "progress": 1, "members": ["theo"]}],
@@ -427,6 +436,7 @@ enum Shots {
 
     static func sample() -> AppState {
         let s = AppState.shared
+        s.drawing = true
         s.keyIsSaved = { _ in true }  // the sample has a working model: no Keychain read, no offer
         s.chatgptSignIn = .missing  // and the Codex CLI is never run for a shot
         s.antigravitySignIn = .missing  // and the Antigravity CLI is never run for a shot

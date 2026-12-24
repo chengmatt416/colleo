@@ -193,7 +193,10 @@ private func freshState(suite: String = "ai.colleo.app.first-model-tests") -> (A
     let next = nextLaunch(store)
     #expect(next.provider == s.provider && next.provider == "Demo")
     #expect(next.model == s.model)
-    #expect(next.providerPickedForMe, "still the app's pick, so a better one may replace it")
+    next.keyIsSaved = { $0 == "OPENROUTER_API_KEY" }  // something better appears later
+    var again = false
+    next.pickFirstModel { again = true }
+    #expect(again && next.provider == "Demo" && next.model == s.model, "after setup only the user changes the model")
 }
 
 @MainActor @Test func aFreshPickChangedByTheSlowChecksSurvivesTheNextLaunch() {
@@ -226,4 +229,16 @@ private func freshState(suite: String = "ai.colleo.app.first-model-tests") -> (A
     #expect(next.provider == s.provider && next.provider == "Demo")
     #expect(next.model == s.model)
     #expect(!next.providerPickedForMe)
+}
+
+@MainActor @Test func anOldAutomaticSettingBecomesOneNamedModel() {
+    for old in ["auto", "auto-max", "Auto-Saver", "default", "", " "] { #expect(AntigravityPlan.named(old) == "gemini-4-carbon-low") }
+    #expect(AntigravityPlan.named("gemini-4-neon-medium") == "gemini-4-neon-medium")
+}
+
+@MainActor @Test func withoutAChoiceTheAppAsksForOne() {
+    let (s, _) = freshState(suite: "ai.colleo.app.no-choice")
+    s.provider = "Demo"
+    #expect(s.missingKey == nil)
+    #expect(BrainLaunch.spec(provider: "Groq", model: "").hasSuffix(":") && !BrainLaunch.spec(provider: "OpenAI", model: "").hasSuffix(":"))
 }

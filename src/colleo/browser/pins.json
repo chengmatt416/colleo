@@ -1,0 +1,37 @@
+{
+  "kit": {
+    "version": "0.12.1.dev0",
+    "files": {
+      "mac-arm64": {
+        "url": "https://colleo.ideastone.tech/download/browser/colleo-browse-0.12.1.dev0-mac-arm64.tar.gz",
+        "size": 22937238,
+        "sha256": "5452788fe2e8d712d0bebb4a226c0ac21e71dffdec45bd6439476342c4ad2311",
+        "program": "bin/colleo-browse"
+      },
+      "mac-x64": {
+        "url": "https://colleo.ideastone.tech/download/browser/colleo-browse-0.12.1.dev0-mac-x64.tar.gz",
+        "size": 27676925,
+        "sha256": "b59413ba03e971dadfcf9b05c36e6a8bf4d775f47e12d05f8f658e94008d7fbc",
+        "program": "bin/colleo-browse"
+      }
+    }
+  },
+  "engine": {
+    "version": "0.2.52",
+    "team": "U5L5T3NGVV",
+    "files": {
+      "mac-arm64": {
+        "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52.zip",
+        "size": 197128729,
+        "sha256": "674719bbb13bb27657a9d3b8028e44bbfc5e063359e13dd4a4ad62a6aec847f0",
+        "program": "Ardia.app/Contents/MacOS/Ardia"
+      },
+      "mac-x64": {
+        "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52-x86_64.zip",
+        "size": 219822214,
+        "sha256": "2783a466991705186cb3c9f2867b3130747693c42b0e73f1a737ec76043ee2ec",
+        "program": "Ardia.app/Contents/MacOS/Ardia"
+      }
+    }
+  }
+}

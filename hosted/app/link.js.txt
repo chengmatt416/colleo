@@ -170,6 +170,7 @@
       const m = JSON.parse(text);
       if (m.t === "looking") return this.ws.send(text);
       if (m.t === "frame") this.last = m;
+      if (m.t === "film") this.watching = m.on !== false;
       this.outOrder = this.outOrder.then(async () => { const box = JSON.stringify(await post(this.me, m)); if (this.ws.readyState === 1) this.ws.send(box); });
     }
     async doc(key, box) { // {key, value}: the server knows neither
@@ -190,7 +191,7 @@
       else if (m.t === "put") { const d = await this.doc(m.key, m.box); this.give({ t: "put", key: d.key, value: d.value }); }
       else if (m.t === "drop") { if (this.known.has(m.key)) this.give({ t: "drop", key: this.known.get(m.key) }); }
       else if (m.t === "to") { const d = await unseal(this.me.key, `to|${this.me.id}`, m.box); if (Math.abs(Date.now() - d.at) < FRESH) this.give(d); }
-      else if (m.t === "limit") { const why = "This month's live screen time is used up. It starts again next month."; if (this.last) this.give({ t: "frame", who: this.last.who, n: this.last.n, error: why }); this.give({ t: "hands", on: false, why }); }
+      else if (m.t === "limit") { const why = "This month's live screen time is used up. It starts again next month."; if (this.last) this.give({ t: "frame", who: this.last.who, n: this.last.n, error: why }); this.give({ t: "hands", on: false, why }); if (this.watching) { this.watching = false; this.give({ t: "film", on: false, why }); } }
       else if (m.t === "mac" || m.t === "reply") this.give(m);
     }
   };

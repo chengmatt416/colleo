@@ -103,9 +103,19 @@ struct TeamSetup: View {
                 row("Works with") {
                     VStack(alignment: .leading, spacing: 7) {
                         OBSegments(label: "Works with", options: ready.map { ($0, TeamPane.engineName($0)) },
-                                   selection: Binding(get: { c.engine ?? "" }, set: { e in set { $0.engine = e } }))
+                                   selection: Binding(get: { c.engine ?? "" }, set: { e in set { $0.engine = e; $0.model = nil } }))
                         Text("Reads the project folder and sends what the work needs to \(TeamPane.company(c.engine)), through your own account.")
                             .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                if !team.models(of: c.engine).isEmpty {
+                    row("Model") {
+                        let own = "Chosen by \(TeamPane.engineName(c.engine ?? ""))"
+                        let title = c.model?.isEmpty == false ? team.modelName(c) : own
+                        if isStatic { OBFieldLook(text: title, menu: true).frame(width: 260) } else {
+                            Menu(title) { ModelChoices(team: team, engine: c.engine ?? "", picked: c.model ?? "") { m in set { $0.model = m } } }
+                                .fixedSize().obControl("Model", hint: "Which of the tool's models this colleague uses", value: title)
+                        }
                     }
                 }
                 HStack(spacing: 12) {

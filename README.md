@@ -2,6 +2,8 @@
 
 <p align="center"><b>Your computer, with colleagues.</b></p>
 
+<p align="center">Built on <a href="https://github.com/walidboulanouar/freefall"><b>Freefall</b></a> by Walid Boulanouar and its contributors (MIT).<br>Colleo grew out of their open-source work. It is a separate project, not made or endorsed by them.</p>
+
 <p align="center"><a href="https://colleo.ideastone.tech"><img src="docs/img/demo.png" alt="Three colleagues build a bakery website. One of them asks how it should feel and offers four choices." width="760"></a></p>
 
 <p align="center"><a href="https://colleo.ideastone.tech"><b>Try it in your browser</b></a> (a one-minute demo with made-up jobs) · <a href="https://github.com/chengmatt416/colleo/releases/latest">Download</a></p>
@@ -10,7 +12,7 @@ Colleo is an agent for Mac, Windows and Linux (Windows and Linux in preview). It
 
 ## Install
 
-Version 0.4.1 (23 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
+Version 0.8.0 (24 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/chengmatt416/colleo/releases/latest).
 
 One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
 
@@ -123,7 +125,8 @@ flowchart LR
 - **Native macOS app.** A menu-bar app with push to talk (hold the talk shortcut, ⌃Space by default), an on-screen companion that shows where it is about to act, and four input modes: Dry-run, Background (works inside another app while your pointer stays put), Drive, and Guide (explains, points and draws, never acts). See [The macOS app](#the-macos-app).
 - **Spoken replies, off by default.** Answers are written on screen. Turn on Speak replies (Settings > Voice) and every reply is spoken as it arrives, on your Mac with no key and no network. An OpenAI voice is optional. The talk shortcut (⌃Space by default) or Esc stops it at once.
 - **Any model.** One `vendor:model` string picks the planner: OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, vLLM or any OpenAI-compatible server. Or your ChatGPT plan, with no API key, through the Codex CLI you already signed in with. No vendor SDKs; every adapter is a thin HTTP client.
-- **The best model by default.** On first launch Colleo picks the best working model from the public benchmark ([BENCHMARKS.md](BENCHMARKS.md)), one that passed every safety check, and keeps that pick. A model you choose always wins.
+- **You choose the models.** Settings > Models has one place for all of them: the model you talk to, who does chores, each colleague, who checks the work, and who goes on when a plan is used up. One choice can hold for the whole team, for one colleague, or for a single step of a plan, also while it runs. Colleo never changes a model by itself. Setup only suggests one, from the public benchmark ([BENCHMARKS.md](BENCHMARKS.md)).
+- **Done means tested (Mac app).** A colleague's step counts only after its test has passed, and Colleo runs that test itself. At the end a coordinator who did none of the work tries everything you asked for, sends back what is missing and shows you the list. When nothing could be tested, it says so.
 - **Sign in with ChatGPT (Mac).** One click runs the Codex sign-in and switches to your ChatGPT plan, with the usual disclosure first.
 - **Full-duplex Live voice (opt-in).** Google's gemini-live-duplex-1 listens while it talks: talk over it and its voice and running actions stop; say "stop" and the work stops. See [Live mode](#live-mode-preview).
 - **Consent before the first frame on Windows and Linux.** The client names every hosted service that gets your screen and sends nothing until you agree.
@@ -136,12 +139,14 @@ flowchart LR
 - **Mouse takeover, for one task (Mac app).** Turn it on in the search bar or the menu, or allow it when Colleo asks. Moving the mouse pauses the task until you press Resume; Esc twice stops it. Some web canvases ignore background drags and need this.
 - **Work plans (Mac app).** For larger work Colleo asks a few follow-up questions with choices, then proposes a plan: high-level steps, each with its details. Edit, reorder or remove steps, or say what to change, then press Start. Settings can start plans by themselves after a time you choose; touching the proposal stops the countdown. The clipboard button in the search bar makes a plan for any request. A sticky note at the top right shows the progress. When a step fails Colleo adds steps that go another way, and asks you after three tries. Anything you type or say meanwhile is fitted into the plan. A started plan approves nothing risky: those steps still ask.
 - **Colleagues for real projects (Mac app, macOS 14 or later).** Set up a small team in Settings > Colleagues: each has a name, a face, a voice, a role and a tool, which is Claude Code, AGY or Codex on your own account. Chores stay with Colleo; project work goes to them. Colleo proposes who does what, and you press Start. See [Colleagues](#colleagues).
+- **Easy on the battery.** The screen is read only while an agent, a preview or your phone needs a picture. After that it rests until the next one is needed.
 - **Memory in parts (Mac app).** Colleo remembers what you tell it about yourself as single entries in a small database, sorted into branches such as style, tools and work. The model sees only the names and opens a part when a task needs it. See, correct or delete every entry in Settings > Memory, or turn it off.
 - **A purpose for each screen (Mac app).** With more than one screen, Settings > Screens can keep one only for you, fill one with the team's dashboard, and show the windows agents work in on another. All optional. See [Screens](#screens).
 - **Live preview (Mac app).** While Colleo works in a window behind yours, a small live picture of that window stays on screen. Click it to enlarge it. Take over pauses Colleo and brings the window forward; Hand back lets it go on.
 - **Answer from the keyboard (Mac app).** Once you stop typing, a question takes the keyboard: Return allows, Esc denies, arrows or 1-4 choose.
 - **Strokes and games (Mac app).** One `drag` line can follow a whole curve with its own speed, easing, wobble and pen pressure. One `react` line watches part of the screen and answers with keys or clicks on the Mac, without a model call.
 - **Commands run as they stream.** The planner writes one command per line (`click`, `type`, `press`, `drag`, `scroll`, ...) and each line runs the moment it is complete.
+- **A browser for your team (Mac app, optional).** Install Colleo Browser in setup or Settings > Browser, and websites are used in the background, much faster than through the screen. It is built on [Ardia](https://github.com/ardia-browser/ardia), with two engines: Chromium for the most websites and WebKit for less memory. Your team picks the engine for each website, or you fix one; sign-ins stay the same in both. It reads several pages at once, fills in forms, and asks before a step that sends, buys, posts or deletes, also in Auto mode. Sign in to a website once yourself, copy single sign-ins from Chrome, Arc, Brave, Edge, Vivaldi or Opera, or import everything with Ardia's own import. A colleague can show you a page live on the stage, where you can click and type yourself, or hand it over to your own Ardia and take it back: the address, sign-ins, typed text and scroll position move along, passwords and card numbers never do. If you use Ardia, your team can also work in it all the time.
 - **Fast decision model.** Bounded questions (is this speech for me, is the step done, is this action risky, is the plan stale) go to a typed decision backend: OpenAI Decisions, structured output from any provider, TypeSafe, or an offline heuristic.
 - **Realtime and computer-use models.** OpenAI Realtime, Gemini Live and Gemini Computer Use are supported providers.
 - **Live mode (preview).** An always-on voice and screen session: one realtime model hears you, watches the screen and acts through tools while you talk. See [Live mode](#live-mode-preview).
@@ -316,7 +321,8 @@ Press ⌃⇧C, the phone in the bar, or Start a call in the menu, and talk. The 
 
 Open Your team from the menu bar and add your colleagues one by one, then ask for project work as usual, for example "Add a contact form to my website". Say a name first ("Mia, fix the login") to give it to one colleague.
 
-- **Their own copies.** Every colleague works in a separate git clone and never in your folder. macOS locks each one (`sandbox-exec`) so that it can write only there. Finished work is collected in a shared copy; your project changes only when you press Merge. Changes you have not committed are not in their copies.
+- **Their tool and model.** Each colleague works with Claude Code, AGY or Codex and any model your account has there. Change it in the menu next to their name, or just say it: “Mia, switch to Opus”. It holds at once, also in the middle of a step; the new tool gets the plan, the chat and the work so far.
+- **Their own copies.** Every colleague works in a separate git clone and never in your folder. macOS locks each one (`sandbox-exec`) so that it can write only there. Finished work is collected in a shared copy; your project changes only when you hold the Merge button until it is full. The team stays after a merge, so you can go on talking and give more work. Changes you have not committed are not in their copies.
 - **They ask first** for anything outside their copy, such as pushing, and for using your whole screen. For the screen you can answer "always"; Settings > Colleagues takes that back. While a colleague has the screen, a coloured frame shows who. Touching the mouse pauses it.
 - **Apps.** They can look at the screen and hand Colleo small tasks in apps, several at once in different apps. Each has a live preview you can enlarge or take over.
 - **Where you follow them.** The island at the notch shows how the whole project is going, brings news, and holds a question until you answer. The sticky note shows every step. The dashboard has every project with its plan, the board with what colleagues posted, and the stage with their live windows. The team chat is a window of its own. A Mac notification comes only when you are away or the island is off.
@@ -517,6 +523,7 @@ The Windows and Linux previews do the same in the terminal. A run with `--text` 
 | DeepSeek, if it is your model, no OpenAI key is saved and no speech model on this Mac is selected | Push-to-talk audio | Per push to talk |
 | OpenAI, if its key is saved | Push-to-talk audio, unless a speech model on this Mac is selected; the action and frame for the safety check | Per push to talk; per click or typed text |
 | Your own Cloudflare account, only if you set up the phone app | Projects, plans, team chat, board files, questions, and the titles and replies of your tasks; a live window or your screen only while you watch it; clicks and typed text only while you control your Mac, never stored. Behind your sign-in, but not end-to-end encrypted | On every change while the phone app is set up |
+| Your model, or the tool of the colleague at work, if you installed the browser plugin | The text of the web pages it opens, and pictures of them when it asks for one. Sign-ins and cookies stay on your Mac, in Colleo Browser and in your own Ardia if you hand a page over | While it uses the browser |
 | The notification service of your phone (Apple, Google or Mozilla) | An encrypted message it cannot read | When something needs you or is finished |
 
 A local model keeps it all on your Mac. Settings > Privacy switches between the whole screen and Private mode.
@@ -562,7 +569,7 @@ Replace the example URL with your gateway URL; for a gateway on another host, us
 
 **The app says it cannot find its brain.** Run `make app` in the Colleo folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.4.1 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
+**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.8.0 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/chengmatt416/colleo/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 <a id="intel-mac"></a>**Intel Mac?** Not supported, and not tested; Colleo says so plainly instead of failing. `Colleo-macOS.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). Colleo does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
 
@@ -588,5 +595,7 @@ make test                     # Python tests, then Swift tests (CI runs the same
 MIT. See [LICENSE](LICENSE).
 
 Colleo is based on the open-source project [Freefall](https://github.com/walidboulanouar/freefall) (MIT). It is a separate project, not made or endorsed by the Freefall contributors.
+
+The optional browser plugin is a separate download: the unmodified [Ardia](https://github.com/ardia-browser/ardia) browser (GPL-3.0), which Colleo starts as a program of its own, and a control program built from [Ardia plugins](https://github.com/ardia-browser/plugins) (Apache 2.0) with the changes in [browser/colleo.patch](browser/colleo.patch); see [browser/NOTICE](browser/NOTICE). Colleo is not made or endorsed by the makers of Ardia.
 
 The optional pointer lane talks to [Dexter-1 0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) by Steelman Labs, whose model and [server code](https://github.com/Steelman-Labs/dexter) are licensed under Apache 2.0. Neither is bundled; you run the server yourself.

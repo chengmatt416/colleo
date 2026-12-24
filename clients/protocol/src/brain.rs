@@ -438,6 +438,7 @@ impl ClientEvent {
             ev::TASK_RESUME => ClientEvent::MacOnly(ev::TASK_RESUME),
             ev::TAKEOVER_REPLY => ClientEvent::MacOnly(ev::TAKEOVER_REPLY),
             ev::TAKEOVER_SET => ClientEvent::MacOnly(ev::TAKEOVER_SET),
+            ev::BROWSER_INPUT => ClientEvent::MacOnly(ev::BROWSER_INPUT),
             ev::SPEECH_RESULT => ClientEvent::MacOnly(ev::SPEECH_RESULT),
             ev::DECIDE_REPLY => ClientEvent::MacOnly(ev::DECIDE_REPLY),
             ev::JUDGE_REPLY => ClientEvent::MacOnly(ev::JUDGE_REPLY),

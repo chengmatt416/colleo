@@ -1,0 +1,24 @@
+Colleo's browser plugin: the control program (colleo-browse)
+
+This program is a modified build of the `ardia` command from Ardia plugins,
+https://github.com/ardia-browser/plugins (folder plugins/cli), licensed under
+the Apache License, Version 2.0. The full licence text is in the file LICENSE
+beside this one.
+
+Ardia and the ardia command: Copyright 2026 Mantra Patel and contributors.
+Colleo is not made, reviewed or endorsed by the makers of Ardia.
+
+What Colleo changed (browser/colleo.patch in https://github.com/chengmatt416/colleo):
+- `get facts` and `get focus-facts`: what Colleo's safety check has to know about one element;
+- `get rest` and `get wake`: let the pages of this session rest while nobody uses them, and wake them;
+- this build sends no telemetry.
+
+It contains axe-core (Mozilla Public License 2.0, https://github.com/dequelabs/axe-core)
+and the Bun runtime (MIT and others, https://bun.sh/docs/project/licensing).
+
+It is a separate program that Colleo starts.
+
+The browser it controls is Ardia (https://github.com/ardia-browser/ardia), licensed
+under the GNU General Public License, version 3. The user's own computer downloads the
+official, unmodified release from Ardia's GitHub page, where its source code is too.
+It runs as a program of its own and is not part of Colleo.

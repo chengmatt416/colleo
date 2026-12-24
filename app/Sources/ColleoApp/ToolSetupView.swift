@@ -55,10 +55,6 @@ extension AppState {
             let list = ModelList.parse(data)
             guard !list.isEmpty else { return }
             modelLists[name] = list
-            if provider == name, model.isEmpty, let first = list.first {
-                model = first.id
-                brainSettingsChanged()
-            }
         }
     }
 }
@@ -120,35 +116,5 @@ struct ToolSetupList: View {
             }
         }
         .padding(.horizontal, 14).padding(.vertical, 10)
-    }
-}
-
-/// The service's own models to choose from, the ones that read the screen first.
-struct ModelMenu: View {
-    @ObservedObject var state: AppState
-    @Environment(\.onboardingStatic) private var isStatic
-
-    var body: some View {
-        let list = state.modelLists[state.provider] ?? []
-        Group {
-            if !isStatic, !list.isEmpty {
-                Menu("Choose") {
-                    let sees = list.filter { $0.sees == true }, rest = list.filter { $0.sees != true }
-                    if !sees.isEmpty { Section("Reads the screen") { ForEach(sees.prefix(80)) { choice($0) } } }
-                    if !rest.isEmpty { Section(sees.isEmpty ? "Models" : "Text only, or not stated") { ForEach(rest.prefix(60)) { choice($0) } } }
-                }
-                .fixedSize()
-                .obControl("Choose a model", hint: "Models from \(state.provider)")
-            }
-        }
-        .onAppear { if !isStatic { state.loadModels(state.provider) } }
-        .onChange(of: state.provider) { _, name in if !isStatic { state.loadModels(name) } }
-    }
-
-    private func choice(_ m: ModelInfo) -> some View {
-        Button(m.id) {
-            state.model = m.id
-            state.brainSettingsChanged()
-        }
     }
 }

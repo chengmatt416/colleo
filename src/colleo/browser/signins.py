@@ -1,0 +1,200 @@
+"""The quick transfer: the sign-ins of the websites the user picks, copied from
+their everyday browser into Colleo's own.
+
+Only names of websites are read to show the list. Values are read after the
+user picked websites, and macOS itself asks for the key first. They go from
+one browser to the other over a local connection: never to a model, a log, a
+command line or the internet. Nothing in the other browser changes.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import re
+import shutil
+import sqlite3
+import subprocess
+import tempfile
+from contextlib import closing
+from pathlib import Path
+
+from . import CHROMIUM, WEBKIT, bridge
+from .engine import Engine
+
+# Folder in Application Support, and the name of its key in the Keychain.
+SOURCES = {
+    "chrome": ("Google Chrome", "Google/Chrome", "Chrome"),
+    "arc": ("Arc", "Arc/User Data", "Arc"),
+    "brave": ("Brave", "BraveSoftware/Brave-Browser", "Brave"),
+    "edge": ("Microsoft Edge", "Microsoft Edge", "Microsoft Edge"),
+    "vivaldi": ("Vivaldi", "Vivaldi", "Vivaldi"),
+    "opera": ("Opera", "com.operasoftware.Opera", "Opera"),
+    "chromium": ("Chromium", "Chromium", "Chromium"),
+}
+MAX_SITES = 300
+_EPOCH = 11_644_473_600  # Chromium counts from 1601
+_SAME_SITE = {0: "None", 1: "Lax", 2: "Strict"}
+_SECOND = {"co", "com", "org", "net", "gov", "edu", "ac", "or", "ne", "go", "idv"}
+
+
+class SignInError(RuntimeError):
+    pass
+
+
+def support() -> Path:
+    return Path.home() / "Library" / "Application Support"
+
+
+def site(host: str) -> str:
+    """mail.google.com -> google.com, www.shop.com.tw -> shop.com.tw"""
+    parts = host.lstrip(".").lower().split(".")
+    keep = 3 if len(parts) > 2 and len(parts[-1]) == 2 and parts[-2] in _SECOND else 2
+    return ".".join(parts[-keep:])
+
+
+def _stores(base: Path) -> list[tuple[str, Path]]:
+    """(profile folder, cookie file) of each profile."""
+    out = []
+    for folder in [base, *sorted(p for p in base.glob("*") if p.name == "Default" or p.name.startswith("Profile "))]:
+        for file in (folder / "Network" / "Cookies", folder / "Cookies"):
+            if file.is_file():
+                out.append((folder.name if folder != base else "", file))
+                break
+    return out
+
+
+def _profile_name(base: Path, folder: str) -> str:
+    try:
+        state = json.loads((base / "Local State").read_text(encoding="utf-8"))
+        return str(state["profile"]["info_cache"][folder]["name"])[:60]
+    except (OSError, ValueError, KeyError, TypeError):
+        return folder
+
+
+def sources() -> list[dict]:
+    out = []
+    for key, (name, folder, _) in SOURCES.items():
+        base = support() / folder
+        stores = _stores(base)
+        for profile, _file in stores:
+            label = f"{name} ({_profile_name(base, profile)})" if len(stores) > 1 else name
+            out.append({"id": f"{key}/{profile}", "name": label})
+    return out
+
+
+def _find(source: str) -> tuple[Path, str]:
+    key, _, profile = source.partition("/")
+    if key in SOURCES:
+        for folder, file in _stores(support() / SOURCES[key][1]):
+            if folder == profile:
+                return file, SOURCES[key][2]
+    raise SignInError("That browser was not found on this Mac.")
+
+
+def _rows(file: Path, query: str) -> tuple[list[tuple], int]:
+    """From a private copy: the browser may be writing to its own file."""
+    with tempfile.TemporaryDirectory(prefix="colleo-") as tmp:
+        copy = Path(tmp) / "c"
+        try:
+            for end in ("", "-wal", "-journal"):
+                if (part := file.with_name(file.name + end)).is_file():
+                    shutil.copyfile(part, copy.with_name("c" + end))
+            with closing(sqlite3.connect(copy)) as db:
+                version = int(dict(db.execute("select key, value from meta")).get("version") or 0)
+                return db.execute(query).fetchall(), version
+        except (OSError, sqlite3.Error) as exc:
+            raise SignInError("The sign-ins of that browser could not be read.") from exc
+
+
+def sites(source: str) -> list[dict]:
+    """Websites that keep something like a sign-in, last used first."""
+    file, _ = _find(source)
+    rows, _ = _rows(file, "select host_key, max(last_access_utc) from cookies where is_httponly = 1 group by host_key")
+    last: dict[str, int] = {}
+    for host, used in rows:
+        name = site(str(host))
+        if re.fullmatch(r"[a-z0-9.-]+\.[a-z0-9-]{2,}", name):
+            last[name] = max(last.get(name, 0), int(used or 0))
+    return [{"site": s} for s in sorted(last, key=last.get, reverse=True)[:MAX_SITES]]
+
+
+def _key(service: str) -> bytes:
+    """macOS shows its own question here, naming the key."""
+    p = subprocess.run(
+        ["/usr/bin/security", "find-generic-password", "-w", "-s", f"{service} Safe Storage"],
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+    )
+    if p.returncode != 0 or not p.stdout.strip():
+        raise SignInError("macOS did not hand over the key of that browser, so nothing was copied.")
+    return hashlib.pbkdf2_hmac("sha1", p.stdout.strip(), b"saltysalt", 1003, 16)
+
+
+def _open(value: bytes, key: bytes, host: str, version: int) -> str | None:
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    from cryptography.hazmat.primitives.padding import PKCS7
+
+    if value[:3] != b"v10":
+        return None
+    try:
+        d = Cipher(algorithms.AES(key), modes.CBC(b" " * 16)).decryptor()
+        unpad = PKCS7(128).unpadder()
+        plain = unpad.update(d.update(value[3:]) + d.finalize()) + unpad.finalize()
+        if version >= 24:  # begins with a digest of the host it belongs to
+            if plain[:32] != hashlib.sha256(host.encode()).digest():
+                return None
+            plain = plain[32:]
+        return plain.decode()
+    except (ValueError, UnicodeDecodeError):
+        return None
+
+
+def read(source: str, wanted: list[str], key=None) -> list[dict]:
+    file, service = _find(source)
+    picked = set(wanted)
+    rows, version = _rows(
+        file,
+        "select host_key, name, value, encrypted_value, path, expires_utc, is_secure, is_httponly, samesite, "
+        "has_expires from cookies where top_frame_site_key = ''",
+    )
+    rows = [r for r in rows if site(str(r[0])) in picked]
+    if not rows:
+        return []
+    key = key or _key(service)
+    out = []
+    for host, name, value, sealed, path, expires, secure, http_only, same, has_end in rows:
+        text = value or _open(bytes(sealed), key, host, version)
+        if text is None:
+            continue
+        c = {"name": name, "value": text, "path": path, "secure": bool(secure), "httpOnly": bool(http_only)}
+        if host.startswith("."):
+            c["domain"] = host
+        else:  # for this host only
+            c["url"] = f"{'https' if secure else 'http'}://{host}{path}"
+        if has_end and expires:
+            c["expires"] = expires / 1_000_000 - _EPOCH
+        if same in _SAME_SITE and (same != 0 or secure):
+            c["sameSite"] = _SAME_SITE[same]
+        out.append(c)
+    return out
+
+
+async def copy(source: str, wanted: list[str], engine: Engine | None = None, key=None) -> list[str]:
+    """The websites that were copied."""
+    cookies = await asyncio.to_thread(read, source, wanted, key)
+    if not cookies or not await bridge.put(engine or Engine(), cookies):
+        raise SignInError("Nothing could be copied. Sign in to the website in Colleo's browser instead.")
+    return sorted({site(c.get("domain") or c["url"].split("/")[2]) for c in cookies})
+
+
+async def clear(engine: Engine | None = None) -> None:
+    """Forget every sign-in in Colleo's own browser."""
+    root = (engine or Engine()).root
+    for core in (CHROMIUM, WEBKIT):
+        await asyncio.to_thread(Engine(root, core).stop_now)
+    for folder in ("ardia", "profile"):
+        await asyncio.to_thread(shutil.rmtree, root / folder, True)
+    (root / bridge.SESSION).unlink(missing_ok=True)
+    await asyncio.to_thread(Engine(root, WEBKIT).forget_webkit)

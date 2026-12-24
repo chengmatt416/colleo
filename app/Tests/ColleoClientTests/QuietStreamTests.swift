@@ -98,4 +98,24 @@ import Testing
         drain(f)
         #expect(fbox.asked == 1 && fbox.frames.isEmpty && !f.snapshotPending)
     }
+
+    /// The same pixels are encoded once; a password field that appears, or new pixels, encode them again.
+    @Test func anUnchangedScreenIsEncodedOnce() throws {
+        let (c, box) = try capturer(quiet: 1.5)
+        let pb = try SecureFieldMaskTests.white()
+        c.process(pb, status: .complete, displayTime: nil, captured: nil)
+        let first = try #require(c.sent)
+        c.sent?.jpeg = Data([1, 2, 3])  // so a reused one shows
+        c.lastSent = -5
+        c.process(pb, status: .idle, displayTime: nil, captured: nil)
+        #expect(box.frames.last?.jpeg == Data([1, 2, 3]))
+        c.secureFields = { _ in .mask([CGRect(x: c.display.x + 10, y: c.display.y + 10, width: 30, height: 20)]) }
+        c.lastSent = -5
+        c.process(pb, status: .idle, displayTime: nil, captured: nil)
+        #expect(box.frames.last?.jpeg != Data([1, 2, 3]) && box.frames.last?.jpeg != first.jpeg)
+        c.secureFields = { _ in .mask([]) }
+        c.lastSent = -5
+        c.process(pb, status: .complete, displayTime: nil, captured: nil)
+        #expect(box.frames.last?.jpeg == first.jpeg && box.frames.count == 4)
+    }
 }

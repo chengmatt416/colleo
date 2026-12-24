@@ -17,6 +17,7 @@ public enum EventType {
     public static let clientState = "client.state"
     public static let takeoverReply = "takeover.reply"
     public static let takeoverSet = "takeover.set"
+    public static let browserInput = "browser.input"
     public static let planSet = "plan.set"
     public static let planReply = "plan.reply"
     public static let teamCommand = "team.command"
@@ -45,6 +46,7 @@ public enum EventType {
     public static let axQuery = "ax.query"
     public static let sessionCreated = "session.created"
     public static let labelUpdated = "computer.label.updated"
+    public static let browserView = "browser.view"
     public static let commands = "computer.commands"
     public static let safetyStarted = "computer.safety.started"
     public static let safetyFinished = "computer.safety.finished"
@@ -53,6 +55,7 @@ public enum EventType {
     public static let clarifyRequest = "clarify.request"
     public static let takeoverRequest = "takeover.request"
     public static let runState = "run.state"
+    public static let screenNeed = "screen.need"
     public static let voiceRouted = "voice.routed"
     public static let planUpdated = "plan.updated"
     public static let teamUpdated = "team.updated"
@@ -63,6 +66,7 @@ public enum EventType {
     public static let teamPhone = "team.phone"
     public static let phoneLocal = "phone.local"
     public static let phoneHands = "phone.hands"
+    public static let phoneFilm = "phone.film"
     public static let requestClosed = "request.closed"
     public static let speechRequest = "speech.request"
     public static let decideRequest = "decide.request"
@@ -525,10 +529,15 @@ public struct PlanEdit: Codable, Equatable, Sendable, Identifiable {
     public var title: String
     /// The colleague who does it, in a plan for the team.
     public var who: String?
-    public init(id: String, title: String, who: String? = nil) {
+    /// The tool and model for this step alone; empty: the colleague's own.
+    public var engine: String?
+    public var model: String?
+    public init(id: String, title: String, who: String? = nil, engine: String? = nil, model: String? = nil) {
         self.id = id
         self.title = title
         self.who = who
+        self.engine = engine
+        self.model = model
     }
 }
 
@@ -569,9 +578,14 @@ public struct PlanStep: Codable, Equatable, Sendable, Identifiable {
     public var note: String?
     /// The colleague who does it, in a plan for the team.
     public var who: String?
+    /// The tool and model for this step alone; nil: the colleague's own.
+    public var engine: String?
+    public var model: String?
     public init(id: String, title: String, status: String = "pending", origin: String = "plan",
-                details: [PlanDetail] = [], note: String? = nil, who: String? = nil) {
+                details: [PlanDetail] = [], note: String? = nil, who: String? = nil, engine: String? = nil, model: String? = nil) {
         self.who = who
+        self.engine = engine
+        self.model = model
         self.id = id
         self.title = title
         self.status = status
@@ -611,6 +625,16 @@ public struct PlanUpdated: Codable, Equatable, Sendable {
     /// Steps that count towards the progress: a failed one was replaced by its repair.
     public var counted: [PlanStep] { steps.filter { $0.status != "failed" } }
     public var doneCount: Int { steps.filter { $0.status == "done" || $0.status == "skipped" }.count }
+}
+
+/// Whether the brain needs pictures of the screen now, and how many a second.
+public struct ScreenNeed: Codable, Equatable, Sendable {
+    public var on: Bool
+    public var fps: Int?
+    public init(on: Bool, fps: Int? = nil) {
+        self.on = on
+        self.fps = fps
+    }
 }
 
 /// The task was paused or resumed, or mouse takeover began or ended.
@@ -793,12 +817,67 @@ public enum AgentLabel: String, Codable, CaseIterable, Sendable {
     case idle = "Idle"
 }
 
+/// What the background browser shows after a helper's steps.
+public struct BrowserView: Codable, Equatable, Sendable {
+    public var url: String
+    public var title: String
+    public var jpeg: String
+    /// The colleague whose tab it is; nil: Colleo itself.
+    public var who: String?
+    /// One of the pictures that come while the stage is open.
+    public var live: Bool?
+    /// "stage": the helper shows this page; "ardia": it is in the user's Ardia now.
+    public var place: String?
+    /// What the user should do on the page; the helper waits for `done`.
+    public var asks: String?
+    public init(url: String, title: String, jpeg: String, who: String? = nil, live: Bool? = nil, place: String? = nil, asks: String? = nil) {
+        self.url = url
+        self.title = title
+        self.jpeg = jpeg
+        self.who = who
+        self.live = live
+        self.place = place
+        self.asks = asks
+    }
+}
+
+/// The stage with a helper's page: open or closed, the user's hand on it, and
+/// done. The brain gives it to the page and keeps none of it.
+public struct BrowserInput: Codable, Equatable, Sendable {
+    public var kind: String
+    public var who: String?
+    public var x: Double?
+    public var y: Double?
+    public var dx: Double?
+    public var dy: Double?
+    public var clicks: Int?
+    public var right: Bool?
+    public var text: String?
+    public var mods: [String]?
+    public init(_ kind: String, who: String? = nil, x: Double? = nil, y: Double? = nil, dx: Double? = nil, dy: Double? = nil,
+                clicks: Int? = nil, right: Bool? = nil, text: String? = nil, mods: [String]? = nil) {
+        self.kind = kind
+        self.who = who
+        self.x = x
+        self.y = y
+        self.dx = dx
+        self.dy = dy
+        self.clicks = clicks
+        self.right = right
+        self.text = text
+        self.mods = mods
+    }
+}
+
 public struct LabelUpdated: Codable, Equatable, Sendable {
     public var label: String
     public var detail: String?
-    public init(label: String, detail: String? = nil) {
+    /// Nothing on the screen is touched now (the background browser works, or the task only began).
+    public var offscreen: Bool?
+    public init(label: String, detail: String? = nil, offscreen: Bool? = nil) {
         self.label = label
         self.detail = detail
+        self.offscreen = offscreen
     }
     public var known: AgentLabel { AgentLabel(rawValue: label) ?? .working }
 }
@@ -1025,8 +1104,8 @@ public struct ErrorEvent: Codable, Equatable, Sendable {
 }
 
 public enum Colleo {
-    public static let version = "0.4.1"
-    public static let clientName = "Colleo.app/0.4"
+    public static let version = "0.8.0"
+    public static let clientName = "Colleo.app/0.8"
     /// Value put in kCGEventSourceUserData on every event Colleo posts, so the
     /// listen-only tap can tell agent input from user input. Same as the Python core.
     public static let eventTag: Int64 = 0x05C7_D1FE

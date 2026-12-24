@@ -28,6 +28,7 @@ enum OnboardingRender {
         case "share": return .share
         case "permissions": return .permissions
         case "voice": return .voice
+        case "browser": return .browser
         case "team": return .team
         case "modes", "try", "practice": return .practice
         default: return .agent  // "", "agent", "model"
@@ -89,14 +90,15 @@ enum OnboardingRender {
             s.speechModel = LocalSpeechModel.defaultID
             s.voiceOn = true
         },
-        Shot(name: "4-team", step: .team) { s in s.agentAccounts = accounts([.codex, .claude, .antigravity]) },
-        Shot(name: "4-team-second", step: .team) { s in
+        Shot(name: "4-browser", step: .browser),
+        Shot(name: "5-team", step: .team) { s in s.agentAccounts = accounts([.codex, .claude, .antigravity]) },
+        Shot(name: "5-team-second", step: .team) { s in
             s.agentAccounts = accounts([.codex, .claude, .antigravity])
             s.team.drafts = [TeamSetup.suggestion(taken: [], engines: ["claude"])]
         },
-        Shot(name: "5-practice", step: .practice),
-        Shot(name: "5-practice-typing", step: .practice, guide: .typing),
-        Shot(name: "5-practice-done", step: .practice, guide: .done),
+        Shot(name: "6-practice", step: .practice),
+        Shot(name: "6-practice-typing", step: .practice, guide: .typing),
+        Shot(name: "6-practice-done", step: .practice, guide: .done),
     ]
 
     /// A fresh state shaped like a first launch: OpenAI picked, no key, Live
@@ -134,6 +136,7 @@ enum OnboardingRender {
         HistoryStore.enabled = false
         defer { store.removePersistentDomain(forName: suite) }
         let state = AppState.shared
+        state.drawing = true
         var ok = true
         for shot in shots {
             for scheme in [ColorScheme.light, .dark] {

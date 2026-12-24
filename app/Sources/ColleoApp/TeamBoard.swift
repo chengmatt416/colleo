@@ -248,11 +248,14 @@ private struct PDFPages: NSViewRepresentable {
 /// One large stage: a colleague's window live, or a presentation they made.
 struct ShowcaseView: View {
     @ObservedObject var team: TeamModel
+    @ObservedObject var pages: BrowserStage
 
     private var key: String { team.project?.id ?? "" }
 
     private var shows: [TeamUpdated.Pin] { (team.now?.board ?? []).filter { $0.kind == "slides" } }
     private var live: [TeamModel.Desk] { team.desks.filter { d in d.pid != nil && team.desk(of: d.id, in: team.project) != nil } }
+    /// Who is on a website now, with a page to show.
+    private var online: [String] { (team.project?.colleagues ?? []).map(\.id).filter { pages.pages[$0] != nil } }
 
     /// What is chosen, else who is live, else the newest presentation, else whoever works.
     static func stage(chosen: String?, people: [String], live: [String], shows: [Int]) -> String? {
@@ -263,12 +266,18 @@ struct ShowcaseView: View {
     @ViewBuilder var body: some View {
         let desks = Set(team.desks.map(\.id))
         let people = (team.project?.colleagues ?? []).filter { $0.state != "idle" || desks.contains($0.id) }.map(\.id)
-        let on = Self.stage(chosen: team.onStage, people: people, live: live.map(\.id), shows: shows.map(\.id))
+        let on = Self.stage(chosen: team.onStage, people: people, live: live.map(\.id) + online, shows: shows.map(\.id))
         if let on {
             HStack(alignment: .top, spacing: 36) {
                 VStack(alignment: .leading, spacing: 18) {
                     if let p = shows.first(where: { "pin:\($0.id)" == on }) {
                         SlideShow(team: team, pin: p).id(p.id).travels("show:\(p.id)")
+                    } else if team.desks.first(where: { $0.id == on })?.pid == nil, pages.pages[on] != nil {
+                        StageCard(stage: pages, who: on)
+                            .background(TP.surface).clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(TP.hairline, lineWidth: 1))
+                            .aspectRatio(16 / 11, contentMode: .fit).id(on).travels("win:\(key):\(on)", from: "orb:\(key):\(on)")
+                        caption(on)
                     } else {
                         GeometryReader { g in WallTile(team: team, state: team.state, who: on, desk: team.desks.first { $0.id == on }, size: g.size) }
                             .aspectRatio(16 / 10, contentMode: .fit).id(on).travels("win:\(key):\(on)", from: "orb:\(key):\(on)")

@@ -1772,3 +1772,197 @@ Colleo hört zu, solange du die Sprechtaste gedrückt hältst, damit du per Spra
 Colleo kann deine Sprache mit der Apple-Spracherkennung auf diesem Mac in Text umwandeln. Dafür wird nichts gesendet.
 Colleo nutzt Apple-Events, um Apps auf deinem Mac zu steuern, wenn du darum bittest.
 Colleo nutzt die Bedienungshilfen, um für dich Tasten zu drücken und in Apps zu tippen – und stoppt sofort, sobald du Maus oder Tastatur berührst.
+Wie soll Colleo arbeiten?
+Colleo Browser
+Für diesen Computer noch nicht verfügbar.
+Wird geladen. Du kannst inzwischen weitermachen.
+Eine neuere Version ist zur Installation bereit.
+Installiert. Dein Team nutzt ihn für Websites.
+Empfohlen. Etwa {0} MB, von Google und Colleo.
+Stoppt den Download
+Installieren
+Colleo Browser aktualisieren
+Colleo Browser installieren
+#1701
+Lädt den Browser, den dein Team für Websites nutzt
+Schneller auf Websites
+Colleo liest Seiten direkt, statt Bilder deines Bildschirms anzusehen.
+Arbeitet im Hintergrund
+Dein eigener Browser und deine Maus bleiben dir.
+Fragt vor allem Bleibenden
+Senden, Kaufen, Posten und Löschen warten auf dein Ja.
+Kennt nur, was du ihm gibst
+Er startet abgemeldet. In den Einstellungen kannst du dich anmelden oder einzelne Anmeldungen aus deinem Browser kopieren.
+Welchen Browser dein Team nutzt
+Sein eigener Browser im Hintergrund, getrennt von deinem.
+Mein Ardia
+Arbeitet im Ardia-Browser, den du nutzt, mit deinen Anmeldungen dort. Erlaube zuerst den Befehl ardia in den Einstellungen von Ardia.
+Websites werden auf deinem Bildschirm genutzt, wie jede andere App.
+Alle Anmeldungen vergessen
+Jetzt vergessen
+Vergessen…
+Browser und seine Anmeldungen entfernen
+Websites, bei denen du angemeldet bist
+Schließe das Fenster, wenn du fertig bist, damit dein Team weitermachen kann.
+#1721
+Melde dich selbst an, in einem Fenster, das sonst niemand sehen oder steuern kann
+Anmelden…
+Einzelne Anmeldungen aus deinem Browser kopieren
+Kopiert: {0}. Einige Websites bitten dich vielleicht trotzdem um eine erneute Anmeldung.
+Dein Team kann jede Website nutzen, bei der du hier angemeldet bist. Anmeldungen bleiben in einem privaten Ordner auf diesem Mac, nicht im Schlüsselbund. Aktiviere FileVault, damit niemand sie von der Festplatte lesen kann.
+Anmeldungen kopieren
+Es wurde kein Browser gefunden, aus dem Colleo kopieren kann. Safari und Firefox werden nicht unterstützt.
+Aus welchem Browser kopieren?
+Welche Websites darf dein Team als du nutzen?
+Wähle nur, was eine Aufgabe braucht. Lass deine Bank und deine Haupt-E-Mail besser weg.
+Websites suchen
+{0} Anmeldungen kopieren
+macOS fragt dann nach deinem Passwort, um den Schlüssel von {0} zu öffnen. Colleo sieht dieses Passwort nie. In {1} ändert sich nichts.
+Colleos Browser
+Diese Seite in einem Fenster öffnen
+Alle Schritte erledigt. Übung, optional.
+Gib ihm einen Browser
+Optional und empfohlen. Dein Team bekommt seinen eigenen Browser für Websites.
+Wo dein Team auf Websites arbeitet.
+Empfohlen. Wird einmal geladen.
+#1741
+Stattdessen die schlankere WebKit-Version ohne Download verwenden
+WebKit-Version verwenden
+Verwendet die Engine, die bereits auf diesem Mac ist
+Engine wird gewechselt. Deine Anmeldungen bleiben erhalten.
+Engine
+Funktioniert mit den meisten Websites.
+Funktioniert mit den meisten Websites. Ca. {0} MB Download.
+Bereits auf diesem Mac und braucht deutlich weniger Arbeitsspeicher. Einige Websites verhalten sich möglicherweise anders.
+Beim Wechsel der Engine bleiben deine Anmeldungen erhalten. Ungenutzte Seiten ruhen, um Arbeitsspeicher und Batterie zu sparen.
+Colleo auf diesem Gerät installieren
+Eigenes Symbol, Vollbild und Mitteilungen
+Bild auf
+Bild ab
+Beim Tippen
+Erst schreiben
+Pfeiltasten
+Tastaturoptionen
+Diese Tasten ausblenden
+Tasten einblenden
+Öffne Colleo vom Home-Bildschirm und gib dort den Code von deinem Mac ein.
+#1761
+Scrolle nach unten und tippe auf „Zum Home-Bildschirm“. Falls nicht sichtbar, tippe zuerst auf „Mehr anzeigen“.
+Lasse „Als Web-App öffnen“ aktiviert und tippe auf „Hinzufügen“.
+Diese Seite ist in einer anderen App geöffnet. Öffne sie in Safari: Tippe auf das Menü dieser App und wähle „Im Browser öffnen“.
+Tippe auf „Teilen“.
+Tippe neben der Adresse auf „Teilen“.
+Tippe oben rechts auf „Teilen“.
+Tippe unten auf „Teilen“. Falls du stattdessen drei Punkte siehst, tippe zuerst darauf.
+Tippe auf die drei Punkte deines Browsers.
+Tippe auf „Zum Home-Bildschirm hinzufügen“ oder „App installieren“.
+Tippe auf „Installieren“.
+Öffne Colleo vom Home-Bildschirm.
+Wähle in Safari im Menü „Ablage“ die Option „Zum Dock hinzufügen“.
+Klicke auf „Hinzufügen“.
+Öffne Colleo aus dem Dock.
+Klicke rechts in der Adressleiste auf das Installieren-Symbol.
+Klicke auf „Installieren“.
+Colleo ist installiert. Öffne es vom Home-Bildschirm.
+Colleo erhält ein eigenes Symbol, öffnet im Vollbild und kann dir Mitteilungen senden.
+Colleo installieren
+Zusammengeführt
+#1781
+Tool oder Modell ändern, mit dem {0} arbeitet
+{0} arbeitet mit {1}
+In deinen Ordner zusammengeführt. Das Team ist noch da: Sprich mit ihnen oder sag ihnen, was als Nächstes kommt.
+Halten, um in meinen Ordner zusammenzuführen
+Ausgewählt von {0}
+Welches Modell des Tools dieser Kollege verwendet
+Weiterhalten, bis er voll ist
+Angepinnt · {0}
+{0} bei jedem Schritt.
+Halten zum Zusammenführen
+Dein Ordner ändert sich erst, wenn der Button voll ist.
+Kein Modell hier passt dazu. Wähle eines im Menü neben dem Namen des Kollegen.
+halte den Zusammenführen-Button zum Zusammenführen
+das ist kein Modellname
+Zeigt nur, wie es funktioniert
+{0}, seine Einstellung
+Nicht eingerichtet
+Suchen oder Modellnamen eingeben
+Deine Einstellung in {0}
+Das Modell, das du dort selbst eingerichtet hast.
+#1801
+„{0}“ verwenden
+Genau dieser Name.
+Dieser Dienst hat keine Liste geliefert. Gib oben den Namen eines Modells ein.
+Noch keine Liste. Sie erscheint, sobald das Tool geantwortet hat.
+Jetzt gewählt
+Nur Text
+Denkt
+{0} ist auf diesem Mac nicht eingerichtet.
+Installiere es oder melde dich unter Einstellungen > Kollegen an, dann erscheinen seine Modelle hier.
+Speichere seinen API-Schlüssel unter Einstellungen > Modelle, dann erscheinen seine Modelle hier.
+Nichts ändert sich ohne dich
+Noch keine Kollegen. Füge unter Kollegen einen hinzu.
+Wenn dieser Plan aufgebraucht ist
+Jeder Schritt zählt nur, wenn sein eigener Test auf diesem Mac besteht. Niemand sonst prüft ihn.
+Der Koordinator testet auch nach jedem abgeschlossenen Schritt. Bestes Ergebnis, verbraucht aber am meisten von deinem Plan.
+Jeder Schritt braucht einen bestandenen Test, und am Ende probiert der Koordinator alles aus, worum du gebeten hast, und schickt zurück, was fehlt.
+Koordinator
+Hat nichts davon selbst gemacht und glaubt niemandem. Ein anderes Modell als das deines Teams findet mehr.
+Wie das Team
+Das Modell des ersten Kollegen
+#1821
+Wie sorgfältig
+Ausgewogen
+Gründlich
+Du wählst, wer mit welchem Modell denkt.
+Wie Colleo zuhört und spricht.
+Colleo selbst
+Plant, antwortet und nutzt deinen Mac
+Das Modell, mit dem du sprichst.
+Wer die Arbeit prüft
+Nicht getestet: {0}
+Es ist nicht alles da, worum du gebeten hast
+Getestet
+Nicht getestet
+Colleo hat den Test selbst ausgeführt und er wurde bestanden.
+Es konnte nichts ausgeführt werden, um diesen Schritt zu belegen.
+Der Koordinator testet die Arbeit
+Der Koordinator hat alles ausprobiert, worum du gebeten hast, und es funktioniert
+Der Koordinator hat die Arbeit getestet: {0} von {1} Dingen stimmen
+Funktioniert
+Fehlt
+#1841
+Konnte nicht getestet werden
+Minimal
+Niedrig
+Mittel
+Hoch
+Sehr hoch
+Max
+Der Koordinator konnte die Arbeit nicht testen
+Plant mit deinem Antigravity-Abo über die agy CLI, immer mit dem gewählten Modell. Kein API-Schlüssel.
+Nutzt deine eigene Antigravity CLI (agy login), kein API-Schlüssel
+Empfohlen. Etwa {0} MB, von Ardia und Colleo.
+Automatisch
+Dein Team wählt für jede Website die passende Engine und behält deine Anmeldungen in beiden.
+Aus einem anderen Browser importieren: Lesezeichen, Verlauf, Passwörter und Anmeldungen
+Importieren…
+Wähle zum Importieren in der Menüleiste „Ardia › Aus einem anderen Browser importieren“, während das Fenster im Vordergrund ist.
+{0} hat diese Seite in dein Ardia verschoben und wartet auf dich.
+{0} wartet. Klicke und tippe direkt hier.
+{0} macht ab hier weiter
+Bühne schließen. Die Arbeit läuft weiter.
+#1861
+Bühne schließen
+Die Live-Seite. Klicke und tippe, um sie zu nutzen.
+Rücktaste
+Diese Seite selbst nutzen
+Verschiedene Modelle
+Jeder Kollege wie unten gewählt
+Eine Wahl für das ganze Team. Du kannst einzelne Kollegen oder Schritte im Plan weiterhin ändern.
+Wer übernimmt
+Modell für diesen Schritt
+Wie immer
+Ändern, wer diesen Schritt übernimmt oder welches Modell genutzt wird
+Dieser Schritt oder Kollege ist nicht mehr da
+Dieser Schritt ist bereits erledigt
+{0} arbeitet gerade daran. Ein anderes Modell ist möglich, ein anderer Kollege nicht

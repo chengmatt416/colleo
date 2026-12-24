@@ -1772,3 +1772,197 @@ Colleo lytter, mens du holder taletasten nede, så du kan bede om ting med din s
 Colleo kan omdanne din stemme til tekst med Apples talegenkendelse på denne Mac. Intet sendes videre.
 Colleo bruger Apple Events til at styre apps på din Mac, når du beder den om det.
 Colleo bruger Tilgængelighed til at trykke på knapper og skrive i apps for dig, og til at stoppe i samme øjeblik du rører musen eller tastaturet.
+Hvordan skal Colleo arbejde?
+Colleo Browser
+Ikke tilgængelig til denne computer endnu.
+Henter. Du kan fortsætte imens.
+En nyere version er klar til at blive installeret.
+Installeret. Dit team bruger den til websites.
+Anbefalet. Ca. {0} MB, fra Google og Colleo.
+Stopper overførslen
+Installer
+Opdater Colleo Browser
+Installer Colleo Browser
+#1701
+Henter den browser, dit team bruger til websites
+Hurtigere på websites
+Colleo læser sider direkte i stedet for at se på billeder af din skærm.
+Arbejder i baggrunden
+Din egen browser og din mus forbliver dine.
+Spørger før noget varigt
+Afsendelse, køb, opslag og sletning venter på dit ja.
+Ved kun det, du giver den
+Den starter logget ud. I Indstillinger kan du logge ind eller kopiere enkelte logins fra din browser.
+Hvilken browser dit team bruger
+Sin egen browser i baggrunden, adskilt fra din.
+Min Ardia
+Arbejder i den Ardia-browser, du bruger, med dine logins der. Tillad kommandoen ardia i Ardias indstillinger først.
+Websites bruges på din skærm, ligesom enhver anden app.
+Glem alle logins
+Glem nu
+Glem…
+Fjern browseren og dens logins
+Websites, du er logget ind på
+Luk vinduet, når du er færdig, så dit team kan fortsætte.
+#1721
+Log ind selv i et vindue, ingen andre kan se eller styre
+Log ind…
+Kopier enkelte logins fra din browser
+Kopieret: {0}. Nogle få websites beder dig muligvis om at logge ind igen.
+Dit team kan bruge alle websites, du er logget ind på her. Logins gemmes i en privat mappe på denne Mac, ikke i Nøglering. Slå FileVault til, så ingen kan læse dem fra disken.
+Kopier logins
+Der blev ikke fundet nogen browser, Colleo kan kopiere fra. Safari og Firefox understøttes ikke.
+Kopier fra hvilken browser?
+Hvilke websites må dit team bruge som dig?
+Vælg kun det, en opgave kræver. Udelad helst din bank og din primære e-mail.
+Søg i websites
+Kopier {0} logins
+macOS beder derefter om din adgangskode for at åbne nøglen til {0}. Colleo ser aldrig den adgangskode. Intet ændres i {1}.
+Colleos browser
+Åbn denne side i et vindue
+Alle trin er fuldført. Øvelse, valgfri.
+Giv den en browser
+Valgfrit og anbefalet. Dit team får sin egen browser til websites.
+Hvor dit team arbejder på websites.
+Anbefalet. Hentes én gang.
+#1741
+Brug den lettere WebKit-version i stedet, uden download
+Brug WebKit-versionen
+Bruger den motor, der allerede er på denne Mac
+Skifter motor. Dine logins følger med.
+Motor
+Virker med de fleste websteder.
+Virker med de fleste websteder. Ca. {0} MB at downloade.
+Allerede på denne Mac og bruger meget mindre hukommelse. Enkelte websteder kan opføre sig anderledes.
+Dine logins følger med, når du skifter motor. Sider hviler, når ingen bruger dem, for at spare på hukommelse og batteri.
+Føj Colleo til denne enhed
+Eget symbol, fuld skærm og notifikationer
+Side op
+Side ned
+Mens du skriver
+Skriv først
+Piletaster
+Tastaturindstillinger
+Skjul disse taster
+Vis tasterne
+Åbn Colleo fra hjemmeskærmen, og indtast koden fra din Mac der.
+#1761
+Rul ned, og tryk på “Føj til hjemmeskærm”. Hvis den ikke er der, skal du først trykke på “Vis mere”.
+Lad “Åbn som web-app” være slået til, og tryk på Tilføj.
+Denne side er åben i en anden app. Åbn den i Safari: Tryk på appens menu, og vælg at åbne den i browseren.
+Tryk på Del.
+Tryk på Del ud for adressen.
+Tryk på Del øverst til højre.
+Tryk på Del nederst. Hvis du ser tre prikker i stedet, skal du trykke på dem først.
+Tryk på de tre prikker i din browser.
+Tryk på “Føj til hjemmeskærm” eller “Installer app”.
+Tryk på Installer.
+Åbn Colleo fra hjemmeskærmen.
+Vælg “Føj til Dock” i Safaris Arkiv-menu.
+Klik på Tilføj.
+Åbn Colleo fra din Dock.
+Klik på installationssymbolet i højre side af adresselinjen.
+Klik på Installer.
+Colleo er installeret. Åbn den fra hjemmeskærmen.
+Colleo får sit eget symbol, åbner i fuld skærm og kan sende dig notifikationer.
+Installer Colleo
+Flettet
+#1781
+Skift det værktøj eller den model, {0} arbejder med
+{0} arbejder med {1}
+Flettet ind i din mappe. Teamet er her stadig: Tal med dem, eller fortæl dem, hvad der skal ske nu.
+Hold inde for at flette ind i min mappe
+Valgt af {0}
+Hvilken af værktøjets modeller denne kollega bruger
+Hold inde, indtil den er fuld
+Fastgjort · {0}
+{0} ved hver tur.
+Hold inde for at flette
+Din mappe ændres først, når knappen er fuld.
+Ingen model her passer til det. Vælg en i menuen ud for kollegaens navn.
+hold flet-knappen inde for at flette
+det er ikke navnet på en model
+Viser kun, hvordan det virker
+{0}, dens indstilling
+Ikke indstillet
+Søg, eller skriv et modelnavn
+Din indstilling i {0}
+Den model, du selv har indstillet der.
+#1801
+Brug “{0}”
+Præcis dette navn.
+Tjenesten gav ingen liste. Skriv navnet på en model ovenfor.
+Ingen liste endnu. Den vises, så snart værktøjet har svaret.
+Valgt nu
+Kun tekst
+Tænker
+{0} er ikke indstillet på denne Mac.
+Installer den, eller log ind under Indstillinger > Kolleger, så vises dens modeller her.
+Gem dens API-nøgle under Indstillinger > Modeller, så vises dens modeller her.
+Intet ændres uden dig
+Ingen kolleger endnu. Tilføj en under Kolleger.
+Når det abonnement er brugt op
+Hvert trin tæller kun, når dets egen test består på denne Mac. Ingen andre ser på det.
+Koordinatoren tester også efter hvert færdigt trin. Bedste resultat, og det bruger mest af dit abonnement.
+Hvert trin skal bestå en test, og til sidst prøver koordinatoren alt, hvad du bad om, og sender det tilbage, der mangler.
+Koordinator
+Har ikke lavet noget af arbejdet og tror på ingen. En anden model end dit teams finder mere.
+Samme som teamet
+Den første kollegas model
+#1821
+Hvor grundigt
+Balanceret
+Grundig
+Du vælger, hvem der tænker med hvilken model.
+Hvordan Colleo lytter og taler.
+Colleo selv
+Planlægger, svarer og bruger din Mac
+Den model, du taler med.
+Hvem tjekker arbejdet
+Ikke testet: {0}
+Ikke alt, hvad du bad om, er der
+Testet
+Ikke testet
+Colleo kørte selv testen, og den bestod.
+Intet kunne køres for at bevise dette trin.
+Koordinatoren tester arbejdet
+Koordinatoren prøvede alt, hvad du bad om, og det virker
+Koordinatoren testede arbejdet: {0} af {1} ting er rigtige
+Virker
+Mangler
+#1841
+Kunne ikke testes
+Minimal
+Lav
+Mellem
+Høj
+Meget høj
+Maks
+Koordinatoren kunne ikke teste arbejdet
+Planer med dit Antigravity-abonnement via agy CLI, altid med den model, du vælger. Ingen API-nøgle.
+Bruger din egen Antigravity CLI (agy login), ingen API-nøgle
+Anbefalet. Ca. {0} MB, fra Ardia og Colleo.
+Automatisk
+Dit team vælger motoren for hvert website og beholder dine logins i begge.
+Importer fra en anden browser: bogmærker, historik, adgangskoder og logins
+Importer…
+For at importere skal du vælge Ardia › Importer fra en anden browser på menulinjen, mens vinduet er forrest.
+{0} flyttede denne side til din Ardia og venter på dig.
+{0} venter. Klik og skriv lige her.
+{0} fortsætter herfra
+Luk scenen. Arbejdet fortsætter.
+#1861
+Luk scenen
+Den aktive side. Klik og skriv for at bruge den.
+Slet
+Brug denne side selv
+Forskellige modeller
+Hver kollega som valgt nedenfor
+Ét valg for hele teamet. Du kan stadig ændre hver kollega eller et enkelt trin i en plan.
+Hvem gør det
+Model til dette trin
+Samme som altid
+Skift hvem der udfører dette trin, eller modellen til det
+det trin eller den kollega findes ikke længere
+det trin er allerede færdigt
+{0} arbejder på det nu. En anden model er mulig, en anden kollega er ikke

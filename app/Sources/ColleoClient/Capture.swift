@@ -615,6 +615,7 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
             return
         }
         framesSeen += 1
+        sent = nil  // new pixels: the last JPEG does not show them
         let w = CVPixelBufferGetWidth(pb), h = CVPixelBufferGetHeight(pb)
         CVPixelBufferLockBaseAddress(pb, .readOnly)
         let grid = CVPixelBufferGetBaseAddress(pb).map {
@@ -633,6 +634,10 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
         guard clock.now() - lastSent >= options.heartbeat else { return }
         emit(pb, width: CVPixelBufferGetWidth(pb), height: CVPixelBufferGetHeight(pb), changed: [], area: area, captured: captured)
     }
+
+    /// The last JPEG and what was hidden in it, while the screen still shows
+    /// the same pixels: a heartbeat sends it again instead of encoding it anew.
+    var sent: (jpeg: Data, fields: [CGRect], area: DisplayGeometry)?
 
     func emit(_ pb: CVPixelBuffer, width: Int, height: Int, changed: [Int]?, area: DisplayGeometry, captured: Double? = nil) {
         guard !stopped else { return }
@@ -653,8 +658,13 @@ public final class ScreenCapturer: NSObject, SCStreamOutput, SCStreamDelegate {
             guard boundAlive(id) else { return }
         } else {
             guard let fields = maskFields(.screen(front: Apps.frontmost?.processIdentifier)) else { return }
-            let image = Self.redacted(CIImage(cvPixelBuffer: pb), fields: fields, width: width, height: height, area: area)
-            jpeg = Self.jpeg(image, quality: options.jpegQuality, context: ci)
+            if let last = sent, last.fields == fields, last.area == area {
+                jpeg = last.jpeg
+            } else {
+                let image = Self.redacted(CIImage(cvPixelBuffer: pb), fields: fields, width: width, height: height, area: area)
+                jpeg = Self.jpeg(image, quality: options.jpegQuality, context: ci)
+                sent = jpeg.map { ($0, fields, area) }
+            }
         }
         guard let jpeg, !stopped else { return }
         send(jpeg, width: width, height: height, changed: changed, area: area, windows: windows, captured: captured)

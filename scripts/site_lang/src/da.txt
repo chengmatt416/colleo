@@ -411,3 +411,26 @@ Siden blev ikke fundet
 Denne side findes ikke.
 Gå til startsiden
 Vend din telefon lodret
+Færdig betyder testet
+Colleo kører selv testen for hvert trin. En koordinator, der ikke har lavet arbejdet, afprøver derefter alt, hvad du bad om.
+Din Mac har nu kolleger
+Giv Colleo en lille opgave eller et helt projekt. Dens AI-kolleger arbejder i dine apps, din browser og dine filer og spørger dig, når det gælder.
+Prøv det lige her
+Gratis og open source. Virker med det ChatGPT-, Claude- eller Google-abonnement, du allerede har.
+{a} af {b}
+#401
+I sin egen browser
+Den model, du ønsker
+Hvad de laver hele dagen
+Skærmen læses kun, mens nogen har brug for den
+Egen browser
+Valgfri download, bygget på Ardia
+Ovnbutikker
+Priser
+Anmeldelser
+Log ind, så fortsætter jeg.
+Websteder åbnes i baggrunden, flere ad gangen. Ved login eller betaling giver den siden til dig og fortsætter derefter.
+Tak. Din adgangskode forblev din egen.
+Vælg én til hele teamet, til én kollega eller til et enkelt trin. Colleo ændrer den aldrig af sig selv.
+Klar. Intet er ændret i din mappe endnu.
+Giv dem selv en opgave

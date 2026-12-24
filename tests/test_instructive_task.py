@@ -133,3 +133,46 @@ def test_asking_while_acting_feeds_answer_and_skips_speculative_followup():
     assert brain._asked_turn is True
     assert any("Weekly sync notes" in line for line in brain.feedback)
     assert any("skipped: waiting for user answer" in line for line in brain.confirmed)
+
+
+def test_an_answer_stays_known_for_the_whole_task():
+    """Feedback is sent once and each turn may be a new conversation: an answer
+    kept only there made the model ask the same question again minutes later."""
+    from colleo.brain.prompt import build_context
+
+    brain = Brain(
+        provider=None,
+        decider=None,
+        ring=_StubRing(),
+        executor=_StubSink(clarify_reply="Weekly sync", decision_reply=(1, "By file type")),
+        clock=SessionClock(),
+        gate=_StubGate(),
+        printer=lambda _: None,
+        config=BrainConfig(dry_run=True, instructive_task=True),
+    )
+    brain.task = "tidy this folder"
+
+    async def run():
+        for i, raw in enumerate(['choose "How to sort?" "By file type" "By topic"', 'clarify "What subject?"']):
+            cmd = parse_line(raw, width=100, height=100)
+            brain._asked_turn = False
+            await brain._dispatch(cmd, ActionTiming(turn=i, index=0, command=raw), _frame())
+
+    asyncio.run(run())
+    brain.feedback = []  # what every turn does after it was sent
+    for turn in (2, 40):
+        text = build_context(
+            task=brain.task,
+            frame=_frame(),
+            turn=turn,
+            max_turns=0,
+            held="",
+            confirmed=[],
+            feedback=[],
+            answers=brain.answers,
+        )
+        assert '"How to sort?": "By file type"' in text and '"What subject?": "Weekly sync"' in text
+        assert "never ask it again" in text
+    assert "never ask it again" not in build_context(
+        task="x", frame=_frame(), turn=1, max_turns=0, held="", confirmed=[], feedback=[]
+    )

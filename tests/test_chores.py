@@ -315,3 +315,97 @@ def test_inside_the_lock_only_colleos_tools_start(tmp_path):
         assert run("/bin/cat", str(readme)) != 0  # the user's files
     assert run("/bin/sh", "-c", "true") != 0  # another program
     assert run(sys.executable, "-I", "-m", "colleo", "chore-tools") == 0
+
+
+def test_a_plan_is_written_by_the_first_helper_in_the_users_order(monkeypatch):
+    """Someone with only a Google AI or Claude plan gets plans too."""
+    seen = []
+
+    async def write(p):
+        seen.append(p.s.system)
+        reply = await p.tool("look")
+        assert "unknown caller" in reply["error"]  # it writes; it has no screen
+        return engines.Finished(True, 'Here it is: {"kind": "project"}')
+
+    async def go():
+        async with session(monkeypatch, Turns('{"kind": "chore"}')) as (c, s):
+            order(s, "agent:agy", "chatgpt:default")
+            Program.turns = [write]
+            assert await s.think("Say which kind.", "Build a website", see=False) == {"kind": "project"}
+            assert "Use no tool" in seen[0] and seen[0].endswith("Say which kind.")
+            assert Program.asked == ["Build a website"] and Program.closed == 1
+
+    asyncio.run(go())
+
+
+def test_a_plan_goes_to_the_next_helper_when_one_is_used_up(monkeypatch):
+    model = Turns('{"kind": "chore"}')
+    monkeypatch.setattr("colleo.server.work.get_provider", lambda *_: model)
+
+    async def go():
+        async with session(monkeypatch, model) as (c, s):
+            order(s, "agent:agy", "openai:gpt-5", "chatgpt:default")
+            s.cfg.provider = "chatgpt:default"
+            Program.turns = [says("usage limit reached", ok=False, limit=True)]
+            assert s.writers() == ["agent:agy", "chatgpt:default"]  # a paid key is never picked by itself
+            assert await s.think("Say which kind.", "Build a website", see=False) == {"kind": "chore"}
+            assert s.writers() == ["chatgpt:default"]  # it rests
+
+    asyncio.run(go())
+
+
+def test_an_unreadable_plan_is_asked_for_once_more(monkeypatch):
+    async def go():
+        async with session(monkeypatch, Turns()) as (c, s):
+            order(s, "agent:agy")
+            Program.turns = [says("Sure!"), says('{"kind": "project"}')]
+            assert await s.think("Say which kind.", "Build a website", see=False) == {"kind": "project"}
+            assert "JSON object only" in Program.asked[1]
+
+    asyncio.run(go())
+
+
+def test_going_round_in_circles_is_said_aloud(monkeypatch):
+    seen = []
+
+    async def work(p):
+        for _ in range(4):
+            seen.append((await p.tool("do", lines=["note x"]))["value"]["text"])
+        return engines.Finished(True, "I could not print it: the printer is not there.")
+
+    async def go():
+        async with session(monkeypatch, Turns()) as (c, s):
+            order(s, "agent:claude")
+            Program.turns = [work, work]
+            await ended(c, s, await s.start("print it", user=True))
+            assert "in a row" not in seen[0]
+            assert "clearly different way" in seen[1] and "clearly different way" in seen[2]
+            assert "tell the user what is blocking you" in seen[3]
+            await ended(c, s, await s.start("print it again", user=True))
+            assert "in a row" not in seen[4]  # a new chore starts fresh
+
+    asyncio.run(go())
+
+
+def test_steps_that_change_nothing_count_and_a_change_starts_over(monkeypatch):
+    seen, still = [], [True, True, False, True]
+
+    async def work(p):
+        for i in range(4):
+            seen.append((await p.tool("do", lines=[f"click {300 + i * 40} 500"]))["value"]["text"])
+        return engines.Finished(True, "ok")
+
+    async def go():
+        async with session(monkeypatch, Turns()) as (c, s):
+            order(s, "agent:claude")
+
+            async def settle(self):
+                self._last_mutating_cmd = None  # as the real one does
+                return still.pop(0)
+
+            monkeypatch.setattr("colleo.brain.loop.Brain._settle", settle)
+            Program.turns = [work]
+            await ended(c, s, await s.start("press it", user=True))
+            assert ["in a row" in x for x in seen] == [False, True, False, False]
+
+    asyncio.run(go())

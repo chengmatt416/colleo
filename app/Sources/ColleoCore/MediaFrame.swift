@@ -9,6 +9,8 @@ public struct MediaFrame: Equatable, Sendable {
         case pcm16 = 0x02
         /// Brain -> client: the live agent's voice, PCM16 24 kHz mono.
         case voice = 0x03
+        /// Client -> brain: a picture of the screen's film for the phone that watches (see PhoneFilm).
+        case film = 0x04
     }
 
     public static let headerSize = 13

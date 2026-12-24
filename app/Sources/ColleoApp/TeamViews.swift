@@ -29,7 +29,8 @@ struct ColleagueOrb: View {
         if still || Theme.Motion.reduce || (mood == .calm && size < 40) {
             face(blink: 1, scale: 1)
         } else {
-            TimelineView(.animation(minimumInterval: 1 / 30)) { t in
+            // A calm face only blinks: two pictures every 4.6 s, not thirty a second.
+            TimelineView(FaceClock(blinks: mood != .talking && mood != .thinking)) { t in
                 let s = t.date.timeIntervalSinceReferenceDate
                 let shut = s.truncatingRemainder(dividingBy: 4.6) < 0.13 && mood != .stuck
                 face(blink: shut ? 0.1 : 1, scale: mood == .talking ? 1 + 0.035 * sin(s * 9) * sin(s * 3.1) : 1,
@@ -76,6 +77,145 @@ struct TeamButton: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(PressStyle())
+    }
+}
+
+/// For what should never happen by a slip: it fills while held and acts when
+/// full. With the keyboard or VoiceOver it asks once more instead.
+struct HoldButton: View {
+    static let seconds = 1.2
+    let title: String
+    let question: String
+    let action: () -> Void
+    @ViewState private var held = false
+    @ViewState private var tooShort = false
+    @ViewState private var asks = false
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(title).font(.system(size: 13.5, weight: .semibold)).foregroundStyle(TP.surface).fixedSize()
+                .padding(.horizontal, 18).frame(height: 34)
+                .background {
+                    ZStack(alignment: .leading) {
+                        TP.ink
+                        Rectangle().fill(OB.ok).scaleEffect(x: held ? 1 : 0, anchor: .leading)
+                            .animation(held ? .linear(duration: Self.seconds) : .easeOut(duration: 0.2), value: held)
+                    }
+                }
+                .clipShape(Capsule()).contentShape(Capsule())
+                .scaleEffect(held && !Theme.Motion.reduce ? 0.97 : 1).animation(.easeOut(duration: 0.12), value: held)
+                .onLongPressGesture(minimumDuration: Self.seconds, maximumDistance: 40) {
+                    held = false
+                    tooShort = false
+                    action()
+                } onPressingChanged: { on in
+                    if held, !on { tooShort = true }
+                    held = on
+                }
+                .focusable().onKeyPress(keys: [.return, .space]) { _ in asks = true; return .handled }
+                .accessibilityRepresentation { Button(title) { asks = true } }
+            if tooShort { Text("Keep holding until it is full").font(.system(size: 13)).foregroundStyle(TP.ink2).transition(.opacity) }
+        }
+        .confirmationDialog(question, isPresented: $asks) { Button(title, action: action) }
+    }
+}
+
+/// Every tool with its models, for a colleague who is already in the team.
+struct ColleagueModelMenu<L: View>: View {
+    @ObservedObject var team: TeamModel
+    let who: TeamColleague
+    @ViewBuilder let label: () -> L
+
+    var body: some View {
+        Menu {
+            ForEach(team.engines, id: \.self) { e in
+                Menu(TeamPane.engineName(e)) { ModelChoices(team: team, engine: e, picked: who.engine == e ? who.model ?? "" : nil) { team.work(who, with: e, $0) } }
+            }
+        } label: { label() }
+    }
+}
+
+/// Who does a step of a plan, and with which model. The colleague's own model
+/// unless the user picks another one for this step alone.
+struct StepWorkerMenu<L: View>: View {
+    @ObservedObject var team: TeamModel
+    let who: String
+    let engine: String
+    let model: String
+    /// Somebody works on it now: only the model can change.
+    var underWay = false
+    let pick: (_ who: String, _ engine: String, _ model: String) -> Void
+    @ViewBuilder let label: () -> L
+
+    var body: some View {
+        Menu {
+            if !underWay {
+                Section("Who does it") {
+                    ForEach(team.colleagues, id: \.key) { c in
+                        Toggle(c.role.map { $0.isEmpty ? c.name : "\(c.name), \($0)" } ?? c.name,
+                               isOn: Binding(get: { c.key == who }, set: { _ in pick(c.key, c.key == who ? engine : "", c.key == who ? model : "") }))
+                    }
+                }
+            }
+            Section("Model for this step") {
+                if let c = team.colleague(who) {
+                    Toggle(tr("Same as always") + ": " + team.modelName(c), isOn: Binding(get: { engine.isEmpty }, set: { _ in pick(who, "", "") }))
+                }
+                ForEach(team.engines, id: \.self) { e in
+                    Menu(TeamPane.engineName(e)) { ModelChoices(team: team, engine: e, picked: engine == e ? model : nil) { pick(who, e, $0) } }
+                }
+            }
+        } label: { label() }
+        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+        .help("Change who does this step, or the model for it")
+    }
+}
+
+/// One tool's models, its own choice first.
+struct ModelChoices: View {
+    @ObservedObject var team: TeamModel
+    let engine: String
+    let picked: String?
+    let pick: (String) -> Void
+
+    var body: some View {
+        let list = team.models(of: engine)
+        line("Chosen by \(TeamPane.engineName(engine))", "")
+        if !list.isEmpty { Divider() }
+        ForEach(list) { m in line(m.title, m.id) }
+        if let picked, !picked.isEmpty, !list.contains(where: { $0.id == picked }) { line(picked, picked) }
+    }
+
+    private func line(_ title: String, _ id: String) -> some View {
+        Toggle(title, isOn: Binding(get: { picked == id }, set: { _ in pick(id) }))
+    }
+}
+
+/// Side by side, and on the next line when there is no room.
+struct FlowRow: Layout {
+    var spacing: CGFloat = 8
+
+    private func places(_ width: CGFloat, _ subviews: Subviews) -> (points: [CGPoint], size: CGSize) {
+        var at = CGPoint.zero, line: CGFloat = 0, widest: CGFloat = 0, out: [CGPoint] = []
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if at.x > 0, at.x + s.width > width { at = CGPoint(x: 0, y: at.y + line + spacing); line = 0 }
+            out.append(at)
+            widest = max(widest, at.x + s.width)
+            at.x += s.width + spacing
+            line = max(line, s.height)
+        }
+        return (out, CGSize(width: widest, height: at.y + line))
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        places(proposal.width ?? .infinity, subviews).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for (v, p) in zip(subviews, places(bounds.width, subviews).points) {
+            v.place(at: CGPoint(x: bounds.minX + p.x, y: bounds.minY + p.y), proposal: .unspecified)
+        }
     }
 }
 
@@ -210,7 +350,8 @@ struct IslandView: View {
         return .resting
     }
 
-    private var width: CGFloat {
+    private var width: CGFloat { width(look) }
+    private func width(_ look: Look) -> CGFloat {
         switch look {
         case .resting: return notch > 0 ? notch + 156 : 176
         case .news: return max(430, notch + 190)
@@ -229,16 +370,23 @@ struct IslandView: View {
         VStack(spacing: 0) {
             if let p = team.followed {
                 VStack(spacing: 0) {
-                    strip(p).frame(height: bar)
-                    switch look {
-                    case .resting: EmptyView()
-                    case .news(let n): text(n.text, team.underWay.count > 1 ? p.title : n.kind == "present" ? "Click to watch" : nil).padding(.bottom, 16)
-                    case .ask(let a): question(a).padding(.bottom, 16)
-                    case .open:
-                        whole(p)
-                        rest(p).padding(.bottom, 14)
-                        Color.clear.frame(height: 4)
+                    strip(p).frame(width: width, height: bar)
+                    // At its final width from the first frame: nothing wraps
+                    // again while the black grows over it.
+                    Group {
+                        switch look {
+                        case .resting: EmptyView()
+                        case .news(let n): text(n.text, team.underWay.count > 1 ? p.title : n.kind == "present" ? "Click to watch" : nil).padding(.bottom, 16)
+                        case .ask(let a): question(a).padding(.bottom, 16)
+                        case .open:
+                            VStack(spacing: 0) {
+                                whole(p)
+                                rest(p).padding(.bottom, 18)
+                            }
+                        }
                     }
+                    .frame(width: look == .resting ? nil : width(look))
+                    .transition(Self.unfold)
                 }
                 .frame(width: width)
                 .background(shape.fill(.black))
@@ -257,6 +405,11 @@ struct IslandView: View {
         .accessibilityLabel("Project progress")
     }
 
+    /// Comes in once there is room for it, and is gone before the room is.
+    private static let unfold: AnyTransition = Theme.Motion.reduce ? .opacity : .asymmetric(
+        insertion: .opacity.combined(with: .offset(y: -8)).animation(.easeOut(duration: 0.2).delay(0.09)),
+        removal: .opacity.animation(.easeOut(duration: 0.09)))
+
     private func strip(_ p: TeamProject) -> some View {
         HStack {
             HStack(spacing: -5) {
@@ -272,16 +425,20 @@ struct IslandView: View {
             }
             Spacer(minLength: 0)
             if case .ask = look {
-                Text("Needs you").foregroundStyle(Self.hold)
+                Text("Needs you").foregroundStyle(Self.hold).fixedSize().transition(.opacity)
             } else {
                 HStack(spacing: 7) {
-                    Text(p.state == "paused" ? "Paused" : "\(Int((p.progress * 100).rounded()))%").monospacedDigit()
-                    if look == .resting, p.state != "paused" {
+                    Text(p.state == "paused" ? "Paused" : "\(Int((p.progress * 100).rounded()))%").monospacedDigit().fixedSize()
+                    // The same ring in every look, so it moves with the edge
+                    // instead of going away and coming back.
+                    if p.state != "paused" {
                         Circle().stroke(.white.opacity(0.24), lineWidth: 2.6)
                             .overlay(Circle().trim(from: 0, to: p.progress).stroke(.white, style: StrokeStyle(lineWidth: 2.6, lineCap: .round)).rotationEffect(.degrees(-90)))
                             .frame(width: 14, height: 14)
+                            .animation(SpotlightMotion.content, value: p.progress)
                     }
                 }
+                .transition(.opacity)
             }
         }
         .font(.system(size: 13, weight: .medium))
@@ -660,21 +817,13 @@ struct TeamPane: View {
                 SettingsDivider()
                 VStack(alignment: .leading, spacing: 4) {
                     row("Works with") {
-                        HStack(spacing: 4) {
-                            ForEach(["claude", "agy", "codex"], id: \.self) { e in
-                                let has = team.now?.engines.contains(e) == true, on = c.engine == e
-                                Button { save(c) { $0.engine = e; $0.model = "" } } label: {
-                                    Text(Self.engineName(e)).font(.system(size: 12, weight: on ? .semibold : .medium))
-                                        .foregroundStyle(on ? OB.actionText : has ? OB.ink : OB.ink2.opacity(0.5))
-                                        .padding(.horizontal, 11).frame(height: 26).background(Capsule().fill(on ? OB.action : .clear)).contentShape(Capsule())
-                                }
-                                .buttonStyle(.plain).disabled(!has).help(has ? "" : "Not installed on this Mac").accessibilityAddTraits(on ? .isSelected : [])
-                            }
-                        }
+                        ModelPicker(state: team.state, sources: team.sources, source: c.engine ?? "", model: c.model ?? "") { team.work(c, with: $0, $1) }
                     }
                     Text("\(c.name) reads the project folder and sends what the work needs to \(Self.company(c.engine)), through your own account.")
                         .font(.caption).foregroundStyle(OB.ink2).padding(.horizontal, 14).padding(.bottom, 10)
                 }
+                SettingsDivider()
+                row("When that plan is used up") { SparePicker(team: team, who: c) }
                 SettingsDivider()
                 row("Voice") {
                     Menu(SystemSpeech.voices.first { $0.id == c.voice }?.name ?? "Chosen by Colleo") {
@@ -798,6 +947,27 @@ struct MemoryPane: View {
                 .buttonStyle(.plain).font(.system(size: 12.5, weight: .medium)).foregroundStyle(OB.ink)
                 .padding(.leading, 31).padding(.trailing, 14).padding(.vertical, 6)
             }
+        }
+    }
+}
+
+/// When a face is drawn again: for a talking or thinking one all the time, for
+/// any other only when its eyes shut and open.
+struct FaceClock: TimelineSchedule {
+    let blinks: Bool
+
+    func entries(from start: Date, mode: TimelineScheduleMode) -> AnyIterator<Date> {
+        guard blinks else {
+            var t = start
+            return AnyIterator { defer { t += 1.0 / 30 }; return t }
+        }
+        var round = (start.timeIntervalSinceReferenceDate / 4.6).rounded(.down), step = 0
+        return AnyIterator {
+            defer { step += 1; if step == 3 { step = 1; round += 1 } }
+            if step == 0 { return start }
+            if step == 1 { round += round * 4.6 <= start.timeIntervalSinceReferenceDate ? 1 : 0 }
+            // A little inside each part, so rounding never lands on the edge.
+            return Date(timeIntervalSinceReferenceDate: round * 4.6 + (step == 1 ? 0.01 : 0.135))
         }
     }
 }

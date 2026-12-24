@@ -32,7 +32,7 @@ import Testing
             s.setChoreOrder([ChoreOrder.main, ChoreOrder.agy, "OpenRouter"])
             s.moveChore(ChoreOrder.agy, by: -1)
             let env = BrainLaunch.childEnvironment(base: [:], keys: [:])
-            #expect(env["COLLEO_CHORE_ORDER"] == "agent:agy,openai:gpt-6-luna,openrouter:anthropic/claude-haiku-5.5")
+            #expect(env["COLLEO_CHORE_ORDER"] == "agent:agy:gemini-helium-low,openai:gpt-6-luna,openrouter:anthropic/claude-haiku-5.5")
             #expect(env["COLLEO_PAID_FALLBACK"] == "ask")
             #expect(env["COLLEO_CLAUDE_CHORES"] == nil)
             #expect(s.keyAccountsForBrain.contains("OPENROUTER_API_KEY"))
@@ -46,14 +46,14 @@ import Testing
             s.setChoreOrder([ChoreOrder.claude, ChoreOrder.main])
             #expect(s.choreList.first?.connection == "STABLE")
             var env = BrainLaunch.childEnvironment(base: [:], keys: [:])
-            #expect(env["COLLEO_CHORE_ORDER"]?.hasPrefix("agent:claude,") == true)
+            #expect(env["COLLEO_CHORE_ORDER"]?.hasPrefix("agent:claude:haiku,") == true)
             #expect(env["COLLEO_CLAUDE_CHORES"] == "1" && env["COLLEO_RISKY_CLAUDE"] == nil && env["COLLEO_RISKY_AGY"] == nil)
             #expect(s.recipients(includeLive: false).contains("Anthropic"))
 
             s.setRiskyConnection(ChoreOrder.claude, true)
             s.setRiskyConnection(ChoreOrder.agy, true)  // joins the list
             env = BrainLaunch.childEnvironment(base: [:], keys: [:])
-            #expect(env["COLLEO_CHORE_ORDER"] == "claude-plan:haiku,openai:gpt-6-luna,antigravity:auto")
+            #expect(env["COLLEO_CHORE_ORDER"] == "claude-plan:haiku,openai:gpt-6-luna,antigravity:gemini-helium-low")
             #expect(env["COLLEO_RISKY_CLAUDE"] == "1" && env["COLLEO_RISKY_AGY"] == "1" && env["COLLEO_CLAUDE_CHORES"] == nil)
 
             s.setRiskyConnection(ChoreOrder.claude, false)

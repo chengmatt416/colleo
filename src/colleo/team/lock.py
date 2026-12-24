@@ -14,6 +14,8 @@ import re
 import sys
 from pathlib import Path
 
+from .. import browser
+
 SANDBOX = "/usr/bin/sandbox-exec"
 
 # Where the agents keep their sign-in, sessions and caches.
@@ -41,7 +43,16 @@ _STEERING_DIRS = (
     ".codex/skills",
     ".codex/plugins",
 )
-_SECRET = (".ssh", ".aws", ".gnupg", ".netrc", ".config/gh", ".colleo")
+_SECRET = (
+    ".ssh",
+    ".aws",
+    ".gnupg",
+    ".netrc",
+    ".config/gh",
+    ".colleo",
+    "Library/WebKit/ai.colleo.app.webkit",
+    "Library/HTTPStorages/ai.colleo.app.webkit",
+)
 
 
 class LockUnavailable(RuntimeError):
@@ -71,6 +82,10 @@ def profile(copy: Path, tmp: Path, socket: Path | None = None, home: Path | None
         '  (regex #"^/dev/(ttys[0-9]+|fd/.*|dtracehelper)$"))',
         f"(deny file-write* {subs(home / d for d in (*_STEERING_FILES, *_STEERING_DIRS))})",
         f"(deny file-read* {subs(home / s for s in _SECRET)})",
+        # Its own copy is in Colleo's folder, between things it must not read.
+        # A later rule wins; the way there can be walked, not listed.
+        f"(allow file-read* {subs([copy, tmp])})",
+        *(f"(allow file-read-metadata (literal {_q(d)}))" for d in copy.parents if d.is_relative_to(home / ".colleo")),
         # The app's own control channel would let it click and type unasked.
         f"(deny network-outbound (remote unix-socket (subpath {_q(home / '.colleo')})))",
         # No steering of other apps: AppleScript, or opening something with them.
@@ -78,6 +93,9 @@ def profile(copy: Path, tmp: Path, socket: Path | None = None, home: Path | None
         "(deny lsopen)",
         '(deny process-exec (literal "/usr/bin/osascript") (literal "/usr/bin/open"))',
     ]
+    if (web := browser.port(home / ".colleo" / "browser")) is not None:
+        # The browser holds the user's sign-ins: only through Colleo's tool.
+        lines.append(f'(deny network-outbound (remote tcp "localhost:{web}"))')
     if socket is not None:
         sock = Path(os.path.realpath(socket.parent)) / socket.name
         lines.append(f"(allow network-outbound (remote unix-socket (literal {_q(sock)})))")

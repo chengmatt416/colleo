@@ -146,9 +146,10 @@ final class AppState: ObservableObject {
                 session = nil
                 status = .off
                 cancelFirstLook("Stopped: the mode changed.")
-                // Live sends no request that would reconnect: without a new
-                // session its open mic would stream to nothing.
-                if live { connect() }
+                // Come back at once in the new mode: the phone, colleagues and
+                // other tools send requests too, and an open mic would stream
+                // to nothing. The first look starts its own session.
+                if live || disclosureAccepted { connect() }
             }
         }
     }
@@ -174,6 +175,12 @@ final class AppState: ObservableObject {
     }
     var pickingFirstModel = false
     @Published var driveConsent: Bool { didSet { defaults.set(driveConsent, forKey: "driveConsent"); if !driveConsent && mode == .drive { mode = .background } } }
+    /// The user picked how Colleo works, in setup or Settings. Picking Drive is
+    /// the consent to use the real pointer; there is no second switch to find.
+    func chooseMode(_ m: InputMode) {
+        if m == .drive && !driveConsent { driveConsent = true }
+        if mode != m { mode = m }
+    }
     /// Ask before sending, deleting, paying or entering credentials (default
     /// on). Off: Colleo asks only before quitting an app or closing a window
     /// or tab. Sent to the brain in session.create.
@@ -447,6 +454,8 @@ final class AppState: ObservableObject {
     @Published var agentAccounts: [AgentCLI: AgentAccount] = [:]
     /// Who takes a chore, first to last (`ChoreOrder` ids).
     @Published var choreOrder: [String] = [ChoreOrder.main] { didSet { defaults.set(choreOrder, forKey: ChoreOrder.setting) } }
+    /// The model each helper uses for chores, by its id.
+    @Published var choreModels: [String: String] = [:] { didSet { defaults.set(choreModels, forKey: ChoreOrder.modelsSetting) } }
     @Published var paidFallback = false { didSet { defaults.set(paidFallback, forKey: ChoreOrder.paySetting) } }
     /// Plans reached the RISKY way (`ChoreOrder` ids); the rest are STABLE.
     @Published var riskyConnections: Set<String> = [] { didSet { defaults.set(riskyConnections.sorted(), forKey: ChoreOrder.riskySetting) } }
@@ -473,6 +482,8 @@ final class AppState: ObservableObject {
     let defaults: UserDefaults
     let overlay = OverlayController()
     lazy var team = TeamModel(state: self)
+    let browser = BrowserPlugin()
+    @MainActor lazy var stage = BrowserStage(state: self)
     lazy var screens = ScreenModel(defaults: defaults)
     let brain = BrainProcess()
     /// Keychain read for the brain we start; `--self-test` reads nothing.
@@ -580,7 +591,8 @@ final class AppState: ObservableObject {
         ColleoAI.ready = d.bool(forKey: ColleoAI.setting)
         if let saved = d.string(forKey: "provider"), saved != AntigravityPlan.providerName || AntigravityPlan.planner {
             provider = saved
-            model = d.string(forKey: "model") ?? BrainLaunch.provider(named: saved).defaultModel
+            let kept = d.string(forKey: "model") ?? BrainLaunch.provider(named: saved).defaultModel
+            model = saved == AntigravityPlan.providerName ? AntigravityPlan.named(kept) : kept
         } else if d.string(forKey: "provider") == nil, Self.existingInstall(d) {
             // An install from before the first-model pick saved the provider
             // only when it changed: its implicit choice was OpenAI. Keep it
@@ -606,6 +618,7 @@ final class AppState: ObservableObject {
             d.set(true, forKey: "providerPickedForMe")
         }
         choreOrder = d.stringArray(forKey: ChoreOrder.setting) ?? [ChoreOrder.main]
+        choreModels = d.dictionary(forKey: ChoreOrder.modelsSetting) as? [String: String] ?? [:]
         paidFallback = d.bool(forKey: ChoreOrder.paySetting)
         riskyConnections = Set(d.stringArray(forKey: ChoreOrder.riskySetting) ?? [])
         driveConsent = d.bool(forKey: "driveConsent")
@@ -847,7 +860,9 @@ final class AppState: ObservableObject {
     /// while capture works, and a frame is the better evidence.
     func currentPermissions(now: Date = Date()) -> InputReadiness.Permissions {
         var p = readPermissions()
-        p.screenFramesSeen = InputReadiness.framesSeen(lastFrame: session?.lastScreenFrameAt, now: now)
+        // Resting: no picture is asked for, and the last one still proves that it works.
+        let last = session?.lastScreenFrameAt
+        p.screenFramesSeen = InputReadiness.framesSeen(lastFrame: session?.screenResting == true && last != nil ? now : last, now: now)
         return p
     }
 
@@ -863,19 +878,28 @@ final class AppState: ObservableObject {
     /// Plain-words check before a real run: does the picked provider have a key?
     var missingKey: String? {
         let p = BrainLaunch.provider(named: provider)
-        guard let account = p.keyAccount, !KeychainStore.has(account: account) else { return nil }
+        guard let account = p.keyAccount, !KeychainStore.has(account: account) else {
+            // Only the user chooses a model, so without a choice there is nothing to ask.
+            return BrainLaunch.spec(provider: provider, model: model).hasSuffix(":") ? "Choose a model for \(p.name) in Settings > Models." : nil
+        }
         return "\(p.name) needs a key. Paste it in Settings > Models."
     }
 
-    var current: TaskRecord? { tasks.first { $0.state == "active" } }
+    /// The task that runs now, not one an earlier session left unfinished.
+    var current: TaskRecord? { TaskBook.activeIndex(session: brainSession, in: tasks).map { tasks[$0] } }
     var recent: [TaskRecord] { Array(tasks.filter { $0.state != "active" }.prefix(3)) }
 
     // MARK: - Session
 
     private var connectionAttempt = UUID()
 
+    /// Pictures of the windows are being drawn (`--render-settings` and the like):
+    /// no brain is started and nothing connects.
+    var drawing = false
+
     /// Start the local brain if needed (and allowed), then open the session.
     func connect() {
+        guard !drawing else { return }
         reconnectWork?.cancel()  // a connect now replaces a scheduled retry
         reconnectWork = nil
         let attempt = UUID()
@@ -1124,6 +1148,7 @@ final class AppState: ObservableObject {
             if self.takeoverWanted { s.setTakeover(true) }
             if self.planNext { s.setPlanNext(true) }
             if s.config.team { self.team.connected(s) }
+            s.colleagueOnScreen = { [weak self] in self?.team.screenAllowedHere == true }
             queued.forEach { self.session?.sendText($0.text, replay: $0.replay) }
             if self.reconnectAttempt > 0 {  // back after a drop: say so
                 self.reconnectAttempt = 0
@@ -1142,6 +1167,7 @@ final class AppState: ObservableObject {
         s.events.disconnected = { [weak self, weak s] why in
             // A session we closed on purpose (reconnect, demo) reports late; ignore it.
             guard let self, let s, self.session === s else { return }
+            self.overlay.model.jobEnded()
             // Only a connection that was up, or a retry, recovers by itself:
             // a session refused before it opened (Drive without Input
             // Monitoring) would only fail again.
@@ -1168,7 +1194,8 @@ final class AppState: ObservableObject {
         s.events.label = { [weak self] l in
             guard let self else { return }
             let shown = ClientSession.shownLabel(l.label, microphoneOpen: self.listening || self.live)
-            self.label = BuddyState(label: shown)
+            let told = BuddyState(label: shown)
+            self.label = told == .paused ? .idle : told  // the pill shows a pause while it lasts
         }
         // The companion shows the brain's resting Listening only while the
         // mic is open; the stall stop (`checkMicrophoneAudio`) closes it too.
@@ -1176,6 +1203,7 @@ final class AppState: ObservableObject {
         s.events.runState = { [weak self] r in self?.runChanged(r) }
         s.events.plan = { [weak self] p in self?.planChanged(p) }
         team.wire(s)
+        s.events.browser = { [weak self] v in MainActor.assumeIsolated { self?.stage.arrived(v) } }
         s.events.voiceRouted = { [weak self] r in self?.voiceRouted(r) }
         s.events.task = { [weak self] t in
             self?.taskUpdated(t)
@@ -1383,6 +1411,7 @@ final class AppState: ObservableObject {
             tasks[idx].ended = Date()
         }
         label = .idle
+        overlay.model.jobEnded()
         overlay.model.set(state: .idle, text: "Stopped")
         answer = "Stopped"
         answerIsProblem = false
@@ -1566,10 +1595,25 @@ final class AppState: ObservableObject {
 
     // MARK: - Pause, mouse takeover and the live preview
 
-    private func runChanged(_ r: RunState) {
+    func runChanged(_ r: RunState) {
         if runState.takeover != r.takeover { takeoverWanted = false }
         if !r.paused { previewHandsOn = false }
+        if r.paused, !runState.paused { orbDialogueOpen = false }  // out of the way, see dialogueWanted
         runState = r
+    }
+
+    /// Whether the words under the orb show. Not for a pause: the orb's pause
+    /// sign says it, and a click on the orb opens Stop and Resume.
+    var dialogueWanted: Bool {
+        let m = overlay.model
+        if m.decision != nil || m.confirm != nil { return false }  // the bar at the top has it
+        if orbDialogueOpen || planCardShown { return true }
+        if answerIsProblem && answer != nil { return true }
+        if m.clarify != nil || listening || live { return true }
+        switch m.state {
+        case .listening, .thinking, .working, .waiting, .error: return !runState.paused || m.state == .error
+        default: return false
+        }
     }
 
     private func voiceRouted(_ r: VoiceRouted) {

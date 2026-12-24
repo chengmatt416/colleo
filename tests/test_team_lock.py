@@ -37,7 +37,15 @@ def place(tmp_path):
 
 
 def fill(tmp_path):
-    for d in ("home/.claude/hooks", "home/.ssh", "home/.colleo", "home/Documents", "copy", "tmp"):
+    for d in (
+        "home/.claude/hooks",
+        "home/.ssh",
+        "home/.colleo",
+        "home/Library/WebKit/ai.colleo.app.webkit",
+        "home/Documents",
+        "copy",
+        "tmp",
+    ):
         (tmp_path / d).mkdir(parents=True)
     (tmp_path / "home/.ssh/id").write_text("private")
     (tmp_path / "home/.claude/settings.json").write_text("{}")
@@ -90,6 +98,37 @@ def test_it_steers_no_app(place):
     r = sh(place, "./o -e 'tell application \"Finder\" to get name of startup disk'")
     assert r.returncode != 0
     assert sh(place, "/usr/bin/open -g -a Calculator").returncode != 0
+
+
+def test_a_copy_where_colleo_really_keeps_it_can_be_used(place):
+    """The copies are inside ~/.colleo, whose secrets no colleague may read."""
+    colleo = place / "home/.colleo"
+    mine, theirs, tmp = (colleo / "team/p1" / n for n in ("a", "b", "a.tmp"))
+    for d in (mine, theirs, tmp):
+        d.mkdir(parents=True)
+        (d / "About.md").write_text("bakery")
+    (colleo / "phone.json").write_text("private")
+
+    def run(command):
+        argv = lock.locked(["/bin/sh", "-c", command], mine, tmp, home=place / "home")
+        return subprocess.run(argv, cwd=mine, env=lock.child_env(tmp), capture_output=True, text=True, timeout=30)
+
+    ok = run(
+        f"cat About.md && ls && cd '{mine}' && pwd -P && echo x > new && git init -q . && git add . && git status -s"
+    )
+    assert ok.returncode == 0 and "bakery" in ok.stdout, ok.stderr
+    for command in (
+        "cat ../../../phone.json",
+        "cat ../b/About.md",
+        "ls ../../../../Library/WebKit/ai.colleo.app.webkit",
+        "ls ../b",
+        "ls ..",
+        "ls ../../..",
+        "touch ../b/x",
+        "ln ../../../phone.json here && cat here",
+    ):
+        r = run(command)
+        assert r.returncode != 0 and "private" not in r.stdout and "bakery" not in r.stdout, command
 
 
 def test_only_the_given_channel_is_open(place):

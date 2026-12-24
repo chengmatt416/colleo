@@ -336,11 +336,18 @@ struct OrbDialogueView: View {
         return Theme.Palette.ink2.opacity(0.65)
     }
 
+    /// What went wrong now. The last answer of an earlier task is not it.
+    private var problem: String? {
+        if state.answerIsProblem, let a = state.answer { return a }
+        let label = overlayModel.labelText.trimmingCharacters(in: .whitespacesAndNewlines)
+        return overlayModel.state == .error && !label.isEmpty ? label : state.brainNote
+    }
+
     private var activeMessageKey: String {
         if let c = overlayModel.confirm { return "c:\(c.id)" }
         if let q = overlayModel.clarify { return "q:\(q.id)" }
         if state.planCardShown { return "plan" }
-        if status == .error, let err = state.answer ?? state.brainNote { return "e:\(err)" }
+        if status == .error, let err = problem { return "e:\(err)" }
         return "cap:\(capsuleText)"
     }
 
@@ -366,7 +373,7 @@ struct OrbDialogueView: View {
                 replyCapsule
                     .opacity(chipsRevealed || isStatic ? 1 : 0)
                     .offset(y: chipsRevealed || isStatic ? 0 : 4)
-            } else if status == .error, let err = state.answer ?? state.brainNote {
+            } else if status == .error, let err = problem {
                 textBubble(err, accent: nil, isError: true, time: time)
                 microChip("Dismiss", filled: false, action: onDismissError)
                     .opacity(chipsRevealed || isStatic ? 1 : 0)

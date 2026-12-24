@@ -28,6 +28,17 @@ async def call(name: str, **args):
 
 def build() -> FastMCP:
     m = FastMCP("colleo")
+    if os.environ.get("COLLEO_ROLE") == "coordinator":
+
+        @m.tool()
+        async def verdict(items: list[dict]) -> str:
+            """What you found, once, after your tests. Each item: {"what": "one thing the user asked for", "result": "met",
+            "missing" or "unsure", "how": "what you did and saw", "command": "a shell command that proves it", "who": "the
+            colleague who should repair it", "fix": "what has to be true afterwards"}."""
+            return await call("verdict", items=items)
+
+        browse_tool(m)
+        return m
 
     @m.tool()
     async def report_progress(text: str = "", detail: int | None = None) -> str:
@@ -35,9 +46,18 @@ def build() -> FastMCP:
         return await call("report_progress", text=text, detail=detail)
 
     @m.tool()
-    async def step_done(text: str) -> str:
-        """Your step is finished and checked. `text`: the result and the facts others need, one to three sentences."""
-        return await call("step_done", text=text)
+    async def step_done(text: str, checks: list[str] | None = None, unproven: str = "") -> str:
+        """Your step is finished and you tested it. `text`: the result and the facts others need, one to three sentences,
+        only what you saw yourself. `checks`: the shell commands that prove it, run from the top of your copy, each ending with a
+        failure when the thing does not work (tests, a build, a script that starts it and uses it; not echo). Colleo runs them
+        itself and sends the step back when one fails. `unproven`: only when no command can show it, why; the user sees that."""
+        return await call("step_done", text=text, checks=checks or [], unproven=unproven)
+
+    @m.tool()
+    async def start_work(title: str, details: list[str] | None = None) -> str:
+        """The user asked you for something in the chat: take it on as a step, before you answer. `title`: the result in a few
+        words, in the user's language. Without this nothing happens, whatever you write."""
+        return await call("start_work", text=title, details=details or [])
 
     @m.tool()
     async def team_chat(text: str) -> str:
@@ -116,7 +136,22 @@ def build() -> FastMCP:
         overview, then for example "projects/booking site"."""
         return await call("recall", path=path)
 
+    browse_tool(m)
     return m
+
+
+def browse_tool(m: FastMCP) -> None:
+    if os.environ.get("COLLEO_BROWSE") != "1":
+        return
+    from ..browser.tool import HELP
+
+    @m.tool(description=HELP)
+    async def browse(steps: list[str]):
+        reply = await call("browse", steps=steps)
+        parts = [TextContent(type="text", text=reply["text"])]
+        if reply.get("jpeg"):
+            parts.append(ImageContent(type="image", data=reply["jpeg"], mimeType="image/jpeg"))
+        return parts
 
 
 def run() -> None:

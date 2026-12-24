@@ -411,3 +411,26 @@ Nie znaleziono strony
 Ta strona nie istnieje.
 Przejdź do strony głównej
 Obróć telefon pionowo
+Gotowe znaczy przetestowane
+Colleo samo testuje każdy krok. Koordynator, który nie wykonywał pracy, sprawdza potem wszystko, o co prosisz.
+Twój Mac ma teraz współpracowników
+Zleć Colleo drobne zadanie lub cały projekt. Współpracownicy AI działają w Twoich aplikacjach, przeglądarce i plikach, a pytają tylko wtedy, gdy to ważne.
+Wypróbuj tutaj
+Darmowe i open source. Działa z planem ChatGPT, Claude lub Google, który już masz.
+{a} z {b}
+#401
+We własnej przeglądarce
+Model, który wybierzesz
+Czym zajmują się cały dzień
+Ekran jest odczytywany tylko wtedy, gdy ktoś go potrzebuje
+Własna przeglądarka
+Opcjonalne pobieranie, oparte na Ardia
+Sklepy z piekarnikami
+Ceny
+Opinie
+Zaloguj się, a ruszę dalej.
+Strony otwierają się w tle, kilka naraz. Przy logowaniu lub płatności oddaje stronę Tobie, a potem idzie dalej.
+Dzięki. Twoje hasło zostało tylko dla Ciebie.
+Wybierz jeden dla całego zespołu, jednego współpracownika lub pojedynczego kroku. Colleo nigdy nie zmienia go samo.
+Gotowe. W Twoim folderze nic się jeszcze nie zmieniło.
+Zleć im zadanie samodzielnie

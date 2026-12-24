@@ -1,8 +1,10 @@
-"""The two tools Claude Code or AGY gets for a chore: `colleo chore-tools`.
+"""The tools Claude Code or AGY gets for a chore: `colleo chore-tools`.
 
 It runs inside the lock and speaks to Colleo over one private socket. Every
 line goes through Colleo's safety gate, which asks the user itself.
 """
+
+import os
 
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ImageContent, TextContent
@@ -30,6 +32,13 @@ def build() -> FastMCP:
     async def do(lines: list[str]):
         """Do up to 6 small actions in order, one command line each. Returns what happened and the new list of controls."""
         return _shown(await call("do", lines=lines))
+
+    if os.environ.get("COLLEO_BROWSE") == "1":
+        from ..browser.tool import HELP
+
+        @m.tool(description=HELP)
+        async def browse(steps: list[str]):
+            return _shown(await call("browse", steps=steps))
 
     return m
 

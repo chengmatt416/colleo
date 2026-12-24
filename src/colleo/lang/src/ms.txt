@@ -1772,3 +1772,197 @@ Colleo mendengar semasa anda menahan kekunci cakap supaya anda boleh meminta ses
 Colleo boleh menukar suara anda kepada teks dengan pengecaman pertuturan Apple pada Mac ini. Tiada apa-apa yang dihantar untuknya.
 Colleo menggunakan Apple Events untuk mengawal app pada Mac anda apabila anda memintanya.
 Colleo menggunakan Kebolehcapaian untuk menekan butang dan menaip dalam app untuk anda, serta berhenti sebaik sahaja anda menyentuh tetikus atau papan kekunci.
+Bagaimanakah Colleo patut berfungsi?
+Pelayar Colleo
+Belum tersedia untuk komputer ini.
+Memuat turun. Anda boleh teruskan sementara itu.
+Versi baharu sedia untuk dipasang.
+Dipasang. Pasukan anda menggunakannya untuk laman web.
+Disyorkan. Kira-kira {0} MB, daripada Google dan Colleo.
+Hentikan muat turun
+Pasang
+Kemas Kini Pelayar Colleo
+Pasang Pelayar Colleo
+#1701
+Memuat turun pelayar yang digunakan pasukan anda untuk laman web
+Lebih pantas di laman web
+Colleo membaca halaman secara terus dan bukan melihat gambar skrin anda.
+Berfungsi di latar belakang
+Pelayar dan tetikus anda kekal milik anda.
+Tanya sebelum tindakan kekal
+Menghantar, membeli, menyiarkan dan memadam menunggu persetujuan anda.
+Hanya tahu apa yang anda beri
+Ia bermula dalam keadaan log keluar. Dalam Seting anda boleh log masuk, atau salin log masuk tunggal daripada pelayar anda.
+Pelayar yang digunakan pasukan anda
+Pelayar sendiri di latar belakang, berasingan daripada pelayar anda.
+Ardia Saya
+Berfungsi dalam pelayar Ardia yang anda gunakan, dengan log masuk anda di sana. Benarkan perintah ardia dalam seting Ardia dahulu.
+Laman web digunakan pada skrin anda, seperti app lain.
+Lupakan semua log masuk
+Lupakan sekarang
+Lupakan…
+Alih keluar pelayar dan log masuknya
+Laman web yang anda log masuk
+Tutup tetingkap apabila anda selesai, supaya pasukan anda boleh meneruskan.
+#1721
+Log masuk sendiri, dalam tetingkap yang tiada sesiapa dapat lihat atau kawal
+Log masuk…
+Salin log masuk tunggal daripada pelayar anda
+Disalin: {0}. Beberapa laman web mungkin masih meminta anda log masuk semula.
+Pasukan anda boleh menggunakan setiap laman web yang anda log masuk di sini. Log masuk disimpan dalam folder peribadi pada Mac ini, bukan dalam Rantai Kunci. Hidupkan FileVault supaya tiada sesiapa dapat membacanya daripada cakera.
+Salin log masuk
+Tiada pelayar ditemui yang boleh disalin oleh Colleo. Safari dan Firefox tidak disokong.
+Salin daripada pelayar mana?
+Laman web mana yang boleh digunakan pasukan anda sebagai anda?
+Pilih hanya apa yang diperlukan oleh tugas. Lebih baik kecualikan bank dan e-mel utama anda.
+Cari laman web
+Salin {0} log masuk
+macOS kemudian akan meminta kata laluan anda untuk membuka kunci {0}. Colleo tidak pernah melihat kata laluan itu. Tiada apa yang berubah dalam {1}.
+Pelayar Colleo
+Buka halaman ini dalam tetingkap
+Semua langkah selesai. Latihan, pilihan.
+Berikan pelayar
+Pilihan, dan disyorkan. Pasukan anda mendapat pelayarnya sendiri untuk laman web.
+Tempat pasukan anda bekerja di laman web.
+Disyorkan. Dimuat turun sekali.
+#1741
+Gunakan versi WebKit yang lebih ringan tanpa muat turun
+Gunakan versi WebKit
+Menggunakan enjin yang sudah ada pada Mac ini
+Menukar enjin. Log masuk anda dipindahkan sekali.
+Enjin
+Serasi dengan kebanyakan laman web.
+Serasi dengan kebanyakan laman web. Kira-kira {0} MB untuk dimuat turun.
+Sudah ada pada Mac ini dan menggunakan jauh lebih sedikit memori. Sesetengah laman web mungkin berfungsi secara berbeza.
+Log masuk anda dipindahkan sekali apabila anda menukar enjin. Halaman direhatkan semasa tiada siapa menggunakannya untuk menjimatkan memori dan bateri.
+Letak Colleo pada peranti ini
+Ikon sendiri, skrin penuh dan pemberitahuan
+Halaman atas
+Halaman bawah
+Semasa anda menaip
+Tulis dahulu
+Kekunci anak panah
+Pilihan papan kekunci
+Sembunyikan kekunci ini
+Tunjukkan kekunci
+Buka Colleo dari Skrin Utama anda dan masukkan kod daripada Mac anda di situ.
+#1761
+Skrol ke bawah dan ketik “Tambah ke Skrin Utama”. Jika tiada, ketik “Lihat Lagi” dahulu.
+Biarkan “Buka sebagai App Web” aktif dan ketik Tambah.
+Halaman ini dibuka dalam app lain. Bukanya dalam Safari: ketik menu app ini dan pilih untuk membukanya dalam pelayar.
+Ketik Kongsi.
+Ketik Kongsi, di sebelah alamat.
+Ketik Kongsi di bahagian kanan atas.
+Ketik Kongsi di bahagian bawah. Jika anda melihat tiga titik, ketik itu dahulu.
+Ketik tiga titik pelayar anda.
+Ketik “Tambah ke skrin Utama” atau “Pasang app”.
+Ketik Pasang.
+Buka Colleo dari Skrin Utama anda.
+Dalam menu Fail Safari, pilih “Tambah ke Dock”.
+Klik Tambah.
+Buka Colleo dari Dock anda.
+Klik tanda pasang di hujung kanan alamat.
+Klik Pasang.
+Colleo telah dipasang. Bukanya dari Skrin Utama anda.
+Colleo mendapat ikonnya sendiri, dibuka dalam skrin penuh dan boleh menghantar pemberitahuan kepada anda.
+Pasang Colleo
+Digabungkan
+#1781
+Tukar alat atau model yang digunakan {0}
+{0} menggunakan {1}
+Digabungkan ke folder anda. Pasukan masih ada: bercakap dengan mereka, atau beritahu langkah seterusnya.
+Tahan untuk gabung ke folder saya
+Dipilih oleh {0}
+Model alat yang digunakan rakan sekerja ini
+Terus tahan sehingga penuh
+Dipinkan · {0}
+{0} pada setiap giliran.
+Tahan untuk gabung
+Folder anda hanya berubah apabila butang penuh.
+Tiada model di sini yang sepadan. Pilih satu dalam menu di sebelah nama rakan sekerja.
+tahan butang gabung untuk menggabungkan
+itu bukan nama model
+Hanya tunjuk cara ia berfungsi
+{0}, setingnya
+Belum disediakan
+Cari, atau taip nama model
+Seting anda dalam {0}
+Model yang anda sediakan sendiri di situ.
+#1801
+Guna “{0}”
+Tepat seperti nama ini.
+Perkhidmatan ini tidak memberi senarai. Taip nama model di atas.
+Belum ada senarai. Ia akan muncul sebaik sahaja alat itu menjawab.
+Dipilih sekarang
+Teks sahaja
+Berfikir
+{0} belum disediakan pada Mac ini.
+Pasang atau daftar masuk di Seting > Rakan Sekerja, kemudian modelnya akan muncul di sini.
+Simpan kunci API di Seting > Model, kemudian modelnya akan muncul di sini.
+Tiada apa berubah tanpa anda
+Belum ada rakan sekerja. Tambah seorang di Rakan Sekerja.
+Apabila pelan itu habis
+Setiap langkah hanya dikira apabila ujiannya sendiri lulus pada Mac ini. Tiada orang lain melihatnya.
+Penyelaras juga menguji selepas setiap langkah selesai. Hasil terbaik, dan ia paling banyak menggunakan pelan anda.
+Setiap langkah perlu lulus ujian, dan pada akhirnya penyelaras mencuba semua yang anda minta serta memulangkan apa yang kurang.
+Penyelaras
+Tidak melakukan sebarang kerja dan tidak mempercayai sesiapa. Model yang berbeza daripada pasukan anda menemui lebih banyak.
+Sama seperti pasukan
+Model rakan sekerja pertama
+#1821
+Tahap ketelitian
+Seimbang
+Teliti
+Anda pilih siapa berfikir dengan model mana.
+Cara Colleo mendengar dan bercakap.
+Colleo sendiri
+Merancang, menjawab dan menggunakan Mac anda
+Model yang anda ajak bercakap.
+Siapa yang menyemak kerja
+Belum diuji: {0}
+Tidak semua yang anda minta ada di situ
+Diuji
+Belum diuji
+Colleo menjalankan ujian sendiri dan ia lulus.
+Tiada apa dapat dijalankan untuk membuktikan langkah ini.
+Penyelaras sedang menguji kerja
+Penyelaras telah mencuba semua yang anda minta, dan ia berfungsi
+Penyelaras telah menguji kerja: {0} daripada {1} perkara adalah betul
+Berfungsi
+Tiada
+#1841
+Tidak dapat diuji
+Minimum
+Rendah
+Sederhana
+Tinggi
+Sangat tinggi
+Maksimum
+Penyelaras tidak dapat menguji kerja
+Merancang dengan langganan Antigravity anda melalui agy CLI, sentiasa dengan model pilihan anda. Tiada kunci API.
+Menggunakan Antigravity CLI anda sendiri (agy login), tiada kunci API
+Disyorkan. Kira-kira {0} MB, daripada Ardia dan Colleo.
+Automatik
+Pasukan anda memilih enjin untuk setiap laman web dan menyimpan log masuk anda dalam kedua-duanya.
+Import daripada pelayar lain: penanda buku, sejarah, kata laluan dan log masuk
+Import…
+Untuk mengimport, pilih Ardia › Import daripada Pelayar Lain dalam bar menu semasa tetingkap berada di hadapan.
+{0} telah mengalihkan halaman ini ke Ardia anda dan sedang menunggu anda.
+{0} sedang menunggu. Klik dan taip di sini.
+{0} meneruskan dari sini
+Tutup pentas. Kerja diteruskan.
+#1861
+Tutup pentas
+Halaman langsung. Klik dan taip untuk menggunakannya.
+Backspace
+Gunakan halaman ini sendiri
+Model berbeza
+Setiap rakan sekerja seperti dipilih di bawah
+Satu pilihan untuk seluruh pasukan. Anda masih boleh menukar setiap rakan sekerja, atau satu langkah dalam pelan.
+Siapa yang buat
+Model untuk langkah ini
+Sama seperti biasa
+Tukar siapa yang buat langkah ini, atau modelnya
+langkah atau rakan sekerja itu tiada lagi
+langkah itu sudah selesai
+{0} sedang mengerjakannya sekarang. Model lain boleh, rakan sekerja lain tidak

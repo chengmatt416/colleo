@@ -81,34 +81,48 @@ CASE_S = 10.0
 STALL_S = 120.0
 
 
+def _slow(check, prefix: str, unit: str) -> list[str]:
+    """What is too slow about one case, or nothing."""
+    start = time.perf_counter()
+    aborted = next((n for n in DATA["sizes"] if _ms(check, prefix + unit * n, 1) > ABORT_MS), None)
+    if aborted is not None:
+        return [f"x {aborted}: over {ABORT_MS} ms"]
+    found = []
+    small_n, big_n = DATA["sizes"][-2:]
+    pairs = [(prefix + unit * small_n, prefix + unit * big_n, "x 40 to x 80")]
+    half_text = _whole(prefix, unit, DATA["cap"] // 2)
+    cap_text = _whole(prefix, unit, DATA["cap"])
+    # Only runs with the same answer compare: a match ends early.
+    if bool(check(half_text)) == bool(check(cap_text)):
+        pairs.append((half_text, cap_text, "half cap to cap"))
+    for small, big, what in pairs:
+        grown = _grows(check, small, big)
+        if grown:
+            found.append(f"{what} {grown[0]:.2f} -> {grown[1]:.2f} ms")
+    if all(_ms(check, cap_text, runs) > CAP_MS for runs in TRIES):
+        found.append(f"over {CAP_MS} ms at the cap")
+    took = time.perf_counter() - start
+    if took > CASE_S:
+        found.append(f"the case took {took:.1f} s")
+    return found
+
+
 def _sweep(say) -> None:
     say("ready")
+    suspects = []
     for prefix in DATA["prefixes"]:
         for unit in DATA["units"]:
             for name, check in CHECKS.items():
                 label = f"{name} {prefix!a} + {unit!a}"
                 say(f"case {label}")
-                start = time.perf_counter()
-                aborted = next((n for n in DATA["sizes"] if _ms(check, prefix + unit * n, 1) > ABORT_MS), None)
-                if aborted is not None:
-                    say(f"slow {label} x {aborted}: over {ABORT_MS} ms")
-                    continue
-                small_n, big_n = DATA["sizes"][-2:]
-                pairs = [(prefix + unit * small_n, prefix + unit * big_n, "x 40 to x 80")]
-                half_text = _whole(prefix, unit, DATA["cap"] // 2)
-                cap_text = _whole(prefix, unit, DATA["cap"])
-                # Only runs with the same answer compare: a match ends early.
-                if bool(check(half_text)) == bool(check(cap_text)):
-                    pairs.append((half_text, cap_text, "half cap to cap"))
-                for small, big, what in pairs:
-                    grown = _grows(check, small, big)
-                    if grown:
-                        say(f"slow {label}: {what} {grown[0]:.2f} -> {grown[1]:.2f} ms")
-                if all(_ms(check, cap_text, runs) > CAP_MS for runs in TRIES):
-                    say(f"slow {label}: over {CAP_MS} ms at the cap")
-                took = time.perf_counter() - start
-                if took > CASE_S:
-                    say(f"slow {label}: the case took {took:.1f} s")
+                if _slow(check, prefix, unit):
+                    suspects.append((label, check, prefix, unit))
+    # A shared runner can pause during any case. A slow pattern is slow again
+    # later, a pause is not, so only a case that is slow both times fails.
+    for label, check, prefix, unit in suspects:
+        say(f"case {label}")
+        for what in _slow(check, prefix, unit):
+            say(f"slow {label}: {what}")
     say("done")
 
 

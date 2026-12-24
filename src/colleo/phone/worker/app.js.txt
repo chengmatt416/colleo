@@ -107,7 +107,8 @@ const PATHS = {
   plan: "M5 6h.01M5 12h.01M5 18h.01M9.5 6H20M9.5 12H20M9.5 18H20", chat: "M4 5h16v11H10l-5 4v-4H4z", board: "M4 4h7v9H4zM15 4h5v5h-5zM4 17h7v3H4zM15 13h5v7h-5z",
   set: "M4 7h9M19 7h1M16 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM4 17h1M11 17h9M8 14.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z", next: "M9 5l7 7-7 7",
   mac: "M4 5h16v11H4zM9 20h6M12 16v4", bell: "M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4", eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z",
-  draw: "M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM14 6.5l3.5 3.5", photo: "M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9h.01", note: "M5 4h14v10l-5 6H5zM14 20v-6h5", undo: "M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3",
+  draw: "M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM14 6.5l3.5 3.5", photo: "M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9h.01", note: "M5 4h14v10l-5 6H5zM14 20v-6h5", share: "M12 15V3M8 6.5L12 3l4 3.5M7 10H5v11h14V10h-2", dots: "M5 12h.01M12 12h.01M19 12h.01", dotsup: "M12 5h.01M12 12h.01M12 19h.01", addhome: "M5 4h14v16H5zM12 8.5v7M8.5 12h7", arrows: "M12 3v18M3 12h18M9.5 5.5L12 3l2.5 2.5M9.5 18.5L12 21l2.5-2.5M5.5 9.5L3 12l2.5 2.5M18.5 9.5L21 12l-2.5 2.5",
+  undo: "M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3",
 };
 function svg(name) {
   const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path");
@@ -220,6 +221,7 @@ function heard(m) {
     for (const k of Object.keys(docs)) if (k.startsWith("project:")) happened(k.slice(8), docs[k]);
     mac = m.mac; pushKey = m.key; pushOn = m.push; every = m.every;
     go(location.hash.slice(1), true);
+    for (const c of cams.values()) if (c.img.isConnected) film(c); // the connection was lost while somebody looked
   } else if (m.t === "put") {
     docs[m.key] = m.value;
     if (m.key.startsWith("project:")) happened(m.key.slice(8), m.value);
@@ -228,6 +230,7 @@ function heard(m) {
   else if (m.t === "drop") delete docs[m.key];
   else if (m.t === "mac") mac = m.on;
   else if (m.t === "frame") return pictures.get(`${m.who}/${m.n}`)?.({ ...m, blob: m.jpeg && new Blob([Uint8Array.from(atob(m.jpeg), (c) => c.charCodeAt(0))], { type: "image/jpeg" }) });
+  else if (m.t === "film") return m.on === false && unroll(cams.get("mac+"), true);
   else if (m.t === "reply") return replies.get(m.id)?.(m);
   else if (m.t === "voice") return speak(m);
   else if (m.t === "hands") { if (hands && !m.on) { hands.end(true); toast(m.why || "The Mac ended it."); } return; }
@@ -257,7 +260,7 @@ const bodies = new Map(), slides = new Set();
 const veiled = new Set();
 let ticking = 0, last = 0, trip = null;
 
-const picked = (e) => (e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0);
+const picked = (e) => (e.naturalWidth ? e.naturalWidth / e.naturalHeight : e.dataset.on ? e.width / e.height : 0);
 /** Where something is now: the middle and the width; for words the left edge and the size of the letters. */
 function spot(e, size, shape) {
   const r = e.getBoundingClientRect(), y = r.top + r.height / 2;
@@ -282,7 +285,7 @@ function copy(e, old) {
   let c;
   if (e.dataset.k === "win") {
     const k = picked(from); if (!k) return null;
-    c = document.createElement("canvas"); c.width = Math.min(1200, from.naturalWidth); c.height = Math.round(c.width / k);
+    c = document.createElement("canvas"); c.width = Math.min(1200, from.naturalWidth || from.width); c.height = Math.round(c.width / k);
     try { c.getContext("2d").drawImage(from, 0, 0, c.width, c.height); } catch { return null; }
     c.style.width = "600px"; return { c, base: 600, w: 600, h: 600 / k, shape: k };
   }
@@ -695,7 +698,7 @@ function list() {
       asks().map((a) => askCard(a, 0, listTag)),
       !pushOn && !LOCAL && "PushManager" in window ? h(".ask", {}, h("p", {}, "Know when your team needs you"), h("small", {}, "Questions and results reach you when Colleo is closed."), h(".options", {}, h("button.go", { type: "button", onclick: () => allowPush(true) }, "Turn on notifications"))) : null,
       p ? [
-        row("plan", "plan", "Plan", p.state === "ready" ? "Every step is done" : s?.steps.length && s.steps.length <= 10 ? mini(s) : s ? `${s.steps.filter((x) => x.status === "done").length} of ${s.steps.length} steps done` : { new: "Waits for its first task", merged: "Finished", stopped: "Stopped" }[p.state] || ""),
+        row("plan", "plan", "Plan", p.state === "ready" ? "Every step is done" : s?.steps.length && s.steps.length <= 10 ? mini(s) : s ? `${s.steps.filter((x) => x.status === "done").length} of ${s.steps.length} steps done` : { new: "Waits for its first task", merged: "Merged", stopped: "Stopped" }[p.state] || ""),
         row("chat", "chat", "Chat", last ? `${nameOf(last.who)}: ${last.text}` : "Nothing yet", fresh(`chat:${p.id}`, chat)),
         row("board", "board", "Board", board.length ? `${board[0].title}` : "Pictures, links and notes", fresh(`board:${p.id}`, board)),
       ] : null,
@@ -779,18 +782,28 @@ function planCard(w) {
   return h(".ask", {}, h("small", {}, "The plan"), h("p", {}, raw(w.title)), h("ol", {}, w.steps.map((s) => h("li", {}, raw(s.title + (s.who ? ` (${nameOf(s.who)})` : ""))))),
     h(".options", {}, h("button.go.wide", { type: "button", onclick: () => act({ action: "plan", go: true, rev: w.rev }) }, "Start"), h("button.go.wide.quiet", { type: "button", onclick: () => act({ action: "plan", go: false, rev: w.rev }) }, "Do not do it")));
 }
+// What the coordinator does now, or what it found: what is missing comes first.
+function found(s) {
+  if (s.checking) return h(".found", { role: "status" }, h("b", {}, "The coordinator is testing the work"), h("small", {}, raw(s.checking)));
+  const f = s.report || [], met = f.filter((x) => x.result === "met").length;
+  if (!f.length) return null;
+  const say = { met: "Works", missing: "Missing", unsure: "Could not be tested" };
+  return h(".found", {}, h("b", {}, f.some((x) => !x.what) ? "The coordinator could not test the work" : met === f.length ? "The coordinator tried everything you asked for, and it works" : `The coordinator tested the work: ${met} of ${f.length} things are right`),
+    h("ul", {}, ["missing", "unsure", "met"].flatMap((r) => f.filter((x) => x.result === r)).map((x) => h(`li.${x.result}`, {}, h("span.sr", {}, say[x.result]), x.what ? h("span", {}, raw(x.what)) : null, x.how ? h("small", {}, raw(x.how)) : null))));
+}
 function plan(p, s) {
-  if (!s) return h(".empty", {}, h("b", {}, { new: "No plan yet", merged: "Finished" }[p.state] || "Stopped"), "Write below what should be done.");
+  if (!s) return h(".empty", {}, h("b", {}, { new: "No plan yet", merged: "Merged" }[p.state] || "Stopped"), "Write below what should be done.");
   const done = s.steps.filter((x) => x.status === "done").length, open = asks().filter((a) => a.project === p.id), small = [];
   return [
     h(".track", { role: "progressbar", "aria-valuenow": done, "aria-valuemax": s.steps.length, "aria-label": `${done} of ${s.steps.length} steps done` }, (() => { const b = h("div"); b.style.width = `${(p.progress || 0) * 100}%`; return b; })()),
     planCard(docs.mac?.plan),
-    s.state === "ready" ? h(".ask", {}, h(".crew", {}, members().map((c) => tag(orb(c.id, 40), "face", `face:${c.id}`))), h("p", {}, "Every step is done"), h("small", {}, s.changes ? `${s.changes.files} files changed. Your folder is unchanged until you merge.` : "Your folder is unchanged until you merge."), h(".options", {}, h("button.go.wide", { type: "button", onclick: () => ask("Merge the finished work into your folder?", null, "Merge", () => act({ action: "merge", project: p.id })) }, "Merge into my folder"))) : null,
+    s.state === "ready" ? h(".ask", {}, h(".crew", {}, members().map((c) => tag(orb(c.id, 40), "face", `face:${c.id}`))), h("p", {}, (s.report || []).some((x) => x.result === "missing") ? "Not everything you asked for is there" : "Every step is done"), h("small", {}, s.changes ? `${s.changes.files} files changed. Your folder is unchanged until you merge.` : "Your folder is unchanged until you merge."), h(".options", {}, h("button.go.wide", { type: "button", onclick: () => mergeSheet(p) }, "Merge into my folder"))) : null,
     open.map((a) => askCard(a)),
+    found(s),
     mark1(h(".steps", {}, s.steps.map((x, i) => {
       const d = s.colleagues.find((c) => c.step === x.id), ok = x.status === "done";
       const e = h(`div.step${ok ? ".done" : d ? ".now" : ""}`, {}, h("span.mark", {}, tag(...dot(x, i, 20, d)), d && !ok ? tag(orb(d.id, 44, moodOf(d)), "face", `face:${d.id}`) : null),
-        h(".what", {}, h("b", {}, raw(x.title)), h("p", {}, d && !ok ? `${nameOf(d.id)}: ${doing(d)}` : nameOf(x.who)), d && !ok && x.details.length ? h("ul", {}, x.details.map((t) => h(`li${t.done ? ".ok" : ""}`, {}, raw(t.text)))) : null,
+        h(".what", {}, h("b", {}, raw(x.title)), h("p", {}, d && !ok ? `${nameOf(d.id)}: ${doing(d)}` : nameOf(x.who), ok && x.proof ? h(`span.proof.${x.proof}`, {}, x.proof === "passed" ? "Tested" : "Not tested") : null), ok && x.unproven ? h("small", {}, raw(x.unproven)) : null, d && !ok && x.details.length ? h("ul", {}, x.details.map((t) => h(`li${t.done ? ".ok" : ""}`, {}, raw(t.text)))) : null,
           d && !ok && !desk.matches && atWork(d.id) && small.push(d.id) <= 2 ? tile(person(d.id)) : null));
       e.style.setProperty("--i", i);
       return sits(mark1(e, `${p.id}/${x.id}`), `step:${x.id}`);
@@ -865,9 +878,22 @@ function ask(title, hint, verb, done) {
   sheet(h("h1", {}, title), field ? h(".write", {}, h(".field", {}, field)) : null, h("button.go.wide", { type: "button", onclick: go }, verb), h("button.text.go.quiet.wide", { type: "button", onclick: close, hidden: !!field }, "Cancel"));
   field?.focus();
 }
+/** Two steps, and the second is held: a merge never happens by a slip. */
+function mergeSheet(p) {
+  const b = h("button.go.wide.slow", { type: "button" }, h("span", {}, "Hold to merge")), hint = h("p.hint", {}, "Your folder changes only when the button is full.");
+  let timer = 0;
+  const done = () => { stop(); buzz(12); close(); act({ action: "merge", project: p.id }); };
+  const start = (e) => { b.setPointerCapture?.(e.pointerId); b.classList.add("on"); clearTimeout(timer); timer = setTimeout(done, 1200); };
+  const stop = () => { clearTimeout(timer); timer = 0; b.classList.remove("on"); };
+  b.addEventListener("pointerdown", start);
+  for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(t, stop);
+  b.addEventListener("contextmenu", (e) => e.preventDefault());
+  b.addEventListener("click", (e) => { if (e.detail === 0) done(); }); // a keyboard or a screen reader cannot hold
+  sheet(h("h1", {}, "Merge the finished work into your folder?"), hint, b, h("button.text.go.quiet.wide", { type: "button", onclick: close }, "Cancel"));
+}
 function teams() {
   sheet(h("h1", {}, "Projects"), team().projects.map((p) => h("button.row", { type: "button", onclick: () => { close(); go(p.id); } }, h("span.what", {}, h("b", {}, raw(p.title)),
-    h("i", {}, project(p.id)?.asks.length ? "Needs you" : { running: `${Math.round(p.progress * 100)}% done`, paused: "Paused", ready: "Ready for you", merged: "Finished", stopped: "Stopped", new: "Waits for its first task" }[p.state])), p.members.slice(0, 4).map((c) => orb(c, 26)))),
+    h("i", {}, project(p.id)?.asks.length ? "Needs you" : { running: `${Math.round(p.progress * 100)}% done`, paused: "Paused", ready: "Ready for you", merged: "Merged", stopped: "Stopped", new: "Waits for its first task" }[p.state])), p.members.slice(0, 4).map((c) => orb(c, 26)))),
     h("button.row", { type: "button", onclick: () => projectForm() }, h("span.sign", {}, svg("plus")), h("span.what", {}, h("b", {}, "New project"))),
     listed() ? h("button.row", { type: "button", onclick: () => projectForm(listed()) }, h("span.sign", {}, svg("set")), h("span.what", {}, h("b", {}, `Change ${listed().title}`))) : null);
 }
@@ -875,11 +901,20 @@ function teams() {
 // ---------------------------------------------------------------- projects, colleagues and settings
 const offline = () => !mac && (toast("Your Mac is offline. Try again when it is back."), true);
 /** Buttons to choose from: `many` of them, or one. */
-function choice(label, options, picked, many) {
+/** The device's own list, for a long choice. */
+function picker(label) {
+  const f = h("select", { "aria-label": label });
+  return { node: h("label.part", {}, h("h2", {}, label), f), get value() { return f.value; },
+    fill(rows, now) {
+      if (now && !rows.some((r) => r[0] === now)) rows.push([now, raw(now)]);
+      f.replaceChildren(...rows.map(([v, t]) => h("option", { value: v }, t))); f.value = now || "";
+    } };
+}
+function choice(label, options, picked, many, changed) {
   const on = new Set(picked), group = h(".chips", { role: "group", "aria-label": label });
   const show = () => group.replaceChildren(...options.map((o) => h("button.chip", { type: "button", "aria-pressed": String(on.has(o.value)), onclick: () => {
     if (many) on.has(o.value) ? on.delete(o.value) : on.add(o.value); else { on.clear(); on.add(o.value); }
-    show();
+    show(); changed?.(o.value);
   } }, o.sign, o.title)));
   show();
   return { node: h(".part", {}, h("h2", {}, label), group), get value() { return [...on]; } };
@@ -913,17 +948,24 @@ function projectForm(p) {
     return r;
   });
 }
+const modelOf = (c) => (c.model && (team().models?.[c.engine]?.find((m) => m.id === c.model)?.title || c.model)) || ENGINES.find((e) => e.value === c.engine)?.title || "";
 const ENGINES = [{ value: "claude", title: "Claude Code" }, { value: "agy", title: "AGY" }, { value: "codex", title: "Codex" }];
 function colleagueForm(c, then) {
   if (offline()) return;
   const name = entry("Name", c?.name, "One word, such as Mia"), role = entry("Good at", c?.role, "Design, research, testing…");
-  const engine = choice("Works with", ENGINES, [c?.engine || "claude"]);
-  const spare = COLORS.find((x) => !team().colleagues.some((y) => y.color === x)) || "coral";
-  const color = choice("Colour", COLORS.map((x) => ({ value: x, title: h("span.sr", {}, x), sign: h(`span.orb.${x}`, { "aria-hidden": "true" }) })), [c?.color || spare]);
+  const lists = team().models, has = lists ? ENGINES.filter((e) => lists[e.value] || e.value === c?.engine) : ENGINES;
+  const model = picker("Model"), fill = (e, now) => model.fill([["", `Chosen by ${ENGINES.find((x) => x.value === e).title}`], ...(lists?.[e] || []).map((m) => [m.id, raw(m.title)])], now);
+  const engine = choice("Works with", has.length ? has : ENGINES, [c?.engine || has[0]?.value || "claude"], false, (e) => fill(e, e === c?.engine ? c.model : ""));
+  fill(engine.value[0], c?.model);
+  const other = picker("When that plan is used up"), others = [["", "Ask me"], ...ENGINES.filter((e) => lists?.[e.value]).flatMap((e) => [[`${e.value}|`, e.title], ...lists[e.value].map((m) => [`${e.value}|${m.id}`, raw(`${e.title}: ${m.title}`)])])];
+  other.fill(others, c?.spare ? `${c.spare}|${c.spare_model || ""}` : "");
+  const helps = lists && (!c || c.spare !== undefined);  // an older Mac does not know it
+  const free = COLORS.find((x) => !team().colleagues.some((y) => y.color === x)) || "coral";
+  const color = choice("Colour", COLORS.map((x) => ({ value: x, title: h("span.sr", {}, x), sign: h(`span.orb.${x}`, { "aria-hidden": "true" }) })), [c?.color || free]);
   const rule = choice("Use the whole screen", [{ value: "ask", title: "Asks you first" }, { value: "never", title: "Never" }, ...(c?.screen === "allow" ? [{ value: "allow", title: "Without asking" }] : [])], [c?.screen || "ask"]);
-  form(c ? c.name : "New colleague", c ? "Save" : "Add", [name, role, engine, color, rule], async () => {
+  form(c ? c.name : "New colleague", c ? "Save" : "Add", [name, role, engine, lists && model, helps && other, color, rule], async () => {
     if (!name.value) { name.field.focus(); return { error: "Give your colleague a name." }; }
-    const r = await act({ action: "colleague.save", id: c?.id || "", name: name.value, role: role.value, engine: engine.value[0], color: color.value[0], screen: rule.value[0] });
+    const r = await act({ action: "colleague.save", id: c?.id || "", name: name.value, role: role.value, engine: engine.value[0], ...(lists ? { model: model.value } : {}), ...(helps ? { spare: other.value.split("|")[0], spare_model: other.value.split("|")[1] || "" } : {}), color: color.value[0], screen: rule.value[0] });
     if (r.ok && then) setTimeout(then, 600);
     return r;
   }, c ? h("button.text.wide.bad", { type: "button", onclick: () => ask(`Remove ${c.name} from your team?`, null, "Remove", () => act({ action: "colleague.remove", id: c.id })) }, "Remove colleague") : null);
@@ -939,10 +981,10 @@ function settings() {
     groups.map((g) => card(g, items.filter((x) => x.group === g).map((x) => (x.kind === "switch"
       ? row(x.title, x.note, h("span.switch", {}), () => put(x, !x.value), { role: "switch", "aria-checked": String(x.value) })
       : row(x.title, null, h("span.now", {}, x.options.find((o) => o.value === x.value)?.title || x.value, svg("next")), () => pick(x)))))),
-    card("Colleagues", team().colleagues.map((c) => h("button.row", { type: "button", onclick: () => colleagueForm(c) }, orb(c.id, 34), h("span.what", {}, h("b", {}, c.name), h("i", {}, c.role || ENGINES.find((e) => e.value === c.engine)?.title)), h("span.now", {}, svg("next")))),
+    card("Colleagues", team().colleagues.map((c) => h("button.row", { type: "button", onclick: () => colleagueForm(c) }, orb(c.id, 34), h("span.what", {}, h("b", {}, c.name), h("i", {}, raw(modelOf(c)))), h("span.now", {}, svg("next")))),
       team().colleagues.length < 8 ? h("button.row", { type: "button", onclick: () => colleagueForm() }, h("span.sign", {}, svg("plus")), h("span.what", {}, h("b", {}, "Add a colleague"))) : null),
     card("Language", row("Language", null, h("span.now", {}, localStorage.lang ? raw(LANGUAGES[localStorage.lang]) : "Same as this device", svg("next")), languages)),
-    LOCAL ? null : card("This device", row("Notifications", null, h("span.now", {}, !pushOn ? "Off" : every ? "Everything important" : "Only when needed", svg("next")), notifications),
+    LOCAL ? null : card("This device", atHome() ? null : row("Put Colleo on this device", "Its own icon, full screen and notifications", h("span.now", {}, svg("next")), () => sheet(guide())), row("Notifications", null, h("span.now", {}, !pushOn ? "Off" : every ? "Everything important" : "Only when needed", svg("next")), notifications),
       row("Animations", reduced.matches ? "Reduce Motion is on, so only fades are shown" : null, h("span.now", {}, FEEL_NAMES[feelName()], svg("next")), animations)),
     h("p.hint", {}, "Letting Colleo use your real mouse, turning off its questions, keys and macOS permissions are only on your Mac."));
 }
@@ -1005,24 +1047,100 @@ let slow = false;
 const atWork = (id) => (team().desks || []).includes(id);
 function picture(data) {
   const n = new DataView(data).getUint16(0), head = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 2, n)));
+  if (head.t === "film") return cams.get("mac+")?.film?.take(head, new Uint8Array(data, n + 2));
   pictures.get(`${head.who}/${head.n}`)?.({ ...head, blob: data.byteLength > n + 2 && new Blob([new Uint8Array(data, n + 2)], { type: "image/jpeg" }) });
 }
 /** An <img> that stays live while it is on screen. One request, one picture: the connection sets the pace. */
 function camera(who, big) {
   const key = `${who}${big ? "+" : ""}`;
   let c = cams.get(key);
-  if (!c) cams.set(key, (c = { who, big, n: 0, edge: big ? 1600 : 960, img: tag(h("img.live", { alt: who === "mac" ? "Your Mac's screen" : `${nameOf(who)}'s window` }), "win", `win:${who}`), note: h("small.note") }));
+  if (!c) cams.set(key, (c = { who, big, n: 0, edge: big ? 1600 : 960, img: tag(who === "mac" && big ? h("canvas.live", { role: "img", "aria-label": "Your Mac's screen" }) : h("img.live", { alt: who === "mac" ? "Your Mac's screen" : `${nameOf(who)}'s window` }), "win", `win:${who}`), note: h("small.note") }));
   c.img.style.opacity = "";
   requestAnimationFrame(() => film(c));
   return c;
 }
+const filled = (c) => c.img.src || c.img.dataset.on;
+/** One picture into the frame: an <img>, or the canvas that also shows the film. */
+async function put(c, blob) {
+  c.blob = blob;
+  if (c.img.getContext) {
+    const b = await createImageBitmap(blob).catch(() => null);
+    if (b && !c.rolling) paintOn(c, b, b.width, b.height);
+    return b?.close();
+  }
+  const old = c.img.src;
+  c.img.src = URL.createObjectURL(blob);
+  await c.img.decode().catch(() => {});
+  if (old) URL.revokeObjectURL(old);
+}
+function paintOn(c, source, w, k) {
+  const e = c.img, other = e.width !== w || e.height !== k || !e.dataset.on;
+  if (other) { e.width = w; e.height = k; e.dataset.on = "1"; }
+  (c.g ||= e.getContext("2d", { alpha: false })).drawImage(source, 0, 0, w, k);
+  if (other) c.shaped?.();
+}
+/** The Mac's screen as video, where the phone can decode it. Until its first picture, and wherever it is not to be had, single pictures go on. */
+function roll(c) {
+  if (c.film || c.who !== "mac" || !c.big || LOCAL || !("VideoDecoder" in window) || performance.now() < (c.later || 0)) return;
+  const f = c.film = { n: 0, bad: 0, seen: 0, told: 0, need: true, asked: 0 }, began = performance.now();
+  const say = (m) => linked() && post({ t: "film", ...m });
+  const seen = () => { f.timer = 0; f.told = performance.now(); say({ seen: f.seen }); };
+  const lost = () => {
+    f.need = true;
+    if (performance.now() - f.asked < 800) return;
+    f.asked = performance.now();
+    if (++f.bad > 6) unroll(c, true); else say({ key: true });
+  };
+  const shown = (v) => {
+    if (c.film === f) {
+      paintOn(c, v, v.displayWidth, v.displayHeight);
+      c.rolling = true; c.tries = 0; c.note.textContent = ""; f.seen = v.timestamp;
+      const rest = 60 - (performance.now() - f.told);
+      if (rest <= 0) { clearTimeout(f.timer); seen(); } else f.timer ||= setTimeout(seen, rest);
+    }
+    v.close();
+  };
+  f.take = (head, data) => {
+    const next = head.n === f.n + 1;
+    f.n = head.n; f.got = true;
+    if (!head.key && (f.need || !next)) return lost();
+    try {
+      if (head.key) {
+        if (head.avcc !== f.conf || f.dec?.state !== "configured") {
+          f.close(); f.conf = head.avcc;
+          f.dec = new VideoDecoder({ output: shown, error: lost });
+          f.dec.configure({ codec: head.codec, codedWidth: head.w, codedHeight: head.h, optimizeForLatency: true, description: Uint8Array.from(atob(head.avcc), (x) => x.charCodeAt(0)) });
+        }
+        f.need = false;
+      }
+      f.dec.decode(new EncodedVideoChunk({ type: head.key ? "key" : "delta", timestamp: head.n, data }));
+    } catch { f.conf = null; lost(); }
+  };
+  f.close = () => { if (f.dec && f.dec.state !== "closed") f.dec.close(); };
+  f.beat = setInterval(() => {
+    if (!c.img.isConnected || document.hidden || !linked()) return unroll(c);
+    if (!f.got && performance.now() - began > 5000) return unroll(c, true); // an older Colleo, or not a Mac
+    say({ on: true });
+  }, 2000);
+  say({ on: true });
+}
+/** `failed`: do not ask again at once. */
+function unroll(c, failed) {
+  const f = c?.film;
+  if (!f) return;
+  c.film = null; c.rolling = false; clearInterval(f.beat); clearTimeout(f.timer); f.close();
+  if (failed) { c.tries = (c.tries || 0) + 1; c.later = performance.now() + Math.min(60_000, 2000 * 2 ** c.tries); }
+  if (linked()) post({ t: "film", on: false });
+}
+document.addEventListener("visibilitychange", () => document.hidden && unroll(cams.get("mac+")));
 async function film(c) {
   if (c.on) return;
-  c.on = true; c.n = 0; c.note.textContent = c.img.src ? "" : tr("Getting the picture…");
+  c.on = true; c.n = 0; c.note.textContent = filled(c) ? "" : tr("Getting the picture…");
   let bad = 0;
   const showing = () => c.img.isConnected && (c.big || !$("#over").firstChild);
   while (showing() && linked()) {
-    if (c.fast) { await new Promise((f) => setTimeout(f, 300)); continue; }
+    if (!document.hidden) roll(c);
+    if (c.fast || c.rolling) { await new Promise((f) => setTimeout(f, 300)); continue; }
     if (document.visibilityState !== "visible" || (slow && !c.big && [...cams.values()].find((x) => x.on && !x.big) !== c)) {
       if (slow) c.note.textContent = tr("Paused, the connection is slow. Tap to watch.");
       await new Promise((f) => setTimeout(f, 1000)); continue;
@@ -1037,10 +1155,7 @@ async function film(c) {
     if (r.error) { c.note.textContent = tr(r.error); await new Promise((f) => setTimeout(f, 3000)); c.n = 0; continue; }
     const took = performance.now() - began - (r.waited || 0);
     if (r.blob) {
-      const old = c.img.src;
-      c.blob = r.blob; c.img.src = URL.createObjectURL(r.blob); c.note.textContent = "";
-      await c.img.decode().catch(() => {});
-      if (old) URL.revokeObjectURL(old);
+      await put(c, r.blob); c.note.textContent = "";
       if (took < 350 && c.edge < (c.big ? 1600 : 960)) c.edge *= 2;
     }
     if (r.late || took > 1200) {
@@ -1048,7 +1163,7 @@ async function film(c) {
     } else { bad = 0; if (took < 400) slow = false; }
     await new Promise((f) => setTimeout(f, Math.max(0, 200 - took)));
   }
-  c.on = false;
+  c.on = false; unroll(c);
 }
 function tile(c) {
   const cam = camera(c.id);
@@ -1092,8 +1207,11 @@ const board = () => (at.team !== "mac" ? at.team : listed(localStorage.team)?.id
 function view(src, title, file) { stage(title, tag(h("img", { src, alt: title }), "win", `pic:${file}`), null, () => sketch(board(), src, title)); }
 function watch(who) {
   const c = camera(who, true), near = cams.get(who), title = who === "mac" ? "Your Mac's screen" : `${nameOf(who)} at work`;
-  if (!c.img.src && near?.blob) c.img.src = URL.createObjectURL(near.blob); // what the small window showed, until the large one is here
-  const mark = () => (c.blob ? sketch(board(), URL.createObjectURL(c.blob), title) : toast("There is no picture yet."));
+  if (!filled(c) && near?.blob) put(c, near.blob); // what the small window showed, until the large one is here
+  const mark = async () => {
+    const blob = c.img.dataset.on ? await new Promise((f) => c.img.toBlob(f, "image/jpeg", 0.9)) : c.blob;
+    if (blob) sketch(board(), URL.createObjectURL(blob), title); else toast("There is no picture yet.");
+  };
   stage(title, c.img, c.note, mark, under(who));
   if (who !== "mac" || LOCAL) return;
   $(".stage .bar .go").replaceWith(h("button.go.steer", { type: "button", onclick: control }, svg("hand"), "Control"), icon("draw", "Draw on it", mark));
@@ -1106,7 +1224,7 @@ const CODES = { Minus: "-", Equal: "=", BracketLeft: "[", BracketRight: "]", Bac
   Tab: "tab", Escape: "escape", ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", Home: "home", End: "end", PageUp: "pageup", PageDown: "pagedown", ShiftLeft: "shift", ShiftRight: "shift", ControlLeft: "control", ControlRight: "control", AltLeft: "option", AltRight: "option", MetaLeft: "cmd", MetaRight: "cmd" };
 const codeKey = (c) => CODES[c] || c.match(/^(?:Key|Digit)(.)$/)?.[1].toLowerCase() || c.match(/^F\d+$/)?.[0].toLowerCase();
 const MODS = { shift: ["\u21e7", "Shift"], control: ["\u2303", "Control"], option: ["\u2325", "Option"], cmd: ["\u2318", "Command"] };
-const NAMED = { escape: ["esc", "Escape"], tab: ["tab", "Tab"], left: ["\u2190", "Left"], right: ["\u2192", "Right"], up: ["\u2191", "Up"], down: ["\u2193", "Down"], delete: ["\u232b", "Delete"], return: ["\u23ce", "Return"], space: ["", "Space"] };
+const NAMED = { escape: ["esc", "Escape"], tab: ["tab", "Tab"], left: ["\u2190", "Left"], right: ["\u2192", "Right"], up: ["\u2191", "Up"], down: ["\u2193", "Down"], delete: ["\u232b", "Delete"], return: ["\u23ce", "Return"], space: ["", "Space"], pageup: ["pg\u2191", "Page up"], pagedown: ["pg\u2193", "Page down"] };
 const KEYS = [
   ["escape", ..."123456789".split("").map((n) => `f${n}`), "f10", "f11", "f12"],
   [..."`1234567890-=", ["delete", 1.5]],
@@ -1135,35 +1253,67 @@ function takeHands(c) {
   // ---- what goes to the Mac, in order; movements of one moment become one
   const out = [];
   let due = 0;
-  const flush = () => { clearTimeout(due); due = 0; while (out.length) { const e = out.splice(0, 100); if (linked()) post({ t: "hands", e }); } };
+  let went = 0;
+  const flush = () => { clearTimeout(due); due = 0; went = performance.now(); while (out.length) { const e = out.splice(0, 100); if (linked()) post({ t: "hands", e }); } };
   const n5 = (v) => Math.round(Math.max(0, Math.min(1, v)) * 1e5) / 1e5;
   const put = (e) => {
     const was = out.at(-1), kind = e[0];
     if (kind === "m" && was?.[0] === "m") out.pop();
     if (kind === "s" && was?.[0] === "s") { was[3] += e[3]; was[4] += e[4]; } else out.push(e);
-    if (kind === "m" || kind === "s") due ||= setTimeout(flush, 33); else flush();
+    const rest = 25 - (performance.now() - went); // the first movement leaves at once
+    if ((kind === "m" || kind === "s") && rest > 0) due ||= setTimeout(flush, rest); else flush();
   };
 
   // ---- the picture: enlarged and moved here only
   const arrow = h("i.arrow", { hidden: true }, svg("hand")), glass = h(".glass", { role: "application", "aria-label": "Your Mac's screen, under your control" }, arrow);
-  let z = 1, px = 0, py = 0, W = 1, H = 1, fw = 1, fh = 1;
-  const cur = { x: 0.5, y: 0.5 };
+  let z = 1, px = 0, py = 0, W = 1, H = 1, bx = 0, by = 0, fw = 1, fh = 1, due2 = 0;
+  const cur = { x: 0.5, y: 0.5 }, MOST = 8;
+  const paintView = () => {
+    due2 = 0;
+    img.style.transform = `translate3d(${px}px, ${py}px, 0) scale(${z})`;
+    arrow.style.transform = `translate3d(${px + cur.x * fw * z}px, ${py + cur.y * fh * z}px, 0)`;
+  };
+  /** Once for every picture the display shows, however many movements came. */
+  const show = () => { due2 ||= requestAnimationFrame(paintView); };
+  const measure = () => { const r = glass.getBoundingClientRect(); bx = r.left; by = r.top; W = r.width || 1; H = r.height || 1; };
+  const keep = (p, size, room) => (size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, p)));
   const lay = () => {
-    W = glass.clientWidth || 1; H = glass.clientHeight || 1;
+    measure();
     const shape = picked(img) || 1.6;
     fw = Math.min(W, H * shape); fh = fw / shape;
-    const keep = (p, size, room) => (size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, p)));
+    img.style.width = `${fw}px`; img.style.height = `${fh}px`;
     px = keep(px, fw * z, W); py = keep(py, fh * z, H);
-    img.style.width = `${fw}px`; img.style.height = `${fh}px`; img.style.transform = `translate(${px}px, ${py}px) scale(${z})`;
-    arrow.style.transform = `translate(${px + cur.x * fw * z}px, ${py + cur.y * fh * z}px)`;
+    paintView();
   };
-  const zoom = (x, y, to) => { to = Math.max(1, Math.min(8, to)); px = x - ((x - px) * to) / z; py = y - ((y - py) * to) / z; z = to; };
-  const place = (p) => { const r = glass.getBoundingClientRect(); return { x: n5((p.x - r.left - px) / (fw * z)), y: n5((p.y - r.top - py) / (fh * z)) }; };
+  /** Keep what is at x, y in the glass there. */
+  const zoom = (x, y, to) => { px = x - ((x - px) * to) / z; py = y - ((y - py) * to) / z; z = to; };
+  const soft = (v) => (v < 1 ? 1 - (1 - v) * 0.4 : v > MOST ? MOST * (1 + Math.log(v / MOST) * 0.3) : v); // past the end it gives way less and less
+  /** Moved by a finger; past the edge it follows only half way. */
+  const pan = (dx, dy) => { px += dx * (keep(px, fw * z, W) === px ? 1 : 0.45); py += dy * (keep(py, fh * z, H) === py ? 1 : 0.45); };
+  /** After the fingers left: on with their speed, and back inside. A touch stops it anywhere. */
+  const settle = (vx, vy, x, y) => {
+    cancelAnimationFrame(glide);
+    let last = performance.now();
+    if (reduced.matches) vx = vy = 0;
+    const on = (now) => {
+      const d = Math.min(34, now - last); last = now;
+      const best = Math.max(1, Math.min(MOST, z));
+      if (z !== best) zoom(x, y, Math.abs(z - best) < 0.002 ? best : z + (best - z) * (1 - Math.exp(-d / 70)));
+      px += vx * d; py += vy * d;
+      const kx = keep(px, fw * z, W), ky = keep(py, fh * z, H), pull = 1 - Math.exp(-d / 75);
+      vx *= Math.exp(-d / (kx === px ? 325 : 40)); vy *= Math.exp(-d / (ky === py ? 325 : 40));
+      px = Math.abs(kx - px) < 0.3 ? kx : px + (kx - px) * pull; py = Math.abs(ky - py) < 0.3 ? ky : py + (ky - py) * pull;
+      paintView();
+      if (hands && (z !== best || px !== kx || py !== ky || Math.hypot(vx, vy) > 0.02)) glide = requestAnimationFrame(on);
+    };
+    glide = requestAnimationFrame(on);
+  };
+  const place = (p) => ({ x: n5((p.x - bx - px) / (fw * z)), y: n5((p.y - by - py) / (fh * z)) });
   /** Keep the pointer in the enlarged part. */
   const follow = () => {
     const x = px + cur.x * fw * z, y = py + cur.y * fh * z, m = Math.min(56, W / 4, H / 4);
     px += x < m ? m - x : x > W - m ? W - m - x : 0; py += y < m ? m - y : y > H - m ? H - m - y : 0;
-    lay();
+    px = keep(px, fw * z, W); py = keep(py, fh * z, H); show();
   };
   const to = (p) => { cur.x = p.x; cur.y = p.y; };
   const ring = (big) => {
@@ -1252,17 +1402,32 @@ function takeHands(c) {
     typing = localStorage.handsTyping = v; composing = false;
     if (v === "live") reseed(); else field.value = draft;
     size();
-  }, ["live", "Live"], ["field", "Field"]);
+  }, ["live", "As you type"], ["field", "Write first"]);
   const shut = stay(icon("down", "Close the keyboard", () => { open = false; field.blur(); paint(); }));
-  const some = h(".caps", {}, ["escape", "tab", "control", "option", "cmd", "shift", "left", "up", "down", "right"].map((k) => keycap(k)));
+  // One slim row above the phone's keyboard: the keys it lacks. The arrows take the same place; everything else is behind the dots.
+  let more = false, turned = false;
+  const swap = stay(h("button.key.swap", { type: "button", "aria-label": "Arrow keys", "aria-pressed": "false", onclick: () => { turned = !turned; paint(); } }, svg("arrows")));
+  const dots = (cls) => stay(h(`button.key${cls}`, { type: "button", "aria-label": "Keyboard options", "aria-expanded": "false", onclick: () => { more = !more; paint(); } }, svg("dots")));
+  const first = h(".caps.first", {}, ["escape", "tab", "shift", "control", "option", "cmd"].map((k) => keycap(k)));
+  const second = h(".caps.second", {}, ["left", "down", "up", "right", "pageup", "pagedown"].map((k) => keycap(k)));
+  const some = h(".strip", {}, first, second, swap, dots(".opts")), tab = dots(".opts.tab");
+  const fold = stay(h("button.text.fold", { type: "button", onclick: () => { localStorage.handsBar = kept("handsBar", "1") === "1" ? "0" : "1"; more = false; paint(); } }));
   const all = h(".macboard", {}, KEYS.map((r) => h(".caps", {}, r.map((k) => (Array.isArray(k) ? keycap(...k) : keycap(k))))));
-  const show = h("button.field.show", { type: "button", onclick: () => { open = !open; paint(); } }, svg("keys"), "Type on your Mac");
-  const deck = h("footer.deck", {}, h(".switches", {}, boards, typings, h("span.gap"), shut), some, h(".line1", {}, pointers, h(".field", {}, h("span.ghosttext", { "aria-hidden": "true" }, "Type on your Mac"), field, send), show), all);
+  const showKeys = h("button.field.show", { type: "button", onclick: () => { open = !open; paint(); } }, svg("keys"), "Type on your Mac");
+  const deck = h("footer.deck", {}, h(".switches", {}, boards, typings, fold, h("span.gap"), shut), h(".line1", {}, pointers, h(".field", {}, h("span.ghosttext", { "aria-hidden": "true" }, "Type on your Mac"), field, send), showKeys), some, all);
   function paint() {
     const phone = board === "phone";
     for (const [g, v] of [[pointers, mode], [boards, board], [typings, typing]]) for (const b of g.children) b.setAttribute("aria-pressed", String(b.dataset.v === v));
-    deck.querySelector(".switches").hidden = !open; typings.hidden = !phone; some.hidden = !open || !phone; all.hidden = !open || phone;
-    field.parentNode.hidden = !phone; show.hidden = phone; send.hidden = typing === "live";
+    const slim = open && phone, bar = kept("handsBar", "1") === "1";
+    if (!open) more = false;
+    deck.querySelector(".switches").hidden = !open || (phone && !more); typings.hidden = fold.hidden = !phone; all.hidden = !open || phone;
+    some.hidden = !slim || !bar; tab.hidden = !slim || bar; some.classList.toggle("turned", turned);
+    swap.setAttribute("aria-pressed", String(turned)); fold.textContent = tr(bar ? "Hide these keys" : "Show the keys");
+    for (const b of [tab, some.lastChild]) b.setAttribute("aria-expanded", String(more));
+    // Live: the words appear on the Mac, so the field that catches them takes no room.
+    deck.querySelector(".line1").classList.toggle("unseen", slim && typing === "live"); pointers.hidden = slim;
+    box.classList.toggle("typing", slim);
+    field.parentNode.hidden = !phone; showKeys.hidden = phone; send.hidden = typing === "live";
     field.setAttribute("aria-label", typing === "live" ? "Typing goes straight to your Mac" : "Write first, then send it to your Mac");
     field.setAttribute("enterkeyhint", typing === "live" ? "enter" : "send"); field.setAttribute("autocapitalize", typing === "live" ? "off" : "sentences"); field.setAttribute("autocorrect", typing === "live" ? "off" : "on");
     hint(); arrow.hidden = mode !== "pad";
@@ -1279,7 +1444,7 @@ function takeHands(c) {
   const grab = () => { g.kind = "drag"; put(["d", 0, cur.x, cur.y, 1]); };
   const drop = () => { put(["u", 0, cur.x, cur.y, 1]); spent(); };
   glass.addEventListener("pointerdown", (e) => {
-    e.preventDefault(); cancelAnimationFrame(glide);
+    e.preventDefault(); cancelAnimationFrame(glide); measure();
     if (document.activeElement !== field) glass.focus({ preventScroll: true });
     glass.setPointerCapture(e.pointerId);
     const p = { x: e.clientX, y: e.clientY };
@@ -1293,11 +1458,11 @@ function takeHands(c) {
     if (fingers.size === 1) {
       g = { kind: "", x: p.x, y: p.y, t: e.timeStamp, start: place(p), h: [], again: mode === "pad" && e.timeStamp - tapped.t < 300 };
       g.hold = setTimeout(() => { if (!g || g.kind) return; g.kind = "held"; if (mode === "touch") to(g.start); ring(1); buzz(12); }, 450);
-    } else if (fingers.size === 2 && g && g.kind !== "drag") { clearTimeout(g.hold); g.kind = "two"; g.sub = ""; g.first = g.last = both(); }
+    } else if (fingers.size === 2 && g && g.kind !== "drag") { clearTimeout(g.hold); g.kind = "two"; g.sub = ""; g.h = []; g.first = g.last = both(); }
   });
   glass.addEventListener("pointermove", (e) => {
     const p = { x: e.clientX, y: e.clientY };
-    if (e.pointerType === "mouse" || pen?.id === e.pointerId) { if (pen && pen.id !== e.pointerId) return; to(place(p)); lay(); return put(["m", cur.x, cur.y]); }
+    if (e.pointerType === "mouse" || pen?.id === e.pointerId) { if (pen && pen.id !== e.pointerId) return; to(place(p)); show(); return put(["m", cur.x, cur.y]); }
     const old = fingers.get(e.pointerId);
     if (!old || !g) return;
     fingers.set(e.pointerId, p);
@@ -1305,9 +1470,13 @@ function takeHands(c) {
     if (g.kind === "two") {
       if (fingers.size < 2) return;
       const now = both(), far = Math.hypot(now.x - g.first.x, now.y - g.first.y), wide = Math.abs(now.d - g.first.d);
-      if (!g.sub) { if (mode === "pad" ? wide > 24 : wide > 10 || far > 8) g.sub = "zoom"; else if (mode === "pad" && far > 10) g.sub = "scroll"; else return; g.last = now; return; }
+      if (!g.sub) { if (mode === "pad" ? wide > 18 : wide > 5 || far > 6) { g.sub = "zoom"; g.z = z; } else if (mode === "pad" && far > 10) g.sub = "scroll"; else return; g.last = now; return; }
       if (g.sub === "scroll") scroll((now.x - g.last.x) * 1.6, (now.y - g.last.y) * 1.6);
-      else { const r = glass.getBoundingClientRect(); zoom(g.last.x - r.left, g.last.y - r.top, (z * now.d) / Math.max(1, g.last.d)); px += now.x - g.last.x; py += now.y - g.last.y; lay(); }
+      else {
+        g.z = Math.max(0.3, Math.min(30, (g.z * now.d) / Math.max(1, g.last.d)));
+        zoom(g.last.x - bx, g.last.y - by, soft(g.z)); pan(now.x - g.last.x, now.y - g.last.y); show();
+        g.h.push([e.timeStamp, now.x, now.y]); if (g.h.length > 6) g.h.shift();
+      }
       g.last = now; return;
     }
     if (!g.kind || g.kind === "held") {
@@ -1327,7 +1496,12 @@ function takeHands(c) {
   const lifted = (e) => {
     const fine = e.type === "pointerup";
     if (pen?.id === e.pointerId) { put(["u", pen.b, cur.x, cur.y, pen.n]); pen = null; return spent(); }
-    if (!fingers.delete(e.pointerId) || !g || fingers.size) return;
+    if (!fingers.delete(e.pointerId) || !g) return;
+    if (g.sub === "zoom") { // the first finger to leave ends it, with the speed both had
+      const a = g.h[0], b = g.h.at(-1), t = b && e.timeStamp - b[0] < 60 ? b[0] - a[0] : 0;
+      settle(t > 8 ? (b[1] - a[1]) / t : 0, t > 8 ? (b[2] - a[2]) / t : 0, g.last.x - bx, g.last.y - by); g.sub = "done";
+    }
+    if (fingers.size) return;
     const s = g; g = null; clearTimeout(s.hold);
     if (s.kind === "drag") return drop();
     if (!fine) return;
@@ -1347,7 +1521,8 @@ function takeHands(c) {
   glass.addEventListener("wheel", (e) => {
     e.preventDefault();
     const r = glass.getBoundingClientRect(), k = e.deltaMode ? 18 : 1;
-    if (e.ctrlKey) { zoom(e.clientX - r.left, e.clientY - r.top, z * Math.exp(-e.deltaY * k * 0.01)); return lay(); }
+    if (e.ctrlKey) { zoom(e.clientX - r.left, e.clientY - r.top, Math.max(1, Math.min(MOST, z * Math.exp(-e.deltaY * k * 0.01)))); px = keep(px, fw * z, W); py = keep(py, fh * z, H); return show(); }
+    measure();
     to(place({ x: e.clientX, y: e.clientY })); put(["s", cur.x, cur.y, -e.deltaX * k, -e.deltaY * k]);
   }, { passive: false });
 
@@ -1378,10 +1553,11 @@ function takeHands(c) {
     const on = box.classList.toggle("asking"); ball.setAttribute("aria-expanded", String(on)); open = false; paint();
     if (on) foot.querySelector("textarea").focus(); lay();
   } }, svg("chat"), svg("down"));
-  const view = h(".view", {}, glass, ball), done = h("button.go.done", { type: "button", onclick: () => end() }, "Done");
+  const view = h(".view", {}, glass, ball, tab), done = h("button.go.done", { type: "button", onclick: () => end() }, "Done");
   glass.tabIndex = -1;
   img.replaceWith(view); glass.prepend(img); foot.after(deck); box.querySelector(".bar").append(done); box.classList.add("hands");
-  const watcher = new ResizeObserver(lay); watcher.observe(glass); img.addEventListener("load", lay);
+  // The keyboard opens: what was tapped stays in sight.
+  const watcher = new ResizeObserver(() => { lay(); if (open) follow(); }); watcher.observe(glass); c.shaped = lay;
   const beat = setInterval(() => {
     if (!glass.isConnected) return end();
     if (linked()) post({ t: "hands", e: [] });
@@ -1392,13 +1568,13 @@ function takeHands(c) {
   /** `gone`: the Mac or the connection ended it already. */
   function end(gone) {
     if (hands?.end !== end) return;
-    cancelAnimationFrame(glide); clearTimeout(g?.hold); clearInterval(beat); watcher.disconnect(); img.removeEventListener("load", lay);
+    cancelAnimationFrame(glide); clearTimeout(g?.hold); clearInterval(beat); cancelAnimationFrame(due2); watcher.disconnect(); c.shaped = null;
     document.removeEventListener("visibilitychange", hide); for (const t of ["keydown", "keyup"]) document.removeEventListener(t, keyed, true);
     out.length = 0; clearTimeout(due); hands = null; c.fast = false; if (close.stop === end) close.stop = null;
     if (!gone) act({ action: "control.stop" });
     img.style.width = img.style.height = img.style.transform = "";
     if (!box.isConnected) return;
-    view.replaceWith(img); deck.remove(); done.remove(); box.classList.remove("hands", "asking");
+    view.replaceWith(img); deck.remove(); done.remove(); box.classList.remove("hands", "asking", "typing");
   }
   hands = { end }; close.stop = () => end();
   if (typing === "live") reseed();
@@ -1407,6 +1583,7 @@ function takeHands(c) {
 /** While the Mac is under control: two requests under way, so a picture leaves as soon as there is one. */
 async function flow(c) {
   while (c.fast && c.img.isConnected && linked()) {
+    if (c.rolling) { await new Promise((f) => setTimeout(f, 250)); continue; }
     const n = c.n++, began = performance.now();
     const r = await new Promise((done) => {
       const t = setTimeout(() => done({ late: true }), 6000);
@@ -1417,10 +1594,8 @@ async function flow(c) {
     if (r.error) { c.note.textContent = tr(r.error); await new Promise((f) => setTimeout(f, 1500)); continue; }
     const took = performance.now() - began - (r.waited || 0);
     if (r.blob && n > (c.shown ?? -1)) {
-      c.shown = n; const old = c.img.src;
-      c.blob = r.blob; c.img.src = URL.createObjectURL(r.blob); c.note.textContent = "";
-      await c.img.decode().catch(() => {});
-      if (old) URL.revokeObjectURL(old);
+      c.shown = n; c.note.textContent = "";
+      await put(c, r.blob);
     }
     if (r.late || took > 700) c.edge = Math.max(480, c.edge / 2); else if (took < 250 && c.edge < 1280) c.edge = Math.min(1600, c.edge * 2);
     await new Promise((f) => setTimeout(f, Math.max(0, 40 - took)));
@@ -1537,16 +1712,73 @@ function speak(m) {
   speechSynthesis.speak(u);
 }
 
+// ---------------------------------------------------------------- on the Home Screen
+const atHome = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function device() {
+  if (/iP(hone|od)/.test(navigator.platform)) return "iphone";
+  if (/iPad/.test(navigator.platform) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ipad";
+  return /Android/.test(navigator.userAgent) ? "android" : "computer";
+}
+let installer = null; // Chrome's own question, kept until the user wants it
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; guide.fresh?.(); });
+addEventListener("appinstalled", () => { installer = null; guide.done = true; guide.fresh?.(); });
+/** What to tap here: [picture, sentence] for each step. */
+function steps() {
+  const d = device(), ua = navigator.userAgent, ios = d === "iphone" || d === "ipad";
+  const last = ["open", "Open Colleo from your Home Screen and enter the code from your Mac there."];
+  if (ios) {
+    const add = [["list", "Scroll down and tap “Add to Home Screen”. If it is not there, tap “View More” first."], ["add", "Leave “Open as Web App” on and tap Add."], last];
+    if (/FBAN|FBAV|Instagram|Line\/|MicroMessenger/.test(ua)) return [["away", "This page is open inside another app. Open it in Safari: tap the menu of this app and choose to open it in the browser."], ["share", "Tap Share."], ...add];
+    if (/CriOS|FxiOS|EdgiOS/.test(ua)) return [["top", "Tap Share, next to the address."], ...add];
+    return d === "ipad" ? [["top", "Tap Share at the top right."], ...add] : [["share", "Tap Share at the bottom. If you see three dots instead, tap them first."], ...add];
+  }
+  if (d === "android") return [["menu", "Tap the three dots of your browser."], ["list", "Tap “Add to Home screen” or “Install app”."], ["add", "Tap Install."], ["open", "Open Colleo from your Home Screen."]];
+  if (/Safari/.test(ua) && !/Chrom|Edg|Firefox/.test(ua)) return [["top", "In Safari's File menu, choose “Add to Dock”."], ["add", "Click Add."], ["open", "Open Colleo from your Dock."]];
+  return [["top", "Click the install sign at the right end of the address."], ["add", "Click Install."]];
+}
+/** A small drawing of the place to tap. */
+function sketchOf(what) {
+  const wide = device() !== "iphone" && device() !== "android", tap = (name, cls = "") => h(`i.tap${cls}`, {}, svg(name));
+  const line = (on, name) => h(`i.line${on ? ".hot" : ""}`, {}, on ? h("b", {}, raw("Colleo")) : null, name ? svg(name) : null);
+  const inside = {
+    share: () => [h("i.barline.low", {}, svg("back"), h("i.address"), tap("share"), svg("dots"))],
+    menu: () => [h("i.barline.high", {}, h("i.address"), tap("dotsup"))],
+    top: () => [h("i.barline.high", {}, h("i.address"), tap(device() === "computer" ? "addhome" : "share"))],
+    away: () => [h("i.barline.high", {}, svg("back"), h("i.address"), tap("dots"))],
+    list: () => [h("i.paper", {}, line(), line(), h("i.line.hot", {}, h("i.words"), svg("addhome")), line())],
+    add: () => [h("i.paper", {}, h("i.line.top", {}, h("i.words"), h("i.pill")), h("i.line", {}, h("img", { src: "/public/icon.png", alt: "" }), h("i.words")))],
+    open: () => [h("i.apps", {}, ...Array.from({ length: 7 }, () => h("i")), h("i.mine", {}, h("img", { src: "/public/icon.png", alt: "" })))],
+  }[what];
+  return h(`.mock${wide ? ".wide" : ""}.${what}`, { "aria-hidden": "true" }, inside());
+}
+/** One step at a time, with what to tap. */
+function guide() {
+  const box = h(".guide", { "aria-live": "polite" });
+  let i = 0;
+  const fresh = guide.fresh = (dir = 1) => {
+    const all = steps(), move = (to) => { i = to; fresh(to > was ? 1 : -1); }, was = i;
+    const kids = guide.done ? [sketchOf("open"), h("p.tells", {}, "Colleo is installed. Open it from your Home Screen.")]
+      : installer ? [sketchOf("open"), h("p.tells", {}, "Colleo gets its own icon, opens in full screen and can send you notifications."), h("button.go.big", { type: "button", onclick: async () => {
+        const ask = installer; installer = null; ask.prompt();
+        if ((await ask.userChoice).outcome === "accepted") guide.done = true;
+        fresh();
+      } }, "Install Colleo")]
+      : [sketchOf(all[i][0]), h("p.tells", {}, all[i][1]),
+        h(".walk", {}, icon("back", "Back", () => move(i - 1)), h("span.dots", { role: "img", "aria-label": `${i + 1} / ${all.length}` }, all.map((_, k) => h(`i${k === i ? ".on" : ""}`))),
+          i < all.length - 1 ? h("button.go", { type: "button", onclick: () => move(i + 1) }, "Next") : h("span.end"))];
+    box.replaceChildren(h("h1", {}, device() === "computer" ? "Install Colleo" : "Put Colleo on your Home Screen"), ...kids);
+    const back = box.querySelector(".walk .icon"); if (back) back.disabled = i === 0;
+    if (moves() && box.isConnected) for (const e of box.querySelectorAll(".mock, .tells")) e.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: EASE });
+  };
+  fresh();
+  return box;
+}
+
 // ---------------------------------------------------------------- pairing
 function pairing(browser) {
   me = null;
-  const ios = /iP(hone|ad|od)/.test(navigator.platform) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const home = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if (ios && !home && !browser) {
-    return $("#app").replaceChildren(h(".start", {}, h("h1", {}, "Put Colleo on your Home Screen"), h("ol", {}, h("li", {}, "Tap Share in Safari."), h("li", {}, "Choose “Add to Home Screen”."), h("li", {}, "Open Colleo there and enter the code from your Mac.")),
-      h("p", {}, "Only there can it send you notifications."), h("button.text", { type: "button", onclick: () => pairing(true) }, "Use it in the browser instead")));
-  }
-  const kind = ios ? (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) > 700 ? "iPad" : "iPhone") : /Android/.test(navigator.userAgent) ? "Android phone" : "Browser";
+  if (!browser && !atHome() && device() !== "computer") return $("#app").replaceChildren(h(".start.put", {}, guide(), h("button.text", { type: "button", onclick: () => pairing(true) }, "Use it in the browser instead")));
+  const kind = { iphone: "iPhone", ipad: "iPad", android: "Android phone", computer: "Browser" }[device()];
   const long = self.colleoLink?.letters; // Colleo's own server: the code is also the seal, so it is longer
   const tidy = (v) => (long ? (v.toUpperCase().replace(/[^A-Z2-7]/g, "").slice(0, long).match(/.{1,4}/g) || []).join(" ") : v.replace(/\D/g, ""));
   const field = h("input", { ...(long ? { autocapitalize: "characters", autocomplete: "off", spellcheck: false, className: "long", placeholder: "ABCD EFGH JKLM" } : { inputMode: "numeric", autocomplete: "one-time-code", maxLength: 6, placeholder: "000000" }), "aria-label": "Code from your Mac",

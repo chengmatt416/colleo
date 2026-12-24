@@ -1772,3 +1772,197 @@ Colleo luistert zolang je de spreektoets ingedrukt houdt, zodat je dingen met je
 Colleo kan je stem omzetten in tekst met de spraakherkenning van Apple op deze Mac. Hiervoor wordt niets verstuurd.
 Colleo gebruikt Apple Events om apps op je Mac te bedienen wanneer je daarom vraagt.
 Colleo gebruikt Toegankelijkheid om voor je op knoppen te drukken en in apps te typen, en om te stoppen zodra je de muis of het toetsenbord aanraakt.
+Hoe moet Colleo werken?
+Colleo Browser
+Nog niet beschikbaar voor deze computer.
+Downloaden. Je kunt ondertussen doorgaan.
+Er staat een nieuwere versie klaar om te installeren.
+Geïnstalleerd. Je team gebruikt deze voor websites.
+Aanbevolen. Ongeveer {0} MB, van Google en Colleo.
+Stopt de download
+Installeer
+Werk Colleo Browser bij
+Installeer Colleo Browser
+#1701
+Downloadt de browser die je team voor websites gebruikt
+Sneller op websites
+Colleo leest pagina's rechtstreeks in plaats van naar afbeeldingen van je scherm te kijken.
+Werkt op de achtergrond
+Je eigen browser en muis blijven van jou.
+Vraagt eerst toestemming bij blijvende acties
+Verzenden, kopen, plaatsen en verwijderen wachten op jouw akkoord.
+Weet alleen wat jij geeft
+Hij start uitgelogd. In Instellingen kun je inloggen of losse aanmeldingen uit je browser kopiëren.
+Welke browser je team gebruikt
+Een eigen browser op de achtergrond, los van die van jou.
+Mijn Ardia
+Werkt in de Ardia-browser die je gebruikt, met je aanmeldingen daar. Sta eerst het commando ardia toe in de instellingen van Ardia.
+Websites worden op je scherm gebruikt, net als elke andere app.
+Vergeet alle aanmeldingen
+Nu vergeten
+Vergeet…
+Verwijder de browser en bijbehorende aanmeldingen
+Websites waarop je bent ingelogd
+Sluit het venster als je klaar bent, zodat je team verder kan.
+#1721
+Log zelf in, in een venster dat niemand anders kan zien of bedienen
+Log in…
+Kopieer losse aanmeldingen uit je browser
+Gekopieerd: {0}. Sommige websites vragen je misschien om opnieuw in te loggen.
+Je team kan elke website gebruiken waarop je hier bent ingelogd. Aanmeldingen blijven in een privémap op deze Mac, niet in de Sleutelhanger. Zet FileVault aan zodat niemand ze van de schijf kan lezen.
+Kopieer aanmeldingen
+Geen browser gevonden waaruit Colleo kan kopiëren. Safari en Firefox worden niet ondersteund.
+Uit welke browser kopiëren?
+Welke websites mag je team namens jou gebruiken?
+Kies alleen wat een taak nodig heeft. Laat je bank en je hoofd-e-mail liever weg.
+Zoek websites
+Kopieer {0} aanmeldingen
+macOS vraagt daarna om je wachtwoord om de sleutel van {0} te openen. Colleo ziet dat wachtwoord nooit. Er verandert niets in {1}.
+Browser van Colleo
+Open deze pagina in een venster
+Alle stappen klaar. Oefenen, optioneel.
+Geef een browser
+Optioneel, en aanbevolen. Je team krijgt een eigen browser voor websites.
+Waar je team aan websites werkt.
+Aanbevolen. Eenmalig gedownload.
+#1741
+Gebruik in plaats daarvan de lichtere WebKit-versie, zonder download
+Gebruik WebKit-versie
+Gebruikt de engine die al op deze Mac staat
+Engine wijzigen. Je logins gaan mee.
+Engine
+Werkt met de meeste websites.
+Werkt met de meeste websites. Ongeveer {0} MB om te downloaden.
+Staat al op deze Mac en gebruikt veel minder geheugen. Sommige websites werken mogelijk anders.
+Je logins gaan mee als je de engine wijzigt. Pagina's rusten wanneer niemand ze gebruikt, om geheugen en batterij te besparen.
+Zet Colleo op dit apparaat
+Eigen icoon, volledig scherm en meldingen
+Pagina omhoog
+Pagina omlaag
+Tijdens het typen
+Eerst schrijven
+Pijltoetsen
+Toetsenbordopties
+Verberg deze toetsen
+Toon de toetsen
+Open Colleo vanaf je beginscherm en voer daar de code van je Mac in.
+#1761
+Scrol omlaag en tik op 'Zet op beginscherm'. Staat het er niet bij, tik dan eerst op 'Toon meer'.
+Laat 'Open als webapp' aan staan en tik op 'Voeg toe'.
+Deze pagina is geopend in een andere app. Open hem in Safari: tik op het menu van deze app en kies voor openen in de browser.
+Tik op Deel.
+Tik op Deel, naast het adres.
+Tik rechtsboven op Deel.
+Tik onderaan op Deel. Zie je drie puntjes, tik daar dan eerst op.
+Tik op de drie puntjes van je browser.
+Tik op 'Zet op beginscherm' of 'App installeren'.
+Tik op Installeer.
+Open Colleo vanaf je beginscherm.
+Kies in het Archief-menu van Safari voor 'Zet in Dock'.
+Klik op Voeg toe.
+Open Colleo vanuit je Dock.
+Klik op het installatiesymbool rechts in de adresbalk.
+Klik op Installeer.
+Colleo is geïnstalleerd. Open de app vanaf je beginscherm.
+Colleo krijgt een eigen icoon, opent op volledig scherm en kan je meldingen sturen.
+Installeer Colleo
+Samengevoegd
+#1781
+Wijzig de tool of het model waarmee {0} werkt
+{0} werkt met {1}
+Samengevoegd in je map. Het team is er nog: praat met ze of vertel ze wat de volgende stap is.
+Houd ingedrukt om in mijn map samen te voegen
+Gekozen door {0}
+Welk model van de tool deze collega gebruikt
+Blijf ingedrukt houden tot de balk vol is
+Vastgezet · {0}
+{0} bij elke beurt.
+Houd ingedrukt om samen te voegen
+Je map verandert pas als de knop vol is.
+Geen model hier past daarbij. Kies er een in het menu naast de naam van de collega.
+houd de samenvoegknop ingedrukt om samen te voegen
+dat is geen naam van een model
+Laat alleen zien hoe het werkt
+{0}, de instelling
+Niet ingesteld
+Zoek of typ een modelnaam
+Je instelling in {0}
+Het model dat je daar zelf hebt ingesteld.
+#1801
+Gebruik “{0}”
+Precies deze naam.
+Deze dienst gaf geen lijst. Typ hierboven de naam van een model.
+Nog geen lijst. Deze verschijnt zodra de tool heeft geantwoord.
+Nu gekozen
+Alleen tekst
+Denkt na
+{0} is niet ingesteld op deze Mac.
+Installeer het of log in via Instellingen > Collega's, dan verschijnen de modellen hier.
+Bewaar de API-sleutel via Instellingen > Modellen, dan verschijnen de modellen hier.
+Er verandert niets zonder jou
+Nog geen collega's. Voeg er een toe bij Collega's.
+Als dat abonnement op is
+Elke stap telt pas als de eigen test op deze Mac slaagt. Niemand anders kijkt ernaar.
+De coördinator test ook na elke voltooide stap. Beste resultaat, en verbruikt het meeste van je abonnement.
+Elke stap moet een test doorstaan, en aan het eind probeert de coördinator alles wat je vroeg en stuurt terug wat ontbreekt.
+Coördinator
+Heeft niets van het werk gedaan en gelooft niemand. Een ander model dan dat van je team vindt meer.
+Zelfde als het team
+Het model van de eerste collega
+#1821
+Hoe zorgvuldig
+Gebalanceerd
+Grondig
+Jij kiest wie met welk model denkt.
+Hoe Colleo luistert en spreekt.
+Colleo zelf
+Plant, antwoordt en gebruikt je Mac
+Het model waarmee je praat.
+Wie het werk controleert
+Niet getest: {0}
+Niet alles wat je vroeg is er
+Getest
+Niet getest
+Colleo heeft de test zelf uitgevoerd en die is geslaagd.
+Er kon niets worden uitgevoerd om deze stap te bewijzen.
+De coördinator test het werk
+De coördinator heeft alles geprobeerd wat je vroeg, en het werkt
+De coördinator heeft het werk getest: {0} van de {1} dingen kloppen
+Werkt
+Ontbreekt
+#1841
+Kon niet worden getest
+Minimaal
+Laag
+Gemiddeld
+Hoog
+Zeer hoog
+Maximaal
+De coördinator kon het werk niet testen
+Plant met je Antigravity-abonnement via de agy CLI, altijd met het model dat jij kiest. Geen API-sleutel.
+Gebruikt je eigen Antigravity CLI (agy login), geen API-sleutel
+Aanbevolen. Ongeveer {0} MB, van Ardia en Colleo.
+Automatisch
+Je team kiest de engine voor elke website en bewaart je logins in beide.
+Importeer uit een andere browser: bladwijzers, geschiedenis, wachtwoorden en logins
+Importeer…
+Om te importeren kies je Ardia › Importeer uit andere browser in de menubalk terwijl het venster vooraan staat.
+{0} heeft deze pagina naar je Ardia verplaatst en wacht op je.
+{0} wacht. Klik en typ hier.
+{0} gaat vanaf hier verder
+Sluit de stage. Het werk gaat door.
+#1861
+Sluit de stage
+De live pagina. Klik en typ om deze te gebruiken.
+Backspace
+Gebruik deze pagina zelf
+Verschillende modellen
+Elke collega zoals hieronder gekozen
+Eén keuze voor het hele team. Je kunt nog steeds elke collega of een losse stap in een plan aanpassen.
+Wie het doet
+Model voor deze stap
+Hetzelfde als altijd
+Wijzig wie deze stap doet, of het model ervoor
+die stap of collega is er niet meer
+die stap is al klaar
+{0} werkt er nu aan. Een ander model kan wel, een andere collega niet

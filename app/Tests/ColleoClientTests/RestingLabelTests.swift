@@ -35,6 +35,39 @@ import Testing
         #expect(model.state == .idle && model.labelText.isEmpty)
     }
 
+    /// The brain says "Working" once. A notice during the job must not end in
+    /// idle: the pill with the Stop button hides then, while the job goes on.
+    @Test func aNoticeDuringAJobGoesBackToTheJob() throws {
+        let s = session()
+        let model = try #require(s.overlay?.model)
+        label(s, "Working", detail: "Typing in Search")
+        model.showError("Something went wrong")
+        #expect(model.state == .error)
+        model.afterNotice()
+        #expect(model.state == .working && model.labelText == "Typing in Search")
+        model.showError("Something went wrong")
+        label(s, "Listening")  // the job ended while the notice was up
+        model.afterNotice()
+        #expect(model.state == .idle && model.labelText.isEmpty)
+        label(s, "Working")
+        model.jobEnded()
+        model.showError("Stopped")
+        model.afterNotice()
+        #expect(model.state == .idle)
+    }
+
+    /// Esc with nothing running left "Paused" on the pill for good.
+    @Test func pausedStaysOnlyWhileATaskIsPaused() throws {
+        let model = try #require(session().overlay?.model)
+        model.setLabel("Paused")
+        #expect(model.state == .paused && model.stateReset != nil)
+        model.afterNotice()
+        #expect(model.state == .idle)
+        model.setLabel("Paused")
+        model.set(state: .paused, text: "Paused")  // the run state: a real pause
+        #expect(model.state == .paused && model.stateReset == nil)
+    }
+
     @Test func restingLabelWhilePushToTalkIsHeldKeepsListening() throws {
         let s = session()
         let model = try #require(s.overlay?.model)

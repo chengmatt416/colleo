@@ -3,7 +3,7 @@ import ColleoClient
 import ColleoCore
 import SwiftUI
 
-/// A fresh install starts on the benchmark's best model for the first
+/// Setup suggests, and the user confirms there, the benchmark's best model for the first
 /// provider that works on this Mac (`ModelChoice.firstWorking`, picks from
 /// model_picks.json): a saved key whose best model passed every safety check
 /// (cheapest first), the ChatGPT plan, another saved key, a pulled Ollama
@@ -19,7 +19,7 @@ extension AppState {
     /// `done` on the main queue. Does nothing to a provider the user chose,
     /// or to one no check could beat.
     func pickFirstModel(then done: @escaping () -> Void) {
-        guard providerPickedForMe else { done(); return }
+        guard providerPickedForMe, !onboarded else { done(); return }  // after setup only the user changes the model
         let fromKeys = ModelChoice.firstWorking(keySaved: keyIsSaved, chatgpt: .unchecked, antigravity: .unchecked, ollamaModels: [])
         applyFirstModel(fromKeys)
         guard ModelChoice.mayImprove(provider: provider) else { done(); return }

@@ -1772,3 +1772,197 @@ Nakikinig ang Colleo habang pinipindot mo ang talk key para makahingi ka gamit a
 Kayang gawing text ng Colleo ang boses mo gamit ang speech recognition ng Apple sa Mac na ito. Walang ipinapadalang data para rito.
 Gumagamit ang Colleo ng Apple Events para kontrolin ang mga app sa iyong Mac kapag hiniling mo.
 Gumagamit ang Colleo ng Accessibility para pumindot ng mga button at mag-type sa mga app para sa iyo, at huminto agad kapag hinawakan mo ang mouse o keyboard.
+Paano dapat gumana ang Colleo?
+Colleo Browser
+Hindi pa available para sa computer na ito.
+Nagda-download. Maaari ka munang magpatuloy.
+May bagong bersyon na handang i-install.
+Naka-install na. Ginagamit ito ng team mo para sa mga website.
+Inirerekomenda. Humigit-kumulang {0} MB, mula sa Google at Colleo.
+Ihihinto ang pag-download
+I-install
+I-update ang Colleo Browser
+I-install ang Colleo Browser
+#1701
+Idina-download ang browser na ginagamit ng team mo para sa mga website
+Mas mabilis sa mga website
+Direktang binabasa ng Colleo ang mga page sa halip na tumingin sa mga larawan ng screen mo.
+Gumagana sa background
+Sa iyo pa rin ang sarili mong browser at mouse.
+Nagtatanong bago ang anumang pangmatagalan
+Naghihintay ng oo mo ang pagpapadala, pagbili, pag-post, at pag-delete.
+Alam lang nito ang ibinibigay mo
+Nagsisimula itong naka-sign out. Sa Mga Setting, maaari kang mag-sign in, o kopyahin ang mga indibidwal na sign-in mula sa browser mo.
+Aling browser ang ginagamit ng team mo
+Sarili nitong browser sa background, hiwalay sa iyo.
+Aking Ardia
+Gumagana sa Ardia browser na ginagamit mo, kasama ang mga sign-in mo roon. Payagan muna ang ardia command sa mga setting ng Ardia.
+Ginagamit ang mga website sa screen mo, tulad ng ibang app.
+Kalimutan ang lahat ng sign-in
+Kalimutan ngayon
+Kalimutan…
+Alisin ang browser at ang mga sign-in nito
+Mga website kung saan ka naka-sign in
+Isara ang window kapag tapos ka na, para makapagpatuloy ang team mo.
+#1721
+Mag-sign in nang mag-isa, sa isang window na walang ibang makakakita o makakakontrol
+Mag-sign in…
+Kopyahin ang mga indibidwal na sign-in mula sa browser mo
+Nakopya: {0}. Maaaring hilingin pa rin ng ilang website na mag-sign in kang muli.
+Magagamit ng team mo ang bawat website kung saan ka naka-sign in dito. Nananatili ang mga sign-in sa isang pribadong folder sa Mac na ito, hindi sa Keychain. I-on ang FileVault para walang makabasa nito mula sa disk.
+Kopyahin ang mga sign-in
+Walang nahanap na browser na makokopyahan ng Colleo. Hindi sinusuportahan ang Safari at Firefox.
+Kopyahin mula sa aling browser?
+Aling mga website ang maaaring gamitin ng team mo bilang ikaw?
+Piliin lang ang kailangan ng gawain. Mas mabuting huwag isama ang bangko at pangunahing email mo.
+Maghanap ng mga website
+Kopyahin ang {0} na sign-in
+Hihingin ng macOS ang password mo para buksan ang key ng {0}. Hindi kailanman nakikita ng Colleo ang password na iyon. Walang magbabago sa {1}.
+Browser ng Colleo
+Buksan ang page na ito sa isang window
+Tapos na ang lahat ng hakbang. Opsyonal ang pagsasanay.
+Bigyan ito ng browser
+Opsyonal, at inirerekomenda. Magkakaroon ng sariling browser ang team mo para sa mga website.
+Kung saan nagtatrabaho ang team mo sa mga website.
+Inirerekomenda. Isang beses lang ida-download.
+#1741
+Gamitin na lang ang mas magaan na bersyong WebKit, nang walang pag-download
+Gamitin ang bersyong WebKit
+Ginagamit ang engine na nasa Mac na ito
+Pinapalitan ang engine. Kasamang lilipat ang mga pag-sign in mo.
+Engine
+Gumagana sa karamihan ng mga website.
+Gumagana sa karamihan ng mga website. Mga {0} MB ang ida-download.
+Nasa Mac na ito, at mas kaunti ang gamit na memory. Maaaring mag-iba ang kilos ng ilang website.
+Kasamang lilipat ang mga pag-sign in mo kapag pinalitan mo ang engine. Nagpapahinga ang mga page kapag walang gumagamit, para makatipid sa memory at baterya.
+Ilagay ang Colleo sa device na ito
+Sariling icon, full screen, at mga notification
+Page up
+Page down
+Habang nagta-type
+Magsulat muna
+Mga arrow key
+Mga opsyon sa keyboard
+Itago ang mga key na ito
+Ipakita ang mga key
+Buksan ang Colleo mula sa iyong Home Screen at ilagay roon ang code mula sa iyong Mac.
+#1761
+Mag-scroll pababa at i-tap ang “Idagdag sa Home Screen”. Kung wala ito roon, i-tap muna ang “Tingnan ang Higit Pa”.
+Panatilihing naka-on ang “Buksan bilang Web App” at i-tap ang Idagdag.
+Nakabukas ang page na ito sa loob ng ibang app. Buksan ito sa Safari: i-tap ang menu ng app na ito at piliing buksan sa browser.
+I-tap ang Share.
+I-tap ang Share, sa tabi ng address.
+I-tap ang Share sa kanang itaas.
+I-tap ang Share sa ibaba. Kung tatlong tuldok ang nakikita mo, i-tap muna ang mga ito.
+I-tap ang tatlong tuldok ng iyong browser.
+I-tap ang “Idagdag sa Home screen” o “I-install ang app”.
+I-tap ang I-install.
+Buksan ang Colleo mula sa iyong Home Screen.
+Sa File menu ng Safari, piliin ang “Idagdag sa Dock”.
+I-click ang Idagdag.
+Buksan ang Colleo mula sa iyong Dock.
+I-click ang simbolo ng pag-install sa kanang dulo ng address.
+I-click ang I-install.
+Naka-install na ang Colleo. Buksan ito mula sa iyong Home Screen.
+Magkakaroon ng sariling icon ang Colleo, magbubukas nang full screen, at makakapagpadala sa iyo ng mga notification.
+I-install ang Colleo
+Na-merge na
+#1781
+Palitan ang tool o model na gamit ni {0}
+Gamit ni {0} ang {1}
+Na-merge na sa folder mo. Nandito pa rin ang team: kausapin sila, o sabihin kung ano ang susunod.
+Pindutin nang matagal para i-merge sa folder ko
+Pinili ni {0}
+Aling model ng tool ang gamit ng kasamahang ito
+Panatilihing nakapindot hanggang mapuno
+Naka-pin · {0}
+{0} sa bawat turn.
+Pindutin nang matagal para i-merge
+Magbabago lang ang folder mo kapag puno na ang button.
+Walang model dito na tugma roon. Pumili sa menu sa tabi ng pangalan ng kasamahan.
+pindutin nang matagal ang merge button para i-merge
+hindi iyon pangalan ng isang model
+Ipinapakita lang kung paano ito gumagana
+{0}, setting nito
+Hindi naka-set up
+Maghanap, o mag-type ng pangalan ng model
+Ang setting mo sa {0}
+Ang model na ikaw mismo ang nag-set up doon.
+#1801
+Gamitin ang “{0}”
+Eksaktong pangalang ito.
+Walang ibinigay na listahan ang serbisyong ito. Mag-type ng pangalan ng model sa itaas.
+Wala pang listahan. Lalabas ito kapag sumagot na ang tool.
+Napili ngayon
+Text lang
+Nag-iisip
+Hindi naka-set up ang {0} sa Mac na ito.
+I-install ito o mag-sign in sa Mga Setting > Colleagues, pagkatapos ay lalabas dito ang mga model nito.
+I-save ang API key nito sa Mga Setting > Models, pagkatapos ay lalabas dito ang mga model nito.
+Walang magbabago nang wala ka
+Wala pang colleague. Magdagdag ng isa sa Colleagues.
+Kapag naubos na ang plan na iyon
+Bibilangin lang ang bawat hakbang kapag pumasa ang sarili nitong test sa Mac na ito. Walang ibang titingin dito.
+Magte-test din ang coordinator pagkatapos ng bawat natapos na hakbang. Pinakamagandang resulta, at pinakamaraming nagagamit sa plan mo.
+Kailangan ng pumapasang test sa bawat hakbang, at sa dulo, susubukan ng coordinator ang lahat ng hiningi mo at ibabalik ang kulang.
+Coordinator
+Hindi gumawa ng kahit anong trabaho at walang pinaniniwalaan. Mas maraming nahahanap ang ibang model kumpara sa team mo.
+Pareho sa team
+Model ng unang colleague
+#1821
+Gaano kaingat
+Balanse
+Masusi
+Ikaw ang pipili kung sino ang mag-iisip gamit ang aling model.
+Paano nakikinig at nagsasalita ang Colleo.
+Mismong Colleo
+Nagpaplano, sumasagot, at gumagamit ng Mac mo
+Ang model na kausap mo.
+Sino ang sumusuri sa trabaho
+Hindi na-test: {0}
+Hindi lahat ng hiningi mo ay nandiyan
+Na-test
+Hindi na-test
+Mismong Colleo ang nagpatakbo ng test at pumasa ito.
+Walang mapatakbo para patunayan ang hakbang na ito.
+Tine-test ng coordinator ang trabaho
+Sinubukan ng coordinator ang lahat ng hiningi mo, at gumagana ito
+Na-test ng coordinator ang trabaho: {0} sa {1} bagay ang tama
+Gumagana
+Kulang
+#1841
+Hindi ma-test
+Minimal
+Mababa
+Katamtaman
+Mataas
+Napakataas
+Max
+Hindi ma-test ng coordinator ang trabaho
+Nagpaplano gamit ang iyong subscription sa Antigravity sa pamamagitan ng agy CLI, palaging gamit ang model na pipiliin mo. Walang API key.
+Ginagamit ang sarili mong Antigravity CLI (agy login), walang API key
+Inirerekomenda. Humigit-kumulang {0} MB, mula sa Ardia at Colleo.
+Awtomatiko
+Pipiliin ng team mo ang engine para sa bawat website at pananatilihin ang mga sign-in mo sa pareho.
+Mag-import mula sa ibang browser: mga bookmark, history, password, at sign-in
+Mag-import…
+Para mag-import, piliin ang Ardia › Mag-import Mula sa Ibang Browser sa menu bar habang nasa harap ang window.
+Inilipat ni {0} ang page na ito sa Ardia mo at naghihintay sa iyo.
+Naghihintay si {0}. Mag-click at mag-type dito.
+Magpapatuloy si {0} mula rito
+Isara ang stage. Tuloy pa rin ang trabaho.
+#1861
+Isara ang stage
+Ang live na page. Mag-click at mag-type para gamitin ito.
+Backspace
+Ikaw mismo ang gumamit ng page na ito
+Iba't ibang modelo
+Bawat kasamahan ayon sa napili sa ibaba
+Isang pili para sa buong team. Maaari mo pa ring baguhin ang bawat kasamahan, o ang isang hakbang sa plano.
+Sino ang gagawa
+Modelo para sa hakbang na ito
+Katulad ng dati
+Baguhin kung sino ang gagawa ng hakbang na ito, o ang modelo nito
+wala na ang hakbang o kasamahang iyon
+tapos na ang hakbang na iyon
+Ginagawa na ito ni {0} ngayon. Puwede ang ibang modelo, pero hindi ang ibang kasamahan

@@ -66,7 +66,7 @@ struct DashboardView: View {
                         switch team.tab {
                         case .progress: PlanPath(team: team, project: p).id(p.id).frame(maxWidth: 1000).environment(\.teamPage, "Plan:\(p.id)").transition(.opacity)
                         case .board: BoardView(team: team).id(p.id).environment(\.teamPage, "Board:\(p.id)").transition(.opacity)
-                        case .showcase: ShowcaseView(team: team).id(p.id).environment(\.teamPage, "Stage:\(p.id)").transition(.opacity)
+                        case .showcase: ShowcaseView(team: team, pages: team.state.stage).id(p.id).environment(\.teamPage, "Stage:\(p.id)").transition(.opacity)
                         }
                     }
                 }
@@ -108,7 +108,7 @@ struct DashboardView: View {
                     .buttonStyle(.plain)
                     Spacer()
                     if !form, let p = team.project {
-                        if p.underWay {
+                        if p.open {
                             Button(team.now?.meeting == nil ? "Start a meeting" : "Open the meeting") {
                                 if team.now?.meeting == nil { team.send(TeamCommand("meeting.start")) } else { team.open("meeting") }
                             }
@@ -200,7 +200,7 @@ struct TeamBar: View {
     @ObservedObject var team: TeamModel
 
     /// A project nobody works on takes new work; one under way takes messages.
-    static func plans(_ p: TeamProject?) -> Bool { p.map { !$0.underWay || $0.steps.isEmpty } ?? false }
+    static func plans(_ p: TeamProject?) -> Bool { p.map { !$0.open || $0.steps.isEmpty } ?? false }
     static func names(_ text: String, _ people: [String]) -> Bool {
         (people + ["everyone"]).contains { text.localizedCaseInsensitiveContains("@\($0)") }
     }
@@ -231,7 +231,7 @@ struct TeamBar: View {
     }
 
     private func field(_ hint: String, _ names: [TeamColleague], _ main: TeamComposer.Act, other: TeamComposer.Act? = nil, attach: (() -> Void)? = nil) -> some View {
-        TeamComposer(team: team, text: $team.draft, hint: hint, bar: true, names: names, main: main, other: other, attach: attach, talk: team.project?.underWay == true)
+        TeamComposer(team: team, text: $team.draft, hint: hint, bar: true, names: names, main: main, other: other, attach: attach, talk: team.project?.open == true)
     }
 
     private func pick() {
@@ -308,7 +308,7 @@ struct HomeView: View {
         HStack(spacing: 12) {
             HStack(spacing: -5) { ForEach(p.members.prefix(4), id: \.self) { ColleagueOrb(color: team.colleague($0)?.color, size: 24, still: true) } }
             Text(p.title).font(.system(size: 15, weight: .medium)).foregroundStyle(TP.ink).lineLimit(1)
-            Text(p.state == "new" ? "Waits for its first task" : p.state == "merged" ? "Finished" : "Stopped").font(.system(size: 14)).foregroundStyle(TP.ink2)
+            Text(p.state == "new" ? "Waits for its first task" : p.state == "merged" ? "Merged" : "Stopped").font(.system(size: 14)).foregroundStyle(TP.ink2)
             Spacer()
             TeamButton(title: p.state == "new" ? "Give it work" : "Open", quiet: true) { team.show(p.id) }
         }
@@ -445,7 +445,10 @@ struct PlanPath: View {
                 }
             }
             if let line = Self.line(p) { Text(line).font(.system(size: 15)).foregroundStyle(TP.ink2).padding(.top, 6) }
+            crew(p).padding(.top, 14)
             if p.state == "ready" { ready(p).padding(.top, 22) }
+            if let doing = p.checking, !doing.isEmpty { CheckingLine(doing: doing).padding(.top, 20) }
+            if let found = p.report, !found.isEmpty, p.checking?.isEmpty != false { FindingsList(found: found, ready: p.state == "ready").padding(.top, 20) }
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(p.steps.enumerated()), id: \.element.id) { i, s in
                     row(s, i, stand: stands[i], last: i == p.steps.count - 1)
@@ -468,11 +471,31 @@ struct PlanPath: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    /// Who works with what, and the place to change it at any moment.
+    private func crew(_ p: TeamProject) -> some View {
+        FlowRow(spacing: 8) {
+            ForEach(team.members, id: \.key) { c in
+                ColleagueModelMenu(team: team, who: c) {
+                    HStack(spacing: 8) {
+                        ColleagueOrb(color: c.color, size: 20, still: true)
+                        Text(c.name).font(.system(size: 13, weight: .semibold)).foregroundStyle(TP.ink)
+                        Text(verbatim: team.modelName(c)).font(.system(size: 13)).foregroundStyle(TP.ink2)
+                        Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).foregroundStyle(TP.ink2)
+                    }
+                    .lineLimit(1).fixedSize().padding(.leading, 7).padding(.trailing, 12).frame(height: 32)
+                    .background(Capsule().fill(TP.ink.opacity(0.06))).contentShape(Capsule())
+                }
+                .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden)
+                .help("Change the tool or model \(c.name) works with").accessibilityLabel("\(c.name) works with \(team.modelName(c))")
+            }
+        }
+    }
+
     static func line(_ p: TeamProject) -> String? {
         switch p.state {
         case "new": return "The team is ready. Tell them below what to do; you see a plan before anyone starts."
         case "paused": return "Paused. Nobody works until you resume."
-        case "merged": return "Finished, and merged into your folder."
+        case "merged": return "Merged into your folder. The team is still here: talk to them, or tell them what comes next."
         case "stopped": return "Stopped after \(p.steps.filter { $0.status == "done" }.count) of \(p.steps.count) steps."
         default: return nil
         }
@@ -491,17 +514,21 @@ struct PlanPath: View {
             .frame(width: 60, height: stand == nil ? 40 : 64)
             HStack(alignment: .top, spacing: 24) {
                 VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline, spacing: 14) {
                     Button { if opened.contains(s.id) { opened.remove(s.id) } else { opened.insert(s.id) } } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 14) {
                             Text(s.title).font(.system(size: stand == nil ? 16 : 20, weight: done ? .regular : .semibold)).foregroundStyle(done ? TP.ink2 : TP.ink).multilineTextAlignment(.leading)
                                 .travels("step:\(project.id):\(s.id)", .topLeading, size: stand == nil ? 16 : 20, order: i)
                             Spacer(minLength: 8)
-                            if stand == nil { Text(team.name(s.who)).font(.system(size: 14)).foregroundStyle(TP.ink2).arrives("name:\(project.id):\(s.id)", order: i) }
+                            if done, let proof = s.proof, !proof.isEmpty { ProofBadge(passed: proof == "passed") }
+                            if stand == nil, done { Text(team.name(s.who)).font(.system(size: 14)).foregroundStyle(TP.ink2).arrives("name:\(project.id):\(s.id)", order: i) }
                         }
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain).allowsHitTesting(stand == nil)
-                    .accessibilityLabel("\(s.title), \(team.name(s.who)), \(done ? "done" : stand != nil ? "being worked on" : "not started")")
+                    .accessibilityLabel("\(s.title), \(team.name(s.who)), \(done ? (s.proof == "none" ? "done, not tested" : "done") : stand != nil ? "being worked on" : "not started")")
+                        if !done { worker(s, here: stand != nil).arrives("name:\(project.id):\(s.id)", order: i) }
+                    }
                     if let stand {
                         if let ask {
                             Text("\(team.name(stand.who)) asks: \(ask.prompt)").font(.system(size: 15, weight: .medium)).foregroundStyle(TP.cutaway).fixedSize(horizontal: false, vertical: true).arrives("question:\(ask.id)", order: i)
@@ -519,6 +546,13 @@ struct PlanPath: View {
                                     Text(d.text).font(.system(size: 14)).foregroundStyle(TP.ink).fixedSize(horizontal: false, vertical: true)
                                 }
                             }
+                            ForEach(s.checks ?? [], id: \.self) { c in
+                                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                    Image(systemName: "terminal").font(.system(size: 11)).foregroundStyle(TP.ink2).frame(width: 14)
+                                    Text(verbatim: c).font(.system(size: 12.5, design: .monospaced)).foregroundStyle(TP.ink2).lineLimit(2).textSelection(.enabled)
+                                }
+                            }
+                            if let why = s.unproven, !why.isEmpty { Text("Not tested: \(why)").font(.system(size: 14)).foregroundStyle(TP.ink2).fixedSize(horizontal: false, vertical: true) }
                             if !s.note.isEmpty { Text(s.note).font(.system(size: 14)).foregroundStyle(TP.ink2).fixedSize(horizontal: false, vertical: true) }
                         }
                         .padding(.top, 6).arrives("details:\(project.id):\(s.id)", order: i)
@@ -533,11 +567,27 @@ struct PlanPath: View {
         }
     }
 
+    /// Who does a step that is not finished, and with which model.
+    private func worker(_ s: TeamProject.Step, here: Bool) -> some View {
+        let own = (s.engine ?? "").isEmpty ? "" : team.modelName(s.engine, s.model)
+        return StepWorkerMenu(team: team, who: s.who, engine: s.engine ?? "", model: s.model ?? "", underWay: s.status == "working") { w, e, m in
+            team.assign(s, in: project.id, to: w, e, m)
+        } label: {
+            HStack(spacing: 6) {
+                if !here { Text(team.name(s.who)).foregroundStyle(TP.ink2) }
+                if !own.isEmpty { Text(verbatim: own).foregroundStyle(TP.ink).fontWeight(.medium) } else if here { Text("Model").foregroundStyle(TP.ink2) }
+                Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).foregroundStyle(TP.ink2)
+            }
+            .font(.system(size: 14)).lineLimit(1).contentShape(Rectangle())
+        }
+        .accessibilityLabel("\(s.title) is done by \(team.name(s.who)). Change").accessibilityValue(own)
+    }
+
     private func ready(_ p: TeamProject) -> some View {
         let c = p.changes
         return VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Every step is done").font(.system(size: 20, weight: .semibold)).foregroundStyle(TP.ink)
+                Text((p.report ?? []).contains { $0.result == "missing" } ? "Not everything you asked for is there" : "Every step is done").font(.system(size: 20, weight: .semibold)).foregroundStyle(TP.ink)
                 Text(c.map { "\($0.files) files changed: \($0.added) lines added, \($0.removed) removed. Your folder is unchanged until you merge." } ?? "Your folder is unchanged until you merge.")
                     .font(.system(size: 15)).foregroundStyle(TP.ink2).fixedSize(horizontal: false, vertical: true)
             }
@@ -545,7 +595,7 @@ struct PlanPath: View {
                 Text(names.prefix(8).joined(separator: "\n") + (names.count > 8 ? "\nand \(names.count - 8) more" : "")).font(.system(size: 12.5, design: .monospaced)).foregroundStyle(TP.ink2)
             }
             HStack(spacing: 10) {
-                TeamButton(title: "Merge into my folder") { team.send(TeamCommand("merge", project: p.id)) }
+                HoldButton(title: "Hold to merge into my folder", question: "Merge the finished work into your folder?") { team.send(TeamCommand("merge", ok: true, project: p.id)) }
                 if let patch = c?.patch { TeamButton(title: "See the changes", quiet: true) { NSWorkspace.shared.open(URL(fileURLWithPath: patch)) } }
             }
         }
@@ -728,6 +778,68 @@ struct ProjectForm: View {
             let first = work.trimmingCharacters(in: .whitespacesAndNewlines)
             sent = true
             team.send(TeamCommand("project.new", text: title, to: to, ok: fresh ? true : nil, folder: folder, work: first.isEmpty ? nil : first))
+        }
+    }
+}
+
+/// Whether Colleo itself ran a passing test of a finished step.
+struct ProofBadge: View {
+    let passed: Bool
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: passed ? "checkmark.seal.fill" : "questionmark.circle").font(.system(size: 11, weight: .semibold))
+            Text(passed ? "Tested" : "Not tested").font(.system(size: 12.5, weight: .medium))
+        }
+        .foregroundStyle(passed ? OB.ok : TP.ink2)
+        .help(passed ? "Colleo ran the test itself and it passed." : "Nothing could be run to prove this step.")
+        .accessibilityHidden(true)
+    }
+}
+
+struct CheckingLine: View {
+    let doing: String
+    var body: some View {
+        HStack(spacing: 12) {
+            ProgressView().controlSize(.small)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("The coordinator is testing the work").font(.system(size: 15, weight: .semibold)).foregroundStyle(TP.ink)
+                Text(verbatim: doing).font(.system(size: 13.5)).foregroundStyle(TP.ink2).lineLimit(1)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// What the coordinator found, what is missing first.
+struct FindingsList: View {
+    let found: [TeamProject.Finding]
+    let ready: Bool
+
+    static func sorted(_ f: [TeamProject.Finding]) -> [TeamProject.Finding] {
+        ["missing", "unsure", "met"].flatMap { r in f.filter { $0.result == r } }
+    }
+    static func headline(_ f: [TeamProject.Finding]) -> String {
+        if f.contains(where: \.what.isEmpty) { return "The coordinator could not test the work" }
+        let met = f.filter { $0.result == "met" }.count
+        return met == f.count ? "The coordinator tried everything you asked for, and it works" : "The coordinator tested the work: \(met) of \(f.count) things are right"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 11) {
+            Text(Self.headline(found)).font(.system(size: 15, weight: .semibold)).foregroundStyle(TP.ink).fixedSize(horizontal: false, vertical: true)
+            ForEach(Array(Self.sorted(found).enumerated()), id: \.offset) { _, x in
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: x.result == "met" ? "checkmark" : x.result == "missing" ? "xmark" : "questionmark")
+                        .font(.system(size: 11, weight: .bold)).foregroundStyle(x.result == "met" ? OB.ok : x.result == "missing" ? TP.cutaway : TP.ink2).frame(width: 14)
+                    VStack(alignment: .leading, spacing: 2) {
+                        if !x.what.isEmpty { Text(verbatim: x.what).font(.system(size: 14, weight: x.result == "met" ? .regular : .semibold)).foregroundStyle(TP.ink) }
+                        if !x.how.isEmpty { Text(verbatim: x.how).font(.system(size: 13)).foregroundStyle(TP.ink2) }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityValue(x.result == "met" ? "Works" : x.result == "missing" ? "Missing" : "Could not be tested")
+            }
         }
     }
 }

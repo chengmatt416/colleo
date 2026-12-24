@@ -113,10 +113,17 @@ def plan(done, at, state="running", asks=(ASK,)):
     )
 
 
+MODELS = {
+    "claude": [dict(id="opus", title="Opus 5.6"), dict(id="sonnet", title="Sonnet 5.6")],
+    "agy": [dict(id="gemini-4-neon-high", title="Gemini Neon (High)")],
+}
+
+
 def team(done):
     return dict(
         colleagues=TEAM,
         desks=["mia"],
+        models=MODELS,
         projects=[
             dict(id="p1", title="Contact form", state="running", progress=done / 5, members=["mia", "theo", "ines"])
         ],
@@ -493,7 +500,7 @@ async def main():
                 )
                 await shot()
                 mid = await js(
-                    "(()=>{const r=$('.glass img').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()"
+                    "(()=>{const r=$('.glass .live').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()"
                 )
                 at_ = lambda x, y: (mid[0] + mid[2] * x, mid[1] + mid[3] * y)  # noqa: E731
                 await did("")
@@ -539,11 +546,11 @@ async def main():
                 expect("hold and let go is a right click", [e[:2] for e in got] == [["d", 1], ["u", 1]], got)
                 await two(at_(0.4, 0.5), at_(0.6, 0.5), at_(0.1, 0.5), at_(0.9, 0.5))
                 got = await did("zoom")
-                wide = await js("$('.glass img').getBoundingClientRect().width")
+                wide = await js("$('.glass .live').getBoundingClientRect().width")
                 expect("a pinch enlarges only here", not got and wide > mid[2] * 2.5, (got, wide))
                 await shot()
                 spot_ = await js(
-                    "(()=>{const r=$('.glass img').getBoundingClientRect(),g=$('.glass').getBoundingClientRect();return [(195-r.x)/r.width,(g.y+200-r.y)/r.height,g.y+200]})()"
+                    "(()=>{const r=$('.glass .live').getBoundingClientRect(),g=$('.glass').getBoundingClientRect();return [(195-r.x)/r.width,(g.y+200-r.y)/r.height,g.y+200]})()"
                 )
                 await finger("Start", 195, spot_[2])
                 await finger("End")
@@ -604,6 +611,17 @@ async def main():
                 got = await did("backspace in an empty field")
                 expect("Backspace works in an empty field", got == [["k", "delete", 1], ["k", "delete", 0]], got)
                 await shot()
+                await check(
+                    "one slim row of keys, nothing else",
+                    "!$('.strip').hidden&&$('.switches').hidden&&$('.deck').offsetHeight<60&&[...document.querySelectorAll('.strip .key')].filter((k)=>k.offsetParent).length===8",
+                )
+                await tap(".strip .swap", 0.1)
+                await did("")
+                await tap('.strip [aria-label="Left"]', 0.1)
+                got = await did("arrow")
+                expect("the arrows are behind one key", got == [["k", "left", 1], ["k", "left", 0]], got)
+                await tap(".strip .swap", 0.1)
+                await tap(".strip .opts", 0.2)
                 await tap('.switches [data-v="field"]', 0.2)
                 await check(
                     "the field keeps the keyboard open",
@@ -651,7 +669,7 @@ async def main():
                 await asyncio.sleep(0.2)
                 await check(
                     "ended on the Mac: back to watching",
-                    "!hands&&!$('.deck')&&!!$('.stage > img')&&getComputedStyle($('.under')).display!=='none'&&$('#toast').textContent==='Stopped on your Mac.'",
+                    "!hands&&!$('.deck')&&!!$('.stage > .live')&&getComputedStyle($('.under')).display!=='none'&&$('#toast').textContent==='Stopped on your Mac.'",
                 )
                 await tap(".steer", 0.6)
                 await js("sent.length=0")

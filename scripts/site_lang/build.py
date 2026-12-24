@@ -47,7 +47,7 @@ NAMES = {
     "fil": "Filipino",
 }
 KEEP = re.compile(
-    r"\{\w+\}|ChatGPT|Claude Code|Claude|Codex|Cursor(?!ul)|OpenRouter|Cloudflare|GitHub|Ollama|Cedar|Delta"
+    r"\{\w+\}|ChatGPT|Claude Code|Claude|Codex|Cursor(?!ul)|OpenRouter|Cloudflare|GitHub|Ollama|Cedar|Delta|Ardia"
 )
 keys = (HERE / "en.txt").read_text(encoding="utf-8").splitlines()
 SAME = [
@@ -57,9 +57,9 @@ SAME = [
     "Google AI",
     "Claude Code",
     "AGY",
-    "0.4.1",
+    "0.8.0",
     "Mac",
-    "151 MB",
+    "143 MB",
 ]  # names and numbers, equal everywhere
 bad, made = [], ["en"]
 for f in sorted((HERE / "src").glob("*.txt")):

@@ -73,6 +73,7 @@ VERBS = {
     "open",
     "ink",
     "copy",
+    "web",
 } | INK_VERBS
 VERB_ALIASES = {
     "doubleclick": "double",
@@ -582,6 +583,9 @@ def parse_line(
 
     if verb == "moving":  # the next lines aim at something that keeps moving (dispatch.stale)
         return Command("moving", {}, raw, index) if not rest.strip() else bad("moving stands alone on its line")
+
+    if verb == "web":  # one step in the background browser (browser/tool.py)
+        return Command("web", {"step": rest.strip()}, raw, index) if rest.strip() else bad("web needs a step")
 
     if verb == "recall":  # memory.py: one part of what is known about the user
         if _unterminated_quote(rest):

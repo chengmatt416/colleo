@@ -46,6 +46,7 @@ pub mod ev {
     pub const TASK_RESUME: &str = "task.resume";
     pub const TAKEOVER_REPLY: &str = "takeover.reply";
     pub const TAKEOVER_SET: &str = "takeover.set";
+    pub const BROWSER_INPUT: &str = "browser.input";
     pub const SPEECH_RESULT: &str = "speech.result";
     pub const DECIDE_REPLY: &str = "decide.reply";
     pub const JUDGE_REPLY: &str = "judge.reply";
@@ -74,6 +75,7 @@ pub mod ev {
     pub const DECISION_REQUEST: &str = "decision.request";
     pub const TAKEOVER_REQUEST: &str = "takeover.request";
     pub const RUN_STATE: &str = "run.state";
+    pub const SCREEN_NEED: &str = "screen.need";
     pub const VOICE_ROUTED: &str = "voice.routed";
     pub const SPEECH_REQUEST: &str = "speech.request";
     pub const DECIDE_REQUEST: &str = "decide.request";
@@ -88,10 +90,12 @@ pub mod ev {
     pub const TEAM_PHONE: &str = "team.phone";
     pub const PHONE_LOCAL: &str = "phone.local";
     pub const PHONE_HANDS: &str = "phone.hands";
+    pub const PHONE_FILM: &str = "phone.film";
+    pub const BROWSER_VIEW: &str = "browser.view";
     pub const REQUEST_CLOSED: &str = "request.closed";
 }
 
-pub const CLIENT_TO_BRAIN: [&str; 32] = [
+pub const CLIENT_TO_BRAIN: [&str; 33] = [
     ev::SESSION_CREATE,
     ev::INPUT_TEXT_APPEND,
     ev::INPUT_AUDIO_END,
@@ -117,6 +121,7 @@ pub const CLIENT_TO_BRAIN: [&str; 32] = [
     ev::TASK_RESUME,
     ev::TAKEOVER_REPLY,
     ev::TAKEOVER_SET,
+    ev::BROWSER_INPUT,
     ev::SPEECH_RESULT,
     ev::DECIDE_REPLY,
     ev::JUDGE_REPLY,
@@ -125,7 +130,7 @@ pub const CLIENT_TO_BRAIN: [&str; 32] = [
     ev::PLAN_REPLY,
     ev::TEAM_COMMAND,
 ];
-pub const BRAIN_TO_CLIENT: [&str; 34] = [
+pub const BRAIN_TO_CLIENT: [&str; 37] = [
     ev::SESSION_CREATED,
     ev::LABEL_UPDATED,
     ev::COMMANDS,
@@ -145,6 +150,7 @@ pub const BRAIN_TO_CLIENT: [&str; 34] = [
     ev::DECISION_REQUEST,
     ev::TAKEOVER_REQUEST,
     ev::RUN_STATE,
+    ev::SCREEN_NEED,
     ev::VOICE_ROUTED,
     ev::SPEECH_REQUEST,
     ev::DECIDE_REQUEST,
@@ -159,6 +165,8 @@ pub const BRAIN_TO_CLIENT: [&str; 34] = [
     ev::TEAM_PHONE,
     ev::PHONE_LOCAL,
     ev::PHONE_HANDS,
+    ev::PHONE_FILM,
+    ev::BROWSER_VIEW,
     ev::REQUEST_CLOSED,
 ];
 

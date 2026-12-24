@@ -443,6 +443,7 @@ class WireSink(Executor):
             return ExecResult(cmd, error=s.held_message())
         s.sent_cmd_id = s.cmd_id
         limit = 30 + (cmd.args["seconds"] if cmd.verb == "react" else 0)
+        s.offscreen = False
         reply = await s.request(s.cmd_id, "computer.commands", limit, cmds=[item])
         # Auto-heal a transient client stale_target on coordinate actions once using the fresh frame.
         if (
@@ -532,6 +533,15 @@ RECOVERY_HINTS = {
     "does. Click it by its position, or type into it with type #N; if it really needs focus, say so with say "
     "and ask the user to switch to Drive mode.",
 }
+# The app lets nothing act on this Mac now. No other line can work either, so
+# the task ends with the true reason instead of the model guessing one.
+BLOCKED = {
+    "input_stopped": "you pressed Stop, so nothing may act on this computer until you start something yourself",
+    "drive_not_allowed": "Drive mode is on, but the real mouse is not allowed yet. Allow it in Settings > Safety",
+    "mode_changed": "the mode changed while the task was running. Start it again",
+    "mode_unavailable": "the app does not accept input now. Start the task again",
+}
+TAKEN_OVER = "taken_over"  # the user touched the mouse or keyboard while a line ran
 MAX_RECOVERIES = 5  # refusals in a row before a task with a turn limit stops
 FOCUS_REPORT_LAG_S = 1.2  # a client.state this long after a focus move reflects it
 
@@ -758,6 +768,13 @@ class SessionBrain(Brain):
                     f"{cmd.raw[:120]} did not run: what is there changed after your screenshot. Look at the new one and "
                     "aim again. If it keeps moving, write `moving` alone on the line before the click."
                 )
+            elif error == TAKEN_OVER:  # not a failure: the user's hand came first
+                self.feedback.append(
+                    f"The user took the mouse while `{cmd.raw[:120]}` ran, so it may or may not have happened. "
+                    "Look at the new screenshot before you do it again."
+                )
+            elif why := BLOCKED.get(str(error or "").split(":")[0]):
+                self.killswitch.trigger(why)
             elif (hint := recoverable(error, s.mode)) and (self.open_ended or self._recoveries < MAX_RECOVERIES):
                 # The client refused the line and posted nothing: tell the
                 # planner why and let it try another way on the next turn.

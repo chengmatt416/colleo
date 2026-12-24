@@ -114,7 +114,7 @@ final class FakeSink: PCMSink {
         // A line for another mode is not run by a Guide session.
         s.queue = [WireCommand(cmdID: "c3", line: "click 1 1", mode: "background")]
         s.pump()
-        #expect(done.last?.1.error == "mode_unavailable")
+        #expect(done.last?.1.error == "mode_changed")
         #expect(!cfg.interruptsOnInput)  // the user's own clicks never stop a Guide answer
     }
 

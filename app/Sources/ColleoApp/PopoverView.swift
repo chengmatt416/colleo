@@ -374,6 +374,9 @@ struct PopoverView: View {
                     .font(.system(size: 16, weight: .regular))
                     .foregroundStyle(P.ink)
                     .focused($askFocused)
+                    // The field exists only from here on: asked for earlier, the
+                    // keyboard does not come and the first letter is lost.
+                    .onAppear { DispatchQueue.main.async { askFocused = true } }
                     .onSubmit { submitDraft() }
                     .onChange(of: state.draft) { _, _ in state.holdPlan() }
                     .onKeyPress(.upArrow) { recallPrompt(older: true) }

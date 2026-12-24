@@ -411,3 +411,26 @@ Stránka nenalezena
 Tato stránka neexistuje.
 Přejít na úvodní stránku
 Otočte telefon na výšku
+Hotovo znamená otestováno
+Colleo samo otestuje každý krok. Koordinátor, který na tom nepracoval, pak vyzkouší vše, o co jste požádali.
+Váš Mac má teď kolegy
+Dejte Colleo drobný úkol nebo celý projekt. Jeho AI kolegové pracují ve vašich aplikacích, prohlížeči a souborech a zeptají se, když na tom záleží.
+Vyzkoušejte si to přímo tady
+Zdarma a open source. Funguje s tarifem ChatGPT, Claude nebo Google, který už máte.
+{a} z {b}
+#401
+Ve vlastním prohlížeči
+Model, který chcete
+Co celý den dělají
+Obrazovka se čte jen tehdy, když to někdo potřebuje
+Vlastní prohlížeč
+Volitelné stažení, postaveno na Ardia
+Obchody s troubami
+Ceny
+Recenze
+Přihlaste se prosím, pak budu pokračovat.
+Weby se otevírají na pozadí, i několik najednou. Při přihlášení nebo platbě vám stránku předá a pak pokračuje.
+Děkuji. Vaše heslo zůstalo jen vaše.
+Vyberte jeden pro celý tým, pro jednoho kolegu nebo pro jediný krok. Colleo ho samo nikdy nezmění.
+Připraveno. Ve vaší složce se zatím nic nezměnilo.
+Zadejte jim práci sami

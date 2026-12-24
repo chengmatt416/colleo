@@ -518,3 +518,70 @@ async def test_two_requests_under_way_get_two_pictures(world):
         ring.push(picture(20_002))
         await until(lambda: len(frames(w)) == 2)
         assert all(f[2] for f in frames(w))
+
+
+@run_async
+async def test_the_screen_as_video_for_the_phone_that_looks(world, monkeypatch):
+    from colleo.phone import link
+
+    monkeypatch.setattr(link, "HANDS_S", 0.5)
+    w = world
+    async with connected(w):
+        await until(lambda: w.hub.phone.online)
+        s, emit, seen = w.hub.session, w.hub.session.emit, []
+
+        async def app(kind, /, **d):
+            if kind == "phone.film":
+                seen.append(d)
+            await emit(kind, **d)
+
+        s.emit = app
+        say = lambda device="d1", **m: w.server.up.put_nowait({"t": "film", "device": device, **m})  # noqa: E731
+        ended = lambda: [m["to"] for m in w.server.out if m["t"] == "film"]  # noqa: E731
+        packet = lambda n: b"\x00\x02{}" + bytes([n])  # noqa: E731
+        film = lambda n: s.media(struct.pack(">BdI", 4, 1.0, n) + packet(n))  # noqa: E731
+
+        # The screen is not shown to phones: nothing starts, and nothing the app sends goes out.
+        say(on=True)
+        await until(lambda: ended() == ["d1"])
+        film(1)
+        await asyncio.sleep(0.05)
+        assert not seen and not w.server.frames
+
+        await w.hub.command({"action": "phone.screen", "ok": True})
+        say(on=True)
+        await until(lambda: seen)
+        assert seen == [{"on": True, "fps": 60}]
+        for n in range(20):
+            film(n)
+        await until(lambda: len(w.server.frames) == 20)
+        assert w.server.frames == [b"d1      " + packet(n) for n in range(20)]  # in order, untouched, for that phone
+
+        # What it has shown goes to the app; another phone has no say and gets single pictures.
+        say(seen=19)
+        say(key=True)
+        say("d2", seen=3)
+        say("d2", on=True)
+        await until(lambda: ended() == ["d1", "d2"])
+        assert seen[1:] == [{"seen": 19}, {"key": True}] and w.hub.phone.viewer == "d1"
+
+        # Silence ends it; so do the switch, the app, and the phone itself.
+        await until(lambda: not w.hub.phone.viewer)
+        assert seen[-1] == {"on": False} and ended()[-1] == "d1"
+        for stop in (
+            w.hub.command({"action": "phone.screen", "ok": False}),
+            w.hub.command({"action": "phone.film", "ok": False}),
+        ):
+            await w.hub.command({"action": "phone.screen", "ok": True}) if not w.hub.phone.state.get("screen") else None
+            say(on=True)
+            await until(lambda: w.hub.phone.viewer == "d1")
+            await stop
+            assert not w.hub.phone.viewer and seen[-1] == {"on": False}
+        say(on=True)
+        await until(lambda: w.hub.phone.viewer == "d1")
+        say(on=False)
+        await until(lambda: not w.hub.phone.viewer)
+        n = len(w.server.frames)
+        film(99)
+        await asyncio.sleep(0.05)
+        assert len(w.server.frames) == n

@@ -1772,3 +1772,197 @@ Colleo kuuntelee, kun pidät puhenäppäintä painettuna, jotta voit pyytää as
 Colleo voi muuntaa puheesi tekstiksi Applen puheentunnistuksella tässä Macissa. Mitään ei lähetetä muualle.
 Colleo ohjaa Macisi appeja Apple Eventsillä, kun pyydät sitä.
 Colleo käyttää Käyttöapua painikkeiden painamiseen ja kirjoittamiseen appeissa puolestasi sekä pysähtyy heti, kun kosket hiireen tai näppäimistöön.
+Miten Colleon tulisi toimia?
+Colleo-selain
+Ei vielä saatavilla tälle tietokoneelle.
+Ladataan. Voit jatkaa sillä välin.
+Uudempi versio on valmis asennettavaksi.
+Asennettu. Tiimisi käyttää sitä verkkosivuilla.
+Suositus. Noin {0} Mt, Googlelta ja Colleolta.
+Pysäyttää latauksen
+Asenna
+Päivitä Colleo-selain
+Asenna Colleo-selain
+#1701
+Lataa selaimen, jota tiimisi käyttää verkkosivuilla
+Nopeampi verkkosivuilla
+Colleo lukee sivuja suoraan sen sijaan, että se katsoisi kuvia näytöltäsi.
+Toimii taustalla
+Oma selaimesi ja hiiresi pysyvät sinun käytössäsi.
+Kysyy ennen mitään pysyvää
+Lähettäminen, ostaminen, julkaiseminen ja poistaminen odottavat hyväksyntääsi.
+Tietää vain sen, minkä annat sille
+Se alkaa uloskirjautuneena. Asetuksissa voit kirjautua sisään tai kopioida yksittäisiä kirjautumisia selaimestasi.
+Mitä selainta tiimisi käyttää
+Oma selain taustalla, erillään sinun selaimestasi.
+Oma Ardia
+Toimii käyttämässäsi Ardia-selaimessa, siellä olevilla kirjautumisillasi. Salli ensin ardia-komento Ardian asetuksissa.
+Verkkosivuja käytetään näytölläsi kuten mitä tahansa muuta appia.
+Unohda kaikki kirjautumiset
+Unohda nyt
+Unohda…
+Poista selain ja sen kirjautumiset
+Verkkosivut, joille olet kirjautunut
+Sulje ikkuna, kun olet valmis, jotta tiimisi voi jatkaa.
+#1721
+Kirjaudu sisään itse ikkunassa, jota kukaan muu ei näe tai ohjaa
+Kirjaudu sisään…
+Kopioi yksittäisiä kirjautumisia selaimestasi
+Kopioitu: {0}. Muutamat verkkosivut saattavat silti pyytää sinua kirjautumaan uudelleen.
+Tiimisi voi käyttää kaikkia verkkosivuja, joille olet täällä kirjautunut. Kirjautumiset pysyvät yksityisessä kansiossa tässä Macissa, eivät Avainnipussa. Laita FileVault päälle, jotta kukaan ei voi lukea niitä levyltä.
+Kopioi kirjautumiset
+Selainta, josta Colleo voisi kopioida, ei löytynyt. Safaria ja Firefoxia ei tueta.
+Mistä selaimesta kopioidaan?
+Mitä verkkosivuja tiimisi saa käyttää sinuna?
+Valitse vain ne, joita tehtävä tarvitsee. Pankki ja pääsähköposti kannattaa jättää pois.
+Etsi verkkosivuja
+Kopioi {0} kirjautumista
+macOS kysyy sitten salasanaasi avatakseen kohteen {0} avaimen. Colleo ei koskaan näe salasanaa. Mikään ei muutu kohteessa {1}.
+Colleon selain
+Avaa tämä sivu ikkunassa
+Kaikki vaiheet tehty. Harjoittele, valinnainen.
+Anna sille selain
+Valinnainen ja suositeltu. Tiimisi saa oman selaimen verkkosivuille.
+Missä tiimisi työskentelee verkkosivuilla.
+Suositus. Ladataan kerran.
+#1741
+Käytä kevyempää WebKit-versiota ilman latausta
+Käytä WebKit-versiota
+Käyttää tässä Macissa jo olevaa moottoria
+Vaihdetaan moottoria. Kirjautumisesi siirtyvät mukana.
+Moottori
+Toimii useimmilla verkkosivuilla.
+Toimii useimmilla verkkosivuilla. Ladattavaa noin {0} Mt.
+Jo tässä Macissa, ja käyttää paljon vähemmän muistia. Muutamat verkkosivut voivat toimia eri tavalla.
+Kirjautumisesi siirtyvät mukana, kun vaihdat moottoria. Sivut lepäävät, kun kukaan ei käytä niitä, jotta muistia ja akkua säästyy.
+Lisää Colleo tähän laitteeseen
+Oma kuvake, koko näyttö ja ilmoitukset
+Sivu ylös
+Sivu alas
+Kirjoitettaessa
+Kirjoita ensin
+Nuolinäppäimet
+Näppäimistövalinnat
+Kätke nämä näppäimet
+Näytä näppäimet
+Avaa Colleo Koti-valikosta ja syötä Macissasi näkyvä koodi.
+#1761
+Vieritä alas ja napauta ”Lisää Koti-valikkoon”. Jos sitä ei näy, napauta ensin ”Näytä lisää”.
+Pidä ”Avaa verkkosovelluksena” päällä ja napauta Lisää.
+Tämä sivu on auki toisessa apissa. Avaa se Safarissa: napauta tämän apin valikkoa ja valitse avaaminen selaimessa.
+Napauta Jaa.
+Napauta Jaa osoitteen vierestä.
+Napauta Jaa oikeassa yläkulmassa.
+Napauta Jaa alareunassa. Jos näet sen sijaan kolme pistettä, napauta ensin niitä.
+Napauta selaimesi kolmea pistettä.
+Napauta ”Lisää Koti-valikkoon” tai ”Asenna sovellus”.
+Napauta Asenna.
+Avaa Colleo Koti-valikosta.
+Valitse Safarin Arkisto-valikosta ”Lisää Dockiin”.
+Klikkaa Lisää.
+Avaa Colleo Dockista.
+Klikkaa asennuskuvaketta osoitteen oikeassa päässä.
+Klikkaa Asenna.
+Colleo on asennettu. Avaa se Koti-valikosta.
+Colleo saa oman kuvakkeen, avautuu koko näytölle ja voi lähettää sinulle ilmoituksia.
+Asenna Colleo
+Yhdistetty
+#1781
+Vaihda työkalu tai malli, jota {0} käyttää
+{0} käyttää: {1}
+Yhdistetty kansioosi. Tiimi on yhä täällä: juttele heille tai kerro, mitä tehdään seuraavaksi.
+Pidä painettuna yhdistääksesi kansiooni
+Valinnut {0}
+Mitä työkalun mallia tämä kollega käyttää
+Pidä painettuna, kunnes se on täynnä
+Kiinnitetty · {0}
+{0} joka vuorolla.
+Pidä ja yhdistä
+Kansiosi muuttuu vasta, kun painike on täynnä.
+Mikään täkäläinen malli ei sovi siihen. Valitse yksi kollegan nimen vieressä olevasta valikosta.
+pidä yhdistämispainiketta painettuna yhdistääksesi
+tuo ei ole mallin nimi
+Näyttää vain, miten se toimii
+{0}, sen asetus
+Ei määritetty
+Etsi tai kirjoita mallin nimi
+Asetuksesi kohteessa {0}
+Malli, jonka määritit sinne itse.
+#1801
+Käytä ”{0}”
+Juuri tämä nimi.
+Palvelu ei antanut luetteloa. Kirjoita mallin nimi ylle.
+Ei vielä luetteloa. Se tulee näkyviin, kun työkalu vastaa.
+Valittuna nyt
+Vain teksti
+Ajattelee
+{0} ei ole määritetty tällä Macilla.
+Asenna se tai kirjaudu sisään kohdassa Asetukset > Kollegat, niin sen mallit näkyvät tässä.
+Tallenna sen API-avain kohtaan Asetukset > Mallit, niin sen mallit näkyvät tässä.
+Mikään ei muutu ilman sinua
+Ei vielä kollegoja. Lisää kollega kohdassa Kollegat.
+Kun tilaus on käytetty loppuun
+Jokainen vaihe hyväksytään vasta, kun sen oma testi menee läpi tällä Macilla. Kukaan muu ei tarkista sitä.
+Koordinaattori testaa myös jokaisen valmiin vaiheen jälkeen. Paras tulos, ja se kuluttaa tilaustasi eniten.
+Jokaisen vaiheen testin on mentävä läpi, ja lopuksi koordinaattori kokeilee kaikkea pyytämääsi ja palauttaa puuttuvat kohdat.
+Koordinaattori
+Ei tehnyt työstä mitään eikä luota kehenkään. Eri malli kuin tiimilläsi löytää enemmän.
+Sama kuin tiimillä
+Ensimmäisen kollegan malli
+#1821
+Kuinka tarkasti
+Tasapainoinen
+Perusteellinen
+Valitset, kuka ajattelee milläkin mallilla.
+Miten Colleo kuuntelee ja puhuu.
+Colleo itse
+Suunnittelee, vastaa ja käyttää Maciasi
+Malli, jolle puhut.
+Kuka tarkistaa työn
+Ei testattu: {0}
+Kaikki pyytämäsi ei ole vielä mukana
+Testattu
+Ei testattu
+Colleo ajoi testin itse ja se meni läpi.
+Mitään ei voitu ajaa tämän vaiheen todentamiseksi.
+Koordinaattori testaa työtä
+Koordinaattori kokeili kaikkea pyytämääsi, ja se toimii
+Koordinaattori testasi työn: {0}/{1} asiaa on oikein
+Toimii
+Puuttuu
+#1841
+Ei voitu testata
+Minimaalinen
+Matala
+Keskitaso
+Korkea
+Erittäin korkea
+Maksimi
+Koordinaattori ei voinut testata työtä
+Suunnittelee Antigravity-tilauksellasi agy CLI:n kautta, aina valitsemallasi mallilla. Ei API-avainta.
+Käyttää omaa Antigravity CLI:täsi (agy login), ei API-avainta
+Suositus. Noin {0} Mt, Ardialta ja Colleolta.
+Automaattinen
+Tiimisi valitsee moottorin kullekin sivustolle ja pitää kirjautumisesi molemmissa.
+Tuo toisesta selaimesta: kirjanmerkit, historia, salasanat ja kirjautumiset
+Tuo…
+Tuo valitsemalla valikkoriviltä Ardia › Tuo toisesta selaimesta, kun ikkuna on edessä.
+{0} siirsi tämän sivun Ardiaasi ja odottaa sinua.
+{0} odottaa. Klikkaa ja kirjoita tähän.
+{0} jatkaa tästä
+Sulje näyttämö. Työ jatkuu.
+#1861
+Sulje näyttämö
+Live-sivu. Klikkaa ja kirjoita käyttääksesi sitä.
+Askelpalautin
+Käytä tätä sivua itse
+Eri mallit
+Kukin kollega alla valitun mukaan
+Yksi valinta koko tiimille. Voit silti muuttaa yksittäistä kollegaa tai suunnitelman vaihetta.
+Tekijä
+Tämän vaiheen malli
+Sama kuin aina
+Vaihda tämän vaiheen tekijä tai malli
+tätä vaihetta tai kollegaa ei enää ole
+tämä vaihe on jo valmis
+{0} työstää tätä nyt. Mallin voi vaihtaa, kollegaa ei

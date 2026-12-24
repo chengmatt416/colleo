@@ -168,6 +168,9 @@ public final class BuddyModel: ObservableObject {
     var lastStateChange: Double = 0
     var errorStart: Double?
     var stateReset: Double?
+    /// What the brain last said it is doing. It says it once, so a notice shown
+    /// during a job goes back to this and not to idle: the way to stop stays.
+    var told: (state: BuddyState, text: String) = (.idle, "")
     var rawLevel: Double = 0
 
     public init() {
@@ -181,12 +184,17 @@ public final class BuddyModel: ObservableObject {
 
     public func setLabel(_ label: String, detail: String? = nil) {
         let s = BuddyState(label: label)
+        let text = s == .working ? String((detail ?? label).prefix(28)) : (s == .idle ? "" : label)
+        told = (s, text)
         // Don't let an immediate post-task idle label wipe a freshly surfaced error
         // before the user has had a chance to read it.
         if s == .idle, state == .error, let started = errorStart, Self.now - started < 4.0 {
             return
         }
-        set(state: s, text: s == .working ? String((detail ?? label).prefix(28)) : (s == .idle ? "" : label))
+        set(state: s, text: text)
+        // The brain says this for a stop too. A real pause follows with its own
+        // word (the run state), which keeps it; a stop is over after a moment.
+        if s == .paused { stateReset = Self.now + 4 }
     }
 
     public func set(state s: BuddyState, text: String? = nil) {
@@ -227,6 +235,17 @@ public final class BuddyModel: ObservableObject {
     }
 
     /// A few plain words on the pill: 40 characters at most, never cut mid-word.
+    /// A notice was up long enough: back to the job that still runs, else idle.
+    func afterNotice() {
+        switch told.state {
+        case .thinking, .working: set(state: told.state, text: told.text)
+        default: set(state: .idle, text: "")
+        }
+    }
+
+    /// Stopped, or no longer connected: no job to go back to after a notice.
+    public func jobEnded() { told = (.idle, "") }
+
     public func showError(_ text: String) { set(state: .error, text: CompanionNotice.fit(text)) }
 
     public func say(_ text: String) { bubble = Bubble(text: text, style: .say, start: Self.now) }
@@ -685,7 +704,7 @@ public final class BuddyModel: ObservableObject {
         } else {
             p.shake = 0
         }
-        if let r = stateReset, t > r { stateReset = nil; set(state: .idle, text: "") }
+        if let r = stateReset, t > r { stateReset = nil; afterNotice() }
         if let b = bubble, b.expired(at: t) { bubble = nil }
         if let c = confirm, c.remaining(at: t) <= 0 { answerConfirm(false) }  // time-out means no
         if let d = decision, d.remaining(at: t) <= 0 { answerDecision(nil) }  // time-out cancels

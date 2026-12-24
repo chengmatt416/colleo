@@ -1772,3 +1772,197 @@ Colleo ti ascolta mentre tieni premuto il tasto per parlare, così puoi chiedere
 Colleo può trasformare la tua voce in testo con il riconoscimento vocale di Apple su questo Mac. Non viene inviato nulla.
 Colleo usa gli Eventi Apple per controllare le app sul tuo Mac quando glielo chiedi.
 Colleo usa Accessibilità per premere pulsanti e scrivere nelle app al posto tuo, e si ferma appena tocchi il mouse o la tastiera.
+Come dovrebbe funzionare Colleo?
+Colleo Browser
+Non ancora disponibile per questo computer.
+Download in corso. Puoi continuare nel frattempo.
+È disponibile una nuova versione da installare.
+Installato. Il tuo team lo usa per i siti web.
+Consigliato. Circa {0} MB, da Google e Colleo.
+Interrompe il download
+Installa
+Aggiorna Colleo Browser
+Installa Colleo Browser
+#1701
+Scarica il browser che il tuo team usa per i siti web
+Più veloce sui siti web
+Colleo legge le pagine direttamente invece di guardare le immagini dello schermo.
+Lavora in background
+Il tuo browser e il tuo mouse restano tuoi.
+Chiede prima di ogni azione definitiva
+Invii, acquisti, pubblicazioni ed eliminazioni attendono la tua conferma.
+Sa solo ciò che gli dai
+Parte senza accessi. In Impostazioni puoi accedere o copiare singoli accessi dal tuo browser.
+Quale browser usa il tuo team
+Un browser tutto suo in background, separato dal tuo.
+Il mio Ardia
+Funziona nel browser Ardia che usi, con i tuoi accessi. Consenti prima il comando ardia nelle impostazioni di Ardia.
+I siti web vengono usati sul tuo schermo, come qualsiasi altra app.
+Dimentica tutti gli accessi
+Dimentica ora
+Dimentica…
+Rimuovi il browser e i suoi accessi
+Siti web a cui hai effettuato l'accesso
+Chiudi la finestra quando hai finito, così il tuo team può continuare.
+#1721
+Accedi tu stesso, in una finestra che nessun altro può vedere o controllare
+Accedi…
+Copia singoli accessi dal tuo browser
+Copiati: {0}. Alcuni siti potrebbero comunque chiederti di accedere di nuovo.
+Il tuo team può usare ogni sito web a cui hai effettuato l'accesso qui. Gli accessi restano in una cartella privata su questo Mac, non nel Portachiavi. Attiva FileVault così nessuno potrà leggerli dal disco.
+Copia accessi
+Nessun browser trovato da cui Colleo possa copiare. Safari e Firefox non sono supportati.
+Da quale browser copiare?
+Quali siti web può usare il tuo team al posto tuo?
+Scegli solo ciò che serve per un'attività. Meglio escludere la banca e l'email principale.
+Cerca siti web
+Copia {0} accessi
+macOS ti chiederà la password per aprire la chiave di {0}. Colleo non vede mai questa password. Nulla cambia in {1}.
+Il browser di Colleo
+Apri questa pagina in una finestra
+Tutti i passaggi completati. Pratica, facoltativa.
+Dagli un browser
+Facoltativo, ma consigliato. Il tuo team ottiene un browser tutto suo per i siti web.
+Dove il tuo team lavora sui siti web.
+Consigliato. Scaricato una sola volta.
+#1741
+Usa la versione WebKit più leggera, senza download
+Usa la versione WebKit
+Usa il motore già presente su questo Mac
+Cambio motore. I tuoi accessi vengono mantenuti.
+Motore
+Funziona con la maggior parte dei siti web.
+Funziona con la maggior parte dei siti web. Circa {0} MB da scaricare.
+Già su questo Mac e usa molta meno memoria. Alcuni siti web potrebbero comportarsi diversamente.
+I tuoi accessi vengono mantenuti quando cambi motore. Le pagine restano a riposo quando nessuno le usa, per risparmiare memoria e batteria.
+Aggiungi Colleo a questo dispositivo
+Icona dedicata, schermo intero e notifiche
+Pagina su
+Pagina giù
+Mentre scrivi
+Scrivi prima
+Tasti freccia
+Opzioni tastiera
+Nascondi questi tasti
+Mostra i tasti
+Apri Colleo dalla schermata Home e inserisci lì il codice del tuo Mac.
+#1761
+Scorri verso il basso e tocca “Aggiungi alla schermata Home”. Se non c’è, tocca prima “Vedi altro”.
+Lascia attivo “Apri come app web” e tocca Aggiungi.
+Questa pagina è aperta dentro un’altra app. Aprila in Safari: tocca il menu di questa app e scegli di aprirla nel browser.
+Tocca Condividi.
+Tocca Condividi, accanto all’indirizzo.
+Tocca Condividi in alto a destra.
+Tocca Condividi in basso. Se vedi tre puntini, toccali prima.
+Tocca i tre puntini del browser.
+Tocca “Aggiungi a schermata Home” o “Installa app”.
+Tocca Installa.
+Apri Colleo dalla schermata Home.
+Nel menu File di Safari, scegli “Aggiungi al Dock”.
+Fai clic su Aggiungi.
+Apri Colleo dal Dock.
+Fai clic sull’icona di installazione a destra dell’indirizzo.
+Fai clic su Installa.
+Colleo è installato. Aprilo dalla schermata Home.
+Colleo ha la sua icona, si apre a schermo intero e può inviarti notifiche.
+Installa Colleo
+Unito
+#1781
+Cambia lo strumento o il modello usato da {0}
+{0} lavora con {1}
+Unito nella tua cartella. Il team è ancora qui: parlaci o di' loro cosa fare dopo.
+Tieni premuto per unire nella mia cartella
+Scelto da {0}
+Quale modello dello strumento usa questo collega
+Continua a tenere premuto finché non è pieno
+Fissato · {0}
+{0} a ogni turno.
+Tieni premuto per unire
+La tua cartella cambia solo quando il pulsante è pieno.
+Nessun modello qui corrisponde. Scegline uno dal menu accanto al nome del collega.
+tieni premuto il pulsante Unisci per unire
+questo non è il nome di un modello
+Mostra solo come funziona
+{0}, la sua impostazione
+Non configurato
+Cerca o scrivi il nome di un modello
+La tua impostazione in {0}
+Il modello che hai configurato lì.
+#1801
+Usa “{0}”
+Esattamente questo nome.
+Questo servizio non ha fornito alcun elenco. Scrivi il nome di un modello qui sopra.
+Nessun elenco ancora. Apparirà appena lo strumento risponde.
+Scelto ora
+Solo testo
+Ragiona
+{0} non è configurato su questo Mac.
+Installalo o accedi in Impostazioni > Colleghi, poi i suoi modelli appariranno qui.
+Salva la sua chiave API in Impostazioni > Modelli, poi i suoi modelli appariranno qui.
+Nulla cambia senza di te
+Ancora nessun collega. Aggiungine uno in Colleghi.
+Quando quel piano è esaurito
+Ogni passaggio conta solo se il suo test passa su questo Mac. Nessun altro lo controlla.
+Il coordinatore esegue un test anche dopo ogni passaggio completato. Risultato migliore, ma consuma di più il tuo piano.
+Ogni passaggio richiede un test superato e alla fine il coordinatore prova tutto ciò che hai chiesto e rimanda indietro ciò che manca.
+Coordinatore
+Non ha svolto il lavoro e non si fida di nessuno. Un modello diverso da quello del tuo team trova di più.
+Come il team
+Il modello del primo collega
+#1821
+Con quanta attenzione
+Bilanciato
+Accurato
+Scegli tu chi ragiona con quale modello.
+Come Colleo ascolta e parla.
+Colleo stesso
+Pianifica, risponde e usa il tuo Mac
+Il modello con cui parli.
+Chi controlla il lavoro
+Non testato: {0}
+Non c'è tutto quello che hai chiesto
+Testato
+Non testato
+Colleo ha eseguito il test da solo ed è passato.
+Non è stato possibile eseguire nulla per verificare questo passaggio.
+Il coordinatore sta testando il lavoro
+Il coordinatore ha provato tutto ciò che hai chiesto e funziona
+Il coordinatore ha testato il lavoro: {0} su {1} cose sono giuste
+Funziona
+Manca
+#1841
+Impossibile testare
+Minimo
+Basso
+Medio
+Alto
+Molto alto
+Massimo
+Il coordinatore non ha potuto testare il lavoro
+Piani con il tuo abbonamento Antigravity tramite la CLI agy, sempre con il modello che scegli. Nessuna chiave API.
+Usa la tua CLI Antigravity (agy login), nessuna chiave API
+Consigliato. Circa {0} MB, da Ardia e Colleo.
+Automatico
+Il tuo team sceglie il motore per ogni sito web e mantiene i tuoi accessi in entrambi.
+Importa da un altro browser: segnalibri, cronologia, password e accessi
+Importa…
+Per importare, scegli Ardia › Importa da un altro browser nella barra dei menu mentre la finestra è in primo piano.
+{0} ha spostato questa pagina in Ardia e ti aspetta.
+{0} aspetta. Fai clic e scrivi proprio qui.
+{0} continua da qui
+Chiudi lo stage. Il lavoro continua.
+#1861
+Chiudi lo stage
+La pagina in diretta. Fai clic e scrivi per usarla.
+Indietro
+Usa tu questa pagina
+Modelli diversi
+Ogni collega come scelto qui sotto
+Una scelta per tutto il team. Puoi comunque cambiare ogni collega o un singolo passaggio di un piano.
+Chi lo fa
+Modello per questo passaggio
+Come sempre
+Cambia chi fa questo passaggio o il relativo modello
+quel passaggio o collega non c'è più
+quel passaggio è già completato
+{0} ci sta lavorando ora. È possibile cambiare modello, ma non collega

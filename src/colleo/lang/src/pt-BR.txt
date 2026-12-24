@@ -1772,3 +1772,197 @@ O Colleo escuta enquanto você segura a tecla de falar para que você possa pedi
 O Colleo pode transformar sua voz em texto usando o reconhecimento de fala da Apple neste Mac. Nada é enviado para fora.
 O Colleo usa o Apple Events para controlar apps no seu Mac quando você pedir.
 O Colleo usa a Acessibilidade para clicar em botões e digitar em apps para você, e para parar assim que você tocar no mouse ou no teclado.
+Como o Colleo deve funcionar?
+Navegador do Colleo
+Ainda não disponível para este computador.
+Baixando. Você pode continuar enquanto isso.
+Uma versão mais nova está pronta para instalar.
+Instalado. Sua equipe o usa para sites.
+Recomendado. Cerca de {0} MB, do Google e do Colleo.
+Interrompe o download
+Instalar
+Atualizar o Navegador do Colleo
+Instalar o Navegador do Colleo
+#1701
+Baixa o navegador que sua equipe usa para sites
+Mais rápido em sites
+O Colleo lê as páginas diretamente em vez de olhar imagens da sua tela.
+Funciona em segundo plano
+Seu próprio navegador e seu mouse continuam seus.
+Pergunta antes de algo permanente
+Enviar, comprar, publicar e apagar aguardam o seu sim.
+Sabe apenas o que você der
+Começa desconectado. Nos Ajustes, você pode iniciar sessão ou copiar sessões individuais do seu navegador.
+Qual navegador sua equipe usa
+Seu próprio navegador em segundo plano, separado do seu.
+Meu Ardia
+Funciona no navegador Ardia que você usa, com suas sessões de lá. Permita o comando ardia nos ajustes do Ardia primeiro.
+Os sites são usados na sua tela, como qualquer outro app.
+Esquecer todas as sessões
+Esquecer agora
+Esquecer…
+Remover o navegador e suas sessões
+Sites com sessão iniciada
+Feche a janela quando terminar para que sua equipe possa continuar.
+#1721
+Inicie sessão você mesmo, em uma janela que ninguém mais pode ver ou controlar
+Iniciar sessão…
+Copiar sessões individuais do seu navegador
+Copiadas: {0}. Alguns sites ainda podem pedir para você iniciar sessão novamente.
+Sua equipe pode usar todos os sites em que você iniciou sessão aqui. As sessões ficam em uma pasta privada neste Mac, não nas Chaves. Ative o FileVault para que ninguém possa lê-las do disco.
+Copiar sessões
+Não foi encontrado nenhum navegador do qual o Colleo possa copiar. Safari e Firefox não são compatíveis.
+Copiar de qual navegador?
+Quais sites sua equipe pode usar como você?
+Escolha apenas o que uma tarefa precisa. Melhor deixar seu banco e seu e-mail principal de fora.
+Buscar sites
+Copiar {0} sessões
+O macOS pedirá sua senha para abrir a chave de {0}. O Colleo nunca vê essa senha. Nada muda no {1}.
+Navegador do Colleo
+Abrir esta página em uma janela
+Todas as etapas concluídas. Prática opcional.
+Dê um navegador a ele
+Opcional e recomendado. Sua equipe ganha seu próprio navegador para sites.
+Onde sua equipe trabalha em sites.
+Recomendado. Baixado uma vez.
+#1741
+Usar a versão mais leve do WebKit, sem baixar nada
+Usar a versão WebKit
+Usa o mecanismo que já está neste Mac
+Alterando o mecanismo. Seus logins vão junto.
+Mecanismo
+Funciona na maioria dos sites.
+Funciona na maioria dos sites. Cerca de {0} MB para baixar.
+Já está neste Mac e usa muito menos memória. Alguns sites podem se comportar de forma diferente.
+Seus logins vão junto quando você altera o mecanismo. As páginas descansam enquanto ninguém as usa, para economizar memória e bateria.
+Coloque o Colleo neste dispositivo
+Ícone próprio, tela cheia e notificações
+Página acima
+Página abaixo
+Ao digitar
+Escrever antes
+Teclas de seta
+Opções do teclado
+Ocultar estas teclas
+Mostrar as teclas
+Abra o Colleo pela Tela de Início e digite lá o código do seu Mac.
+#1761
+Role para baixo e toque em “Adicionar à Tela de Início”. Se não aparecer, toque em “Ver Mais” antes.
+Deixe “Abrir como App da Web” ativado e toque em Adicionar.
+Esta página está aberta dentro de outro app. Abra no Safari: toque no menu deste app e escolha abrir no navegador.
+Toque em Compartilhar.
+Toque em Compartilhar, ao lado do endereço.
+Toque em Compartilhar no canto superior direito.
+Toque em Compartilhar na parte inferior. Se vir três pontos, toque neles antes.
+Toque nos três pontos do seu navegador.
+Toque em “Adicionar à tela inicial” ou “Instalar app”.
+Toque em Instalar.
+Abra o Colleo pela Tela de Início.
+No menu Arquivo do Safari, escolha “Adicionar ao Dock”.
+Clique em Adicionar.
+Abra o Colleo pelo Dock.
+Clique no ícone de instalar à direita do endereço.
+Clique em Instalar.
+O Colleo está instalado. Abra pela Tela de Início.
+O Colleo ganha um ícone próprio, abre em tela cheia e pode enviar notificações.
+Instalar o Colleo
+Mesclado
+#1781
+Alterar a ferramenta ou o modelo que {0} usa
+{0} usa {1}
+Mesclado na sua pasta. A equipe continua aqui: converse com eles ou diga o que vem a seguir.
+Segure para mesclar na minha pasta
+Escolhido por {0}
+Qual modelo da ferramenta este colega usa
+Continue segurando até preencher
+Fixado · {0}
+{0} em cada turno.
+Segure para mesclar
+Sua pasta só muda quando o botão estiver preenchido.
+Nenhum modelo aqui corresponde a isso. Escolha um no menu ao lado do nome do colega.
+segure o botão de mesclar para mesclar
+esse não é o nome de um modelo
+Só mostra como funciona
+{0}, ajuste dele
+Não configurado
+Buscar ou digitar nome do modelo
+Seu ajuste em {0}
+O modelo que você configurou lá.
+#1801
+Usar “{0}”
+Exatamente este nome.
+Este serviço não enviou uma lista. Digite o nome de um modelo acima.
+Sem lista ainda. Ela aparece assim que a ferramenta responder.
+Escolhido agora
+Só texto
+Pensa
+{0} não está configurado neste Mac.
+Instale ou inicie sessão em Ajustes > Colegas para ver os modelos aqui.
+Salve a chave de API em Ajustes > Modelos para ver os modelos aqui.
+Nada muda sem você
+Nenhum colega ainda. Adicione um em Colegas.
+Quando o plano acabar
+Cada etapa só conta quando o próprio teste passa neste Mac. Ninguém mais confere.
+O coordenador também testa após cada etapa concluída. Melhor resultado, e consome mais do seu plano.
+Cada etapa precisa passar no teste e, no final, o coordenador testa tudo o que você pediu e devolve o que faltar.
+Coordenador
+Não fez nada do trabalho e não confia em ninguém. Um modelo diferente do da sua equipe encontra mais.
+Igual ao da equipe
+O modelo do primeiro colega
+#1821
+Nível de cuidado
+Equilibrado
+Minucioso
+Você escolhe quem pensa com qual modelo.
+Como o Colleo ouve e fala.
+O próprio Colleo
+Planeja, responde e usa seu Mac
+O modelo com quem você conversa.
+Quem confere o trabalho
+Não testado: {0}
+Nem tudo o que você pediu está lá
+Testado
+Não testado
+O Colleo rodou o teste sozinho e passou.
+Não foi possível rodar nada para comprovar esta etapa.
+O coordenador está testando o trabalho
+O coordenador testou tudo o que você pediu, e funciona
+O coordenador testou o trabalho: {0} de {1} itens estão certos
+Funciona
+Faltando
+#1841
+Não pôde ser testado
+Mínimo
+Baixo
+Médio
+Alto
+Muito alto
+Máximo
+O coordenador não pôde testar o trabalho
+Planeja com sua assinatura do Antigravity pela agy CLI, sempre com o modelo que você escolher. Sem chave de API.
+Usa sua própria Antigravity CLI (agy login), sem chave de API
+Recomendado. Cerca de {0} MB, da Ardia e do Colleo.
+Automático
+Sua equipe escolhe o mecanismo para cada site e mantém seus logins nos dois.
+Importar de outro navegador: favoritos, histórico, senhas e logins
+Importar…
+Para importar, escolha Ardia › Importar de Outro Navegador na barra de menus com a janela na frente.
+{0} moveu esta página para o seu Ardia e está esperando por você.
+{0} está esperando. Clique e digite aqui.
+{0} continua daqui
+Fechar o palco. O trabalho continua.
+#1861
+Fechar o palco
+A página ao vivo. Clique e digite para usar.
+Apagar
+Usar esta página você mesmo
+Modelos diferentes
+Cada colega conforme escolhido abaixo
+Uma escolha para toda a equipe. Você ainda pode mudar cada colega ou uma única etapa de um plano.
+Quem faz
+Modelo para esta etapa
+O mesmo de sempre
+Mudar quem faz esta etapa ou o modelo dela
+esta etapa ou colega não está mais lá
+esta etapa já foi concluída
+{0} está trabalhando nisso agora. Outro modelo é possível, outro colega não

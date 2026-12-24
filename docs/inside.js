@@ -1,4 +1,4 @@
-// What Colleo does and what it needs, after the game. Every feature is acted out by the same orbs.
+// What Colleo does and what it needs, under the first screen. Every feature is acted out by the same orbs.
 (() => {
 const box = $(".inside"), put = (tag, cls, ...kids) => { const e = el(tag, cls); e.append(...kids.flat().filter((k) => k != null)); return e; };
 const T = (tag, s, cls = "") => el(tag, cls, t(s));
@@ -10,6 +10,14 @@ const FEATURES = [
   ["In your apps", "It clicks and types in the apps you have, in a window behind yours. Your own pointer stays free.", (b) => {
     const a = el("i", "in"), c = el("i", "in"), go = T("em", "Send"), back = put("div", "app far", T("strong", "Invoice"), a, c, go), front = put("div", "app near", T("strong", "Your work"), el("i", "ln"), el("i", "ln"), el("i", "ln")), o = put("b", "hand", orb(1)), you = put("b", "you", svg("M5 3l14 8-6 2-3 6z"));
     b.append(back, front, o, you); later(700, () => o.classList.add("a")); type(a, "Studio North", 1200); later(1900, () => o.classList.add("b")); type(c, "$240", 2400, 90); later(3000, () => o.classList.add("c")); later(3700, () => { go.classList.add("ok"); go.textContent = t("Sent"); });
+  }],
+  ["In a browser of its own", "Websites open in the background, several at once. For a sign-in or a payment it hands the page to you, then goes on.", (b) => {
+    const tabs = ["Oven shops", "Prices", "Reviews"].map((s, n) => { const x = put("div", "tabw", el("i"), T("strong", s), el("i", "ln"), el("i", "ln"), el("i", "ln"), orb(n, "busy")); x.style.setProperty("--i", n); return x; }), note = put("div", "handed", orb(1, "stuck"), T("strong", "Please sign in, then I go on.")), ok = btn("go", t("Done"), () => { Sound.yes(); ok.disabled = true; note.classList.add("ok"); $("strong", note).textContent = t("Thank you. Your password stayed yours."); $(".orb", note).className = "orb blue"; });
+    note.append(ok); b.append(put("div", "tabsw", tabs)); later(1700, () => b.append(note));
+  }],
+  ["The model you want", "Choose one for the whole team, for one colleague, or for a single step. Colleo never changes it by itself.", (b) => {
+    const M = [["Opus 5.6", "Claude Code"], ["Gemini Neon High", "AGY"], ["GPT", "Codex"], ["Sonnet 5.6", "Claude Code"]];
+    b.append(put("ul", "models", ["Design the page", "Find the photos", "Add prices and orders"].map((s, n) => { let k = n; const name = el("strong"), plan = el("small"), show = () => { [name.textContent, plan.textContent] = M[k]; }, p = btn("model", null, () => { k = (k + 1) % M.length; Sound.press(); show(); }); show(); p.append(name, plan); const li = put("li", "", orb(n), T("span", s), p); li.style.setProperty("--i", n); return li; })));
   }],
   ["Quick call", "One press opens a line that stays open. Talk, interrupt, change your mind. Colleo sorts it out until you hang up.", (b) => {
     const cap = T("span", "I’m here. Just talk, I’ll sort it out."), list = el("div", "said"); b.append(put("div", "bar oncall", orb(0, "talk"), cap, el("time", "", "0:07"), put("i", "round red", svg("M4 14c4-4 12-4 16 0l-2 3-4-1v-3h-4v3l-4 1z"))), list);
@@ -49,7 +57,7 @@ function features() {
     if (small.matches) list.scrollTo({ left: names[i].offsetLeft - list.clientWidth / 2 + names[i].offsetWidth / 2, behavior: calm.matches ? "auto" : "smooth" });
     if (was >= 0 && was !== i && !calm.matches) { const [a, c] = spot(was), f = []; for (let n = 0; n <= 12; n++) { const p = n / 12, h = 46 * Math.sin(Math.PI * p); f.push({ transform: `translate(${a + (x - a) * p - (small.matches ? 0 : h * 0.5)}px, ${c + (y - c) * p - (small.matches ? h : 0)}px)` }); } rider.animate(f, { duration: 420, easing: "cubic-bezier(.45, 0, .55, 1)" }); }
   }
-  const s = put("section", "does", T("h2", "What it does all day"), put("div", "both", list, put("div", "side", show, say)));
+  const s = put("section", "does", T("h2", "What they do all day"), put("div", "both", list, put("div", "side", show, say)));
   s.play = () => at < 0 && pick(0); s.again = () => at >= 0 && pick(at); return s;
 }
 
@@ -68,16 +76,19 @@ function plans() {
   return put("section", "plans", T("h2", "What do you already pay for?"), T("p", "Colleo uses that. You choose the order."), row, out);
 }
 
+// ---- The minute as the boss: the whole thing, played through.
+function trial() { return put("section", "trial", T("h2", "Be the boss for a minute"), T("p", "Pick a job. Your team does it right here, and you make the calls."), put("div", "staff", orb(0), orb(1), orb(2)), el("div", "jobs")); }
+
 // ---- The last word: press Esc twice, here too.
 let esc = () => {};
 function word() {
   const crew = put("div", "loose", [0, 1, 2].map((i) => put("b", "runner", orb(i, "busy")))), h = T("h2", "Esc twice stops everything"), key = btn("key", "esc", () => press()), tip = T("p", "Try it. Press the key twice.", "try"); let last = 0, off = false;
   const press = () => { const now = Date.now(); key.classList.remove("hit"); void key.offsetWidth; key.classList.add("hit"); Sound.press(); if (off) { off = false; } else if (now - last < 1000) { off = true; Sound.done(); } last = off ? 0 : now; s.classList.toggle("off", off); $$(".orb", crew).forEach((o, i) => (o.className = `orb ${TINT[i]} ${off ? "stuck" : "busy"}`)); tip.textContent = t(off ? "All stopped. Press once more to go on." : "Try it. Press the key twice."); };
-  const s = put("section", "word", h, crew, put("div", "keys", key, tip), put("ul", "facts", [["A merge always waits for you", "Colleagues work in copies. Your folder changes only when you press Merge."], ["You choose how much it asks", "Permission mode asks before it sends, deletes, pays or signs in. Auto mode, the default, does not."], ["We don’t watch", "No telemetry and no account. Your screen goes only to the AI you picked."]].map(([a, b]) => put("li", "", T("strong", a), T("span", b)))));
+  const s = put("section", "word", h, crew, put("div", "keys", key, tip), put("ul", "facts", [["Done means tested", "Colleo runs the test of every step itself. A coordinator who did none of the work then tries everything you asked for."], ["A merge always waits for you", "Colleagues work in copies. Your folder changes only when you press Merge."], ["You choose how much it asks", "Permission mode asks before it sends, deletes, pays or signs in. Auto mode, the default, does not."], ["We don’t watch", "No telemetry and no account. Your screen goes only to the AI you picked."]].map(([a, b]) => put("li", "", T("strong", a), T("span", b)))));
   esc = press; return s;
 }
 
-const SPECS = [["Version", "0.4.1"], ["Price", "Free and open source (MIT)"], ["Mac", "macOS 14 or later, Apple silicon"], ["Download", "151 MB"], ["iPhone and iPad", "Web app on the Home Screen, with notifications and Apple Pencil"], ["Second screen", "iPad over Sidecar, no server needed"], ["Windows and Linux", "Preview with fewer features, on GitHub"], ["AI plans", "ChatGPT, Claude, Google AI"], ["AI keys", "OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek and more"], ["On your own Mac", "Ollama, LM Studio, vLLM"], ["Voice to text", "Built into macOS, or a downloaded model. Up to 99 languages"], ["Team", "Up to 8 colleagues, as many projects as you like"], ["Works with other agents", "MCP server for Claude Code, Codex and Cursor"]];
+const SPECS = [["Version", "0.8.0"], ["Price", "Free and open source (MIT)"], ["Mac", "macOS 14 or later, Apple silicon"], ["Download", "143 MB"], ["iPhone and iPad", "Web app on the Home Screen, with notifications and Apple Pencil"], ["Battery", "The screen is read only while someone needs it"], ["Browser of its own", "Optional download, built on Ardia"], ["Second screen", "iPad over Sidecar, no server needed"], ["Windows and Linux", "Preview with fewer features, on GitHub"], ["AI plans", "ChatGPT, Claude, Google AI"], ["AI keys", "OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek and more"], ["On your own Mac", "Ollama, LM Studio, vLLM"], ["Voice to text", "Built into macOS, or a downloaded model. Up to 99 languages"], ["Team", "Up to 8 colleagues, as many projects as you like"], ["Works with other agents", "MCP server for Claude Code, Codex and Cursor"]];
 function specs() {
   const list = el("dl"); SPECS.forEach(([k, v]) => list.append(put("div", "", T("dt", k), T("dd", v))));
   const site = "/", repo = "https://github.com/chengmatt416/colleo", links = [["Account", site + "account"], ["Privacy", site + "privacy/"], ["Terms", site + "terms/"], ["What leaves your computer", site + "what-leaves-your-computer/"], ["Source code", repo], ["All downloads", repo + "/releases/latest"]].map(([n, u]) => { const a = T("a", n); a.href = u; return a; });
@@ -85,17 +96,17 @@ function specs() {
   return put("section", "specs", T("h2", "The small print, in large print"), list, put("div", "last", get, put("nav", "", links), T("small", "Colleo is not affiliated with OpenAI, Anthropic, Google, Apple or Cloudflare.")));
 }
 
-const scroller = $(".end"), head = $("header"); let parts = [];
-function draw() { clear(); parts = [features(), plans(), word(), specs()]; box.replaceChildren(...parts); watch(); tint(); }
+const scroller = $(".home"), head = $("header"); let parts = [];
+function draw() { clear(); parts = [features(), trial(), plans(), word(), specs()]; box.replaceChildren(...parts); offers(); watch(); tint(); }
 let eyes; function watch() { eyes?.disconnect(); eyes = new IntersectionObserver((es) => es.forEach((e) => { e.target.classList.toggle("seen", e.isIntersecting || e.target.classList.contains("seen")); e.target.classList.toggle("inview", e.isIntersecting); if (e.isIntersecting && e.target.play) e.target.play(); }), { root: scroller, threshold: 0.12 }); parts.forEach((p) => eyes.observe(p)); }
-function tint() { const under = body.dataset.at === "end" ? [...parts].reverse().find((p) => p.getBoundingClientRect().top <= 34) : null; body.toggleAttribute("data-deep", (scroller.scrollTop > 60 || scroller.classList.contains("skip")) && body.dataset.at === "end"); head.style.background = under ? getComputedStyle(under).backgroundColor : ""; head.classList.toggle("dark", !!under?.classList.contains("word")); }
+function tint() { const on = body.dataset.at === "home", under = on ? [...parts].reverse().find((p) => p.getBoundingClientRect().top <= 34) : null; body.toggleAttribute("data-deep", on && !!parts[0] && parts[0].getBoundingClientRect().top < innerHeight * 0.4); head.style.background = under ? getComputedStyle(under).backgroundColor : on && scroller.scrollTop > 20 ? "var(--sky)" : ""; head.classList.toggle("dark", !!under?.classList.contains("word")); }
 scroller.addEventListener("scroll", tint, { passive: true }); new MutationObserver(tint).observe(body, { attributeFilter: ["data-at"] });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && body.dataset.at === "end" && parts[2]?.classList.contains("inview")) esc(); });
-$(".cue").onclick = () => box.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
-$(".all").onclick = () => { away(); scroller.classList.add("skip"); body.dataset.at = "end"; scroller.scrollTop = 0; };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && body.dataset.at === "home" && parts[3]?.classList.contains("inview")) esc(); });
+const see = (n) => { away(); body.dataset.at = "home"; parts[n].scrollIntoView({ behavior: "instant" }); };
+$(".cue").onclick = () => see(0); window.seeAll = () => see(0);
 window.drawInside = draw; draw();
 // Version and size come from the release itself.
 fetch("/download/latest.json").then((r) => r.json()).then((d) => { SPECS[0][1] = d.version; SPECS.find((s) => s[0] === "Download")[1] = `${Math.round(d.size / 1e6)} MB`; draw(); }).catch(() => {});
 // Addresses of the old page: /#download, /#pricing, /#security
-if (location.hash === "#download") setup(); else if (["#pricing", "#security", "#everything"].includes(location.hash)) $(".all").click();
+if (location.hash === "#download") setup(); else if (location.hash === "#try") see(1); else if (location.hash === "#pricing") see(2); else if (location.hash === "#security") see(3); else if (location.hash === "#everything") see(0);
 })();

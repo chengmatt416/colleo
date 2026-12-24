@@ -78,16 +78,17 @@ func spoken(_ step: OnboardingStep, _ state: AppState) async -> [OBAccessibility
 
 /// What each screen must give VoiceOver, controls and text.
 let expectedLabels: [OnboardingStep: [String]] = [
-    .agent: ["Step 1 of 4: Agent", "Pick your agent", "See it work first: try scroll down", "Signed in on this Mac", "Use ChatGPT", "Check again",
+    .agent: ["Step 1 of 5: Agent", "Pick your agent", "See it work first: try scroll down", "Signed in on this Mac", "Use ChatGPT", "Check again",
              "Configure manually", "Just looking? Use the Demo model", "Skip", "Continue"],
-    .share: ["Step 1 of 4: Agent, what is sent", "What is sent, and to whom", "Colleo sends your screen",
+    .share: ["Step 1 of 5: Agent, what is sent", "What is sent, and to whom", "Colleo sends your screen",
              "Share: Whole screen", "Share: Private mode: one app", "Back", "I understand"],
-    .permissions: ["Step 2 of 4: Permissions", "Let Colleo see, hear and act", "Accessibility: ", "Screen Recording: ",
+    .permissions: ["Step 2 of 5: Permissions", "Let Colleo see, hear and act", "Accessibility: ", "Screen Recording: ",
                    "Microphone: ", "Back", "Continue"],
-    .voice: ["Step 3 of 4: Voice", "Talk to it", "to talk, in any app", "Speech to text", "Download Parakeet v3",
+    .voice: ["Step 3 of 5: Voice", "Talk to it", "to talk, in any app", "Speech to text", "Download Parakeet v3",
              "Cloud speech to text", "Also speak replies", "Reply voice: On this Mac", "Reply voice: OpenAI",
              "Play a test reply", "Skip", "Continue"],
-    .team: ["Step 4 of 4: Team", "Meet your team", "Name", "Good at", "Colour: coral", "Works with: ", "Add Mia", "Skip", "Continue"],
+    .browser: ["Step 4 of 5: Browser", "Give it a browser", "Install Colleo Browser", "Skip", "Continue"],
+    .team: ["Step 5 of 5: Team", "Meet your team", "Name", "Good at", "Colour: coral", "Works with: ", "Add Mia", "Skip", "Continue"],
     .practice: ["Practice, optional", "Try it safely", "Show me", "Practice: ", "on your screen", "Mode: Background",
                 "Mode: Guide", "Press Escape twice to stop everything", "to open Colleo from any app",
                 "Open Colleo at login", "Remember my recent tasks", "Back", "Done"],

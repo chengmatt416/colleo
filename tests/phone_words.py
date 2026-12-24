@@ -39,6 +39,8 @@ SCREENS = {
     "teams": "teams()",
     "new project": "projectForm()",
     "new colleague": "colleagueForm()",
+    "colleague": "colleagueForm(team().colleagues[1])",
+    "merge": "mergeSheet(team().projects[0])",
     "language": "languages()",
     "animations": "animations()",
     "notifications": "notifications()",

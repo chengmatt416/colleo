@@ -411,3 +411,26 @@ Az oldal nem található
 Ez az oldal nem létezik.
 Ugrás a kezdőlapra
 Fordítsd a telefonod álló helyzetbe
+A kész teszteltet jelent
+A Colleo minden lépés tesztjét maga futtatja. Ezután egy koordinátor, aki nem vett részt a munkában, kipróbál mindent, amit kértél.
+A Macnek mostantól kollégái vannak
+Adj a Colleo-nak egy kis feladatot vagy egy teljes projektet. Az AI-kollégái az appjaidban, a böngésződben és a fájljaidban dolgoznak, és szólnak, ha fontos.
+Próbáld ki itt
+Ingyenes és nyílt forráskódú. A már meglévő ChatGPT-, Claude- vagy Google-csomagoddal is működik.
+{a} / {b}
+#401
+Saját böngészőben
+A kívánt modell
+Mit csinálnak egész nap
+A képernyőt csak akkor olvassák, amikor valakinek szüksége van rá
+Saját böngésző
+Választható letöltés, Ardia-alapokon
+Sütőboltok
+Árak
+Vélemények
+Kérlek, jelentkezz be, aztán folytatom.
+A weboldalak a háttérben nyílnak meg, akár több is egyszerre. Bejelentkezésnél vagy fizetésnél átadja neked az oldalt, majd folytatja.
+Köszönöm. A jelszavad a tiéd maradt.
+Válassz egyet az egész csapatnak, egy kollégának vagy egyetlen lépéshez. A Colleo sosem változtatja meg magától.
+Kész. A mappádban még semmi nem változott.
+Adj nekik munkát te magad

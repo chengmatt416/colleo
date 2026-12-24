@@ -67,7 +67,7 @@ struct PlanCardView: View {
     private var review: Bool { plan.state == "review" }
     private var drafting: Bool { plan.state == "drafting" }
     private var waiting: [PlanEdit] {
-        edits ?? plan.steps.filter { $0.status == "pending" }.map { PlanEdit(id: $0.id, title: $0.title, who: $0.who) }
+        edits ?? plan.steps.filter { $0.status == "pending" }.map { PlanEdit(id: $0.id, title: $0.title, who: $0.who, engine: $0.engine, model: $0.model) }
     }
 
     var body: some View {
@@ -182,7 +182,10 @@ struct PlanCardView: View {
                         .background(RoundedRectangle(cornerRadius: 4).fill(P.ink.opacity(0.08)))
                 }
                 Spacer(minLength: 0)
-                if let who = waiting.first(where: { $0.id == s.id })?.who ?? s.who { colleague(who, for: s.id, title: title) }
+                if let who = waiting.first(where: { $0.id == s.id })?.who ?? s.who {
+                    let e = waiting.first { $0.id == s.id }
+                    colleague(who, e?.engine ?? s.engine ?? "", e?.model ?? s.model ?? "", for: s.id, title: title)
+                }
                 if let at, hovered == s.id {
                     Button { remove(at) } label: {
                         Image(systemName: "trash").font(.system(size: 11)).foregroundStyle(P.ink2)
@@ -217,28 +220,27 @@ struct PlanCardView: View {
         }
     }
 
-    /// Who does the step; a click gives it to someone else.
-    private func colleague(_ who: String, for id: String, title: String) -> some View {
-        let c = state.team.colleague(who)
-        return Menu {
-            ForEach(state.team.colleagues) { o in
-                Button("\(o.name)\(o.role.map { $0.isEmpty ? "" : ", \($0)" } ?? "")") {
-                    state.holdPlan()
-                    var rows = waiting
-                    if let i = rows.firstIndex(where: { $0.id == id }) { rows[i].who = o.id }
-                    edits = rows
-                }
-            }
+    /// Who does the step, and with what when it is not their own model; a click changes both.
+    private func colleague(_ who: String, _ engine: String, _ model: String, for id: String, title: String) -> some View {
+        let c = state.team.colleague(who), own = engine.isEmpty ? "" : state.team.modelName(engine, model)
+        return StepWorkerMenu(team: state.team, who: who, engine: engine, model: model) { w, e, m in
+            state.holdPlan()
+            var rows = waiting
+            if let i = rows.firstIndex(where: { $0.id == id }) { (rows[i].who, rows[i].engine, rows[i].model) = (w, e, m) }
+            edits = rows
+            save()
         } label: {
             HStack(spacing: 7) {
-                Text(c?.name ?? "").font(.system(size: 13)).foregroundStyle(P.ink2)
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text(c?.name ?? "").font(.system(size: 13)).foregroundStyle(P.ink2)
+                    if !own.isEmpty { Text(verbatim: own).font(.system(size: 10.5, weight: .medium)).foregroundStyle(P.ink).lineLimit(1).frame(maxWidth: 130, alignment: .trailing) }
+                }
                 ColleagueOrb(color: c?.color, size: 22)
             }
             .contentShape(Rectangle())
         }
-        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
-        .help("Give this step to someone else")
         .accessibilityLabel("\(title) is done by \(c?.name ?? "nobody"). Change")
+        .accessibilityValue(own)
     }
 
     private func handle(_ id: String, at: Int?) -> some View {

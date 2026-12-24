@@ -89,6 +89,20 @@ def _no_real_speech_models(tmp_path_factory: pytest.TempPathFactory, monkeypatch
 
 
 @pytest.fixture(autouse=True)
+def _no_real_coding_tools_asked_for_models(monkeypatch: pytest.MonkeyPatch):
+    """A team brain asks Claude Code, AGY and Codex for their model lists:
+    tests never start the ones on this computer. The real function stays
+    reachable as `offered.real`."""
+    from colleo.team import models
+
+    async def nothing(*_):
+        return []
+
+    nothing.real = models.offered
+    monkeypatch.setattr(models, "offered", nothing)
+
+
+@pytest.fixture(autouse=True)
 def _acting_lock_per_test(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch):
     """A live brain takes the acting lock (safety/acting.py): each test gets
     its own, never the one in the real home folder."""
