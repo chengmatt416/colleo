@@ -80,7 +80,7 @@ const onPlan = () => ["chatgpt", "antigravity", "colleo"].includes(provider().ve
 function general() {
   const v = S.values;
   return [
-    card(h("div.line.brainline", mini(28, "cursor", { connected: "var(--ok)", unreachable: "var(--cutaway)" }[S.status]), h("span.what", h("b", `${v.provider} · ${v.model}`), h("small.short", T(STATUS[S.status]) + (S.note ? ` — ${S.note}` : ""))),
+    card(h("div.line.brainline", mini(28, "cursor", { connected: "var(--ok)", unreachable: "var(--cutaway)" }[S.status]), h("span.what", h("b", [T(v.provider), v.model].filter(Boolean).join(" · ")), h("small.short", T(STATUS[S.status]) + (S.note ? ` — ${S.note}` : ""))),
       h("span.val", btn("Change…", () => { own.pane = "models"; again(); })))),
     sect("Control", card(
       line("Input mode", null, segs(MODES, v.mode, (m) => set("mode", m), null, MODE_NOTES, ".tray")),
@@ -398,7 +398,7 @@ function colleagues() {
     c ? card(
       line("Name", null, field("name-" + c.id, c.name, "Name", (v) => { delete own["name-" + c.id]; if (v.trim()) save({ name: v.trim() }); })),
       line("Good at", null, field("role-" + c.id, c.role || "", "For example design and front end", (v) => { delete own["role-" + c.id]; save({ role: v }); })),
-      line("Colour", null, h("span.dots18", Object.keys(TINTS).map((n) => h("button" + (c.color === n ? ".on" : ""), { "aria-label": n, "aria-pressed": String(c.color === n), style: { background: TINTS[n] }, onclick: () => save({ color: n }) })))),
+      line("Colour", null, h("span.dots18", Object.keys(TINTS).map((n) => h("button" + (c.color === n ? ".on" : ""), { "aria-label": T(n), "aria-pressed": String(c.color === n), style: { background: TINTS[n] }, onclick: () => save({ color: n }) })))),
       h("div.worksbox", line("Works with", null, engineOf("works-" + c.id, c)),
         tiny("{0} reads the project folder and sends what the work needs to {1}, through your own account.", c.name, { claude: "Anthropic", agy: "Google", codex: "OpenAI" }[c.engine] || T("its maker"))),
       line("When that plan is used up", null, spare("goes-" + c.id, c)),
@@ -550,7 +550,7 @@ const PANE = { general, models: modelsPane, voice: voicePane, safety, colleagues
 
 function settings(s) {
   const pane = keep("pane", s.pane === "model" ? "models" : s.pane || "general"), rare = PANES.findIndex(([p]) => p === pane) >= RARE || own.rare;
-  const row = ([id, title]) => h("button" + (id === pane ? ".on" : ""), { "aria-current": id === pane ? "page" : null, onclick: () => { own.pane = id; post("pane", { id }); again(); } }, h("i", sym(ICONS[id], 13, id === pane ? "semibold" : "medium")), T(title));
+  const row = ([id, title]) => h("button" + (id === pane ? ".on" : ""), { "aria-current": id === pane ? "page" : null, onclick: () => { own.pane = id; post("pane", { id }); again(); } }, h("i", sym(ICONS[id], 13, id === pane ? "semibold" : "medium")), h("span", { title: T(title) }, T(title)));
   const [, title, sub] = PANES.find(([p]) => p === pane);
   return [
     h("div.side", h("div.brand", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("span", h("b", "Colleo"), h("small", T(STATUS[s.status])))),
