@@ -16,7 +16,7 @@ def kit(tmp_path, monkeypatch):
     exe = tmp_path / "colleo-browse"
     exe.write_text("#!/bin/sh\n")
     exe.chmod(0o755)
-    monkeypatch.setenv("COLLEO_BROWSE", str(exe))
+    monkeypatch.setenv("COLLEO_BROWSE_PROGRAM", str(exe))
     return exe
 
 
@@ -24,7 +24,7 @@ def test_the_package_brings_the_control_program(kit, tmp_path, monkeypatch):
     assert install.supported() and install.program(install.KIT, tmp_path) == kit
     assert install.to_download() == install.pin(install.ENGINE)["size"]
     assert install.ready(kit_only=True, root=tmp_path) and not install.ready(root=tmp_path)
-    monkeypatch.setenv("COLLEO_BROWSE", str(tmp_path / "missing"))
+    monkeypatch.setenv("COLLEO_BROWSE_PROGRAM", str(tmp_path / "missing"))
     assert not install.supported()
 
 

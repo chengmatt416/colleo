@@ -45,6 +45,7 @@ import cairo  # noqa: E402
 from gi.repository import Atspi, Gdk, GdkPixbuf, GdkX11, Gio, GLib, Gtk, Secret, Soup, WebKit2  # noqa: E402
 
 import browser_plugin  # noqa: E402
+import browser_stage  # noqa: E402
 import computer  # noqa: E402
 import core  # noqa: E402
 import desktop  # noqa: E402
@@ -70,7 +71,7 @@ PAGES = {
     "hud": ("base.js", "symbols.js", "hud.js"), "dialogue": ("base.js", "symbols.js", "faces.js", "pick.js", "dialogue.js"),
     "draw": ("base.js", "symbols.js", "faces.js", "surface.js", "draw.js"),
     "windows": ("base.js", "symbols.js", "faces.js", "pick.js", "setup.js", "windows.js"),
-    "team": ("base.js", "symbols.js", "faces.js", "surface.js", "motion.js", "pick.js", "team.js"),
+    "team": ("base.js", "symbols.js", "faces.js", "surface.js", "motion.js", "pick.js", "stage.js", "team.js"),
 }  # fmt: skip
 SHARING_RESTARTED = "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on."  # src/lib.rs
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
@@ -279,6 +280,7 @@ def open_link(uri):
 # What a screen reader and the list of windows call them.
 TITLES = {
     "note": "Colleo plan progress", "island": "Colleo project", "bubbles": "Messages from your team", "frame": "Screen in use",
+    "browsing": "Colleo's browser", "browsed": "Colleo's browser",
 }  # fmt: skip
 
 
@@ -664,6 +666,9 @@ class Port(core.Port):
     def page(self, message):
         self.ui.to_team(message)
 
+    def browsed(self, d):
+        self.ui.stage.arrived(d) if d else self.ui.stage.lost()
+
     def desk(self, d):
         self.ui.teamwork.desk(d)
 
@@ -876,6 +881,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         ).get_geometry()
         self.canvas = Floating(self, "draw", "draw", (area.width, area.height))
         self.ripple = Ripple(self)
+        self.stage = browser_stage.BrowserStage(self)
         self.teamwork = team_windows.TeamWindows(self)
         self.arrange()
         self.bars = []  # more of it, by Ctrl+N
@@ -947,6 +953,18 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
     def float(self, page, part, size, types=False, through=False):
         return Floating(self, page, part, size, focusable=types, through=through)
+
+    def over(self):
+        """Colleo's bar stays in front of its larger windows, which a click brings forward."""
+
+        def raise_():
+            for view in (self.hud, self.talk, self.hands, *self.bars, *self.teamwork.floating.values()):
+                gdk = view.window.get_window()
+                if view.shown and gdk:
+                    gdk.raise_()
+            return False
+
+        GLib.timeout_add(60, raise_)  # after the desktop has answered the click
 
     def fill_screen(self, page, part, name, monitor):
         view = Window(
@@ -1211,7 +1229,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         if view is self.preview:
             self.pip.start_drag()
             GLib.timeout_add(16, self.pip.dragged)
-        elif view in (self.hud, self.talk, self.hands) or view in self.bars or self.teamwork.desk_of(view):
+        elif (
+            view in (self.hud, self.talk, self.hands, self.stage.small)
+            or view in self.bars
+            or self.teamwork.desk_of(view)
+        ):
             first, place, since = self.pointer(), view.place, time.monotonic()
             self.dragging = view
 
@@ -1285,7 +1307,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                     item = Gtk.MenuItem(label=r["title"])
                     item.set_submenu(fill(Gtk.Menu(), r["items"]))
                 else:
-                    item = Gtk.CheckMenuItem(label=r["title"], active=r["on"]) if r["on"] else Gtk.MenuItem(label=r["title"])
+                    item = (
+                        Gtk.CheckMenuItem(label=r["title"], active=r["on"])
+                        if r["on"]
+                        else Gtk.MenuItem(label=r["title"])
+                    )
                     item.connect("activate", lambda _i, n=r["n"]: view.page.call("chosen", n))
                 menu.append(item)
             return menu
@@ -1526,8 +1552,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             and plan["state"] not in ("asking", "review", "drafting")
             and (plan["state"] not in ("done", "stopped") or any(x["status"] != "pending" for x in plan["steps"]))
         )
-        self.note.show(note and not asked)
-        self.note.move(self.work.x + self.work.width - NOTE[0], self.work.y)
+        left = self.work.x + self.work.width - NOTE[0]
+        self.note.show(note and not asked and self.stage.edge() <= left)  # never over its Done button
+        self.note.move(left, self.work.y)
         self.place_talk()
         self.peek(talk)
         if self.note.shown:
@@ -1792,6 +1819,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         view = self.windows.pop(name, None)
         self.sent.pop(view, None)
         self.teamwork.watching.pop(view, None)
+        self.stage.gone(view)
         if name == "setup":
             self.app.end_wizard()
         if name == "disclosure" and self.app.agreeing:

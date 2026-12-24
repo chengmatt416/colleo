@@ -2,6 +2,7 @@
 GNOME's portal looks for, the command the app gives to the desktop, and the
 colleague sandbox's helper with its AppArmor profile. Nothing is built here."""
 
+import json
 import re
 from pathlib import Path
 
@@ -42,3 +43,29 @@ def test_the_sandbox_helper_is_where_the_lock_and_the_profile_say():
     for script in ("postinst", "prerm"):
         assert "/etc/apparmor.d/colleo-lock" in (DEB / script).read_text(encoding="utf-8")
     assert "DEBIAN/conffiles" in BUILD
+
+
+def test_the_browser_comes_with_what_controls_it_and_may_make_its_sandbox():
+    profile = (DEB / "colleo-browser").read_text(encoding="utf-8")
+    pins = json.loads((LINUX.parents[1] / "src/colleo/browser/pins.json").read_text(encoding="utf-8"))
+    # The pinned program is a script that starts the browser itself, which is what the profile is for.
+    program = pins["engine"]["files"]["linux-x64"]["program"].replace("/bin/", "/lib/ardia/")
+    assert f"profile colleo-browser @{{HOME}}/.colleo/browser/engine-*/{program} flags=(unconfined)" in profile
+    assert "userns," in profile
+    for script in ("postinst", "prerm"):
+        assert "/etc/apparmor.d/colleo-browser" in (DEB / script).read_text(encoding="utf-8")
+    assert "for profile in colleo-lock colleo-browser" in BUILD
+    assert "usr/lib/colleo" in BUILD and "$LIB/browse" in BUILD
+    depends = re.search("^Depends: (.*)$", BUILD, re.M)[1]
+    assert "xvfb" in depends and "unzip" in depends
+
+
+def test_the_launcher_knows_every_command_the_app_gives_it():
+    launcher = (LINUX / "packaging/AppRun").read_text(encoding="utf-8")
+    known = set(re.findall(r"[\w-]+", " ".join(re.findall(r"^  ([\w| -]+)\) ", launcher, re.M))))
+    asked = set()
+    for f in (LINUX / "app").glob("*.py"):
+        text = f.read_text(encoding="utf-8")
+        asked |= set(re.findall(r'\[(?:self\.run|computer\.launcher|launcher)\(\), "([\w-]+)"', text))
+    assert {"browser", "update"} <= asked, "the pattern above finds them"
+    assert asked <= known

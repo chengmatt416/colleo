@@ -32,6 +32,7 @@ NAMES = (
     "computer",
     "desktop",
     "preview",
+    "browser_stage",
     "plans",
     "choosing",
     "team",
@@ -1754,3 +1755,132 @@ def test_the_desktops_shortcut_question_is_not_an_app_of_the_users(tmp_path):
         (tmp_path / pid / "cmdline").write_bytes(f"/usr/libexec/{exe}\0--x\0".encode())
     names = [app.computer.process_name(p, tmp_path) for p in ("1", "2", "3")]
     assert [n.startswith(app.computer.DESKTOP) for n in names] == [True, False, False]
+
+
+# ---- the pages the helpers have open
+
+
+class View:
+    def __init__(self, size=None):
+        self.shown, self.at, self.size, self.typing, self.calls = False, None, size, False, []
+        self.page = SimpleNamespace(call=lambda *a: self.calls.append(a))
+        self.window = SimpleNamespace(get_accept_focus=lambda: self.typing)
+
+    def move(self, x, y):
+        self.at = self.place = x, y
+
+    def resize(self, w, h):
+        self.size = w, h
+
+    def show(self, on=True):
+        self.shown = on
+
+    def leave_keyboard(self):
+        self.typing = False
+
+
+def staged(tmp_path, **status):
+    a, port = connected(tmp_path)
+    area = SimpleNamespace(x=0, y=30, width=1600, height=970)
+    ui = SimpleNamespace(app=a, settings=a.settings, windows={}, pip=SimpleNamespace(agent=None), back=0, given=0)
+    status = {"use": "own", "core": "chromium", "window": False} | status
+    ui.browser = SimpleNamespace(view=lambda: status, know=lambda: None, show=lambda url: ui.opened.append(url))
+    ui.opened, ui.floats = [], {}
+    ui.float = lambda _page, part, size, *_: ui.floats.setdefault(part, View(tuple(size)))
+    ui.teamwork = SimpleNamespace(shared=lambda: SimpleNamespace(get_workarea=lambda: area))
+    ui.focus_back = lambda: setattr(ui, "back", ui.back + 1)
+    ui.changed = ui.over = lambda: None
+    stage = ui.stage = app.browser_stage.BrowserStage(ui)
+    port.browsed = lambda d: stage.arrived(d) if d else stage.lost()
+    return ui, stage, a, port
+
+
+def page(a, **more):
+    brain(a, "browser.view", **{"url": "https://www.shop.example/x", "title": "Shop", "jpeg": "AA=="} | more)
+
+
+def test_a_page_in_the_background_shows_small_until_the_user_hides_it(tmp_path):
+    ui, stage, a, port = staged(tmp_path)
+    page(a)
+    small = ui.floats["browsing"]
+    assert small.shown and stage.state()["pages"]["colleo"]["host"] == "shop.example"
+    assert small.at == (1600 - 300 - 18 - 36, 1000 - 236 - 18 - 36)
+    assert small.calls[-1] == ("pictured", "colleo", "AA==")
+    stage.close_small()
+    page(a)
+    assert not small.shown
+    # Over: the next piece of work shows its page again.
+    port.timers[-1].fn()
+    assert stage.pages == {} and not stage.dismissed
+    page(a)
+    assert small.shown
+
+
+@pytest.mark.parametrize("why", ["setting", "window", "looking"])
+def test_no_small_picture_when_it_would_say_nothing_new(tmp_path, why):
+    ui, stage, a, _ = staged(tmp_path, window=why == "window")
+    if why == "setting":
+        a.settings.set("showPreview", False)
+    if why == "looking":
+        stage.looking["a window"] = {"mia"}
+    page(a)
+    assert "browsing" not in ui.floats
+
+
+def test_a_helper_who_needs_the_user_brings_the_page_and_done_sends_it_back(tmp_path):
+    ui, stage, a, port = staged(tmp_path)
+    page(a, who="mia", asks="Sign in", place="stage")
+    large = ui.floats["browsed"]
+    assert large.shown and stage.open == "mia" and large.size == (1160 + 72, 821 + 72)
+    assert stage.edge() == (1600 + 1160) / 2
+    # The page is kept while somebody waits for the user.
+    port.timers[-1].fn()
+    assert "mia" in stage.pages
+    large.typing = True
+    stage.watch(large, ["mia"])
+    stage.done("mia")
+    assert [(d["kind"], d["who"]) for d in port.sent("browser.input")] == [
+        ("show", "mia"),
+        ("done", "mia"),
+        ("hide", "mia"),
+    ]
+    assert not large.shown and ui.back == 1 and stage.pages["mia"]["asks"] is None
+
+
+def test_what_the_user_does_goes_only_to_a_page_they_look_at(tmp_path):
+    ui, stage, a, port = staged(tmp_path)
+    page(a)
+    view = View()
+    stage.used(view, "colleo", "down", x=0.5, y=0.5)
+    assert port.sent("browser.input") == []
+    stage.watch(view, ["colleo", "nobody"])
+    stage.used(view, "colleo", "down", x=0.5, y=0.5, clicks=2, right=False, mods=["shift", "evil"], more="x")
+    stage.used(view, "colleo", "text", text="a" * 30_000)
+    stage.used(view, "colleo", "open", text="https://elsewhere.example")
+    show, down, text = port.sent("browser.input")
+    assert show == {"kind": "show"}
+    assert down == {"kind": "down", "x": 0.5, "y": 0.5, "clicks": 2, "mods": ["shift"]}
+    assert len(text["text"]) == 20_000
+    stage.gone(view)
+    assert port.sent("browser.input")[-1] == {"kind": "hide"}
+
+
+def test_live_pictures_only_change_the_picture(tmp_path):
+    ui, stage, a, _ = staged(tmp_path)
+    page(a, live=True)
+    assert "browsing" not in ui.floats and stage.latest is None
+
+
+def test_with_webkit_the_user_gets_a_real_window(tmp_path):
+    ui, stage, a, _ = staged(tmp_path, core="webkit")
+    page(a)
+    stage.present("colleo")
+    assert ui.opened == ["https://www.shop.example/x"] and stage.open is None
+
+
+def test_the_pages_go_with_the_session(tmp_path):
+    ui, stage, a, port = staged(tmp_path)
+    page(a, asks="Sign in", place="stage")
+    a.drop_session()
+    assert stage.pages == {} and stage.open is None and not ui.floats["browsed"].shown
+    assert not any(t.on for t in port.timers if t.seconds == app.browser_stage.STAYS_FOR)

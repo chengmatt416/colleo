@@ -46,7 +46,7 @@ def packaged_kit() -> Path | None:
     """On Linux the control program comes with Colleo's package, not as a download."""
     if sys.platform != "linux":
         return None
-    p = Path(os.environ.get("COLLEO_BROWSE") or "/usr/lib/colleo/browse/bin/colleo-browse")
+    p = Path(os.environ.get("COLLEO_BROWSE_PROGRAM") or "/usr/lib/colleo/browse/bin/colleo-browse")
     return p if p.is_file() and os.access(p, os.X_OK) else None
 
 

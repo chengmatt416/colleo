@@ -60,7 +60,12 @@ class TeamWindows:
 
     def pages_open(self, floating=False):
         """Every page of the team's own that is not an ordinary window."""
-        out = [*self.floating.values(), *self.frames, *(d.pip for d in self.desks.values() if d.pip)]
+        out = [
+            *self.floating.values(),
+            *self.ui.stage.floats(),
+            *self.frames,
+            *(d.pip for d in self.desks.values() if d.pip),
+        ]
         return out if floating else out + [v for role, v in self.filled.values() if role != "control"]
 
     # ---- the displays
@@ -129,7 +134,7 @@ class TeamWindows:
             frame = {"who": (app.team or {}).get("screen"), "paused": run["paused"]}
         view = app.choosing_view()
         more = {k: view.get(k) for k in ("settingUp", "setupProblem")}
-        return {**app.team_view(), **more, "agent": agent, "frame": frame, "wide": False}
+        return {**app.team_view(), **more, "agent": agent, "frame": frame, "wide": False, "browse": ui.stage.state()}
 
     def update(self):
         ui, app = self.ui, self.ui.app
@@ -154,6 +159,7 @@ class TeamWindows:
         self.update_frames(s)
         self.update_previews(s)
         self.update_filled(s)
+        ui.stage.update(s)
         self.film()
 
     def place(self, name, on, size, x, y, state, types=False):
@@ -195,6 +201,7 @@ class TeamWindows:
             if wanted.get(key, (None,))[0] != role:
                 del self.filled[key]
                 self.watching.pop(view, None)
+                self.ui.stage.gone(view)
                 self.ui.window_closed(view.part)
                 view.window.destroy()
         for key, (role, d) in wanted.items():
@@ -488,6 +495,33 @@ class TeamPages:
 
     def ui_watch(self, view, who, large):
         self.teamwork.watching[view] = (tuple(who), large)
+        self.changed()
+
+    # The helpers' pages (browser_stage.py)
+    def ui_stage_look(self, view, who):
+        self.stage.watch(view, who)
+
+    def ui_stage_act(self, view, who, kind, **m):
+        self.stage.used(view, who, kind, **m)
+
+    def ui_stage_keys(self, view):
+        if view is self.stage.large:
+            view.take_keyboard()
+            self.over()
+
+    def ui_stage_present(self, _view, who):
+        self.stage.present(who)
+        self.changed()
+
+    def ui_stage_done(self, _view, who):
+        self.stage.done(who)
+        self.changed()
+
+    def ui_stage_hide(self, _view):
+        self.stage.close_small()
+
+    def ui_stage_close(self, _view):
+        self.stage.close()
         self.changed()
 
     def ui_desk_size(self, view):

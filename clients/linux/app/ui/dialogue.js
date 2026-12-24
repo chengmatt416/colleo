@@ -70,7 +70,7 @@ let edits = null; // the waiting steps as the user is changing them
 let open = new Set();
 let change = "";
 let planId = "";
-const waiting = (p) => edits || p.steps.filter((x) => x.status === "pending").map((x) => ({ id: x.id, title: x.title, ...(x.who ? { who: x.who } : {}) }));
+const waiting = (p) => edits || p.steps.filter((x) => x.status === "pending").map((x) => ({ id: x.id, title: x.title, ...(x.who ? { who: x.who } : {}), ...(x.engine ? { engine: x.engine, model: x.model || "" } : {}) }));
 const kept = (rows) => rows.filter((x) => x.title.trim());
 const MARK = { done: "checkmark.circle.fill", active: "circle.dotted.circle", failed: "xmark.circle", skipped: "minus.circle", pending: "circle" };
 const MARK_SAYS = { done: "Done", active: "Working on it", failed: "Did not work", skipped: "Skipped", pending: "Not started" };
@@ -90,12 +90,15 @@ function changeRows(p, fn, save) {
   if (save) { saveEdits(p); shape = ""; render(S); }
 }
 
-// Who does the step; a click gives it to someone else.
+// Who does the step, and with what when it is not their own model; a click changes both.
 function whoDoes(p, x, title, at) {
-  const who = at === null ? x.who : waiting(p)[at].who || x.who, c = S.people.find((y) => y.id === who);
+  const now = at === null ? x : waiting(p)[at], who = now.who || x.who, c = S.people.find((y) => y.id === who);
   if (!who) return null;
-  return h("span.does", c ? c.name : "", orb(c && c.color, 22), at === null ? null : h("select", { title: T("Give this step to someone else"), "aria-label": T("{0} is done by {1}. Change", title, c ? c.name : T("nobody")), onchange: (e) => changeRows(p, (r) => { r[at].who = e.target.value; }, true) },
-    S.people.map((y) => h("option", { value: y.id, selected: y.id === who }, [y.name, y.role].filter(Boolean).join(", ")))));
+  const engine = now.engine || "", model = now.model || "", own_ = engine ? modelName(engine, model) : "";
+  const label = [h("span", c ? c.name : "", own_ ? h("b", own_) : null), orb(c && c.color, 22)];
+  if (at === null) return h("span.does", label);
+  const give = (w, e, m) => changeRows(p, (r) => { const y = r.find((z) => z.id === x.id); if (y) Object.assign(y, { who: w, engine: e, model: m }); }, true);
+  return h("button.does", { title: T("Change who does this step, or the model for it"), "aria-haspopup": "menu", "aria-label": T("{0} is done by {1}. Change", title, c ? c.name : T("nobody")) + (own_ ? `, ${own_}` : ""), onclick: (e) => choose(workerRows(S.people, who, engine, model, false, give), e) }, label);
 }
 
 function planRow(p, x, title, at) {

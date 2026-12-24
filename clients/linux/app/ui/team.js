@@ -465,8 +465,8 @@ function pinPage(p, x) {
 // ---- the stage: a colleague's window live, or a presentation they made
 
 function showcase(p) {
-  const id = p.project_id, shows = S.team.board.filter((x) => x.kind === "slides"), people = p.colleagues.filter((d) => d.state !== "idle" || S.desks[d.id]).map((d) => d.id), live = people.filter((w) => S.desks[w] && S.desks[w].pid);
-  const known = S.onStage && (people.includes(S.onStage) || shows.some((x) => `pin:${x.id}` === S.onStage));
+  const id = p.project_id, shows = S.team.board.filter((x) => x.kind === "slides"), people = p.colleagues.filter((d) => d.state !== "idle" || S.desks[d.id]).map((d) => d.id), working = people.filter((w) => S.desks[w] && S.desks[w].pid), online = p.colleagues.map((d) => d.id).filter((w) => S.browse.pages[w]), live = [...working, ...online];
+  const known = S.onStage && (people.includes(S.onStage) || online.includes(S.onStage) || shows.some((x) => `pin:${x.id}` === S.onStage));
   const on = known ? S.onStage : live[0] || (shows[0] && `pin:${shows[0].id}`) || people[0];
   if (!on) return h("div.nothing.low", h("h2", T("The stage is empty")), h("p", T("When a colleague works in an app, you see the window here, live.\nPresentations they make for you appear here too.")));
   const deskOf = (w) => p.colleagues.find((d) => d.id === w), show = shows.find((x) => `pin:${x.id}` === on);
@@ -474,13 +474,22 @@ function showcase(p) {
     h("div", key.startsWith("pin:") ? roaming(`orb:${key}`, who, 30) : roaming(`orb:${id}:${who}`, who, 30, desk ? "thinking" : "calm"), h("span", h("b", title), h("small", say))));
   let main;
   if (show) main = h("div", { "data-id": "show" + show.id, ...goes_(`show:${show.id}`) }, slideShow(show));
-  else {
-    const d = deskOf(on), i = p.steps.findIndex((s) => s.id === d.step), desk = S.desks[on];
+  else if (!working.includes(on) && online.includes(on)) {
+    const d = deskOf(on);
+    main = [h("div.stagepage2", { "data-id": "site" + on, ...goes_(`win:${id}:${on}`, { from: `orb:${id}:${on}` }) }, pageCard(on)), stageCaption(p, on, d)];
+  } else {
+    const d = deskOf(on);
     main = [h("div.stagewindow", { "data-id": "win" + on, ...goes_(`win:${id}:${on}`, { from: `orb:${id}:${on}` }) }, tile(on)),
-      h("div.caption", { "data-id": "cap" + on }, roaming(`orb:${id}:${on}`, on, 56, mood(on)), h("div", h("b", `${nameOf(on)}: ${doing(d)}`), h("small", [desk ? T("Live in {0}", desk.app) : "", i >= 0 ? T("Step {0} of {1}, {2}", i + 1, p.steps.length, p.steps[i].title) : ""].filter(Boolean).join(". "))))];
+      stageCaption(p, on, d)];
   }
   return h("div.stagepage", h("div.onstage", main), people.length + shows.length > 1 ? h("div.also", h("h3", T("Also on")), people.filter((w) => w !== on).map((w) => choose(w, w, nameOf(w), S.desks[w] ? T("Live in {0}", S.desks[w].app) : doing(deskOf(w)), S.desks[w])),
     shows.filter((x) => x !== show).map((x) => choose(`pin:${x.id}`, x.who, x.title, T("Presentation by {0}", nameOf(x.who)), null))) : null);
+}
+
+// Who is on, with what, and at which step of the plan.
+function stageCaption(p, who, d) {
+  const desk = S.desks[who], i = p.steps.findIndex((s) => s.id === d.step);
+  return h("div.caption", { "data-id": "cap" + who }, roaming(`orb:${p.project_id}:${who}`, who, 56, mood(who)), h("div", h("b", `${nameOf(who)}: ${doing(d)}`), h("small", [desk ? T("Live in {0}", desk.app) : "", i >= 0 ? T("Step {0} of {1}, {2}", i + 1, p.steps.length, p.steps[i].title) : ""].filter(Boolean).join(". "))));
 }
 
 function slideShow(x) {
@@ -641,7 +650,7 @@ const borrowed = () => { const f = S.frame; return f ? [h("i.edge" + (f.paused ?
 
 // ---- drawing
 
-const VIEWS = { dashboard, chat, meeting, wall, island, bubbles, walkie, frame: borrowed };
+const VIEWS = { dashboard, chat, meeting, wall, island, bubbles, walkie, frame: borrowed, browsing: pagePreview, browsed: largePage };
 let lastPlace = null, lastTalk = "", played = null;
 render = (s) => {
   motion.feel = FEELS[s.feel] || FEELS.showy;
@@ -658,6 +667,7 @@ render = (s) => {
   const tab = root.querySelector(".parts .on:not(i)"), pill = root.querySelector(".parts i");
   if (tab) { pill.style.left = `${tab.offsetLeft}px`; pill.style.width = `${tab.offsetWidth}px`; }
   mount();
+  lookPages(root);
   if (board_) {
     const space = root.querySelector(".space"), now = root.querySelector(".scroll");
     if (turned) now.scrollTop = 0;
@@ -676,7 +686,7 @@ render = (s) => {
   }
   const talks = root.querySelector(".talks");
   if (talks && talks.dataset.last !== lastTalk) { talks.scrollTo({ top: talks.scrollHeight, behavior: lastTalk && !motion.still() ? "smooth" : "auto" }); lastTalk = talks.dataset.last; }
-  if (["island", "bubbles", "walkie"].includes(PAGE)) rects();
+  if (["island", "bubbles", "walkie", "browsing", "browsed"].includes(PAGE)) rects();
 };
 motion.drawn = () => {
   const space = root.querySelector(".space");
@@ -706,4 +716,4 @@ if (PAGE === "dashboard") {
   addEventListener("keydown", (e) => { if (!local.turn || lastPlace?.startsWith("Stage") !== true || ["INPUT", "TEXTAREA"].includes(e.target.nodeName)) return; if (e.key === "ArrowLeft") local.turn(-1); if (e.key === "ArrowRight") local.turn(1); });
 }
 if (PAGE === "chat") addEventListener("focus", () => again());
-if (["island", "bubbles", "walkie"].includes(PAGE)) watchRects(root);
+if (["island", "bubbles", "walkie", "browsing", "browsed"].includes(PAGE)) watchRects(root);

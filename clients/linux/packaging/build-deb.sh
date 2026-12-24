@@ -8,7 +8,7 @@
 # What the package adds over the AppImage: ai.colleo.app.desktop is installed,
 # so GNOME accepts Colleo's app id and binds the Wayland stop shortcut that
 # Background mode needs (src/monitor.rs), apt installs PipeWire's library, and
-# an AppArmor profile lets colleagues run in their sandbox (deb/lock).
+# AppArmor profiles let colleagues and the browser run in their sandboxes.
 #
 # Ubuntu x86_64 only. Needs what build-appimage.sh needs, plus dpkg-dev. The
 # package runs on the Ubuntu release it was built on and later ones: its C
@@ -45,8 +45,23 @@ cp "$ROOT"/src/colleo/lang/*.json "$LIB/app/lang/"
 install -m 0755 "$PACKAGING/deb/lock" "$PACKAGING/deb/update" "$LIB/"
 install -D -m 0644 "$PACKAGING/deb/ai.colleo.app.policy" "$STAGE/usr/share/polkit-1/actions/ai.colleo.app.policy"
 install -m 0755 "$PACKAGING/deb/colleo-app" "$STAGE/usr/bin/colleo-app"
-install -D -m 0644 "$PACKAGING/deb/colleo-lock" "$STAGE/etc/apparmor.d/colleo-lock"
-echo /etc/apparmor.d/colleo-lock >"$STAGE/DEBIAN/conffiles"
+for profile in colleo-lock colleo-browser; do
+  install -D -m 0644 "$PACKAGING/deb/$profile" "$STAGE/etc/apparmor.d/$profile"
+  echo "/etc/apparmor.d/$profile"
+done >"$STAGE/DEBIAN/conffiles"
+# The program that controls Colleo's browser; the browser itself is downloaded
+# when the user asks for it. Built once (browser/build.sh: git, bun, a C compiler).
+KIT=$(ls -t "$ROOT"/.scratch/browse/colleo-browse-*-linux-x64.tar.gz 2>/dev/null | head -n 1 || true)
+if [ -z "$KIT" ]; then
+  sh "$ROOT/browser/build.sh" "$ROOT/.scratch/browse"
+  KIT=$(ls -t "$ROOT"/.scratch/browse/colleo-browse-*-linux-x64.tar.gz | head -n 1)
+fi
+mkdir "$LIB/browse"
+tar -xzf "$KIT" -C "$LIB/browse" --no-same-owner
+[ -x "$LIB/browse/bin/colleo-browse" ] || {
+  echo "no colleo-browse in $KIT" >&2
+  exit 1
+}
 install -m 0755 "$PACKAGING/deb/postinst" "$PACKAGING/deb/prerm" "$STAGE/DEBIAN/"
 ln -s ../lib/colleo/AppRun "$STAGE/usr/bin/colleo"
 install -D -m 0644 "$PACKAGING/deb/ai.colleo.app.desktop" "$STAGE/usr/share/applications/ai.colleo.app.desktop"
@@ -91,7 +106,7 @@ Version: $VERSION
 Architecture: amd64
 Maintainer: Colleo contributors <https://github.com/chengmatt416/colleo/issues>
 Installed-Size: $(du -sk --exclude=DEBIAN "$STAGE" | cut -f 1)
-Depends: $LIBS, fonts-inter, fonts-jetbrains-mono, fonts-noto-cjk, fonts-rufscript, python3 (>= 3.10), python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gir1.2-soup-3.0, gir1.2-ayatanaappindicator3-0.1, gir1.2-secret-1, gir1.2-atspi-2.0, at-spi2-core, bubblewrap, libglib2.0-bin, poppler-utils, libxss1, pkexec, sound-theme-freedesktop, pulseaudio-utils, qrencode, x11-utils, xdg-utils
+Depends: $LIBS, fonts-inter, fonts-jetbrains-mono, fonts-noto-cjk, fonts-rufscript, python3 (>= 3.10), python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gir1.2-soup-3.0, gir1.2-ayatanaappindicator3-0.1, gir1.2-secret-1, gir1.2-atspi-2.0, at-spi2-core, bubblewrap, libglib2.0-bin, poppler-utils, libxss1, pkexec, sound-theme-freedesktop, pulseaudio-utils, qrencode, unzip, x11-utils, xdg-utils, xvfb
 Recommends: fonts-lxgw-wenkai, git, speech-dispatcher, xdg-desktop-portal, xwayland
 Section: utils
 Priority: optional

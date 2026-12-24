@@ -92,6 +92,7 @@ class Port:
     def quiet(self): ...
     def microphone(self, on, why): ...
     def page(self, message): ...
+    def browsed(self, view): ...  # a page a helper has open, or None when all are gone
     def desk(self, opened): ...  # a session with the app a colleague works in, or its end
     def desk_send(self, who, kind, data): ...
     def colleague_voice(self, text, who, voice, seat): ...  # after the others; on_speaking says who is heard
@@ -349,6 +350,7 @@ class App(Choosing, Teaming, Wizard):
             if t["state"] in ("active", "queued"):  # nothing runs without its session
                 t["state"], t["ended"] = "stopped", time.time()
         self.team_lost()
+        self.port.browsed(None)
         self.told = ("idle", "")
         self.prompts.clear()
         self.set_prompt(None)
@@ -713,6 +715,9 @@ class App(Choosing, Teaming, Wizard):
     def brain_live_activity(self, d):
         if d.get("interrupted"):
             self.port.quiet()
+
+    def brain_browser_view(self, d):
+        self.port.browsed(d)
 
     def brain_team_memory(self, d):
         self.team_memory = d["facts"]
@@ -1385,7 +1390,15 @@ class App(Choosing, Teaming, Wizard):
         the orb's pause sign says it, and a click on the orb opens Stop and Resume."""
         if self.prompt and self.prompt["kind"] != "clarify":
             return False  # the bar at the top has it
-        if self.dialogue or self.plan_card or self.prompt or self.listening or self.live or self.problem and self.answer:
+        if (
+            self.dialogue
+            or self.plan_card
+            or self.prompt
+            or self.listening
+            or self.live
+            or self.problem
+            and self.answer
+        ):
             return True
         if self.companion in ("listening", "thinking", "working", "waiting"):
             return not self.run_state["paused"]
@@ -1467,7 +1480,8 @@ class App(Choosing, Teaming, Wizard):
             "answer": w(self.answer) if self.problem else self.answer, "problem": self.problem, "wrong": self.wrong,
             "run": self.run_state, "handsOn": self.hands_on, "takeover": self.run_state["takeover"] or self.takeover_wanted,
             "planNext": self.plan_next, "planPossible": self.mode != "guide",
-            "people": [{k: c.get(k) or "" for k in ("id", "name", "role", "color")} for c in self.colleagues],
+            "people": [{k: c.get(k) or "" for k in ("id", "name", "role", "color", "engine", "model")} for c in self.colleagues],
+            "team": {k: (self.team or {}).get(k) for k in ("engines", "models")},
             "plan": self.plan, "planCard": self.plan_card,
             "planLeft": None if self.plan_deadline is None else max(0, self.plan_deadline - now),
             "task": task and {"title": task["title"], "for": time.time() - task["started"]},

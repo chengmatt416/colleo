@@ -1,6 +1,7 @@
 #!/bin/sh
-# Loads the sandbox's AppArmor profile now; the system does it at every start.
+# Loads the sandboxes' AppArmor profiles now; the system does it at every start.
 set -e
 if [ "$1" = configure ] && command -v apparmor_parser >/dev/null && aa-enabled --quiet 2>/dev/null; then
   apparmor_parser -r -W -T /etc/apparmor.d/colleo-lock || echo "colleo: the AppArmor profile did not load; colleagues need it" >&2
+  apparmor_parser -r -W -T /etc/apparmor.d/colleo-browser || echo "colleo: the AppArmor profile did not load; Colleo's browser needs it" >&2
 fi

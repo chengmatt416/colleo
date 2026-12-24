@@ -52,6 +52,11 @@ class Plugin:
     def refresh(self):
         self._go(["status"])
 
+    def know(self):
+        """Asks once, for those who never opened the settings."""
+        if self.status is None:
+            self.refresh()
+
     def install(self, kit_only=False):
         def then(ok):
             if not ok:

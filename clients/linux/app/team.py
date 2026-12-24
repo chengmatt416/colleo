@@ -203,7 +203,11 @@ class Teaming:
 
     def name_of(self, who):
         c = self.colleague(who)
-        return c["name"] if c else self.words({"you": "You", "everyone": "Everyone", "coordinator": "Coordinator"}.get(who, "Colleo"))
+        return (
+            c["name"]
+            if c
+            else self.words({"you": "You", "everyone": "Everyone", "coordinator": "Coordinator"}.get(who, "Colleo"))
+        )
 
     @property
     def pending_ask(self):
@@ -302,7 +306,9 @@ class Teaming:
     def act_team_hire(self, colleague):
         """A new colleague: at once when the brain is there, else as soon as it is."""
         c = {
-            k: str(v) for k, v in colleague.items() if k in ("name", "role", "engine", "model", "color", "voice", "screen") and v
+            k: str(v)
+            for k, v in colleague.items()
+            if k in ("name", "role", "engine", "model", "color", "voice", "screen") and v
         }
         if self.team is not None and self.status == "connected":
             self.team_command("colleague.save", colleague=c)
@@ -326,7 +332,8 @@ class Teaming:
         # The answer gives a colleague the screen now, not "later" or "no": it
         # should happen, also after an earlier Stop.
         lets = action == "decide" and any(
-            a["id"] == more.get("id") and a.get("kind") == "screen" and more.get("text") in a["options"][:2] for a in asks
+            a["id"] == more.get("id") and a.get("kind") == "screen" and more.get("text") in a["options"][:2]
+            for a in asks
         )
         self.send("team.command", go=lets, action=action, **more)
         return True
