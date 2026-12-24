@@ -41,6 +41,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from collections import deque
 from glob import glob
 from pathlib import Path
@@ -194,8 +195,23 @@ def ownership_issue() -> str | None:
     return None
 
 
+def _own_group(gid: int) -> bool:
+    """A group with nobody in it but this user. Ubuntu and Fedora give everyone
+    one of their own name, and make new folders writable for it, `~/.local/bin` too."""
+    if sys.platform != "linux":
+        return False
+    import grp
+    import pwd
+
+    try:
+        me, group = pwd.getpwuid(os.getuid()), grp.getgrgid(gid)
+    except KeyError:
+        return False
+    return gid == me.pw_gid and group.gr_name == me.pw_name and set(group.gr_mem) <= {me.pw_name}
+
+
 def _safe_owner(path: Path) -> bool:
-    """Owned by root or this user, not writable by others (or by a group that is not wheel/admin)."""
+    """Owned by root or this user, not writable by others (or by a group with others in it but wheel/admin)."""
     if ownership_issue():
         return False
     try:
@@ -204,7 +220,7 @@ def _safe_owner(path: Path) -> bool:
         return False
     if st.st_uid not in (0, os.getuid()) or st.st_mode & 0o002:
         return False
-    return not (st.st_mode & 0o020) or st.st_gid in _TRUSTED_GIDS
+    return not (st.st_mode & 0o020) or st.st_gid in _TRUSTED_GIDS or _own_group(st.st_gid)
 
 
 def trusted_executable(path: str | Path) -> str | None:

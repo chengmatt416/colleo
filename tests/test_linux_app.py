@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import textwrap
@@ -504,6 +505,17 @@ def test_the_words_say_computer_and_every_own_sentence_is_whole():
     for english, chinese in own.items():
         assert sorted(re.findall(r"\{\d\}", english)) == sorted(re.findall(r"\{\d\}", chinese)), english
     assert app.words.Words("en")("On this Mac") == "On this computer"
+
+
+def test_every_sentence_of_the_pages_has_its_chinese():
+    """A page looks its words up when it shows them, so a missing one is English among Chinese."""
+    table = app.words.Words("zh-Hant", (ROOT / "src/colleo/lang", APP / "ui/lang")).table()
+    word = r'"((?:[^"\\]|\\.)*)"'
+    shows = re.compile(rf"\b(?:T|btn|line|sect|note|flip|text_|quit)\(\s*{word}(?:\s*,\s*{word})?")
+    found = [m for page in (APP / "ui").glob("*.js") for m in shows.findall(page.read_text(encoding="utf-8"))]
+    said = {json.loads(f'"{s}"') for pair in found for s in pair if re.search("[A-Z][a-z]", s)}
+    put_together = {"fix", "added", "Zoom", "coral", "blue", "green", "violet", "amber", "teal", "pink", "slate"}
+    assert len(said) > 300 and not sorted((said | put_together) - set(table))
 
 
 def test_the_language_is_the_users_then_the_systems():
@@ -1062,6 +1074,50 @@ def test_a_tool_that_is_set_up_is_watched_until_it_is_signed_in(tmp_path):
     assert a.setting_up is None and a.setup_problem.startswith("Terminal did not open")
 
 
+@pytest.mark.parametrize("cli", ["claude", "codex", "antigravity"])
+def test_a_set_up_that_ended_without_a_sign_in_is_no_longer_waited_for(tmp_path, cli):
+    a, port = make(tmp_path, provider="OpenAI")
+    port.folder = lambda: str(tmp_path)
+    port.found = [""]
+    a.do({"a": "tool", "cli": cli})
+    port.found = [{cli: OUT}]
+    port.timers.pop().fn()
+    assert a.setting_up == cli
+    (tmp_path / f"set-up-{app.plans.BINARY[cli]}.sh.ended").write_text("0")
+    for answer in ("timed-out", OUT):
+        port.found = [{cli: answer}]
+        port.timers.pop().fn()
+        assert a.setting_up == cli
+    port.found = [{cli: OUT}]
+    port.timers.pop().fn()
+    assert a.setting_up is None and "signed in" in a.setup_problem and app.plans.TOOLS[cli] in a.setup_problem
+
+
+def test_the_terminal_says_when_it_is_through_also_when_it_is_closed(tmp_path):
+    p, bin_ = app.plans, tmp_path / ".local/bin"
+    bin_.mkdir(parents=True)
+    path = p._setup_file("antigravity", tmp_path)
+    path.write_text(p.setup_script("antigravity"))
+    env = {"HOME": str(tmp_path), "PATH": "/usr/bin:/bin", "TERM": "dumb"}
+    for body, says in (("exit 0\n", "0"), ("exit 3\n", "1")):
+        tool(bin_, "agy", body)
+        Path(f"{path}.ended").unlink(missing_ok=True)
+        subprocess.run(["bash", str(path)], env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=20)
+        assert p.set_up_ended("antigravity", tmp_path) and Path(f"{path}.ended").read_text() == says
+    Path(f"{path}.ended").unlink()
+    here = tmp_path / "signing in"
+    tool(bin_, "agy", f"touch '{here}'; exec sleep 30\n")
+    run = subprocess.Popen(["bash", str(path)], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, start_new_session=True)  # fmt: skip
+    for _ in range(500):
+        if here.exists():
+            break
+        time.sleep(0.02)
+    assert not p.set_up_ended("antigravity", tmp_path)
+    os.killpg(run.pid, signal.SIGHUP)  # the window is closed
+    run.wait(20)
+    assert Path(f"{path}.ended").read_text() == "1"
+
+
 def tool(folder, name, body):
     path = folder / name
     path.write_text("#!/bin/sh\n" + body)
@@ -1109,6 +1165,57 @@ def test_the_accounts_come_from_the_tools_own_words(tmp_path, monkeypatch):
     monkeypatch.setenv("PATH", "/usr/bin:/bin")
     monkeypatch.setenv("OPENAI_API_KEY", "sk-not-for-codex")
     assert app.plans.accounts() == {"codex": IN, "claude": OUT, "antigravity": NONE}
+
+
+def test_agy_signs_in_where_a_colleague_finds_it_and_its_browser_still_opens(tmp_path, monkeypatch):
+    """Without the keyring agy writes a file of its own; the lock hides the session bus, not that file."""
+    p, bin_, bus = app.plans, tmp_path / ".local/bin", "unix:path=/run/user/1/bus"
+    bin_.mkdir(parents=True)
+    says = tmp_path / "says"
+    tool(bin_, "agy", f'echo "$DBUS_SESSION_BUS_ADDRESS $COLLEO_BUS $(command -v xdg-open)" >>{says}\n')
+    wanted = f"unix:path=/dev/null {bus} {p.OPENER}/xdg-open"
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("DBUS_SESSION_BUS_ADDRESS", bus)
+    monkeypatch.setenv("PATH", "/usr/bin:/bin")
+    assert p.accounts()["antigravity"] == IN
+    assert says.read_text().split()[0] == "unix:path=/dev/null"
+    says.unlink()
+    over = threading.Event()
+    p.sign_in("antigravity", None, lambda *_: over.set())
+    assert over.wait(10) and says.read_text().strip() == wanted
+    says.unlink()
+    script = tmp_path / "set-up-agy.sh"
+    script.write_text(p.setup_script("antigravity"))
+    subprocess.run(["bash", str(script)], stdin=subprocess.DEVNULL, capture_output=True, timeout=20)
+    assert says.read_text().strip() == wanted
+    opener = (p.OPENER / "xdg-open").read_text().replace("exec /usr/bin/xdg-open", "echo")
+    out = subprocess.run(["sh", "-c", opener + '\necho "$DBUS_SESSION_BUS_ADDRESS"', "sh", "https://x"], env={"COLLEO_BUS": bus, "DBUS_SESSION_BUS_ADDRESS": "no"}, capture_output=True, text=True)  # fmt: skip
+    assert out.stdout.split() == ["https://x", bus] and os.access(p.OPENER / "xdg-open", os.X_OK)
+
+
+def test_a_tool_in_a_folder_as_ubuntu_makes_it_is_found(tmp_path, monkeypatch):
+    """Ubuntu's umask lets the user's own group write to a new folder, and nobody else is in that group."""
+    import grp
+    import pwd
+
+    chatgpt = app.plans.brain_module("accounts").chatgpt
+    me = SimpleNamespace(pw_name="mia", pw_gid=os.getgid())
+    group = SimpleNamespace(gr_name="mia", gr_mem=[])
+    monkeypatch.setattr(pwd, "getpwuid", lambda uid: me)
+    monkeypatch.setattr(grp, "getgrgid", lambda gid: group)
+    monkeypatch.setattr(chatgpt, "_TRUSTED_GIDS", set())
+    folder = tmp_path / ".local/bin"
+    folder.mkdir(parents=True)
+    exe = tool(folder, "agy", "exit 0\n")
+    folder.chmod(0o775)
+    assert chatgpt.trusted_executable(exe) == exe
+    group.gr_mem = ["mia", "theo"]  # another person could replace the program
+    assert chatgpt.trusted_executable(exe) is None
+    group.gr_mem, group.gr_name = [], "staff"
+    assert chatgpt.trusted_executable(exe) is None
+    group.gr_name = "mia"
+    folder.chmod(0o777)
+    assert chatgpt.trusted_executable(exe) is None
 
 
 def test_a_key_goes_only_to_its_own_company_or_the_users_own_address():
