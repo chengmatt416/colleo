@@ -74,8 +74,6 @@ function stands(p) {
   return out;
 }
 
-const mark = (d, s = 14, w = 2.4, cls = "") => svg("0 0 24 24", s, s, d, w, cls);
-const ticked = (s) => mark("M4.5 12.5l5 5L19.5 7", s, 3.2);
 const goes_ = (id, o = {}) => ({ "data-go": id, "data-order": o.order || null, "data-delay": o.delay || null, "data-from": o.from ?? null, "data-size": o.size || null, "data-corner": o.corner ? "" : null });
 const corner = (id, size = 1, o = {}) => goes_(id, { ...o, size, corner: true });
 const arrives = (id, order = 0) => corner(id, 1, { order, delay: 0.16, from: "" });
@@ -141,15 +139,15 @@ function composer(key, o) {
     list.length ? h("div.names", { "data-id": "names" }, list.map((n, i) => {
       const x = o.names.find((y) => y.name === n);
       return h("button" + (i === at ? ".on" : ""), { "data-id": n, onmousedown: (e) => { e.preventDefault(); choose(n); }, onmouseenter: () => { if (c.picked !== i) { c.picked = i; again(); } } },
-        x ? orb(x.color, 26) : h("i.many", sym("person.2", 13, "medium")), h("b", x ? n : T("Everyone")), h("small", x ? x.role || "" : T("The whole team")));
+        x ? orb(x.color, 26) : h("i.many", sym("person.3.fill", 11)), h("b", x ? n : T("Everyone")), h("small", x ? x.role || "" : T("The whole team")));
     })) : null,
     S.problem ? h("p.why", { "data-id": "why" }, S.problem) : null,
     h("div.writes", { "data-id": "writes" },
       h("textarea", { "data-id": "msg", "data-field": key, rows: 1, placeholder: T(o.hint), "aria-label": T("Message to the team"), disabled: !!o.off, oninput: follow, onkeyup: follow, onmouseup: follow, onkeydown: keys }),
-      blank && o.attach ? h("button.tool2", { "data-id": "clip", title: T("Put a picture, video or PDF on the board"), "aria-label": T("Put a picture, video or PDF on the board"), onclick: o.attach }, mark("M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7", 17, 1.9)) : null,
-      (blank || c.holding) && o.talk ? h("button.tool2" + (c.holding ? ".held" : ""), { "data-id": "mic", title: T("Hold, say a name and your message"), "aria-label": T("Hold to talk to the team"), onpointerdown: (e) => { e.target.setPointerCapture(e.pointerId); hold(true); }, onpointerup: () => hold(false), onpointercancel: () => hold(false) }, icon.mic(17)) : null,
+      h("span.ends", { "data-id": "ends" }, blank && o.attach ? h("button.tool2", { "data-id": "clip", title: T("Put a picture, video or PDF on the board"), "aria-label": T("Put a picture, video or PDF on the board"), onclick: o.attach }, sym("paperclip", 15, "medium")) : null,
+      (blank || c.holding) && o.talk ? h("button.tool2" + (c.holding ? ".holding" : ""), { "data-id": "mic", title: T("Hold, say a name and your message"), "aria-label": T("Hold to talk to the team"), onpointerdown: (e) => { e.target.setPointerCapture(e.pointerId); hold(true); }, onpointerup: () => hold(false), onpointercancel: () => hold(false) }, sym("mic", 15, "medium")) : null,
       !blank && o.other ? h("button.second", { "data-id": "other", onclick: () => run(o.other) }, T(o.other.title)) : null,
-      blank ? h("i.up", { "data-id": "up" }, mark("M12 19V5M5.5 11.5L12 5l6.5 6.5", o.bar ? 17 : 15, 2.6)) : h("button.tb", { "data-id": "go", onclick: () => run(o.main) }, T(o.main.title))));
+      blank ? h("i.up", { "data-id": "up" }, sym("arrow.up", o.bar ? 15 : 13, "bold")) : h("button.tb", { "data-id": "go", onclick: () => run(o.main) }, T(o.main.title)))));
 }
 // After drawing: the field shows its text, is as high as it needs, and keeps the cursor.
 function settleFields() {
@@ -195,8 +193,8 @@ function dashboard() {
 
 function chrome(p, form) {
   const back = () => { local.form = null; page({ home: true, creating: false, editing: false }); };
-  return h("header.chrome", { "data-id": "chrome" }, h("button.back", { onclick: back }, mark("M15 5l-7 7 7 7", 13, 2.6), T("All projects")),
-    form ? null : h("div.parts", { role: "tablist" }, h("i.on", { "data-id": "on", "data-tab": S.tab }), ["Plan", "Board", "Stage"].map((t) => {
+  return h("header.chrome", { "data-id": "chrome" }, h("button.back", { onclick: back }, sym("chevron.left", 13.5, "medium"), T("All projects")),
+    form ? null : h("div.parts", { role: "tablist" }, h("i.on", { "data-id": "on" }), ["Plan", "Board", "Stage"].map((t) => {
       const on = S.tab === t, fresh = t === "Board" && !on ? S.newPins : 0;
       return h("button" + (on ? ".on" : ""), { "data-id": t, role: "tab", "aria-selected": String(on), "aria-label": fresh ? T("{0}, {1} new", T(t), fresh) : T(t), onclick: () => page({ tab: t }) }, T(t), fresh ? h("b", String(fresh)) : null);
     })), h("span.gap"),
@@ -229,9 +227,9 @@ function lane(p) {
   tracks.push(p);
   const id = p.project_id, open = () => post("team_show", { id });
   return h("section.lane", { "data-id": id },
-    h("div.head", h("button.title", { "aria-label": T("Open {0}", p.title), onclick: open }, h("span", corner(`title:${id}`, 20), p.title), mark("M9 5l7 7-7 7", 12, 3)), h("span.gap"), h("span.count", p.state === "paused" ? T("Paused") : T("{0} of {1} steps", doneOf(p), p.steps.length))),
+    h("div.head", h("button.title", { "aria-label": T("Open {0}", p.title), onclick: open }, h("span", corner(`title:${id}`, 20), p.title), sym("chevron.right", 12, "bold")), h("span.gap"), h("span.far", p.state === "paused" ? T("Paused") : T("{0} of {1} steps", doneOf(p), p.steps.length))),
     planTrack(p),
-    p.state === "ready" ? h("div.isready", h("i.good", ticked(14)), h("span", T("Every step is done. Your folder is unchanged until you merge.")), h("span.gap"), teamBtn("Look at it", open)) : null,
+    p.state === "ready" ? h("div.isready", h("i.good", sym("checkmark", 13, "bold")), h("span", T("Every step is done. Your folder is unchanged until you merge.")), h("span.gap"), teamBtn("Look at it", open)) : null,
     p.asks.slice(0, 2).map((a) => askRow(p, a)));
 }
 
@@ -267,7 +265,7 @@ const room = () => (root.querySelector(".scroll") || root).clientWidth - (S.wide
 function planPath(p) {
   tracks.push(p);
   const id = p.project_id, all = stands(p), on = (i) => all.find((d) => d.step === i), loose = p.asks.filter((a) => !all.some((d) => d.who === a.who)), change = T("Change the name or who works on it");
-  return [h("div.head.tight", h("h1.name", corner(`title:${id}`, 30), p.title), h("button.tool2", { title: change, "aria-label": change, onclick: () => { local.form = null; page({ editing: true, creating: true }); } }, mark("M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.8ZM14.5 6l3 3", 17, 1.8)), h("span.gap"),
+  return [h("div.head.tight", h("h1.name", corner(`title:${id}`, 30), p.title), h("button.tool2", { title: change, "aria-label": change, onclick: () => { local.form = null; page({ editing: true, creating: true }); } }, sym("pencil", 15, "medium")), h("span.gap"),
     p.state === "ready" ? [...atWork(p)].reverse().map((d) => roaming(`orb:${id}:${d.id}`, d.id, 48)) : null,
     ["running", "paused"].includes(p.state) ? h("span.quietacts", h("button", { onclick: () => team(p.state === "paused" ? "resume" : "pause") }, T(p.state === "paused" ? "Resume" : "Pause")), h("button", { onclick: () => team("stop") }, T("Stop"))) : null),
   planLine(p) ? h("p.under", planLine(p)) : null,
@@ -283,9 +281,9 @@ function stepRow(p, s, i, stand, last) {
   return h("div.row" + (stand ? ".stand" : "") + (open ? ".open" : ""), { "data-id": s.id },
     h("div.post", dot(p, s, i, !!stand, 18), last ? h("i.end", goes_(`end:${id}`, { size: 1, order: p.steps.length })) : null, stand ? roaming(`orb:${id}:${stand.who}`, stand.who, 60, mood(stand.who), i) : null),
     h("div.about", h("button.what", { disabled: !!stand, "aria-label": `${s.title}, ${nameOf(s.who)}, ${T(done ? "done" : stand ? "being worked on" : "not started")}`, onclick: flip }, h("span" + (done ? ".done" : ""), corner(`step:${id}:${s.id}`, stand ? 20 : 16, { order: i }), s.title), h("span.gap"), stand ? null : h("small", arrives(`name:${id}:${s.id}`, i), nameOf(s.who))),
-      ask ? [h("p.asks", { "data-id": "q" + ask.id, ...arrives(`question:${ask.id}`, i) }, T("{0} asks: {1}", nameOf(stand.who), ask.prompt)), h("div.acts", { "data-id": "a" + ask.id, ...corner(`ask:${ask.id}`) }, answers(p, ask))]
+      ask ? [h("p.wants", { "data-id": "q" + ask.id, ...arrives(`question:${ask.id}`, i) }, T("{0} asks: {1}", nameOf(stand.who), ask.prompt)), h("div.acts", { "data-id": "a" + ask.id, ...corner(`ask:${ask.id}`) }, answers(p, ask))]
         : stand ? h("p.now", { "data-id": "now", ...corner(`says:${id}:${stand.who}`, 1, { order: i, delay: 0.04 }) }, `${nameOf(stand.who)}: ${stand.says}`) : null,
-      open && (s.details.length || s.note) ? h("div.details", { "data-id": "more", ...arrives(`details:${id}:${s.id}`, i) }, s.details.map((d) => h("div", h("i" + (d.done ? ".good" : ".bullet"), d.done ? ticked(12) : null), h("span", d.text))), s.note ? h("p", s.note) : null) : null),
+      open && (s.details.length || s.note) ? h("div.details", { "data-id": "more", ...arrives(`details:${id}:${s.id}`, i) }, s.details.map((d) => h("div", h("i" + (d.done ? ".good" : ".bullet"), d.done ? sym("checkmark", 11, "bold") : null), h("span", d.text))), s.note ? h("p", s.note) : null) : null),
     live ? h("button.thumb", { "data-id": "live", "aria-label": T("Watch {0} live", nameOf(stand.who)), onclick: () => page({ stage: stand.who, tab: "Stage" }) }, thumb(stand.who, true, goes_(`win:${id}:${stand.who}`, { order: i, from: `orb:${id}:${stand.who}` }))) : null);
 }
 const thumb = (who, tagged, more) => h("div.livethumb" + (tagged ? "" : ".low"), more, liveArea(who), tagged ? h("span.tagl", h("i"), T("Live")) : null);
@@ -319,13 +317,13 @@ function projectForm(p) {
     }
   };
   const remove = () => { if (f.sure) { team("project.remove", { project: p.project_id }); local.form = null; page({ creating: false, home: true }); } else { f.sure = true; again(); } };
-  return [h("div.sentence", h("div", h("span.slot", chosen.slice(0, 3).map((c) => orb(c.color, 36)), h("span" + (chosen.length ? "" : ".none"), chosen.length ? plural(chosen.map((c) => c.name)) : T("Nobody yet"))), h("span", T(chosen.length === 1 ? "works on" : "work on"))),
+  return [h("div.sentence", h("div", h("span.slot.who", chosen.slice(0, 3).map((c) => orb(c.color, 36)), h("span" + (chosen.length ? "" : ".none"), chosen.length ? plural(chosen.map((c) => c.name)) : T("Nobody yet"))), h("span", T(chosen.length === 1 ? "works on" : "work on"))),
     h("div", input("title", "New website", "Name of the project"), p ? null : [h("span", T("in the folder")), h("button.slot" + (f.folder ? "" : ".none"), { title: f.folder, "aria-label": f.folder ? T("Folder: {0}", f.folder) : T("Choose the folder"), onclick: () => post("pick_folder") }, f.folder ? inFolder(f.folder) : T("Choose…"))]),
     p ? null : h("div", h("span", T("and first they")), input("work", "add a contact form", "What they do first. You can leave this empty."))),
   fresh ? h("p.under", T("“{0}” has no version history (git) yet. Colleo starts one, so your colleagues can work on copies.", inFolder(f.folder))) : null,
-  h("div", h("h2", T("Who should work on it?")), h("div.people", cast().map((c) => {
+  h("div", h("h2", T("Who should work on it?")), h("div.choice", cast().map((c) => {
     const on = f.members.has(c.id), b = busy(c.id);
-    return h("button" + (on ? ".on" : ""), { "data-id": c.id, "aria-pressed": String(on), onclick: () => { if (on) f.members.delete(c.id); else f.members.add(c.id); again(); } }, h("span.big", orb(c.color, 72, on ? "talking" : "calm"), on ? h("i.chosen", ticked(13)) : null), h("b", c.name), h("small", c.role || ""), b ? h("small.busy", T("Busy with {0}", b.title)) : null);
+    return h("button" + (on ? ".on" : ""), { "data-id": c.id, "aria-pressed": String(on), onclick: () => { if (on) f.members.delete(c.id); else f.members.add(c.id); again(); } }, h("span.big", orb(c.color, 72, on ? "talking" : "calm"), on ? h("i.chosen", sym("checkmark", 11, "heavy")) : null), h("b", c.name), h("small", c.role || ""), b ? h("small.busy", T("Busy with {0}", b.title)) : null);
   }))),
   S.problem ? h("p.why2", S.problem) : null,
   h("div.formend", teamBtn(p ? "Save" : f.work ? "Make the plan" : "Create the project", save, { quiet: !!missing, disabled: !!missing }), h("span", T(missing || (p ? "" : "You see the plan before anyone starts."))), h("span.gap"),
@@ -369,7 +367,7 @@ function pinned(p, pins, x, i, author) { // hangs a little crooked and straighte
         grip = [a[0] - (from[0] - s.left), a[1] - (from[1] - s.top)];
         motion.grab(go);
         el.setPointerCapture(e.pointerId);
-        el.classList.add("held");
+        el.classList.add("carried");
       }
       trail = [...trail, [performance.now(), x2, y2]].slice(-5);
       motion.drag(go, x2 + grip[0], y2 + grip[1]);
@@ -377,7 +375,7 @@ function pinned(p, pins, x, i, author) { // hangs a little crooked and straighte
     const up = () => {
       el.onpointermove = el.onpointerup = el.onpointercancel = null;
       if (!grip) return;
-      el.classList.remove("held");
+      el.classList.remove("carried");
       el._dragged = performance.now();
       const [a, b] = [trail[0], trail[trail.length - 1]], dt = Math.max(0.016, (b[0] - a[0]) / 1000), v = [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt];
       const end = [b[1] + grip[0] + v[0] * 0.18, b[2] + grip[1] + v[1] * 0.18];
@@ -398,12 +396,12 @@ function piece(p, x, author) {
   if (x.kind === "text" && x.who === "you") return h("div.sticky", x.text || x.title);
   const picture = ["image", "video", "pdf"].includes(x.kind), u = web(x.link);
   return h("div.pincard" + (picture ? ".pictured" : ""), picture ? pinPicture(x) : null, x.title !== x.text || picture ? h("b", x.title) : null, x.text && !picture ? h("p" + (x.kind === "text" ? "" : ".soft"), x.text) : null,
-    u ? h("span.goto", mark("M7 17L17 7M9 7h8v8M5 4h6M20 13v7H4V4", 13, 2), u.host) : null, by(p, x, author));
+    u ? h("span.goto", sym("arrow.up.right.square", 13.5, "medium"), u.host) : null, by(p, x, author));
 }
 const by = (p, x, author) => h("div.by", colleague(x.who) ? (author ? roaming(`orb:${p.project_id}:${x.who}`, x.who, 22) : orb(color(x.who), 22)) : null, h("b", nameOf(x.who)), h("small", ago(x.at)));
 function pinPicture(x, fit) {
   const of = x.kind === "pdf" ? `colleo://app/pdf/0/${encodeURIComponent(x.file)}` : file(x.file);
-  return h("div.pinpic" + (fit ? ".fit" : ""), x.kind === "video" ? [movie(x), h("i.play", svg("0 0 24 24", 34, 34, "M8 5v14l11-7Z", 1, "fill"))] : h("img", { src: of, alt: "", draggable: "false", onerror: (e) => { e.target.style.visibility = "hidden"; } }));
+  return h("div.pinpic" + (fit ? ".fit" : ""), sym({ video: "film", pdf: "doc.richtext" }[x.kind] || "photo", 24), x.kind === "video" ? [movie(x), h("i.play", svg("-59 -59 118 118", 40, 40, "M-16-22Q-16-29-9-26L25-5Q31 0 25 5L-9 26Q-16 29-16 22Z", 1, "fill"))] : h("img", { src: of, alt: "", draggable: "false", onerror: (e) => { e.target.style.visibility = "hidden"; } }));
 }
 // A film plays from memory: the page's own addresses are not for the player.
 const films = {};
@@ -418,7 +416,7 @@ const pdfPage = (path, n) => h("img.pdfpage", { "data-id": "p" + n, src: `colleo
 
 function pinPage(p, x) {
   const u = web(x.link), c = colleague(x.who), out = () => { local.pin = null; again(); };
-  return h("div.pinpage", { "data-id": "pin" + x.id }, h("button.back", { onclick: out }, mark("M15 5l-7 7 7 7", 12, 2.6), T("Back to the board")), h("h2", x.title), by(p, x),
+  return h("div.pinpage", { "data-id": "pin" + x.id }, h("button.back", { onclick: out }, sym("chevron.left", 13, "medium"), T("Back to the board")), h("h2", x.title), by(p, x),
     x.kind === "image" ? pinPicture(x, true) : x.kind === "video" ? movie(x, true) : x.kind === "pdf" ? h("div.pdf", Array.from({ length: pagesOf(x.file) }, (_, n) => pdfPage(x.file, n))) : null,
     x.text && x.text !== x.title ? h("p.said", styled(x.text)) : null,
     h("div.acts", u ? h("button.tb", { onclick: () => post("link", { url: x.link }) }, T("Open {0}", u.host)) : null, c ? h("button.tb.quiet", { onclick: () => { const w = writing("bar"); w.text = (w.text.trim() ? w.text.trim() + " " : "") + `@${c.name} ${T("about “{0}”: ", x.title)}`; w.cursor = w.text.length; w.moved = true; again(); } }, T("Ask {0} about it", c.name)) : null, h("span.gap"),
@@ -457,10 +455,10 @@ function slideShow(x) {
   }
   const go = (to) => { if (st.playing) stop(); st.at = to; again(); };
   local.turn = (by) => { if (st.at + by >= 0 && st.at + by < n) go(st.at + by); };
-  const turn = (d, name, can, to) => h("button.turnb", { "aria-label": T(name), title: T(name), disabled: !can, onclick: () => go(to) }, mark(d, 14, 2.6));
+  const turn = (way, name, can, to) => h("button.turnb", { "aria-label": T(name), title: T(name), disabled: !can, onclick: () => go(to) }, sym("chevron." + way, 13, "semibold"));
   return h("div.slideshow", h("div.slidebox", s ? slideCard(s, TINTS[color(x.who)] || TINTS.slate, st.at) : pdfPage(x.file, st.at)),
     h("div.under2", orb(color(x.who), 30, st.playing ? "talking" : "calm"), h("span", h("b", x.title), h("small", T("{0}, {1} of {2}", nameOf(x.who), st.at + 1, n))), h("span.gap"),
-      turn("M15 5l-7 7 7 7", "Previous slide", st.at > 0, st.at - 1), turn("M9 5l7 7-7 7", "Next slide", st.at + 1 < n, st.at + 1),
+      turn("left", "Previous slide", st.at > 0, st.at - 1), turn("right", "Next slide", st.at + 1 < n, st.at + 1),
       tells ? h("button.tb", { onclick: () => { if (st.playing) stop(); else tell(); again(); } }, st.playing ? T("Stop") : T("Let {0} present", nameOf(x.who))) : null));
 }
 const slideCard = (s, tint, n) => h("div.slide", { "data-id": "slide" + n, style: { "--tint": tint } }, h("div", s.title ? h("h3" + (s.points.length || s.text ? "" : ".alone"), s.title) : null, s.points.map((t) => h("p.point", t)), s.text ? h("p", s.text) : null), s.image ? h("img", { src: file(s.image), alt: "", draggable: "false" }) : null);
@@ -510,7 +508,7 @@ function chat() {
   const you = posts.map((x) => x.who).lastIndexOf("you"), later = new Set(posts.slice(you + 1).map((x) => x.who));
   const reading = you < 0 ? [] : people.filter((c) => posts[you].text.toLowerCase().includes("@" + c.name.toLowerCase()) && !later.has(c.id) && ["working", "stuck"].includes((p.colleagues.find((d) => d.id === c.id) || {}).state)).map((c) => c.name);
   return h("div.chatpage", { "data-id": "chatpage" },
-    h("header", h("label.which", { title: T("Switch to another project's chat") }, h("b", p ? p.title : T("Team chat")), projects.length > 1 ? [mark("M6 9l6 6 6-6", 11, 3), h("select", { "aria-label": T("Switch to another project's chat"), value: p ? p.project_id : "", onchange: (e) => post("team_chat", { id: e.target.value }) }, projects.map((x) => h("option", { value: x.id }, x.title)))] : null), h("span.gap"),
+    h("header", h("label.which", { title: T("Switch to another project's chat") }, h("b", p ? p.title : T("Team chat")), projects.length > 1 ? [sym("chevron.down", 10, "bold"), h("select", { "aria-label": T("Switch to another project's chat"), value: p ? p.project_id : "", onchange: (e) => post("team_chat", { id: e.target.value }) }, projects.map((x) => h("option", { value: x.id }, x.title)))] : null), h("span.gap"),
       people.slice(0, 6).map((c) => h("button", { title: T("Write to {0}", c.name), "aria-label": T("Write to {0}", c.name), onclick: () => writeTo("chat", c.name) }, orb(c.color, 24, mood(c.id))))),
     h("div.talks", { "data-id": "talks", "data-last": `${posts.length ? posts[posts.length - 1].id : 0}/${asks.length}` },
       posts.length ? null : h("p.hint2", T("Progress, questions and problems appear here. Write to everyone, or type @ to pick a colleague.")),
@@ -527,8 +525,8 @@ function talkLine(x, before) {
   const on = !day && before.who === x.who && before.kind === x.kind && x.kind === "chat" && x.at - before.at < 300, c = colleague(x.who);
   const top = day ? h("div.day", { "data-id": "day" + x.id }, dayOf(x.at)) : null;
   if (x.who === "you" && x.kind !== "board") return [top, h("div.mine" + (on ? ".on" : ""), { "data-id": "post" + x.id, role: "group", "aria-label": T("You: {0}", x.text) }, h("span", styled(x.text)))];
-  return [top, h("div.theirs" + (on ? ".on" : ""), { "data-id": "post" + x.id }, on ? h("i.space28") : c ? h("button", { title: T("Write to {0}", c.name), "aria-label": T("Write to {0}", c.name), onclick: () => writeTo("chat", c.name) }, orb(c.color, 28)) : h("i.own", icon.cursor(14)),
-    h("div", on ? null : h("div.from", h("b", nameOf(x.who)), h("small", new Date(x.at * 1000).toLocaleTimeString(lang(), { hour: "2-digit", minute: "2-digit" }))),
+  return [top, h("div.theirs" + (on ? ".on" : ""), { "data-id": "post" + x.id }, on ? h("i.space28") : c ? h("button", { title: T("Write to {0}", c.name), "aria-label": T("Write to {0}", c.name), onclick: () => writeTo("chat", c.name) }, orb(c.color, 28)) : mini(28),
+    h("div", on ? null : h("div.from", h("b", nameOf(x.who)), h("small", new Date(x.at * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }))),
       x.kind === "board" ? h("button.toboard", { onclick: () => post("team_show", { tab: x.text.startsWith("Presentation") ? "Stage" : "Board" }) }, x.text) : h("p", x.kind === "error" ? h("b.bad", T("Problem: ")) : null, styled(x.text))))];
 }
 const question = (a) => h("div.decide", { "data-id": "ask" + a.id }, h("div.theirs", orb(color(a.who), 28, "stuck"), h("div", h("b", T("{0} needs a decision", nameOf(a.who))), h("p", a.prompt))),
@@ -546,11 +544,11 @@ function meeting() {
     return h("div", { "data-id": id }, orb(color(id), talks ? 150 : 84, talks ? "talking" : turn ? "thinking" : "calm"), h("b", nameOf(id)), h("small", T(talks ? "Speaking" : turn ? "Thinking" : "Work paused")));
   })), h("p.said2" + (live && S.caption ? ".on" : ""), live && S.caption ? S.caption : say),
   live && S.problem ? h("p.why2", S.problem) : null,
-  live ? h("div.controls", { "data-id": "controls" }, h("button.glass.micb" + (S.muted || !S.listens ? ".off" : "") + (S.hearing ? ".hears" : ""), { "aria-label": T(S.muted ? "Unmute" : "Mute"), title: T(S.muted ? "Unmute" : "Mute"), disabled: !S.listens, onclick: () => post("meeting_mute") }, sym(S.muted || !S.listens ? "mic.slash.fill" : "mic.fill", 15, "semibold")),
-    h("input.glass", { "data-id": "type", placeholder: T("Or type…"), "aria-label": T("Or type…"), onkeydown: send }), teamBtn("End meeting", () => team("meeting.end"))) : null),
+  live ? h("div.controls", { "data-id": "controls" }, h("button.glass.micb" + (S.muted || !S.listens ? ".off" : "") + (S.hearing ? ".solid-edge" : ""), { "aria-label": T(S.muted ? "Unmute" : "Mute"), title: T(S.muted ? "Unmute" : "Mute"), disabled: !S.listens, onclick: () => post("meeting_mute") }, sym(S.muted || !S.listens ? "mic.slash.fill" : "mic.fill", 18, "medium")),
+    h("label.glass.say", { "data-id": "say" }, h("input", { "data-id": "type", placeholder: T("Or type…"), "aria-label": T("Or type…"), onkeydown: send })), teamBtn("End meeting", () => team("meeting.end"))) : null),
   h("div.minutes", { "data-id": "minutes" }, h("h3", T(live ? "Decided so far" : "What you decided")),
-    m.state === "minutes" ? h("p", h("i.spin"), " ", T("Writing the notes…")) : m.decisions.length ? null : h("p", T(live ? "Nothing yet" : "Nothing")),
-    m.decisions.map((d) => h("div", { "aria-label": `${nameOf(d.who)}: ${d.text}` }, orb(color(d.who), 18), h("span", d.text))), m.open.length ? [h("h3.later", T("Still open")), m.open.map((t) => h("p", t))] : null, h("span.gap"),
+    m.state === "minutes" ? h("div.writing", spin(16), h("p", T("Writing the notes…"))) : m.decisions.length ? null : h("p", T(live ? "Nothing yet" : "Nothing")),
+    m.decisions.map((d) => h("div", { "aria-label": `${nameOf(d.who)}: ${d.text}` }, orb(color(d.who), 18), h("span", d.text))), m.open.length ? [h("h3.open", T("Still open")), m.open.map((t) => h("p", t))] : null, h("span.gap"),
     m.state === "summary" ? [teamBtn(m.decisions.length ? "Confirm, back to work" : "Back to work", () => team("meeting.end", { ok: true })), m.decisions.length ? h("button.quietly", { onclick: () => team("meeting.end") }, T("Drop these notes")) : null] : null)];
 }
 
@@ -591,16 +589,16 @@ function bubbles() {
     const on = answering.has(b.id), p = several && S.team.projects.find((x) => x.id === b.project), hold = (e, now) => post("bubble_hold", { id: b.id, on: now || answering.has(b.id) });
     const say = (e) => { if (e.isComposing) return; if (e.key === "Escape") { answering.delete(b.id); hold(e, false); post("unfocus"); again(); } if (e.key === "Enter" && e.target.value.trim()) { answering.delete(b.id); post("bubble_reply", { id: b.id, text: e.target.value }); post("unfocus"); } };
     return h("div.message", { "data-id": "b" + b.id, "aria-label": T("Message from {0}", nameOf(b.who)), onmouseenter: (e) => hold(e, true), onmouseleave: (e) => hold(e, false) }, orb(color(b.who), 38, "talking"),
-      h("div.glass", { "data-hit": true }, h("header", h("b", nameOf(b.who)), p ? h("small", p.title) : null, h("span.gap"), h("button.close" + (on ? ".on" : ""), { "aria-label": T("Close"), onclick: () => post("bubble_close", { id: b.id }) }, mark("M5 5L19 19M19 5L5 19", 10, 3.4))), h("p", b.text),
+      h("div.glass.solid-edge", { "data-hit": true }, h("header", h("b", nameOf(b.who)), p ? h("small", p.title) : null, h("span.gap"), h("button.close" + (on ? ".on" : ""), { "aria-label": T("Close"), onclick: () => post("bubble_close", { id: b.id }) }, sym("xmark", 10, "bold"))), h("p", b.text),
         on ? h("input", { "data-id": "answer", placeholder: T("Answer {0}…", nameOf(b.who)), onkeydown: say }) : h("div.acts2", h("button", { onclick: (e) => { answering.add(b.id); hold(e, true); post("focus"); again(); setTimeout(() => root.querySelector("input")?.focus(), 60); } }, T("Answer")), h("button.soft", { onclick: () => { post("team_chat", { id: b.project }); post("bubble_close", { id: b.id }); } }, T("Open the chat")))));
   });
 }
 function walkie() {
   const w = S.walkie;
   if (!w) return null;
-  return h("div.glass.radio", { "data-hit": true }, w.who ? orb(color(w.who), 32, w.mine ? "calm" : "talking") : mark("M12 12h.01M8.5 15.5a5 5 0 0 1 0-7M15.500 8.5a5 5 0 0 1 0 7M5.600 18.400a9 9 0 0 1 0-12.800M18.400 5.600a9 9 0 0 1 0 12.800", 26, 2), h("span", w.text), w.mine && !w.who ? h("div.waves", [0.5, 0.9, 0.7, 1, 0.6].map((k) => h("i", { style: { "--k": String(k) } }))) : null);
+  return h("div.glass.solid-edge.radio", { "data-hit": true }, w.who ? orb(color(w.who), 32, w.mine ? "calm" : "talking") : h("i.many", sym("dot.radiowaves.left.and.right", 17)), h("span", w.text), w.mine && !w.who ? h("div.waves", [0.5, 0.9, 0.7, 1, 0.6].map((k) => h("i", { style: { "--k": String(k) } }))) : null);
 }
-const borrowed = () => { const f = S.frame; return f ? [h("i.edge" + (f.paused ? ".paused" : ""), { style: { "--c": f.who ? TINTS[color(f.who)] || TINTS.slate : "var(--canopy)" } }), h("div.glass.notice", f.who ? orb(color(f.who), 26, f.paused ? "calm" : "thinking") : null, f.paused ? T("Paused. The mouse is yours.") : T("{0} is using your screen. Touch the mouse to pause.", f.who ? nameOf(f.who) : "Colleo"))] : null; };
+const borrowed = () => { const f = S.frame; return f ? [h("i.edge" + (f.paused ? ".paused" : ""), { style: { "--c": f.who ? TINTS[color(f.who)] || TINTS.slate : "var(--canopy)" } }), h("div.glass.solid-edge.notice", f.who ? orb(color(f.who), 26, f.paused ? "calm" : "thinking") : null, f.paused ? T("Paused. The mouse is yours.") : T("{0} is using your screen. Touch the mouse to pause.", f.who ? nameOf(f.who) : "Colleo"))] : null; };
 
 // ---- drawing
 
@@ -618,6 +616,8 @@ render = (s) => {
   document.documentElement.classList.toggle("night", !!dark);
   morph(root, h("div.team." + PAGE + (dark ? ".dark" : "") + (s.wide ? ".wide" : ""), VIEWS[PAGE]()));
   settleFields();
+  const tab = root.querySelector(".parts .on:not(i)"), pill = root.querySelector(".parts i");
+  if (tab) { pill.style.left = `${tab.offsetLeft}px`; pill.style.width = `${tab.offsetWidth}px`; }
   mount();
   if (board_) {
     const space = root.querySelector(".space"), now = root.querySelector(".scroll");

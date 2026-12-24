@@ -40,7 +40,7 @@ function menu(options, value, act, width = 190, o = {}) {
 // A text the user types: it stays while the window is redrawn, and counts on Return or when it is left.
 function text(key, value, act, o = {}) {
   const e = h("input" + (o.plain ? ".plain" : ".field") + (o.mono ? ".mono" : ""), { type: o.secret ? "password" : "text", autocomplete: "off", spellcheck: "false", placeholder: o.hint ? T(o.hint) : "", style: o.width === "fill" ? { flex: 1 } : { width: `${o.width || 190}px` }, "data-key": key,
-    oninput: () => { own[key] = e.value; if (o.typed) o.typed(e.value); }, onkeydown: (k) => { if (k.key === "Enter" && !k.isComposing) act(e.value); }, onblur: () => { if (!o.secret && !o.button && e.value !== value) act(e.value); } });
+    oninput: () => { own[key] = e.value; if (o.typed) o.typed(e.value); if (o.opens) document.querySelector(`[data-needs="${key}"]`).disabled = !o.opens(e.value); }, onkeydown: (k) => { if (k.key === "Enter" && !k.isComposing) act(e.value); }, onblur: () => { if (!o.secret && !o.button && e.value !== value) act(e.value); } });
   e.value = key in own ? own[key] : value;
   return e;
 }
@@ -261,9 +261,9 @@ const spaced = (code) => code.match(code.length > 6 ? /.{1,4}/g : /.{1,3}/g).joi
 const step = (n, title, detail, ...act) => h("div.numbered", h("i", { "aria-hidden": "true" }, String(n)), h("div", heavy(title), note(detail), h("div.val", act)));
 
 function tokenSteps(p) {
-  const go = () => { if ((own.token || "").trim().length >= 20) { team("phone.setup", { secret: own.token.trim() }); own.token = ""; own.renew = false; again(); } };
+  const whole = (v) => (v || "").trim().length >= 20, go = () => { if (whole(own.token)) { team("phone.setup", { secret: own.token.trim() }); own.token = ""; own.renew = false; again(); } };
   return [step(1, "Create a key at Cloudflare", "The page is filled in for you. Choose Continue to summary, then Create Token. If “Access: Service Tokens” is not in the list, add it with Edit.", btn("Open Cloudflare", () => post("link", { url: p.token_page }))),
-    step(2, "Paste it here", "Colleo uses it once for the setup and does not keep it. You can delete it at Cloudflare afterwards.", text("token", "", go, { secret: true, hint: "Paste the key", width: 250 }), btn(own.renew ? "Update" : "Set up", go, "go"))];
+    step(2, "Paste it here", "Colleo uses it once for the setup and does not keep it. You can delete it at Cloudflare afterwards.", text("token", "", go, { secret: true, hint: "Paste the key", width: 250, opens: whole }), btn(own.renew ? "Update" : "Set up", go, "go", { "data-needs": "token", disabled: !whole(own.token) }))];
 }
 
 function phone() {
@@ -275,9 +275,9 @@ function phone() {
       h("div.val", btn("Open the page again", () => post("link", { url: p.link })), btn("Cancel", () => team("phone.cancel"))))];
   }
   if (p.state === "needs") {
-    const send = () => team("phone.setup", { email: own.email || "" });
+    const address = (v) => (v || "").includes("@"), send = () => { if (address(own.email)) team("phone.setup", { email: own.email }); };
     return [heavy(p.problem || "One more thing is needed."), p.needs === "account" ? h("div.val.column", (p.options || []).map((o) => btn(o.name, () => team("phone.setup", { account: o.id }))))
-      : p.needs === "email" ? h("div.val", text("email", "", send, { hint: "you@example.com", width: 250, button: true }), btn("Continue", send, "go")) : p.needs === "token" ? h("div.numberedall", tokenSteps(p))
+      : p.needs === "email" ? h("div.val", text("email", "", send, { hint: "you@example.com", width: 250, button: true, opens: address }), btn("Continue", send, "go", { "data-needs": "email", disabled: !address(own.email) })) : p.needs === "token" ? h("div.numberedall", tokenSteps(p))
         : h("div.val", p.link ? btn("Open Cloudflare", () => post("link", { url: p.link })) : null, btn("Try again", () => team("phone.setup"), "go"))];
   }
   if (p.state === "off" || own.renew) {

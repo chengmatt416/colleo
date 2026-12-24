@@ -45,7 +45,7 @@ function morph(old, next) {
   if (old.localName === "select" && old.value !== next._value) old.value = next._value;
   return old;
 }
-const plural = (names) => names.length < 2 ? names.join("") : new Intl.ListFormat(document.documentElement.lang || "en", { type: "conjunction" }).format(names);
+const plural = (names) => names.length < 2 ? names.join("") : new Intl.ListFormat((document.documentElement.lang || "en").replace(/^en$/, "en-GB"), { type: "conjunction" }).format(names);
 
 // Setting up colleagues one after another: in setup, and on the dashboard while
 // there is no team (TeamSetup.swift). `st` = {hired, ready, problem}, `tools`: the

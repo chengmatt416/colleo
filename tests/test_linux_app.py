@@ -1284,6 +1284,18 @@ def test_the_scripts_of_a_page_fit_together(page, tmp_path):
     assert len(names) == len(set(names)), sorted(n for n in set(names) if names.count(n) > 1)
 
 
+@pytest.mark.parametrize("sheet", ["team.css", "setup.css"])
+def test_no_page_restyles_a_shared_class_by_accident(sheet):
+    """app.css is on every page, so the same bare class name in two sheets would mix two looks."""
+
+    def bare(name):
+        text = re.sub(r"/\*.*?\*/", "", (APP / "ui" / name).read_text(), flags=re.DOTALL)
+        heads = [s.strip() for m in re.finditer(r"([^{}]+)\{", text) for s in m[1].split(",")]
+        return {s for s in heads if re.fullmatch(r"\.[\w-]+", s)}
+
+    assert not bare("app.css") & bare(sheet)
+
+
 PYTHON = os.environ.get("COLLEO_PYTHON", "/usr/bin/python3")  # as in scripts/linux-app.sh
 START = """
 import os, sys
