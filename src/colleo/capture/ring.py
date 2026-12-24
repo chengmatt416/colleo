@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import threading
 from collections import deque
+from collections.abc import Callable
 
 from ..types import Frame
 
@@ -19,6 +20,8 @@ class FrameRing:
         self._lock = threading.Lock()
         self._waiters: set[tuple[asyncio.AbstractEventLoop, asyncio.Event]] = set()
         self._seq = 0
+        # Called when somebody waits for a picture (server/screen.py).
+        self.on_need: Callable[[], None] | None = None
         self.last_changed_t: float | None = None
         # Counts frames marked changed. Unlike last_changed_t it never ties
         # with a clock reading taken just before (coarse clocks on Windows).
@@ -35,6 +38,11 @@ class FrameRing:
             waiters = self._take_waiters()
         self._wake(waiters)
         return frame
+
+    def clear(self) -> None:
+        """Forget the kept frames; numbering goes on."""
+        with self._lock:
+            self._frames.clear()
 
     def notify(self) -> None:
         """Wake readers after a kept frame changed in place (its metadata arrived
@@ -83,6 +91,8 @@ class FrameRing:
         loop = asyncio.get_running_loop()
         deadline = loop.time() + timeout
         while True:
+            if self.on_need is not None:
+                self.on_need()
             with self._lock:
                 for f in self._frames:
                     if predicate(f):

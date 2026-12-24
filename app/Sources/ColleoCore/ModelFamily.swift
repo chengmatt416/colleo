@@ -34,6 +34,12 @@ public struct ModelFamily: Equatable, Sendable, Identifiable {
         return out
     }
 
+    /// A name for people when nobody gave one: "gemini-helium-low" is "Gemini Helium Low".
+    public static func readable(_ id: String) -> String {
+        guard !id.contains("/"), !id.contains(":") else { return id }
+        return id.split(separator: "-").map { $0.lowercased() == "gpt" ? "GPT" : $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
+    }
+
     /// Every word must appear somewhere: "neon high" finds Gemini Neon (High).
     public func matches(_ search: String) -> Bool {
         let hay = ([title] + variants.flatMap { [$0.id, $0.level] }).joined(separator: " ").lowercased()

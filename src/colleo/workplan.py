@@ -73,6 +73,8 @@ class Step:
     note: str = ""  # how it ended
     born: int = 0  # the plan's rev that first had it
     who: str = ""  # a colleague's id, in a team plan
+    engine: str = ""  # the tool and model the user chose for this step alone; empty: the colleague's own
+    model: str = ""
     after: list[str] = field(default_factory=list)  # step ids that come first, in a team plan
 
     def payload(self) -> dict:
@@ -84,6 +86,7 @@ class Step:
             "details": [{"text": d.text, "done": d.done} for d in self.details],
             **({"note": self.note} if self.note else {}),
             **({"who": self.who} if self.who else {}),
+            **({"engine": self.engine, "model": self.model} if self.engine else {}),
         }
 
 
@@ -272,6 +275,9 @@ class WorkPlan:
                 s.title, s.details, s.done_when = title, [], ""
             if s.who and isinstance(item.get("who"), str) and item["who"]:
                 s.who = item["who"][:40]
+            if s.who and isinstance(item.get("engine"), str):
+                s.engine = item["engine"][:20]
+                s.model = str(item.get("model") or "")[:120] if s.engine else ""
             order.append(s)
         if rev != self.rev:
             order += [s for s in waiting.values() if s not in order and s.born > (rev or 0)]

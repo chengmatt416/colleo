@@ -375,3 +375,4 @@ Claude Sonnet 5.5 (Low)
 Claude Sonnet 5.5 (Medium)
 Claude Sonnet 5.5 (High)
 unknown tool or model for when the plan is used up
+GPT

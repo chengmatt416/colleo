@@ -153,7 +153,9 @@ final class Tab: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHa
             }
             try await Task.sleep(for: .milliseconds(40))
         }
-        for _ in 0..<15 {  // a page that builds itself after loading
+        // A page without scripts is as full as it gets; the others may still build themselves.
+        if (try? await call("return document.scripts.length")) as? Int == 0 { return }
+        for _ in 0..<15 {
             try await Task.sleep(for: .milliseconds(120))
             if let n = try? await call("return document.body ? document.body.innerText.trim().length + document.body.querySelectorAll('input,button,iframe,img').length : 0") as? Int, n > 20 { break }
         }

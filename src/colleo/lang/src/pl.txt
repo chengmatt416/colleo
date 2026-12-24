@@ -1941,3 +1941,28 @@ Maks.
 Koordynator nie mógł przetestować pracy
 Planuje w ramach Twojej subskrypcji Antigravity przez agy CLI, zawsze z wybranym przez Ciebie modelem. Bez klucza API.
 Używa Twojego własnego Antigravity CLI (agy login), bez klucza API
+Zalecane. Około {0} MB, od Ardia i Colleo.
+Automatycznie
+Twój zespół wybiera silnik dla każdej witryny i zachowuje logowania w obu.
+Importuj z innej przeglądarki: zakładki, historię, hasła i logowania
+Importuj…
+Aby zaimportować, wybierz Ardia › Importuj z innej przeglądarki na pasku menu, gdy okno jest na wierzchu.
+{0} przeniósł tę stronę do Twojej Ardii i czeka na Ciebie.
+{0} czeka. Kliknij i pisz tutaj.
+{0} kontynuuje stąd
+Zamknij scenę. Praca trwa dalej.
+#1861
+Zamknij scenę
+Strona na żywo. Kliknij i pisz, aby z niej korzystać.
+Backspace
+Użyj tej strony samodzielnie
+Różne modele
+Każdy kolega według wyboru poniżej
+Jeden wybór dla całego zespołu. Nadal możesz zmienić każdego kolegę lub pojedynczy krok planu.
+Kto to robi
+Model dla tego kroku
+Tak jak zawsze
+Zmień osobę do tego kroku lub jego model
+tego kroku lub kolegi już nie ma
+ten krok jest już ukończony
+{0} teraz nad tym pracuje. Można zmienić model, ale nie kolegę

@@ -1632,6 +1632,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=[
             "status",
             "install",
+            "import",
             "remove",
             "use",
             "core",
@@ -2019,8 +2020,9 @@ def cmd_browser(args):
             ardia=install.ready(kit_only=True),
             update=install.outdated(),
             use=browser.chosen(),
-            window=running.get("how") in (engine.SHOWN, engine.SIGN_IN),
-            size_mb=round(sum((install.pin(p) or {}).get("size", 0) for p in (install.KIT, install.ENGINE)) / 1e6),
+            window=running.get("how") in (engine.SHOWN, engine.SIGN_IN, engine.IMPORT),
+            size_mb=round(install.to_download() / 1e6),
+            picks=not browser.settings().get("fixed"),
         )
 
     act, rest = args.action, args.more
@@ -2044,12 +2046,19 @@ def cmd_browser(args):
         elif act == "use" and rest and rest[0] in (browser.OWN, browser.ARDIA, browser.OFF):
             browser.save_settings(use=rest[0])
             state()
+        elif act == "core" and rest == ["auto"]:  # helpers pick for each task
+            if not install.ready():
+                raise install.InstallError("Chromium is not installed yet.")
+            asyncio.run(bridge.change(browser.CHROMIUM))
+            browser.save_settings(fixed=False)
+            state()
         elif act == "core" and rest and rest[0] in (browser.CHROMIUM, browser.WEBKIT):
             if rest[0] == browser.CHROMIUM and not install.ready():
                 raise install.InstallError("Chromium is not installed yet.")
             if rest[0] == browser.WEBKIT and install.webkit_program() is None:
                 raise install.InstallError("WebKit is not available for this computer.")
             asyncio.run(bridge.change(rest[0]))
+            browser.save_settings(fixed=True)
             if "use" not in browser.settings():
                 browser.save_settings(use=browser.OWN)
             state()
@@ -2059,6 +2068,11 @@ def cmd_browser(args):
             urls = [address(u) for u in rest[:5]]
             how = engine.SHOWN if act == "show" else engine.SIGN_IN
             engine.Engine().open_now(how, urls)
+            state()
+        elif act == "import":  # Ardia's own, with every browser it knows
+            if not install.ready():
+                raise install.InstallError("The browser is not installed yet.")
+            engine.Engine(only=browser.CHROMIUM).open_now(engine.IMPORT)
             state()
         elif act == "hide":
             engine.Engine().stop_now()  # started again without a window when it is needed

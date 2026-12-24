@@ -21,6 +21,7 @@ enum SettingsRender {
         defer { store.removePersistentDomain(forName: suite) }
 
         let state = AppState.shared
+        state.drawing = true
         state.keyIsSaved = { _ in false }
         state.provider = ChatGPTPlan.providerName
         state.model = ""
@@ -61,6 +62,47 @@ enum SettingsRender {
             guard let image, let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else { ok = false; continue }
             try? png.write(to: out.appendingPathComponent("models-team-\(scheme == .dark ? "dark" : "light").png"))
         }
+        // A plan before and during the work: who does each step, and with which model.
+        var plan = Shots.samplePlan("review")
+        plan.steps[0].who = "a"; plan.steps[1].who = "b"; plan.steps[2].who = "a"; plan.steps[3].who = "b"
+        plan.steps[1].engine = "claude"; plan.steps[1].model = "opus"
+        let steps = #"{"project_id": "p1", "title": "Menu website", "summary": "", "folder": "", "state": "running", "progress": 0.4, "at": 0, "colleagues": [{"id": "a", "state": "idle", "doing": ""}, {"id": "b", "state": "working", "doing": "Adds the form", "step": "2"}], "steps": [{"id": "1", "title": "Design the menu page", "who": "a", "status": "done", "note": "", "details": []}, {"id": "2", "title": "Build the order form", "who": "b", "status": "working", "note": "", "details": [], "engine": "claude", "model": "opus"}, {"id": "3", "title": "Write the opening text", "who": "a", "status": "todo", "note": "", "details": [], "engine": "agy", "model": "helium-high"}, {"id": "4", "title": "Check it on a phone", "who": "b", "status": "todo", "note": "", "details": []}], "problems": [], "asks": []}"#
+        do {
+            let project = try JSONDecoder().decode(TeamProject.self, from: Data(steps.utf8))
+            for scheme in [ColorScheme.light, .dark] {
+                let r = ImageRenderer(content: HStack(alignment: .top, spacing: 30) {
+                    PlanCardView(state: state, overlayModel: state.overlay.model, plan: plan).frame(width: PlanCardView.width)
+                    PlanPath(team: state.team, project: project).frame(width: 640)
+                }.padding(30).background(OB.card).environment(\.onboardingStatic, true).environment(\.colorScheme, scheme))
+                r.scale = 2
+                app.appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
+                var image: CGImage?
+                app.appearance?.performAsCurrentDrawingAppearance { image = r.cgImage }
+                guard let image, let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else { ok = false; continue }
+                try? png.write(to: out.appendingPathComponent("plan-steps-\(scheme == .dark ? "dark" : "light").png"))
+            }
+        } catch { print("plan sample: \(error)"); ok = false }
+        let site = NSImage(size: NSSize(width: 1160, height: 725), flipped: true) { r in
+            NSColor.white.setFill(); r.fill()
+            NSColor.systemTeal.setFill(); NSRect(x: 0, y: 0, width: 1160, height: 90).fill()
+            return true
+        }
+        let siteJPEG = site.tiffRepresentation.flatMap(NSBitmapImageRep.init(data:))?.representation(using: .jpeg, properties: [:])?.base64EncodedString() ?? ""
+        for (name, place, asks) in [("stage-ask", "stage", "Please sign in to the print shop, then I order the menus."), ("stage-ardia", "ardia", "Please check the order in your Ardia."), ("stage-live", "stage", nil)] {
+            state.stage.windowless = true
+            state.stage.arrived(BrowserView(url: "https://www.print.example/login", title: "Sign in", jpeg: siteJPEG, who: "a", place: place, asks: asks))
+            let ardia = place == "ardia"
+            for scheme in [ColorScheme.light, .dark] {
+                let r = ImageRenderer(content: StageCard(stage: state.stage, who: "a", onClose: {}).background(Theme.Palette.surface)
+                    .frame(width: ardia ? 420 : 900, height: ardia ? 330 : 640).environment(\.onboardingStatic, true).environment(\.colorScheme, scheme))
+                app.appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
+                var image: CGImage?
+                app.appearance?.performAsCurrentDrawingAppearance { image = r.cgImage }
+                guard let image, let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else { ok = false; continue }
+                try? png.write(to: out.appendingPathComponent("\(name)-\(scheme == .dark ? "dark" : "light").png"))
+            }
+        }
+        state.browser.take(#"{"supported": true, "ready": true, "ardia": true, "update": false, "use": "own", "window": false, "size_mb": 0, "webkit": true, "chromium": true, "core": "chromium", "picks": true}"#)
         for pane in SettingsView.Pane.allCases {
             for scheme in [ColorScheme.light, .dark] {
                 let appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
@@ -96,7 +138,7 @@ enum SettingsRender {
             }
         }
         // The browser page: ready, choosing websites to copy, and its small live picture.
-        let on = #"{"supported": true, "ready": true, "ardia": true, "update": false, "use": "own", "window": false, "size_mb": 224, "chromium": true, "webkit": true, "core": "chromium"}"#
+        let on = #"{"supported": true, "ready": true, "ardia": true, "update": false, "use": "own", "window": false, "size_mb": 224, "chromium": true, "webkit": true, "core": "chromium", "picks": true}"#
         let wizard = #"{"sources": [{"id": "chrome/Default", "name": "Google Chrome"}, {"id": "arc/Default", "name": "Arc"}]}"#
         let page = NSImage(size: NSSize(width: 640, height: 450), flipped: true) { r in
             NSColor.white.setFill(); r.fill()

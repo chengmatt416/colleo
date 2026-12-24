@@ -1848,3 +1848,27 @@ Max
 The coordinator could not test the work
 Plans with your Antigravity subscription through the agy CLI, always with the model you choose. No API key.
 Uses your own Antigravity CLI (agy login), no API key
+Recommended. About {0} MB, from Ardia and Colleo.
+Automatic
+Your team picks the engine for each website and keeps your sign-ins in both.
+Import from another browser: bookmarks, history, passwords and sign-ins
+Import…
+To import, choose Ardia › Import from Another Browser in the menu bar while the window is in front.
+{0} moved this page to your Ardia and waits for you.
+{0} waits. Click and type right here.
+{0} goes on from here
+Close the stage. The work goes on.
+Close the stage
+The live page. Click and type to use it.
+Backspace
+Use this page yourself
+Different models
+Each colleague as chosen below
+One choice for the whole team. You can still change each colleague, or a single step in a plan.
+Who does it
+Model for this step
+Same as always
+Change who does this step, or the model for it
+that step or colleague is not there any more
+that step is finished already
+{0} is working on it now. Another model is possible, another colleague is not

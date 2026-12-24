@@ -1941,3 +1941,28 @@ Maximaal
 De coördinator kon het werk niet testen
 Plant met je Antigravity-abonnement via de agy CLI, altijd met het model dat jij kiest. Geen API-sleutel.
 Gebruikt je eigen Antigravity CLI (agy login), geen API-sleutel
+Aanbevolen. Ongeveer {0} MB, van Ardia en Colleo.
+Automatisch
+Je team kiest de engine voor elke website en bewaart je logins in beide.
+Importeer uit een andere browser: bladwijzers, geschiedenis, wachtwoorden en logins
+Importeer…
+Om te importeren kies je Ardia › Importeer uit andere browser in de menubalk terwijl het venster vooraan staat.
+{0} heeft deze pagina naar je Ardia verplaatst en wacht op je.
+{0} wacht. Klik en typ hier.
+{0} gaat vanaf hier verder
+Sluit de stage. Het werk gaat door.
+#1861
+Sluit de stage
+De live pagina. Klik en typ om deze te gebruiken.
+Backspace
+Gebruik deze pagina zelf
+Verschillende modellen
+Elke collega zoals hieronder gekozen
+Eén keuze voor het hele team. Je kunt nog steeds elke collega of een losse stap in een plan aanpassen.
+Wie het doet
+Model voor deze stap
+Hetzelfde als altijd
+Wijzig wie deze stap doet, of het model ervoor
+die stap of collega is er niet meer
+die stap is al klaar
+{0} werkt er nu aan. Een ander model kan wel, een andere collega niet

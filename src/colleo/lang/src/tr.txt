@@ -1941,3 +1941,28 @@ Maks
 Koordinatör işi test edemedi
 Antigravity aboneliğinizle agy CLI üzerinden, her zaman seçtiğiniz modelle planlar. API anahtarı gerekmez.
 Kendi Antigravity CLI'ınızı (agy login) kullanır, API anahtarı gerekmez
+Önerilen. Yaklaşık {0} MB, Ardia ve Colleo'dan.
+Otomatik
+Ekibiniz her web sitesi için motoru seçer ve oturumlarınızı her ikisinde de açık tutar.
+Başka bir tarayıcıdan içe aktar: yer imleri, geçmiş, parolalar ve oturumlar
+İçe Aktar…
+İçe aktarmak için pencere öndeyken menü çubuğundan Ardia › Başka Bir Tarayıcıdan İçe Aktar'ı seçin.
+{0} bu sayfayı Ardia'nıza taşıdı ve sizi bekliyor.
+{0} bekliyor. Buraya tıklayıp yazın.
+{0} buradan devam ediyor
+Sahneyi kapat. İş devam eder.
+#1861
+Sahneyi kapat
+Canlı sayfa. Kullanmak için tıklayıp yazın.
+Silme tuşu
+Bu sayfayı kendiniz kullanın
+Farklı modeller
+Her çalışma arkadaşı aşağıda seçildiği gibi
+Tüm ekip için tek bir seçim. Yine de her çalışma arkadaşını veya plandaki tek bir adımı değiştirebilirsiniz.
+Kim yapacak
+Bu adımın modeli
+Her zamanki gibi
+Bu adımı kimin yapacağını veya modelini değiştirin
+o adım veya çalışma arkadaşı artık yok
+o adım zaten bitti
+{0} şu anda bunun üzerinde çalışıyor. Başka bir model seçilebilir ama başka bir çalışma arkadaşı seçilemez

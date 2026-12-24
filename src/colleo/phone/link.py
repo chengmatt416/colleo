@@ -412,6 +412,7 @@ class Phone:
                     additional_headers=self.mine,
                     user_agent_header=cloudflare.AGENT,
                     max_size=2 << 20,
+                    compression=None,  # pictures and video are compressed, or sealed for the phone
                     ping_interval=25,
                     ping_timeout=20,
                 ) as ws:
@@ -562,6 +563,7 @@ class Phone:
                 return await self.send({"t": "film", "to": device, "on": False})
             self.viewer, self.viewed, self.reel = device, time.monotonic(), asyncio.Queue()
             self.rolling = asyncio.create_task(self._roll(device, self.reel))
+            await session.screen_ready()  # the video begins from the running screen reader
             return await session.emit("phone.film", on=True, fps=30 if self.hosted else 60)
         if device != self.viewer or session is None:
             return
@@ -1165,6 +1167,7 @@ class Phone:
             raise Refused(f"{self.hub_name(who)} is not using an app now.")
         if s.frames_held is not None:
             raise Refused("There is no live picture at the moment.")
+        s.need_screen()
         return s
 
     async def _frame(self, m: dict) -> None:

@@ -76,13 +76,20 @@ struct ModelPicker: View {
         for f in s?.families ?? [] {
             if let v = f.variants.first(where: { $0.id == model }) { return v.level.isEmpty ? f.title : "\(f.title) \(v.level)" }
         }
-        return model
+        return ModelFamily.readable(model)
+    }
+
+    /// Several plans offer the same models, so the plan is named too.
+    private var from: String? {
+        guard sources.count > 1, !source.isEmpty, !model.isEmpty else { return nil }
+        return sources.first { $0.id == source }?.title
     }
 
     var body: some View {
         Button { open = true } label: {
             HStack(spacing: 6) {
-                Text(title).font(.system(size: 12.5, weight: .medium)).foregroundStyle(OB.ink).lineLimit(1).truncationMode(.middle)
+                Text(title).font(.system(size: 12.5, weight: .medium)).foregroundStyle(OB.ink).lineLimit(1).truncationMode(.middle).layoutPriority(1)
+                if let from { Text(from).font(.system(size: 11.5)).foregroundStyle(OB.ink2).lineLimit(1) }
                 Spacer(minLength: 4)
                 Image(systemName: "chevron.up.chevron.down").font(.system(size: 9, weight: .semibold)).foregroundStyle(OB.ink2)
             }
@@ -90,7 +97,7 @@ struct ModelPicker: View {
             .background(RoundedRectangle(cornerRadius: 8).fill(OB.cardOn)).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Model").accessibilityValue(title)
+        .accessibilityLabel("Model").accessibilityValue([title, from].compactMap { $0 }.joined(separator: ", "))
         .popover(isPresented: $open, arrowEdge: .bottom) {
             ModelChoiceList(state: state, sources: sources, source: source, model: model) { s, m, stay in
                 pick(s, m)
@@ -295,6 +302,16 @@ struct TeamModelsCard: View {
                 if team.colleagues.isEmpty {
                     Text("No colleagues yet. Add one under Colleagues.").font(.caption).foregroundStyle(OB.ink2)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(14)
+                }
+                if team.colleagues.count > 1 {
+                    let first = team.colleagues[0], same = team.colleagues.allSatisfy { $0.engine == first.engine && $0.model ?? "" == first.model ?? "" }
+                    let mixed = ModelSource(id: "", title: "Different models", note: "Each colleague as chosen below", ownSetting: true)
+                    RoleRow("Everyone", "One choice for the whole team. You can still change each colleague, or a single step in a plan.") {
+                        ModelPicker(state: state, sources: (same ? [] : [mixed]) + team.sources, source: same ? first.engine ?? "" : "", model: same ? first.model ?? "" : "") { e, m in
+                            if !e.isEmpty { team.colleagues.forEach { team.work($0, with: e, m) } }
+                        }
+                    }
+                    SettingsDivider()
                 }
                 ForEach(Array(team.colleagues.enumerated()), id: \.element.key) { i, c in
                     if i > 0 { SettingsDivider() }

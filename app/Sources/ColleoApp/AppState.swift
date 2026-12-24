@@ -483,7 +483,7 @@ final class AppState: ObservableObject {
     let overlay = OverlayController()
     lazy var team = TeamModel(state: self)
     let browser = BrowserPlugin()
-    @MainActor lazy var browserPreview = BrowserPreview(state: self)
+    @MainActor lazy var stage = BrowserStage(state: self)
     lazy var screens = ScreenModel(defaults: defaults)
     let brain = BrainProcess()
     /// Keychain read for the brain we start; `--self-test` reads nothing.
@@ -860,7 +860,9 @@ final class AppState: ObservableObject {
     /// while capture works, and a frame is the better evidence.
     func currentPermissions(now: Date = Date()) -> InputReadiness.Permissions {
         var p = readPermissions()
-        p.screenFramesSeen = InputReadiness.framesSeen(lastFrame: session?.lastScreenFrameAt, now: now)
+        // Resting: no picture is asked for, and the last one still proves that it works.
+        let last = session?.lastScreenFrameAt
+        p.screenFramesSeen = InputReadiness.framesSeen(lastFrame: session?.screenResting == true && last != nil ? now : last, now: now)
         return p
     }
 
@@ -891,8 +893,13 @@ final class AppState: ObservableObject {
 
     private var connectionAttempt = UUID()
 
+    /// Pictures of the windows are being drawn (`--render-settings` and the like):
+    /// no brain is started and nothing connects.
+    var drawing = false
+
     /// Start the local brain if needed (and allowed), then open the session.
     func connect() {
+        guard !drawing else { return }
         reconnectWork?.cancel()  // a connect now replaces a scheduled retry
         reconnectWork = nil
         let attempt = UUID()
@@ -1196,7 +1203,7 @@ final class AppState: ObservableObject {
         s.events.runState = { [weak self] r in self?.runChanged(r) }
         s.events.plan = { [weak self] p in self?.planChanged(p) }
         team.wire(s)
-        s.events.browser = { [weak self] v in MainActor.assumeIsolated { self?.browserPreview.arrived(v) } }
+        s.events.browser = { [weak self] v in MainActor.assumeIsolated { self?.stage.arrived(v) } }
         s.events.voiceRouted = { [weak self] r in self?.voiceRouted(r) }
         s.events.task = { [weak self] t in
             self?.taskUpdated(t)

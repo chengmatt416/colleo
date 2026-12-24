@@ -16,5 +16,9 @@ What Colleo changed (browser/colleo.patch in https://github.com/chengmatt416/col
 It contains axe-core (Mozilla Public License 2.0, https://github.com/dequelabs/axe-core)
 and the Bun runtime (MIT and others, https://bun.sh/docs/project/licensing).
 
-It is a separate program that Colleo starts. The Chromium it controls (Chrome
-for Testing) is downloaded from Google by the user's own computer.
+It is a separate program that Colleo starts.
+
+The browser it controls is Ardia (https://github.com/ardia-browser/ardia), licensed
+under the GNU General Public License, version 3. The user's own computer downloads the
+official, unmodified release from Ardia's GitHub page, where its source code is too.
+It runs as a program of its own and is not part of Colleo.

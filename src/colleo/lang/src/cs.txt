@@ -1941,3 +1941,28 @@ Maximum
 Koordinátor nemohl práci otestovat
 Plánuje s vaším předplatným Antigravity přes agy CLI, vždy s modelem, který si vyberete. Bez API klíče.
 Používá vaše vlastní Antigravity CLI (agy login), bez API klíče
+Doporučeno. Asi {0} MB, od Ardia a Colleo.
+Automaticky
+Váš tým vybere engine pro každý web a zachová vaše přihlášení v obou.
+Importovat z jiného prohlížeče: záložky, historii, hesla a přihlášení
+Importovat…
+Pro import vyberte v řádku nabídek Ardia › Importovat z jiného prohlížeče, když je okno v popředí.
+{0} přesunul tuto stránku do vaší Ardie a čeká na vás.
+{0} čeká. Klikněte a pište přímo sem.
+{0} pokračuje odtud
+Zavřít scénu. Práce pokračuje.
+#1861
+Zavřít scénu
+Živá stránka. Klikněte a pište, abyste ji mohli používat.
+Backspace
+Použít tuto stránku sám
+Různé modely
+Každý kolega podle výběru níže
+Jedna volba pro celý tým. Jednotlivé kolegy nebo kroky plánu ale můžete změnit.
+Kdo to udělá
+Model pro tento krok
+Jako vždy
+Změňte, kdo tento krok udělá, nebo jeho model
+tento krok nebo kolega už neexistuje
+tento krok je už hotový
+{0} na tom teď pracuje. Jiný model jde vybrat, jiný kolega ne

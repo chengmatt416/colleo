@@ -109,6 +109,8 @@ class WorkControl:
                 except wp.PlanUnreadable:
                     again = f"{user}\n\nReply with the JSON object only."
                     return wp.read_json(await self.chores.write(system, again, spec))
+        if see:
+            await self.screen_ready()
         frame = self.ring.newest() if see else None
         images = [frame] if frame is not None and self.frame_hold(frame) is None else []
         messages = [Message("system", system), Message("user", user)]

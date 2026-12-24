@@ -413,3 +413,24 @@ Siirry aloitussivulle
 Käännä puhelin pystyasentoon
 Valmis tarkoittaa testattua
 Colleo testaa jokaisen vaiheen itse. Koordinaattori, joka ei tehnyt työtä itse, kokeilee sitten kaiken pyytämäsi.
+Macissasi on nyt kollegoita
+Anna Colleolle pieni tehtävä tai kokonainen projekti. Sen tekoälykollegat työskentelevät apeissasi, selaimessasi ja tiedostoissasi ja kysyvät sinulta, kun sillä on väliä.
+Kokeile suoraan tässä
+Ilmainen ja avointa lähdekoodia. Toimii jo olemassa olevalla ChatGPT-, Claude- tai Google-tilauksellasi.
+{a} / {b}
+#401
+Omassa selaimessaan
+Haluamasi malli
+Mitä ne tekevät päivät pitkät
+Näyttöä luetaan vain silloin, kun joku tarvitsee sitä
+Oma selain
+Valinnainen lataus, pohjautuu Ardiaan
+Uunikaupat
+Hinnat
+Arvostelut
+Kirjaudu sisään, niin jatkan.
+Verkkosivut avautuvat taustalla, monta kerrallaan. Kirjautumista tai maksua varten sivu annetaan sinulle, ja sitten jatketaan.
+Kiitos. Salasanasi pysyi omana tietonasi.
+Valitse yksi koko tiimille, yhdelle kollegalle tai yksittäiselle vaiheelle. Colleo ei koskaan vaihda sitä itsekseen.
+Valmis. Kansiossasi ei ole vielä muutettu mitään.
+Anna niille itse tehtävä

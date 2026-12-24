@@ -9,9 +9,11 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import shutil
 import signal
 import socket
 import subprocess
+import sys
 import time
 import urllib.request
 import uuid
@@ -19,15 +21,17 @@ from contextlib import contextmanager, suppress
 from pathlib import Path
 
 from . import WEBKIT, core, home, port, save_settings, settings
-from .install import ENGINE, program, webkit_program
+from .install import ENGINE, KIT, program, webkit_program
 
 try:
     import fcntl
 except ImportError:  # Windows: the plugin is not offered there yet, but the brain loads this file
     fcntl = None
 
-HIDDEN, SHOWN, SIGN_IN = "hidden", "shown", "sign-in"
-START_S = 20
+HIDDEN, SHOWN, SIGN_IN, IMPORT = "hidden", "shown", "sign-in", "import"
+PRIVATE = (SIGN_IN, IMPORT)  # the user alone: no helper can see or steer it
+QUIET = {"DO_NOT_TRACK": "1", "ARDIA_TELEMETRY": "0"}
+START_S = 30  # the first start of Ardia sets up its folder
 
 
 class EngineBusy(RuntimeError):
@@ -35,23 +39,33 @@ class EngineBusy(RuntimeError):
 
 
 class Engine:
-    def __init__(self, root: Path | None = None):
+    def __init__(self, root: Path | None = None, only: str | None = None):
         self.root = root or home()
+        self.only = only  # this engine, whatever the settings say
 
     @property
     def core(self) -> str:
-        return core(self.root)
+        return self.only or core(self.root)
+
+    @property
+    def data(self) -> Path:
+        """Everything the Ardia of Colleo keeps."""
+        return self.root / "ardia"
+
+    @property
+    def _file(self) -> Path:
+        return self.root / ("running-webkit.json" if self.core == WEBKIT else "running.json")
 
     def used(self) -> bool:
         """Whether this engine can hold sign-ins at all."""
         if self.core == WEBKIT:
             return bool(settings(self.root).get("store"))
-        return (self.root / "profile").is_dir()
+        return self.data.is_dir()
 
     # ------------------------------------------------------------ what runs
     def _state(self) -> dict:
         try:
-            value = json.loads((self.root / "running.json").read_text(encoding="utf-8"))
+            value = json.loads(self._file.read_text(encoding="utf-8"))
             return value if isinstance(value, dict) else {}
         except (OSError, ValueError):
             return {}
@@ -63,8 +77,9 @@ class Engine:
         if not isinstance(pid, int):
             return None
         out = subprocess.run(["/bin/ps", "-o", "command=", "-p", str(pid)], capture_output=True, text=True).stdout
-        ours = str(self.root) + ("/profile" if s.get("core") != WEBKIT else " ")
-        return s if ours in out else None
+        # "profile" was the folder of the plain Chromium before Ardia.
+        ours = [f"{self.root} "] if s.get("core") == WEBKIT else [str(self.data), str(self.root / "profile")]
+        return s if any(x in out for x in ours) else None
 
     @contextmanager
     def _lock(self):
@@ -104,32 +119,44 @@ class Engine:
         exe, p = program(ENGINE, self.root), port(self.root)
         if exe is None or not exe.is_file() or p is None:
             raise EngineBusy("Colleo's browser is not installed.")
-        profile = self.root / "profile"
-        profile.mkdir(mode=0o700, exist_ok=True)
-        argv = [
-            str(exe),
-            f"--user-data-dir={profile}",
-            "--no-first-run",
-            "--no-default-browser-check",
-            "--disable-sync",
-            # No "find devices on your network" question; and a page that was
-            # left gives its memory back (see saver.py).
-            "--disable-features=MediaRouter,BackForwardCache",
-            # Ardia's own choice: scripts tidy their memory soon after a page is quiet.
-            "--js-flags=--no-memory-reducer-limit-based --gc-memory-reducer-start-delay-ms=4000 --memory-reducer-delay-ms=4000",
-            # Its own key store: the system's is shared with a Chromium the
-            # user may have. The folder is private and closed to every helper.
-            "--use-mock-keychain",
-            "--window-size=1280,900",
-        ]
-        if how != SIGN_IN:  # nobody can steer it while the user types a password
-            argv.append(f"--remote-debugging-port={p}")
-        if how == HIDDEN:
-            argv += ["--headless=new", "--mute-audio"]
+        self._prepare()
+        # A folder of its own also gives it its own key store: nothing is
+        # shared with an Ardia the user has. The control socket stays closed;
+        # Colleo's framework uses the port, which only this Mac can reach.
+        argv = [str(exe), "--data-dir", str(self.data), "--no-ipc"]
+        if how != IMPORT:  # Ardia's first steps offer the import
+            argv.append("--no-onboarding")
+        if how not in PRIVATE:  # nobody can steer it while the user types a password
+            argv += ["--remote-debugging-port", str(p)]
+        for u in urls:
+            argv += ["--open-url", u]
         ready = lambda pid: self.address() and self._holds_port(pid)  # noqa: E731
-        self._run(how, [*argv, *(urls or ["about:blank"])], {}, ready)
-        if how != SIGN_IN:
+        # Without a window: below the desktop, not in the Dock, never in front.
+        self._run(how, argv, QUIET | ({"ARDIA_BACKGROUND": "1"} if how == HIDDEN else {}), ready)
+        if how not in PRIVATE:
             self._session(put=True)
+
+    def _prepare(self) -> None:
+        """Ardia's folder, with what websites kept in the plain Chromium that
+        was Colleo's browser before. Its cookies come as in _session: Ardia
+        could not open that file (see install._cookies_of_before)."""
+        if self.data.is_dir():
+            return
+        part, old = self.root / "ardia.part", self.root / "profile" / "Default"
+        shutil.rmtree(part, ignore_errors=True)
+        (part / "config").mkdir(mode=0o700, parents=True)
+        part.chmod(0o700)
+        for name in ("Local Storage", "LocalStorage", "LocalStorage-wal", "IndexedDB"):
+            if (old / name).exists():
+                (part / "Chromium" / "Default").mkdir(mode=0o700, parents=True, exist_ok=True)
+                copy = shutil.copytree if (old / name).is_dir() else shutil.copyfile
+                copy(old / name, part / "Chromium" / "Default" / name)
+        # Tabs of an import wait until someone looks at them.
+        (part / "config" / "config.json").write_text(
+            json.dumps({"settings": {"restoreTabsUnloaded": True}}), encoding="utf-8"
+        )
+        os.replace(part, self.data)
+        shutil.rmtree(self.root / "profile", ignore_errors=True)
 
     def _webkit(self, how: str, urls: list[str]) -> list[str]:
         exe = webkit_program()
@@ -181,30 +208,50 @@ class Engine:
         env = {
             k: v for k, v in os.environ.items() if k in ("HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "PATH", "DISPLAY")
         } | more
-        with (self.root / "engine.log").open("w") as log:
-            proc = subprocess.Popen(
-                argv,
-                stdin=subprocess.DEVNULL,
-                stdout=log,
-                stderr=log,
-                env=env,
-                start_new_session=True,
-            )
-        (self.root / "running.json").write_text(
-            json.dumps({"pid": proc.pid, "how": how, "core": self.core}), encoding="utf-8"
-        )
         end = time.monotonic() + START_S
-        while how != SIGN_IN and not ready(proc.pid):
-            if proc.poll() is not None or time.monotonic() > end:
+        if how != HIDDEN and self.core != WEBKIT and sys.platform == "darwin":
+            pid, ended = self._open(argv, more, end), lambda: self.running() is None
+        else:
+            with (self.root / "engine.log").open("w") as log:
+                proc = subprocess.Popen(
+                    argv,
+                    stdin=subprocess.DEVNULL,
+                    stdout=log,
+                    stderr=log,
+                    env=env,
+                    start_new_session=True,
+                )
+            pid, ended = proc.pid, lambda: proc.poll() is not None
+        self._file.write_text(json.dumps({"pid": pid, "how": how, "core": self.core}), encoding="utf-8")
+        while how not in PRIVATE and not ready(pid):
+            if ended() or time.monotonic() > end:
                 self._stop()
                 raise EngineBusy("Colleo's browser did not start. Remove and install it again in Settings.")
             time.sleep(0.1)
 
+    def _open(self, argv: list[str], env: dict, end: float) -> int:
+        """A window for the user is opened as macOS opens any app. What it then
+        asks for (to read Safari's data, say) is Ardia's to have, not Colleo's."""
+        app = next(p for p in Path(argv[0]).parents if p.suffix == ".app")
+        more = [x for k, v in env.items() for x in ("--env", f"{k}={v}")]
+        subprocess.run(["/usr/bin/open", "-n", "-a", str(app), *more, "--args", *argv[1:]], check=True, timeout=20)
+        mine = f"{argv[0]} --data-dir {self.data} "
+        while time.monotonic() < end:
+            out = subprocess.run(["/bin/ps", "-axww", "-o", "pid=,command="], capture_output=True, text=True).stdout
+            for line in out.splitlines():
+                pid, _, command = line.strip().partition(" ")
+                if command.strip().startswith(mine):
+                    return int(pid)
+            time.sleep(0.2)
+        raise EngineBusy("Colleo's browser did not start. Remove and install it again in Settings.")
+
     def _stop(self) -> None:
+        if self.core != WEBKIT:
+            self._let_go()  # first: it forgets its record once the browser is gone
         s = self.running()
         if s is not None:
             pid = s["pid"]
-            if s.get("how") != SIGN_IN and s.get("core") != WEBKIT and self.core != WEBKIT:
+            if s.get("how") not in PRIVATE and s.get("core") != WEBKIT and self.core != WEBKIT:
                 self._session(put=False)
             for sig, wait in ((signal.SIGTERM, 6), (signal.SIGKILL, 2)):  # the first one saves the sign-ins
                 try:
@@ -220,13 +267,40 @@ class Engine:
                     time.sleep(0.05)
                 if self.running() is None:
                     break
-        (self.root / "running.json").unlink(missing_ok=True)
+        self._file.unlink(missing_ok=True)
+
+    def _let_go(self) -> None:
+        """The framework keeps a process per helper that holds the connection.
+        One that outlives its browser never finds the next one, and every
+        step would fail. Only Colleo's own are here: a user's Ardia has its
+        records in another folder."""
+        mine = f"{program(KIT, self.root)} daemon"
+        for f in (self.root / "data" / "Browse").glob("*.json"):
+            try:
+                pid = json.loads(f.read_text(encoding="utf-8")).get("pid")
+            except (OSError, ValueError, AttributeError):
+                continue
+            if not isinstance(pid, int):
+                continue
+            for sig in (signal.SIGTERM, signal.SIGKILL):
+                if not self._is(pid, mine):
+                    break
+                with suppress(ProcessLookupError):
+                    os.kill(pid, sig)
+                end = time.monotonic() + 1
+                while time.monotonic() < end and self._is(pid, mine):
+                    time.sleep(0.03)
+
+    @staticmethod
+    def _is(pid: int, command: str) -> bool:
+        ps = ["/bin/ps", "-o", "command=", "-p", str(pid)]
+        return subprocess.run(ps, capture_output=True, text=True).stdout.startswith(command)
 
     def ensure_now(self) -> int | None:
         """The port of a browser that answers, started when needed (WebKit has none)."""
         with self._lock():
             s = self.running()
-            if s and s.get("how") == SIGN_IN:
+            if s and s.get("how") in PRIVATE:
                 raise EngineBusy(
                     "The user is signing in to websites in this browser now. Go on without it, or try later."
                 )

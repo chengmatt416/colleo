@@ -1941,3 +1941,28 @@ Maks
 Koordinatoren kunne ikke teste arbejdet
 Planer med dit Antigravity-abonnement via agy CLI, altid med den model, du vælger. Ingen API-nøgle.
 Bruger din egen Antigravity CLI (agy login), ingen API-nøgle
+Anbefalet. Ca. {0} MB, fra Ardia og Colleo.
+Automatisk
+Dit team vælger motoren for hvert website og beholder dine logins i begge.
+Importer fra en anden browser: bogmærker, historik, adgangskoder og logins
+Importer…
+For at importere skal du vælge Ardia › Importer fra en anden browser på menulinjen, mens vinduet er forrest.
+{0} flyttede denne side til din Ardia og venter på dig.
+{0} venter. Klik og skriv lige her.
+{0} fortsætter herfra
+Luk scenen. Arbejdet fortsætter.
+#1861
+Luk scenen
+Den aktive side. Klik og skriv for at bruge den.
+Slet
+Brug denne side selv
+Forskellige modeller
+Hver kollega som valgt nedenfor
+Ét valg for hele teamet. Du kan stadig ændre hver kollega eller et enkelt trin i en plan.
+Hvem gør det
+Model til dette trin
+Samme som altid
+Skift hvem der udfører dette trin, eller modellen til det
+det trin eller den kollega findes ikke længere
+det trin er allerede færdigt
+{0} arbejder på det nu. En anden model er mulig, en anden kollega er ikke

@@ -131,7 +131,7 @@ app.run()
                         if let cookies = request["cookies"] as? [[String: Any]] {
                             reply = ["success": true, "data": ["count": await browser.put(cookies)]]
                         } else if let script = request["dump"] as? String {
-                            reply = ["success": true, "data": await browser.dump(script)]
+                            reply = ["success": true, "data": await browser.dump(script, only: request["only"] as? [String])]
                         } else if let data = request["load"] as? [String: Any], let script = request["script"] as? String {
                             await browser.load(data, script)
                             reply = ["success": true]

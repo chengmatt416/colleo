@@ -1941,3 +1941,28 @@ Tối đa
 Điều phối viên không thể kiểm tra công việc
 Lên kế hoạch bằng gói Antigravity của bạn qua agy CLI, luôn dùng mô hình bạn chọn. Không cần khóa API.
 Dùng Antigravity CLI của bạn (agy login), không cần khóa API
+Nên dùng. Khoảng {0} MB, từ Ardia và Colleo.
+Tự động
+Nhóm của bạn chọn công cụ cho từng trang web và giữ đăng nhập ở cả hai.
+Nhập từ trình duyệt khác: dấu trang, lịch sử, mật khẩu và thông tin đăng nhập
+Nhập…
+Để nhập, hãy chọn Ardia › Nhập từ trình duyệt khác trên thanh menu khi cửa sổ đang ở phía trước.
+{0} đã chuyển trang này sang Ardia của bạn và đang đợi bạn.
+{0} đang đợi. Bấm và gõ ngay tại đây.
+{0} tiếp tục từ đây
+Đóng Sân khấu. Công việc vẫn tiếp tục.
+#1861
+Đóng Sân khấu
+Trang trực tiếp. Bấm và gõ để sử dụng.
+Backspace
+Tự dùng trang này
+Các mô hình khác nhau
+Mỗi đồng nghiệp theo lựa chọn bên dưới
+Một lựa chọn cho cả nhóm. Bạn vẫn có thể đổi từng đồng nghiệp hoặc từng bước trong kế hoạch.
+Người thực hiện
+Mô hình cho bước này
+Như mọi khi
+Đổi người thực hiện hoặc mô hình cho bước này
+bước hoặc đồng nghiệp đó không còn nữa
+bước đó đã xong rồi
+{0} đang làm việc này. Có thể đổi mô hình khác, nhưng không thể đổi đồng nghiệp khác

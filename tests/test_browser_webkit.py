@@ -17,7 +17,7 @@ import pytest
 
 from colleo import browser
 from colleo.browser import bridge, engine, saver
-from colleo.browser.tool import Browser, Web
+from colleo.browser.tool import Browsers, Web
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRAM = next(
@@ -60,7 +60,7 @@ def test_both_engines_give_the_safety_check_the_same_facts():
 def test_the_bridge_reads_where_chromium_keeps_something(tmp_path):
     import sqlite3
 
-    folder = tmp_path / "profile" / "Default"
+    folder = tmp_path / "ardia" / "Chromium" / "Default"
     (folder / "IndexedDB" / "https_www.shop.example_0").mkdir(parents=True)
     (folder / "IndexedDB" / "http_127.0.0.1_8080").mkdir()
     db = sqlite3.connect(folder / "LocalStorage")
@@ -129,8 +129,8 @@ def test_webkit_does_the_steps_asks_and_keeps_sign_ins(home):
         return False
 
     async def go():
-        b = Browser()
-        w = Web(b, "s", ask)
+        both = Browsers()
+        w, b = Web(both, "s", ask), both.sides[browser.WEBKIT]
         out = (await w.run([f"open {home}/form", 'fill @e1 "Anna"', "look"]))["text"]
         assert 'textbox "Name"' in out and "Anna" in out
         # What is typed stays when the pages rest.

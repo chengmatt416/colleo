@@ -1941,3 +1941,28 @@ Máximo
 O coordenador não pôde testar o trabalho
 Planeja com sua assinatura do Antigravity pela agy CLI, sempre com o modelo que você escolher. Sem chave de API.
 Usa sua própria Antigravity CLI (agy login), sem chave de API
+Recomendado. Cerca de {0} MB, da Ardia e do Colleo.
+Automático
+Sua equipe escolhe o mecanismo para cada site e mantém seus logins nos dois.
+Importar de outro navegador: favoritos, histórico, senhas e logins
+Importar…
+Para importar, escolha Ardia › Importar de Outro Navegador na barra de menus com a janela na frente.
+{0} moveu esta página para o seu Ardia e está esperando por você.
+{0} está esperando. Clique e digite aqui.
+{0} continua daqui
+Fechar o palco. O trabalho continua.
+#1861
+Fechar o palco
+A página ao vivo. Clique e digite para usar.
+Apagar
+Usar esta página você mesmo
+Modelos diferentes
+Cada colega conforme escolhido abaixo
+Uma escolha para toda a equipe. Você ainda pode mudar cada colega ou uma única etapa de um plano.
+Quem faz
+Modelo para esta etapa
+O mesmo de sempre
+Mudar quem faz esta etapa ou o modelo dela
+esta etapa ou colega não está mais lá
+esta etapa já foi concluída
+{0} está trabalhando nisso agora. Outro modelo é possível, outro colega não

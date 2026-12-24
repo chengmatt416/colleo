@@ -66,7 +66,7 @@ struct DashboardView: View {
                         switch team.tab {
                         case .progress: PlanPath(team: team, project: p).id(p.id).frame(maxWidth: 1000).environment(\.teamPage, "Plan:\(p.id)").transition(.opacity)
                         case .board: BoardView(team: team).id(p.id).environment(\.teamPage, "Board:\(p.id)").transition(.opacity)
-                        case .showcase: ShowcaseView(team: team).id(p.id).environment(\.teamPage, "Stage:\(p.id)").transition(.opacity)
+                        case .showcase: ShowcaseView(team: team, pages: team.state.stage).id(p.id).environment(\.teamPage, "Stage:\(p.id)").transition(.opacity)
                         }
                     }
                 }
@@ -514,18 +514,21 @@ struct PlanPath: View {
             .frame(width: 60, height: stand == nil ? 40 : 64)
             HStack(alignment: .top, spacing: 24) {
                 VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline, spacing: 14) {
                     Button { if opened.contains(s.id) { opened.remove(s.id) } else { opened.insert(s.id) } } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 14) {
                             Text(s.title).font(.system(size: stand == nil ? 16 : 20, weight: done ? .regular : .semibold)).foregroundStyle(done ? TP.ink2 : TP.ink).multilineTextAlignment(.leading)
                                 .travels("step:\(project.id):\(s.id)", .topLeading, size: stand == nil ? 16 : 20, order: i)
                             Spacer(minLength: 8)
                             if done, let proof = s.proof, !proof.isEmpty { ProofBadge(passed: proof == "passed") }
-                            if stand == nil { Text(team.name(s.who)).font(.system(size: 14)).foregroundStyle(TP.ink2).arrives("name:\(project.id):\(s.id)", order: i) }
+                            if stand == nil, done { Text(team.name(s.who)).font(.system(size: 14)).foregroundStyle(TP.ink2).arrives("name:\(project.id):\(s.id)", order: i) }
                         }
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain).allowsHitTesting(stand == nil)
                     .accessibilityLabel("\(s.title), \(team.name(s.who)), \(done ? (s.proof == "none" ? "done, not tested" : "done") : stand != nil ? "being worked on" : "not started")")
+                        if !done { worker(s, here: stand != nil).arrives("name:\(project.id):\(s.id)", order: i) }
+                    }
                     if let stand {
                         if let ask {
                             Text("\(team.name(stand.who)) asks: \(ask.prompt)").font(.system(size: 15, weight: .medium)).foregroundStyle(TP.cutaway).fixedSize(horizontal: false, vertical: true).arrives("question:\(ask.id)", order: i)
@@ -562,6 +565,22 @@ struct PlanPath: View {
             }
             .padding(.top, stand == nil ? 9 : 6).padding(.bottom, stand == nil && !shown ? 9 : 26)
         }
+    }
+
+    /// Who does a step that is not finished, and with which model.
+    private func worker(_ s: TeamProject.Step, here: Bool) -> some View {
+        let own = (s.engine ?? "").isEmpty ? "" : team.modelName(s.engine, s.model)
+        return StepWorkerMenu(team: team, who: s.who, engine: s.engine ?? "", model: s.model ?? "", underWay: s.status == "working") { w, e, m in
+            team.assign(s, in: project.id, to: w, e, m)
+        } label: {
+            HStack(spacing: 6) {
+                if !here { Text(team.name(s.who)).foregroundStyle(TP.ink2) }
+                if !own.isEmpty { Text(verbatim: own).foregroundStyle(TP.ink).fontWeight(.medium) } else if here { Text("Model").foregroundStyle(TP.ink2) }
+                Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).foregroundStyle(TP.ink2)
+            }
+            .font(.system(size: 14)).lineLimit(1).contentShape(Rectangle())
+        }
+        .accessibilityLabel("\(s.title) is done by \(team.name(s.who)). Change").accessibilityValue(own)
     }
 
     private func ready(_ p: TeamProject) -> some View {

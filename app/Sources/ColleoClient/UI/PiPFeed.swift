@@ -51,6 +51,13 @@ public final class PiPFeed: NSObject, ObservableObject {
     private var output: Output?
     private var timer: Timer?
     private var looking = false
+    /// The view is on screen and not fully covered. Nobody sees it otherwise, so nothing is read.
+    var seen = true {
+        didSet {
+            guard seen != oldValue else { return }
+            if seen { look() } else { endStream() }
+        }
+    }
     /// Sample screens only: also show a window on another Space.
     public static var anySpace = false
     private let queue = DispatchQueue(label: "colleo.pip", qos: .userInitiated)
@@ -125,7 +132,7 @@ public final class PiPFeed: NSObject, ObservableObject {
     }
 
     private func look() {
-        guard let pid, !looking else { return }
+        guard let pid, seen, !looking else { return }
         looking = true
         let anySpace = Self.anySpace
         Task {
@@ -139,7 +146,7 @@ public final class PiPFeed: NSObject, ObservableObject {
                 }
                 return (id, frame, secure)
             }.value
-            guard self.pid == pid else { return }
+            guard self.pid == pid, seen else { return }
             guard let (id, frame, fields) = found else { return }  // hidden or on another Space: keep the last picture
             if secure != fields { secure = fields }
             let resized = window?.size != frame.size
@@ -148,6 +155,9 @@ public final class PiPFeed: NSObject, ObservableObject {
         }
     }
 
+    /// At most this many pictures a second; half in Low Power Mode.
+    nonisolated static func pace(large: Bool, saving: Bool) -> CMTimeScale { (large ? 30 : 12) / (saving ? 2 : 1) }
+
     private func configuration() -> SCStreamConfiguration {
         let size = window?.size ?? CGSize(width: 800, height: 600)
         let edge: CGFloat = large ? 1800 : 640
@@ -155,7 +165,7 @@ public final class PiPFeed: NSObject, ObservableObject {
         let cfg = SCStreamConfiguration()
         cfg.width = max(2, Int(size.width * k))
         cfg.height = max(2, Int(size.height * k))
-        cfg.minimumFrameInterval = CMTime(value: 1, timescale: large ? 30 : 12)
+        cfg.minimumFrameInterval = CMTime(value: 1, timescale: Self.pace(large: large, saving: ProcessInfo.processInfo.isLowPowerModeEnabled))
         cfg.pixelFormat = kCVPixelFormatType_32BGRA
         cfg.showsCursor = false
         cfg.ignoreShadowsSingleWindow = true
@@ -213,6 +223,20 @@ public struct PiPFeedView: NSViewRepresentable {
             feed?.layer.frame = bounds
             CATransaction.commit()
             feed?.cover()
+        }
+        private var watch: NSObjectProtocol?
+        public override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            if let w = watch { NotificationCenter.default.removeObserver(w); watch = nil }
+            guard let window else { return }
+            watch = NotificationCenter.default.addObserver(forName: NSWindow.didChangeOcclusionStateNotification, object: window, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.check() }
+            }
+            check()
+        }
+        private func check() {
+            guard let window else { return }
+            feed?.seen = window.occlusionState.contains(.visible) || !window.isVisible
         }
         public override func hitTest(_ point: NSPoint) -> NSView? { nil }
     }

@@ -170,7 +170,7 @@ import Testing
         t.now = Shots.sampleTeam()
         #expect(t.modelName(TeamColleague(name: "Theo", engine: "agy", model: "gemini-4-neon-high")) == "Gemini Neon (High)")
         #expect(t.modelName(TeamColleague(name: "Theo", engine: "agy", model: "")) == "AGY")
-        #expect(t.modelName(TeamColleague(name: "Theo", engine: "codex", model: "new-one")) == "new-one")
+        #expect(t.modelName(TeamColleague(name: "Theo", engine: "codex", model: "new-one")) == "New One")
     }
 
     @Test func theBoardDealsPinsFromLeftToRight() {

@@ -413,3 +413,24 @@ Ga naar de startpagina
 Houd je telefoon rechtop
 Klaar betekent getest
 Colleo voert zelf de test van elke stap uit. Een coördinator die niets van het werk heeft gedaan, probeert vervolgens alles wat je hebt gevraagd.
+Je Mac heeft nu collega's
+Geef Colleo een kleine taak of een heel project. De AI-collega's werken in je apps, je browser en je bestanden, en vragen het je als het ertoe doet.
+Probeer het hier
+Gratis en open source. Werkt met het ChatGPT-, Claude- of Google-abonnement dat je al hebt.
+{a} van {b}
+#401
+In een eigen browser
+Het model dat je wilt
+Wat ze de hele dag doen
+Het scherm wordt alleen gelezen als iemand het nodig heeft
+Eigen browser
+Optionele download, gebouwd op Ardia
+Ovenwinkels
+Prijzen
+Beoordelingen
+Log even in, dan ga ik verder.
+Websites worden op de achtergrond geopend, meerdere tegelijk. Voor een login of betaling geeft hij de pagina aan jou en gaat daarna verder.
+Bedankt. Je wachtwoord bleef van jou.
+Kies er een voor het hele team, voor één collega of voor één stap. Colleo verandert dit nooit uit zichzelf.
+Klaar. Er is nog niets veranderd in je map.
+Geef ze zelf een taak

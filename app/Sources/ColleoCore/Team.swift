@@ -182,6 +182,8 @@ public struct TeamProject: Codable, Equatable, Sendable, Identifiable {
         public var proof: String?  // of a finished step: passed | none
         public var unproven: String?  // why nothing could be run
         public var checks: [String]?
+        public var engine: String?  // chosen for this step alone; nil: the colleague's own
+        public var model: String?
     }
     /// One thing the user asked for, as the coordinator found it.
     public struct Finding: Codable, Equatable, Sendable {

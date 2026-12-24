@@ -178,8 +178,16 @@ final class TeamModel: ObservableObject {
     func models(of engine: String?) -> [TeamUpdated.Model] { now?.models?[engine ?? ""] ?? [] }
     /// "Gemini Neon (High)", or the tool's name while it chooses itself.
     func modelName(_ c: TeamColleague) -> String {
-        guard let m = c.model, !m.isEmpty else { return TeamPane.engineName(c.engine ?? "") }
-        return models(of: c.engine).first { $0.id == m }?.title ?? m
+        modelName(c.engine, c.model)
+    }
+    func modelName(_ engine: String?, _ model: String?) -> String {
+        guard let m = model, !m.isEmpty else { return TeamPane.engineName(engine ?? "") }
+        return models(of: engine).first { $0.id == m }?.title ?? ModelFamily.readable(m)
+    }
+    /// Who does one step, and with what; an empty tool is the colleague's own. It holds at once.
+    func assign(_ s: TeamProject.Step, in project: String, to who: String, _ engine: String, _ model: String) {
+        guard let c = colleague(who), who != s.who || engine != s.engine ?? "" || model != s.model ?? "" else { return }
+        send(TeamCommand("step.assign", id: s.id, colleague: TeamColleague(id: who, name: c.name, engine: engine, model: model), project: project))
     }
     /// It holds at once, also in the middle of a step.
     func work(_ c: TeamColleague, with engine: String, _ model: String) {

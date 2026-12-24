@@ -541,6 +541,7 @@ BLOCKED = {
     "mode_changed": "the mode changed while the task was running. Start it again",
     "mode_unavailable": "the app does not accept input now. Start the task again",
 }
+TAKEN_OVER = "taken_over"  # the user touched the mouse or keyboard while a line ran
 MAX_RECOVERIES = 5  # refusals in a row before a task with a turn limit stops
 FOCUS_REPORT_LAG_S = 1.2  # a client.state this long after a focus move reflects it
 
@@ -766,6 +767,11 @@ class SessionBrain(Brain):
                 self.feedback.append(
                     f"{cmd.raw[:120]} did not run: what is there changed after your screenshot. Look at the new one and "
                     "aim again. If it keeps moving, write `moving` alone on the line before the click."
+                )
+            elif error == TAKEN_OVER:  # not a failure: the user's hand came first
+                self.feedback.append(
+                    f"The user took the mouse while `{cmd.raw[:120]}` ran, so it may or may not have happened. "
+                    "Look at the new screenshot before you do it again."
                 )
             elif why := BLOCKED.get(str(error or "").split(":")[0]):
                 self.killswitch.trigger(why)

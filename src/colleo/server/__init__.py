@@ -301,12 +301,15 @@ def ws_logger() -> logging.Logger:
 
 
 async def _close_browser():
-    from ..browser import home
+    from ..browser import CHROMIUM, WEBKIT, home
     from ..browser.engine import Engine
 
-    if (home() / "running.json").exists():
-        with contextlib.suppress(OSError, ValueError, TimeoutError):
-            await asyncio.to_thread(Engine().close_hidden)
+    async def close(engine):
+        if engine._file.exists():
+            with contextlib.suppress(OSError, ValueError, TimeoutError):
+                await asyncio.to_thread(engine.close_hidden)
+
+    await asyncio.gather(*(close(Engine(home(), c)) for c in (CHROMIUM, WEBKIT)))
 
 
 def _close_browser_on_quit():
@@ -329,7 +332,11 @@ def _close_browser_on_quit():
 async def serve(host, port, cfg):
     hub = Hub(cfg, owner_token=take_owner_token())
     path = socket_path(port)
-    async with listen(hub.websocket, host, port, max_size=8 << 20, origins=[None], logger=ws_logger()):
+    # No compression: nearly all of it is JPEG, sound and video, already
+    # compressed. Zipping them again took as long as making the pictures.
+    async with listen(
+        hub.websocket, host, port, max_size=8 << 20, origins=[None], compression=None, logger=ws_logger()
+    ):
         if sys.platform == "win32":
             control = await _start_windows_control(hub, path)
         else:

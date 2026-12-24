@@ -413,3 +413,24 @@ Ir a la página de inicio
 Pon el teléfono en vertical
 Terminado significa probado
 Colleo ejecuta la prueba de cada paso por sí mismo. Luego, un coordinador que no hizo nada del trabajo prueba todo lo que pediste.
+Tu Mac ahora tiene colegas
+Dale a Colleo una tarea pequeña o un proyecto entero. Sus colegas de IA trabajan en tus apps, tu navegador y tus archivos, y te preguntan cuando importa.
+Pruébalo aquí mismo
+Gratis y de código abierto. Funciona con el plan de ChatGPT, Claude o Google que ya tienes.
+{a} de {b}
+#401
+En su propio navegador
+El modelo que quieras
+Lo que hacen todo el día
+La pantalla se lee solo cuando alguien la necesita
+Navegador propio
+Descarga opcional, basado en Ardia
+Tiendas de hornos
+Precios
+Reseñas
+Inicia sesión, por favor, y luego sigo.
+Los sitios web se abren en segundo plano, varios a la vez. Para iniciar sesión o pagar, te pasa la página y luego sigue.
+Gracias. Tu contraseña siguió siendo solo tuya.
+Elige uno para todo el equipo, para un colega o para un solo paso. Colleo nunca lo cambia por su cuenta.
+Listo. Todavía no cambió nada en tu carpeta.
+Dales un trabajo tú mismo

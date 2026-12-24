@@ -1,15 +1,17 @@
 """The browser plugin: optional, installed by the user, driven in the background.
 
-Two parts are downloaded to ~/.colleo/browser when the user installs it: a
-plain Chromium, and Colleo's build of Ardia's agent control framework
-(Apache-2.0, see browser/NOTICE in the repository). They are separate programs
-that Colleo starts; no code of theirs is part of Colleo. Instead of Colleo's
-own browser the user can pick the Ardia they already have.
+Two parts are downloaded to ~/.colleo/browser when the user installs it: the
+official, unmodified Ardia (GPL-3.0), and Colleo's build of Ardia's agent
+control framework (Apache-2.0, see browser/NOTICE in the repository). They are
+separate programs that Colleo starts; no code of theirs is part of Colleo.
+This Ardia runs without a window and with a folder of its own, apart from an
+Ardia the user may have. Instead of it the user can pick their own Ardia.
 
-Colleo's own browser has two engines, like Ardia: Chromium as described above,
-and the WebKit that is already in macOS, run by a small program inside
-Colleo.app (app/Sources/colleo-webkit). The user picks one; bridge.py carries
-the sign-ins over.
+Colleo's own browser has two engines: the Chromium of Ardia, and the WebKit
+that is already in macOS, run by a small program inside Colleo.app
+(app/Sources/colleo-webkit), because Ardia's control does not reach its own
+WebKit tabs. A helper picks the engine for its task, unless the user fixed
+one; bridge.py carries the sign-ins over.
 """
 
 from __future__ import annotations
@@ -52,8 +54,18 @@ def port(root: Path | None = None) -> int | None:
 
 
 def core(root: Path | None = None) -> str:
-    """The engine of Colleo's own browser."""
+    """The engine of Colleo's own browser a helper starts in."""
     return WEBKIT if settings(root).get("core") == WEBKIT else CHROMIUM
+
+
+def picks(root: Path | None = None) -> bool:
+    """Whether helpers may change the engine themselves: both are there, and
+    the user did not fix one."""
+    from .install import ready, webkit_program
+
+    if settings(root).get("fixed") or core(root) == WEBKIT:
+        return False
+    return webkit_program() is not None and ready(root=root)
 
 
 def chosen(root: Path | None = None) -> str:

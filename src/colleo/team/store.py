@@ -51,6 +51,8 @@ class TeamStep:
     checks: list[dict] = field(default_factory=list)  # {command, ok, out}, run by Colleo
     unproven: str = ""  # why nothing could be run
     seen: bool = False  # the coordinator has looked at it
+    engine: str = ""  # the tool and model the user chose for this step alone; empty: the colleague's own
+    model: str = ""
 
 
 @dataclass

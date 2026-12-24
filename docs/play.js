@@ -303,13 +303,13 @@ function progressReset() { delete mac.dataset.on; mac.classList.remove("hero"); 
 const shut = () => { flood.style.clipPath = "circle(0)"; if (!calm.matches) flood.animate([{ clipPath: "circle(150vmax at 72vw 70vh)" }, { clipPath: "circle(0 at 72vw 70vh)" }], { duration: 700, easing: BOTH }); };
 function away() { run++; Sound.hush(); cut = null; target = -1; flush(); calmHint(); if (body.dataset.at === "play") shut(); }
 function end() { const j = S.j, n = S.n; away(); $(".end h2").textContent = t(j.end[0]); $(".end p").textContent = `${fill("{n} decisions, all yours.", { n })} ${t(j.end[1])}`; offers(); $(".end").classList.remove("skip"); $(".end").scrollTop = 0; body.dataset.at = "end"; }
-function home() { away(); body.dataset.at = "home"; }
+function home() { away(); if (body.dataset.at === "home") $(".home").scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); body.dataset.at = "home"; }
 
 // ---- After Download: how to open it, then how the phone connects. Prices come with the choice, not before.
 // Our own server is not open yet: it comes last and has no button. Once payment works: "Set it up", which goes to /account.
 const WAYS = [["On your own Cloudflare", "One click puts it in your own account.", "$0", "to us", ["The same phone and iPad app", "Only people you allow get in", "Cloudflare’s own limits and prices apply"], "Show me how"], ["Just the Mac for now", "Add your phone later, whenever you like.", "$0", "", ["Everything you just saw on the Mac"], "I’m ready"], ["Easy, we host it", "Coming soon", "$4", "a month, once it opens", ["Your phone and iPad reach your Mac from anywhere", "Locked on your own devices. We can’t read it", "200 hours of live screen and 5 GB of files a month", "Stop any time"], "Coming soon"]];
 const REPO = "https://github.com/chengmatt416/colleo";
-const NEXT = { "Show me how": () => location.assign(`${REPO}#phone-and-ipad`), "I’m ready": () => $(".all").click() };
+const NEXT = { "Show me how": () => location.assign(`${REPO}#phone-and-ipad`), "I’m ready": () => seeAll() };
 /** Mac: the file comes from this site. Windows and Linux: their previews are on GitHub. A phone gets the page only. */
 function download() {
   const here = navigator.userAgentData?.platform || navigator.platform || "", touch = navigator.maxTouchPoints > 1;
@@ -334,7 +334,7 @@ async function speakIn(l) {
   if (l !== "en" && !WORDS[l]) await new Promise((ok) => { const s = el("script"); s.src = `/lang/${l}.js`; s.onload = s.onerror = ok; document.head.append(s); });
   if (asked !== l) return;
   if (l !== "en" && !WORDS[l]) l = lang === l ? "en" : lang;
-  lang = l; document.documentElement.lang = l; document.documentElement.dir = /^(ar|he|fa)$/.test(l) ? "rtl" : "ltr"; $(".lang").value = l; $$("[data-t]").forEach((e) => { e.dataset.en ??= e.textContent; e.textContent = t(e.dataset.en); }); mute(); offers(); window.drawInside?.(); $(".close").setAttribute("aria-label", t("Go to the start page")); const at = body.dataset.at; if (at === "setup") setup(); else if (at === "play" || (at === "end" && !$(".end").classList.contains("skip"))) home();
+  lang = l; document.documentElement.lang = l; document.documentElement.dir = /^(ar|he|fa)$/.test(l) ? "rtl" : "ltr"; $(".lang").value = l; $$("[data-t]").forEach((e) => { e.dataset.en ??= e.textContent; e.textContent = t(e.dataset.en); }); mute(); offers(); window.drawDesk?.(); window.drawInside?.(); $(".close").setAttribute("aria-label", t("Go to the start page")); const at = body.dataset.at; if (at === "setup") setup(); else if (at === "play" || (at === "end" && !$(".end").classList.contains("skip"))) home();
 }
 function mute() { const b = $(".mute"); b.setAttribute("aria-pressed", Sound.on); $("span", b).textContent = t(Sound.on ? "Sound on" : "Sound off"); }
 $(".mute").onclick = () => { Sound.on = !Sound.on; mute(); if (Sound.on) Sound.yes(); };

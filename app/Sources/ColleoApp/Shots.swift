@@ -436,6 +436,7 @@ enum Shots {
 
     static func sample() -> AppState {
         let s = AppState.shared
+        s.drawing = true
         s.keyIsSaved = { _ in true }  // the sample has a working model: no Keychain read, no offer
         s.chatgptSignIn = .missing  // and the Codex CLI is never run for a shot
         s.antigravitySignIn = .missing  // and the Antigravity CLI is never run for a shot

@@ -1941,3 +1941,28 @@ Maxim
 Coordonatorul nu a putut testa munca
 Planifică cu abonamentul tău Antigravity prin agy CLI, mereu cu modelul ales de tine. Fără cheie API.
 Folosește propriul tău Antigravity CLI (agy login), fără cheie API
+Recomandat. Aproximativ {0} MB, de la Ardia și Colleo.
+Automat
+Echipa ta alege motorul pentru fiecare site și îți păstrează autentificările în ambele.
+Importă din alt browser: marcaje, istoric, parole și autentificări
+Importă…
+Pentru a importa, alege Ardia › Importă din alt browser din bara de meniu cât timp fereastra este în prim-plan.
+{0} a mutat această pagină în Ardia și te așteaptă.
+{0} așteaptă. Fă clic și scrie chiar aici.
+{0} continuă de aici
+Închide scena. Lucrul continuă.
+#1861
+Închide scena
+Pagina live. Fă clic și scrie pentru a o folosi.
+Backspace
+Folosește tu această pagină
+Modele diferite
+Fiecare coleg, conform alegerii de mai jos
+O singură alegere pentru toată echipa. Poți schimba oricând fiecare coleg sau un singur pas dintr-un plan.
+Cine se ocupă
+Model pentru acest pas
+Ca de obicei
+Schimbă cine face acest pas sau modelul folosit
+acel pas sau coleg nu mai există
+acel pas este deja finalizat
+{0} lucrează la asta acum. Alt model este posibil, alt coleg nu

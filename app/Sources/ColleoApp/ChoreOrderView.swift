@@ -61,7 +61,7 @@ struct ChoreOrderCard: View {
                         if e.id == ChoreOrder.main {
                             Text(state.modelTitle(source: state.provider, model: state.model)).font(.system(size: 12)).foregroundStyle(OB.ink2).lineLimit(1)
                         } else {
-                            ModelPicker(state: state, sources: [state.choreSource(e)], source: e.id, model: e.model, width: 170) { _, m in
+                            ModelPicker(state: state, sources: [state.choreSource(e)], source: e.id, model: e.model, width: 190) { _, m in
                                 state.choreModels[e.id] = m
                                 state.setChoreOrder(list.map(\.id))
                             }

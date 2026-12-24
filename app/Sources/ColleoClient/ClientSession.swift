@@ -346,6 +346,7 @@ public final class ClientSession {
             if config.team { c += ["team", "team.desk"] }
             if config.drawingsVisible && config.captureMode == .screen && !config.isPrivate { c.append("draw.visible") }
         }
+        if config.captureEnabled { c.append("screen.rest") }
         if config.captureEnabled, config.mode == .background || config.mode == .drive { c.append("react") }
         if config.onDeviceSpeech != nil { c.append("speech.local") }
         if config.judge != nil { c.append("judge") }
@@ -377,6 +378,9 @@ public final class ClientSession {
         send(EventType.takeoverSet, TakeoverSet(on: on))
     }
 
+    /// The user's hand on a helper's page.
+    public func browserInput(_ i: BrowserInput) { send(EventType.browserInput, i) }
+
     /// Make a plan for the next request, whatever its size.
     public func setPlanNext(_ on: Bool) { send(EventType.planSet, PlanSet(on: on)) }
 
@@ -397,7 +401,7 @@ public final class ClientSession {
                 : shownArea == nil ? "Your Mac does not send its screen yet. Try again in a moment." : nil
             if problem == nil {
                 hands = RemoteHands { [weak self] in self?.shownArea }
-                if film == nil { capturer?.pace(12) }
+                capturer?.pace(screenPace)
                 events.hands(h.name ?? "Your phone")
             }
             team(TeamCommand("phone.hands", text: problem, ok: problem == nil))
@@ -419,7 +423,7 @@ public final class ClientSession {
         guard let h = hands else { return }
         hands = nil
         h.release()
-        capturer?.pace(nil)
+        capturer?.pace(screenPace)
         events.hands(nil)
     }
 
@@ -434,7 +438,7 @@ public final class ClientSession {
                 DispatchQueue.main.async { self?.noFilm() }
             }) else { return noFilm() }
             film = (f, source)
-            capturer?.pace(nil)
+            capturer?.pace(screenPace)
             f.start()
         } else if c.on == false {
             endFilm()
@@ -453,7 +457,7 @@ public final class ClientSession {
         guard let f = film else { return }
         film = nil
         f.film.stop()
-        if hands != nil { capturer?.pace(12) }
+        capturer?.pace(screenPace)
     }
 
     private func sendFilm(_ packet: Data) {
@@ -661,7 +665,34 @@ public final class ClientSession {
             }
         }
         c.seq = max(c.seq, lastFrameSeq)
+        c.fps = screenPace
         return c
+    }
+
+    // MARK: - Reading the screen only while it is needed
+
+    /// The brain needs no picture now: nothing reads the screen, which is what costs battery.
+    public private(set) var screenResting = false
+    /// Slower for a while: AGY or Claude Code works without looking.
+    private var neededFPS: Double?
+    /// Pictures per second now; nil: as set up.
+    private var screenPace: Double? { hands != nil && film == nil ? 12 : neededFPS }
+
+    func screenNeed(_ n: ScreenNeed) {
+        guard config.captureEnabled, !stopped else { return }
+        neededFPS = n.fps.map(Double.init)
+        if n.on {
+            guard screenResting else { capturer?.pace(screenPace); return }
+            screenResting = false
+            events.log("reading the screen again")
+            publishState(force: true)  // what is in front now, before the first picture
+            startCapture()
+        } else if !screenResting, film == nil, hands == nil {
+            screenResting = true
+            events.log("the screen is not read until it is needed")
+            capturing = false
+            capturer?.stop()
+        }
     }
 
     func startCapture() {
@@ -717,7 +748,7 @@ public final class ClientSession {
         } else if cause.domain == "Colleo", cause.code == ScreenCapturer.reservedCode {
             message = "This app is on your own screen. Move it to another one."
             DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self, weak source] in
-                guard let self, let source, self.capturer === source, !source.stopped, !self.capturing else { return }
+                guard let self, let source, self.capturer === source, !source.stopped, !self.capturing, !self.screenResting else { return }
                 self.startCapture()
             }
         } else {
@@ -744,7 +775,7 @@ public final class ClientSession {
         let ws = NSWorkspace.shared.notificationCenter
         let retry: (Notification) -> Void = { [weak self] _ in
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                guard let self, self.connection.isOpen, !self.capturing else { return }
+                guard let self, self.connection.isOpen, !self.capturing, !self.screenResting else { return }
                 self.capturer?.stop()
                 self.events.log("capture: retrying target app")
                 self.startCapture()
@@ -1275,6 +1306,8 @@ public final class ClientSession {
             if let r = try? env.payload(TakeoverRequest.self) { askTakeover(r) }
         case EventType.runState:
             if let r = try? env.payload(RunState.self) { runState(r) }
+        case EventType.screenNeed:
+            if let n = try? env.payload(ScreenNeed.self) { screenNeed(n) }
         case EventType.voiceRouted:
             if let r = try? env.payload(VoiceRouted.self) { events.voiceRouted(r) }
         case EventType.browserView:

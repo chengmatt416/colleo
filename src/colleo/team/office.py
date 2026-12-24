@@ -427,8 +427,36 @@ class Office:
             if again:
                 self.news(d.who.id, "ready", f"{d.who.name} changed something in {self.project.title}.")
 
+    def worker(self, c: Colleague, step: TeamStep | None) -> Colleague:
+        """Them with what the user chose for this one step."""
+        return replace(c, engine=step.engine, model=step.model) if step is not None and step.engine else c
+
+    def assign(self, key: str, who: str, engine: str, model: str) -> None:
+        """Another colleague, or another tool and model, for one step."""
+        step = next((s for s in self.project.steps if s.id == key), None)
+        c = self.store.colleague(who) if step is not None else None
+        if c is None:
+            raise TeamError("that step or colleague is not there any more")
+        if step.status == DONE:
+            raise TeamError("that step is finished already")
+        if step.status == WORKING and who != step.who:
+            raise TeamError(
+                f"{self.name(step.who)} is working on it now. Another model is possible, another colleague is not"
+            )
+        step.who, step.engine, step.model = who, engine, model if engine else ""
+        if who not in self.desks:
+            self.desks[who] = Desk(c)
+            self.project.members = self.project.members and [*self.project.members, who]
+        d = self.desks[who]
+        if d.step is step:
+            d.who = self.worker(c, step)
+            self._spawn(self.switch(who))
+        self.save()
+        self.wake.set()
+
     async def _work(self, d: Desk, step: TeamStep) -> None:
         failures = nudges = refused = 0
+        d.who = self.worker(d.who, step)
         d.finished, d.proofs, d.unproven = None, [], ""
         try:
             message = await self._brief(d, step)
@@ -524,6 +552,8 @@ class Office:
             self.go.clear()
             self.news(d.who.id, "error", f"{d.who.name} cannot work: {exc}. Resume when that is solved.")
         finally:
+            if step.engine:
+                d.who, d.on_spare = self.store.colleague(d.who.id) or d.who, False
             d.step, d.doing = None, ""
             if d.state != MEETING:
                 d.state = IDLE
@@ -1117,6 +1147,7 @@ class Office:
                     "who": s.who,
                     "status": s.status,
                     "note": s.note,
+                    **({"engine": s.engine, "model": s.model} if s.engine else {}),
                     # Colleo ran its proof: passed; or there is none, and why.
                     "proof": ("passed" if s.checks else "none") if s.status == DONE else "",
                     **({"unproven": s.unproven} if s.unproven else {}),

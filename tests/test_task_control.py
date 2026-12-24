@@ -137,6 +137,31 @@ def test_touching_the_mouse_pauses_and_resume_continues_the_same_task(monkeypatc
     asyncio.run(run())
 
 
+@pytest.mark.parametrize("begun", [False, True], ids=["on its way", "begun"])
+def test_a_click_caught_by_the_users_hand_does_not_end_the_task(monkeypatch, begun):
+    """The client drops it and never answers: the task pauses at once and goes on later."""
+    p = Turns("click 4 6\n", 'done "ok"\n')
+
+    async def run():
+        async with session(monkeypatch, p) as (c, s):
+            c.auto = False
+            await send(c.ws, "input.text.append", text="press the button")
+            cmd = (await c.wait("computer.commands"))["cmds"][0]["cmd_id"]
+            await send(c.ws, "computer.input.nack", scope="user-input", cmd_ids=[cmd] if begun else [], released=[])
+            await c.wait("run.state", paused=True)
+            c.auto = True
+            await send(c.ws, "task.resume")
+            await c.wait("run.state", paused=False)
+            async with asyncio.timeout(8):  # not the 30 s of an answer that never comes
+                while not [d for k, d in c.events if k == "task.updated" and d["state"] in ("done", "stopped")]:
+                    await c.push()
+                    await asyncio.sleep(0.1)
+            assert [d["state"] for k, d in c.events if k == "task.updated"][-1] == "done"
+            assert "handed control back" in p.prompts[-1]
+
+    asyncio.run(run())
+
+
 def test_a_client_without_pause_still_stops(monkeypatch):
     async def forever():
         await asyncio.sleep(30)

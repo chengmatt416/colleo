@@ -99,6 +99,29 @@ class FakeBrowser:
 
     def __init__(self, facts=None, url=SHOP, which=browser.OWN):
         self.facts, self.at, self.ran, self._which = facts or BUTTON, url, [], which
+        self.lock, self.out = asyncio.Lock(), set()
+
+        async def nothing():
+            return None
+
+        self._stage = tool.Stage(lambda: None, nothing)
+
+    def stage(self, session):
+        return self._stage
+
+    def step(self, session):
+        return self.lock
+
+    def core(self, session):
+        return browser.CHROMIUM
+
+    async def to_ardia(self, session):
+        self.out.add(session)
+        return "moved"
+
+    async def from_ardia(self, session):
+        self.out.discard(session)
+        return "back"
 
     def which(self):
         return self._which

@@ -25,7 +25,7 @@ from ..audio.early import EarlyTranscriber, early_enabled
 from ..audio.stt import APPLE, AudioTooLong, MissingSTTKey, SpeechOff, make_stt, voice_stays_local
 from ..audio.utterance import clean_transcript, heard_speech, is_stop
 from ..brain import BrainConfig
-from ..brain.loop import REFUSED_STUCK
+from ..brain.loop import REFUSED_STUCK, STOPPED_BEFORE_SEND
 from ..brain.prompt import BACKGROUND_HINT
 from ..commands import PIXELS
 from ..config import split_spec
@@ -44,10 +44,22 @@ from ..tasks import TaskStore
 from ..tasks.routines import Recording
 from ..elements import ElementStore
 from ..types import Frame
-from .dispatch import BLOCKED, MAX_REFUSALS, DryRunOnly, MissingKey, SessionBrain, WireGate, WireSink, refusal, scripted
+from .dispatch import (
+    BLOCKED,
+    MAX_REFUSALS,
+    TAKEN_OVER,
+    DryRunOnly,
+    MissingKey,
+    SessionBrain,
+    WireGate,
+    WireSink,
+    refusal,
+    scripted,
+)
 from . import routines
 from .chores import ChoreControl, engine_of
 from .control import TaskControl
+from .screen import ScreenRest
 from .team import TeamControl
 from .work import WorkControl
 from .voice import AppleSpeech, HandsFree, source_of
@@ -296,7 +308,13 @@ MAX_TALK_S = 120
 CARDS = ("confirm.request", "decision.request", "clarify.request", "takeover.request")
 
 
-class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
+def browser_view(now: dict) -> dict:
+    """A picture as the app takes it; a live one is text already."""
+    jpeg = now["jpeg"]
+    return now | {"jpeg": jpeg if isinstance(jpeg, str) else base64.b64encode(jpeg).decode()}
+
+
+class Session(TaskControl, WorkControl, TeamControl, ChoreControl, ScreenRest):
     def __init__(self, cfg, ws=None, task_ids=None, team=None):
         self.ws = ws
         self.local = ws is None
@@ -391,6 +409,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
         self.last_error = None
         self.capabilities = set()
         self.init_control()
+        self.init_screen()
         self.init_work()
         self.init_chores()
         self.init_team(team)
@@ -569,6 +588,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
             **({"owner_proof": self.owner_proof} if self.owner_proof else {}),
         )
         await self.emit("computer.label.updated", label=self.status)
+        self.need_screen()
         who = data.get("colleague")
         if who is not None and not (
             self.owner
@@ -633,9 +653,12 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
                 return
             self.audio.extend(payload)
             self.feed_early(payload)
+            self.need_screen()  # a request is being spoken: ready when it ends
             return
         if kind != 1 or (self.ring.newest() and seq <= self.ring.seq):
             raise ValueError("invalid frame kind or sequence")
+        if not self.screen_on:
+            return  # sent before the app heard that it may rest
         # An exact heartbeat can share the last accepted JPEG and its decoded
         # dimensions. The privacy mask and observation time can still change.
         payload = bytes(payload)
@@ -984,6 +1007,14 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
                 if self.owner and self.team_hub is not None and self.team_hub.session is self:
                     self.team_hub.phone.settings = d["items"]
                     self.team_hub.phone.changed()
+            case "browser.input":
+                from ..browser.tool import shared
+
+                who = d.get("who")
+                where = self.team_hub.web_session(who) if who else self.web_tabs
+                if where:
+                    await shared().hand(where, d)
+                return
             case "takeover.set":
                 if not isinstance(d.get("on"), bool):
                     raise ValueError("invalid takeover")
@@ -1008,6 +1039,11 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
                 # The user touched the mouse or keyboard: a client that can
                 # offer Resume keeps the task, paused. Anything else stops.
                 if d.get("scope") == "user-input" and self.can_pause and await self.pause("input"):
+                    # The client answers no command it dropped, also not one that was
+                    # on its way when the user touched the mouse. Don't wait for it.
+                    if (sent := self.sent_cmd_id) in self.pending:
+                        begun = sent in (d.get("cmd_ids") or [])
+                        self.resolve(sent, {"ok": False, "error": TAKEN_OVER if begun else STOPPED_BEFORE_SEND})
                     return
                 await self.stop()
                 if d.get("scope") == "escape":
@@ -1285,7 +1321,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
             await self.goes_offscreen()
 
         async def shown(now):
-            await self.emit("browser.view", **(now | {"jpeg": base64.b64encode(now["jpeg"]).decode()}))
+            await self.emit("browser.view", **browser_view(now))
 
         self.web_tabs = f"s-{self.id[-12:]}"
         dry = self.mode == "dry-run"
@@ -1428,6 +1464,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
         return "held: waiting for a fresh frame after the app resumed sending the screen"
 
     async def fresh(self, *, allow_held=False):
+        await self.screen_ready()
         while True:
             if self.frames_held is not None:
                 if allow_held:
@@ -1964,6 +2001,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl):
             await self.publish_tasks()
 
     async def close(self):
+        self.stop_screen_watch()
         if self.team_hub is not None:
             self.team_hub.detach(self)
         async with AsyncExitStack() as cleanup:

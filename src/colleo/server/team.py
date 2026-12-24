@@ -144,6 +144,7 @@ class TeamHub:
         self.session = None  # the app's main session
         self.desks = {}  # colleague id -> Session with its own app
         self.desk_waits: dict[str, asyncio.Future] = {}
+        self.web_tabs: dict[str, str] = {}  # colleague id -> the browser session with their tabs
         self.app_locks: dict[str, asyncio.Lock] = {}  # a colleague uses one app at a time, whatever the project
         self.tokens: dict[tuple[str, str], str] = {}  # (project, colleague) -> token
         self.server = None
@@ -263,10 +264,29 @@ class TeamHub:
             await self._save({"id": key, "engine": engine, "model": model})
         return models.title(engine, model, self.models)
 
+    @staticmethod
+    def chosen(engine: str, model: str) -> dict[str, str]:
+        """What the user picked for one step, when it can be used here."""
+        if engine not in engines.ENGINES or find_engine(engine) is None:
+            return {"engine": "", "model": ""}
+        return {"engine": engine, "model": model if models.valid(model) else ""}
+
+    def assign(self, o: office.Office, step: str, who: str, engine: str, model: str) -> None:
+        if engine and not self.chosen(engine, model)["engine"]:
+            raise TeamError(f"{models.NAMES.get(engine, engine)} is not installed on this Mac")
+        o.assign(step, who, **self.chosen(engine, model))
+        s = next(s for s in o.project.steps if s.id == step)
+        with_ = f" with {models.title(s.engine, s.model, self.models)}" if s.engine else ""
+        o.say("colleo", f"{o.name(who)} does “{s.title}”{with_}.", "progress")
+
     async def _save(self, value: dict) -> None:
         """Save a colleague; another tool or model holds at once, everywhere they work."""
         old = self.store.colleague(value.get("id"))
         c = self.store.save_colleague(value)
+        if old is not None and (old.engine, old.model) != (c.engine, c.model):
+            for o in self.offices.values():  # the newest choice counts, also for the step they are at
+                if (d := o.desks.get(c.id)) is not None and d.step is not None:
+                    d.step.engine = d.step.model = ""
         self._refresh(c.id)
         if old is None:
             self.ask_models()
@@ -624,6 +644,10 @@ class TeamHub:
             return await getattr(self, f"_{name}")(o, who, args)
         return await o.tool(who, name, args)
 
+    def web_session(self, who: str) -> str | None:
+        """The tabs of a colleague, for the user's hand on the stage."""
+        return self.web_tabs.get(who)
+
     async def _browse(self, o, who, steps) -> dict:
         """A colleague's own tabs in the background browser."""
         if who not in o.desks and (who != coordinator.ID or o.coordinator is None):
@@ -643,10 +667,13 @@ class TeamHub:
 
         async def shown(now):
             if self.session is not None:
-                now = now | {"jpeg": base64.b64encode(now["jpeg"]).decode()}
-                await self.session.emit("browser.view", who=who, **now)
+                from .session import browser_view
 
-        web = Web(shared(), f"c-{o.project.id[:12]}-{who[:12]}", ask, lambda: not o.go.is_set(), shown)
+                await self.session.emit("browser.view", who=who, **browser_view(now))
+
+        name = f"c-{o.project.id[:12]}-{who[:12]}"
+        self.web_tabs[who] = name
+        web = Web(shared(), name, ask, lambda: not o.go.is_set(), shown)
         reply = await web.run(steps)
         return reply | ({"jpeg": base64.b64encode(reply["jpeg"]).decode()} if "jpeg" in reply else {})
 
@@ -868,7 +895,7 @@ class TeamHub:
         c = self.store.colleague(key)
         for o in self.offices.values():
             if c is not None and key in o.desks:
-                o.desks[key].who = c
+                o.desks[key].who = o.worker(c, o.desks[key].step)
             elif c is None and key in o.desks:
                 o._spawn(o.desks[key].engine.close()) if o.desks[key].engine else None
                 del o.desks[key]
@@ -886,6 +913,16 @@ class TeamHub:
                 await self._save(d.get("colleague") or {})
             case "models":
                 self.ask_models(now=True)
+            case "step.assign":
+                c = d.get("colleague")
+                c = c if isinstance(c, dict) else {}
+                self.assign(
+                    o,
+                    str(d.get("id") or ""),
+                    str(c.get("id") or ""),
+                    str(c.get("engine") or ""),
+                    str(c.get("model") or ""),
+                )
             case "coordinator":
                 value = d.get("coordinator")
                 self.set_care(value if isinstance(value, dict) else {})
@@ -1403,6 +1440,7 @@ class TeamControl:
                 s.who,
                 [d.text for d in s.details] + ([f"Check: {s.done_when}"] if s.done_when else []),
                 [ids[a] for a in s.after if a in ids],
+                **hub.chosen(s.engine, s.model),
             )
             for s in w.steps
         ]

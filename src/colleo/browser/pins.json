@@ -17,19 +17,20 @@
     }
   },
   "engine": {
-    "version": "159.0.8154.112",
+    "version": "0.2.52",
+    "team": "U5L5T3NGVV",
     "files": {
       "mac-arm64": {
-        "url": "https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/mac-arm64/chrome-mac-arm64.zip",
-        "size": 201509367,
-        "sha256": "5e17989f49537c43cc79c976d395f59fdae24d3e5c819922fd7ead662d9ad743",
-        "program": "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+        "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52.zip",
+        "size": 197128729,
+        "sha256": "674719bbb13bb27657a9d3b8028e44bbfc5e063359e13dd4a4ad62a6aec847f0",
+        "program": "Ardia.app/Contents/MacOS/Ardia"
       },
       "mac-x64": {
-        "url": "https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/mac-x64/chrome-mac-x64.zip",
-        "size": 213195981,
-        "sha256": "01d22a50096e9d46979845ec0b71ae54c2bc13334a474575ef7c7bd3f6c3a2dd",
-        "program": "chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+        "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52-x86_64.zip",
+        "size": 219822214,
+        "sha256": "2783a466991705186cb3c9f2867b3130747693c42b0e73f1a737ec76043ee2ec",
+        "program": "Ardia.app/Contents/MacOS/Ardia"
       }
     }
   }

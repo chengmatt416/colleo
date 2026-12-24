@@ -282,6 +282,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             if name == "dashboard", self.teamWindows?.focusDashboardScreen() == true { return }
             self.show(name)
         }
+        state.stage.dashboardShows = { [weak self] who in
+            guard let self, let w = windows["dashboard"], w.isVisible, !w.isMiniaturized, w.occlusionState.contains(.visible) else { return false }
+            return !state.team.home && state.team.desk(of: who, in: state.team.project) != nil
+        }
         state.team.chatOnScreen = { [weak self] in
             guard let w = self?.windows["chat"] else { return false }
             return w.isVisible && !w.isMiniaturized && w.occlusionState.contains(.visible)

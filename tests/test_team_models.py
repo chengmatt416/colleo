@@ -273,3 +273,62 @@ def test_a_conversation_belongs_to_the_tool_that_had_it(world):  # noqa: F811
         await o.close()
 
     run(go())
+
+
+def test_one_step_with_another_model_and_then_their_own_again(world):  # noqa: F811
+    w, used = world, []
+
+    async def go():
+        o = w.build()
+
+        async def mia(e, text):
+            used.append((e.who.engine, e.who.model))
+            await writes(o, f"{len(used)}.txt")(e, text)
+
+        w.fns = {"Mia": mia}
+        first = TeamStep("s1", "Design", w.mia.id, engine="agy", model="gemini-4-neon-high")
+        await o.open(w.project(first, TeamStep("s2", "Texts", w.mia.id)))
+        await until(lambda: o.project.state == "ready")
+        assert used == [("agy", "gemini-4-neon-high"), ("claude", "")]
+        assert o.snapshot()["steps"][0]["engine"] == "agy" and "engine" not in o.snapshot()["steps"][1]
+        assert o.desks[w.mia.id].who == w.store.colleague(w.mia.id)
+        with pytest.raises(TeamError, match="finished"):
+            o.assign("s1", w.theo.id, "", "")
+        await o.close()
+
+    run(go())
+
+
+@mac
+def test_steps_change_hands_while_the_team_works(world):  # noqa: F811
+    w, did = world, []
+
+    async def go():
+        o = w.build()
+
+        async def mia(e, text):
+            did.append(("Mia", e.who.engine))
+            if e.who.engine == "claude":
+                await e.stop.wait()
+                return Finished(False, "interrupted")
+            await writes(o, "page.txt")(e, text)
+
+        async def theo(e, text):
+            did.append(("Theo", e.who.engine, e.who.model))
+            await writes(o, "server.txt")(e, text)
+
+        w.fns = {"Mia": mia, "Theo": theo}
+        p = w.project(TeamStep("s1", "Page", w.mia.id), TeamStep("s2", "Server", w.mia.id, after=["s1"]))
+        p.members = [w.mia.id]
+        await o.open(p)
+        await until(lambda: did)
+        with pytest.raises(TeamError, match="working on it"):
+            o.assign("s1", w.theo.id, "", "")
+        o.assign("s2", w.theo.id, "codex", "gpt-6-luna")  # Theo was not in the project
+        o.assign("s1", w.mia.id, "agy", "")  # in the middle of the step
+        await until(lambda: o.project.state == "ready")
+        assert did == [("Mia", "claude"), ("Mia", "agy"), ("Theo", "codex", "gpt-6-luna")]
+        assert w.theo.id in o.project.members
+        await o.close()
+
+    run(go())

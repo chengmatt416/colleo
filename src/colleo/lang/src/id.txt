@@ -1941,3 +1941,28 @@ Maks
 Koordinator tidak dapat menguji pekerjaan
 Merencanakan dengan langganan Antigravity Anda melalui agy CLI, selalu dengan model yang Anda pilih. Tanpa kunci API.
 Menggunakan Antigravity CLI Anda sendiri (agy login), tanpa kunci API
+Disarankan. Sekitar {0} MB, dari Ardia dan Colleo.
+Otomatis
+Tim Anda memilih mesin untuk tiap situs web dan menyimpan info masuk Anda di keduanya.
+Impor dari browser lain: bookmark, riwayat, kata sandi, dan info masuk
+Impor…
+Untuk mengimpor, pilih Ardia › Impor dari Browser Lain di bar menu saat jendela berada di depan.
+{0} memindahkan halaman ini ke Ardia Anda dan menunggu Anda.
+{0} menunggu. Klik dan ketik di sini.
+{0} melanjutkan dari sini
+Tutup panggung. Pekerjaan tetap berjalan.
+#1861
+Tutup panggung
+Halaman langsung. Klik dan ketik untuk menggunakannya.
+Backspace
+Gunakan halaman ini sendiri
+Model berbeda
+Tiap rekan sesuai pilihan di bawah
+Satu pilihan untuk seluruh tim. Anda tetap bisa mengubah tiap rekan, atau satu langkah di rencana.
+Yang mengerjakan
+Model untuk langkah ini
+Sama seperti biasa
+Ubah siapa yang mengerjakan langkah ini, atau modelnya
+langkah atau rekan itu sudah tidak ada
+langkah itu sudah selesai
+{0} sedang mengerjakannya. Model lain masih bisa, rekan lain tidak

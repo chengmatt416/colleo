@@ -1941,3 +1941,28 @@ Max
 Le coordinateur n’a pas pu tester le travail
 Planifie avec votre abonnement Antigravity via agy CLI, toujours avec le modèle de votre choix. Sans clé API.
 Utilise votre propre Antigravity CLI (agy login), sans clé API
+Recommandé. Environ {0} Mo, d'Ardia et Colleo.
+Automatique
+Votre équipe choisit le moteur pour chaque site web et garde vos connexions dans les deux.
+Importer depuis un autre navigateur : signets, historique, mots de passe et connexions
+Importer…
+Pour importer, choisissez Ardia › Importer depuis un autre navigateur dans la barre des menus lorsque la fenêtre est au premier plan.
+{0} a déplacé cette page vers votre Ardia et vous attend.
+{0} attend. Cliquez et saisissez directement ici.
+{0} continue à partir d'ici
+Fermer la scène. Le travail continue.
+#1861
+Fermer la scène
+La page en direct. Cliquez et saisissez pour l'utiliser.
+Retour arrière
+Utiliser cette page vous-même
+Modèles différents
+Chaque collègue selon le choix ci-dessous
+Un seul choix pour toute l’équipe. Vous pouvez toujours modifier chaque collègue ou une étape du plan.
+Qui s’en charge
+Modèle pour cette étape
+Comme d’habitude
+Changer qui s’en charge ou le modèle pour cette étape
+cette étape ou ce collègue n’existe plus
+cette étape est déjà terminée
+{0} y travaille déjà. Vous pouvez changer de modèle, mais pas de collègue

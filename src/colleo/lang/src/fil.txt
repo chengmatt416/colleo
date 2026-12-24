@@ -1941,3 +1941,28 @@ Max
 Hindi ma-test ng coordinator ang trabaho
 Nagpaplano gamit ang iyong subscription sa Antigravity sa pamamagitan ng agy CLI, palaging gamit ang model na pipiliin mo. Walang API key.
 Ginagamit ang sarili mong Antigravity CLI (agy login), walang API key
+Inirerekomenda. Humigit-kumulang {0} MB, mula sa Ardia at Colleo.
+Awtomatiko
+Pipiliin ng team mo ang engine para sa bawat website at pananatilihin ang mga sign-in mo sa pareho.
+Mag-import mula sa ibang browser: mga bookmark, history, password, at sign-in
+Mag-import…
+Para mag-import, piliin ang Ardia › Mag-import Mula sa Ibang Browser sa menu bar habang nasa harap ang window.
+Inilipat ni {0} ang page na ito sa Ardia mo at naghihintay sa iyo.
+Naghihintay si {0}. Mag-click at mag-type dito.
+Magpapatuloy si {0} mula rito
+Isara ang stage. Tuloy pa rin ang trabaho.
+#1861
+Isara ang stage
+Ang live na page. Mag-click at mag-type para gamitin ito.
+Backspace
+Ikaw mismo ang gumamit ng page na ito
+Iba't ibang modelo
+Bawat kasamahan ayon sa napili sa ibaba
+Isang pili para sa buong team. Maaari mo pa ring baguhin ang bawat kasamahan, o ang isang hakbang sa plano.
+Sino ang gagawa
+Modelo para sa hakbang na ito
+Katulad ng dati
+Baguhin kung sino ang gagawa ng hakbang na ito, o ang modelo nito
+wala na ang hakbang o kasamahang iyon
+tapos na ang hakbang na iyon
+Ginagawa na ito ni {0} ngayon. Puwede ang ibang modelo, pero hindi ang ibang kasamahan

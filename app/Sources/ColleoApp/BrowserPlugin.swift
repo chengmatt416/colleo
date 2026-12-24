@@ -24,6 +24,8 @@ final class BrowserPlugin: ObservableObject {
         var chromium: Bool?
         var webkit: Bool?
         var core: String?
+        /// Helpers choose between the engines themselves.
+        var picks: Bool?
     }
 
     struct Source: Equatable, Decodable, Identifiable { var id: String; var name: String }
@@ -52,6 +54,8 @@ final class BrowserPlugin: ObservableObject {
 
     var use: Use { status.flatMap { Use(rawValue: $0.use) } ?? .off }
     var core: Core { status?.core.flatMap(Core.init) ?? .chromium }
+    /// The user fixed one engine; nil: the team picks for each website.
+    var fixed: Core? { status?.picks == true ? nil : core }
     var idle: Bool { work == .none }
 
     func refresh() { run(["status"]) }
@@ -62,6 +66,10 @@ final class BrowserPlugin: ObservableObject {
         }
     }
     /// The other engine; the brain moves the sign-ins (browser/bridge.py).
+    func letTeamPick() {
+        if status?.chromium != true { return install() }
+        run(["core", "auto"], as: .changing)
+    }
     func choose(_ core: Core) {
         if core == .chromium, status?.chromium != true { return install() }
         run(["core", core.rawValue], as: .changing)
@@ -72,6 +80,8 @@ final class BrowserPlugin: ObservableObject {
         run(["use", use.rawValue], as: .busy)
     }
     func signIn(at address: String = "") { run(["sign-in"] + (address.isEmpty ? [] : [address]), as: .busy) }
+    /// Ardia's own import, in its own window.
+    func importAll() { run(["import"], as: .busy) }
     func show(_ address: String) { run(["show", address], as: .busy) }
     func hide() { run(["hide"], as: .busy) }
     func forget() { run(["forget"], as: .busy) }
@@ -205,7 +215,7 @@ struct BrowserInstallCard: View {
         if plugin.work == .changing { return "Changing the engine. Your sign-ins move along." }
         if s.ready { return s.update ? "A newer version is ready to install." : "Installed. Your team uses it for websites." }
         if s.size_mb == 0 { return "Recommended. Downloaded once." }
-        return "Recommended. About \(s.size_mb) MB, from Google and Colleo."
+        return "Recommended. About \(s.size_mb) MB, from Ardia and Colleo."
     }
 
     @ViewBuilder private func button(_ s: BrowserPlugin.Status) -> some View {
@@ -301,9 +311,11 @@ struct BrowserPane: View {
         SettingsSection("Engine") {
             SettingsCard {
                 VStack(spacing: 0) {
-                    choice(plugin.core == .chromium, "Chromium", s.chromium == true ? "Works with the most websites." : "Works with the most websites. About \(s.size_mb) MB to download.", enabled: true) { plugin.choose(.chromium) }
+                    choice(plugin.fixed == nil, "Automatic", "Your team picks the engine for each website and keeps your sign-ins in both.", enabled: true) { plugin.letTeamPick() }
                     SettingsDivider()
-                    choice(plugin.core == .webkit, "WebKit", "Already on this Mac, and uses much less memory. A few websites may behave differently.", enabled: true) { plugin.choose(.webkit) }
+                    choice(plugin.fixed == .chromium, "Chromium", s.chromium == true ? "Works with the most websites." : "Works with the most websites. About \(s.size_mb) MB to download.", enabled: true) { plugin.choose(.chromium) }
+                    SettingsDivider()
+                    choice(plugin.fixed == .webkit, "WebKit", "Already on this Mac, and uses much less memory. A few websites may behave differently.", enabled: true) { plugin.choose(.webkit) }
                 }
             }
             Text("Your sign-ins move along when you change the engine. Pages rest while nobody uses them, to save memory and battery.")
@@ -344,11 +356,19 @@ struct BrowserPane: View {
                             Button("Sign in…") { plugin.signIn() }.buttonStyle(OBSecondaryButton()).disabled(!plugin.idle)
                         }
                         SettingsDivider()
+                        SettingsRow("Import from another browser: bookmarks, history, passwords and sign-ins") {
+                            Button("Import…") { plugin.importAll() }.buttonStyle(OBSecondaryButton()).disabled(!plugin.idle)
+                        }
+                        SettingsDivider()
                         SettingsRow("Copy single sign-ins from your browser") {
                             Button("Choose…") { plugin.startTransfer() }.buttonStyle(OBSecondaryButton()).disabled(!plugin.idle)
                         }
                     }
                 }
+            }
+            if s.window {
+                Text("To import, choose Ardia › Import from Another Browser in the menu bar while the window is in front.")
+                    .font(.caption).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
             }
             if let c = plugin.copied {
                 Text("Copied: \(c.joined(separator: ", ")). A few websites may still ask you to sign in again.")
@@ -433,134 +453,5 @@ struct BrowserTransfer: View {
             }.contentShape(Rectangle())
         }
         .buttonStyle(.plain).accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
-    }
-}
-
-// MARK: - What the background browser shows
-
-/// A small live picture of the page a helper is on, with a way in.
-@MainActor
-final class BrowserPreview: ObservableObject {
-    static let size = CGSize(width: 300, height: 236)
-    static let staysFor: TimeInterval = 20
-    @Published private(set) var view: BrowserView?
-    @Published private(set) var picture: NSImage?
-    private let state: AppState
-    private var panel: NSPanel?
-    private var end: DispatchWorkItem?
-    /// Closed by the user: stays away until this work is over.
-    private(set) var dismissed = false
-
-    init(state: AppState) { self.state = state }
-
-    func arrived(_ v: BrowserView) {
-        guard let data = Data(base64Encoded: v.jpeg), let image = NSImage(data: data) else { return }
-        view = v
-        picture = image
-        end?.cancel()
-        let w = DispatchWorkItem { [weak self] in self?.over() }
-        end = w
-        DispatchQueue.main.asyncAfter(deadline: .now() + Self.staysFor, execute: w)
-        guard state.showPreview, !dismissed, state.browser.status?.window != true else { return }
-        let p = panel ?? make()
-        panel = p
-        guard !p.isVisible, let area = state.screens.shared?.visibleFrame else { return }
-        let above: CGFloat = (state.session?.activeMode == .background && state.agentPID != nil) ? PiPWindow.small.height + 12 : 0
-        p.setFrame(CGRect(x: area.maxX - Self.size.width - 18, y: area.minY + 18 + above, width: Self.size.width, height: Self.size.height), display: true)
-        p.orderFrontRegardless()
-    }
-
-    private func over() {
-        panel?.orderOut(nil)
-        (view, picture, dismissed) = (nil, nil, false)
-    }
-
-    func close() {
-        dismissed = true
-        panel?.orderOut(nil)
-    }
-
-    /// The page in a real window; the task waits until the user goes on.
-    func takeOver() {
-        guard let v = view else { return }
-        if v.who == nil, state.current?.state == "active" { state.pauseTask() }
-        panel?.orderOut(nil)
-        if state.browser.use == .own { state.browser.show(v.url) }
-    }
-
-    private func make() -> NSPanel {
-        let p = NSPanel(contentRect: NSRect(origin: .zero, size: Self.size), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        p.isOpaque = false
-        p.backgroundColor = .clear
-        p.hasShadow = true
-        p.level = .floating
-        p.hidesOnDeactivate = false
-        p.isReleasedWhenClosed = false
-        p.isMovableByWindowBackground = true
-        p.becomesKeyOnlyIfNeeded = true
-        p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
-        p.setAccessibilityLabel(tr("Colleo's browser"))
-        p.contentView = NSHostingView(rootView: Live(preview: self))
-        return p
-    }
-
-    private struct Live: View {
-        @ObservedObject var preview: BrowserPreview
-        var body: some View {
-            BrowserPreviewCard(view: preview.view, picture: preview.picture, who: preview.view?.who.map(preview.state.team.name),
-                               canShow: preview.state.browser.use == .own, onShow: preview.takeOver, onClose: preview.close)
-        }
-    }
-}
-
-struct BrowserPreviewCard: View {
-    let view: BrowserView?
-    let picture: NSImage?
-    let who: String?
-    var canShow = true
-    var onShow: () -> Void = {}
-    var onClose: () -> Void = {}
-
-    var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 7) {
-                Image(systemName: "globe").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.Palette.ink2)
-                Text(verbatim: who ?? "Colleo").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.Palette.ink).lineLimit(1)
-                Text(verbatim: host).font(.system(size: 10.5, weight: .medium)).foregroundStyle(Theme.Palette.ink3).lineLimit(1)
-                Spacer(minLength: 4)
-                if canShow {
-                    Button(action: onShow) {
-                        Text("Take over").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.Palette.ink).fixedSize()
-                            .padding(.horizontal, 9).frame(height: 22)
-                            .background(Capsule().fill(Theme.Palette.ink.opacity(0.08))).contentShape(Capsule())
-                    }
-                    .buttonStyle(.plain).help("Open this page in a window")
-                }
-                Button(action: onClose) {
-                    Image(systemName: "xmark").font(.system(size: 10, weight: .semibold)).foregroundStyle(Theme.Palette.ink2).frame(width: 20, height: 22)
-                }
-                .buttonStyle(.plain).help("Hide for this task").accessibilityLabel("Hide preview for this task")
-            }
-            .padding(.horizontal, 11).frame(height: 32)
-            GeometryReader { geo in
-                if let picture {
-                    Image(nsImage: picture).resizable().scaledToFill()
-                        .frame(width: geo.size.width, height: geo.size.height, alignment: .top).clipped()
-                }
-            }
-            .background(Theme.Palette.ink.opacity(0.05))
-            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-            .accessibilityLabel(view?.title ?? "")
-            .onTapGesture { if canShow { onShow() } }
-            .padding([.horizontal, .bottom], 8)
-        }
-        .frame(width: BrowserPreview.size.width, height: BrowserPreview.size.height)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.Palette.surface))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.Palette.ink.opacity(0.12), lineWidth: 0.8))
-    }
-
-    private var host: String {
-        let h = view.flatMap { URL(string: $0.url)?.host() } ?? ""
-        return h.hasPrefix("www.") ? String(h.dropFirst(4)) : h
     }
 }

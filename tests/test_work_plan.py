@@ -518,3 +518,23 @@ def test_bad_replies_are_refused(live):
             await s.plan_reply({"plan_id": "old", "action": "start"})  # a plan that is over: nothing
 
     asyncio.run(run())
+
+
+def test_the_user_gives_one_step_its_own_model():
+    from colleo.workplan import Step, WorkPlan
+
+    w = WorkPlan("x", 1)
+    w.steps = [Step("s1", "Page", who="mia"), Step("s2", "Server", who="mia")]
+    w.edit(
+        [
+            {"id": "s1", "title": "Page", "who": "theo", "engine": "agy", "model": "neon"},
+            {"id": "s2", "title": "Server"},
+        ],
+        w.rev,
+    )
+    assert w.steps[0].payload()["engine"] == "agy" and w.steps[0].model == "neon" and w.steps[0].who == "theo"
+    assert "engine" not in w.steps[1].payload()
+    w.edit([{"id": "s1", "title": "Page"}, {"id": "s2", "title": "Server"}], w.rev)
+    assert w.steps[0].engine == "agy"  # an older client says nothing about it
+    w.edit([{"id": "s1", "title": "Page", "engine": "", "model": ""}, {"id": "s2", "title": "Server"}], w.rev)
+    assert not w.steps[0].engine and not w.steps[0].model

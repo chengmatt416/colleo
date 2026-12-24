@@ -20,7 +20,7 @@ import tempfile
 from contextlib import closing
 from pathlib import Path
 
-from . import bridge
+from . import CHROMIUM, WEBKIT, bridge
 from .engine import Engine
 
 # Folder in Application Support, and the name of its key in the Keychain.
@@ -191,8 +191,10 @@ async def copy(source: str, wanted: list[str], engine: Engine | None = None, key
 
 async def clear(engine: Engine | None = None) -> None:
     """Forget every sign-in in Colleo's own browser."""
-    engine = engine or Engine()
-    await asyncio.to_thread(engine.stop_now)
-    await asyncio.to_thread(shutil.rmtree, engine.root / "profile", True)
-    (engine.root / bridge.SESSION).unlink(missing_ok=True)
-    await asyncio.to_thread(engine.forget_webkit)
+    root = (engine or Engine()).root
+    for core in (CHROMIUM, WEBKIT):
+        await asyncio.to_thread(Engine(root, core).stop_now)
+    for folder in ("ardia", "profile"):
+        await asyncio.to_thread(shutil.rmtree, root / folder, True)
+    (root / bridge.SESSION).unlink(missing_ok=True)
+    await asyncio.to_thread(Engine(root, WEBKIT).forget_webkit)

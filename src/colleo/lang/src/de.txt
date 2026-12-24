@@ -1941,3 +1941,28 @@ Max
 Der Koordinator konnte die Arbeit nicht testen
 Plant mit deinem Antigravity-Abo über die agy CLI, immer mit dem gewählten Modell. Kein API-Schlüssel.
 Nutzt deine eigene Antigravity CLI (agy login), kein API-Schlüssel
+Empfohlen. Etwa {0} MB, von Ardia und Colleo.
+Automatisch
+Dein Team wählt für jede Website die passende Engine und behält deine Anmeldungen in beiden.
+Aus einem anderen Browser importieren: Lesezeichen, Verlauf, Passwörter und Anmeldungen
+Importieren…
+Wähle zum Importieren in der Menüleiste „Ardia › Aus einem anderen Browser importieren“, während das Fenster im Vordergrund ist.
+{0} hat diese Seite in dein Ardia verschoben und wartet auf dich.
+{0} wartet. Klicke und tippe direkt hier.
+{0} macht ab hier weiter
+Bühne schließen. Die Arbeit läuft weiter.
+#1861
+Bühne schließen
+Die Live-Seite. Klicke und tippe, um sie zu nutzen.
+Rücktaste
+Diese Seite selbst nutzen
+Verschiedene Modelle
+Jeder Kollege wie unten gewählt
+Eine Wahl für das ganze Team. Du kannst einzelne Kollegen oder Schritte im Plan weiterhin ändern.
+Wer übernimmt
+Modell für diesen Schritt
+Wie immer
+Ändern, wer diesen Schritt übernimmt oder welches Modell genutzt wird
+Dieser Schritt oder Kollege ist nicht mehr da
+Dieser Schritt ist bereits erledigt
+{0} arbeitet gerade daran. Ein anderes Modell ist möglich, ein anderer Kollege nicht

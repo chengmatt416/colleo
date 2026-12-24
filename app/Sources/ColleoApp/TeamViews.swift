@@ -29,7 +29,8 @@ struct ColleagueOrb: View {
         if still || Theme.Motion.reduce || (mood == .calm && size < 40) {
             face(blink: 1, scale: 1)
         } else {
-            TimelineView(.animation(minimumInterval: 1 / 30)) { t in
+            // A calm face only blinks: two pictures every 4.6 s, not thirty a second.
+            TimelineView(FaceClock(blinks: mood != .talking && mood != .thinking)) { t in
                 let s = t.date.timeIntervalSinceReferenceDate
                 let shut = s.truncatingRemainder(dividingBy: 4.6) < 0.13 && mood != .stuck
                 face(blink: shut ? 0.1 : 1, scale: mood == .talking ? 1 + 0.035 * sin(s * 9) * sin(s * 3.1) : 1,
@@ -131,6 +132,42 @@ struct ColleagueModelMenu<L: View>: View {
                 Menu(TeamPane.engineName(e)) { ModelChoices(team: team, engine: e, picked: who.engine == e ? who.model ?? "" : nil) { team.work(who, with: e, $0) } }
             }
         } label: { label() }
+    }
+}
+
+/// Who does a step of a plan, and with which model. The colleague's own model
+/// unless the user picks another one for this step alone.
+struct StepWorkerMenu<L: View>: View {
+    @ObservedObject var team: TeamModel
+    let who: String
+    let engine: String
+    let model: String
+    /// Somebody works on it now: only the model can change.
+    var underWay = false
+    let pick: (_ who: String, _ engine: String, _ model: String) -> Void
+    @ViewBuilder let label: () -> L
+
+    var body: some View {
+        Menu {
+            if !underWay {
+                Section("Who does it") {
+                    ForEach(team.colleagues, id: \.key) { c in
+                        Toggle(c.role.map { $0.isEmpty ? c.name : "\(c.name), \($0)" } ?? c.name,
+                               isOn: Binding(get: { c.key == who }, set: { _ in pick(c.key, c.key == who ? engine : "", c.key == who ? model : "") }))
+                    }
+                }
+            }
+            Section("Model for this step") {
+                if let c = team.colleague(who) {
+                    Toggle(tr("Same as always") + ": " + team.modelName(c), isOn: Binding(get: { engine.isEmpty }, set: { _ in pick(who, "", "") }))
+                }
+                ForEach(team.engines, id: \.self) { e in
+                    Menu(TeamPane.engineName(e)) { ModelChoices(team: team, engine: e, picked: engine == e ? model : nil) { pick(who, e, $0) } }
+                }
+            }
+        } label: { label() }
+        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+        .help("Change who does this step, or the model for it")
     }
 }
 
@@ -910,6 +947,27 @@ struct MemoryPane: View {
                 .buttonStyle(.plain).font(.system(size: 12.5, weight: .medium)).foregroundStyle(OB.ink)
                 .padding(.leading, 31).padding(.trailing, 14).padding(.vertical, 6)
             }
+        }
+    }
+}
+
+/// When a face is drawn again: for a talking or thinking one all the time, for
+/// any other only when its eyes shut and open.
+struct FaceClock: TimelineSchedule {
+    let blinks: Bool
+
+    func entries(from start: Date, mode: TimelineScheduleMode) -> AnyIterator<Date> {
+        guard blinks else {
+            var t = start
+            return AnyIterator { defer { t += 1.0 / 30 }; return t }
+        }
+        var round = (start.timeIntervalSinceReferenceDate / 4.6).rounded(.down), step = 0
+        return AnyIterator {
+            defer { step += 1; if step == 3 { step = 1; round += 1 } }
+            if step == 0 { return start }
+            if step == 1 { round += round * 4.6 <= start.timeIntervalSinceReferenceDate ? 1 : 0 }
+            // A little inside each part, so rounding never lands on the edge.
+            return Date(timeIntervalSinceReferenceDate: round * 4.6 + (step == 1 ? 0.01 : 0.135))
         }
     }
 }

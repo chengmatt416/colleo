@@ -244,18 +244,22 @@ final class Browser: NSObject, NSWindowDelegate {
         return WKWebView(frame: .zero, configuration: c)
     }
 
-    func dump(_ script: String) async -> [String: Any] {
+    /// `only`: the addresses whose storage is wanted; nil is all of them.
+    func dump(_ script: String, only: [String]? = nil) async -> [String: Any] {
         let web = bare()
         var storage: [String: Any] = [:]
-        for o in origins { if let s = await at(o, web, "return await \(script.trimmingCharacters(in: .whitespacesAndNewlines)).dump()") { storage[o] = s } }
+        for o in only ?? origins { if let s = await at(o, web, "return await \(script.trimmingCharacters(in: .whitespacesAndNewlines)).dump()") { storage[o] = s } }
         return ["cookies": await store.httpCookieStore.allCookies().map(neutral), "storage": storage]
     }
 
+    /// `drop` nil: the cookies become exactly these. Else these are added, and only those in `drop` go.
     func load(_ data: [String: Any], _ script: String) async {
         let cookies = data["cookies"] as? [[String: Any]] ?? []
         func who(_ name: Any?, _ host: String?, _ path: Any?) -> String { "\(name ?? "")\u{0}\(host ?? "")\u{0}\(path ?? "")" }
         let keep = Set(cookies.map { who($0["name"], $0["domain"] as? String ?? ($0["url"] as? String).flatMap(URL.init(string:))?.host, $0["path"]) })
-        for c in await store.httpCookieStore.allCookies() where !keep.contains(who(c.name, c.domain, c.path)) { await store.httpCookieStore.deleteCookie(c) }
+        let drop = (data["drop"] as? [[String]]).map { Set($0.map { who($0.first, $0.dropFirst().first, $0.last) }) }
+        func goes(_ c: HTTPCookie) -> Bool { let w = who(c.name, c.domain, c.path); return drop?.contains(w) ?? !keep.contains(w) }
+        for c in await store.httpCookieStore.allCookies() where goes(c) { await store.httpCookieStore.deleteCookie(c) }
         _ = await put(cookies)
         let web = bare()
         for (o, kept) in data["storage"] as? [String: Any] ?? [:] {

@@ -1941,3 +1941,28 @@ Maximum
 A koordinátor nem tudta tesztelni a munkát
 Az Antigravity-előfizetéseddel tervez az agy CLI-n keresztül, mindig az általad választott modellel. API-kulcs nélkül.
 A saját Antigravity CLI-det (agy login) használja, API-kulcs nélkül
+Ajánlott. Körülbelül {0} MB, forrás: Ardia és Colleo.
+Automatikus
+A csapatod minden webhelyhez kiválasztja a motort, és mindkettőben megőrzi a bejelentkezéseidet.
+Importálás másik böngészőből: könyvjelzők, előzmények, jelszavak és bejelentkezések
+Importálás…
+Az importáláshoz válaszd az Ardia › Importálás másik böngészőből menüpontot a menüsoron, amikor az ablak elöl van.
+{0} áthelyezte ezt az oldalt az Ardiádba, és vár rád.
+{0} vár. Kattints és gépelj ide.
+{0} innen folytatja
+Színpad bezárása. A munka folytatódik.
+#1861
+Színpad bezárása
+Az élő oldal. Kattints és gépelj a használatához.
+Backspace
+Használd te magad ezt az oldalt
+Különböző modellek
+Minden kolléga az alábbiak szerint
+Egy választás az egész csapatnak. Az egyes kollégákat vagy a terv egy-egy lépését továbbra is módosíthatod.
+Ki csinálja
+Modell ehhez a lépéshez
+Mint mindig
+Módosítsd, ki végzi ezt a lépést, vagy milyen modellel
+az a lépés vagy kolléga már nincs meg
+az a lépés már kész
+{0} éppen ezen dolgozik. Másik modell választható, másik kolléga nem
