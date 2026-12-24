@@ -407,7 +407,8 @@ input.plain { text-align: end; } .dots18 { display: flex; gap: 6px; } .dots18 bu
 .asks img { width: 64px; height: 64px; margin-bottom: 14px; } .asks b { font-weight: 700; margin-bottom: 8px; } .asks p { margin: 0 0 16px; font-size: 11px; } .asks button { width: 100%; height: 28px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 9%, transparent); margin-top: 8px; } .asks button.bad { color: #ff3b30; } .asks button:active { filter: brightness(.92); }
 
 /* history (HistoryView.swift; the list as macOS draws a sidebar) */
-.past { width: 230px; margin: 8px 0 8px 8px; border-radius: 18px; overflow: hidden; flex: none; display: flex; flex-direction: column; padding-top: 33px; background: color-mix(in srgb, var(--surface) 95%, #808080 7%); }
+.past { width: 230px; margin: 8px 0 8px 8px; border-radius: 18px; overflow: hidden; flex: none; display: flex; flex-direction: column; padding-top: 33px; background: #f7f7f7; }
+@media (prefers-color-scheme: dark) { .past { background: #28292e; } }
 .finds { display: flex; align-items: center; gap: 5px; height: 28px; margin: 0 10px 5px; padding: 0 8px; border-radius: 14px; background: rgba(var(--ink-rgb), .08); color: var(--ink2); } .finds input { flex: 1; color: var(--ink); -webkit-appearance: none; } .finds:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 45%, transparent); }
 .past .list { flex: 1; overflow: auto; padding: 0 10px 10px; } .past h2 { font-size: 11px; font-weight: 600; color: var(--ink3); height: 32px; margin: 0; padding: 16px 8px 0; }
 .past .task { display: flex; align-items: center; gap: 8px; width: 100%; height: 42px; text-align: start; padding: 0 8px; border-radius: 8px; } .task > span:first-of-type { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; } .task .mono { font-size: 11px; color: var(--ink3); font-variant-numeric: tabular-nums; }

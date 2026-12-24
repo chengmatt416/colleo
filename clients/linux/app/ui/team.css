@@ -1,6 +1,6 @@
 /* The team's windows (TeamDashboard.swift, TeamBoard.swift, TeamChat.swift, TeamViews.swift). */
-:root { --page: #f3f4f6; --tint: rgba(var(--ink-rgb), .08); --hair: 0 0 0 .5px var(--hairline), inset 0 0 0 .5px var(--hairline); }
-@media (prefers-color-scheme: dark) { :root { --page: #212329; } }
+:root { --page: #f4f5f6; --tint: rgba(var(--ink-rgb), .08); --hair: 0 0 0 .5px var(--hairline), inset 0 0 0 .5px var(--hairline); }
+@media (prefers-color-scheme: dark) { :root { --page: #2d2f36; } }
 :root.night { /* the stage is a dark room in light mode too */
   --ink: #f3f4f7; --ink2: #a4a9b5; --ink3: #6d7380; --surface: #1d1f26; --sunken: #15171c; --ink-rgb: 243, 244, 247; --cutaway: #ff5577; --ok: #4cd99a;
   --hairline: rgba(255, 255, 255, .09); --hint: rgba(255, 255, 255, .55); --glass: rgba(59, 61, 66, .97); --glass-hover: rgba(53, 56, 61, .98); --bevel: rgba(255, 255, 255, .14);
