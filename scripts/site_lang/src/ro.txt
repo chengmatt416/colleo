@@ -434,3 +434,15 @@ Mulțumesc. Parola ta a rămas a ta.
 Alege unul pentru toată echipa, pentru un coleg sau pentru un singur pas. Colleo nu îl schimbă niciodată de la sine.
 Gata. Nimic nu s-a schimbat încă în dosarul tău.
 Dă-le chiar tu o treabă
+O cameră sigură
+Programele în care nu ai încredere rulează într-un mic computer propriu. Tu alegi până unde ajunge. Nimic din el nu îți poate atinge Mac-ul.
+Deschis
+Închis
+Rămâne pe acest Mac
+#421
+Tot internetul
+Doar serverele de descărcare. Cere voie pentru mai mult.
+Fără nicio ieșire
+Internet
+Camere sigure
+Opțional, necesită macOS 26 sau ulterior

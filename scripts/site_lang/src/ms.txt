@@ -434,3 +434,15 @@ Terima kasih. Kata laluan anda kekal milik anda.
 Pilih satu untuk seluruh pasukan, seorang rakan sekerja, atau satu langkah sahaja. Colleo tidak pernah menukarnya sendiri.
 Sedia. Tiada apa-apa berubah dalam folder anda lagi.
 Berikan mereka kerja sendiri
+Bilik selamat
+Program yang anda tidak percaya berjalan dalam komputer kecilnya sendiri. Anda pilih sejauh mana ia boleh capai. Tiada apa di dalamnya boleh sentuh Mac anda.
+Buka
+Tutup
+Kekal di Mac ini
+#421
+Seluruh internet
+Hanya pelayan muat turun. Ia akan minta izin jika perlu lebih.
+Tiada jalan keluar langsung
+Internet
+Bilik selamat
+Pilihan, perlukan macOS 26 atau lebih baharu

@@ -434,3 +434,15 @@ Obrigado. Sua senha continuou só sua.
 Escolha um para toda a equipe, para um colega ou para uma única etapa. O Colleo nunca muda sozinho.
 Pronto. Nada mudou na sua pasta ainda.
 Passe uma tarefa você mesmo
+Uma sala segura
+Programas em que você não confia rodam em um pequeno computador próprio. Você escolhe até onde ele alcança. Nada nele pode tocar o seu Mac.
+Aberta
+Fechada
+Fica neste Mac
+#421
+Toda a internet
+Apenas servidores de download. Pede permissão para mais.
+Sem saída nenhuma
+Internet
+Salas seguras
+Opcional, requer macOS 26 ou posterior

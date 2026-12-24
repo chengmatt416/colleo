@@ -137,6 +137,13 @@ def build() -> FastMCP:
         return await call("recall", path=path)
 
     browse_tool(m)
+    if os.environ.get("COLLEO_ROOMS") == "1":
+        from ..rooms.tool import HELP
+
+        @m.tool(description=HELP)
+        async def room(step: dict) -> str:
+            return await call("room", step=step)
+
     return m
 
 

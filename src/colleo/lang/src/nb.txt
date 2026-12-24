@@ -1966,3 +1966,61 @@ Endre hvem som gjør dette trinnet, eller modellen for det
 det trinnet eller den kollegaen finnes ikke lenger
 det trinnet er allerede ferdig
 {0} jobber med det nå. En annen modell er mulig, en annen kollega er ikke det
+Lukket
+Holdt atskilt fra Mac-en din, men med hele internett.
+Helt uten internett, og bare en modell som kjører på denne Mac-en kan jobbe i den.
+Når bare de vanlige nedlastingsserverne. Teamet ditt spør deg om alle andre adresser.
+Liten
+Stor
+#1881
+Nye sandkasser
+Størrelse
+Teamet ditt velger innenfor disse og spør deg før det gir en sandkasse mer frihet. Ingen sandkasse kan nå denne Mac-en eller hjemmenettverket ditt.
+Slå av etter
+{0} minutter
+Slett arkiverte sandkasser
+Sandkasser er av
+Teamet ditt kan bruke sandkasser
+Slå på
+Fjern nedlastingen. Sandkassene dine blir liggende på disken
+Etter {0} dager
+Sandkasser
+Installer sandkasser
+Laster ned det teamet ditt trenger for sandkasser
+Små Linux-maskiner og virtuelle maskiner inni Mac-en din, der teamet ditt kan prøve ut ting trygt.
+Valgfritt. Små Linux-maskiner inni Mac-en din for risikofylt eller privat arbeid. Omtrent {0} MB.
+Dine sandkasser
+Ingen ennå. Teamet ditt oppretter en når det trengs.
+Lag en selv
+Ny…
+#1901
+Virtuell maskin
+{0} kjerner, {1}
+{0} · {1} brukt
+Behold
+Slett nå
+{0} kjerner, {1} GB
+Slå av
+Legg i arkivet
+Slett…
+I arkivet
+Prøv ut noe
+Programmer du ikke stoler på, tester, eksperimenter.
+Jobb med private filer
+Ingenting forlater denne Mac-en. Krever en modell som kjører her.
+Kjør et helt system
+En virtuell maskin med egne tjenester, for eksempel for Docker. Starter tregere.
+Navn, for eksempel test
+System: debian, ubuntu eller adressen til et diskbilde
+System: debian, ubuntu, alpine, python, node eller en bildeadresse
+Denne Mac-en har lite minne for en virtuell maskin. En sandkasse er et bedre valg for det meste av arbeidet.
+#1921
+{0}: {1} kjerner, {2} GB, {3} GB disk
+Der teamet ditt prøver ut ting, holdt atskilt fra Mac-en din.
+Sandkasser krever en Mac med Apple-chip.
+Sandkasser krever macOS 26 eller nyere.
+Sandkasser er ikke klare til å installeres ennå.
+Sandkasser trenger {0} GB ledig diskplass.
+Nedlastingen inneholder ikke det den skal. Ingenting ble installert.
+denne oppgaven kjørte i en sandkasse som blir på denne datamaskinen: bare en modell her kan fortsette med den
+Virtuelle maskiner er nye og ikke testet ennå. En sandkasse er det trygge valget.

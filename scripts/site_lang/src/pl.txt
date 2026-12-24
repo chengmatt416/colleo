@@ -434,3 +434,15 @@ Dzięki. Twoje hasło zostało tylko dla Ciebie.
 Wybierz jeden dla całego zespołu, jednego współpracownika lub pojedynczego kroku. Colleo nigdy nie zmienia go samo.
 Gotowe. W Twoim folderze nic się jeszcze nie zmieniło.
 Zleć im zadanie samodzielnie
+Bezpieczny pokój
+Programy, którym nie ufasz, działają na własnym małym komputerze. Ty decydujesz, jak daleko sięga. Nic w środku nie ma dostępu do Twojego Maca.
+Otwarty
+Zamknięty
+Zostaje na tym Macu
+#421
+Cały internet
+Tylko serwery pobierania. O resztę pyta.
+Brak wyjścia na zewnątrz
+Internet
+Bezpieczne pokoje
+Opcjonalnie, wymaga macOS 26 lub nowszego

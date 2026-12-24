@@ -1966,3 +1966,61 @@ Schimbă cine face acest pas sau modelul folosit
 acel pas sau coleg nu mai există
 acel pas este deja finalizat
 {0} lucrează la asta acum. Alt model este posibil, alt coleg nu
+Închis
+Izolat de Mac, dar cu acces complet la internet.
+Fără internet și poate lucra doar cu un model care rulează pe acest Mac.
+Are acces doar la serverele obișnuite de descărcare. Echipa îți cere acordul pentru orice altă adresă.
+Mic
+Mare
+#1881
+Sandboxuri noi
+Dimensiune
+Echipa alege dintre acestea și îți cere acordul înainte să ofere mai multă libertate unui sandbox. Niciun sandbox nu poate accesa acest Mac sau rețeaua ta de acasă.
+Oprește după
+{0} minute
+Șterge sandboxurile arhivate
+Sandboxurile sunt oprite
+Echipa ta poate folosi sandboxuri
+Activează
+Șterge descărcarea. Sandboxurile rămân pe disc
+După {0} zile
+Sandboxuri
+Instalează sandboxuri
+Descarcă ce are nevoie echipa pentru sandboxuri
+Mici computere Linux și mașini virtuale în Mac-ul tău, unde echipa testează în siguranță.
+Opțional. Mici computere Linux în Mac-ul tău pentru lucru riscant sau privat. Aproximativ {0} MB.
+Sandboxurile tale
+Niciunul încă. Echipa creează unul când are nevoie.
+Creează unul
+Nou…
+#1901
+Mașină virtuală
+{0} nuclee, {1}
+{0} · {1} utilizați
+Păstrează
+Șterge acum
+{0} nuclee, {1} GB
+Oprește
+Arhivează
+Șterge…
+În arhivă
+Încearcă ceva
+Programe în care nu ai încredere, teste, experimente.
+Lucrează pe fișiere private
+Nimic nu părăsește acest Mac. Necesită un model care rulează aici.
+Rulează un sistem întreg
+O mașină virtuală cu propriile servicii, de exemplu pentru Docker. Pornește mai lent.
+Nume, de exemplu test
+Sistem: debian, ubuntu sau adresa unei imagini de disc
+Sistem: debian, ubuntu, alpine, python, node sau adresa unei imagini
+Acest Mac are puțină memorie pentru o mașină virtuală. Un sandbox e alegerea mai bună pentru majoritatea sarcinilor.
+#1921
+{0}: {1} nuclee, {2} GB, disc de {3} GB
+Locul unde echipa testează lucruri, izolat de Mac-ul tău.
+Sandboxurile necesită un Mac cu Apple silicon.
+Sandboxurile necesită macOS 26 sau o versiune ulterioară.
+Sandboxurile nu sunt încă gata de instalare.
+Sandboxurile necesită {0} GB de spațiu liber pe disc.
+Descărcarea nu conține ce trebuie. Nu s-a instalat nimic.
+această sarcină a rulat într-un sandbox care rămâne pe acest computer: doar un model de aici poate continua cu ea
+Mașinile virtuale sunt noi și încă netestate. Un sandbox este alegerea sigură.

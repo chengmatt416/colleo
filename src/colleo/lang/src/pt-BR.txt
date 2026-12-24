@@ -1966,3 +1966,61 @@ Mudar quem faz esta etapa ou o modelo dela
 esta etapa ou colega não está mais lá
 esta etapa já foi concluída
 {0} está trabalhando nisso agora. Outro modelo é possível, outro colega não
+Fechado
+Isolado do seu Mac, mas com acesso total à internet.
+Sem internet, e apenas um modelo que roda neste Mac pode trabalhar nele.
+Acessa apenas os servidores de download comuns. Sua equipe pede permissão para qualquer outro endereço.
+Pequeno
+Grande
+#1881
+Novos sandboxes
+Tamanho
+Sua equipe escolhe dentro desses limites e pede permissão antes de dar mais liberdade a um sandbox. Nenhum sandbox pode acessar este Mac ou sua rede doméstica.
+Desligar após
+{0} minutos
+Apagar sandboxes arquivados
+Os sandboxes estão desativados
+Sua equipe pode usar sandboxes
+Ativar
+Remover o download. Seus sandboxes continuam no disco
+Após {0} dias
+Sandboxes
+Instalar sandboxes
+Baixa o que sua equipe precisa para os sandboxes
+Pequenos computadores Linux e máquinas virtuais dentro do seu Mac, onde sua equipe testa coisas com segurança.
+Opcional. Pequenos computadores Linux dentro do seu Mac para trabalhos arriscados ou privados. Cerca de {0} MB.
+Seus sandboxes
+Nenhum ainda. Sua equipe cria um quando precisar.
+Criar um você mesmo
+Novo…
+#1901
+Máquina virtual
+{0} núcleos, {1}
+{0} · {1} usado
+Manter
+Apagar agora
+{0} núcleos, {1} GB
+Desligar
+Arquivar
+Apagar…
+No arquivo
+Testar algo
+Programas em que você não confia, testes, experimentos.
+Trabalhar em arquivos privados
+Nada sai deste Mac. Precisa de um modelo que rode aqui.
+Rodar um sistema completo
+Uma máquina virtual com seus próprios serviços, por exemplo para o Docker. Inicia mais devagar.
+Nome, por exemplo teste
+Sistema: debian, ubuntu ou o endereço de uma imagem de disco
+Sistema: debian, ubuntu, alpine, python, node ou um endereço de imagem
+Este Mac tem pouca memória para uma máquina virtual. Um sandbox é a melhor escolha para a maioria dos trabalhos.
+#1921
+{0}: {1} núcleos, {2} GB, {3} GB de disco
+Onde sua equipe testa coisas, isolado do seu Mac.
+Sandboxes precisam de um Mac com Apple Silicon.
+Sandboxes precisam do macOS 26 ou posterior.
+Os sandboxes ainda não estão prontos para instalar.
+Sandboxes precisam de {0} GB de espaço livre em disco.
+O download não contém o que deveria. Nada foi instalado.
+esta tarefa rodou em uma sandbox que fica neste computador: apenas um modelo daqui pode continuar com ela
+Máquinas virtuais são novas e ainda não foram testadas. O sandbox é a opção segura.

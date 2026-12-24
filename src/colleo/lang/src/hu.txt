@@ -1966,3 +1966,61 @@ Módosítsd, ki végzi ezt a lépést, vagy milyen modellel
 az a lépés vagy kolléga már nincs meg
 az a lépés már kész
 {0} éppen ezen dolgozik. Másik modell választható, másik kolléga nem
+Zárva
+Elkülönítve a Mac-től, de teljes internet-hozzáféréssel.
+Nincs internet, és csak ezen a Mac-en futó modell dolgozhat benne.
+Csak a szokásos letöltőszervereket éri el. Minden más címhez a csapatod engedélyt kér.
+Kicsi
+Nagy
+#1881
+Új sandboxok
+Méret
+A csapatod ezek közül választ, és megkérdez, mielőtt több szabadságot adna egy sandboxnak. Egyik sandbox sem éri el ezt a Mac-et vagy az otthoni hálózatodat.
+Kikapcsolás ennyi idő után
+{0} perc
+Archivált sandboxok törlése
+A sandboxok ki vannak kapcsolva
+A csapatod használhat sandboxokat
+Bekapcsolás
+Letöltés eltávolítása. A sandboxaid a lemezen maradnak
+{0} nap után
+Sandboxok
+Sandboxok telepítése
+Letölti, amire a csapatodnak szüksége van a sandboxokhoz
+Kis Linux-számítógépek és virtuális gépek a Mac-edben, ahol a csapatod biztonságosan kipróbálhat dolgokat.
+Opcionális. Kis Linux-számítógépek a Mac-edben kockázatos vagy privát munkához. Körülbelül {0} MB.
+Sandboxaid
+Még nincs. A csapatod létrehoz egyet, ha szüksége van rá.
+Készíts egyet te
+Új…
+#1901
+Virtuális gép
+{0} mag, {1}
+{0} · {1} használva
+Megtartás
+Törlés most
+{0} mag, {1} GB
+Kikapcsolás
+Archiválás
+Törlés…
+Archívumban
+Próbálj ki valamit
+Nem megbízható programok, tesztek, kísérletek.
+Munka privát fájlokkal
+Semmi sem hagyja el ezt a Mac-et. Helyben futó modell szükséges.
+Teljes rendszer futtatása
+Virtuális gép saját szolgáltatásokkal, például Dockerhez. Lassabban indul.
+Név, például proba
+Rendszer: debian, ubuntu vagy egy lemezkép címe
+Rendszer: debian, ubuntu, alpine, python, node vagy egy képfájl címe
+Ezen a Mac-en kevés a memória egy virtuális géphez. A legtöbb munkához a sandbox jobb választás.
+#1921
+{0}: {1} mag, {2} GB, {3} GB lemez
+Ahol a csapatod kipróbál dolgokat, elkülönítve a Mac-edtől.
+A sandboxokhoz Apple chippel rendelkező Mac szükséges.
+A sandboxokhoz macOS 26 vagy újabb rendszer szükséges.
+A sandboxok még nem állnak készen a telepítésre.
+A sandboxokhoz {0} GB szabad lemezterület szükséges.
+A letöltés nem azt tartalmazza, amit kellene. Semmi sem lett telepítve.
+ez a feladat egy ezen a gépen maradó sandboxban futott: csak egy itteni modell folytathatja
+A virtuális gépek újak és még nincsenek tesztelve. A sandbox a biztonságos választás.

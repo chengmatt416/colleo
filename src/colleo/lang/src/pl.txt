@@ -1966,3 +1966,61 @@ Zmień osobę do tego kroku lub jego model
 tego kroku lub kolegi już nie ma
 ten krok jest już ukończony
 {0} teraz nad tym pracuje. Można zmienić model, ale nie kolegę
+Zamknięte
+Odizolowana od Twojego Maca, ale z pełnym dostępem do internetu.
+Bez dostępu do internetu. Może w niej działać tylko model uruchomiony na tym Macu.
+Łączy się tylko ze zwykłymi serwerami pobierania. O każdy inny adres zespół zapyta Ciebie.
+Mały
+Duży
+#1881
+Nowe piaskownice
+Rozmiar
+Zespół wybiera w ramach tych granic i pyta Cię, zanim da piaskownicy więcej swobody. Żadna piaskownica nie ma dostępu do tego Maca ani sieci domowej.
+Wyłącz po
+{0} min
+Usuń zarchiwizowane piaskownice
+Piaskownice są wyłączone
+Zespół może korzystać z piaskownic
+Włącz
+Usuń pobrane pliki. Twoje piaskownice zostaną na dysku
+Po {0} dniach
+Piaskownice
+Zainstaluj piaskownice
+Pobiera to, czego zespół potrzebuje do piaskownic
+Małe komputery z Linuksem i maszyny wirtualne wewnątrz Twojego Maca, w których zespół bezpiecznie testuje różne rzeczy.
+Opcjonalnie. Małe komputery z Linuksem wewnątrz Twojego Maca do ryzykownych lub prywatnych zadań. Około {0} MB.
+Twoje piaskownice
+Jeszcze żadnej nie ma. Zespół utworzy ją, gdy będzie potrzebna.
+Utwórz samodzielnie
+Nowa…
+#1901
+Maszyna wirtualna
+{0} rdzeni, {1}
+{0} · użyto {1}
+Zachowaj
+Usuń teraz
+{0} rdzeni, {1} GB
+Wyłącz
+Przenieś do archiwum
+Usuń…
+W archiwum
+Wypróbuj coś
+Programy, którym nie ufasz, testy, eksperymenty.
+Praca na prywatnych plikach
+Nic nie opuszcza tego Maca. Wymaga modelu działającego lokalnie.
+Uruchom cały system
+Maszyna wirtualna z własnymi usługami, na przykład dla Dockera. Uruchamia się wolniej.
+Nazwa, na przykład testy
+System: debian, ubuntu lub adres obrazu dysku
+System: debian, ubuntu, alpine, python, node lub adres obrazu
+Ten Mac ma mało pamięci na maszynę wirtualną. Piaskownica sprawdzi się lepiej w większości zadań.
+#1921
+{0}: {1} rdzeni, {2} GB, dysk {3} GB
+Miejsce, w którym zespół testuje różne rzeczy, odizolowane od Twojego Maca.
+Piaskownice wymagają Maca z układem Apple Silicon.
+Piaskownice wymagają systemu macOS 26 lub nowszego.
+Piaskownice nie są jeszcze gotowe do instalacji.
+Piaskownice wymagają {0} GB wolnego miejsca na dysku.
+Pobrane pliki nie zawierają tego, co powinny. Nic nie zostało zainstalowane.
+to zadanie działało w piaskownicy, która zostaje na tym komputerze: może je kontynuować tylko tutejszy model
+Maszyny wirtualne są nowe i jeszcze nieprzetestowane. Piaskownica to bezpieczny wybór.

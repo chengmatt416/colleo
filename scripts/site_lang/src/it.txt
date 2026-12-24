@@ -434,3 +434,15 @@ Grazie. La tua password è rimasta tua.
 Scegline uno per tutto il team, per un collega o per un singolo passaggio. Colleo non lo cambia mai da solo.
 Pronto. Non è ancora cambiato nulla nella tua cartella.
 Assegna tu un compito
+Una stanza sicura
+I programmi di cui non ti fidi girano in un piccolo computer tutto loro. Scegli tu fin dove può arrivare. Niente al suo interno può toccare il tuo Mac.
+Aperto
+Chiuso
+Resta su questo Mac
+#421
+Tutto internet
+Solo server di download. Per altro, chiede.
+Nessuna uscita
+Internet
+Stanze sicure
+Opzionale, richiede macOS 26 o successivo

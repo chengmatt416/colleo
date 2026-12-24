@@ -1966,3 +1966,61 @@ Skift hvem der udfører dette trin, eller modellen til det
 det trin eller den kollega findes ikke længere
 det trin er allerede færdigt
 {0} arbejder på det nu. En anden model er mulig, en anden kollega er ikke
+Lukket
+Holdt adskilt fra din Mac, men med adgang til hele internettet.
+Slet intet internet, og kun en model, der kører på denne Mac, må arbejde i den.
+Har kun adgang til de sædvanlige downloadservere. Dit team spørger dig om alle andre adresser.
+Lille
+Stor
+#1881
+Nye sandkasser
+Størrelse
+Dit team vælger inden for disse og spørger dig, før det giver en sandkasse mere frihed. Ingen sandkasse kan nå denne Mac eller dit hjemmenetværk.
+Slå fra efter
+{0} minutter
+Slet arkiverede sandkasser
+Sandkasser er slået fra
+Dit team må bruge sandkasser
+Slå til
+Fjern overførslen. Dine sandkasser bliver på disken
+Efter {0} dage
+Sandkasser
+Installer sandkasser
+Henter det, dit team skal bruge til sandkasser
+Små Linux-computere og virtuelle maskiner inde i din Mac, hvor dit team kan prøve ting sikkert.
+Valgfrit. Små Linux-computere inde i din Mac til risikabelt eller privat arbejde. Ca. {0} MB.
+Dine sandkasser
+Ingen endnu. Dit team opretter en, når der er brug for det.
+Opret en selv
+Ny…
+#1901
+Virtuel maskine
+{0} kerner, {1}
+{0} · {1} brugt
+Behold
+Slet nu
+{0} kerner, {1} GB
+Slå fra
+Læg i arkivet
+Slet…
+I arkivet
+Prøv noget af
+Programmer, du ikke stoler på, test, eksperimenter.
+Arbejd med private arkiver
+Intet forlader denne Mac. Kræver en model, der kører her.
+Kør et helt system
+En virtuel maskine med egne tjenester, f.eks. til Docker. Starter langsommere.
+Navn, f.eks. try-out
+System: debian, ubuntu eller adressen på et diskbillede
+System: debian, ubuntu, alpine, python, node eller adressen på et billede
+Denne Mac har kun lidt hukommelse til en virtuel maskine. En sandkasse er et bedre valg til det meste arbejde.
+#1921
+{0}: {1} kerner, {2} GB, {3} GB disk
+Hvor dit team prøver ting af, holdt adskilt fra din Mac.
+Sandkasser kræver en Mac med Apple silicon.
+Sandkasser kræver macOS 26 eller nyere.
+Sandkasser er ikke klar til at blive installeret endnu.
+Sandkasser kræver {0} GB ledig diskplads.
+Overførslen indeholder ikke det, den skal. Intet blev installeret.
+denne opgave kørte i en sandkasse, der bliver på denne computer: kun en model her må arbejde videre med den
+Virtuelle maskiner er nye og ikke testet endnu. En sandbox er det sikre valg.

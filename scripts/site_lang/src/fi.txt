@@ -434,3 +434,15 @@ Kiitos. Salasanasi pysyi omana tietonasi.
 Valitse yksi koko tiimille, yhdelle kollegalle tai yksittäiselle vaiheelle. Colleo ei koskaan vaihda sitä itsekseen.
 Valmis. Kansiossasi ei ole vielä muutettu mitään.
 Anna niille itse tehtävä
+Turvahuone
+Ohjelmat, joihin et luota, toimivat omassa pienessä tietokoneessaan. Sinä päätät, kuinka pitkälle se yltää. Mikään siinä ei pääse käsiksi Maciisi.
+Avoin
+Suljettu
+Pysyy tässä Macissa
+#421
+Koko internet
+Vain latauspalvelimet. Kysyy lisää.
+Ei pääsyä ulos lainkaan
+Internet
+Turvahuoneet
+Valinnainen, vaatii macOS 26:n tai uudemman

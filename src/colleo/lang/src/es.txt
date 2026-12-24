@@ -1966,3 +1966,61 @@ Cambia quién hace este paso o su modelo
 ese paso o colega ya no está
 ese paso ya terminó
 {0} está trabajando en ello ahora. Se puede usar otro modelo, pero no otro colega
+Cerrado
+Aislado de tu Mac, pero con acceso completo a internet.
+Sin internet, y solo puede funcionar con un modelo que se ejecute en este Mac.
+Solo accede a los servidores de descarga habituales. Tu equipo te pedirá permiso para cualquier otra dirección.
+Pequeño
+Grande
+#1881
+Nuevos entornos aislados
+Tamaño
+Tu equipo elige dentro de estos límites y te pide permiso antes de darle más libertad a un entorno aislado. Ningún entorno aislado puede acceder a este Mac ni a tu red doméstica.
+Apagar tras
+{0} minutos
+Eliminar entornos aislados archivados
+Los entornos aislados están desactivados
+Tu equipo puede usar entornos aislados
+Activar
+Eliminar la descarga. Tus entornos aislados se mantienen en el disco
+Después de {0} días
+Entornos aislados
+Instalar entornos aislados
+Descarga lo que tu equipo necesita para los entornos aislados
+Pequeños ordenadores Linux y máquinas virtuales dentro de tu Mac, donde tu equipo hace pruebas de forma segura.
+Opcional. Pequeños ordenadores Linux dentro de tu Mac para trabajos arriesgados o privados. Unos {0} MB.
+Tus entornos aislados
+Ninguno todavía. Tu equipo creará uno cuando lo necesite.
+Crea uno tú mismo
+Nuevo…
+#1901
+Máquina virtual
+{0} núcleos, {1}
+{0} · {1} en uso
+Mantener
+Eliminar ahora
+{0} núcleos, {1} GB
+Apagar
+Archivar
+Eliminar…
+En el archivo
+Probar algo
+Programas en los que no confías, pruebas, experimentos.
+Trabajar con archivos privados
+Nada sale de este Mac. Necesita un modelo que se ejecute aquí.
+Ejecutar un sistema completo
+Una máquina virtual con sus propios servicios, por ejemplo para Docker. Tarda más en arrancar.
+Nombre, por ejemplo prueba
+Sistema: debian, ubuntu o la dirección de una imagen de disco
+Sistema: debian, ubuntu, alpine, python, node o la dirección de una imagen
+Este Mac tiene poca memoria para una máquina virtual. Un entorno aislado es mejor opción para la mayoría de los trabajos.
+#1921
+{0}: {1} núcleos, {2} GB, {3} GB de disco
+Donde tu equipo hace pruebas, aislado de tu Mac.
+Los entornos aislados necesitan un Mac con Apple silicon.
+Los entornos aislados necesitan macOS 26 o posterior.
+Los entornos aislados aún no están listos para instalarse.
+Los entornos aislados necesitan {0} GB de espacio libre en el disco.
+La descarga no contiene lo que debería. No se instaló nada.
+esta tarea funcionó en un entorno aislado que se queda en esta computadora: solo un modelo aquí puede continuarla
+Las máquinas virtuales son nuevas y aún no se han probado. Un entorno aislado es la opción segura.

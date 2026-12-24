@@ -434,3 +434,15 @@ Bedankt. Je wachtwoord bleef van jou.
 Kies er een voor het hele team, voor één collega of voor één stap. Colleo verandert dit nooit uit zichzelf.
 Klaar. Er is nog niets veranderd in je map.
 Geef ze zelf een taak
+Een veilige ruimte
+Programma's die je niet vertrouwt draaien in een eigen kleine computer. Jij kiest hoe ver die reikt. Niets erin kan bij je Mac.
+Open
+Gesloten
+Blijft op deze Mac
+#421
+Het hele internet
+Alleen downloadservers. Vraagt om meer.
+Helemaal geen uitweg
+Internet
+Veilige ruimtes
+Optioneel, vereist macOS 26 of nieuwer

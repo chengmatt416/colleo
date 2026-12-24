@@ -1626,6 +1626,10 @@ def build_parser() -> argparse.ArgumentParser:
     mcp = sub.add_parser("mcp", help="expose local brain tools over stdio or HTTP")
     mcp.add_argument("--http", metavar="127.0.0.1:8766")
     mcp.set_defaults(func=cmd_mcp)
+    box = sub.add_parser("rooms", help="sandboxes: install them, see what is there, change or delete one")
+    box.add_argument("action", nargs="?", default="status")
+    box.add_argument("more", nargs="*")
+    box.set_defaults(func=cmd_rooms)
     web = sub.add_parser("browser", help="the browser plugin: install it, sign in to websites, or remove it")
     web.add_argument(
         "action",
@@ -1993,6 +1997,50 @@ def cmd_speech_model(args):
         print(f"error {exc}", flush=True)
         return 1
     print("ready", flush=True)
+    return 0
+
+
+def cmd_rooms(args):
+    """Sandboxes, for Colleo.app and the terminal: `status`, `do JSON`, which
+    print one JSON line; install prints "progress 0.42" lines, then "ready"."""
+    import signal
+    import threading
+
+    from .rooms import install, panel
+    from .rooms.engine import RoomError
+
+    act, rest = args.action, args.more
+    if act == "install" and threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # Cancel in the app: leave through the cleanup
+    shown = -1
+
+    def progress(p):
+        nonlocal shown
+        if int(p * 100) > shown:
+            shown = int(p * 100)
+            print(f"progress {p:.2f}", flush=True)
+
+    try:
+        if act == "install":
+            install.install(progress)
+            panel.first_size()
+            print("ready", flush=True)
+        elif act == "remove":
+            asyncio.run(panel.ask({"do": "set", "name": "off", "value": "true"}))
+            install.remove()
+            asyncio.run(panel.ask({"do": "set", "name": "off", "value": "false"}))
+            print("missing", flush=True)
+        elif act == "status" or (act == "do" and rest):
+            step = json.loads(rest[0]) if act == "do" else {}
+            if not isinstance(step, dict):
+                raise ValueError("do needs a JSON object")
+            print(json.dumps(asyncio.run(panel.ask(step))), flush=True)
+        else:
+            print("error Unknown rooms command", flush=True)
+            return 2
+    except (install.InstallError, RoomError, OSError, ValueError) as exc:
+        print(f"error {exc}", flush=True)
+        return 1
     return 0
 
 

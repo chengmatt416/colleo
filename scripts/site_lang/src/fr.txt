@@ -434,3 +434,15 @@ Merci. Votre mot de passe est resté le vôtre.
 Choisissez-en un pour toute l’équipe, pour un collègue ou pour une seule étape. Colleo ne le change jamais tout seul.
 Prêt. Rien n’a encore changé dans votre dossier.
 Confiez-leur une tâche vous-même
+Un espace sûr
+Les programmes non fiables s'exécutent dans leur propre petit ordinateur. Vous choisissez leur portée. Rien à l'intérieur ne peut toucher votre Mac.
+Ouvert
+Fermé
+Reste sur ce Mac
+#421
+Tout Internet
+Serveurs de téléchargement uniquement. Demande pour le reste.
+Aucune sortie
+Internet
+Espaces sûrs
+Facultatif, nécessite macOS 26 ou ultérieur

@@ -1,0 +1,22 @@
+{
+  "vminit": "ghcr.io/apple/containerization/vminit@sha256:f4d5db0d4fbf5ae78834c5d07c91f40c80691fd11281dba5497e40f5614b1e39",
+  "engine": {
+    "version": "1.0.0",
+    "url": "https://colleo.ideastone.tech/download/rooms/colleo-room-1.0.0-mac-arm64.tar.gz",
+    "size": 11207464,
+    "sha256": "342ef7ecb6251692311e151293c9baff5f86d81204185186823a07f37cf05d85",
+    "files": {
+      "colleo-room": "colleo-room",
+      "colleo-door": "colleo-door"
+    }
+  },
+  "kernel": {
+    "version": "3.17.0",
+    "url": "https://github.com/kata-containers/kata-containers/releases/download/3.17.0/kata-static-3.17.0-arm64.tar.xz",
+    "size": 290581648,
+    "sha256": "647c7612e6edf789d5e14698c48c99d8bac15ad139ffaa1c8bb7d229f748d181",
+    "files": {
+      "opt/kata/share/kata-containers/vmlinux-6.12.28-153": "vmlinux"
+    }
+  }
+}

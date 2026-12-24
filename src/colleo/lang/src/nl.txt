@@ -1966,3 +1966,61 @@ Wijzig wie deze stap doet, of het model ervoor
 die stap of collega is er niet meer
 die stap is al klaar
 {0} werkt er nu aan. Een ander model kan wel, een andere collega niet
+Gesloten
+Gescheiden van je Mac, maar met het hele internet.
+Helemaal geen internet, en alleen een model dat op deze Mac draait mag erin werken.
+Bereikt alleen de gebruikelijke downloadservers. Je team vraagt je toestemming voor elk ander adres.
+Klein
+Groot
+#1881
+Nieuwe sandboxes
+Grootte
+Je team kiest hierbinnen en vraagt je eerst voordat het een sandbox meer vrijheid geeft. Geen enkele sandbox kan bij deze Mac of je thuisnetwerk.
+Schakel uit na
+{0} minuten
+Gearchiveerde sandboxes verwijderen
+Sandboxes staan uit
+Je team mag sandboxes gebruiken
+Zet aan
+Verwijder de download. Je sandboxes blijven op de schijf
+Na {0} dagen
+Sandboxes
+Installeer sandboxes
+Downloadt wat je team nodig heeft voor sandboxes
+Kleine Linux-computers en virtuele machines in je Mac, waar je team veilig dingen uitprobeert.
+Optioneel. Kleine Linux-computers in je Mac voor risicovol of privéwerk. Ongeveer {0} MB.
+Je sandboxes
+Nog geen. Je team maakt er een aan wanneer dat nodig is.
+Zelf een maken
+Nieuw…
+#1901
+Virtuele machine
+{0} cores, {1}
+{0} · {1} gebruikt
+Bewaar
+Verwijder nu
+{0} cores, {1} GB
+Schakel uit
+Zet in archief
+Verwijder…
+In archief
+Iets uitproberen
+Programma's die je niet vertrouwt, tests, experimenten.
+Werk aan privébestanden
+Niets verlaat deze Mac. Vereist een model dat hier draait.
+Draai een heel systeem
+Een virtuele machine met eigen voorzieningen, bijvoorbeeld voor Docker. Start langzamer.
+Naam, bijvoorbeeld testje
+Systeem: debian, ubuntu of het adres van een schijfkopie
+Systeem: debian, ubuntu, alpine, python, node of het adres van een schijfkopie
+Deze Mac heeft weinig geheugen voor een virtuele machine. Een sandbox is voor het meeste werk de betere keuze.
+#1921
+{0}: {1} cores, {2} GB, {3} GB schijf
+Waar je team dingen uitprobeert, gescheiden van je Mac.
+Sandboxes vereisen een Mac met Apple silicon.
+Sandboxes vereisen macOS 26 of nieuwer.
+Sandboxes zijn nog niet klaar om te installeren.
+Sandboxes hebben {0} GB vrije schijfruimte nodig.
+De download bevat niet wat het moet bevatten. Er is niets geïnstalleerd.
+deze taak werkte in een sandbox die op deze computer blijft: alleen een model hier kan ermee verder
+Virtuele machines zijn nieuw en nog niet getest. Een sandbox is de veilige keuze.

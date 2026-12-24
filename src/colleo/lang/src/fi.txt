@@ -1966,3 +1966,61 @@ Vaihda tämän vaiheen tekijä tai malli
 tätä vaihetta tai kollegaa ei enää ole
 tämä vaihe on jo valmis
 {0} työstää tätä nyt. Mallin voi vaihtaa, kollegaa ei
+Suljettu
+Eristetty Macista, mutta koko internet käytössä.
+Ei internetiä lainkaan, ja vain tällä Macilla toimiva malli voi työskennellä siinä.
+Yhteys vain tavallisiin latauspalvelimiin. Tiimisi kysyy sinulta lupaa muihin osoitteisiin.
+Pieni
+Suuri
+#1881
+Uudet hiekkalaatikot
+Koko
+Tiimisi valitsee näiden rajoissa ja kysyy sinulta ennen kuin antaa hiekkalaatikolle lisää vapauksia. Mikään hiekkalaatikko ei pääse tähän Maciin tai kotiverkkoosi.
+Sammuta ajan kuluttua
+{0} minuuttia
+Poista arkistoidut hiekkalaatikot
+Hiekkalaatikot ovat pois päältä
+Tiimisi voi käyttää hiekkalaatikoita
+Laita päälle
+Poista lataus. Hiekkalaatikkosi säilyvät levyllä
+{0} päivän jälkeen
+Hiekkalaatikot
+Asenna hiekkalaatikot
+Lataa tiimisi tarvitsemat tiedostot hiekkalaatikoita varten
+Pieniä Linux-tietokoneita ja virtuaalikoneita Macisi sisällä, joissa tiimisi voi kokeilla asioita turvallisesti.
+Valinnainen. Pieniä Linux-tietokoneita Macisi sisällä riskialttiiseen tai yksityiseen työhön. Noin {0} Mt.
+Hiekkalaatikkosi
+Ei vielä yhtään. Tiimisi luo sellaisen tarvittaessa.
+Luo itse
+Uusi…
+#1901
+Virtuaalikone
+{0} ydintä, {1}
+{0} · {1} käytetty
+Säilytä
+Poista nyt
+{0} ydintä, {1} Gt
+Sammuta
+Siirrä arkistoon
+Poista…
+Arkistossa
+Kokeile jotakin
+Ohjelmat, joihin et luota, testit, kokeilut.
+Työskentele yksityisten tiedostojen parissa
+Mikään ei poistu tästä Macista. Vaatii tällä Macilla toimivan mallin.
+Suorita kokonainen järjestelmä
+Virtuaalikone omilla palveluillaan, esimerkiksi Dockeria varten. Käynnistyy hitaammin.
+Nimi, esimerkiksi kokeilu
+Järjestelmä: debian, ubuntu tai levykuvan osoite
+Järjestelmä: debian, ubuntu, alpine, python, node tai levykuvan osoite
+Tässä Macissa on vähän muistia virtuaalikoneelle. Hiekkalaatikko on parempi valinta useimpiin töihin.
+#1921
+{0}: {1} ydintä, {2} Gt, {3} Gt levyä
+Paikka, jossa tiimisi kokeilee asioita erillään Macistasi.
+Hiekkalaatikot vaativat Apple-sirulla varustetun Macin.
+Hiekkalaatikot vaativat macOS 26:n tai uudemman.
+Hiekkalaatikot eivät ole vielä valmiita asennettavaksi.
+Hiekkalaatikot vaativat {0} Gt vapaata levytilaa.
+Lataus ei sisällä sitä mitä pitäisi. Mitään ei asennettu.
+tämä tehtävä toimi tällä tietokoneella pysyvässä hiekkalaatikossa: vain täällä oleva malli voi jatkaa sitä
+Virtuaalikoneet ovat uusia, eikä niitä ole vielä testattu. Hiekkalaatikko on turvallinen valinta.

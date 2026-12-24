@@ -434,3 +434,15 @@ Köszönöm. A jelszavad a tiéd maradt.
 Válassz egyet az egész csapatnak, egy kollégának vagy egyetlen lépéshez. A Colleo sosem változtatja meg magától.
 Kész. A mappádban még semmi nem változott.
 Adj nekik munkát te magad
+Biztonságos szoba
+A nem megbízható programok egy saját kis gépben futnak. Te döntöd el, meddig érnek el. Semmi sem érhet hozzá a Macedhez.
+Nyitott
+Zárt
+Ezen a Macen marad
+#421
+Az egész internet
+Csak letöltőszerverek. Többre rákérdez.
+Egyáltalán nincs kiút
+Internet
+Biztonságos szobák
+Opcionális, macOS 26 vagy újabb szükséges

@@ -14,10 +14,11 @@ from collections import deque
 from contextlib import AsyncExitStack, contextmanager, suppress
 from dataclasses import asdict, replace
 from io import BytesIO
+from pathlib import Path
 
 from PIL import Image
 
-from .. import browser, draw, instant
+from .. import browser, draw, instant, rooms
 from ..app_notes import AppNotes
 from ..audio import local_speech
 from ..audio.local_speech import LocalSpeechError, is_local
@@ -188,6 +189,22 @@ def web_lines():
 
 
 WEB_LINES = web_lines()
+
+
+def room_lines():
+    from ..rooms.tool import HELP
+
+    return (
+        HELP.replace("room runs things", "`room {...}` runs things").replace(
+            "One step per call:",
+            'One step per line, the JSON on the same line, for example: room {"do":"list"}. Steps:',
+        )
+        + "\n- The answers come back next turn. Files of the user go in and out only with their yes.\n"
+    )
+
+
+ROOM_LINES = room_lines()
+ASKS = ("confirm.request", "decision.request", "clarify.request", "takeover.request")
 
 
 class NoModel:
@@ -372,6 +389,8 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl, ScreenRest):
         # (audio/early.py); one per recording, handed to listen() at the end.
         # It only transcribes: nothing is planned or run before the release.
         self.early = None
+        self.private_task = False  # this task worked in a room that nothing may leave
+        self.private_tasks: set[int] = set()
         self.warming = None  # the chosen provider getting ready (warm_provider)
         self.display = 0
         self.live = None
@@ -458,7 +477,9 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl, ScreenRest):
         if kind == "say" and data.get("text"):
             self.said_lines.append((self.clock.now(), data["text"]))  # its own voice, when the microphone hears it
         if self.team_hub is not None and self.team_hub.session is self:
-            self.team_hub.phone.told_app(kind, data)
+            # What a task in a local room says and asks stays here; the phone hears that it is done.
+            if not (self.private_task and kind in ("say", "error", "plan.updated", *ASKS)):
+                self.team_hub.phone.told_app(kind, data)
         if self.ws is not None:
             await self.ws.send(
                 json.dumps(
@@ -1202,6 +1223,10 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl, ScreenRest):
         """planning=True: the provider writes the lines (a task), not the owner (`act`).
         model: a provider object to use instead of building one (instant commands)."""
         cfg = self.cfg
+        if planning and self.private_task and not egress.is_local("provider", provider or cfg.provider, cfg):
+            raise ValueError(
+                "this task worked in a sandbox that stays on this computer: only a model here may go on with it"
+            )
         if model is None:
             decision = get_decider(decider or cfg.decider, cfg)
         else:
@@ -1254,6 +1279,10 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl, ScreenRest):
                 draw_visible="draw.visible" in self.capabilities and not self.local,
             ),
         )
+        if planning and not guide and self.mode != "dry-run" and rooms.ready():
+            b.room = self.rooms_of(b, provider or cfg.provider, decider or cfg.decider)
+            b.hints.append(ROOM_LINES)
+            b.private_hints.append(ROOM_LINES)
         b.user_memory = self.user_memory if planning and hub else None
         if planning and not guide and browser.chosen() != browser.OFF:
             b.web = self.web(b)
@@ -1301,12 +1330,38 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl, ScreenRest):
 
     def remember(self, t, outcome):
         """Keep a finished acting task for follow-ups, only while Memory is on."""
+        if t.id in self.private_tasks:  # it worked in a local room: the next model may be one elsewhere
+            return
         if not self.memory:
             self._history.clear()
             return
         _ = self.history  # expire first
         self._history.append((self.clock.now(), self.mode, t.title[:300], outcome[:400], t.id in self.user_tasks))
         del self._history[:-TASK_HISTORY]
+
+    def rooms_of(self, b, provider, decider):
+        """Sandboxes for one task."""
+        from ..rooms.tool import RoomTool
+
+        async def ask(what):
+            return await b.gate.ask(Command("room", {"step": {}}, what), Verdict("confirm", ""))
+
+        def here():
+            # Everything that reads along must run on this computer, not only the model.
+            try:
+                own = egress.is_local("provider", provider, self.cfg) and egress.is_local("decider", decider, self.cfg)
+            except Exception:
+                own = False
+            return own and self.live is None
+
+        def private():
+            self.private_task = True
+            self.private_tasks.add(self.current)
+
+        return RoomTool(
+            rooms.shared(), "you", Path.home(), ask, here=here, stopped=lambda: b.killswitch.stopped,
+            asks_files=True, private=private,
+        )  # fmt: skip
 
     def web(self, b):
         """The background browser for one task; its tabs stay for the next."""
@@ -1376,6 +1431,7 @@ class Session(TaskControl, WorkControl, TeamControl, ChoreControl, ScreenRest):
         if not text.strip():
             raise ValueError("empty task")
         self.validate_mode(mode or self.mode)
+        self.private_task = key in self.private_tasks
         routine = None
         if user and key is None and provider is None:
             routine = routines.match(self.routines, text)

@@ -434,3 +434,15 @@ Tack. Ditt lösenord förblev ditt.
 Välj en för hela teamet, för en kollega eller för ett enskilt steg. Colleo ändrar den aldrig på egen hand.
 Klar. Inget har ändrats i din mapp än.
 Ge dem ett jobb själv
+Ett säkert rum
+Program du inte litar på körs i en egen liten dator. Du väljer hur långt den når. Inget i den kan röra din Mac.
+Öppet
+Stängt
+Stannar på denna Mac
+#421
+Hela internet
+Endast hämtningsservrar. Frågar om mer.
+Ingen väg ut alls
+Internet
+Säkra rum
+Valfritt, kräver macOS 26 eller senare

@@ -1966,3 +1966,61 @@ Změňte, kdo tento krok udělá, nebo jeho model
 tento krok nebo kolega už neexistuje
 tento krok je už hotový
 {0} na tom teď pracuje. Jiný model jde vybrat, jiný kolega ne
+Zavřeno
+Odděleno od vašeho Macu, ale s přístupem k celému internetu.
+Vůbec žádný internet, pracovat v něm smí jen model běžící na tomto Macu.
+Přistupuje jen k běžným serverům pro stahování. Na jakoukoli jinou adresu se vás tým zeptá.
+Malý
+Velký
+#1881
+Nové sandboxy
+Velikost
+Váš tým si vybírá v rámci těchto možností a zeptá se vás, než sandboxu povolí víc. Žádný sandbox se nedostane k tomuto Macu ani k vaší domácí síti.
+Vypnout po
+{0} min
+Smazat archivované sandboxy
+Sandboxy jsou vypnuté
+Váš tým může používat sandboxy
+Zapnout
+Odstranit stažená data. Vaše sandboxy zůstanou na disku
+Po {0} dnech
+Sandboxy
+Nainstalovat sandboxy
+Stáhne to, co váš tým potřebuje pro sandboxy
+Malé linuxové počítače a virtuální stroje uvnitř vašeho Macu, kde váš tým bezpečně zkouší věci.
+Volitelné. Malé linuxové počítače uvnitř vašeho Macu pro rizikovou nebo soukromou práci. Asi {0} MB.
+Vaše sandboxy
+Zatím žádné. Váš tým si jeden vytvoří, až ho bude potřebovat.
+Vytvořit vlastní
+Nový…
+#1901
+Virtuální stroj
+Jader: {0}, {1}
+{0} · využito {1}
+Ponechat
+Smazat hned
+Jader: {0}, {1} GB
+Vypnout
+Přesunout do archivu
+Smazat…
+V archivu
+Něco vyzkoušet
+Programy, kterým nedůvěřujete, testy, experimenty.
+Práce se soukromými soubory
+Nic neopustí tento Mac. Vyžaduje model, který běží přímo tady.
+Spustit celý systém
+Virtuální stroj s vlastními službami, například pro Docker. Spouští se pomaleji.
+Název, například pokus
+Systém: debian, ubuntu nebo adresa obrazu disku
+Systém: debian, ubuntu, alpine, python, node nebo adresa obrazu
+Tento Mac má pro virtuální stroj málo paměti. Pro většinu práce je lepší sandbox.
+#1921
+{0}: jader {1}, {2} GB, disk {3} GB
+Místo, kde váš tým zkouší věci, oddělené od vašeho Macu.
+Sandboxy vyžadují Mac s čipem Apple.
+Sandboxy vyžadují macOS 26 nebo novější.
+Sandboxy ještě nejsou připravené k instalaci.
+Sandboxy vyžadují {0} GB volného místa na disku.
+Stažený soubor neobsahuje to, co má. Nic nebylo nainstalováno.
+tento úkol běžel v sandboxu, který zůstává na tomto počítači: pokračovat v něm může jen místní model
+Virtuální počítače jsou nové a zatím neotestované. Sandbox je bezpečná volba.

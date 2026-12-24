@@ -1966,3 +1966,61 @@ Tukar siapa yang buat langkah ini, atau modelnya
 langkah atau rakan sekerja itu tiada lagi
 langkah itu sudah selesai
 {0} sedang mengerjakannya sekarang. Model lain boleh, rakan sekerja lain tidak
+Tutup
+Diasingkan daripada Mac anda, tetapi dengan keseluruhan internet.
+Tiada internet langsung, dan hanya model yang dijalankan pada Mac ini boleh berfungsi di dalamnya.
+Hanya mencapai pelayan muat turun biasa. Pasukan anda akan bertanya kepada anda untuk sebarang alamat lain.
+Kecil
+Besar
+#1881
+Kotak pasir baharu
+Saiz
+Pasukan anda memilih dalam had ini dan bertanya kepada anda sebelum memberi kotak pasir lebih kebebasan. Tiada kotak pasir boleh mencapai Mac ini atau rangkaian rumah anda.
+Matikan selepas
+{0} minit
+Padam kotak pasir yang diarkibkan
+Kotak pasir dimatikan
+Pasukan anda boleh menggunakan kotak pasir
+Hidupkan
+Alih keluar muat turun. Kotak pasir anda kekal pada cakera
+Selepas {0} hari
+Kotak pasir
+Pasang kotak pasir
+Memuat turun perkara yang diperlukan pasukan anda untuk kotak pasir
+Komputer Linux kecil dan mesin maya di dalam Mac anda, tempat pasukan anda mencuba sesuatu dengan selamat.
+Pilihan. Komputer Linux kecil di dalam Mac anda untuk kerja berisiko atau peribadi. Kira-kira {0} MB.
+Kotak pasir anda
+Belum ada. Pasukan anda akan membuatnya apabila perlu.
+Buat sendiri
+Baharu…
+#1901
+Mesin maya
+{0} teras, {1}
+{0} · {1} digunakan
+Simpan
+Padam sekarang
+{0} teras, {1} GB
+Matikan
+Masukkan ke dalam arkib
+Padam…
+Dalam arkib
+Cuba sesuatu
+Program yang anda tidak percayai, ujian, eksperimen.
+Bekerja pada fail peribadi
+Tiada apa-apa yang meninggalkan Mac ini. Memerlukan model yang dijalankan di sini.
+Jalankan keseluruhan sistem
+Mesin maya dengan perkhidmatannya sendiri, contohnya untuk Docker. Bermula lebih perlahan.
+Nama, contohnya cubaan
+Sistem: debian, ubuntu atau alamat imej cakera
+Sistem: debian, ubuntu, alpine, python, node atau alamat imej
+Mac ini mempunyai memori yang terhad untuk mesin maya. Kotak pasir ialah pilihan yang lebih baik untuk kebanyakan kerja.
+#1921
+{0}: {1} teras, {2} GB, cakera {3} GB
+Tempat pasukan anda mencuba sesuatu, diasingkan daripada Mac anda.
+Kotak pasir memerlukan Mac dengan Apple silicon.
+Kotak pasir memerlukan macOS 26 atau lebih baharu.
+Kotak pasir belum sedia untuk dipasang lagi.
+Kotak pasir memerlukan {0} GB ruang cakera kosong.
+Muat turun tidak mengandungi apa yang sepatutnya. Tiada apa-apa yang dipasang.
+tugasan ini berjalan dalam kotak pasir yang kekal di komputer ini: hanya model di sini yang boleh meneruskannya
+Mesin maya masih baharu dan belum diuji. Kotak pasir ialah pilihan yang selamat.

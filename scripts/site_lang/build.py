@@ -57,7 +57,7 @@ SAME = [
     "Google AI",
     "Claude Code",
     "AGY",
-    "0.8.0",
+    "0.9.0",
     "Mac",
     "155 MB",
 ]  # names and numbers, equal everywhere
