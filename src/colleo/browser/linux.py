@@ -7,9 +7,11 @@ import os
 import re
 import secrets
 import shutil
+import signal
 import socket
 import struct
 import subprocess
+import time
 from contextlib import suppress
 from pathlib import Path
 
@@ -62,6 +64,18 @@ class Screen:
         self.proc.terminate()
         with suppress(subprocess.TimeoutExpired):
             self.proc.wait(3)
+
+
+def end_screen(pid: int, root: Path) -> None:
+    """The screen of a browser that is closed, also one an earlier Colleo started."""
+    with suppress(OSError):
+        if os.fsencode(root / "screen.auth") in Path(f"/proc/{int(pid)}/cmdline").read_bytes().split(b"\0"):
+            os.kill(int(pid), signal.SIGTERM)
+    with suppress(ChildProcessError):
+        for _ in range(20):
+            if os.waitpid(int(pid), os.WNOHANG)[0]:
+                break
+            time.sleep(0.05)
 
 
 def _entry(display: int, cookie: bytes) -> bytes:

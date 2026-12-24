@@ -32,6 +32,7 @@ HIDDEN, SHOWN, SIGN_IN, IMPORT = "hidden", "shown", "sign-in", "import"
 PRIVATE = (SIGN_IN, IMPORT)  # the user alone: no helper can see or steer it
 QUIET = {"DO_NOT_TRACK": "1", "ARDIA_TELEMETRY": "0"}
 START_S = 30  # the first start of Ardia sets up its folder
+BUSY_S = 15
 
 
 class EngineBusy(RuntimeError):
@@ -105,6 +106,18 @@ class Engine:
                 return json.loads(r.read())["webSocketDebuggerUrl"]
         except (OSError, ValueError, KeyError):
             return None
+
+    def _answers(self) -> bool:
+        """A browser that has much to do can take seconds to answer. It is not
+        gone: to start it again would lose every page that is open in it."""
+        end = time.monotonic() + BUSY_S
+        while self.running() is not None:
+            if self.address():
+                return True
+            if time.monotonic() > end:
+                return False
+            time.sleep(0.2)
+        return False
 
     def _holds_port(self, pid: int) -> bool:
         """Another program could sit on that port and play the browser."""
@@ -239,7 +252,8 @@ class Engine:
                     start_new_session=True,
                 )
             pid, ended = proc.pid, lambda: proc.poll() is not None
-        self._file.write_text(json.dumps({"pid": pid, "how": how, "core": self.core}), encoding="utf-8")
+        on = {"screen": screen.proc.pid} if screen is not None else {}
+        self._file.write_text(json.dumps({"pid": pid, "how": how, "core": self.core} | on), encoding="utf-8")
         while how not in PRIVATE and not ready(pid):
             if ended() or time.monotonic() > end:
                 self._stop()
@@ -286,6 +300,8 @@ class Engine:
                     time.sleep(0.05)
                 if self.running() is None:
                     break
+        if (screen := self._state().get("screen")) and sys.platform == "linux":
+            linux.end_screen(screen, self.root)  # not every Xvfb ends by itself
         self._file.unlink(missing_ok=True)
 
     def _let_go(self) -> None:
@@ -323,7 +339,7 @@ class Engine:
                 raise EngineBusy(
                     "The user is signing in to websites in this browser now. Go on without it, or try later."
                 )
-            if not s or s.get("core", self.core) != self.core or not self.address():
+            if not s or s.get("core", self.core) != self.core or not self._answers():
                 self._stop()
                 self._start(HIDDEN, [])
             return port(self.root)

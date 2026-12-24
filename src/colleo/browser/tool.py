@@ -58,6 +58,8 @@ _PLAIN = {"back": ["back"], "forward": ["forward"], "reload": ["reload"], "tabs"
 
 # The framework still held on to a browser that was closed, for example to save power.
 _LOST = re.compile(r"closed the connection|connection_lost")
+# It never got as far as the browser, which has just started or has much to do: nothing was done.
+_BUSY = re.compile(r"no DevTools server answers")
 _AGAIN = {"open", "read", "snapshot", "get", "wait", "tab", "screenshot"}
 
 # Something typed on the page that was not sent yet.
@@ -115,13 +117,19 @@ class Browser:
     async def command(self, session: str, *argv: str, **more) -> str:
         """`_command`, and once more when the browser had been closed meanwhile
         and nothing can happen twice."""
-        try:
-            return await self._command(session, *argv, **more)
-        except BrowserError as exc:
-            if not _LOST.search(str(exc)):
-                raise
-            if argv[0] not in _AGAIN:
-                raise BrowserError("The browser was closed meanwhile. Open the page again.") from exc
+        waits = [0.5, 1.5]
+        while True:
+            try:
+                return await self._command(session, *argv, **more)
+            except BrowserError as exc:
+                if waits and _BUSY.search(str(exc)):
+                    await asyncio.sleep(waits.pop(0))
+                    continue
+                if not _LOST.search(str(exc)):
+                    raise
+                if argv[0] not in _AGAIN:
+                    raise BrowserError("The browser was closed meanwhile. Open the page again.") from exc
+                break
         return await self._command(session, *argv, **more)
 
     async def _command(

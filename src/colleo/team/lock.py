@@ -17,6 +17,9 @@ from pathlib import Path
 from .. import browser
 
 SANDBOX = "/usr/bin/sandbox-exec"
+# What a command is written for. Ubuntu has no zsh.
+SHELL = "/bin/zsh" if sys.platform == "darwin" else "/bin/bash"
+BARE = (SHELL, "-fc") if sys.platform == "darwin" else (SHELL, "--noprofile", "--norc", "-c")  # nobody's own settings
 
 # Where the agents keep their sign-in, sessions and caches.
 _STATE = (".claude", ".codex", ".gemini", ".npm", ".cache", "Library/Caches")

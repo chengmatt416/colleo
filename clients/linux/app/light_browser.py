@@ -1136,7 +1136,14 @@ def main():
     if not Gtk.init_check()[0]:
         sys.exit("error: no screen")
     browser = Browser(how, store, folder)
-    GLib.unix_signal_add(GLib.PRIORITY_HIGH, signal.SIGTERM, browser.leave)
+    try:
+        gi.require_version("GLibUnix", "2.0")
+        from gi.repository import GLibUnix
+
+        on_signal = GLibUnix.signal_add
+    except (ImportError, ValueError, AttributeError):  # before GLib 2.80 or so
+        on_signal = GLib.unix_signal_add
+    on_signal(GLib.PRIORITY_HIGH, signal.SIGTERM, browser.leave)
 
     async def begin():
         await browser.recall()

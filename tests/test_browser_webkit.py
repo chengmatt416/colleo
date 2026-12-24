@@ -242,3 +242,18 @@ def test_a_page_of_another_website_inside_a_page_works_too(home):
     finally:
         engine.Engine().stop_now()
         server.shutdown()
+
+
+@webkit
+@pytest.mark.skipif(sys.platform != "linux", reason="only there it needs a screen")
+def test_without_a_screen_it_brings_one_and_takes_it_away(home, monkeypatch):
+    for k in ("DISPLAY", "WAYLAND_DISPLAY"):
+        monkeypatch.delenv(k, raising=False)
+    if shutil.which("Xvfb") is None:
+        pytest.skip("needs the package xvfb")
+    e = engine.Engine()
+    e.ensure_now()
+    screen = e._state()["screen"]
+    assert Path(f"/proc/{screen}").exists()
+    e.stop_now()
+    assert not Path(f"/proc/{screen}").exists()
