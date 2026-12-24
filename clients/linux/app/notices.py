@@ -94,8 +94,16 @@ START = [
 ]  # fmt: skip
 
 
-def start(why, app):
+ADD_STOP_KEY = (
+    "Colleo has no shortcut that stops it yet, so it does not act. In Settings > General, under Permissions, "
+    "press Allow next to Stop shortcut. Dry run and Guide work without it."
+)
+
+
+def start(why, app, can_add_stop_key=False):
     """(the sentence, its parts) for the client's reason, or None: then the reason itself is shown."""
+    if can_add_stop_key and "needs a way to stop" in why:
+        return ADD_STOP_KEY, app
     return next(((text, app) for words, text in START if words in why), None)
 
 

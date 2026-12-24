@@ -622,6 +622,9 @@ class Port(core.Port):
     def stop_keys(self):
         return self.ui.stop_keys()
 
+    def can_add_stop_key(self):
+        return self.ui.here.can_add_stop_key
+
     def front_app(self):
         return self.ui.front_app()
 

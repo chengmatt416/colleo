@@ -1726,6 +1726,13 @@ def test_what_the_client_cannot_begin_with_is_said_in_plain_words(tmp_path):
         assert ui.answer.startswith(plain) and "--private" not in ui.answer, ui.answer
 
 
+def test_a_desktop_that_takes_a_stop_shortcut_is_said_where_to_add_it(tmp_path):
+    ui, port = make(tmp_path)
+    port.can_add_stop_key = lambda: True
+    ui.lost("background mode needs a way to stop the agent (a bound stop shortcut on Wayland)", again=False)
+    assert "press Allow next to Stop shortcut" in ui.answer and "X11" not in ui.answer
+
+
 def test_of_two_copies_of_the_shared_app_the_one_the_user_is_in(tmp_path):
     ui, _ = make(tmp_path, captureMode="app", privateApp="gedit")
     ui.front = ("gedit", 7)

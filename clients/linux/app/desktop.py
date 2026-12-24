@@ -128,6 +128,10 @@ class Desktop:
         return "" if bound in self.reserved() else bound
 
     @property
+    def can_add_stop_key(self):
+        return self.needs_stop_key and bool(self._schema()) and not self.stop_key
+
+    @property
     def free_stop_key(self):
         taken = self.reserved()
         return next((k for k in STOP_KEYS if k not in taken), STOP_KEYS[0])

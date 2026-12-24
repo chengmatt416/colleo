@@ -36,6 +36,7 @@
  "Colleo could not reach the brain after {0} tries ({1}). Check Settings > Brain, or ask again to try once more.": "試了 {0} 次都連不到大腦（{1}）。請看「設定 > 大腦」，或再問一次來重試。",
  "Colleo could not reach the brain after {0} tries. Check Settings > Brain, or ask again to try once more.": "試了 {0} 次都連不到大腦。請看「設定 > 大腦」，或再問一次來重試。",
  "Colleo got no picture of your screen. Show the window you want it to see, then ask again.": "Colleo 沒有拿到螢幕畫面。把要讓它看的視窗顯示出來，再說一次。",
+ "Colleo has no shortcut that stops it yet, so it does not act. In Settings > General, under Permissions, press Allow next to Stop shortcut. Dry run and Guide work without it.": "Colleo 還沒有能停止它的快速鍵，所以不會動手。請到「設定 > 一般」的「權限」，按「停止快速鍵」旁的「允許」。試跑和指引不需要它。",
  "Colleo is starting. Try again in a moment.": "Colleo 正在啟動，請稍後再試。",
  "Colleo is up to date": "Colleo 已是最新版本",
  "Colleo lost its connection to the brain ({0}). It is reconnecting by itself (try {1} of {2}). Nothing runs until it is back.": "Colleo 和大腦的連線中斷了（{0}），正在自動重新連線（第 {1} 次，共 {2} 次）。連回之前什麼都不會執行。",

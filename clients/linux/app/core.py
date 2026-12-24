@@ -84,6 +84,9 @@ class Port:
     def asks_for_pointer(self):  # the desktop puts it to the user when a session starts
         return False
 
+    def can_add_stop_key(self):  # this desktop takes one from Colleo, and has none yet
+        return False
+
     def stop_keys(self):  # what to press where no app may watch for Esc, else None
         return None
 
@@ -365,7 +368,7 @@ class App(Choosing, Teaming, Wizard):
         if self.wizard_failed(why):
             return
         was_up = self.status == "connected" or self.attempt > 0
-        plain = None if was_up else notices.start(why, self.bound or "")
+        plain = None if was_up else notices.start(why, self.bound or "", self.port.can_add_stop_key())
         if plain:
             print(f"colleo: {why}", file=sys.stderr)
             why = self.words(*plain)

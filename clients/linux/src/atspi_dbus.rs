@@ -23,6 +23,8 @@ const COMPONENT: &str = "org.a11y.atspi.Component";
 const TEXT: &str = "org.a11y.atspi.Text";
 const EDITABLE: &str = "org.a11y.atspi.EditableText";
 const ACTION: &str = "org.a11y.atspi.Action";
+/// Actions read of one element. Real ones have a few; an app can claim any number.
+const MAX_ACTIONS: usize = 64;
 const APPLICATION: &str = "org.a11y.atspi.Application";
 /// ATSPI_COORD_TYPE_SCREEN.
 const COORD_SCREEN: u32 = 0;
@@ -302,17 +304,19 @@ impl Source for DbusSource {
     }
 
     fn do_action(&mut self, o: &ObjRef, preferred: &[&str]) -> Result<(), String> {
-        let actions: Vec<(String, String, String)> = self.call(&o.bus, &o.path, ACTION, "GetActions", &())?;
-        if actions.is_empty() {
+        // Never GetActions: in at-spi2-atk 2.38 (Ubuntu 22.04) it writes a bad
+        // reply, and D-Bus then ends the app that was asked, with its work.
+        let count: i32 = self.prop(&o.bus, &o.path, ACTION, "NActions")?;
+        let count = usize::try_from(count).unwrap_or(0).min(MAX_ACTIONS);
+        if count == 0 {
             return Err("bad_command: the element has no action".into());
         }
-        // GetActions lists the names in the desktop's language; GetName(i)
-        // is the untranslated one that `preferred` holds (#1142).
-        let localized: Vec<String> = actions.iter().map(|a| a.0.clone()).collect();
-        let untranslated = |i: i32| -> Option<String> { self.call(&o.bus, &o.path, ACTION, "GetName", &(i,)).ok() };
+        // GetName(i) is the untranslated name that `preferred` holds (#1142).
+        let named = |i: i32, method: &str| -> Option<String> { self.call(&o.bus, &o.path, ACTION, method, &(i,)).ok() };
+        let untranslated = |i: i32| named(i, "GetName").or_else(|| named(i, "GetLocalizedName"));
         // Only a known press-like action: the first action of an unknown
         // element could do anything (delete, expand, open a menu).
-        let index = press_action_index(actions.len(), &localized, untranslated, preferred)
+        let index = press_action_index(count, &[], untranslated, preferred)
             .ok_or("bad_command: the element has no press action (click, press, activate, toggle, jump or open)")?;
         let ok: bool = self.call(&o.bus, &o.path, ACTION, "DoAction", &(index,))?;
         if ok {
