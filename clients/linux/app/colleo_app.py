@@ -624,6 +624,12 @@ class Port(core.Port):
     def front_app(self):
         return self.ui.front_app()
 
+    def front_later(self, then):
+        waiting = self.ui.front_waits
+        if waiting is not None:
+            waiting.append(then)
+        return waiting is not None
+
     def front_unseen(self):
         pid = self.ui.last_pid
         nameless = pid and os.path.exists(f"/proc/{pid}") and not self.ui.front_app()
@@ -812,6 +818,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.working = False  # on a task in Drive
         self.unseen = False  # the one in front now is none that tells about itself
         self.fronts = 0  # how often one said it is in front
+        self.front_waits = None  # what goes on once the desktop has said which app is in front, asked at the start
         self.asking = 0  # the desktop's own dialog in front, such as Share: the app is still the one from before
         self.titles = {}  # pid -> the name its launcher shows
         self.sent = {}
@@ -901,7 +908,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         if not self.settings["onboarded"]:
             begin = lambda: None  # noqa: E731
         # What the user agreed to before is asked again only when it changed.
-        self.find_front(begin) if desktop.wayland() else begin()
+        if desktop.wayland():
+            self.front_waits = []
+            self.find_front(begin)
+        else:
+            begin()
 
     @property
     def scale(self):
@@ -2239,7 +2250,10 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
         def asked():
             if self.last_pid or tries <= 1:
-                return then()
+                waiting, self.front_waits = self.front_waits or [], None
+                for go in (then, *waiting):
+                    go()
+                return
             GLib.timeout_add(400, lambda: self.find_front(then, tries - 1) and False)
 
         self.who_is_in_front(asked)

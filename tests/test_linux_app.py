@@ -91,6 +91,13 @@ class Port(app.core.Port):
     def front_app(self):
         return self.front
 
+    asking = None
+
+    def front_later(self, then):
+        if self.asking is not None:
+            self.asking.append(then)
+        return self.asking is not None
+
     unseen = False
 
     def front_unseen(self):
@@ -307,6 +314,16 @@ def test_starting_without_an_app_open_is_no_problem(tmp_path):
     a, port = make(tmp_path, Port(front=None), provider="OpenAI")
     a.do({"a": "connect", "quiet": True})
     assert not a.problem and not port.brains
+
+
+def test_a_start_waits_for_the_desktop_to_say_which_app_is_in_front(tmp_path):
+    a, port = make(tmp_path, Port(front=None), provider="OpenAI")
+    port.asking = []
+    a.do({"a": "connect"})
+    assert not a.problem and not port.brains
+    [go], port.asking, port.front = port.asking, None, ("gedit", 7)
+    go()
+    assert not a.problem and port.brains
 
 
 # ---- questions
@@ -1306,7 +1323,7 @@ from gi.repository import GLib
 answers = [[], [{"name": "gedit", "pid": 7, "active": True}]]
 a.computer.apps = lambda: answers.pop(0) if answers else []
 class Ui:
-    last_pid, unseen, asking, fronts, app_names = 0, False, 0, 0, {}
+    last_pid, unseen, asking, fronts, app_names, front_waits = 0, False, 0, 0, {}, []
     active_window = lambda self: None
     changed = name_apps = lambda self: None
     find_front, who_is_in_front = a.Ui.find_front, a.Ui.who_is_in_front

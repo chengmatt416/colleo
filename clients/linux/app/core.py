@@ -76,6 +76,7 @@ class Port:
     def bring_forward(self, pid): ...  # the window of that program
     def front_app(self): ...  # -> the app the user is in, as (name, pid), or None
     def front_unseen(self): ...  # they are in one that says nothing about itself
+    def front_later(self, then): ...  # -> whether that is still being asked; then() after the answer
     def draw(self, event): ...  # a line, its end, {"clear": True}, {"pause": on} or where followed elements are now
     def fly(self, x, y): ...
     def notify(self, title, text, sound=False): ...
@@ -283,6 +284,8 @@ class App(Choosing, Teaming, Wizard):
             return
         if self.mode == "background" and not self.bound:
             self.front = self.port.front_app()
+            if not self.bound and self.port.front_later(self.connect):
+                return  # the desktop has not said yet which app that is
             if not self.bound:
                 self.wanted.clear()
                 return self.show_problem(UNSEEN if self.port.front_unseen() else NO_APP)
