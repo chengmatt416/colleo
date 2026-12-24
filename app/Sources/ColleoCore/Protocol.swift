@@ -1104,7 +1104,7 @@ public struct ErrorEvent: Codable, Equatable, Sendable {
 }
 
 public enum Colleo {
-    public static let version = "0.9.0"
+    public static let version = "0.9.1"
     public static let clientName = "Colleo.app/0.9"
     /// Value put in kCGEventSourceUserData on every event Colleo posts, so the
     /// listen-only tap can tell agent input from user input. Same as the Python core.
