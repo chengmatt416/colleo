@@ -6,10 +6,10 @@
   --w-ink: #111216; --w-ink2: #525660; --w-surface: #f5f6f8; --card: #fff; --card-on: #ecedf2; --action: #14161b;
   --action-text: #fff; --ok: #12734a; --line: #dce0e6;
   /* No blur behind windows here, so the glass carries more of its own tint. */
-  --glass: rgba(252, 252, 253, .94); --glass-hover: rgba(255, 255, 255, .97);
+  --glass: rgba(229, 230, 231, .97); --glass-hover: rgba(235, 235, 236, .98);
   --sheen: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .12) 42%, transparent 78%);
   --rim: rgba(255, 255, 255, .9), rgba(21, 23, 28, .16) 48%, rgba(21, 23, 28, .24); --bevel: rgba(255, 255, 255, .65);
-  --far: .16; --near: 0 4px 16px rgba(0, 0, 0, .09), 0 .5px 2.4px rgba(0, 0, 0, .07);
+  --far: 0 11px 48px rgba(0, 0, 0, .27); --near: 0 4px 22px rgba(0, 0, 0, .13), 0 .5px 2.4px rgba(0, 0, 0, .07);
   --sweep: rgba(255, 255, 255, .85); --sweep-end: rgba(21, 23, 28, .18);
   /* SwiftUI's springs. */
   --summon: 0.37s linear(0, 0.089, 0.277, 0.48, 0.659, 0.798, 0.896, 0.959, 0.995, 1.013, 1.019, 1.019, 1.016, 1.012, 1.008, 1.005, 1);
@@ -32,10 +32,10 @@
     --cutaway: #ff5577; --landed: #38c98b; --canopy-soft: rgba(255, 114, 70, .16); --sidebar: #26282e; --hairline: rgba(255, 255, 255, .09);
     --w-ink: #f4f5f7; --w-ink2: #aeb4c0; --w-surface: #111318; --card: #1a1d24; --card-on: #262a34; --action: #f3f4f7;
     --action-text: #111216; --ok: #4cd99a; --line: #2e333e;
-    --glass: rgba(30, 33, 41, .95); --glass-hover: rgba(37, 41, 50, .97);
+    --glass: rgba(59, 61, 66, .97); --glass-hover: rgba(53, 56, 61, .98);
     --sheen: linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .03) 42%, transparent 78%);
     --rim: rgba(255, 255, 255, .36), rgba(243, 244, 247, .16) 48%, rgba(243, 244, 247, .12); --bevel: rgba(255, 255, 255, .14);
-    --far: .44; --near: 0 4px 16px rgba(0, 0, 0, .28), 0 .5px 2.4px rgba(0, 0, 0, .22);
+    --far: 0 12px 51px rgba(0, 0, 0, .8); --near: 0 4px 22px rgba(0, 0, 0, .28), 0 .5px 2.4px rgba(0, 0, 0, .22);
     --sweep: rgba(255, 255, 255, .42); --sweep-end: rgba(243, 244, 247, .25); --strong: rgba(255, 255, 255, .16); --accent-blue: #0a84ff; --push: #2c2e34; --soft: #303339;
     color-scheme: dark;
   }
@@ -61,13 +61,13 @@ svg.fill { fill: currentColor; stroke: none; }
 [hidden] { display: none !important; }
 
 /* ---- glass (SpotlightGlassSurface): a tint, light from above, a rim that runs from corner to corner, three shadows. */
-.glass { position: relative; background: var(--sheen), var(--glass); box-shadow: inset 0 1px 0 var(--bevel), 0 11px 44px rgba(0, 0, 0, var(--far)), var(--near); --thin: .9px; --slant: 135deg; }
+.glass { position: relative; background: var(--sheen), var(--glass); box-shadow: inset 0 1px 0 var(--bevel), var(--far), var(--near); --thin: .9px; --slant: 135deg; }
 .glass::before {
   content: ""; position: absolute; inset: calc(var(--thin) / -2); padding: var(--thin); border-radius: inherit; pointer-events: none; background: linear-gradient(var(--slant), var(--rim));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
 }
 .glass.solid-edge, .orb:hover, .round:hover, .round.sure, .round.flash, .round.picked, .option:is(:hover, .picked, .flash) .glass { --thin: 1.15px; }
-.orb:hover, .round:hover, .round:is(.flash, .picked), .option:is(:hover, .picked, .flash) .glass { background: var(--sheen), var(--glass-hover); box-shadow: inset 0 1px 0 var(--bevel), 0 14px 56px rgba(0, 0, 0, var(--far)), var(--near); }
+.orb:hover, .round:hover, .round:is(.flash, .picked), .option:is(:hover, .picked, .flash) .glass { background: var(--sheen), var(--glass-hover); box-shadow: inset 0 1px 0 var(--bevel), var(--far), var(--near); }
 @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .glass.busy::after {
   content: ""; position: absolute; inset: -.7px; border-radius: inherit; padding: 1.4px; pointer-events: none; filter: blur(.4px);
@@ -251,7 +251,7 @@ input::placeholder { color: var(--ink3); }
 .md code { font-family: var(--mono); } .md hr { width: 100%; border: 0; border-top: 1px solid var(--hairline); }
 
 /* ---- the preview */
-.pip { position: absolute; inset: 36px; border-radius: 18px; display: flex; flex-direction: column; box-shadow: inset 0 1px 0 var(--bevel), 0 0 0 .5px rgba(0, 0, 0, .1), 0 9px 24px rgba(0, 0, 0, .3); --slant: 126deg !important; }
+.pip { position: absolute; inset: 36px; border-radius: 18px; display: flex; flex-direction: column; box-shadow: inset 0 1px 0 var(--bevel), var(--far), var(--near); --slant: 126deg !important; }
 .pip header { height: 32px; flex: none; display: flex; align-items: center; gap: 7px; padding: 0 11px; }
 .pip header i:not(.spin, .spin i) { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--ink); flex: none; } .pip header i.hold { background: var(--hold) !important; }
 .pip header b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

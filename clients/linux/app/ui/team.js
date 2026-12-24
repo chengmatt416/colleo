@@ -145,7 +145,7 @@ function composer(key, o) {
     S.problem ? h("p.why", { "data-id": "why" }, S.problem) : null,
     h("div.writes", { "data-id": "writes" },
       h("textarea", { "data-id": "msg", "data-field": key, rows: 1, placeholder: T(o.hint), "aria-label": T("Message to the team"), disabled: !!o.off, oninput: follow, onkeyup: follow, onmouseup: follow, onkeydown: keys }),
-      h("span.ends", { "data-id": "ends" }, blank && o.attach ? h("button.tool2", { "data-id": "clip", title: T("Put a picture, video or PDF on the board"), "aria-label": T("Put a picture, video or PDF on the board"), onclick: o.attach }, sym("paperclip", 15, "medium")) : null,
+      h("span.ends", { "data-id": "ends" }, blank && o.attach ? h("button.tool2", { "data-id": "clip", title: T("Put a picture, video or PDF on the board"), "aria-label": T("Put a picture, video or PDF on the board"), onclick: o.attach }, sym("paperclip", 14, "medium")) : null,
       (blank || c.holding) && o.talk ? h("button.tool2" + (c.holding ? ".holding" : ""), { "data-id": "mic", title: T("Hold, say a name and your message"), "aria-label": T("Hold to talk to the team"), onpointerdown: (e) => { e.target.setPointerCapture(e.pointerId); hold(true); }, onpointerup: () => hold(false), onpointercancel: () => hold(false) }, sym("mic", 15, "medium")) : null,
       !blank && o.other ? h("button.second", { "data-id": "other", onclick: () => run(o.other) }, T(o.other.title)) : null,
       blank ? h("i.up", { "data-id": "up" }, sym("arrow.up", o.bar ? 15 : 13, "bold")) : h("button.tb", { "data-id": "go", onclick: () => run(o.main) }, T(o.main.title)))));
@@ -337,7 +337,7 @@ function ready(p) {
 // ---- the form: a project in one sentence
 
 let ruler = null;
-const wideAs = (text) => { ruler ||= document.createElement("canvas").getContext("2d"); ruler.font = "600 34px " + getComputedStyle(document.body).fontFamily; return ruler.measureText(text).width; };
+const wideAs = (text) => { ruler ||= document.createElement("canvas").getContext("2d"); ruler.font = "600 34px " + getComputedStyle(document.body).fontFamily; return ruler.measureText(text).width - 1.4 * text.length; }; // the letters are set closer than the font has them
 window.picked_folder = (path, history) => { const f = local.form; if (!f || !path) return; f.folder = path; f.history = history; f.title ||= inFolder(path); again(); };
 
 function projectForm(p) {
