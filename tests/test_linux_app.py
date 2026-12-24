@@ -1316,7 +1316,7 @@ def test_no_page_restyles_a_shared_class_by_accident(sheet):
 
 PYTHON = os.environ.get("COLLEO_PYTHON", "/usr/bin/python3")  # as in scripts/linux-app.sh
 FRONT = """
-import sys
+import os, sys
 sys.path.insert(0, sys.argv.pop(1))
 import colleo_app as a
 from gi.repository import GLib
@@ -1328,6 +1328,9 @@ class Ui:
     changed = name_apps = lambda self: None
     find_front, who_is_in_front = a.Ui.find_front, a.Ui.who_is_in_front
 ui, loop = Ui(), GLib.MainLoop()
+if sys.argv[1:] == ["dialog"]:  # the desktop's own is in front for longer than Colleo asks without one
+    ui.asking = os.getpid()
+    GLib.timeout_add(3000, lambda: setattr(ui, "asking", 0))
 ui.find_front(loop.quit)
 GLib.timeout_add_seconds(10, loop.quit)
 loop.run()
@@ -1922,9 +1925,10 @@ def test_the_pages_go_with_the_session(tmp_path):
 
 
 @pytest.mark.skipif(not can_start(), reason="needs Xvfb, GTK and WebKitGTK of the system")
-def test_the_app_the_user_was_in_before_colleo_is_known_from_the_start(tmp_path):
+@pytest.mark.parametrize("before", [[], ["dialog"]])
+def test_the_app_the_user_was_in_before_colleo_is_known_from_the_start(tmp_path, before):
     """Wayland tells nothing by itself: Background would not begin, and say that no app is open."""
     env = {"PATH": os.environ["PATH"], "HOME": str(tmp_path), "LANG": "C.UTF-8", "NO_AT_BRIDGE": "1"}
-    argv = ["xvfb-run", "-a", PYTHON, "-I", "-c", FRONT, str(APP)]
+    argv = ["xvfb-run", "-a", PYTHON, "-I", "-c", FRONT, str(APP), *before]
     out = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=60)
     assert "front 7 False 0" in out.stdout, out.stdout[-2000:] + out.stderr[-2000:]

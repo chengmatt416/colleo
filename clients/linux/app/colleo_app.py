@@ -2245,16 +2245,28 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.listener = Atspi.EventListener.new(activated)
         self.listener.register("object:state-changed:active")
 
-    def find_front(self, then, tries=5):
+    def find_front(self, then, tries=5, until=None):
         """The app the user is in was there before Colleo and says nothing new: ask, and once more when none answers yet."""
 
+        until = until or time.monotonic() + 120
+
+        def again(left):
+            GLib.timeout_add(400, lambda: self.find_front(then, left, until) and False)
+
+        def covered():
+            """The desktop's own dialog is before it, such as the one for the shortcuts."""
+            return self.asking and os.path.exists(f"/proc/{self.asking}") and time.monotonic() < until
+
+        if not self.last_pid and covered():
+            return again(5)
+
         def asked():
-            if self.last_pid or tries <= 1:
+            if self.last_pid or tries <= 1 and not covered():
                 waiting, self.front_waits = self.front_waits or [], None
                 for go in (then, *waiting):
                     go()
                 return
-            GLib.timeout_add(400, lambda: self.find_front(then, tries - 1) and False)
+            again(tries - 1)
 
         self.who_is_in_front(asked)
 
