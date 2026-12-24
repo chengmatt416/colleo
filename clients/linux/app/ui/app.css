@@ -1,7 +1,7 @@
 /* The Mac app's looks: Theme.swift (floating things) and OnboardingStyle.swift (windows). */
 :root {
   --ink: #15171c; --ink2: #5a606c; --ink3: #8c919c; --surface: #fff; --sunken: #f2f3f5; --ink-rgb: 21, 23, 28;
-  --canopy: #ff6233; --canopy-hi: #ff8f61; --canopy-deep: #e34a1c; --sky: #5e9bff; --hold: #f2a600; --hold-deep: #d48a00;
+  --canopy: #ff6233; --canopy-hi: #ff8f61; --canopy-deep: #e34a1c; --sky: #5e9bff; --hold: #f2a600;
   --cutaway: #e3365a; --landed: #1fa971; --canopy-soft: rgba(255, 98, 51, .12); --sidebar: #ececee; --hairline: rgba(21, 23, 28, .1);
   --w-ink: #111216; --w-ink2: #525660; --w-surface: #f5f6f8; --card: #fff; --card-on: #ecedf2; --action: #14161b;
   --action-text: #fff; --ok: #12734a; --line: #dce0e6;
@@ -28,7 +28,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --ink: #f3f4f7; --ink2: #a4a9b5; --ink3: #6d7380; --surface: #1d1f26; --sunken: #15171c; --ink-rgb: 243, 244, 247;
-    --canopy: #ff7246; --canopy-hi: #ff9c73; --canopy-deep: #f0582b; --sky: #7eafff; --hold: #ffbb2e; --hold-deep: #e8a010;
+    --canopy: #ff7246; --canopy-hi: #ff9c73; --canopy-deep: #f0582b; --sky: #7eafff; --hold: #ffbb2e;
     --cutaway: #ff5577; --landed: #38c98b; --canopy-soft: rgba(255, 114, 70, .16); --sidebar: #26282e; --hairline: rgba(255, 255, 255, .09);
     --w-ink: #f4f5f7; --w-ink2: #aeb4c0; --w-surface: #111318; --card: #1a1d24; --card-on: #262a34; --action: #f3f4f7;
     --action-text: #111216; --ok: #4cd99a; --line: #2e333e;
@@ -86,6 +86,7 @@ svg.fill { fill: currentColor; stroke: none; }
 /* ---- the bar and the orb */
 .stage { position: absolute; left: 44px; top: 10px; width: 640px; transition: transform .18s cubic-bezier(.22, 1, .36, 1); }
 .stage.up { transform: translateY(-12px); transition: transform .22s cubic-bezier(.4, 0, .6, 1); }
+.stage.first { animation: summoned var(--summon); } @keyframes summoned { from { opacity: 0; scale: .9; filter: blur(3px); } }
 .stage > .away { position: absolute; left: 0; top: 0; pointer-events: none; animation: depart var(--morph) forwards !important; } .stage > .orb.away { left: 293px; }
 .stage .same, .stage .same .round, .stage .same .option { animation: none; }
 .orb { position: absolute; left: 293px; top: 0; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; --from: .72; animation: arrive var(--morph); transition: transform var(--tactile); }

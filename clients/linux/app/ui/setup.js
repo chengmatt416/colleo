@@ -21,7 +21,6 @@ const flick = (title, detail, on, act, hint) => h("button.flick", { role: "switc
   h("span", h("b", T(title)), detail ? h("small", detail) : null), h("em", T(on ? "On" : "Off")), h("i" + (on ? ".on" : "")));
 const cap = (text, small_) => h("kbd" + (small_ ? ".lesser" : ""), text);
 const headline = (text) => h("h3", T(text));
-const quote = (text) => `“${text}”`;
 
 // ---- 1. the agent
 

@@ -193,7 +193,11 @@ function leave(old) {
   setTimeout(() => old.remove(), 440);
 }
 
-window.rise = (up) => stage.classList.toggle("up", up); // it goes into the desktop's bar
+window.rise = (up) => { // it goes into the desktop's bar
+  stage.classList.toggle("up", up);
+  if (!up && !stage.dataset.met) { stage.dataset.met = "1"; stage.classList.add("first"); } // the first time it also grows
+};
+stage.addEventListener("animationend", (e) => { if (e.target === stage) stage.classList.remove("first"); });
 
 render = (s, again) => {
   speak(s);
