@@ -211,6 +211,8 @@ class Page(WebKit2.WebView):
         # wherever it is by now: only a move says so.
         self.connect("enter-notify-event", lambda *_: desktop.wayland())
         self.connect("leave-notify-event", self.left)
+        self.pressed = None  # the last click: a menu that opens without one may not get the pointer
+        self.connect("button-press-event", lambda _w, e: setattr(self, "pressed", e.copy()) or False)
         self.connect("web-process-terminated", lambda *_: self.reload())
         if clear:
             self.set_background_color(Gdk.RGBA(0, 0, 0, 0))
@@ -1276,12 +1278,42 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.pop_up(self.menu, view)
 
     def pop_up(self, menu, view):
-        """At the pointer. The page's message comes after the click, so there is no event to open it with."""
+        """At the pointer. The page's message comes after the click, which opens it."""
         at, corner = self.pointer(), view.window.get_window().get_origin()
         spot = Gdk.Rectangle()
         spot.x, spot.y, spot.width, spot.height = at[0] - corner[1], at[1] - corner[2], 1, 1
         corners = Gdk.Gravity.SOUTH_EAST, Gdk.Gravity.NORTH_WEST
-        menu.popup_at_rect(view.window.get_window(), spot, *corners, None)
+        self.show_menu(menu, view, spot, *corners)
+
+    def show_menu(self, menu, view, spot, *corners):
+        """The keys go to the menu, also when it opens from a window that never has them, and it closes when
+        the user turns to another window: XWayland does not tell a menu about clicks on those."""
+        lent = isinstance(view, Floating) and not view.window.get_accept_focus()
+        if lent:
+            view.take_keyboard()
+        menu.popup_at_rect(view.window.get_window(), spot, *corners, view.page.pressed)
+
+        def active():
+            w = self.screen.get_active_window()
+            return w and hash(w)
+
+        def over(_menu):
+            menu.disconnect(end)
+            GLib.source_remove(watch)
+            if lent:
+                view.leave_keyboard()
+                self.focus_back()
+
+        there = []
+
+        def look():
+            there.append(active())
+            if len(there) > 2 and there[-1] != there[1]:  # the first is before the menu had the keys
+                menu.cancel()  # `over` ends this
+            return True
+
+        watch = GLib.timeout_add(200, look)
+        end = menu.connect("deactivate", over)
 
     def ui_step_menu(self, view, id, first, last):  # noqa: A002
         """The menu of a step that waits: PlanViews.swift's contextMenu."""
@@ -1321,7 +1353,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         menu.connect("selection-done", lambda m: idle(m.destroy))
         spot = Gdk.Rectangle()
         spot.x, spot.y, spot.width, spot.height = at
-        menu.popup_at_rect(view.window.get_window(), spot, Gdk.Gravity.SOUTH_WEST, Gdk.Gravity.NORTH_WEST, None)
+        self.show_menu(menu, view, spot, Gdk.Gravity.SOUTH_WEST, Gdk.Gravity.NORTH_WEST)
 
     def ui_close(self, view):
         view.closed()
@@ -2236,7 +2268,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.hud.leave_keyboard()
         self.talk.leave_keyboard()
         active = self.active_window()
-        ours = {v.window.get_window().get_xid(): v for v in (self.hud, self.talk, self.preview)}
+        ours = {v.window.get_window().get_xid(): v for v in self.floats() if getattr(v, "kept", False)}
         view = ours.get(active.get_xid()) if active else None
         if view and desktop.wayland():
             if view.shown:
