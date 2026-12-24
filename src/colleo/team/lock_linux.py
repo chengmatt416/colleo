@@ -32,7 +32,7 @@ from pathlib import Path
 HELPER = "/usr/lib/colleo/lock"
 NEEDS_ABI = 6  # Linux 6.12: the first Landlock that can close abstract sockets
 _CREATE, _ADD, _RESTRICT = 444, 445, 446  # the same numbers on every architecture
-_EXECUTE, _SCOPE_ABSTRACT, _SCOPE_SIGNAL = 1, 1, 2
+_EXECUTE, _SCOPE_ABSTRACT, _SCOPE_SIGNAL, _CONNECT_TCP = 1, 1, 2, 2
 
 # Secrets and sockets only Linux keeps in the home folder.
 SECRET = (".local/share/keyrings", ".config/colleo", ".Xauthority", ".docker/run", ".docker/desktop")
@@ -44,6 +44,10 @@ USER_PLACES = ("/home", "/root", "/media", "/mnt", "/srv")
 
 class _Ruleset(ctypes.Structure):
     _fields_ = [("fs", ctypes.c_uint64), ("net", ctypes.c_uint64), ("scoped", ctypes.c_uint64)]
+
+
+class _Port(ctypes.Structure):
+    _fields_ = [("allowed", ctypes.c_uint64), ("port", ctypes.c_uint64)]
 
 
 class _Beneath(ctypes.Structure):
@@ -67,9 +71,11 @@ def abi() -> int:
         return 0
 
 
-def restrict(programs: list[str] | None) -> None:
-    """No abstract socket and no process outside; with `programs`, start nothing else."""
-    rules = _Ruleset(0 if programs is None else _EXECUTE, 0, _SCOPE_ABSTRACT | _SCOPE_SIGNAL)
+def restrict(programs: list[str] | None, closed: int | None = None) -> None:
+    """No abstract socket and no process outside; with `programs`, start nothing else.
+    `closed`: a port nobody inside may connect to. Landlock only knows what is
+    allowed, so every other port is named (a few hundredths of a second)."""
+    rules = _Ruleset(0 if programs is None else _EXECUTE, _CONNECT_TCP if closed else 0, _SCOPE_ABSTRACT | _SCOPE_SIGNAL)
     fd = _syscall(_CREATE, ctypes.byref(rules), ctypes.c_size_t(ctypes.sizeof(rules)), ctypes.c_uint32(0))
     for path in programs or ():
         try:
@@ -78,6 +84,13 @@ def restrict(programs: list[str] | None) -> None:
             continue
         _syscall(_ADD, ctypes.c_int(fd), ctypes.c_int(1), ctypes.byref(_Beneath(_EXECUTE, at)), ctypes.c_uint32(0))
         os.close(at)
+    if closed:
+        libc, one, add = ctypes.CDLL(None, use_errno=True), _Port(_CONNECT_TCP, 0), ctypes.c_long(_ADD)
+        args = (ctypes.c_int(fd), ctypes.c_int(2), ctypes.byref(one), ctypes.c_uint32(0))
+        for port in range(65536):
+            one.port = port
+            if port != closed and libc.syscall(add, *args) < 0:
+                raise OSError(ctypes.get_errno(), "Landlock takes no rule for the network")
     libc = ctypes.CDLL(None, use_errno=True)
     if libc.prctl(38, 1, 0, 0, 0):  # PR_SET_NO_NEW_PRIVS
         raise OSError(ctypes.get_errno(), "no_new_privs")
@@ -199,6 +212,7 @@ def argv(
     steering: tuple[tuple[str, ...], tuple[str, ...]],
     secret: tuple[str, ...],
     tools: str | None = None,
+    closed: int | None = None,
 ) -> list[str]:
     """`command` inside the lock. `tools`: a chore's program, which may start only itself and Colleo's Python."""
     from .lock import LockUnavailable
@@ -254,12 +268,13 @@ def argv(
     for path in empty:
         if path.is_dir():
             out += ["--remount-ro", str(path)]
-    inside = [sys.executable, "-I", str(Path(__file__).resolve()), json.dumps(start)]
+    # The browser holds the user's sign-ins: only through Colleo's tool.
+    inside = [sys.executable, "-I", str(Path(__file__).resolve()), json.dumps([start, closed])]
     return [*out, "--", *inside, *command]
 
 
 def main() -> None:
-    restrict(json.loads(sys.argv[1]))
+    restrict(*json.loads(sys.argv[1]))
     command = sys.argv[2:]
     os.execvp(command[0], command)
 

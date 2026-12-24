@@ -270,6 +270,7 @@ def cookies(file, key):
 
 @pytest.fixture
 def chrome(tmp_path, monkeypatch):
+    monkeypatch.setattr(signins, "LINUX", False)
     folder = tmp_path / "Google" / "Chrome" / "Default"
     folder.mkdir(parents=True)
     cookies(folder / "Cookies", b"k" * 16)

@@ -20,7 +20,7 @@ import uuid
 from contextlib import contextmanager, suppress
 from pathlib import Path
 
-from . import WEBKIT, core, home, port, save_settings, settings
+from . import WEBKIT, core, home, linux, port, save_settings, settings
 from .install import ENGINE, KIT, program, webkit_program
 
 try:
@@ -106,6 +106,8 @@ class Engine:
 
     def _holds_port(self, pid: int) -> bool:
         """Another program could sit on that port and play the browser."""
+        if sys.platform == "linux":
+            return linux.listens(pid, port(self.root))
         p = f"-iTCP:{port(self.root)}"
         out = subprocess.run(
             ["/usr/sbin/lsof", "-nP", "-a", "-p", str(pid), p, "-sTCP:LISTEN", "-t"], capture_output=True
@@ -127,7 +129,10 @@ class Engine:
         if how != IMPORT:  # Ardia's first steps offer the import
             argv.append("--no-onboarding")
         if how not in PRIVATE:  # nobody can steer it while the user types a password
-            argv += ["--remote-debugging-port", str(p)]
+            # On Linux Chromium itself reads this, and only in one word.
+            argv += [f"--remote-debugging-port={p}"] if sys.platform == "linux" else ["--remote-debugging-port", str(p)]
+        if sys.platform == "linux":  # the same key with and without a window, and no question from the keyring
+            argv.append("--password-store=basic")
         for u in urls:
             argv += ["--open-url", u]
         ready = lambda pid: self.address() and self._holds_port(pid)  # noqa: E731
@@ -208,6 +213,12 @@ class Engine:
         env = {
             k: v for k, v in os.environ.items() if k in ("HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "PATH", "DISPLAY")
         } | more
+        screen = None
+        if sys.platform == "linux" and self.core != WEBKIT:
+            env |= linux.session()
+            if how == HIDDEN:  # a window nobody sees: it is on a screen of its own
+                screen = linux.Screen(self.root)
+                env = {k: v for k, v in env.items() if k not in linux.SESSION} | screen.env
         end = time.monotonic() + START_S
         if how != HIDDEN and self.core != WEBKIT and sys.platform == "darwin":
             pid, ended = self._open(argv, more, end), lambda: self.running() is None
@@ -226,6 +237,8 @@ class Engine:
         while how not in PRIVATE and not ready(pid):
             if ended() or time.monotonic() > end:
                 self._stop()
+                if screen is not None:
+                    screen.end()
                 raise EngineBusy("Colleo's browser did not start. Remove and install it again in Settings.")
             time.sleep(0.1)
 

@@ -19,7 +19,7 @@ from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
-from . import ARDIA, CHROMIUM, OFF, OWN, WEBKIT, chosen, core, home, move, picks, port, rules, saver
+from . import ARDIA, CHROMIUM, OFF, OWN, WEBKIT, chosen, core, home, linux, move, picks, port, rules, saver
 from .bridge import Both, origin
 from .engine import HIDDEN, Engine, EngineBusy
 from .install import KIT, program, ready
@@ -448,6 +448,22 @@ class Browsers:
         return f"Now in {to}. No page is open."
 
     # ------------------------------------------------------ with the user
+    async def front(self, session: str) -> None:
+        """On Linux a page that nobody brings to the front is painted only now
+        and then: a picture of it would wait for ever."""
+        if sys.platform != "linux" or self.which() != OWN or self.core(session) == WEBKIT:
+            return
+        from .bridge import Protocol
+
+        engine = self.sides[CHROMIUM].engine
+        if (await asyncio.to_thread(engine.running) or {}).get("how") != HIDDEN:
+            return  # the user looks at the window
+        with suppress(BrowserError, OSError, KeyError, TimeoutError, ValueError):
+            if tab := await self._tab(session):
+                async with asyncio.timeout(5), Protocol(engine) as p:
+                    s = (await p.call("Target.attachToTarget", targetId=tab, flatten=True))["sessionId"]
+                    await p.call("Page.bringToFront", s)
+
     async def _tab(self, session: str, ardia: bool = False) -> str | None:
         """The tab the helper is in, as the engine calls it."""
         r = await self._ardia(session, "tab", "list") if ardia else await self.data(session, "tab", "list", limit=15)
@@ -494,10 +510,13 @@ class Browsers:
         try:
             return await self._ardia(session, *argv, limit=90)
         except BrowserError:
-            if sys.platform != "darwin" or not Path("/Applications/Ardia.app").is_dir():
+            if sys.platform == "linux" and (exe := linux.ardia()) is not None:
+                await asyncio.to_thread(linux.start, exe)
+            elif sys.platform != "darwin" or not Path("/Applications/Ardia.app").is_dir():
                 raise
-        open_it = await asyncio.create_subprocess_exec("/usr/bin/open", "/Applications/Ardia.app")
-        await open_it.wait()
+            else:
+                open_it = await asyncio.create_subprocess_exec("/usr/bin/open", "/Applications/Ardia.app")
+                await open_it.wait()
         for _ in range(15):
             await asyncio.sleep(1)
             with suppress(BrowserError):
@@ -847,6 +866,7 @@ class Web:
     async def picture(self, quality: int) -> bytes:
         file = self.b.root / f"{self.session}.jpg"
         try:
+            await self.b.front(self.session)
             await self.b.command(
                 self.session, "screenshot", str(file), "--screenshot-format", "jpeg",
                 "--screenshot-quality", str(quality), limit=20,

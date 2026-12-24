@@ -141,7 +141,8 @@ def locked(
         from . import lock_linux
 
         steering = (_STEERING_FILES, _STEERING_DIRS)
-        return lock_linux.argv(argv, copy, tmp, socket, home, _STATE, steering, _SECRET, tools)
+        web = browser.port(Path(home or Path.home()) / ".colleo" / "browser")
+        return lock_linux.argv(argv, copy, tmp, socket, home, _STATE, steering, _SECRET, tools, web)
     more = only_tools(tools, home) if tools else ""
     if sys.platform != "darwin" or not os.access(SANDBOX, os.X_OK):
         raise LockUnavailable(

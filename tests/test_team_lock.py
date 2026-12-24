@@ -128,6 +128,9 @@ def test_a_copy_where_colleo_really_keeps_it_can_be_used(place):
         "ln ../../../phone.json here && cat here",
     ):
         r = run(command)
+        if command.startswith("ls") and not MAC:  # on Linux such a folder is there, and empty but for the way to the copy
+            assert not {"b", "phone.json"} & set(r.stdout.split()), command
+            continue
         assert r.returncode != 0 and "private" not in r.stdout and "bakery" not in r.stdout, command
 
 
@@ -351,3 +354,15 @@ def test_a_computer_where_git_knows_nobody_can_start_and_merge(place, monkeypatc
         assert await copies.git(root, "log", "-1", "--format=%an") == "Colleo"
 
     asyncio.run(go())
+
+
+@on_linux
+def test_the_browser_with_the_sign_ins_cannot_be_reached(place):
+    with socket.create_server(("127.0.0.1", 0)) as web, socket.create_server(("127.0.0.1", 0)) as other:
+        folder = place / "home/.colleo/browser"
+        folder.mkdir()
+        (folder / "settings.json").write_text('{"port": %d}' % web.getsockname()[1])
+        code = "import socket,sys; socket.create_connection(('127.0.0.1', int(sys.argv[1])), 5)"
+        for port, may in ((web.getsockname()[1], False), (other.getsockname()[1], True)):
+            r = sh(place, f'/usr/bin/python3 -c "{code}" {port}')
+            assert (r.returncode == 0) is may, r.stderr
