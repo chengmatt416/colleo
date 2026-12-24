@@ -56,6 +56,7 @@ DEFAULTS = {
     "walkie": "",
     "stop": "",  # the user's own, next to Esc twice
     "choreOrder": ["main"],
+    "choreModels": {},  # the model each helper uses for chores, by its id
     "paidFallback": False,
     "orbX": None,
     "dialogue": None,

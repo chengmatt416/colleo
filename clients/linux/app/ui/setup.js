@@ -1,14 +1,15 @@
 // The setup wizard, #setup on the windows' page (OnboardingView.swift and its steps):
-// agent, what is sent, permissions, voice, team, then an optional practice run.
+// agent, what is sent, permissions, voice, browser, team, then an optional practice run.
 
-const STEPS = ["agent", "share", "permissions", "voice", "team", "practice"];
-const TABS = [["agent", "Agent"], ["permissions", "Permissions"], ["voice", "Voice"], ["team", "Team"]];
-const PAGES_ = { agent: "Agent", share: "What is sent", permissions: "Permissions", voice: "Voice", team: "Team", practice: "Practice" };
+const STEPS = ["agent", "share", "permissions", "voice", "browser", "team", "practice"];
+const TABS = [["agent", "Agent"], ["permissions", "Permissions"], ["voice", "Voice"], ["browser", "Browser"], ["team", "Team"]];
+const PAGES_ = { agent: "Agent", share: "What is sent", permissions: "Permissions", voice: "Voice", browser: "Browser", team: "Team", practice: "Practice" };
 const COPY = {
   agent: ["Pick your agent", "It plans every step. Use an account already on this Mac, or set one up."],
   share: ["What is sent, and to whom", "Nothing leaves your Mac until you agree."],
   permissions: ["Let Colleo see, hear and act", "Allowed ones fold away. Each button opens the right place."],
   voice: ["Talk to it", "Pick a speech model to keep your voice on this Mac. Answers appear written on screen."],
+  browser: ["Give it a browser", "Optional, and recommended. Your team gets its own browser for websites."],
   team: ["Meet your team", "Colleagues do the real project work. Set them up one by one; one is enough to start."],
   practice: ["Try it safely", "Optional. A practice app, right here; nothing on your Mac is touched."],
 };
@@ -73,7 +74,7 @@ function byHand(open) {
             : h("div.row", text("key", "", () => save(), { secret: true, button: true, hint: T("Paste your {0} key", p.name), width: "fill", typed: (x) => { put.disabled = busy || !x.trim(); } }), put),
           check && check.state === "done" ? h("div.row", { role: "status" }, h("span.said" + (check.saves ? ".ok" : ""), sym(check.saves ? "checkmark.circle.fill" : "exclamationmark.triangle.fill", 12), check.words), ["unreachable", "refused"].includes(check.verdict) && (own.key || "").trim() ? quiet(T("Save without checking"), () => save(true), { accent: true }) : null) : null,
           h("p", T("Kept as {0} in your login keyring.", p.key))],
-        h("div.row", h("b", T("Model")), text("model", v.model, (m) => { delete own.model; set("model", m.trim()); }, { mono: true, width: 220 }), modelMenu()),
+        h("div.row", h("b", T("Model")), picker("setup", { sources: mainSources().filter((x) => x.id === p.name).map((x) => ({ ...x, ready: true })), source: p.name, model: v.model, width: 300, act: (source, m) => post("main_model", { source, model: m }) })),
         S.picks && S.picks.length ? h("small.picks", S.picks.map((t) => h("div", t))) : null,
         h("strong", dataLine(p.vendor === "ollama" ? [] : S.sendsTo))]) : null);
 }
@@ -115,12 +116,19 @@ const PERMS = { apps: ["hand.tap.fill", "Act"], screen: ["rectangle.dashed.badge
 const allowed = () => S.permissions.filter((p) => p.ok).length;
 const permissionArt = () => h("div.tiles", S.permissions.map((p) => h("div.tile" + (p.ok ? ".on" : ""), h("i", sym(PERMS[p.id][0], 26, "medium"), h("em", sym(p.ok ? "checkmark.circle.fill" : "circle", 18, "semibold"))), h("b", T(PERMS[p.id][1])))));
 
+// Background or Drive: who moves the pointer. Drive never starts unless the user picks it here or in Settings.
+function modeCard(mode, icon_) {
+  const on = (S.values.mode === "drive") === (mode === "drive"), [, title] = MODES.find(([m]) => m === mode);
+  return h("button" + (on ? ".on" : ""), { "aria-pressed": String(on), onclick: () => set("mode", mode), ...says(T(title), T(MODE_NOTES[mode])) }, h("i", sym(icon_, 16, "semibold")), h("span", h("b", T(title)), h("small", T(MODE_NOTES[mode]))));
+}
+
 function permissions() {
   const first = S.permissions.findIndex((p) => !p.ok);
   return [S.permissions.map((p, i) => p.ok
     ? h("div.perm.done", { "aria-label": T("{0}: allowed", p.name) }, h("i", sym(PERMS[p.id][0], 14, "semibold")), h("b", p.name), h("span.grow"), mark(true, T("Allowed")))
     : h("div.perm" + (i === first ? ".next" : ""), h("i", sym(PERMS[p.id][0], 17, "semibold")), h("span.grow", h("b", p.name), h("small", p.why)), mark(false, T(i === first ? "Next" : "Not yet")),
       p.act ? wide(T(p.act), () => post("permission", { id: p.id }), { first: i === first, label: p.act === "Allow" ? T("Allow {0}", p.name) : T("Open Settings") + ": " + p.name }) : null)),
+  h("div.howto", h("b.mid15", T("How should Colleo work?")), h("div", modeCard("background", "macwindow.on.rectangle"), modeCard("drive", "cursorarrow.motionlines"))),
   first < 0 ? null : h("p.later", T("Not now? Continue, and turn them on later in Settings > Safety & Privacy."))];
 }
 
@@ -141,11 +149,21 @@ function voice() {
     v.open ? h("div.keys.less", h("b", T("Or press")), cap(shown(v.open), true), h("small", T("to type from any app — no microphone needed."))) : null,
     h("section.six_", headline("Speech to text"), h("div.box", S.speech.map(model_),
       row("cloud", !computer, T("Cloud"), "", h("small.wraps", T("No download. Your voice goes with your request, to the companies you agreed to.")), !computer ? mark(true, T("In use")) : wide(T("Use"), () => set("speechModel", ""), { label: T("Use cloud speech to text"), hint: T("Sends your voice with your request instead of keeping it on this Mac") }))),
-    h("p", T(computer ? "Your voice stays on this Mac, so Live mode stays off. The text of what you say still goes to your model." : "Nothing downloads until you pick a model. You can continue without one and pick it later in Settings > Model & Voice."))),
+    h("p", T(computer ? "Your voice stays on this Mac, so Live mode stays off. The text of what you say still goes to your model." : "Nothing downloads until you pick a model. You can continue without one and pick it later in Settings > Voice."))),
     v.agyAsMainModel && (S.accounts.antigravity === "signed-in" || provider().vendor === "antigravity") ? h("div.box.agy", mini(26, "mic", "var(--ok)"), h("span.grow", h("b", T("AGY Live Voice Mode ready")), h("small.cap10", T("Uses your Antigravity subscription (antigravity-live:auto) with barge-in and zero API keys."))), mark(true, T("Zero key"))) : null,
     flick("Also speak replies", T("Off by default. Answers are always written on screen; this reads them out loud too."), v.voiceOn, (on) => set("voiceOn", on), "Turns spoken replies on or off. Answers stay written on screen either way."),
     v.voiceOn ? [h("div.row", pills(T("Reply voice"), [["system", T("On this Mac")], ["openai", "OpenAI"]], v.voiceEngine, (x) => set("voiceEngine", x)), wide(T("Play a test reply"), () => post("test_voice"), { icon: "speaker.wave.2.fill", hint: T("Speaks one sample line in the chosen voice. No microphone needed.") })),
       h("p", T(v.voiceEngine === "system" ? "Spoken on this Mac. Nothing leaves it." : S.keys.includes("OPENAI_API_KEY") ? "Each reply's text goes to OpenAI." : "Needs an OpenAI key. Until then it speaks on this Mac."))] : null];
+}
+
+// ---- 4. the browser: what it is good for, and one button
+
+function browserStep() {
+  const point = (sign, title, detail) => h("div.point", h("i", sym(sign, 14, "semibold")), h("span", h("b", T(title)), h("small", T(detail))));
+  return [browserCard(), h("div.points", point("bolt", "Faster on websites", "Colleo reads pages directly instead of looking at pictures of your screen."),
+    point("macwindow.on.rectangle", "Works in the background", "Your own browser and your mouse stay yours."),
+    point("hand.raised", "Asks before anything lasting", "Sending, buying, posting and deleting wait for your yes."),
+    point("lock", "Knows only what you give it", "It starts signed out. In Settings you can sign in, or copy single sign-ins from your browser."))];
 }
 
 // ---- practice: a small app drawn here; no model, no picture taken, nothing clicked
@@ -197,7 +215,7 @@ function practice() {
 // ---- the frame around the pages
 
 const colleagues_ = () => teamSetup({ hired: [...((S.team && S.team.colleagues) || []), ...(S.team && S.team.colleagues ? [] : S.values.teamDrafts)], ready: S.ready, problem: S.teamProblem }, toolList, again);
-const BODY = { agent, share, permissions, voice, team: colleagues_, practice };
+const BODY = { agent, share, permissions, voice, browser: browserStep, team: colleagues_, practice };
 const HERO = { share: [150, shareArt], permissions: [132, permissionArt], practice: [168, stage] };
 
 function setup() {
@@ -207,7 +225,7 @@ function setup() {
   const granted = allowed(), all = S.permissions.length, [title, subtitle] = id === "permissions" && granted === all ? ["All allowed", "Colleo can see, hear and act. Nothing more to do here."] : COPY[id];
   const main = T(id === "share" ? "I understand" : id === "practice" ? "Done" : "Continue"), hero = HERO[id];
   const about = id === "share" ? T("Agrees to what is sent and to whom, then goes on. Nothing is sent before this.") : id === "practice" ? T("Finishes setup. You can change all of this in Settings.") : T("Goes to {0}", T(PAGES_[STEPS[at + 1]]));
-  const skipTo = { agent: "share", voice: "team", team: "practice" }[id];
+  const skipTo = { agent: "share", voice: "browser", browser: "team", team: "practice" }[id];
   const more_ = wide(main, next, { first: true, off: id === "share" && S.values.captureMode === "app" && !S.values.privateApp, hint: about + " " + T("Return also does this.") });
   more_.dataset.main = "";
   // The next page comes in from the right while the last one leaves to the left; a redraw meanwhile goes on where they were.
@@ -220,7 +238,7 @@ function setup() {
   if (moves && own.moved.last) { own.moved.last.className = "steppage leaving"; own.moved.last.inert = true; own.moved.last.setAttribute("aria-hidden", "true"); own.moved.last.style.animationDelay = `${-gone}ms`; }
   return [moves ? own.moved.last : null, h("div.steppage" + (moves ? ".coming" : ""), { style },
     h("div.obtop", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("b", "Colleo"), h("span.grow"),
-      h("div.tabs", { role: "img", "aria-label": tab < 0 ? T("All four steps done. Practice, optional.") : T("Step {0} of {1}: {2}", tab + 1, 4, T(TABS[tab][1])) }, TABS.map(([, name], i) => h("span" + (i === tab ? ".on" : ""), (tab < 0 || i < tab) ? sym("checkmark", 10, "bold") : h("b", String(i + 1)), T(name))))),
+      h("div.tabs", { role: "img", "aria-label": tab < 0 ? T("All steps done. Practice, optional.") : T("Step {0} of {1}: {2}", tab + 1, TABS.length, T(TABS[tab][1])) }, TABS.map(([, name], i) => h("span" + (i === tab ? ".on" : ""), (tab < 0 || i < tab) ? sym("checkmark", 10, "bold") : h("b", String(i + 1)), T(name))))),
     hero ? h("div.hero", { "aria-hidden": "true", style: { height: `${hero[0]}px` } }, hero[1]()) : null,
     h("div.mid", h("h1", T(title)), h("p.sub", T(subtitle)), h("div.body." + id, BODY[id]())),
     h("div.foot_", at ? quiet(T("Back"), () => go(STEPS[at - 1]), { icon: "chevron.left", hint: T("Goes to the previous step. Esc also goes back.") }) : null, h("span.grow"),

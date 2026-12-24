@@ -931,8 +931,8 @@ def test_an_antigravity_plan_needs_the_risky_switch(tmp_path):
     a.do({"a": "agy_main", "on": True})
     assert a.settings["provider"] == "Antigravity plan" and "Antigravity plan" in names()
     assert a.brain_options()[1]["COLLEO_RISKY_AGY"] == "1"
-    a.do({"a": "router", "model": "auto-saver"})
-    assert a.settings["model"] == "auto-saver"
+    a.do({"a": "main_model", "source": "Antigravity plan", "model": "gemini-helium-low"})
+    assert a.settings["model"] == "gemini-helium-low"
     a.do({"a": "agy_main", "on": False})
     assert (a.settings["provider"], a.settings["model"]) == ("OpenAI", "gpt-6-luna")
     assert "COLLEO_RISKY_AGY" not in a.brain_options()[1]
@@ -945,7 +945,7 @@ def test_a_key_saved_on_the_demo_turns_its_provider_on(tmp_path):
     port.found = [{"data": [{"id": "gpt-6-luna"}, {"id": "text-embedding-3"}, {"id": "old-chat"}]}]
     a.key_changed("OPENAI_API_KEY")
     assert (a.settings["provider"], a.settings["model"]) == ("OpenAI", "gpt-6-luna")
-    assert [m["id"] for m in a.settings_view()["modelList"]] == ["gpt-6-luna", "old-chat"]
+    assert [m["id"] for m in a.settings_view()["lists"]["OpenAI"]] == ["gpt-6-luna", "old-chat"]
     port.saved = ("OPENAI_API_KEY", "GROQ_API_KEY")
     a.key_changed("GROQ_API_KEY")
     assert a.settings["provider"] == "OpenAI"
@@ -957,7 +957,7 @@ def test_whoever_takes_over_a_chore_is_named_to_the_user(tmp_path):
     assert [e["id"] for e in a.chores()[1]] == ["agent:claude", "ChatGPT plan"]
     a.do({"a": "chores", "ids": ["agent:claude", "main", "ChatGPT plan"]})
     env = a.brain_options()[1]
-    assert env["COLLEO_CHORE_ORDER"] == "agent:claude,openai:gpt-6-luna,chatgpt:default"
+    assert env["COLLEO_CHORE_ORDER"] == "agent:claude:haiku,openai:gpt-6-luna,chatgpt:default"
     assert env["COLLEO_CLAUDE_CHORES"] == "1" and "COLLEO_RISKY_CLAUDE" not in env
     a.connect()
     assert port.hello()["also"] == ["anthropic:claude", "chatgpt:default"]

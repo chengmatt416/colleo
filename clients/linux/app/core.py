@@ -249,15 +249,20 @@ class App(Choosing, Teaming, Wizard):
     def also(self):
         """Who else hears or sees something by these settings: the brain does not report them."""
         # An agent's own program answers under its maker's name.
-        makers = {"agent:agy": "antigravity:auto", "agent:claude": "anthropic:claude"}
-        specs = [makers.get(e["spec"], e["spec"]) for e in self.chores()[0] if e["id"] != "main"]
+        makers = {"agent:agy": "antigravity:agy", "agent:claude": "anthropic:claude"}
+        specs = [makers.get(e["id"], e["spec"]) for e in self.chores()[0] if e["id"] != "main"]
         live = self.live_provider
         return specs + ([live] if self.live_named and not live.startswith("voice:") else [])
 
     @property
     def missing_key(self):
-        key = models.provider(self.settings["provider"])[2]
-        return key if key and key not in (self.port.keys() or ()) else ""
+        """What the chosen model lacks, as the user reads it; "" when nothing."""
+        name, _, key, _, _ = models.provider(self.settings["provider"])
+        if key and key not in (self.port.keys() or ()):
+            return self.words("{0} needs a key. Paste it in Settings > Models.", name)
+        if models.spec(name, self.settings["model"]).endswith(":"):  # only the user chooses a model
+            return self.words("Choose a model for {0} in Settings > Models.", name)
+        return ""
 
     def brain_options(self):
         s = self.settings
@@ -284,7 +289,7 @@ class App(Choosing, Teaming, Wizard):
             return  # its app is being picked
         if self.missing_key and not self.looking and not (self.demo or {}).get("instant"):
             self.wanted.clear()
-            return self.show_problem(f"{self.settings['provider']} needs a key. Add it in Settings, Model & Voice.")
+            return self.show_problem(self.missing_key)
         self.status, self.note, self.desk_waits = "connecting", "Starting Colleo on this Mac", False
         self.hello = self.greeting()
         self.port.changed()
@@ -1079,7 +1084,7 @@ class App(Choosing, Teaming, Wizard):
                 self.connect()
                 return self.set_state("error", "Colleo is starting. Try again in a moment.")
             if self.ready.get("stt") in (None, "none", "off"):
-                return self.show_problem("Pick a speech model in Settings, Model & Voice, to talk to Colleo.")
+                return self.show_problem("Pick a speech model in Settings, Voice, to talk to Colleo.")
             self.port.quiet()
             self.listening = why
             self.port.microphone(True, why)
@@ -1203,6 +1208,8 @@ class App(Choosing, Teaming, Wizard):
             return self.act_provider(value) if value != self.settings["provider"] else None
         if key == "model":
             self.settings.set("pickedForMe", False)
+        if key == "mode" and value == "drive":
+            self.settings.set("driveConsent", True)  # choosing it is the yes
         if not self.settings.set(key, value):
             return
         if key == "driveConsent" and not value and self.settings["mode"] == "drive":

@@ -3,7 +3,7 @@ AppState's first look and dry run). The order of the pages is ui/setup.js."""
 
 import models
 
-STEPS = ("agent", "share", "permissions", "voice", "team", "practice")
+STEPS = ("agent", "share", "permissions", "voice", "browser", "team", "practice")
 TRY = "scroll down"  # the brain knows it without asking any model
 LOOK = "Find the most obvious button on screen and say what it does. Dry run: do not change anything."
 

@@ -29,7 +29,7 @@ PROVIDERS = [
     ("Vercel", "vercel", "AI_GATEWAY_API_KEY", "", "vercel.com/ai-gateway"),
     (HOSTED, "colleo", "", "z-ai/glm-5.3-flash", ""),
     ("Local", "ollama", "", "qwen3-vl:4b-instruct", ""),
-    (AGY, "antigravity", "", "auto", ""),
+    (AGY, "antigravity", "", "gemini-4-carbon-low", ""),
     (CHATGPT, "chatgpt", "", "default", ""),
     ("Demo", "fake", "", "demo", ""),
 ]
@@ -240,45 +240,54 @@ def model_list(answer):
     return sorted(out, key=lambda m: m["sees"] is not True)
 
 
-# ---- the Antigravity router (AntigravityPlan.swift)
+# ---- one name for a model and its thinking levels: pick.js (ModelFamily.swift)
 
-ROUTER = [
-    ("auto", "Auto · Balanced (Recommended)", "Hydrogen/Helium Low for fast actions, Carbon Low for visual grounding, Neon Medium/High for deep reasoning and recovery; adapts automatically as 5h/weekly quota drops."),
-    ("auto-max", "Auto · Max Capability", "Carbon Low for quick steps and Carbon High / Neon High for complex reasoning and Guide mode; steps down only when quota falls below 12%."),
-    ("auto-saver", "Auto · Quota Saver", "Keeps routine and standard turns on Hydrogen/Helium Low to stretch quota furthest, escalating to Carbon Low only on friction."),
-    ("gemini-4-carbon-low", "Pinned · Gemini Carbon (Low)", "Frontier visual comprehension with minimal thinking-token overhead on every turn."),
-    ("gemini-4-neon-medium", "Pinned · Gemini Neon (Medium)", "Flagship reasoning model on every turn; best accuracy, higher quota use."),
-    ("gemini-4-neon-high", "Pinned · Gemini Neon (High)", "Deep flagship reasoning on every turn."),
-    ("gemini-helium-low", "Pinned · Gemini Helium (Low)", "Fast high-efficiency execution model available on every Antigravity tier."),
-    ("gemini-4-hydrogen-low", "Pinned · Gemini Hydrogen (Low)", "Fastest response and lowest quota cost per turn."),
-    ("gemini-pro-orchestrator-neon", "Pinned · Orchestrator (Neon)", "Antigravity's built-in Neon planner paired with a fast executor."),
-]  # fmt: skip
+
+def named(model):
+    """Colleo never changes models by itself: a setting from when it could ("auto",
+    "auto-max", "auto-saver") becomes one model the user sees and can change."""
+    m = model.strip().lower()
+    return provider(AGY)[3] if m in ("", "default", "demo") or m.startswith("auto") else model
 
 
 # ---- who does chores (ChoreOrder.swift)
 
-AGENTS = {"agent:agy": ("AGY", "antigravity:auto"), "agent:claude": ("Claude Code", "claude-plan:haiku")}
+# (title, what a spec of the RISKY way begins with, the model it starts on)
+AGENTS = {
+    "agent:agy": ("AGY", "antigravity:", "gemini-helium-low"),
+    "agent:claude": ("Claude Code", "claude-plan:", "haiku"),
+}
 
 
-def chores(order, name, model, keys, ready=(), risky=(), hosted=False, planner=False):
+def chores(order, name, model, keys, ready=(), risky=(), hosted=False, planner=False, own=None):
     """Who can take a chore: (chosen in order, the others). The main model always stays.
-    `ready`: the tools signed in here ("codex", "claude", "agy"). A chosen one stays until it says otherwise."""
+    `ready`: the tools signed in here ("codex", "claude", "agy"). A chosen one stays until it says otherwise.
+    `own`: the model the user gave each helper, by its id."""
+    own = own or {}
 
     def entry(ident, p, m):
         paid = bool(p[2])
         detail = "API key, costs money" if paid else "On this Mac" if p[1] == "ollama" else "Included in your plan"
-        return {"id": ident, "title": p[0], "detail": detail, "spec": spec(p[0], m), "paid": paid, "connection": None}
+        return {
+            "id": ident,
+            "title": p[0],
+            "detail": detail,
+            "spec": spec(p[0], m),
+            "paid": paid,
+            "model": m,
+            "connection": None,
+        }
 
     have = [entry("main", provider(name), model)]
-    for ident, (title, fast) in AGENTS.items():
+    for ident, (title, risk, first) in AGENTS.items():
         if ident in order or ident.removeprefix("agent:") in ready:
-            on = ident in risky
-            have.append({"id": ident, "title": title, "detail": "Included in your plan", "spec": fast if on else ident,
-                         "paid": False, "connection": "RISKY" if on else "STABLE"})  # fmt: skip
+            on, m = ident in risky, own.get(ident) or first
+            have.append({"id": ident, "title": title, "detail": "Included in your plan", "spec": (risk if on else ident + ":") + m,
+                         "paid": False, "model": m, "connection": "RISKY" if on else "STABLE"})  # fmt: skip
     for p in offered(planner, hosted):
         works = p[0] in order or "codex" in ready if p[1] == "chatgpt" else not p[2] or p[2] in keys
         if p[0] != name and p[3] and p[1] not in ("ollama", "fake") and works:
-            have.append(entry(p[0], p, p[3]))
+            have.append(entry(p[0], p, own.get(p[0]) or p[3]))
     ids = order if "main" in order else [*order, "main"]
     chosen = [next(e for e in have if e["id"] == i) for i in dict.fromkeys(ids) if any(e["id"] == i for e in have)]
     return chosen, [e for e in have if e not in chosen]
@@ -290,10 +299,10 @@ def chore_env(chosen, pay, planner):
     env = {}
     if any(e["id"] != "main" for e in chosen):
         env = {"COLLEO_CHORE_ORDER": ",".join(specs), "COLLEO_PAID_FALLBACK": "yes" if pay else "ask"}
-        if "agent:claude" in specs:
+        if any(x.startswith("agent:claude") for x in specs):
             env["COLLEO_CLAUDE_CHORES"] = "1"
-        if "claude-plan:haiku" in specs:
+        if any(x.startswith("claude-plan:") for x in specs):
             env["COLLEO_RISKY_CLAUDE"] = "1"
-    if planner or (env and "antigravity:auto" in specs):
+    if planner or any(e["id"] == "agent:agy" and e["connection"] == "RISKY" for e in chosen):
         env["COLLEO_RISKY_AGY"] = "1"
     return env

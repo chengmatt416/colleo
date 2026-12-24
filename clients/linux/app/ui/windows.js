@@ -34,8 +34,10 @@ function segs(options, value, act, why, notes = {}, kind = "") {
 function menu(options, value, act, width = 190, o = {}) {
   const all = options.flatMap((x) => (Array.isArray(x[1]) ? x[1] : [x])), now = all.find(([v]) => v === value);
   const pick = ([v, title]) => h("option", { value: v, selected: v === value }, title);
-  return h("label.pop" + (o.mono ? ".mono" : "") + (o.bare ? ".bare" : ""), { style: width ? { width: `${width}px` } : {} }, h("span", now ? now[1] : o.say || ""), sym("chevron.up.chevron.down", 10, "semibold"),
+  // The system's pop-up button: as wide as its text, in the middle of the room it was given.
+  const e = h("label.pop" + (o.mono ? ".mono" : "") + (o.bare ? ".bare" : ""), h("span", now ? now[1] : o.say || ""), o.down ? sym("chevron.down", 8.5, "bold") : sym("chevron.up.chevron.down", 10, "semibold"),
     h("select", { "aria-label": o.label ? T(o.label) : null, title: o.hint || null, onchange: (e) => act(e.target.value) }, now ? null : h("option", { value: "", selected: true, disabled: true }, o.say || ""), options.map((x) => (Array.isArray(x[1]) ? h("optgroup", { label: x[0] }, x[1].map(pick)) : pick(x)))));
+  return width ? h("span.popframe", { style: { width: `${width}px` } }, e) : e;
 }
 // A text the user types: it stays while the window is redrawn, and counts on Return or when it is left.
 function text(key, value, act, o = {}) {
@@ -58,15 +60,18 @@ const MODES = [["dry-run", "Dry-run"], ["background", "Background"], ["drive", "
 const MODE_NOTES = { "dry-run": "Shows what it would do. Nothing is clicked.", background: "Acts in your apps while you keep working. Your pointer stays put.", drive: "Uses your real mouse and keyboard. Move to take over.", guide: "Explains, points and draws. You do the clicking; it never acts." };
 const PANES = [
   ["general", "General", "How Colleo works for you."],
-  ["model", "Model & Voice", "What thinks, listens and speaks."],
+  ["models", "Models", "You choose who thinks with which model."],
+  ["voice", "Voice", "How Colleo listens and speaks."],
   ["safety", "Safety & Privacy", "When Colleo asks you, and what this computer lets it do."],
   ["colleagues", "Colleagues", "Who works on your projects, and with which tool."],
+  ["browser", "Browser", "Where your team works on websites."],
   ["phone", "Phone & iPad", "Your team in your pocket, wherever you are."],
   ["memory", "Memory", "What Colleo remembers about you."],
   ["screens", "Screens", "What each of your screens is for."],
   ["shortcuts", "Shortcuts", "Global keys to summon, talk, or stop."],
 ];
-const ICONS = { general: "slider.horizontal.3", model: "sparkles", safety: "shield", colleagues: "person.2", phone: "ipad.and.iphone", memory: "brain", screens: "display.2", shortcuts: "command" };
+const RARE = 7; // from here on behind "More": rarely needed
+const ICONS = { general: "slider.horizontal.3", models: "sparkles", voice: "waveform", browser: "globe", safety: "shield", colleagues: "person.2", phone: "ipad.and.iphone", memory: "brain", screens: "display.2", shortcuts: "command" };
 
 const provider = () => S.providers.find((p) => p.name === S.values.provider) || S.providers[0];
 const onPlan = () => ["chatgpt", "antigravity", "colleo"].includes(provider().vendor);
@@ -75,10 +80,10 @@ function general() {
   const v = S.values;
   return [
     card(h("div.line.brainline", mini(28, "cursor", { connected: "var(--ok)", unreachable: "var(--cutaway)" }[S.status]), h("span.what", h("b", `${v.provider} · ${v.model}`), h("small.short", T(STATUS[S.status]) + (S.note ? ` — ${S.note}` : ""))),
-      h("span.val", btn("Change…", () => { own.pane = "model"; again(); })))),
+      h("span.val", btn("Change…", () => { own.pane = "models"; again(); })))),
     sect("Control", card(
-      line("Input mode", null, segs(MODES, v.mode, (m) => set("mode", m), v.driveConsent ? {} : { drive: T("Turn on Allow Drive mode in Safety & Privacy first") }, MODE_NOTES, ".tray")),
-      h("div.line.speed", h("span.what", T("Speed")), h("span.val", h("small", T("Careful")), h("span.notched", h("input", { type: "range", min: "0", max: "1", step: "0.5", value: String(v.speed), "aria-label": T("Speed"), onchange: (e) => set("speed", Number(e.target.value)) }), [4, 60, 115].map((x) => h("i", { style: { left: `${x}px` } }))), h("small", T("Fast")))),
+      line("Input mode", null, segs(MODES, v.mode, (m) => set("mode", m), null, MODE_NOTES, ".tray")),
+      h("div.line.speed", h("span.what", T("Speed")), h("span.val", h("small", T("Careful")), h("span.notched", h("input", { type: "range", min: "0", max: "1", step: "0.5", value: String(v.speed), "aria-label": T("Speed"), style: { "--at": v.speed }, oninput: (e) => e.target.style.setProperty("--at", e.target.value), onchange: (e) => set("speed", Number(e.target.value)) }), [0, .5, 1].map((x, i) => i !== v.speed * 2 && h("i", { style: { left: `${9 + 100 * x}px` } }))), h("small", T("Fast")))),
       flip("Open Colleo at login", null, S.login, (on) => post("login", { on })),
       line("Language", null, menu([["", T("Same as this Mac")], ...S.languages], v.language, (c) => set("language", c), 0, { label: "Language" })))),
     more("general",
@@ -110,26 +115,14 @@ const quotaBar = (label, left) => { const n = Math.round(left * 100); return h("
 function plan(cli) {
   const codex = cli === "codex", on = provider().vendor === (codex ? "chatgpt" : "antigravity"), use = (x) => post("plan_use", { cli, on: x });
   if (!own.looked) { own.looked = true; post("accounts", { quota: true }); }
-  const known = S.router.find((r) => r.id === (S.values.model || "auto").toLowerCase());
   return h("div.stack.inset" + (codex ? ".codex" : ""),
     h("button.tickbox", { role: "checkbox", "aria-checked": String(on), disabled: !on && !ok(cli), onclick: () => use(!on) }, h("i", on ? sym("checkmark", 9, "heavy") : null), T(codex ? "Use my ChatGPT plan" : "Use my Antigravity plan")),
     h("p.p2", T(codex ? "Plans with your ChatGPT plan through the Codex CLI you signed in with. No API key; Colleo only runs the CLI and never reads your Codex sign-in."
-      : "Plans with your Antigravity subscription through the agy CLI, with Quota-Smart Auto Routing across Hydrogen, Helium, Carbon and Neon. No API key.")),
-    codex ? null : h("div.sunk", h("div.val", heavySmall("Auto Router"), menu([...S.router.map((r) => [r.id, T(r.title)]), ...(known ? [] : [["", T("Custom ({0})", S.values.model)]])], known ? known.id : "", (m) => m && post("router", { model: m }), 280, { label: "Auto Router" })),
-      h("p.cap11", known ? T(known.detail) : T('Pinned to Antigravity model "{0}".', S.values.model))),
+      : "Plans with your Antigravity subscription through the agy CLI, always with the model you choose. No API key.")),
     !codex && S.quota && ok(cli) ? h("div.sunk.five", h("div.val", h("span.cap11.gauge", sym("gauge.with.dots.needle.67percent", 11, "medium"), T("Antigravity Gemini Quota")), S.quotaBusy ? spin() : small("Refresh", () => post("quota"))),
       S.quota["5h"] === null ? null : quotaBar("5-hour window", S.quota["5h"]), S.quota.weekly === null ? null : quotaBar("Weekly window", S.quota.weekly)) : null,
     h("div.val.signline" + (ok(cli) ? ".fine" : ""), sym(ok(cli) ? "checkmark.circle.fill" : "info.circle", 11), h("span.cap11", S.signText[cli]), small("Check again", () => post("accounts", { quota: true }))),
     signIn(cli));
-}
-const heavySmall = (text) => h("b.label12", T(text));
-
-// The service's own models, the ones that read the screen first.
-function modelMenu() {
-  const list = S.modelList, sees = list.filter((m) => m.sees), rest = list.filter((m) => !m.sees), of = (all) => all.map((m) => [m.id, m.id]);
-  if (own.listed !== S.values.provider) { own.listed = S.values.provider; post("models"); }
-  if (!list.length) return null;
-  return menu([...(sees.length ? [[T("Reads the screen"), of(sees.slice(0, 80))]] : []), ...(rest.length ? [[T(sees.length ? "Text only, or not stated" : "Models"), of(rest.slice(0, 60))]] : [])], null, (m) => { delete own.model; set("model", m); }, 0, { say: T("Choose"), label: "Choose a model", hint: T("Models from {0}", S.values.provider) });
 }
 
 function riskRow(title, name, warning, on, act) {
@@ -152,20 +145,72 @@ function apiKey() {
   return sect("API key (in your keyring)", card(h("div.line.keyline", menu(S.keyNames.map((k) => [k, k]), name, (k) => { delete own["key-" + name]; delete own["replace-" + name]; own.account = k; again(); }, 170, { mono: true, label: "Key" }), keyRow(name))));
 }
 
+// A job on the left, who does it on the right (RoleRow).
+const role = (title, text, ...val) => h("div.line.role", h("span.what", T(title), text ? h("small", T(text)) : null), val);
+const mainSources = () => S.sources.map((x) => ({ ...x, families: families(x.engine ? teamModels(x.engine) : S.lists[x.id]) }));
+
 function chores() {
   const list = S.chores, order = list.map((c) => c.id), put = (ids) => post("chores", { ids });
   const swap = (i, by) => { const o = [...order]; o.splice(i + by, 0, ...o.splice(i, 1)); put(o); };
   const step = (sign, title, on, act) => h("button.pm", { "aria-label": title, title, disabled: !on, onclick: act }, sym(sign, 11, "semibold"));
+  const helper = (c) => { const engine = { "agent:agy": "agy", "agent:claude": "claude", "ChatGPT plan": "codex" }[c.id]; return { id: c.id, title: c.title, note: c.detail, families: families(engine ? teamModels(engine) : S.lists[c.id]), typed: !engine, ready: true }; };
   if (!own.looked) { own.looked = true; post("accounts"); }
   return sect("Who does chores", card(
     list.map((c, i) => h("div.line.chore", h("span.what", h("span", c.title, c.connection ? h("em.kind" + (c.connection === "RISKY" ? ".risk" : ""), T(c.connection)) : null), h("small", T(c.detail))),
+      c.id === "main" ? h("span.thatone", modelIn(mainSources().find((x) => x.id === S.values.provider), S.values.model) || S.values.model) : picker("chore-" + c.id, { sources: [helper(c)], source: c.id, model: c.model, width: 190, act: (_, m) => post("chore_model", { id: c.id, model: m }) }),
       list.length > 1 ? [step("chevron.up", T("Move {0} up", c.title), i > 0, () => swap(i, -1)), step("chevron.down", T("Move {0} down", c.title), i < list.length - 1, () => swap(i, 1))] : null,
       c.id === "main" ? null : step("xmark", T("Remove {0}", c.title), true, () => put(order.filter((x) => x !== c.id))))),
     S.moreChores.length ? h("div.line.chore", h("span.what", h("small", T(list.length > 1 ? "The first one works. The next takes over when a plan is used up." : "Add another plan or key to take over when this one is used up."))),
-      menu(S.moreChores.map((c) => [c.id, c.title]), null, (id) => put([...order, id]), 80, { say: T("Add"), label: "Add" }))
+      menu(S.moreChores.map((c) => [c.id, c.title]), null, (id) => put([...order, id]), 0, { say: T("Add"), label: "Add", down: true }))
       : list.length === 1 ? h("div.line.chore", h("span.what", h("small", T("Sign in to AGY or Claude Code, or save an API key, to let another one take over.")))) : null,
     list.slice(1).some((c) => c.paid) ? line("Before using a paid key", null, pills("Before using a paid key", [[false, "Ask me"], [true, "Just use it"]], S.values.paidFallback, (x) => set("paidFallback", x))) : null));
 }
+
+const people = () => (S.team && S.team.colleagues) || [];
+// It holds at once, also in the middle of a step.
+const works = (c, engine, model) => { if (engine !== c.engine || model !== (c.model || "")) team("colleague.save", { colleague: { id: c.id, name: c.name, engine, model } }); };
+const engineOf = (key, c) => picker(key, { sources: toolSources(), source: c.engine || "", model: c.model || "", act: (e, m) => works(c, e, m) });
+// Who goes on when a colleague's plan is used up.
+const spare = (key, c) => picker(key, { sources: [{ id: "", title: "Ask me", note: "Nothing changes without you", families: [], own: true, ready: true }, ...toolSources()], source: c.spare || "", model: c.spare_model || "",
+  act: (e, m) => team("colleague.save", { colleague: { id: c.id, name: c.name, spare: e, spare_model: e ? m : "" } }) });
+
+function teamModelsCard() {
+  const all = people(), first = all[0], same = all.every((c) => c.engine === first.engine && (c.model || "") === (first.model || ""));
+  const mixed = { id: "", title: "Different models", note: "Each colleague as chosen below", families: [], own: true, ready: true };
+  return card(all.length ? null : h("div.line", h("span.what", h("small", T("No colleagues yet. Add one under Colleagues.")))),
+    all.length > 1 ? role("Everyone", "One choice for the whole team. You can still change each colleague, or a single step in a plan.", picker("everyone", { sources: [...(same ? [] : [mixed]), ...toolSources()], source: same ? first.engine || "" : "", model: same ? first.model || "" : "", act: (e, m) => { if (e) all.forEach((c) => works(c, e, m)); } })) : null,
+    all.map((c) => h("div.line.member", h("div", orb(c.color, 26), h("span.what", c.name, c.role ? h("small", c.role) : null), engineOf("team-" + c.id, c)), h("div", h("small", T("When that plan is used up")), spare("spare-" + c.id, c)))));
+}
+
+const CARE = { fast: "Each step counts only when its own test passes on this Mac. Nobody else looks at it.", thorough: "The coordinator also tests after every finished step. Best result, and it uses the most of your plan.",
+  balanced: "Each step needs a passing test, and at the end the coordinator tries everything you asked for and sends back what is missing." };
+function coordinator() {
+  const now = { care: "balanced", engine: "", model: "", ...((S.team && S.team.coordinator) || {}) }, save = (o) => team("coordinator", { coordinator: { ...now, ...o } });
+  return card(role("Coordinator", "Did none of the work and believes nobody. A different model than your team's finds more.",
+    picker("coordinator", { sources: [{ id: "", title: "Same as the team", note: "The first colleague's model", families: [], own: true, ready: true }, ...toolSources()], source: now.engine, model: now.model, act: (e, m) => save({ engine: e, model: e ? m : "" }) })),
+    h("div.line.care", h("div", h("span.what", T("How carefully")), pills("How carefully", [["fast", "Fast"], ["balanced", "Balanced"], ["thorough", "Thorough"]], now.care, (care) => save({ care }))), h("small", T(CARE[now.care] || CARE.balanced))));
+}
+
+function modelsPane() {
+  const v = S.values, vendor = provider().vendor;
+  return [
+    S.offer && vendor === "fake" ? card(h("div.line", h("span.what", { style: { "font-weight": "400", "--w": "0px" } }, S.offer.note), S.offer.provider ? btnSaid(S.offer.title, () => post("offer")) : null)) : null,
+    sect("Colleo itself", card(
+      role("Plans, answers and uses your Mac", "The model you talk to.", picker("main", { sources: mainSources(), source: v.provider, model: v.model, act: (source, m) => post("main_model", { source, model: m }) })),
+      line("Status", null, tag(S.status === "connected", "Connected", STATUS[S.status]), S.status === "unreachable" ? btn("Retry", () => post("connect")) : null),
+      vendor === "colleo" ? h("div.inset", h("p.included", S.included || T("Included in your Colleo plan."))) : vendor === "chatgpt" ? plan("codex") : vendor === "antigravity" ? plan("antigravity") : null)),
+    chores(),
+    sect("Your team", teamModelsCard()),
+    sect("Who checks the work", coordinator()),
+    onPlan() ? null : apiKey(),
+    more("models",
+      onPlan() ? apiKey() : null,
+      riskRow("Faster connection to Claude Code", "RISKY", "For power users only. Colleo asks your Claude plan for every step itself, which is about a third faster. Anthropic does not clearly allow this and could limit or close your account. You use it at your own risk. Off: the STABLE connection.", S.risky.includes("agent:claude"), (on) => post("risky", { id: "agent:claude", on })),
+      riskRow("Direct connection to AGY", "RISKY", "For power users only. Colleo asks your Google plan for every step itself. Google's terms do not allow this and it can suspend your Google account. It is hardly faster than STABLE. You use it at your own risk. Off: the STABLE connection.", S.risky.includes("agent:agy"), (on) => post("risky", { id: "agent:agy", on })),
+      riskRow("Use AGY as the main model", "SUPER RISKY", "Google allows an Antigravity plan only in its own tools. Using it here can get your Google account suspended, with everything in it. A Gemini API key does the same job without this risk.", v.agyAsMainModel, (on) => post("agy_main", { on }))),
+  ];
+}
+const btnSaid = (title, act) => h("button.btn.go", { onclick: act }, title);
 
 function speech() {
   return S.speech.map((m) => {
@@ -178,32 +223,79 @@ function speech() {
   });
 }
 
-function model() {
-  const v = S.values, vendor = provider().vendor;
+function voicePane() {
+  const v = S.values;
   return [
-    S.offer && vendor === "fake" ? card(h("div.line", h("span.what", { style: { "font-weight": "400" } }, S.offer.note), S.offer.provider ? btnSaid(S.offer.title, () => post("offer")) : null)) : null,
-    sect("Model", card(
-      line("Provider & model", null, menu(S.providers.map((p) => [p.name, p.vendor === "antigravity" ? T("{0} (SUPER RISKY)", p.name) : p.name]), v.provider, (p) => { delete own.model; delete own.account; own.looked = false; set("provider", p); }, 130, { label: "Provider & model" }), text("model", v.model, (m) => { delete own.model; set("model", m.trim()); }, { mono: true, width: 130 }), modelMenu()),
-      line("Status", null, tag(S.status === "connected", "Connected", STATUS[S.status]), S.status === "unreachable" ? btn("Retry", () => post("connect")) : null),
-      vendor === "colleo" ? h("div.inset", h("p.included", S.included || T("Included in your Colleo plan."))) : vendor === "chatgpt" ? plan("codex") : vendor === "antigravity" ? plan("antigravity") : null)),
-    chores(),
-    onPlan() ? null : apiKey(),
-    v.agyAsMainModel && (ok("antigravity") || vendor === "antigravity") ? card(h("div.line.agyline", mini(26, "mic", "var(--ok)"), h("span.what", h("b", T("AGY voice ready")), h("small", T("Talk any time, also while it works. Your plan, no API key."))), tag(true, "Zero key"))) : null,
+    v.agyAsMainModel && (ok("antigravity") || provider().vendor === "antigravity") ? card(h("div.line.agyline", mini(26, "mic", "var(--ok)"), h("span.what", h("b", T("AGY voice ready")), h("small", T("Talk any time, also while it works. Your plan, no API key."))), tag(true, "Zero key"))) : null,
     sect("Voice", card(
       line("Microphone", null, menu([["", T("System default")], ...S.microphones.map((m) => [m.id, m.name])], v.microphone, (m) => set("microphone", m), 190, { label: "Microphone" })),
       toggle("Speak replies out loud", null, "voiceOn"))),
-    v.voiceSource === "computer" ? sect("Speech to text", card(speech())) : null,
-    more("model", card(
+    more("voice", card(
       line("Turn speech into text", null, pills("Turn speech into text", [["computer", "On this Mac"], ["provider", "Send to provider"]], v.voiceSource, (x) => set("voiceSource", x))),
       toggle("Keep voice on this Mac", null, "voiceLocal"),
       v.voiceOn ? line("Reply voice", null, pills("Reply voice", [["system", "Mac"], ["openai", "OpenAI"]], v.voiceEngine, (x) => set("voiceEngine", x)), btn("Test", () => post("test_voice"))) : null),
-    onPlan() ? apiKey() : null,
-    riskRow("Faster connection to Claude Code", "RISKY", "For power users only. Colleo asks your Claude plan for every step itself, which is about a third faster. Anthropic does not clearly allow this and could limit or close your account. You use it at your own risk. Off: the STABLE connection.", S.risky.includes("agent:claude"), (on) => post("risky", { id: "agent:claude", on })),
-    riskRow("Direct connection to AGY", "RISKY", "For power users only. Colleo asks your Google plan for every step itself. Google's terms do not allow this and it can suspend your Google account. It is hardly faster than STABLE. You use it at your own risk. Off: the STABLE connection.", S.risky.includes("agent:agy"), (on) => post("risky", { id: "agent:agy", on })),
-    riskRow("Use AGY as the main model", "SUPER RISKY", "Google allows an Antigravity plan only in its own tools. Using it here can get your Google account suspended, with everything in it. A Gemini API key does the same job without this risk.", v.agyAsMainModel, (on) => post("agy_main", { on }))),
+    // Linux has no speech recognition of its own, so the models for it are chosen here.
+    v.voiceSource === "computer" ? sect("Speech to text", card(speech())) : null),
   ];
 }
-const btnSaid = (title, act) => h("button.btn.go", { onclick: act }, title);
+
+// ---- the browser plugin (BrowserPlugin.swift); the same card in setup and here
+
+const web = (what, more_) => post("browser", { what, ...more_ });
+const lookAtBrowser = () => { if (!own.webLooked) { own.webLooked = true; if (S.browser.work === null) web("refresh"); } };
+const webIdle = () => S.browser.work === null;
+
+function browserCard() {
+  const s = S.browser, loading = typeof s.work === "number";
+  lookAtBrowser();
+  const line_ = !s.supported ? T("Not available for this computer yet.") : loading ? T("Downloading. You can go on meanwhile.") : s.work === "changing" ? T("Changing the engine. Your sign-ins move along.")
+    : s.ready ? T(s.update ? "A newer version is ready to install." : "Installed. Your team uses it for websites.") : s.size_mb ? T("Recommended. About {0} MB, from Ardia and Colleo.", s.size_mb) : T("Recommended. Downloaded once.");
+  return h("div.cardbox.webcard", h("div", h("i.webmark", { "aria-hidden": "true" }, sym("globe", 17, "semibold")), h("span", h("b", T("Colleo Browser")), h("small", line_)),
+    loading ? h("button.quiet", { onclick: () => web("cancel"), title: T("Stops the download") }, T("Cancel")) : !s.supported ? null : s.ready && !s.update ? tag(true, "Ready")
+      : btn(s.update ? "Update" : "Install", () => web("install"), "go", { disabled: !webIdle(), title: T("Downloads the browser your team uses for websites") })),
+    s.webkit && !s.ready && webIdle() ? h("button.quiet", { onclick: () => web("core", { core: "webkit" }), title: T("Uses the engine that is already on this Mac") }, T("Use the lighter WebKit version instead, without a download")) : null,
+    loading ? h("span.bar", { role: "progressbar", "aria-label": T("Download progress"), "aria-valuenow": String(Math.round(s.work * 100)) }, h("i", { style: { width: `${s.work * 100}%` } })) : null,
+    s.problem ? h("p.warn", { role: "status" }, T(s.problem)) : null);
+}
+
+const choice = (on, title, detail, enabled, take) => h("button.line.choice" + (enabled ? "" : ".off"), { "aria-pressed": String(on), disabled: !enabled || !webIdle(), onclick: () => { if (!on) take(); } }, sym(on ? "checkmark.circle.fill" : "circle", 16, "regular"), h("span.what", T(title), h("small", detail)));
+
+function transfer() {
+  const s = S.browser, picked = keep("webPicked", []), end = () => { delete own.webPicked; delete own.websearch; web("end"); };
+  const quit = (title) => h("button.quiet", { onclick: end }, T(title));
+  if (s.copied) return [h("b.done_", sym("checkmark.circle.fill", 13, "semibold"), T("Done")), h("p", T("Copied: {0}. A few websites may still ask you to sign in again.", s.copied.join(", "))), btn("Close", end)];
+  if (!s.source) return [h("b", T(s.sources.length ? "Copy from which browser?" : "No browser was found that Colleo can copy from. Firefox is not supported.")),
+    s.sources.map((x) => h("button.sourceline", { disabled: !webIdle(), onclick: () => { own.webPicked = []; web("look", { id: x.id }); } }, x.name, sym("chevron.right", 13))), quit("Cancel")];
+  const find = (own.websearch || "").toLowerCase(), shown_ = s.sites.filter((x) => x.toLowerCase().includes(find));
+  return [h("b", T("Which websites may your team use as you?")), h("p", T("Choose only what a task needs. Better leave out your bank and your main email.")),
+    h("input.field", { type: "text", "data-key": "websearch", placeholder: T("Search websites"), "aria-label": T("Search websites"), value: own.websearch || "", oninput: (e) => { own.websearch = e.target.value; again(); } }),
+    h("div.sites.list", shown_.map((x) => { const on = picked.includes(x); return h("button", { "aria-pressed": String(on), onclick: () => { own.webPicked = on ? picked.filter((y) => y !== x) : [...picked, x]; again(); } }, sym(on ? "checkmark.square.fill" : "square", 13, "regular"), x); })),
+    h("div.val", btnSaid2(T("Copy {0} sign-ins", picked.length), () => web("copy", { sites: picked }), !picked.length || !webIdle()), quit("Cancel"), s.work === "busy" ? spin() : null),
+    h("small", T("Your keyring may then ask for your password to open the key of {0}. Colleo never sees that password. Nothing changes in {0}.", s.source.name))];
+}
+const btnSaid2 = (title, act, off) => h("button.btn.go", { onclick: act, disabled: off }, title);
+
+function browserPane() {
+  const s = S.browser, off = !webIdle(), button = (title, act, look = "") => btn(title, act, look, { disabled: off }), auto = !!s.picks, text_ = (t, ...p) => h("p.faint.cap10", T(t, ...p));
+  const use = (id, title, detail, enabled) => choice(s.use === id, title, T(detail), enabled, () => web("use", { use: id }));
+  const open_ = s.ready && s.use === "own" && !s.sources;
+  return [browserCard(), s.sources ? sect("Copy sign-ins", h("div.cardbox.transfer", transfer())) : null,
+    s.supported && !s.sources ? sect("Which browser your team uses", card(use("own", "Colleo Browser", "Its own browser in the background, apart from yours.", s.ready),
+      use("ardia", "My Ardia", "Works in the Ardia browser you use, with your sign-ins there. Allow the ardia command in Ardia's settings first.", true), use("off", "None", "Websites are used on your screen, like any other app.", true))) : null,
+    open_ && s.webkit ? sect("Engine", card(choice(auto, "Automatic", T("Your team picks the engine for each website and keeps your sign-ins in both."), true, () => web("core", { core: "auto" })),
+      choice(!auto && s.core !== "webkit", "Chromium", T("Works with the most websites.") + (s.chromium ? "" : " " + T("About {0} MB to download.", s.size_mb)), true, () => web("core", { core: "chromium" })),
+      choice(!auto && s.core === "webkit", "WebKit", T("Already on this Mac, and uses much less memory. A few websites may behave differently."), true, () => web("core", { core: "webkit" }))),
+      text_("Your sign-ins move along when you change the engine. Pages rest while nobody uses them, to save memory and battery.")) : null,
+    open_ ? sect("Websites you are signed in to", card(s.window ? line("Close the window when you have finished, so your team can go on.", null, button("Done", () => web("hide"), "go"))
+      : [line("Sign in yourself, in a window nobody else can see or steer", null, button("Sign in…", () => web("sign-in"))),
+        line("Import from another browser: bookmarks, history, passwords and sign-ins", null, button("Import…", () => web("import"))),
+        line("Copy single sign-ins from your browser", null, button("Choose…", () => { own.webPicked = []; web("transfer"); }))]),
+      s.window ? text_("To import, choose Import from Another Browser in Ardia's menu while the window is in front.") : null,
+      s.copied ? text_("Copied: {0}. A few websites may still ask you to sign in again.", s.copied.join(", ")) : null,
+      text_("Your team can use every website you are signed in to here. Sign-ins stay in a private folder on this Mac, not in the keyring. Encrypt your disk so nobody can read them from it.")) : null,
+    open_ ? more("browser", card(line("Forget all sign-ins", null, button(own.webForget ? "Forget now" : "Forget…", () => { if (own.webForget) web("forget"); own.webForget = !own.webForget; again(); })),
+      line("Remove the browser and its sign-ins", null, button("Remove", () => web("remove"))))) : null];
+}
 
 // Off and dim, with the reason under it, while no model on this computer can do it.
 function smart(v) {
@@ -218,8 +310,7 @@ function safety() {
       v.confirmRisky ? smart(v) : null)),
     sect("Permissions", card(S.permissions.map((p) => h("div.line", { title: p.why || null }, h("span.what", p.name), h("span.val.ten", tag(p.ok, "Allowed", "Not yet"), p.act ? btn(p.act, () => post("permission", { id: p.id }), p.ok ? "" : "go") : null))))),
     more("safety",
-      card(line("Wait for my answer", null, h("span.mono.secs", `${v.countdown} s`), stepper(v.countdown, "Wait for my answer", 30, 120, 30, (n) => set("countdown", n))),
-        toggle("Allow Drive mode", S.stopKey ? T("Uses your real pointer & keyboard. {0} stops it.", S.stopKey) : "Uses your real pointer & keyboard. Press Esc twice to stop.", "driveConsent")),
+      card(line("Wait for my answer", null, h("span.mono.secs", `${v.countdown} s`), stepper(v.countdown, "Wait for my answer", 30, 120, 30, (n) => set("countdown", n)))),
       sect("Screen sharing & memory", card(
         line("Share", null, pills("Share", [["screen", "Whole screen"], ["app", "One app"]], v.captureMode, (x) => set("captureMode", x))),
         v.captureMode === "app" ? line("App", null, menu([["", T("Pick an app")], ...[...new Set([v.privateApp, ...S.apps])].filter(Boolean).map((a) => [a, a])], v.privateApp, (a) => set("privateApp", a), 190, { label: "App" })) : null,
@@ -243,10 +334,11 @@ function colleagues() {
       line("Name", null, field("name-" + c.id, c.name, "Name", (v) => { delete own["name-" + c.id]; if (v.trim()) save({ name: v.trim() }); })),
       line("Good at", null, field("role-" + c.id, c.role || "", "For example design and front end", (v) => { delete own["role-" + c.id]; save({ role: v }); })),
       line("Colour", null, h("span.dots18", Object.keys(TINTS).map((n) => h("button" + (c.color === n ? ".on" : ""), { "aria-label": n, "aria-pressed": String(c.color === n), style: { background: TINTS[n] }, onclick: () => save({ color: n }) })))),
-      h("div.worksbox", line("Works with", null, segs(ENGINES, c.engine, (e) => save({ engine: e, model: "" }), Object.fromEntries(ENGINES.filter(([e]) => !engines.includes(e)).map(([e]) => [e, T("Not installed on this Mac")])))),
+      h("div.worksbox", line("Works with", null, engineOf("works-" + c.id, c)),
         tiny("{0} reads the project folder and sends what the work needs to {1}, through your own account.", c.name, { claude: "Anthropic", agy: "Google", codex: "OpenAI" }[c.engine] || T("its maker"))),
-      line("Voice", null, menu([["", T("Chosen by Colleo")], ...S.voices.map((v) => [v, v])], c.voice || "", (v) => save({ voice: v }), 0, { bare: true, label: "Voice" }), h("button.plainly", { onclick: () => post("present", { who: c.id, text: T("Hi, I am {0}.", c.name) }) }, T("Listen"))),
-      line("May take the whole screen", null, menu([["ask", T("Asks every time")], ["allow", T("Always")], ["never", T("Never")]], c.screen || "ask", (x) => save({ screen: x }), 0, { bare: true, label: "May take the whole screen" })),
+      line("When that plan is used up", null, spare("goes-" + c.id, c)),
+      line("Voice", null, menu([["", T("Chosen by Colleo")], ...S.voices.map((v) => [v, v])], c.voice || "", (v) => save({ voice: v }), 0, { bare: true, down: true, label: "Voice" }), h("button.plainly", { onclick: () => post("present", { who: c.id, text: T("Hi, I am {0}.", c.name) }) }, T("Listen"))),
+      line("May take the whole screen", null, menu([["ask", T("Asks every time")], ["allow", T("Always")], ["never", T("Never")]], c.screen || "ask", (x) => save({ screen: x }), 0, { bare: true, down: true, label: "May take the whole screen" })),
       h("div.line.removal", h("button" + (own.sure === c.id ? ".warn" : ""), { onclick: () => { if (own.sure === c.id) { team("colleague.remove", { id: c.id }); own.sure = null; } else own.sure = c.id; again(); } }, T(own.sure === c.id ? "Really remove {0}?" : "Remove {0}", c.name))))
       : note(engines.length ? "No colleagues yet. Add one to hand over real project work." : "Set up one of the tools below to begin."),
     S.teamProblem ? h("p.warn.p125", S.teamProblem) : null,
@@ -294,7 +386,7 @@ function phone() {
     p.problem || !p.online ? heavy(p.problem || "This Mac is not connected to your phone server at the moment. It tries again by itself.") : null,
     p.code ? h("div.pairing", S.qr ? qr(S.qr) : null, h("div", heavy("1. Scan this with your phone or iPad"),
       note(p.hosted ? "Sign in as {0}. On an iPhone or iPad, add the page to the Home Screen and open it there." : "Sign in with {0}, or with Cloudflare if you are a member of the account. On an iPhone or iPad, add the page to the Home Screen and open it there.", p.email || ""),
-      heavy(p.hosted ? "2. If it asks, enter this code" : "2. Enter this code"), h("div.nums.code", { style: { "font-size": `${p.code.length > 6 ? 26 : 34}px` } }, spaced(p.code)), note("It works once, for ten minutes.")))
+      heavy(p.hosted ? "2. If it asks, enter this code" : "2. Enter this code"), h("div.nums.code", { style: p.code.length > 6 ? { "font-size": "26px", "--z": "-1.040px" } : { "font-size": "34px", "--z": "-.700px" } }, spaced(p.code)), note("It works once, for ten minutes.")))
       : h("div.val", btn(p.devices.length ? "Connect another" : "Connect a phone or iPad", () => team("phone.code"), "go", { disabled: !p.online }), p.outdated ? btn("Update the phone app…", () => { own.renew = true; again(); }) : null),
     p.devices.length ? card(p.devices.map((d) => h("div.line.device", h("i", sym(d.name === "iPad" ? "ipad" : d.name === "Browser" ? "globe" : "iphone", 17)), h("span.what", `${d.name} ${d.id.slice(0, 4).toUpperCase()}`, h("small", (d.online ? T("Open now") : T("Last seen {0}", ago(d.seen))) + (d.push ? " · " + T("Gets notifications") : ""))), btn("Remove", () => team("phone.remove", { id: d.id }))))) : null,
     more("phone",
@@ -389,15 +481,15 @@ function shortcuts() {
   S.values.talk !== "ctrl+space" ? btn("Restore Ctrl + Space", () => set("talk", "ctrl+space")) : null];
 }
 
-const PANE = { general, model, safety, colleagues, phone, memory, screens, shortcuts };
+const PANE = { general, models: modelsPane, voice: voicePane, safety, colleagues, browser: browserPane, phone, memory, screens, shortcuts };
 
 function settings(s) {
-  const pane = keep("pane", s.pane || "general"), rare = PANES.findIndex(([p]) => p === pane) > 4 || own.rare;
+  const pane = keep("pane", s.pane === "model" ? "models" : s.pane || "general"), rare = PANES.findIndex(([p]) => p === pane) >= RARE || own.rare;
   const row = ([id, title]) => h("button" + (id === pane ? ".on" : ""), { "aria-current": id === pane ? "page" : null, onclick: () => { own.pane = id; post("pane", { id }); again(); } }, h("i", sym(ICONS[id], 13, id === pane ? "semibold" : "medium")), T(title));
   const [, title, sub] = PANES.find(([p]) => p === pane);
   return [
     h("div.side", h("div.brand", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("span", h("b", "Colleo"), h("small", T(STATUS[s.status])))),
-      h("nav", PANES.slice(0, 5).map(row), h("button.rare" + (rare ? ".open" : ""), { "aria-expanded": String(!!rare), onclick: () => { own.rare = !rare; again(); } }, h("i", sym("chevron.right", 11, "semibold")), T("More")), rare ? PANES.slice(5).map(row) : null),
+      h("nav", PANES.slice(0, RARE).map(row), h("button.rare" + (rare ? ".open" : ""), { "aria-expanded": String(!!rare), onclick: () => { own.rare = !rare; again(); } }, h("i", sym("chevron.right", 11, "semibold")), T("More")), rare ? PANES.slice(RARE).map(row) : null),
       h("div.foot", h("button", { onclick: () => post("setup") }, sym("arrow.counterclockwise", 11.5, "medium"), T("Setup wizard…")), h("small", T("Version {0}", s.version)))),
     h("div.detail", h("header", h("h1", T(title)), h("p", T(sub))), h("div.panes" + ({ colleagues: ".tight", memory: ".tight", shortcuts: ".tight", phone: ".wide_" }[pane] || ""), PANE[pane]())),
   ];
@@ -456,12 +548,13 @@ render = (s) => {
   root.classList.toggle("setup", PAGE === "setup");
   root.classList.toggle("before", PAGE === "disclosure");
   root.replaceChildren(...{ settings, setup, history, disclosure }[PAGE](s).flat(9).filter(Boolean));
-  if (PAGE === "disclosure") { const last = root.lastElementChild.getBoundingClientRect(); post("fit", { h: Math.max(278, Math.ceil(last.bottom + 28)) }); }
+  if (PAGE === "disclosure") { const last = root.lastElementChild.getBoundingClientRect(); post("fit", { h: Math.max(282, Math.ceil(last.bottom + 28)) }); }
   const lists = document.querySelectorAll(".panes, .mid, .list");
   if (own.pane === own.shownPane) scroll.forEach((y, i) => { if (lists[i]) lists[i].scrollTop = y; });
   own.shownPane = own.pane;
   shape = JSON.stringify([s, own]);
   const e = key && document.querySelector(`[data-key="${CSS.escape(key)}"]`);
+  if (picking) repick();
   if (e) { e.focus(); if (from !== null && e.setSelectionRange) e.setSelectionRange(from, from); }
 };
-window.pane = (id) => { own.pane = id; if (S) again(); };
+window.pane = (id) => { own.pane = id === "model" ? "models" : id; if (S) again(); };

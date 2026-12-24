@@ -1,5 +1,5 @@
 """Which model works for the user, and with whose account: the part of the App
-behind Settings, Model & Voice (app/Sources/ColleoApp: AppState+FirstModel,
+behind Settings, Models (app/Sources/ColleoApp: AppState+FirstModel,
 ChatGPTPlanOption, AntigravityPlanOption, ToolSetupView, ChoreOrderView)."""
 
 import time
@@ -21,6 +21,8 @@ class Choosing:
         self.quota, self.quota_busy = None, False
         self.setting_up, self.setup_until, self.setup_problem = None, 0, ""
         self.lists = {}  # provider -> its models
+        if self.settings["provider"] == models.AGY:
+            self.settings.set("model", models.named(self.settings["model"]))
         if not self.settings["provider"]:
             self.settings.set("pickedForMe", True)
             self.use(*models.first_working(self.saved_keys(), hosted=self.settings["colleoAI"]), quiet=True)
@@ -46,7 +48,7 @@ class Choosing:
         s = self.settings
         ready = [plans.BINARY[c] for c, state in self.accounts.items() if state == "signed-in"]
         return models.chores(s["choreOrder"], s["provider"], s["model"], self.saved_keys(), ready,
-                             s["riskyConnections"], s["colleoAI"], s["agyAsMainModel"])  # fmt: skip
+                             s["riskyConnections"], s["colleoAI"], s["agyAsMainModel"], s["choreModels"])  # fmt: skip
 
     # ---- the first model
 
@@ -103,11 +105,16 @@ class Choosing:
         self.act_models()
         self.brain_changed()
 
-    def act_models(self):
-        """The service's own list, for the menu next to the model."""
-        name = self.settings["provider"]
+    def act_main_model(self, source, model):
+        """The user's own choice in Settings, Models: where it comes from and which one."""
+        self.settings.set("pickedForMe", False)
+        self.use(source, model)
+
+    def act_models(self, name=None):
+        """The service's own list, for the places where a model is chosen."""
+        name = name or self.settings["provider"]
         _, vendor, key, _, _ = models.provider(name)
-        if not key or key not in self.saved_keys() or name in self.lists:
+        if name in self.lists or (key and key not in self.saved_keys()) or (not key and vendor != "ollama"):
             return
 
         def found(answer):
@@ -115,10 +122,10 @@ class Choosing:
             if not got:
                 return
             self.lists[name] = got
-            if self.settings["provider"] == name and not self.settings["model"]:
-                self.use(name, got[0]["id"])  # a service without a usual one
             self.port.changed()
 
+        if vendor == "ollama":
+            return self.port.work(lambda: [{"id": m} for m in plans.ollama()], found)
         self.port.work(lambda: plans.models_of(vendor, self.port.key(key)), found)
 
     # ---- plans
@@ -162,7 +169,9 @@ class Choosing:
         if on:
             if s["provider"] not in PLAN.values():
                 s.set("before", [s["provider"], s["model"]])
-            self.use(name, models.provider(name)[3])
+            known = [m["id"] for m in self.engine_models("agy")]  # none until AGY has answered
+            fits = cli == "antigravity" and (not known or s["model"] in known)
+            self.use(name, models.named(s["model"]) if fits else models.provider(name)[3])
             if cli == "antigravity":
                 self.act_quota()
         else:
@@ -180,9 +189,24 @@ class Choosing:
             self.act_plan_use("antigravity", True)
             self.act_accounts(quota=True)
 
-    def act_router(self, model):
-        if self.settings["provider"] == models.AGY and self.settings["agyAsMainModel"]:
-            self.use(models.AGY, model.strip() or "auto")
+    def engine_models(self, engine):
+        """The models a coding tool offers, as the brain reports them."""
+        return ((self.team or {}).get("models") or {}).get(engine) or []
+
+    def sources(self):
+        """Everything that can be Colleo's main model (ModelPicker.swift)."""
+        s, keys, out = self.settings, self.saved_keys(), []
+        for name, vendor, key, *_ in models.offered(s["agyAsMainModel"], s["colleoAI"]):
+            plan = {models.AGY: "agy", models.CHATGPT: "codex"}.get(name)
+            signed = self.accounts.get({"agy": "antigravity"}.get(plan, plan)) == "signed-in"
+            out.append({
+                "id": name, "title": f"{name} (SUPER RISKY)" if plan == "agy" else name, "engine": plan,
+                "note": "Only shows how it works" if vendor == "fake" else "API key, costs money" if key else
+                        "On this Mac" if vendor == "ollama" else "Included in your plan",
+                "own": plan == "codex", "typed": vendor != "fake" and not plan,
+                "ready": name == s["provider"] or (key in keys if key else signed if plan else True),
+            })  # fmt: skip
+        return out
 
     def act_risky(self, id, on):  # noqa: A002 - the page's own name
         s = self.settings
@@ -196,6 +220,11 @@ class Choosing:
         s = self.settings
         s.set("riskyConnections", [x for x in s["riskyConnections"] if x in ids])
         if s.set("choreOrder", ids):
+            self.brain_changed()
+
+    def act_chore_model(self, id, model):  # noqa: A002 - the page's own name
+        s = self.settings
+        if s.set("choreModels", {**s["choreModels"], id: model}):
             self.brain_changed()
 
     # ---- signing in
@@ -342,7 +371,6 @@ class Choosing:
             "chores": chosen, "moreChores": others, "risky": s["riskyConnections"],
             "providers": [dict(zip(("name", "vendor", "key", "model", "where"), p))
                           for p in models.offered(s["agyAsMainModel"], s["colleoAI"])],
-            "keyNames": models.KEYS, "modelList": self.lists.get(s["provider"], []), "offer": self.offer,
-            "router": [{"id": i, "title": t, "detail": d} for i, t, d in models.ROUTER],
+            "keyNames": models.KEYS, "lists": self.lists, "offer": self.offer, "sources": self.sources(),
             "included": self.ai_words(ai) if ai else "", "picks": models.picks_note(s["provider"], s["model"], w),
         }  # fmt: skip

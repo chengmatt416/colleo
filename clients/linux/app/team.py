@@ -549,7 +549,7 @@ class Teaming:
     @property
     def cannot_hear(self):
         """Why no speech can be turned into text on this computer; "" when it can."""
-        return "" if self.speech_here else "Pick a speech model in Settings, Model & Voice, to talk to your team."
+        return "" if self.speech_here else "Pick a speech model in Settings, Voice, to talk to your team."
 
     @property
     def speech_here(self):

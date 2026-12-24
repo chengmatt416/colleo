@@ -44,6 +44,7 @@ for name, version in (
 import cairo  # noqa: E402
 from gi.repository import Atspi, Gdk, GdkPixbuf, GdkX11, Gio, GLib, Gtk, Secret, Soup, WebKit2  # noqa: E402
 
+import browser_plugin  # noqa: E402
 import computer  # noqa: E402
 import core  # noqa: E402
 import desktop  # noqa: E402
@@ -68,8 +69,8 @@ CSP = (
 PAGES = {
     "hud": ("base.js", "symbols.js", "hud.js"), "dialogue": ("base.js", "symbols.js", "faces.js", "dialogue.js"),
     "draw": ("base.js", "symbols.js", "faces.js", "surface.js", "draw.js"),
-    "windows": ("base.js", "symbols.js", "faces.js", "setup.js", "windows.js"),
-    "team": ("base.js", "symbols.js", "faces.js", "surface.js", "motion.js", "team.js"),
+    "windows": ("base.js", "symbols.js", "faces.js", "pick.js", "setup.js", "windows.js"),
+    "team": ("base.js", "symbols.js", "faces.js", "surface.js", "motion.js", "pick.js", "team.js"),
 }  # fmt: skip
 SHARING_RESTARTED = "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on."  # src/lib.rs
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
@@ -88,6 +89,49 @@ def idle(fn, *args):
         return False
 
     GLib.idle_add(once)
+
+
+# How much closer Inter's letters stand than they are drawn, so that a text is as wide as with the Mac's SF Pro:
+# measured on pictures of the Mac app, for each font size, for the regular weight. The heavier ones need WIDER more.
+TRACKING = (
+    (9, 0.05),
+    (10, 0.03),
+    (10.5, -0.05),
+    (11, -0.05),
+    (12, -0.07),
+    (12.5, -0.15),
+    (13, -0.24),
+    (14, -0.27),
+    (15, -0.35),
+    (17, -0.52),
+    (20, -0.8),
+    (24, -0.97),
+    (28, -1.09),
+    (34, -0.7),
+    (64, -0.7),
+)
+WIDER = 0.23
+
+
+def tracked(css):
+    """The style sheet with a letter spacing beside every font size and weight (see app.css)."""
+
+    def spacing(size):
+        low = max((x for x in TRACKING if x[0] <= size), default=TRACKING[0])
+        high = min((x for x in TRACKING if x[0] >= size), default=TRACKING[-1])
+        part = (size - low[0]) / (high[0] - low[0]) if high[0] > low[0] else 0
+        return low[1] + (high[1] - low[1]) * part
+
+    def beside(m):
+        size, weight = m["size"] or m["both"], m["weight"] or m["heavy"] or (m["both"] and "400")
+        z = f"; --z: {spacing(float(size)):.3f}px" if size else ""
+        return m[0] + z + (f"; --w: {WIDER if int(weight) >= 500 else 0}px" if weight else "")
+
+    return re.sub(
+        r"font-size: (?P<size>[\d.]+)px|font-weight: (?P<weight>\d+)|font: (?:(?P<heavy>\d{3}) )?(?P<both>[\d.]+)px[^;}]*",
+        beside,
+        css,
+    )
 
 
 def page_html(page):
@@ -444,7 +488,7 @@ class Ripple:
 TITLE_BAR = 40  # of the phone app's window, which the desktop puts on top of its size
 # The page draws the title bar and round corners (AppWindows in main.swift); GTK draws the shadow and takes the edges.
 SHADOW = b"""
-.colleo-window, .colleo-window decoration { background: none; border: 0; border-radius: 10px; }
+.colleo-window, .colleo-window decoration { background: none; border: 0; border-radius: 16px; }
 .colleo-window decoration { box-shadow: 0 0 0 1px alpha(black, .16), 0 16px 40px alpha(black, .36); margin: 10px; }
 .colleo-window decoration:backdrop { box-shadow: 0 0 0 1px alpha(black, .12), 0 16px 40px transparent, 0 7px 20px alpha(black, .22); }
 .colleo-window.maximized decoration, .colleo-window.fullscreen decoration, .colleo-window.tiled decoration { border-radius: 0; }
@@ -809,6 +853,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.speaker = computer.Speaker()
         self.voice = computer.Voice(self.speaker)
         self.speech = computer.SpeechModels(lambda name: idle(self.speech_changed, name))
+        self.browser = browser_plugin.Plugin(self.changed, idle)
         self.follow_colors()
         self.web = WebKit2.WebContext.new_ephemeral()
         self.web.set_cache_model(WebKit2.CacheModel.DOCUMENT_VIEWER)
@@ -1081,6 +1126,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                 return page_html(page).encode(), "text/html"
             file = UI / path
             if file.parent == UI and file.is_file():
+                if file.suffix == ".css":
+                    return tracked(file.read_text(encoding="utf-8")).encode(), "text/css"
                 return file.read_bytes(), mimetypes.guess_type(path)[0] or "text/plain"
         elif host == "app":
             worker = Path(ink.brain_module("commands").__file__).parent / "phone/worker"
@@ -1233,7 +1280,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.app.team_command("phone.show")
         elif id == "memory":
             self.app.team_command("memory.list")
-        elif id in ("safety", "model"):
+        elif id in ("safety", "voice", "models"):
             self.look_around()
 
     def ui_drop(self, _view, id):  # noqa: A002
@@ -1308,6 +1355,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
     def ui_setup_done(self, _view):
         self.app.change("onboarded", True)
+        self.settings.set("pickedForMe", False)  # seen and kept: from now on only the user changes it
         self.app.change("onboardingStep", "")
         self.app.end_wizard()
         if "setup" in self.windows:
@@ -1346,6 +1394,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             if self.settings["speechModel"] == id:
                 self.app.change("speechModel", "")
         self.speech_changed(None)
+
+    def ui_browser(self, _view, what, **more):
+        self.browser.do(what, **more)
 
     def ui_team_window(self, _view):
         self.open_window("dashboard")
@@ -1558,7 +1609,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             "languages": [[c, n] for c, n in words.NAMES], "microphones": self.mics, "apps": self.running_apps,
             "permissions": self.here.permissions(self.mics, w), "stopKey": self.stop_keys(),
             "reserved": self.reserved, "update": self.updates.view(), "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sharing": self.sharing(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
-            "qr": self.qr if code else None,
+            "qr": self.qr if code else None, "browser": self.browser.view(),
             "screens": self.teamwork.screen_list(), "voices": self.voice_list, "sharedScreen": self.teamwork.unshared(), "teamProblem": self.app.team_problem and w(self.app.team_problem),
         }  # fmt: skip
 
@@ -1679,10 +1730,10 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             return self.changed()
         self.look_around()
         title, size = {
-            "settings": ("Settings", (760, 568)),
+            "settings": ("Settings", (760, 572)),
             "setup": ("Colleo", (720, 760)),
-            "history": ("History", (780, 548)),
-            "disclosure": ("What Colleo sends", (480, 278)),
+            "history": ("History", (780, 552)),
+            "disclosure": ("What Colleo sends", (480, 282)),
         }[name]
         self.windows[name] = Window(self, name, self.say(title), size)
         if name == "setup":
@@ -2264,6 +2315,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         if self.mic:
             self.mic.close()
         self.voice.stop()
+        self.browser.cancel()
         self.teamwork.stop()
         if self.client:
             self.client.close()

@@ -6,14 +6,14 @@
 @media (prefers-reduced-motion: reduce) { .steppage.leaving { display: none; } }
 .setup .grow { flex: 1; min-width: 0; } .setup p { margin: 0; color: var(--w-ink2); font-size: 12px; } .setup small { color: var(--w-ink2); font-size: 12px; } .setup small.cap10 { font-size: 10px; } .setup b, .setup strong { font-weight: 600; } .setup strong { font-size: 12px; } .setup .ok { color: var(--ok); }
 .setup section { display: flex; flex-direction: column; gap: 8px; } .setup section.six_, .setup div.six_ { display: flex; flex-direction: column; gap: 6px; align-items: stretch; } .setup section.ten { gap: 10px; align-items: stretch; }
-.obtop { display: flex; align-items: center; gap: 10px; padding: 22px 28px 12px; flex: none; } .obtop img { width: 28px; height: 28px; } .setup .obtop > b { font-size: 16px; font-weight: 700; --track: -.3px; }
+.obtop { display: flex; align-items: center; gap: 10px; padding: 22px 28px 12px; flex: none; } .obtop img { width: 28px; height: 28px; padding: 1.300px; } .setup .obtop > b { font-size: 16px; font-weight: 700; --track: -.3px; }
 .framed:has(.setup) .titlebar { right: auto; width: 100%; }
 .tabs { display: flex; gap: 2px; padding: 3px; border-radius: 17px; background: var(--card); box-shadow: var(--edge), 0 2px 12px rgba(0, 0, 0, .04); }
 .tabs span { display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px; border-radius: 14px; font-size: 12px; font-weight: 500; color: var(--w-ink2); } .setup .tabs b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .tabs .on { background: var(--action); color: var(--action-text); font-weight: 600; }
 .hero { flex: none; overflow: hidden; display: grid; place-items: center; background: linear-gradient(#eaedf3, #eff2f6 33.3%, #f2f4f8 66.7%, #f5f6f8); }
 .setup .mid { flex: 1; min-height: 0; overflow: hidden auto; padding: 14px 40px 12px; }
-.setup h1 { font-size: 28px; font-weight: 700; line-height: 34px; --track: -.5px; margin: 0 0 6px; } .setup .sub { font-size: 15px; } .setup h3 { font-size: 13px; font-weight: 700; margin: 0; }
+.setup h1 { font-size: 28px; font-weight: 700; line-height: 34px; --track: -.5px; margin: 0 0 5px; } .setup .sub { font-size: 15px; } .setup h3 { font-size: 13px; font-weight: 700; margin: 0; }
 .setup .body { display: flex; flex-direction: column; gap: 11px; align-items: stretch; padding-top: 14px; } .body.agent { gap: 16px !important; } .body.permissions { gap: 10px !important; } .body.practice { gap: 10px !important; } .setup .body > .quiet { align-self: flex-start; } .setup .later { padding-top: 2px; }
 .foot_ { flex: none; display: flex; align-items: center; gap: 14px; padding: 14px 40px; border-top: 1px solid var(--line); } .count_ { font-weight: 500; }
 
@@ -60,3 +60,8 @@
 .actor { position: absolute; left: 0; top: 0; transition: transform .6s cubic-bezier(.3, 1.2, .5, 1); } .actor .miniorb { box-shadow: 0 2px 10px rgba(0, 0, 0, .1), 0 4px 20px rgba(0, 0, 0, .14); } .miniorb.done { color: var(--ok); }
 .caption { height: 26px; display: grid; place-items: center; padding: 0 11px; border-radius: 13px; background: var(--action); color: var(--action-text); font-weight: 600; box-shadow: 0 3px 12px rgba(0, 0, 0, .14); }
 @media (prefers-color-scheme: dark) { .hero { background: linear-gradient(#1c202a, #181b24 33.3%, #14171e 66.7%, #111318); } .masked { background: rgba(0, 0, 0, .68); box-shadow: 0 0 0 .5px rgba(255, 255, 255, .14), inset 0 0 0 .5px rgba(255, 255, 255, .14); } }
+/* how it works (modeChoice), and the browser's points (BrowserSetup) */
+.howto { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; } .howto > div { display: flex; gap: 10px; } .howto button { flex: 1 1 0; display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 14px; text-align: start; background: var(--card); box-shadow: var(--edge); } .howto button.on { background: var(--card-on); box-shadow: 0 0 0 1px var(--action), inset 0 0 0 1px var(--action); }
+.howto i { width: 26px; display: grid; place-items: center; flex: none; } .howto button span { display: flex; flex-direction: column; gap: 3px; } .howto b { font-weight: 600; } .howto small { font-size: 12px; color: var(--w-ink2); }
+.points { display: flex; flex-direction: column; gap: 11px; } .point { display: flex; gap: 12px; align-items: flex-start; } .point i { width: 36px; padding-top: 2px; display: grid; place-items: center; flex: none; } .point span { display: flex; flex-direction: column; gap: 1px; } .point b { font-weight: 600; } .point small { font-size: 12px; color: var(--w-ink2); }
+.setup .mid15 { font-size: 15px; }
