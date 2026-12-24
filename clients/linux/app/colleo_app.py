@@ -1003,12 +1003,17 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             high = PLAN if card else size[1]
             if x + TALK[0] - 36 > left and x + empty + 36 < n.place[0] + NOTE[0] and y < low and y + high > top:
                 x = left - TALK[0] + 36
-        # On a narrow display the bar is where the note leaves room: then it goes under that.
+        # On a narrow display the orb or the bar is where the note leaves room: then it goes left of that, in the
+        # same row, so it covers no more of the app than they do; under it when there is no room either.
         bar = [(b[0] + self.hud.spot[0], b[1] + self.hud.spot[1], b[2], b[3]) for b in self.hud.rects]
         if self.hud.shown and saved is None:
             for bx, by, bw, bh in sorted(bar, key=lambda b: b[1]):
                 if bx < x + TALK[0] - 30 and bx + bw > x + empty + 30 and by < y + 60 and by + bh > y + 20:
-                    y = by + bh - 14
+                    left = bx - 12 - (TALK[0] - 36)
+                    if left + empty + 36 >= a.x + 8:
+                        x = left
+                    else:
+                        y = by + bh - 14
         if (int(x), int(y)) != self.talk.place:
             self.talk.move(x, y)
 
@@ -2075,10 +2080,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                 if pid == self.last_pid:  # what comes to the front next mostly says so itself
                     GLib.timeout_add(500, self.who_is_in_front)
                 return
-            self.unseen = False
-            if self.asking:
-                self.asking = 0
-                self.changed()
+            if self.asking or self.unseen or pid != self.last_pid:
+                self.changed()  # the preview shows only what is behind that app
+            self.asking, self.unseen = 0, False
             self.fronts += 1
             if pid != self.last_pid:
                 self.last_pid = pid
@@ -2100,7 +2104,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             if active and active.get_xid() in self.ours():
                 return  # the user is with Colleo; the app is still the one from before
             pids = [a["pid"] for a in apps if a.get("active")]
-            self.unseen = not pids and not active
+            was, self.unseen = self.unseen, not pids and not active
+            if was != self.unseen or (pids and self.last_pid not in pids):
+                self.changed()
             if pids and self.last_pid not in pids:
                 self.last_pid = pids[0]
                 self.name_apps()
