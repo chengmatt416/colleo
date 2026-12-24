@@ -340,6 +340,9 @@ class App(Choosing, Teaming, Wizard):
         self.port.changed()
 
     def drop_session(self):
+        for t in self.history.tasks:
+            if t["state"] in ("active", "queued"):  # nothing runs without its session
+                t["state"], t["ended"] = "stopped", time.time()
         self.team_lost()
         self.prompts.clear()
         self.set_prompt(None)

@@ -171,6 +171,7 @@
  "Your desktop asks first: turn on “Allow Remote Interaction”, then press Share. If it asks about shortcuts, press Add.": "桌面要先問你：打開「允許遠端互動」，再按「分享」。如果它問快捷鍵，請按「加入」（Add）。",
  "Your desktop did not let Colleo use the mouse and keyboard. Try again and turn on “Allow Remote Interaction” in its dialog, then press Share.": "桌面沒有允許 Colleo 使用滑鼠和鍵盤。再試一次，在它的視窗打開「允許遠端互動」，再按「分享」。",
  "Your desktop was not asked to lend the mouse, or said no. Connect again and turn on “Allow Remote Interaction” in its dialog.": "桌面沒有允許借用滑鼠。重新連線，在它的視窗打開「允許遠端互動」。",
+ "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on.": "桌面的分享服務重新啟動了，所以 Colleo 已經停止。要繼續請再交代一次。",
  "Your talk shortcut is now {0}. This computer uses {1} already. Change it in Settings > Shortcuts.": "你的說話鍵現在是 {0}。這台電腦已經用掉 {1}。可以在「設定」>「快速鍵」更改。",
  "Your team starts with Colleo. Connect first.": "你的團隊會和 Colleo 一起啟動，請先連線。",
  "Your turn": "換你了",

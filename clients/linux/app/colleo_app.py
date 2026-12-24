@@ -70,6 +70,7 @@ PAGES = {
     "draw": ("base.js", "faces.js", "surface.js", "draw.js"), "windows": ("base.js", "faces.js", "setup.js", "windows.js"),
     "team": ("base.js", "faces.js", "surface.js", "motion.js", "team.js"),
 }  # fmt: skip
+SHARING_RESTARTED = "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on."  # src/lib.rs
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
 BAR = (728, 28 + 57 + 4 * 67 + 48)
 HANDS = (460, 84)  # the pill that says a phone has the mouse
@@ -1664,10 +1665,13 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         if client is not self.client:
             return
         self.client = None
-        self.app.lost(error or "Colleo's client ended.", again=False)
+        if error != SHARING_RESTARTED or self.app.status in ("connected", "connecting"):
+            self.app.lost(error or "Colleo's client ended.", again=False)
         now = time.monotonic()
-        if now - self.client_died > 10:  # not in a loop
+        if now - self.client_died > 10:
             self.start_client()
+        else:  # not in a loop, and not without shortcuts for good
+            Timer(10, lambda: self.client or self.start_client())
         self.client_died = now
 
     client_died = -60.0

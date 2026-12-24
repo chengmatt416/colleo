@@ -804,6 +804,14 @@ def test_keys_the_desktop_uses_itself_are_no_stop_key(monkeypatch):
     assert not d.stop_key and d.free_stop_key == "ctrl+shift+escape"
 
 
+def test_a_task_ends_with_its_session(tmp_path):
+    a, _ = connected(tmp_path, provider="OpenAI")
+    a.handle({"event": "brain", "type": "task.updated", "data": {"task_id": "t1", "title": "wait", "state": "active"}})
+    assert a.current
+    a.lost("Colleo's client ended.", again=False)
+    assert not a.current and a.history.tasks[0]["state"] == "stopped" and a.history.tasks[0]["ended"]
+
+
 def test_the_users_own_stop_keys(tmp_path):
     a, port = connected(tmp_path, provider="OpenAI")
     a.handle({"event": "shortcut", "id": "colleo-alt-stop", "down": True})

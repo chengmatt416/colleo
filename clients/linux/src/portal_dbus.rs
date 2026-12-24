@@ -157,7 +157,9 @@ impl Portal {
         o.insert("handle_token", Value::from(token.as_str()));
         o.insert("session_handle_token", Value::from(session_token.as_str()));
         let r = self.request(iface, "CreateSession", &token, &(o,))?;
-        Self::session_handle(&r)
+        let session = Self::session_handle(&r)?;
+        lock(&SESSIONS).push(session.clone());
+        Ok(session)
     }
 
     /// The monitors as GNOME lays them out; none from another desktop.
@@ -905,6 +907,58 @@ fn strings(v: &Value) -> Vec<String> {
 
 // ------------------------------------------------------------------ stop shortcut
 
+/// Whether the shortcuts end with the service of that name: the portal itself,
+/// or the desktop's part of it. The GTK one only shows dialogs.
+fn carries_shortcuts(name: &str) -> bool {
+    name == DESTINATION
+        || name
+            .strip_prefix("org.freedesktop.impl.portal.desktop.")
+            .is_some_and(|desktop| desktop != "gtk")
+}
+
+/// This program's portal sessions.
+static SESSIONS: Mutex<Vec<OwnedObjectPath>> = Mutex::new(Vec::new());
+
+/// When only the portal crashed, the desktop's part of it keeps our sessions:
+/// it would go on sharing the screen, and keep the keys from the next session.
+fn close_what_is_left(conn: &Connection) {
+    let names = zbus::blocking::fdo::DBusProxy::new(conn).and_then(|bus| Ok(bus.list_names()?));
+    for name in names.unwrap_or_default() {
+        if name.as_str() != DESTINATION && carries_shortcuts(name.as_str()) {
+            for session in lock(&SESSIONS).iter() {
+                let _ = conn.call_method(
+                    Some(name.as_str()),
+                    session,
+                    Some("org.freedesktop.impl.portal.Session"),
+                    "Close",
+                    &(),
+                );
+            }
+        }
+    }
+}
+
+/// A service that crashes or is replaced takes the shortcuts with it and tells
+/// nobody: no signal comes any more, the stop one included. Then `tx` is dropped.
+fn watch_services(conn: &Connection, tx: std::sync::Arc<Mutex<Option<Sender<monitor::Signal>>>>) -> Result<(), String> {
+    let (conn, bus) = (conn.clone(), zbus::blocking::fdo::DBusProxy::new(conn).map_err(e)?);
+    let changes = bus.receive_name_owner_changed().map_err(e)?;
+    std::thread::Builder::new()
+        .name("colleo-shortcut-watch".into())
+        .spawn(move || {
+            let gone = changes.into_iter().find_map(|change| {
+                let a = change.args().ok()?;
+                (a.old_owner().is_some() && carries_shortcuts(a.name().as_str())).then(|| a.name().to_string())
+            });
+            lock(&tx).take();
+            if gone.as_deref() == Some(DESTINATION) {
+                close_what_is_left(&conn);
+            }
+        })
+        .map(|_| ())
+        .map_err(|err| format!("shortcut thread: {err}"))
+}
+
 /// The stop shortcut and the app's own in one portal session, so the desktop
 /// asks the user once. `tx` hears the stop one from a thread, `pressed` the
 /// app's go down and up. Answers the keys the desktop bound, by id. Fails when
@@ -969,6 +1023,9 @@ pub fn start_shortcuts(
         .cache_properties(CacheProperties::No)
         .build()
         .map_err(e)?;
+    // The one sender: without it, whoever listens knows that nothing can stop the agent any more.
+    let tx = std::sync::Arc::new(Mutex::new(Some(tx)));
+    watch_services(&p.conn, tx.clone())?;
     let activated = proxy.receive_signal("Activated").map_err(e)?;
     let released = proxy.receive_signal("Deactivated").map_err(e)?;
     let (up, ours) = (pressed.clone(), session.clone());
@@ -985,7 +1042,7 @@ pub fn start_shortcuts(
                     && monitor::shortcut_activated(monitor::own_id(&id)).is_none()
                 {
                     let id = monitor::own_id(&id);
-                    let_go.lock().unwrap_or_else(|e| e.into_inner()).release(id);
+                    lock(&let_go).release(id);
                     up(id, false);
                 }
             }
@@ -1008,16 +1065,12 @@ pub fn start_shortcuts(
                 let id = monitor::own_id(&id);
                 match monitor::shortcut_activated(id) {
                     Some(ev) => {
-                        if tx.send(ev).is_err() {
+                        if !lock(&tx).as_ref().is_some_and(|tx| tx.send(ev).is_ok()) {
                             return;
                         }
                     }
                     None => {
-                        let first = held
-                            .lock()
-                            .unwrap_or_else(|e| e.into_inner())
-                            .press(id, std::time::Instant::now());
-                        if first {
+                        if lock(&held).press(id, Instant::now()) {
                             pressed(id, true);
                         }
                     }
@@ -1049,6 +1102,24 @@ mod tests {
             ..Default::default()
         };
         assert_eq!(streams(props), vec![want]);
+    }
+
+    #[test]
+    fn the_shortcuts_end_with_the_desktops_own_service() {
+        for name in [
+            DESTINATION,
+            "org.freedesktop.impl.portal.desktop.gnome",
+            "org.freedesktop.impl.portal.desktop.kde",
+        ] {
+            assert!(carries_shortcuts(name), "{name}");
+        }
+        for name in [
+            "org.freedesktop.impl.portal.desktop.gtk",
+            "org.freedesktop.impl.portal.Secret",
+            "org.gnome.Shell",
+        ] {
+            assert!(!carries_shortcuts(name), "{name}");
+        }
     }
 
     #[test]

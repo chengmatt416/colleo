@@ -339,6 +339,9 @@ mod linux {
 
     static BINDINGS: std::sync::OnceLock<crate::hotkeys::Bindings> = std::sync::OnceLock::new();
 
+    /// The interface shows this sentence (`colleo_app.py`, SHARING_RESTARTED).
+    const SHARING_RESTARTED: &str = "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on.";
+
     type Stops = std::sync::mpsc::Sender<crate::monitor::Signal>;
     /// Who hears the stop shortcut: the session that runs now. The outer
     /// `Option` says whether the portal session with the shortcuts lives.
@@ -373,6 +376,12 @@ mod linux {
             // The portal session is gone, so nothing can stop the agent: the
             // session hears that as a stop (`ChannelMonitor::drain`).
             *stops() = None;
+            if BINDINGS.get().is_some() {
+                // The interface starts this program again, which binds them anew. First the session lets go.
+                std::thread::sleep(Duration::from_secs(1));
+                eprintln!("{SHARING_RESTARTED}");
+                std::process::exit(3);
+            }
         });
         Ok(())
     }
