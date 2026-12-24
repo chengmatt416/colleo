@@ -121,14 +121,25 @@ pub trait Post {
     }
 }
 
-/// `text` in runs a US keyboard has keys for (true) and others.
+/// `text` in runs a US keyboard has keys for (true) and others. What stands
+/// between two others on one line goes with them: every run of theirs is a
+/// paste, and an app that is slow with one would mix up what follows.
 fn runs(text: &str) -> Vec<(bool, String)> {
     let mut out: Vec<(bool, String)> = Vec::new();
-    for c in text.chars() {
-        match out.last_mut() {
-            Some((plain, run)) if *plain == c.is_ascii() => run.push(c),
-            _ => out.push((c.is_ascii(), c.into())),
-        }
+    let mut add = |plain, part: &str| match out.last_mut() {
+        _ if part.is_empty() => {}
+        Some((p, run)) if *p == plain => run.push_str(part),
+        _ => out.push((plain, part.into())),
+    };
+    for line in text.split_inclusive(['\n', '\r', '\t']) {
+        let first = line.find(|c: char| !c.is_ascii()).unwrap_or(line.len());
+        let end = line
+            .char_indices()
+            .rfind(|(_, c)| !c.is_ascii())
+            .map_or(first, |(i, c)| i + c.len_utf8());
+        add(true, &line[..first]);
+        add(false, &line[first..end]);
+        add(true, &line[end..]);
     }
     out
 }
@@ -367,6 +378,17 @@ mod tests {
             runs("a 狗é\nb"),
             [(true, "a ".into()), (false, "狗é".into()), (true, "\nb".into())]
         );
+        assert_eq!(
+            runs("hi 貓 and 狗.\t鳥"),
+            [
+                (true, "hi ".into()),
+                (false, "貓 and 狗".into()),
+                (true, ".\t".into()),
+                (false, "鳥".into())
+            ],
+            "one paste for each line"
+        );
+        assert_eq!(runs("\nab\r\n"), [(true, "\nab\r\n".into())]);
         let mut i = SystemInput::new(Out {
             inserts: Some(vec![]),
             ..Out::default()

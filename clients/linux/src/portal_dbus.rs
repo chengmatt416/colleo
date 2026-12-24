@@ -640,8 +640,15 @@ impl input::Post for RemoteInput {
 
 const CLIPBOARD: &str = "org.freedesktop.portal.Clipboard";
 const TEXT: [&str; 4] = ["text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "STRING"];
-/// How long an app may take to fetch what it pastes.
-const PASTE: Duration = Duration::from_millis(1500);
+/// How long an app may take to fetch what it pastes. When this ends too soon
+/// the user's own clipboard is back, and that is what a slow app would paste.
+const PASTE: Duration = Duration::from_secs(3);
+/// How long one that always read is waited for, on a busy computer.
+const LATE: Duration = Duration::from_millis(1500);
+/// How long the desktop's own readers get the first time, when nobody knows yet how many there are.
+const FIRST: Duration = Duration::from_millis(600);
+/// Between the app's fetch and the user's own clipboard coming back.
+const AFTER: Duration = Duration::from_millis(250);
 /// A bigger clipboard of the user is not kept.
 const KEEP: u64 = 16 << 20;
 
@@ -705,6 +712,27 @@ struct Clipboard {
     /// How often it changed hands.
     changes: Arc<AtomicU32>,
     fetched: Receiver<()>,
+    /// How many programs read whatever is offered, at once: GNOME keeps a copy,
+    /// and so do clipboard histories. None of them is the app that pastes.
+    readers: std::cell::Cell<Option<usize>>,
+}
+
+/// Wait until everybody who reads at once has read; answers how many that were.
+fn all_read(fetched: &Receiver<()>, expected: Option<usize>, first: Duration, late: Duration) -> usize {
+    const QUIET: Duration = Duration::from_millis(80);
+    let start = Instant::now();
+    let mut n = 0;
+    loop {
+        let wait = match expected {
+            None => first.saturating_sub(start.elapsed()).max(QUIET),
+            Some(e) if n < e => late.saturating_sub(start.elapsed()),
+            Some(_) => QUIET,
+        };
+        match fetched.recv_timeout(wait) {
+            Ok(()) => n += 1,
+            Err(_) => return n,
+        }
+    }
 }
 
 impl Clipboard {
@@ -782,10 +810,24 @@ impl Clipboard {
             theirs,
             changes,
             fetched,
+            readers: Default::default(),
         })
     }
 
+    /// Offer it, and let the desktop's own readers have it first.
     fn set(&self, offer: Offer) -> Result<(), String> {
+        while self.fetched.try_recv().is_ok() {}
+        let text = offer.types.iter().any(|t| t == TEXT[0]);
+        self.put(offer)?;
+        if text {
+            // One that stopped reading is waited for once.
+            self.readers
+                .set(Some(all_read(&self.fetched, self.readers.get(), FIRST, LATE)));
+        }
+        Ok(())
+    }
+
+    fn put(&self, offer: Offer) -> Result<(), String> {
         let types: Vec<&str> = offer.types.iter().map(String::as_str).collect();
         let o = HashMap::from([("mime_types", Value::from(types))]);
         *lock(&self.offer) = offer.clone();
@@ -873,13 +915,13 @@ impl Clipboard {
     /// Offer `text`, `paste` it, and give the user's own back.
     fn lend(&self, text: &str, paste: impl FnOnce() -> Result<(), String>) -> Result<(), String> {
         let before = self.offer(text)?;
-        while self.fetched.try_recv().is_ok() {} // a clipboard manager reads it at once
+        while self.fetched.try_recv().is_ok() {}
         let pasted = paste().and_then(|()| {
             self.fetched
                 .recv_timeout(PASTE)
                 .map_err(|_| "the app did not take the pasted text".to_string())
         });
-        std::thread::sleep(Duration::from_millis(80));
+        std::thread::sleep(AFTER);
         self.set(before.unwrap_or_default())?;
         pasted
     }
@@ -1120,6 +1162,36 @@ mod tests {
         ] {
             assert!(!carries_shortcuts(name), "{name}");
         }
+    }
+
+    #[test]
+    fn those_who_read_at_once_are_not_the_app_that_pastes() {
+        let ms = Duration::from_millis;
+        let late = |after: &'static [u64]| {
+            let (tx, rx) = channel();
+            std::thread::spawn(move || {
+                for t in after {
+                    std::thread::sleep(ms(*t));
+                    let _ = tx.send(());
+                }
+                std::thread::sleep(ms(900));
+            });
+            rx
+        };
+        assert_eq!(
+            all_read(&late(&[5, 150]), None, ms(300), ms(800)),
+            2,
+            "counted at first"
+        );
+        assert_eq!(
+            all_read(&late(&[400]), Some(1), ms(100), ms(800)),
+            1,
+            "a slow one is waited for"
+        );
+        assert_eq!(all_read(&late(&[]), None, ms(100), ms(800)), 0);
+        let start = Instant::now();
+        assert_eq!(all_read(&late(&[]), Some(0), ms(300), ms(800)), 0);
+        assert!(start.elapsed() < ms(300), "nobody to wait for");
     }
 
     #[test]
