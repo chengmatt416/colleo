@@ -3,6 +3,7 @@
 import socket
 import sqlite3
 import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -56,6 +57,8 @@ def test_a_hidden_browser_never_gets_the_users_screen(kit, tmp_path, monkeypatch
 
     class Screen:
         env = {"DISPLAY": ":99", "XAUTHORITY": "x"}
+
+        proc = SimpleNamespace(pid=2**22 + 1)  # nobody has it
 
         def __init__(self, root):
             pass
