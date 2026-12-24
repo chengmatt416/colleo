@@ -75,8 +75,10 @@ class UtteranceGate:
 
 def under_way(team):
     """Every project under way, the shown one first."""
+    if not team:
+        return []
     all_ = [team["project"]] if team.get("project") else []
-    return [p for p in all_ + team["others"] if p["state"] in UNDER_WAY]
+    return [p for p in all_ + team["others"] if p["state"] in UNDER_WAY or p["asks"]]
 
 
 def stands(p):
@@ -116,6 +118,49 @@ def happened(old, new):
     return out
 
 
+class ScreenYes:
+    """The front-screen permissions the user gave in this app (ScreenYes.swift).
+
+    The brain reports who is on the screen; only what is noted here lets it use
+    the real pointer while Colleo is set to work in the background."""
+
+    def __init__(self, settings):
+        self.settings, self.once, self.last = settings, set(), None
+
+    def note(self, action, m, asks):
+        """Reads a command the user is sending; anything else changes nothing."""
+        always = set(self.settings["screenAlways"])
+        if action == "decide":
+            a = next((a for a in asks if a["id"] == m.get("id") and a.get("kind") == "screen"), None)
+            if a and m.get("text") in a["options"]:
+                i = a["options"].index(m["text"])
+                if i < len(a["options"]) - 1:  # the last option is always no
+                    self.once.add(a["who"])
+                if i == 1:
+                    always.add(a["who"])
+        c = m.get("colleague") or {}
+        if action == "colleague.save" and c.get("id") and c.get("screen"):
+            if c["screen"] == "allow":
+                always.add(c["id"])
+            else:
+                always.discard(c["id"])
+                self.once.discard(c["id"])
+        if action == "colleague.remove":
+            always.discard(m.get("id"))
+            self.once.discard(m.get("id"))
+        if always != set(self.settings["screenAlways"]):
+            self.settings.set("screenAlways", sorted(always))
+
+    def screen(self, who):
+        """Who is on the screen: a single yes ends when that colleague leaves it."""
+        if self.last and self.last != who:
+            self.once.discard(self.last)
+        self.last = who
+
+    def allows(self, who):
+        return bool(who) and (who in self.once or who in self.settings["screenAlways"])
+
+
 class Teaming:
     """The team's part of the app: needs `self.port`, `self.settings`, `self.words`."""
 
@@ -126,6 +171,7 @@ class Teaming:
         self.arriving = None  # asked for, and not yet sent by the brain: (project, tab)
         self.island_news, self.news_queue, self.news_timer = None, [], None
         self.put_aside = set()
+        self.screen_yes, self.front_said = ScreenYes(self.settings), None
         self.bubbles, self.bubble_count, self.held = [], 0, set()
         self.walkie, self.walkie_timer = None, None
         self.recording = None  # what the walkie-talkie heard while its keys are down
@@ -157,7 +203,7 @@ class Teaming:
 
     def name_of(self, who):
         c = self.colleague(who)
-        return c["name"] if c else self.words({"you": "You", "everyone": "Everyone"}.get(who, "Colleo"))
+        return c["name"] if c else self.words({"you": "You", "everyone": "Everyone", "coordinator": "Coordinator"}.get(who, "Colleo"))
 
     @property
     def pending_ask(self):
@@ -256,7 +302,7 @@ class Teaming:
     def act_team_hire(self, colleague):
         """A new colleague: at once when the brain is there, else as soon as it is."""
         c = {
-            k: str(v) for k, v in colleague.items() if k in ("name", "role", "engine", "color", "voice", "screen") and v
+            k: str(v) for k, v in colleague.items() if k in ("name", "role", "engine", "model", "color", "voice", "screen") and v
         }
         if self.team is not None and self.status == "connected":
             self.team_command("colleague.save", colleague=c)
@@ -274,8 +320,23 @@ class Teaming:
                 self.team_problem = NOT_THERE
                 self.connect()
             return False
-        self.send("team.command", action=action, **more)
+        asks = [a for p in under_way(self.team) for a in p["asks"]]
+        self.screen_yes.note(action, more, asks)
+        self.say_front()
+        # The answer gives a colleague the screen now, not "later" or "no": it
+        # should happen, also after an earlier Stop.
+        lets = action == "decide" and any(
+            a["id"] == more.get("id") and a.get("kind") == "screen" and more.get("text") in a["options"][:2] for a in asks
+        )
+        self.send("team.command", go=lets, action=action, **more)
         return True
+
+    def say_front(self, always=False):
+        """The session may lend the real pointer only while this holds."""
+        on = self.screen_yes.allows((self.team or {}).get("screen"))
+        if always or on != self.front_said:
+            self.front_said = on
+            self.port.send({"op": "front", "on": on})
 
     QUIET = ("memory", "away", "phone.show", "phone.local", "memory.list")
 
@@ -283,6 +344,8 @@ class Teaming:
 
     def brain_team_updated(self, d):
         before, self.team = self.team, d
+        self.screen_yes.screen(d.get("screen"))
+        self.say_front()
         d.setdefault("others", [])
         d.setdefault("board", [])
         p = d.get("project")

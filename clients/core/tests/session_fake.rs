@@ -10,6 +10,7 @@ use colleo_client_core::plan::PlannedEvent;
 use colleo_client_core::privacy::{AxNode, CaptureScope, TargetBinding};
 use colleo_client_core::protocol::*;
 use colleo_client_core::safety::{ConfirmPolicy, Decision, UserEvent, UserEventKind};
+use colleo_client_core::session::Ui;
 use colleo_client_core::transport::{Incoming, MemTransport, Transport, mem_pair};
 use colleo_client_core::{Client, ClientConfig};
 use serde_json::{Value, json};
@@ -980,6 +981,116 @@ fn background_mode_never_takes_over_but_esc_twice_still_stops() {
     c.set_user_monitor(monitor(vec![vec![esc(2.0), esc(2.2)]]));
     assert_eq!(c.poll_user().unwrap(), Decision::KillAll);
     assert!(c.stopped());
+}
+
+/// A session with an interface, which can offer to go on after the user took over.
+fn app_session(mode: Mode) -> (Client<MemTransport>, Brain, FakeHandles) {
+    let (client_end, brain_end) = mem_pair();
+    let (backends, handles) = fakes::backends(None);
+    let mut cfg = ClientConfig::new("colleo-test/0.1");
+    cfg.mode = mode;
+    cfg.drive_consent = true;
+    cfg.ui = Some(Ui {
+        capabilities: vec!["task.pause".into()],
+        takeover: true,
+        app_notes: true,
+        confirmations: true,
+        colleague: None,
+    });
+    let mut brain = Brain(brain_end);
+    brain.say("session.created", json!({"session": "s_1", "brain": "colleo/0.8"}));
+    let mut c = Client::new(cfg, client_end, backends);
+    c.start(Duration::from_secs(1)).unwrap();
+    assert!(c.capture_once().unwrap());
+    while !brain.idle() {}
+    (c, brain, handles)
+}
+
+fn says(brain: &mut Brain, c: &mut Client<MemTransport>, kind: &str, data: Value) {
+    brain.say(kind, data);
+    c.pump(T).unwrap();
+}
+
+#[test]
+fn a_thinking_task_pauses_for_the_user_but_not_on_paper_or_off_the_screen() {
+    let (mut c, mut brain, h) = app_session(Mode::Drive);
+    let label = |l: &str, off: bool| json!({"label": l, "offscreen": off});
+    assert_eq!(c.on_user_event(CLICK).unwrap(), Decision::Ignore, "nothing runs");
+    says(&mut brain, &mut c, "plan.updated", json!({"state": "review"}));
+    says(&mut brain, &mut c, "computer.label.updated", label("Thinking", false));
+    assert_eq!(c.on_user_event(CLICK).unwrap(), Decision::Ignore, "a plan is read");
+    says(&mut brain, &mut c, "plan.updated", json!({"state": "running"}));
+    says(&mut brain, &mut c, "computer.label.updated", label("Working", true));
+    assert_eq!(
+        c.on_user_event(CLICK).unwrap(),
+        Decision::Ignore,
+        "it works in the background browser"
+    );
+    // The first step on the screen finds the user at the mouse.
+    says(
+        &mut brain,
+        &mut c,
+        "computer.commands",
+        json!({"cmds": [cmd("c1", "press a")]}),
+    );
+    assert_eq!(brain.expect("computer.input.nack")["scope"], json!("user-input"));
+    says(
+        &mut brain,
+        &mut c,
+        "computer.commands",
+        json!({"cmds": [cmd("c2", "press a")]}),
+    );
+    assert!(h.posted.borrow().is_empty(), "what was on its way is dropped");
+    assert!(brain.idle());
+    says(&mut brain, &mut c, "computer.label.updated", label("Paused", false));
+    says(&mut brain, &mut c, "computer.label.updated", label("Thinking", false));
+    assert_eq!(
+        c.on_user_event(CLICK).unwrap(),
+        Decision::Interrupt,
+        "it thinks about the next step"
+    );
+    assert_eq!(
+        brain.expect("computer.input.nack"),
+        json!({"scope": "user-input", "cmd_ids": [], "released": []})
+    );
+    assert_eq!(c.on_user_event(CLICK).unwrap(), Decision::Ignore, "said once");
+}
+
+#[test]
+fn the_screen_rests_until_the_brain_needs_it() {
+    let (mut c, mut brain, _h) = app_session(Mode::DryRun);
+    assert_eq!(c.screen_wanted(), None);
+    says(&mut brain, &mut c, "screen.need", json!({"on": false}));
+    assert_eq!((c.screen_wanted(), c.screen_pace()), (Some(false), None));
+    says(&mut brain, &mut c, "screen.need", json!({"on": true, "fps": 1}));
+    assert_eq!(
+        (c.screen_wanted(), c.screen_pace()),
+        (Some(true), Some(Duration::from_secs(1)))
+    );
+    assert!(brain.idle());
+    says(&mut brain, &mut c, "phone.film", json!({"on": true, "fps": 30}));
+    assert_eq!(
+        brain.expect("team.command"),
+        json!({"action": "phone.film", "ok": false})
+    );
+}
+
+#[test]
+fn the_real_pointer_is_lent_only_by_a_word_given_here() {
+    let (mut c, mut brain, h) = app_session(Mode::Background);
+    let run = |on: bool| json!({"paused": false, "takeover": on, "reason": null});
+    says(&mut brain, &mut c, "run.state", run(true));
+    assert_eq!(c.mode(), Mode::Background, "the brain alone is never enough");
+    c.set_colleague_on_screen(true);
+    says(&mut brain, &mut c, "run.state", run(true));
+    assert_eq!(c.mode(), Mode::Drive);
+    says(&mut brain, &mut c, "run.state", run(false));
+    assert_eq!(c.mode(), Mode::Background);
+    c.stop().unwrap();
+    brain.expect("computer.input.nack");
+    let r = command(&mut brain, &mut c, json!([cmd("c1", "press a")]));
+    assert_eq!(r[0]["error"], json!("input_stopped"));
+    assert!(h.posted.borrow().is_empty());
 }
 
 #[test]

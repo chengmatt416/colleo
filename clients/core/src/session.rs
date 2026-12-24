@@ -255,6 +255,24 @@ pub struct Client<T: Transport> {
     /// computer. The brain saying so is never enough.
     takeover_allowed: bool,
     takeover: bool,
+    /// The colleague at the front screen has the user's permission, given in the app.
+    colleague_on_screen: bool,
+    /// The brain thinks or works on something (the app only).
+    planning: bool,
+    /// A plan is being asked about, written or reviewed: nothing touches the
+    /// computer, so the user's own input takes nothing over.
+    on_paper: bool,
+    /// The task works in the background browser, or has touched nothing yet:
+    /// the same. Checked again when a step for the screen arrives.
+    off_screen: bool,
+    /// The user took over and the brain has not said yet that it paused: what
+    /// arrives until then was on its way before.
+    takeover_pending: bool,
+    /// When the user last used the mouse or the keyboard.
+    last_input: Option<Instant>,
+    /// What the brain last said about pictures of the screen, and how many a second.
+    screen_on: Option<bool>,
+    screen_fps: Option<f64>,
     /// Colleo's own windows, in global points: Drive never clicks there.
     own_windows: Vec<[f64; 4]>,
     /// Displays the user keeps for themselves or for a page of the app.
@@ -380,6 +398,14 @@ impl<T: Transport> Client<T> {
             last_state: None,
             takeover_allowed: false,
             takeover: false,
+            colleague_on_screen: false,
+            planning: false,
+            on_paper: false,
+            off_screen: false,
+            takeover_pending: false,
+            last_input: None,
+            screen_on: None,
+            screen_fps: None,
             own_windows: Vec::new(),
             reserved: Vec::new(),
             looks_at: None,
@@ -606,6 +632,43 @@ impl<T: Transport> Client<T> {
         }
     }
 
+    /// The user lets the colleague at the front screen use it.
+    pub fn set_colleague_on_screen(&mut self, on: bool) {
+        self.colleague_on_screen = on;
+    }
+
+    /// Whether the brain needs pictures: `None` until it said so.
+    pub fn screen_wanted(&self) -> Option<bool> {
+        self.screen_on
+    }
+
+    /// Fewer pictures for a while: a helper works without looking.
+    pub fn screen_pace(&self) -> Option<Duration> {
+        self.screen_fps
+            .map(|fps| Duration::from_secs_f64(1.0 / fps.clamp(0.2, 60.0)))
+    }
+
+    fn screen_need(&mut self, data: &Value) -> Result<(), String> {
+        let (Some(on), false) = (data["on"].as_bool(), self.stopped) else {
+            return Ok(());
+        };
+        self.screen_fps = data["fps"].as_f64().filter(|f| *f > 0.0);
+        if self.screen_on.replace(on) == Some(false) && on {
+            self.last_state = None; // what is in front now, before the first picture
+            self.publish_state()?;
+        }
+        Ok(())
+    }
+
+    /// Why no input runs now, by its true name (`BLOCKED` in dispatch.py).
+    fn blocked(&self) -> &'static str {
+        if self.cfg.ui.is_some() {
+            "input_stopped"
+        } else {
+            "bad_command: stopped by the user"
+        }
+    }
+
     fn end_takeover(&mut self) {
         if self.takeover {
             self.halt(); // nothing meant for the real pointer runs later
@@ -806,6 +869,7 @@ impl<T: Transport> Client<T> {
         }
         if let Some(ui) = &self.cfg.ui {
             capabilities.extend(ui.capabilities.iter().cloned());
+            capabilities.push("screen.rest".into());
             if ui.takeover && self.cfg.mode == Mode::Background {
                 capabilities.push("takeover".into());
                 modes.push(Mode::Drive);
@@ -1067,8 +1131,19 @@ impl<T: Transport> Client<T> {
             if env.kind == ev::SAFETY_STARTED {
                 self.place(&mut env.data);
             }
-            if env.kind == ev::RUN_STATE {
-                self.run_state(&env.data);
+            match env.kind.as_str() {
+                ev::RUN_STATE => self.run_state(&env.data),
+                ev::SCREEN_NEED => self.screen_need(&env.data)?,
+                // No video from here: the phone goes on with single pictures.
+                ev::PHONE_FILM if env.data["on"] == json!(true) => {
+                    self.send(ev::TEAM_COMMAND, &json!({ "action": "phone.film", "ok": false }))?;
+                }
+                ev::PLAN_UPDATED => {
+                    let state = env.data["state"].as_str();
+                    self.on_paper = matches!(state, Some("asking" | "drafting" | "review"));
+                }
+                ev::LABEL_UPDATED => self.labelled(&env.data),
+                _ => {}
             }
             self.tell(Feed::Brain {
                 kind: env.kind,
@@ -1082,11 +1157,22 @@ impl<T: Transport> Client<T> {
         Ok(Some(event))
     }
 
+    fn labelled(&mut self, data: &Value) {
+        let label = data["label"].as_str();
+        self.planning = matches!(label, Some("Thinking" | "Working"));
+        self.off_screen = self.planning && data["offscreen"] == json!(true);
+        if matches!(label, Some("Paused" | "Listening")) {
+            self.takeover_pending = false;
+            self.on_paper = self.on_paper && label == Some("Paused");
+        }
+    }
+
     /// The brain says takeover began or ended. It begins only when the user
     /// allowed it here.
     fn run_state(&mut self, data: &Value) {
         let on = data["takeover"] == json!(true);
-        if on && self.takeover_allowed {
+        let lent = self.cfg.ui.as_ref().is_some_and(|u| u.takeover) && self.cfg.mode == Mode::Background;
+        if on && (self.takeover_allowed || (self.colleague_on_screen && lent)) {
             self.takeover = true;
         } else if !on && self.takeover {
             self.end_takeover();
@@ -1123,7 +1209,18 @@ impl<T: Transport> Client<T> {
             }
             BrainEvent::Say(s) => self.said.push(s.text.clone()),
             BrainEvent::Error(e) => self.log.push(format!("brain error {}: {}", e.code, e.message)),
+            BrainEvent::Commands(_) if self.takeover_pending => {} // on their way when the user took over
             BrainEvent::Commands(c) => {
+                if std::mem::take(&mut self.off_screen) {
+                    // The first step on the screen since: the user's hands may be there.
+                    let here = self
+                        .last_input
+                        .is_some_and(|t| t.elapsed() < Duration::from_millis(1500));
+                    if here && self.planning && !matches!(self.mode(), Mode::Background | Mode::Guide) {
+                        self.end_run(Decision::Interrupt)?;
+                        return Ok(());
+                    }
+                }
                 self.queue.extend(c.cmds.iter().cloned());
                 self.run_queue()?;
             }
@@ -1274,7 +1371,7 @@ impl<T: Transport> Client<T> {
 
     fn run(&mut self, c: &WireCommand) -> Result<Value, String> {
         if self.stopped {
-            return Err("bad_command: stopped by the user".into());
+            return Err(self.blocked().into());
         }
         if self.cfg.ui.is_some() && lines::is_drawing(&c.line) {
             self.acting = Some(Acting::Asked {
@@ -1833,12 +1930,18 @@ impl<T: Transport> Client<T> {
     /// session for good; other user input NACKs what is in flight.
     ///
     /// Takeover follows the macOS client: it applies while commands are in
-    /// flight or the agent holds a key or button, and not in background or
+    /// flight, the agent holds a key or button or (in the app) the brain
+    /// thinks about the task, and not in background or
     /// guide mode (the user keeps working elsewhere there). Esc twice applies
     /// in every mode. Both let go of whatever the agent holds.
     pub fn on_user_event(&mut self, e: UserEvent) -> Result<Decision, String> {
         let interrupts = !matches!(self.mode(), Mode::Background | Mode::Guide);
-        let busy = interrupts && (!self.queue.is_empty() || !self.b.input.held().is_empty());
+        if e.tag != safety::EVENT_TAG {
+            self.last_input = Some(Instant::now());
+        }
+        let elsewhere = self.takeover_pending || self.on_paper || self.off_screen;
+        let running = !self.queue.is_empty() || !self.b.input.held().is_empty();
+        let busy = interrupts && !elsewhere && (self.planning || running);
         let d = self.arbiter.observe(e, busy);
         if e.kind == (safety::UserEventKind::KeyDown { escape: true })
             && e.tag != safety::EVENT_TAG
@@ -1875,6 +1978,8 @@ impl<T: Transport> Client<T> {
             cmd_ids,
             released,
         };
+        self.planning = false;
+        self.takeover_pending = self.cfg.ui.is_some() && d == Decision::Interrupt;
         self.send(ev::INPUT_NACK, &nack)?;
         self.send_results()?;
         self.tell(Feed::User(d));

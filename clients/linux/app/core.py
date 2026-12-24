@@ -349,6 +349,7 @@ class App(Choosing, Teaming, Wizard):
             if t["state"] in ("active", "queued"):  # nothing runs without its session
                 t["state"], t["ended"] = "stopped", time.time()
         self.team_lost()
+        self.told = ("idle", "")
         self.prompts.clear()
         self.set_prompt(None)
         self.run_state = {"paused": False, "takeover": False, "reason": None}
@@ -418,6 +419,7 @@ class App(Choosing, Teaming, Wizard):
         self.send_settings()
         if self.takeover_wanted:
             self.send("takeover.set", on=True)
+        self.say_front(always=True)
         if self.plan_next:
             self.send("plan.set", on=True)
         self.team_command("memory", ok=self.settings["memory"])
@@ -550,13 +552,16 @@ class App(Choosing, Teaming, Wizard):
 
     # ---- events from the brain
 
+    told = ("idle", "")  # what the brain last said it is doing: a notice shown meanwhile goes back to this
+
     def brain_computer_label_updated(self, d):
+        state = STATES.get(d["label"], "working")
+        self.told = (state, (d.get("detail") or d["label"])[:28] if state == "working" else "")
         if self.prompt:
             return
-        state = STATES.get(d["label"], "working")
         if state == "idle" and self.companion in ("error", "done") and self.reset:
             return  # not before the user could read it
-        self.set_state(state, (d.get("detail") or d["label"])[:28] if state == "working" else "")
+        self.set_state(*self.told)
 
     def brain_say(self, d):
         text = self.known(d["text"])
@@ -582,6 +587,8 @@ class App(Choosing, Teaming, Wizard):
         return notices.capture(self.capture_problem, one) if self.capture_problem else notices.NO_PICTURE
 
     def brain_run_state(self, d):
+        if d["paused"] and not self.run_state["paused"]:
+            self.dialogue = False  # out of the way, see `shows_dialogue`
         self.run_state = {"reason": None, **d}
         if not d["takeover"]:
             self.takeover_wanted = False
@@ -967,6 +974,7 @@ class App(Choosing, Teaming, Wizard):
         self.prompts.clear()
         if self.prompt:
             self.reply(self.prompt["id"], None)
+        self.told = ("idle", "")  # no job to go back to after a notice
         self.set_state("idle")
         self.answer, self.problem = "Stopped", False
 
@@ -1301,9 +1309,10 @@ class App(Choosing, Teaming, Wizard):
 
     # ---- small helpers
 
-    def send(self, kind, /, **data):
+    def send(self, kind, /, go=False, **data):
+        """`go`: the user wants something to happen, also after an earlier Stop."""
         if self.status == "connected":
-            self.port.send({"op": "send", "kind": kind, "data": data})
+            self.port.send({"op": "send", "kind": kind, "data": data, **({"go": True} if go else {})})
 
     @property
     def current(self):
@@ -1325,12 +1334,14 @@ class App(Choosing, Teaming, Wizard):
             self.reset.cancel()
             self.reset = None
         self.companion, self.label = state, text
-        if state in ("done", "error"):
+        # The brain says "Paused" for a stop too. A real pause has its own word
+        # (the run state), which keeps it; a stop is over after a moment.
+        if state in ("done", "error", "paused"):
 
             def rest():
                 self.reset = None
-                if self.companion in ("done", "error"):
-                    self.companion, self.label = "idle", ""
+                if self.companion in ("done", "error", "paused"):
+                    self.companion, self.label = self.told if self.told[0] in ("thinking", "working") else ("idle", "")
                     self.port.changed()
 
             self.reset = self.port.later(STAY, rest)
@@ -1370,13 +1381,22 @@ class App(Choosing, Teaming, Wizard):
 
     @property
     def shows_dialogue(self):
-        """The dialogue under the top bar (isDialogueShowing in main.swift); the bar itself has the choices."""
-        if self.prompt and self.prompt["kind"] == "decision":
-            return False
-        return bool(
-            self.dialogue or self.plan_card or self.problem or self.prompt or self.listening or self.live
-            or self.companion == "error" or self.orb in ("listening", "thinking", "working", "waiting", "paused")
-        )  # fmt: skip
+        """Whether the words under the orb show (`dialogueWanted` in AppState.swift). Not for a pause:
+        the orb's pause sign says it, and a click on the orb opens Stop and Resume."""
+        if self.prompt and self.prompt["kind"] != "clarify":
+            return False  # the bar at the top has it
+        if self.dialogue or self.plan_card or self.prompt or self.listening or self.live or self.problem and self.answer:
+            return True
+        if self.companion in ("listening", "thinking", "working", "waiting"):
+            return not self.run_state["paused"]
+        return self.companion == "error"
+
+    @property
+    def wrong(self):
+        """What went wrong now. The last answer of an earlier task is not it."""
+        if self.problem and self.answer:
+            return self.words(self.answer)
+        return (self.words(self.label) or (self.note and self.words(self.note))) if self.companion == "error" else ""
 
     @property
     def doing(self):
@@ -1444,7 +1464,7 @@ class App(Choosing, Teaming, Wizard):
             "voice": bool(self.listening or self.live), "listening": bool(self.listening), "live": self.live,
             "call": self.call, "muted": self.muted, "dialogue": self.shows_dialogue,
             "doing": self.doing, "busy": bool(self.listening or self.live or task or self.companion in ("thinking", "working")),
-            "answer": w(self.answer) if self.problem else self.answer, "problem": self.problem,
+            "answer": w(self.answer) if self.problem else self.answer, "problem": self.problem, "wrong": self.wrong,
             "run": self.run_state, "handsOn": self.hands_on, "takeover": self.run_state["takeover"] or self.takeover_wanted,
             "planNext": self.plan_next, "planPossible": self.mode != "guide",
             "people": [{k: c.get(k) or "" for k in ("id", "name", "role", "color")} for c in self.colleagues],

@@ -34,6 +34,28 @@ function toolSources() {
 // "Gemini Neon (High)", or the tool's name while it chooses itself.
 const modelName = (engine, model) => { const m = model && teamModels(engine).find((x) => x.id === model); return model ? (m && m.title) || readable(model) : engineName(engine); };
 
+// A menu of the system for whatever is chosen from a list: {title, on, act}, {title, items}, {head} or "-".
+let choices = [];
+function choose(rows, e) {
+  choices = [];
+  const pack = (r) => (r === "-" ? { line: true } : r.head ? { head: r.head } : r.items ? { title: r.title, items: r.items.filter(Boolean).map(pack) } : { title: r.title, on: !!r.on, n: choices.push(r.act) - 1 });
+  const b = e.currentTarget.getBoundingClientRect();
+  post("choose", { rows: rows.filter(Boolean).map(pack), at: [b.left, b.top, b.width, b.height].map(Math.round) });
+}
+window.chosen = (n) => { if (choices[n]) choices[n](); };
+// One tool's models, its own choice first (ModelChoices).
+function modelRows(engine, picked, act) {
+  const list = teamModels(engine), one = (title, id) => ({ title, on: picked === id, act: () => act(id) });
+  return [one(T("Chosen by {0}", engineName(engine)), ""), list.length ? "-" : null, ...list.map((m) => one(m.title, m.id)), picked && !list.some((m) => m.id === picked) ? one(picked, picked) : null];
+}
+const toolRows = (engine, model, act) => ((S.team && S.team.engines) || []).map((e) => ({ title: engineName(e), items: modelRows(e, engine === e ? model || "" : null, (m) => act(e, m)) }));
+// Who does a step of a plan, and with which model: their own unless another is picked for this step alone (StepWorkerMenu).
+function workerRows(people, who, engine, model, underWay, act) {
+  const c = people.find((x) => x.id === who);
+  return [...(underWay ? [] : [{ head: T("Who does it") }, ...people.map((x) => ({ title: [x.name, x.role].filter(Boolean).join(", "), on: x.id === who, act: () => act(x.id, ...(x.id === who ? [engine, model] : ["", ""])) }))]),
+    { head: T("Model for this step") }, c ? { title: `${T("Same as always")}: ${modelName(c.engine, c.model)}`, on: !engine, act: () => act(who, "", "") } : null, ...toolRows(engine, model, (e, m) => act(who, e, m))];
+}
+
 const pickers = {};
 let picking = null; // which one is open, the source looked at and what is searched
 

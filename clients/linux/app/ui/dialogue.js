@@ -155,7 +155,7 @@ function build(s) {
   if (s.prompt && s.prompt.kind !== "decision") return question(s); // the bar has the choices
   // Only here: the desktop's own Share dialog is behind the user's app.
   if (s.desk) return [h("div.bubble.told.glass.solid-edge", { "data-hit": true }, s.desk), h("div.chips", chip(T("Dismiss"), () => post("dismiss")))];
-  if (s.problem && s.answer) return [bubble(s.answer, { error: true }), h("div.chips", chip(T("Dismiss"), () => post("dismiss")))];
+  if (s.wrong) return [bubble(s.wrong, { error: true }), h("div.chips", chip(T("Dismiss"), () => post("dismiss")))];
   if (s.planCard) return [plan(s)];
   const out = [capsule(s)], p = s.plan;
   if (p && p.steps.length && ["running", "fixing", "waiting"].includes(p.state)) {
@@ -173,14 +173,14 @@ render = (s, again) => {
   const p = s.plan;
   if (p && `${p.plan_id}#${p.rev}` !== planId) { planId = `${p.plan_id}#${p.rev}`; if (p.state === "review" || !talk.contains(document.activeElement)) edits = null; }
   const typing = talk.contains(document.activeElement) && document.activeElement.localName === "input";
-  const next = JSON.stringify([s.desk, s.prompt && s.prompt.id, s.problem && s.answer, s.planCard && p, s.orb, s.busy, s.run, s.handsOn, !!s.task, p && !s.planCard && p.steps.map((x) => x.status)]);
+  const next = JSON.stringify([s.desk, s.prompt && s.prompt.id, s.wrong, s.planCard && p, s.orb, s.busy, s.run, s.handsOn, !!s.task, p && !s.planCard && p.steps.map((x) => x.status)]);
   if ((next !== shape && !(typing && s.planCard && !again && !JSON.parse(shape || "[]")[0])) || again) {
     shape = next;
     said = "";
     talk.replaceChildren(...build(s));
   }
-  const text = s.prompt ? s.prompt.text : s.problem && s.answer ? s.answer : s.doing;
-  if (text !== said) stream(said = text, s.prompt || s.problem ? 44 : 210);
+  const text = s.prompt ? s.prompt.text : s.wrong || s.doing;
+  if (text !== said) stream(said = text, s.prompt || s.wrong ? 44 : 210);
   if (s.prompt) talk.querySelectorAll(".chip").forEach((e, i) => e.classList.toggle("picked", s.highlight === i));
   tick();
   rects();

@@ -475,3 +475,5 @@ input.plain { text-align: end; } .dots18 { display: flex; gap: 6px; } .dots18 bu
 .sourceline { display: flex; align-items: center; justify-content: space-between; align-self: stretch; padding: 5px 0; font-weight: 500; } .sourceline svg { color: var(--w-ink2); }
 .sites { display: flex; flex-direction: column; gap: 6px; height: 170px; overflow: auto; align-self: stretch; } .sites button { display: flex; gap: 9px; align-items: center; text-align: start; flex: none; } .sites svg { color: var(--w-ink2); } .sites [aria-pressed="true"] svg { color: var(--action); }
 .role .what { margin-inline-end: -10px; }
+.pills .sym[data-name="checkmark"] { margin-inline-end: 2.700px; }
+.pop.fits { align-self: flex-start; width: fit-content; }

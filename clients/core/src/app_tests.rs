@@ -175,7 +175,7 @@ fn a_request_goes_out_after_a_fresh_frame_and_the_brain_is_heard() {
     let create = &sent[0].1;
     assert_eq!(
         create["capabilities"],
-        json!(["ax.query", "drag.path", "plan"]),
+        json!(["ax.query", "drag.path", "plan", "screen.rest"]),
         "only what an interface may claim"
     );
     let k = kinds(&sent);

@@ -17,10 +17,11 @@ const lang = () => document.documentElement.lang || "en";
 const cast = () => (S.team && S.team.colleagues) || [];
 const colleague = (id) => cast().find((c) => c.id === id);
 const color = (id) => (colleague(id) || {}).color;
-const nameOf = (id) => (colleague(id) || {}).name || T({ you: "You", everyone: "Everyone" }[id] || "Colleo");
+const nameOf = (id) => (colleague(id) || {}).name || T({ you: "You", everyone: "Everyone", coordinator: "Coordinator" }[id] || "Colleo");
 const shown = () => S.team && S.team.project;
 const isOn = (p) => ["running", "paused", "ready"].includes(p.state);
-const underWay = () => (S.team ? [S.team.project, ...S.team.others].filter((p) => p && isOn(p)) : []);
+const isOpen = (p) => isOn(p) || p.state === "merged"; // people can talk, meet and get more work: also after a merge
+const underWay = () => (S.team ? [S.team.project, ...S.team.others].filter((p) => p && (isOn(p) || p.asks.length)) : []);
 const atWork = (p) => p.colleagues.filter((d) => p.steps.some((s) => s.who === d.id));
 const crew = () => { const p = shown(); return p ? cast().filter((c) => p.colleagues.some((d) => d.id === c.id)) : cast(); };
 const seat = (id) => Math.max(0, cast().findIndex((c) => c.id === id));
@@ -41,7 +42,7 @@ function doing(d) {
 function planLine(p) {
   if (p.state === "new") return T("The team is ready. Tell them below what to do; you see a plan before anyone starts.");
   if (p.state === "paused") return T("Paused. Nobody works until you resume.");
-  if (p.state === "merged") return T("Finished, and merged into your folder.");
+  if (p.state === "merged") return T("Merged into your folder. The team is still here: talk to them, or tell them what comes next.");
   if (p.state === "stopped") return T("Stopped after {0} of {1} steps.", doneOf(p), p.steps.length);
   return "";
 }
@@ -198,7 +199,7 @@ function chrome(p, form) {
       const on = S.tab === t, fresh = t === "Board" && !on ? S.newPins : 0;
       return h("button" + (on ? ".on" : ""), { "data-id": t, role: "tab", "aria-selected": String(on), "aria-label": fresh ? T("{0}, {1} new", T(t), fresh) : T(t), onclick: () => page({ tab: t }) }, T(t), fresh ? h("b", String(fresh)) : null);
     })), h("span.gap"),
-    form || !isOn(p) ? null : h("button.quietly", { onclick: () => (S.team.meeting ? post("team_open", { name: "meeting" }) : team("meeting.start")) }, T(S.team.meeting ? "Open the meeting" : "Start a meeting")),
+    form || !isOpen(p) ? null : h("button.quietly", { onclick: () => (S.team.meeting ? post("team_open", { name: "meeting" }) : team("meeting.start")) }, T(S.team.meeting ? "Open the meeting" : "Start a meeting")),
     form || S.wide ? null : h("button.chatb", { "aria-label": S.newPosts ? T("Chat, {0} new", S.newPosts) : T("Chat"), onclick: () => post("team_chat") }, T("Chat"), S.newPosts ? h("b", String(S.newPosts)) : null));
 }
 
@@ -206,11 +207,11 @@ function bar(p) {
   const id = p && p.project_id, people = p ? crew() : cast(), who = colleague(S.onStage), names = calls(writing("bar").text, people.map((c) => c.name));
   const say = { title: "Send", run: (t) => team("say", { text: t, project: id }) }, work = { title: "Make a plan", run: (t) => team("project.work", { text: t, project: id }) };
   const pin = { title: "Put on the board", run: (t) => { const link = !/\s/.test(t) && /^http/i.test(t); team("board.add", { text: link ? "" : t, project: id, link: link ? t : null }); } };
-  const attach = () => post("pick_file", { project: id }), field = (hint, main, o = {}) => composer("bar", { hint, main, names: people, bar: true, talk: S.talks && !!p && isOn(p), ...o });
+  const attach = () => post("pick_file", { project: id }), field = (hint, main, o = {}) => composer("bar", { hint, main, names: people, bar: true, talk: S.talks && !!p && isOpen(p), ...o });
   if (S.home) return field("What should be done? Name a colleague or leave it to Colleo", { title: "Start", run: (t) => post("team_ask", { text: t }) }, { names: cast() });
   if (S.tab === "Board" && !names) return field("Write a note, paste a link, or @ someone", pin, { attach });
-  if ((!isOn(p) || !p.steps.length) && !names) return field("What should they do?", work, { attach });
-  if (S.tab === "Stage" && who && !names) return composer("bar", { hint: T("Say something to {0}", who.name), main: { title: "Send", run: (t) => team("say", { text: `@${who.name} ${t}`, project: id }) }, names: people, bar: true, talk: S.talks && isOn(p) });
+  if ((!isOpen(p) || !p.steps.length) && !names) return field("What should they do?", work, { attach });
+  if (S.tab === "Stage" && who && !names) return composer("bar", { hint: T("Say something to {0}", who.name), main: { title: "Send", run: (t) => team("say", { text: `@${who.name} ${t}`, project: id }) }, names: people, bar: true, talk: S.talks && isOpen(p) });
   return field("Tell the team, @ for someone", say, { other: names ? null : { title: "Add to the plan", run: work.run }, attach });
 }
 
@@ -220,7 +221,7 @@ function home() {
   return [h("div.head", h("h1.big", headline(on.length, on.filter((p) => p.asks.length).length, on.filter((p) => p.state === "ready").length)), h("span.gap"), teamBtn("New project", () => { local.form = null; page({ editing: false, creating: true }); })),
     running.map(lane),
     rest.length ? h("div.rest", rest.map((p) => h("div.quietrow", { "data-id": p.id }, h("span.heads", p.members.slice(0, 4).map((m) => orb(color(m), 24, "calm", { still: true }))), h("b", p.title),
-      h("span", T(p.state === "new" ? "Waits for its first task" : p.state === "merged" ? "Finished" : "Stopped")), h("span.gap"), teamBtn(p.state === "new" ? "Give it work" : "Open", () => post("team_show", { id: p.id }), { quiet: true })))) : null];
+      h("span", T(p.state === "new" ? "Waits for its first task" : p.state === "merged" ? "Merged" : "Stopped")), h("span.gap"), teamBtn(p.state === "new" ? "Give it work" : "Open", () => post("team_show", { id: p.id }), { quiet: true })))) : null];
 }
 
 function lane(p) {
@@ -269,10 +270,48 @@ function planPath(p) {
     p.state === "ready" ? [...atWork(p)].reverse().map((d) => roaming(`orb:${id}:${d.id}`, d.id, 48)) : null,
     ["running", "paused"].includes(p.state) ? h("span.quietacts", h("button", { onclick: () => team(p.state === "paused" ? "resume" : "pause") }, T(p.state === "paused" ? "Resume" : "Pause")), h("button", { onclick: () => team("stop") }, T("Stop"))) : null),
   planLine(p) ? h("p.under", planLine(p)) : null,
+  h("div.crew", crew().map((c) => h("button", { "data-id": c.id, title: T("Change the tool or model {0} works with", c.name), "aria-haspopup": "menu", "aria-label": T("{0} works with {1}", c.name, modelName(c.engine, c.model)), onclick: (e) => choose(toolRows(c.engine, c.model, (engine, model) => worksWith(c, engine, model)), e) },
+    orb(c.color, 20, "calm", { still: true }), h("b", c.name), h("span", modelName(c.engine, c.model)), sym("chevron.down", 9, "bold")))),
   p.state === "ready" ? ready(p) : null,
+  p.checking ? h("div.checking", { role: "status" }, spin(), h("span", h("b", T("The coordinator is testing the work")), h("small", p.checking))) : p.report && p.report.length ? findings(p.report) : null,
   h("div.path", p.steps.map((s, i) => stepRow(p, s, i, on(i), i === p.steps.length - 1))),
   loose.length ? h("div.loose", loose.map((a) => askRow(p, a))) : null,
   p.problems.filter((x) => x.open).map((x) => h("div.problem", { "data-id": "x" + x.id, ...arrives(`problem:${x.id}`, p.steps.length) }, orb(color(x.who), 28, "stuck"), h("span", h("b", T("Problem: ")), x.text), h("button.quietly", { onclick: () => team("problem.close", { id: x.id, project: id }) }, T("Solved"))))];
+}
+
+// It holds at once, also in the middle of a step.
+function worksWith(c, engine, model) { if (engine !== c.engine || model !== (c.model || "")) team("colleague.save", { colleague: { id: c.id, name: c.name, engine, model } }); }
+// Who does a step that is not finished, and with which model.
+function worker(p, s, here) {
+  const engine = s.engine || "", model = s.model || "", own = engine ? modelName(engine, model) : "";
+  const give = (who, e, m) => { const c = colleague(who); if (c && (who !== s.who || e !== engine || m !== model)) team("step.assign", { id: s.id, colleague: { id: who, name: c.name, engine: e, model: m }, project: p.project_id }); };
+  return h("button.worker", { title: T("Change who does this step, or the model for it"), "aria-haspopup": "menu", "aria-label": T("{0} is done by {1}. Change", s.title, nameOf(s.who)) + (own ? `, ${own}` : ""), onclick: (e) => choose(workerRows(cast(), s.who, engine, model, s.status === "working", give), e) },
+    here ? null : h("span", nameOf(s.who)), own ? h("b", own) : here ? h("span", T("Model")) : null, sym("chevron.down", 9, "bold"));
+}
+// Whether Colleo itself ran a passing test of a finished step.
+const proof = (passed) => h("span.proof" + (passed ? ".good" : ""), { title: T(passed ? "Colleo ran the test itself and it passed." : "Nothing could be run to prove this step."), "aria-hidden": "true" }, sym(passed ? "checkmark.seal.fill" : "questionmark.circle", 11, "semibold"), T(passed ? "Tested" : "Not tested"));
+// What the coordinator found, what is missing first.
+function findings(all) {
+  const met = all.filter((x) => x.result === "met").length, order = ["missing", "unsure", "met"].flatMap((r) => all.filter((x) => x.result === r));
+  const title = all.some((x) => !x.what) ? T("The coordinator could not test the work") : met === all.length ? T("The coordinator tried everything you asked for, and it works") : T("The coordinator tested the work: {0} of {1} things are right", met, all.length);
+  return h("div.findings", h("b", title), order.map((x) => h("div." + x.result, h("i", { role: "img", "aria-label": T({ met: "Works", missing: "Missing" }[x.result] || "Could not be tested") }, sym({ met: "checkmark", missing: "xmark" }[x.result] || "questionmark", 11, "bold")), h("span", x.what ? h("b", x.what) : null, x.how ? h("small", x.how) : null))));
+}
+// For what should never happen by a slip: it fills while held and acts when full. With the keyboard it asks once more instead.
+function holdButton(title, question, act) {
+  const b = h("button.tb.hold", h("i"), h("span", T(title))), row = h("span.holdrow", { "data-id": "hold", "data-keep": true }, b);
+  let timer = null, from = null;
+  const over = (short) => { if (!timer) return; clearTimeout(timer); timer = null; b.classList.remove("held"); if (short && !row.querySelector("small")) row.append(h("small", T("Keep holding until it is full"))); };
+  b.onpointerdown = (e) => {
+    if (e.button) return;
+    b.setPointerCapture(e.pointerId);
+    from = [e.clientX, e.clientY];
+    b.classList.add("held");
+    timer = setTimeout(() => { over(false); const s = row.querySelector("small"); if (s) s.remove(); act(); }, 1200);
+  };
+  b.onpointermove = (e) => { if (timer && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 40) over(true); };
+  b.onpointerup = b.onpointercancel = () => over(true);
+  b.onclick = (e) => { if (e.detail === 0) ask(question, "", title, act, ""); }; // Enter, Space and screen readers
+  return row;
 }
 
 function stepRow(p, s, i, stand, last) {
@@ -280,19 +319,19 @@ function stepRow(p, s, i, stand, last) {
   const flip = () => { if (local.opened.has(s.id)) local.opened.delete(s.id); else local.opened.add(s.id); again(); };
   return h("div.row" + (stand ? ".stand" : "") + (open ? ".open" : ""), { "data-id": s.id },
     h("div.post", dot(p, s, i, !!stand, 18), last ? h("i.end", goes_(`end:${id}`, { size: 1, order: p.steps.length })) : null, stand ? roaming(`orb:${id}:${stand.who}`, stand.who, 60, mood(stand.who), i) : null),
-    h("div.about", h("button.what", { disabled: !!stand, "aria-label": `${s.title}, ${nameOf(s.who)}, ${T(done ? "done" : stand ? "being worked on" : "not started")}`, onclick: flip }, h("span" + (done ? ".done" : ""), corner(`step:${id}:${s.id}`, stand ? 20 : 16, { order: i }), s.title), h("span.gap"), stand ? null : h("small", arrives(`name:${id}:${s.id}`, i), nameOf(s.who))),
+    h("div.about", h("div.whatrow", h("button.what", { disabled: !!stand, "aria-label": `${s.title}, ${nameOf(s.who)}, ${T(done ? (s.proof === "none" ? "done, not tested" : "done") : stand ? "being worked on" : "not started")}`, onclick: flip }, h("span" + (done ? ".done" : ""), corner(`step:${id}:${s.id}`, stand ? 20 : 16, { order: i }), s.title), h("span.gap"), done && s.proof ? proof(s.proof === "passed") : null, done && !stand ? h("small", arrives(`name:${id}:${s.id}`, i), nameOf(s.who)) : null), done ? null : h("span", { "data-id": "worker", ...arrives(`name:${id}:${s.id}`, i) }, worker(p, s, !!stand))),
       ask ? [h("p.wants", { "data-id": "q" + ask.id, ...arrives(`question:${ask.id}`, i) }, T("{0} asks: {1}", nameOf(stand.who), ask.prompt)), h("div.acts", { "data-id": "a" + ask.id, ...corner(`ask:${ask.id}`) }, answers(p, ask))]
         : stand ? h("p.now", { "data-id": "now", ...corner(`says:${id}:${stand.who}`, 1, { order: i, delay: 0.04 }) }, `${nameOf(stand.who)}: ${stand.says}`) : null,
-      open && (s.details.length || s.note) ? h("div.details", { "data-id": "more", ...arrives(`details:${id}:${s.id}`, i) }, s.details.map((d) => h("div", h("i" + (d.done ? ".good" : ".bullet"), d.done ? sym("checkmark", 11, "bold") : null), h("span", d.text))), s.note ? h("p", s.note) : null) : null),
+      open && (s.details.length || s.note || (s.checks || []).length || s.unproven) ? h("div.details", { "data-id": "more", ...arrives(`details:${id}:${s.id}`, i) }, s.details.map((d) => h("div", h("i" + (d.done ? ".good" : ".bullet"), d.done ? sym("checkmark", 11, "bold") : null), h("span", d.text))), (s.checks || []).map((c) => h("div.ran", h("i", sym("terminal", 11)), h("code", c))), s.unproven ? h("p", T("Not tested: {0}", s.unproven)) : null, s.note ? h("p", s.note) : null) : stand ? h("div.details") : null),
     live ? h("button.thumb", { "data-id": "live", "aria-label": T("Watch {0} live", nameOf(stand.who)), onclick: () => page({ stage: stand.who, tab: "Stage" }) }, thumb(stand.who, true, goes_(`win:${id}:${stand.who}`, { order: i, from: `orb:${id}:${stand.who}` }))) : null);
 }
 const thumb = (who, tagged, more) => h("div.livethumb" + (tagged ? "" : ".low"), more, liveArea(who), tagged ? h("span.tagl", h("i"), T("Live")) : null);
 
 function ready(p) {
   const c = p.changes, names = (c && c.names) || [];
-  return h("div.readybox", h("b", T("Every step is done")), h("p", c ? T("{0} files changed: {1} lines added, {2} removed. Your folder is unchanged until you merge.", c.files, c.added, c.removed) : T("Your folder is unchanged until you merge.")),
+  return h("div.readybox", h("b", T((p.report || []).some((x) => x.result === "missing") ? "Not everything you asked for is there" : "Every step is done")), h("p", c ? T("{0} files changed: {1} lines added, {2} removed. Your folder is unchanged until you merge.", c.files, c.added, c.removed) : T("Your folder is unchanged until you merge.")),
     names.length ? h("pre", names.slice(0, 8).join("\n") + (names.length > 8 ? "\n" + T("and {0} more", names.length - 8) : "")) : null,
-    h("div.acts", teamBtn("Merge into my folder", () => team("merge", { project: p.project_id })), c && c.patch ? teamBtn("See the changes", () => post("open_patch", { path: c.patch }), { quiet: true }) : null));
+    h("div.acts", holdButton("Hold to merge into my folder", "Merge the finished work into your folder?", () => team("merge", { ok: true, project: p.project_id })), c && c.patch ? teamBtn("See the changes", () => post("open_patch", { path: c.patch }), { quiet: true }) : null));
 }
 
 // ---- the form: a project in one sentence
@@ -577,7 +616,7 @@ function island() {
   }
   const hover = (on) => { if (over !== on) { over = on; again(); } };
   return h("div.isle." + look, { "data-id": "isle", "data-hit": true, "aria-label": T("Project progress"), onmouseenter: () => hover(true), onmouseleave: () => hover(false), onclick: () => (look === "news" ? post("team_news") : post("team_show", { id: p.project_id })) },
-    h("div.strip", { "data-id": "strip" }, h("span.heads", heads), h("span.gap"), look === "ask" ? h("b.needs", T("Needs you")) : h("b", amount), look === "resting" && p.state !== "paused" ? circle : null), more ? h("div.below", { "data-id": look }, more) : null);
+    h("div.strip", { "data-id": "strip" }, h("span.heads", heads), h("span.gap"), look === "ask" ? h("b.needs", T("Needs you")) : h("b", amount), look !== "ask" && p.state !== "paused" ? circle : null), more ? h("div.below", { "data-id": look }, more) : null);
 }
 
 // ---- bubbles, the walkie-talkie, the frame around a borrowed screen

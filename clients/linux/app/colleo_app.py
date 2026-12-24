@@ -67,7 +67,7 @@ CSP = (
     "media-src colleo: blob:; form-action 'none'; base-uri 'none'"
 )
 PAGES = {
-    "hud": ("base.js", "symbols.js", "hud.js"), "dialogue": ("base.js", "symbols.js", "faces.js", "dialogue.js"),
+    "hud": ("base.js", "symbols.js", "hud.js"), "dialogue": ("base.js", "symbols.js", "faces.js", "pick.js", "dialogue.js"),
     "draw": ("base.js", "symbols.js", "faces.js", "surface.js", "draw.js"),
     "windows": ("base.js", "symbols.js", "faces.js", "pick.js", "setup.js", "windows.js"),
     "team": ("base.js", "symbols.js", "faces.js", "surface.js", "motion.js", "pick.js", "team.js"),
@@ -107,8 +107,8 @@ TRACKING = (
     (20, -0.8),
     (24, -0.97),
     (28, -1.09),
-    (34, -0.7),
-    (64, -0.7),
+    (34, -1.55),
+    (64, -1.9),
 )
 WIDER = 0.23
 
@@ -1272,6 +1272,31 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         menu.connect("selection-done", lambda m: idle(m.destroy))
         self.pop_up(menu, view)
 
+    def ui_choose(self, view, rows, at):
+        """A list to choose from as the system's own menu; the page hears the number of what was picked."""
+
+        def fill(menu, rows):
+            for r in rows:
+                if r.get("line"):
+                    item = Gtk.SeparatorMenuItem()
+                elif "head" in r:
+                    item = Gtk.MenuItem(label=r["head"], sensitive=False)
+                elif "items" in r:
+                    item = Gtk.MenuItem(label=r["title"])
+                    item.set_submenu(fill(Gtk.Menu(), r["items"]))
+                else:
+                    item = Gtk.CheckMenuItem(label=r["title"], active=r["on"]) if r["on"] else Gtk.MenuItem(label=r["title"])
+                    item.connect("activate", lambda _i, n=r["n"]: view.page.call("chosen", n))
+                menu.append(item)
+            return menu
+
+        menu = fill(Gtk.Menu(), rows)
+        menu.show_all()
+        menu.connect("selection-done", lambda m: idle(m.destroy))
+        spot = Gdk.Rectangle()
+        spot.x, spot.y, spot.width, spot.height = at
+        menu.popup_at_rect(view.window.get_window(), spot, Gdk.Gravity.SOUTH_WEST, Gdk.Gravity.NORTH_WEST, None)
+
     def ui_close(self, view):
         view.closed()
 
@@ -1489,7 +1514,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.give(self.talk, v)
         self.focus(v)
         # Nothing over the desktop's own dialog: on a small display its Share button is right there.
-        talk = bool(v["prompt"] and v["prompt"]["kind"] != "decision" or v["desk"] or v["dialogue"] and not asked)
+        talk = bool(v["desk"] or v["dialogue"] and (v["prompt"] or not asked))
         self.plan_shown = bool(v["planCard"]) and not v["prompt"]
         plan = self.app.plan
         project = self.app.followed

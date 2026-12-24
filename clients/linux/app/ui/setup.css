@@ -65,3 +65,5 @@
 .howto i { width: 26px; display: grid; place-items: center; flex: none; } .howto button span { display: flex; flex-direction: column; gap: 3px; } .howto b { font-weight: 600; } .howto small { font-size: 12px; color: var(--w-ink2); }
 .points { display: flex; flex-direction: column; gap: 11px; } .point { display: flex; gap: 12px; align-items: flex-start; } .point i { width: 36px; padding-top: 2px; display: grid; place-items: center; flex: none; } .point span { display: flex; flex-direction: column; gap: 1px; } .point b { font-weight: 600; } .point small { font-size: 12px; color: var(--w-ink2); }
 .setup .mid15 { font-size: 15px; }
+.tabs .sym[data-name="checkmark"] { margin-inline-end: 1.3px; }
+.setup .picks { font-size: 10px; line-height: 13px; display: grid; gap: 2px; }

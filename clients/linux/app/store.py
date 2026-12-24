@@ -63,6 +63,7 @@ DEFAULTS = {
     "showIsland": True,
     "dashboardMotion": "showy",
     "dashboardSounds": False,
+    "screenAlways": [],  # colleagues who may always use the front screen, by their id
     "teamDrafts": [],  # colleagues set up before the brain was there
     "boardOrder": {},  # project -> its pins as the user arranged them
     "screenRoles": {},  # display -> none, mine, dashboard, wall, control

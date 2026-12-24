@@ -88,7 +88,7 @@ function teamSetup(st, tools, redo) {
 
 const engineName = (e) => (ENGINES.find(([x]) => x === e) || [0, e || ""])[1];
 // The system's pop-up button, as wide as what it shows.
-const menuOf = (options, value, act) => h("label.pop.fits", h("span", (options.find(([v]) => v === value) || options[0])[1]), sym("chevron.up.chevron.down", 10, "semibold"),
+const menuOf = (options, value, act) => h("label.pop.fits", h("span", (options.find(([v]) => v === value) || options[0])[1]), sym("chevron.down", 8, "bold"),
   h("select", { "aria-label": T("Model"), title: T("Which of the tool's models this colleague uses"), onchange: (e) => act(e.target.value) }, options.map(([v, t]) => h("option", { value: v, selected: v === value }, t))));
 
 // ---- parts of the settings that setting up a team needs as well
@@ -103,11 +103,11 @@ const mini = (size, kind = "cursor", status = null) => h("span.miniorb" + (statu
 // Two or three ways, the chosen one with a check mark (OBSegments).
 const pills = (label, options, value, act) => h("span.pills", { role: "group", "aria-label": T(label) }, options.map(([v, title]) => h("button" + (v === value ? ".on" : ""), { "aria-pressed": String(v === value), "aria-label": T("{0}: {1}", T(label), T(title)), title: T("Choose {0} for {1}", T(title), T(label).toLowerCase()), onclick: () => act(v) }, v === value ? sym("checkmark", 10, "bold") : null, T(title))));
 // A question over the whole window, with the system's own look (confirmationDialog).
-function ask(title, text, yes, act) {
+function ask(title, text, yes, act, kind = "bad") {
   const shut = () => { box.remove(); document.removeEventListener("keydown", key, true); };
   const key = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); shut(); } };
   const no = h("button", { onclick: shut }, T("Cancel"));
-  const box = h("div.asks", { role: "alertdialog", "aria-label": T(title) }, h("div", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("b", T(title)), h("p", text), h("button.bad", { onclick: () => { shut(); act(); } }, T(yes)), no));
+  const box = h("div.asks", { role: "alertdialog", "aria-label": T(title) }, h("div", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("b", T(title)), h("p", text), h("button" + (kind ? "." + kind : ""), { onclick: () => { shut(); act(); } }, T(yes)), no));
   (document.querySelector(".framed") || document.body).append(box);
   document.addEventListener("keydown", key, true);
   no.focus();

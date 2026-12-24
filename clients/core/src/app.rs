@@ -34,7 +34,7 @@ use crate::transport::{Transport, WsTransport};
 /// What the interface may send to the brain as it is. Everything else a
 /// client says (frames, command results, element tables, state, the session
 /// itself) comes only from this side.
-pub const USER_EVENTS: [&str; 23] = [
+pub const USER_EVENTS: [&str; 24] = [
     ev::INPUT_AUDIO_END,
     ev::TASK_ACTIVATE,
     ev::TASK_DISMISS,
@@ -58,6 +58,7 @@ pub const USER_EVENTS: [&str; 23] = [
     ev::ROUTINES_SET,
     ev::ANSWER_INSERT,
     ev::DRAW_EVENT,
+    ev::BROWSER_INPUT,
 ];
 
 /// The ones after which the agent may act again following a stop.
@@ -185,6 +186,9 @@ pub enum Op {
         kind: String,
         #[serde(default)]
         data: Value,
+        /// Commands may run again, also after an earlier stop.
+        #[serde(default)]
+        go: bool,
     },
     /// Base64 PCM16 24 kHz mono.
     Audio {
@@ -216,6 +220,10 @@ pub enum Op {
     /// The displays the user set aside, in global points: the agent neither sees nor uses them.
     Screens {
         reserved: Vec<[f64; 4]>,
+    },
+    /// The colleague at the front screen has the user's permission to use it.
+    Front {
+        on: bool,
     },
     /// Keep sending frames while nothing runs (a call, a phone that watches).
     Watch {
@@ -453,6 +461,8 @@ struct Loop {
     busy: bool,
     live: bool,
     watch: bool,
+    /// What the brain says about pictures: it knows when nothing looks at them.
+    wanted: Option<bool>,
     /// How often the preview wants a picture.
     preview: Option<Duration>,
     next_peek: Instant,
@@ -471,6 +481,7 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
         busy: false,
         live: false,
         watch: false,
+        wanted: None,
         preview: None,
         next_peek: now,
         next_follow: now,
@@ -510,10 +521,14 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
             l.next_frame = l.next_frame.max(now + FRAME_AFTER_COMMAND);
             l.next_peek = l.next_peek.max(now + PEEK_EVERY);
         }
+        let wanted = c.screen_wanted();
+        l.wanted = wanted;
         if (l.looking() || c.has_hands()) && now >= l.next_frame {
             l.frame(c, emit);
             if c.has_hands() {
                 l.next_frame = now + HANDS_EVERY;
+            } else if let Some(pace) = c.screen_pace() {
+                l.next_frame = l.next_frame.max(now + pace);
             }
         }
         if let Some(every) = l.preview
@@ -551,7 +566,7 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
 
 impl Loop {
     fn looking(&self) -> bool {
-        self.busy || self.live || self.watch
+        self.wanted.unwrap_or(self.busy || self.live || self.watch)
     }
 
     fn frame<T: Transport>(&mut self, c: &mut Client<T>, emit: &Emit) {
@@ -583,12 +598,12 @@ impl Loop {
                 self.frame(c, emit); // the brain plans on a picture of now
                 c.send_user(ev::INPUT_TEXT_APPEND, &json!({ "text": text, "replay": replay }))?;
             }
-            Op::Send { kind, data } => {
+            Op::Send { kind, data, go } => {
                 if !USER_EVENTS.contains(&kind.as_str()) || !data.is_object() {
                     emit(json!({ "event": "log", "text": format!("not sent: {kind}") }));
                     return Ok(None);
                 }
-                if STARTS_WORK.contains(&kind.as_str()) || kind == ev::INPUT_AUDIO_END {
+                if go || STARTS_WORK.contains(&kind.as_str()) || kind == ev::INPUT_AUDIO_END {
                     c.resume();
                     self.busy = true;
                     self.frame(c, emit);
@@ -611,6 +626,7 @@ impl Loop {
             Op::Follow { cmds } => c.follow(cmds),
             Op::StopHands => c.stop_hands("Stopped on your Mac.")?,
             Op::Screens { reserved } => c.set_reserved(reserved),
+            Op::Front { on } => c.set_colleague_on_screen(on),
             Op::Watch { on } => self.watch = on,
             Op::Preview { on, large } => self.preview = on.then_some(if large { PEEK_LARGE } else { PEEK_EVERY }),
         }
