@@ -424,7 +424,8 @@ async def door(path: str) -> None:
             await asyncio.gather(pour(reader, out), pour(back, writer))
         except OSError:
             with contextlib.suppress(OSError, TimeoutError):  # closed with something unread, the answer would be lost
-                await asyncio.wait_for(reader.read(64 << 10), 5)
+                async with asyncio.timeout(5):
+                    await reader.read(64 << 10)
             writer.write(b"HTTP/1.1 502 Closed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
         finally:
             for w in (writer, out):

@@ -35,6 +35,9 @@ type Latest = Arc<Mutex<Option<RawFrame>>>;
 // pipewire-rs version features than this crate enables.
 const OBJECT_SERIAL: &str = "object.serial";
 const TARGET_OBJECT: &str = "target.object";
+/// What said the same before it, by node id. The session managers of PipeWire
+/// 0.3 (Ubuntu 22.04) may know only this one, and then never link the stream.
+const NODE_TARGET: &str = "node.target";
 /// WirePlumber links a stream whose target is missing to the default
 /// source (a camera, for video) unless told not to.
 const DONT_FALLBACK: &str = "node.dont-fallback";
@@ -65,6 +68,18 @@ impl Drop for PipeWireFrames {
     fn drop(&mut self) {
         let _ = self.stop.send(());
     }
+}
+
+/// The PipeWire on this computer, which may be older than the one built with.
+fn library_version() -> String {
+    // SAFETY: a constant string of the library.
+    unsafe { std::ffi::CStr::from_ptr(pw::sys::pw_get_library_version()) }
+        .to_string_lossy()
+        .into_owned()
+}
+
+fn is_old(version: &str) -> bool {
+    version.starts_with("0.")
 }
 
 fn layout(f: VideoFormat) -> Option<PixelFormat> {
@@ -343,6 +358,9 @@ impl PipeWireFrames {
                 let target = match link {
                     Link::Serial(serial) => {
                         props.insert(TARGET_OBJECT, serial.to_string());
+                        if is_old(&library_version()) {
+                            props.insert(NODE_TARGET, portal_stream.node.to_string());
+                        }
                         None
                     }
                     Link::Node(node) => Some(node),
@@ -575,6 +593,12 @@ mod tests {
         // Linear only: a tiled or implicit layout would be read as garbage.
         assert_eq!(modifier.value, Value::Long(MOD_LINEAR));
         assert!(modifier.flags.contains(PropertyFlags::MANDATORY));
+    }
+
+    #[test]
+    fn an_old_pipewire_is_also_told_the_node_id() {
+        assert!(is_old("0.3.48") && !is_old("1.0.5") && !is_old("1.6.2"));
+        assert!(library_version().split('.').count() >= 3, "{}", library_version());
     }
 
     fn negotiated(modifier: Option<i64>) -> spa::param::video::VideoInfoRaw {
