@@ -164,6 +164,11 @@ pub type Front = Box<dyn FnMut(TargetBinding) -> bool>;
 pub const NOT_IN_FRONT: &str =
     "the app's window is not in front, and this desktop lets only the user bring it there: ask them to click it";
 
+/// What an app needs to see the pointer arrive before the button goes down, and to be done with one
+/// click before the next. Without it a GTK 3 app under X11 misses the second click about every other time.
+const ARRIVE_MS: u64 = 10;
+const CLICKED_MS: u64 = 25;
+
 impl<P: Post> SystemInput<P> {
     pub fn new(out: P) -> Self {
         SystemInput {
@@ -176,10 +181,17 @@ impl<P: Post> SystemInput<P> {
     }
 
     fn send(&mut self, events: &[PlannedEvent]) -> Result<(), String> {
-        for e in events {
+        for (i, e) in events.iter().enumerate() {
             if let PlannedEvent::Unicode { text } = e {
                 self.write(text)?;
                 continue;
+            }
+            let before = i.checked_sub(1).map(|i| &events[i]);
+            if matches!(
+                (before, e),
+                (Some(PlannedEvent::MouseMove { .. }), PlannedEvent::MouseDown { .. })
+            ) {
+                self.out.op(Op::Sleep { ms: ARRIVE_MS })?;
             }
             for op in ops(std::slice::from_ref(e))? {
                 self.out.op(op)?;
@@ -258,7 +270,15 @@ impl<P: Post> Input for SystemInput<P> {
         if writes {
             self.method.rest(true);
         }
-        let sent = self.send(events);
+        let mut sent = self.send(events);
+        if sent.is_ok()
+            && matches!(
+                events,
+                [.., PlannedEvent::MouseDown { .. }, PlannedEvent::MouseUp { .. }]
+            )
+        {
+            sent = self.out.op(Op::Sleep { ms: CLICKED_MS });
+        }
         if writes {
             self.method.rest(false);
         }
@@ -484,6 +504,22 @@ mod tests {
             PlannedEvent::MouseMove { x, y: 5.0 },
             PlannedEvent::MouseDown { button: Button::Left },
         ]
+    }
+
+    #[test]
+    fn an_app_gets_time_to_see_each_click() {
+        let mut i = SystemInput::new(Out::default());
+        let mut click = down_at(10.0).to_vec();
+        click.push(PlannedEvent::MouseUp { button: Button::Left });
+        i.post(&click, Mode::Drive, None).unwrap();
+        let rests: Vec<_> = (0..)
+            .zip(&i.out.ops)
+            .filter(|(_, o)| matches!(o, Op::Sleep { .. }))
+            .collect();
+        assert_eq!(
+            rests,
+            [(1, &Op::Sleep { ms: ARRIVE_MS }), (4, &Op::Sleep { ms: CLICKED_MS })]
+        );
     }
 
     #[test]

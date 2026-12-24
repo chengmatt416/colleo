@@ -150,7 +150,8 @@ login keyring. `make linux-app` runs it from a checkout and needs:
 - What has run where, with a scripted model: Dry run, Guide, Background, Drive
   with Chinese text, the stop key and the Sandboxes page on Ubuntu 22.04
   (GNOME 42), 24.04 (GNOME 46), 26.04 (GNOME 50) and 26.10 (GNOME 51), all on
-  Wayland; the Sandboxes page not on 26.10. Everything above on Ubuntu 26.10
+  Wayland; all but the Sandboxes page also on 22.04 and 24.04 under X11.
+  Everything above on Ubuntu 26.10
   (GNOME 51 on Wayland, software rendering, one virtual display at 100, 125
   and 200 %) with GTK 3, GTK 4 and Chrome windows, native and through XWayland,
   and with a Chinese input method on; and under Xvfb with openbox on Ubuntu
