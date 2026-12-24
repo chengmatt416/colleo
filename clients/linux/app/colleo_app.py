@@ -73,7 +73,7 @@ PAGES = {
 }  # fmt: skip
 SHARING_RESTARTED = "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on."  # src/lib.rs
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
-BAR = (728, 28 + 57 + 4 * 67 + 48)
+BAR = (728, 10 + 57 + 4 * 67 + 48)  # 10: under the desktop's bar, which no window may cover
 HANDS = (460, 84)  # the pill that says a phone has the mouse
 TALK = (512, 760)  # the dialogue's page; the bubble and the capsule are in the 400 at its right
 NOTE = (306, 560)
@@ -263,7 +263,9 @@ class Floating:
         if visual:
             w.set_visual(visual)
         self.rects = []
-        self.place = (0, 0)
+        self.place = self.spot = (0, 0)  # where the page goes; where its window is
+        self.shift = (0, 0)
+        self.kept = focusable  # the desktop keeps such a window on one screen
         self.shown = False
         self.page = Page(ui, page, part, lambda v: ui.heard(self, v))
         self.under = False  # the pointer is over it
@@ -277,14 +279,22 @@ class Floating:
         w.realize()
 
     def moved(self, _w, e):
-        if not self.lift:
-            self.place = (e.x, e.y)
+        self.spot = (e.x, e.y)
+        self.place = (e.x + self.shift[0], e.y + self.shift[1])
         self.ui.tell_windows()
         return False
 
     def move(self, x, y):
-        self.place = (int(x), int(y))
-        self.window.move(*self.place)
+        self.place = self.spot = x, y = int(x), int(y)
+        if self.kept:
+            w, h = self.window.get_size_request()
+            a = self.ui.area_at(x + w / 2, y + min(h, 400) / 2)
+            self.spot = max(a.x, min(x, a.x + a.width - w)), max(a.y, min(y, a.y + a.height - h))
+            shift = x - self.spot[0], y - self.spot[1]
+            if shift != self.shift:
+                self.shift = shift
+                self.page.call("shift", *shift)
+        self.window.move(*self.spot)
 
     def resize(self, w, h):
         self.window.set_size_request(w, h)
@@ -296,14 +306,14 @@ class Floating:
         self.shown = on
         if on:
             self.window.show()
-            self.window.move(*self.place)
+            self.window.move(*self.spot)
             self.shape()
         else:
             self.window.hide()
         self.ui.tell_windows()
 
-    def fade(self, on, long=0.18, rise=0):
-        """`show`, but softly. `rise`: how far it goes up while it leaves."""
+    def fade(self, on, long=0.18):
+        """`show`, but softly."""
         if on == self.wanted:
             return
         self.wanted, w = on, self.window
@@ -318,21 +328,15 @@ class Floating:
             if self.wanted != on:
                 return False
             part = min(1, (time.monotonic() - since) / long)
-            soft = ease(part, on)
-            w.set_opacity(first + (on - first) * soft)
-            if rise:
-                self.lift = 0 if on else rise * soft
-                w.move(self.place[0], round(self.place[1] - self.lift))
+            w.set_opacity(first + (on - first) * ease(part, on))
             if part == 1 and not on:
                 self.show(False)
-                self.lift = 0
                 w.set_opacity(1)
             return part < 1
 
         GLib.timeout_add(16, step)
 
     wanted = False
-    lift = 0
 
     def shape(self):
         """The rest of the window is not there: clicks go to what is behind it."""
@@ -359,7 +363,7 @@ class Floating:
 
     def screen_rects(self):
         k = self.ui.scale
-        x, y = self.place
+        x, y = self.spot
         return [[(x + r[0]) * k, (y + r[1]) * k, r[2] * k, r[3] * k] for r in self.rects] if self.shown else []
 
     def take_keyboard(self):
@@ -379,7 +383,7 @@ class Floating:
         picks the one the user was in, and it comes back without the keyboard."""
         self.window.hide()
         self.window.show()
-        self.window.move(*self.place)
+        self.window.move(*self.spot)
         self.shape()
 
 
@@ -942,7 +946,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         low = max((island.place[1] + r[1] + r[3] for r in island.rects), default=0) if island and island.shown else 0
         left, wide = ((BAR[0] - 54) // 2, 54) if orb else (44, 640)
         x = min(max(x, a.x - left + 8), max(a.x - left + 8, a.x + a.width - left - wide - 8))
-        return int(x), max(a.y - 18, low - 14 if a.x == self.work.x and a.y == self.work.y else a.y - 18)
+        return int(x), max(a.y, low + 4) if (a.x, a.y) == (self.work.x, self.work.y) else a.y
 
     def peek(self, on):
         """The dialogue comes and goes softly; a result stays there for a moment (updateIndependentDialogueWindow in main.swift)."""
@@ -966,7 +970,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
     def place_bar(self):
         """In the middle at the top, or where the user left the orb (syncPanelFrameToTopBar in main.swift)."""
-        if self.hud.lift or self.dragging:
+        if self.dragging:
             return
         saved, a = self.settings["orbX"], self.work
         x = saved if isinstance(saved, (int, float)) else a.x + (a.width - BAR[0]) // 2
@@ -999,6 +1003,12 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             high = PLAN if card else size[1]
             if x + TALK[0] - 36 > left and x + empty + 36 < n.place[0] + NOTE[0] and y < low and y + high > top:
                 x = left - TALK[0] + 36
+        # On a narrow display the bar is where the note leaves room: then it goes under that.
+        bar = [(b[0] + self.hud.spot[0], b[1] + self.hud.spot[1], b[2], b[3]) for b in self.hud.rects]
+        if self.hud.shown and saved is None:
+            for bx, by, bw, bh in sorted(bar, key=lambda b: b[1]):
+                if bx < x + TALK[0] - 30 and bx + bw > x + empty + 30 and by < y + 60 and by + bh > y + 20:
+                    y = by + bh - 14
         if (int(x), int(y)) != self.talk.place:
             self.talk.move(x, y)
 
@@ -1107,6 +1117,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         view.page.call("words", self.word_message())
         if isinstance(view, Window):
             view.tell_frame()
+        else:
+            view.page.call("shift", *view.shift)
         self.push()
         if view in self.bars:
             view.take_keyboard()
@@ -1118,7 +1130,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def ui_rects(self, view, rects):
         view.rects = [[int(n) for n in r] for r in rects]
         view.shape()
-        if view is self.note:
+        if view in (self.note, self.hud):
             self.place_talk()
         if view is self.teamwork.floating.get("island"):
             self.place_bar()
@@ -1141,54 +1153,46 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             view.leave_keyboard()
             self.focus_back()
 
-    def ui_drag(self, view):
-        self.dragged = False
+    def ui_drag(self, view, click=None):
+        """The user holds something that moves. `click`: what it does when they let go without moving it."""
+        moved = False
         if view is self.preview:
             self.pip.start_drag()
             GLib.timeout_add(16, self.pip.dragged)
         elif view in (self.hud, self.talk, self.hands) or view in self.bars or self.teamwork.desk_of(view):
-            first, place = self.pointer(), view.place
+            first, place, since = self.pointer(), view.place, time.monotonic()
             self.dragging = view
 
             def follow():
+                nonlocal moved, first
+                if time.monotonic() - since < 0.06:  # the last of the way to it can come after the click
+                    first = self.pointer()
                 x, y = self.pointer()
                 x, y = x - first[0], y - first[1]
-                if not self.dragged and x * x + y * y < 16:  # a click that shook
+                if not moved and x * x + y * y < 16:  # a click that shook
                     pass
                 elif view is self.hud:
                     # Along the top of the screen; up and down it only gives a little.
                     x, rest = self.bar_place(place[0] + x, True)
-                    self.dragged = True
+                    moved = True
                     view.move(x, min(max(place[1] + y, rest - 4), rest + 26))
                 else:
-                    self.dragged = True
+                    moved = True
                     view.move(place[0] + x, place[1] + y)
                 if self.button_down():
                     return True
                 self.dragging = None
-                if self.dragged and view is self.hud:
-                    self.settings["orbX"] = view.place[0]
+                if not moved:
+                    if click:
+                        self.app.do({"a": click})
+                elif view is self.hud:
+                    self.settings.set("orbX", view.place[0])
                     self.place_bar()
-                elif self.dragged and view is self.talk:
-                    self.settings["dialogue"] = list(view.place)
+                elif view is self.talk:
+                    self.settings.set("dialogue", list(view.place))
                 return False
 
             GLib.timeout_add(16, follow)
-
-    dragged = False
-
-    def clicked(self):
-        """Whether the page's click was one, and not the end of a drag."""
-        was, self.dragged = self.dragged, False
-        return not was
-
-    def ui_orb(self, _view):
-        if self.clicked():
-            self.app.do({"a": "orb"})
-
-    def ui_open(self, _view, **more):
-        if self.clicked():
-            self.app.do({"a": "open", **more})
 
     def ui_typing(self, _view):
         self.talk.take_keyboard()
@@ -1479,12 +1483,14 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             GLib.source_remove(self.resting[0])
             self.resting = None
         if now or result and result is not self.seen_result:
-            self.hud.fade(True, rise=12)
+            self.hud.fade(True)
+            self.hud.page.call("rise", False)
         if not now and self.hud.wanted and not self.resting:
 
             def go():
                 self.resting = None
-                self.hud.fade(False, 0.22, 12)
+                self.hud.fade(False, 0.22)
+                self.hud.page.call("rise", True)
                 return False
 
             self.resting = GLib.timeout_add(2200 if result else 140, go), result
@@ -1505,7 +1511,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         bar.window.set_title(self.say("Colleo bar"))
         self.bars.append(bar)
         a = self.work
-        bar.move(a.x + (a.width - BAR[0]) // 2, a.y + 96 + 70 * len(self.bars))
+        bar.move(a.x + (a.width - BAR[0]) // 2, a.y + 114 + 70 * len(self.bars))
         bar.show()
 
     def ui_shut(self, view):

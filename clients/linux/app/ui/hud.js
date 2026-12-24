@@ -64,9 +64,9 @@ function orb(s) {
   const edge = busy ? ring(state === "thinking" ? 0.34 : 0.26, "var(--ink)", 1.9) : color ? ring(1, color, 1.7) : null;
   if (edge) edge.classList.add(...(busy ? ["turn", ...(state === "thinking" ? ["fast"] : [])] : ["whole"]));
   const tip = "Colleo · " + (s.task ? s.task.title : s.doing);
-  // The app hears where the button goes down: the orb moves along the top of the screen.
+  // The app follows the mouse from here: a drag along the top of the screen, or a click, also when this is drawn anew meanwhile.
   return h("button.orb.glass" + (busy || state === "listening" ? ".solid-edge" : "") + (["thinking", "listening"].includes(state) ? ".busy" : ""),
-    { "data-hit": true, title: tip, "aria-label": tip, onmousedown: (e) => { if (e.button === 0) post("drag"); }, onclick: () => post("orb"), oncontextmenu: () => post("menu") }, edge, mark());
+    { "data-hit": true, title: tip, "aria-label": tip, onmousedown: (e) => { if (e.button === 0) post("drag", { click: "orb" }); }, onclick: (e) => e.detail || post("orb"), oncontextmenu: () => post("menu") }, edge, mark());
 }
 
 const lead = (s) => h("button.lead", { title: T(s.voice ? "Switch to typing" : "Switch to voice"), "aria-label": T(s.voice ? "Switch to typing" : "Switch to voice"), onclick: () => post("voice") }, s.voice ? [h("span.hum"), icon.mic()] : icon.cursor());
@@ -192,6 +192,8 @@ function leave(old) {
   stage.prepend(old);
   setTimeout(() => old.remove(), 440);
 }
+
+window.rise = (up) => stage.classList.toggle("up", up); // it goes into the desktop's bar
 
 render = (s, again) => {
   speak(s);

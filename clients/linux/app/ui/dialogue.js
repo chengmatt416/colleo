@@ -2,7 +2,7 @@
 // What Colleo does now, what it asks and its plan, in a small window of its own
 // (OrbDialogueView.swift, PlanViews.swift).
 
-const talk = h("div.talk", { onmousedown: (e) => { if (e.button === 0 && !e.target.closest("button, input, select, .plan")) post("drag"); } });
+const talk = h("div.talk", { onmousedown: (e) => { if (e.button === 0 && !e.target.closest("button:not(.capsule), input, select, .step")) post("drag", { click: e.target.closest(".capsule") ? "open" : null }); } });
 document.body.append(talk);
 watchRects(talk);
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -15,7 +15,7 @@ const chip = (title, act, o = {}) => h("button.chip" + (o.filled ? ".filled" : "
 function capsule(s) {
   const color = s.orb === "error" ? "var(--cutaway)" : ["waiting", "paused"].includes(s.orb) ? "var(--hold)" : s.busy || s.orb === "done" ? "var(--ok)" : "color-mix(in srgb, var(--ink2) 65%, transparent)";
   return h("div.doing",
-    h("button.capsule.glass" + (s.busy ? ".busy" : ""), { "data-hit": true, title: T("Click to open the Colleo bar"), "aria-label": s.doing, onclick: () => post("open") },
+    h("button.capsule.glass" + (s.busy ? ".busy" : ""), { "data-hit": true, title: T("Click to open the Colleo bar"), "aria-label": s.doing, onclick: (e) => e.detail || post("open") },
       h("span.state" + (s.busy ? ".beat" : ""), { style: { background: color } }), h("span.words"), s.task ? h("span.since") : null),
     s.busy ? h("button.stopper.glass", { "data-hit": true, title: T("Stop task"), "aria-label": T("Stop task"), onclick: () => post("stop") }, sym("stop.fill", 9, "bold")) : null);
 }

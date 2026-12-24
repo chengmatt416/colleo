@@ -111,6 +111,8 @@ function rects() {
   if (now !== lastRects) post("rects", { rects: all });
   lastRects = now;
 }
+// The desktop keeps a window that can type inside the screen; the page then moves in it.
+window.shift = (x, y) => { document.body.style.translate = x || y ? `${x}px ${y}px` : ""; rects(); };
 function watchRects(element) {
   new ResizeObserver(rects).observe(element);
   new MutationObserver(() => requestAnimationFrame(rects)).observe(element, { childList: true, subtree: true, attributes: true });

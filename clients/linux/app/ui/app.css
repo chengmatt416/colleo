@@ -84,7 +84,8 @@ svg.fill { fill: currentColor; stroke: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
 
 /* ---- the bar and the orb */
-.stage { position: absolute; left: 44px; top: 28px; width: 640px; }
+.stage { position: absolute; left: 44px; top: 10px; width: 640px; transition: transform .18s cubic-bezier(.22, 1, .36, 1); }
+.stage.up { transform: translateY(-12px); transition: transform .22s cubic-bezier(.4, 0, .6, 1); }
 .stage > .away { position: absolute; left: 0; top: 0; pointer-events: none; animation: depart var(--morph) forwards !important; } .stage > .orb.away { left: 293px; }
 .stage .same, .stage .same .round, .stage .same .option { animation: none; }
 .orb { position: absolute; left: 293px; top: 0; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; --from: .72; animation: arrive var(--morph); transition: transform var(--tactile); }
