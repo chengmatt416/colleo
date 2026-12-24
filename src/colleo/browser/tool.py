@@ -58,6 +58,11 @@ _PLAIN = {"back": ["back"], "forward": ["forward"], "reload": ["reload"], "tabs"
 
 # The framework still held on to a browser that was closed, for example to save power.
 _LOST = re.compile(r"closed the connection|connection_lost")
+# So long after its last step a helper's page is no longer drawn; what a step
+# changed may need a moment longer to show up. Measured on a page that moves
+# all the time: 47 % of a processor core drawn, 4 % unseen, 0.07 s to wake.
+READ_S, CHANGED_S = 1.0, 3.0
+_READS = {"read", "snapshot", "get", "screenshot", "tab"}
 _AGAIN = {"open", "read", "snapshot", "get", "wait", "tab", "screenshot"}
 
 # Something typed on the page that was not sent yet.
@@ -91,12 +96,16 @@ class Browser:
         self.used: dict[str, float] = {}  # when each helper last did something
         self.last = time.monotonic()
         self.system = saver.System()
+        self.looked: dict[str, int] = {}  # helpers whose page someone looks at
+        self.doing: dict[str, int] = {}  # helpers with a command under way
+        self.fading: dict[str, asyncio.Task] = {}
         self._reset()
 
     def _reset(self) -> None:
         """What is known of the running browser; a new one starts awake."""
         self.asleep: dict[str, list[str]] = {}  # a helper -> its Chromium tabs that sleep
         self.still: set[str] = set()  # helpers whose pages stand still
+        self.unseen: set[str] = set()  # helpers whose pages go on without being drawn
         self.pid: int | None = None
 
     def which(self) -> str:
@@ -124,7 +133,17 @@ class Browser:
                 raise BrowserError("The browser was closed meanwhile. Open the page again.") from exc
         return await self._command(session, *argv, **more)
 
-    async def _command(
+    async def _command(self, session: str, *argv: str, wake: bool = True, ardia: bool = False, **more) -> str:
+        if not wake or ardia:
+            return await self._ask(session, *argv, wake=wake, ardia=ardia, **more)
+        self.doing[session] = self.doing.get(session, 0) + 1
+        try:
+            return await self._ask(session, *argv, **more)
+        finally:
+            self.doing[session] -= 1
+            self._fade(session, READ_S if argv[0] in _READS else CHANGED_S)
+
+    async def _ask(
         self, session: str, *argv: str, as_json: bool = False, limit: float = STEP_S, wake: bool = True,
         ardia: bool = False, stdin: str | None = None,
     ) -> str:  # fmt: skip
@@ -209,8 +228,9 @@ class Browser:
                 self.pid = pid
                 if self.engine.core != WEBKIT:
                     await self._keep_window()
-            tabs, still = self.asleep.pop(session, None), session in self.still
+            tabs, still = self.asleep.pop(session, None), session in self.still | self.unseen
             self.still.discard(session)
+            self.unseen.discard(session)
             if self.engine.core == WEBKIT:
                 return  # it wakes a page by itself
             if still:
@@ -218,6 +238,60 @@ class Browser:
                     await self.command(session, "get", "wake", limit=10, wake=False)
             if tabs:
                 await self._pages(self._wake_tab, tabs)
+
+    def _fade(self, session: str, after: float) -> None:
+        """While a helper thinks, its page goes on, but nothing is drawn."""
+        if (old := self.fading.pop(session, None)) is not None:
+            old.cancel()
+        self.fading[session] = asyncio.get_running_loop().create_task(self._unsee(session, after))
+
+    async def _unsee(self, session: str, after: float) -> None:
+        await asyncio.sleep(after)
+        # Not to be cancelled half way: a step that comes now waits for `turn`.
+        await asyncio.shield(asyncio.ensure_future(self._unsee_now(session)))
+
+    async def _unsee_now(self, session: str) -> None:
+        from .bridge import Protocol
+
+        async with self.turn:
+            if self.doing.get(session) or self.looked.get(session) or session not in self.sessions:
+                return
+            if session in self.still or session in self.unseen or session in self.asleep or self.which() != OWN:
+                return
+            state = await asyncio.to_thread(self.engine.running)
+            if state is None or state.get("pid") != self.pid or state.get("how") != HIDDEN:
+                return  # closed, or the user has its window
+            with suppress(BrowserError, EngineBusy, OSError, KeyError, TimeoutError, ValueError):
+                if self.engine.core == WEBKIT:
+                    self.unseen.add(session)
+                    await self.command(session, "quiet", limit=10, wake=False)
+                    return
+                mine = {t["targetId"] for t in await self._tabs(session) if t.get("targetId")}
+                if not mine:
+                    return
+                self.unseen.add(session)  # from here on a step wakes it, whatever comes
+                async with Protocol(self.engine) as p:
+                    pages = [t for t in (await p.call("Target.getTargets"))["targetInfos"] if t["type"] == "page"]
+                    # Chromium stops drawing a page that is behind another one.
+                    if empty := next((t["targetId"] for t in pages if t["url"] == "about:blank"), None):
+                        await p.call("Target.activateTarget", targetId=empty)
+                    await self.command(session, "get", "rest", limit=10, wake=False)
+                    for t in mine:  # at rest nothing would load any more: it goes on, unseen
+                        s = (await p.call("Target.attachToTarget", targetId=t, flatten=True))["sessionId"]
+                        await p.call("Page.setWebLifecycleState", s, state="active")
+
+    @asynccontextmanager
+    async def look(self, session: str):
+        """Someone looks at this helper's page: it is drawn all the time."""
+        self.looked[session] = self.looked.get(session, 0) + 1
+        try:
+            if self.engine.running():
+                with suppress(BrowserError):
+                    await self._awake(session)
+            yield
+        finally:
+            self.looked[session] -= 1
+            self._fade(session, READ_S)
 
     async def _keep_window(self) -> None:
         """One empty tab stays open. Once the last tab of the hidden window is
@@ -279,8 +353,9 @@ class Browser:
                 if (r.get("result") or {}).get("value") is False:  # what was typed and not sent stays
                     await p.call("Page.navigate", s, url="about:blank")
 
-            if who in self.still:  # a still page cannot be left
+            if who in self.still | self.unseen:  # a still page cannot be left
                 self.still.discard(who)
+                self.unseen.discard(who)
                 await self.command(who, "get", "wake", limit=10, wake=False)
             self.asleep[who] = [t["targetId"] for t in tabs[who]]
             await self._pages(rest, self.asleep[who])
@@ -306,6 +381,7 @@ class Browser:
             if unused >= self.system.quiet_s:
                 for who in self.sessions - self.still - set(self.asleep):
                     self.still.add(who)
+                    self.unseen.discard(who)
                     with suppress(BrowserError):
                         await self.command(
                             who, *(("quiet",) if self.engine.core == WEBKIT else ("get", "rest")), limit=10, wake=False
@@ -339,6 +415,9 @@ class Browser:
             self.used.pop(session, None)
             self.asleep.pop(session, None)
             self.still.discard(session)
+            self.unseen.discard(session)
+            if (fading := self.fading.pop(session, None)) is not None:
+                fading.cancel()
             if self.which() != OWN or self.engine.running():
                 with suppress(BrowserError):
                     await self.command(session, "close", limit=15, wake=False)
@@ -461,8 +540,13 @@ class Browsers:
                     return await self._tab(session)
 
             self.stages[session] = Stage(self.sides[CHROMIUM].engine.address, target)
-            self.stages[session].hold = self.busy
+            self.stages[session].hold = lambda: self._shown(session)
         return self.stages[session]
+
+    @asynccontextmanager
+    async def _shown(self, session: str):
+        async with self.busy(), self.sides[CHROMIUM].look(session):
+            yield
 
     def step(self, session: str) -> asyncio.Lock:
         return self.steps.setdefault(session, asyncio.Lock())
