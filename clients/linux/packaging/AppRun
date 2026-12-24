@@ -7,6 +7,7 @@
 #   Colleo.AppImage client [flags]   run only the client
 #   Colleo.AppImage speech-model ... the speech models on this computer
 #   Colleo.AppImage browser ...      Colleo's own browser: install, choose, remove
+#   Colleo.AppImage rooms ...        the team's sandboxes: install, see, change, delete
 #   Colleo.AppImage update ...       look for a signed newer release, or fetch and verify it
 #   Colleo.AppImage script FILE ...  one of the app's helpers, in the brain's Python
 #
@@ -61,7 +62,7 @@ need_pipewire() {
 case "${1:-}" in
   brain) shift; brain "$@" ;;
   client) shift; need_pipewire; exec "$CLIENT" "$@" ;;
-  browser | speech-model | update) exec "$PY" -I -c 'import sys; from colleo.cli import main; sys.argv[0] = "colleo"; sys.exit(main())' "$@" ;;
+  browser | rooms | speech-model | update) exec "$PY" -I -c 'import sys; from colleo.cli import main; sys.argv[0] = "colleo"; sys.exit(main())' "$@" ;;
   script) shift; exec "$PY" -I "$@" ;;
 esac
 

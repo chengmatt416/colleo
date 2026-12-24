@@ -120,12 +120,19 @@ login keyring. `make linux-app` runs it from a checkout and needs:
 
 - Its windows go through X11 (XWayland on Wayland): Wayland gives no app a
   place on the screen or a window above the others.
+- Sandboxes (`src/colleo/rooms/podman.py`) speak the protocol of the Mac's
+  `colleo-room` and keep each room in a rootless Podman container, in a store
+  of Colleo's own: no network card, no folder of the computer, root inside is
+  nobody outside. The way out is a listener in the room's network that leads to
+  Colleo's door. Memory and the number of programs are limited through the
+  user's systemd, cores by affinity; the disk is measured once a minute, and
+  what writes over its size is ended. No virtual machines.
 - GNOME before 48 lets no app bind a shortcut, so the app offers to add
   Ctrl+Shift+Esc (`colleo-app --stop`) to the user's own keyboard shortcuts.
   Without a stop key Colleo only plans and points.
 - Colleagues and chores run in bubblewrap plus Landlock
   (`src/colleo/team/lock_linux.py`) and need Linux 6.12; Ubuntu 24.04 gets it
-  with `linux-generic-hwe-24.04`. Without it they do not start, and say why.
+  with `linux-generic-hwe-24.04`, 22.04 not at all. Without it they do not start, and say why.
 - An app shows its controls and password fields only while something listens
   to the accessibility bus. Chrome and Electron ask once, when they start: one
   that was open before Colleo stays unseen until it is opened again, and

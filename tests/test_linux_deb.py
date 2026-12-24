@@ -87,5 +87,6 @@ def test_the_launcher_knows_every_command_the_app_gives_it():
     for f in (LINUX / "app").glob("*.py"):
         text = f.read_text(encoding="utf-8")
         asked |= set(re.findall(r'\[(?:self\.run|computer\.launcher|launcher)\(\), "([\w-]+)"', text))
-    assert {"browser", "update"} <= asked, "the pattern above finds them"
+        asked |= set(re.findall(r'^    command = "([\w-]+)"$', text, re.M))
+    assert {"browser", "rooms", "update"} <= asked, "the pattern above finds them"
     assert asked <= known

@@ -47,6 +47,7 @@ from gi.repository import Atspi, Gdk, GdkPixbuf, GdkX11, Gio, GLib, Gtk, Secret,
 
 import browser_plugin  # noqa: E402
 import browser_stage  # noqa: E402
+import sandboxes  # noqa: E402
 import computer  # noqa: E402
 import core  # noqa: E402
 import desktop  # noqa: E402
@@ -869,6 +870,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.voice = computer.Voice(self.speaker)
         self.speech = computer.SpeechModels(lambda name: idle(self.speech_changed, name))
         self.browser = browser_plugin.Plugin(self.changed, idle)
+        self.sandboxes = sandboxes.Sandboxes(self.changed, idle)
         self.follow_colors()
         self.web = WebKit2.WebContext.new_ephemeral()
         self.web.set_cache_model(WebKit2.CacheModel.DOCUMENT_VIEWER)
@@ -1494,6 +1496,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def ui_browser(self, _view, what, **more):
         self.browser.do(what, **more)
 
+    def ui_rooms(self, _view, what, **more):
+        self.sandboxes.do(what, **more)
+
     def ui_team_window(self, _view):
         self.open_window("dashboard")
 
@@ -1706,7 +1711,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             "languages": [[c, n] for c, n in words.NAMES], "microphones": self.mics, "apps": self.running_apps,
             "permissions": self.here.permissions(self.mics, w), "stopKey": self.stop_keys(),
             "reserved": self.reserved, "update": self.updates.view(), "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sharing": self.sharing(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
-            "qr": self.qr if code else None, "browser": self.browser.view(),
+            "qr": self.qr if code else None, "browser": self.browser.view(), "sandboxes": self.sandboxes.view(w),
             "screens": self.teamwork.screen_list(), "voices": self.voice_list, "sharedScreen": self.teamwork.unshared(), "teamProblem": self.app.team_problem and w(self.app.team_problem),
         }  # fmt: skip
 
@@ -2455,6 +2460,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.mic.close()
         self.voice.stop()
         self.browser.cancel()
+        self.sandboxes.cancel()
         self.teamwork.stop()
         if self.client:
             self.client.close()

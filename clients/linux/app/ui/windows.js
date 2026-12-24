@@ -66,12 +66,13 @@ const PANES = [
   ["colleagues", "Colleagues", "Who works on your projects, and with which tool."],
   ["browser", "Browser", "Where your team works on websites."],
   ["phone", "Phone & iPad", "Your team in your pocket, wherever you are."],
+  ["rooms", "Sandboxes", "Where your team tries things out, kept apart from your Mac."],
   ["memory", "Memory", "What Colleo remembers about you."],
   ["screens", "Screens", "What each of your screens is for."],
   ["shortcuts", "Shortcuts", "Global keys to summon, talk, or stop."],
 ];
 const RARE = 7; // from here on behind "More": rarely needed
-const ICONS = { general: "slider.horizontal.3", models: "sparkles", voice: "waveform", browser: "globe", safety: "shield", colleagues: "person.2", phone: "ipad.and.iphone", memory: "brain", screens: "display.2", shortcuts: "command" };
+const ICONS = { general: "slider.horizontal.3", models: "sparkles", voice: "waveform", browser: "globe", safety: "shield", colleagues: "person.2", phone: "ipad.and.iphone", rooms: "shippingbox", memory: "brain", screens: "display.2", shortcuts: "command" };
 
 const provider = () => S.providers.find((p) => p.name === S.values.provider) || S.providers[0];
 const onPlan = () => ["chatgpt", "antigravity", "colleo"].includes(provider().vendor);
@@ -258,7 +259,7 @@ function browserCard() {
     s.problem ? h("p.warn", { role: "status" }, T(s.problem)) : null);
 }
 
-const choice = (on, title, detail, enabled, take) => h("button.line.choice" + (enabled ? "" : ".off"), { "aria-pressed": String(on), disabled: !enabled || !webIdle(), onclick: () => { if (!on) take(); } }, sym(on ? "checkmark.circle.fill" : "circle", 16, "regular"), h("span.what", T(title), h("small", detail)));
+const choice = (on, title, detail, enabled, take, idle = webIdle()) => h("button.line.choice" + (enabled ? "" : ".off"), { "aria-pressed": String(on), disabled: !enabled || !idle, onclick: () => { if (!on) take(); } }, sym(on ? "checkmark.circle.fill" : "circle", 16, "regular"), h("span.what", T(title), h("small", detail)));
 
 function transfer() {
   const s = S.browser, picked = keep("webPicked", []), end = () => { delete own.webPicked; delete own.websearch; web("end"); };
@@ -295,6 +296,70 @@ function browserPane() {
       text_("Your team can use every website you are signed in to here. Sign-ins stay in a private folder on this Mac, not in the keyring. Encrypt your disk so nobody can read them from it.")) : null,
     open_ ? more("browser", card(line("Forget all sign-ins", null, button(own.webForget ? "Forget now" : "Forget…", () => { if (own.webForget) web("forget"); own.webForget = !own.webForget; again(); })),
       line("Remove the browser and its sign-ins", null, button("Remove", () => web("remove"))))) : null];
+}
+
+// ---- the sandboxes (RoomsPane.swift)
+
+const sandbox = (what, more_) => post("rooms", { what, ...more_ }), sandboxStep = (what, more_) => sandbox("step", { wish: { do: what, ...more_ } });
+const REACH = [["closed", "Closed", "Reaches only the usual download servers. Your team asks you for any other address."], ["open", "Open", "Kept apart from your Mac, but with the whole internet."],
+  ["local", "Stays on this Mac", "No internet at all, and only a model that runs on this Mac may work in it."]];
+const SIZE_NAMES = { small: "Small", medium: "Medium", large: "Large" };
+const gigabytes = (mb) => `${Math.round(mb / 102.4) / 10} GB`;
+const bytes = (n) => { let i = 0; while (n >= 999.5 && i < 4) { n /= 1000; i++; } return `${i > 1 && n < 100 ? Math.round(n * 10) / 10 : Math.round(n)} ${["bytes", "KB", "MB", "GB", "TB"][i]}`; };
+
+function roomsPane() {
+  const s = S.sandboxes, now = s.settings, idle = s.work === null, loading = typeof s.work === "number";
+  if (!own.boxLooked) { own.boxLooked = true; if (idle) sandbox("refresh"); }
+  const button = (title, act, look = "") => btn(title, act, look, { disabled: !idle }), text_ = (t, ...p) => h("p.faint.cap10", T(t, ...p)), change = (name, value) => sandboxStep("set", { name, value });
+  // Sizes from small to large that this computer can give to one room.
+  const sizes = Object.entries(s.sizes).filter(([, v]) => v[0] <= s.cores && v[1] <= s.memory_mb).sort((a, b) => a[1][1] - b[1][1]);
+  const choose = (options, value, act, label) => { const e = menu(options, value, act, 0, { bare: true, label }); e.querySelector("select").disabled = !idle; return e; };
+  const sizeMenu = (value, act) => choose(sizes.map(([k, v]) => [k, T("{0}: {1} cores, {2} GB, {3} GB disk", T(SIZE_NAMES[k] || k), v[0], v[1] / 1024, v[2])]), value, act, "Size");
+  const level = (l) => T(REACH.find(([x]) => x === l)[1]);
+  const line_ = loading ? T("Downloading. You can go on meanwhile.") : s.ready ? T(s.vms ? "Small Linux computers and virtual machines inside your Mac, where your team tries things out safely." : "Small Linux computers inside your own, where your team tries things out safely.")
+    : s.why_not ? T(s.why_not) : T("Optional. Small Linux computers inside your Mac for risky or private work. About {0} MB.", s.size_mb);
+
+  const top = h("div.cardbox.webcard", h("div", h("i.webmark", { "aria-hidden": "true" }, sym("shippingbox", 17, "semibold")), h("span", h("b", T("Sandboxes")), h("small.selectable", line_)),
+    loading ? h("button.quiet", { onclick: () => sandbox("cancel"), title: T("Stops the download") }, T("Cancel")) : s.ready ? tag(!now.off, "Ready", "Off")
+      : !s.known || s.why_not ? null : btn("Install", () => sandbox("install"), "go", { disabled: !idle, title: T("Downloads what your team needs for sandboxes") })),
+    loading ? h("span.bar", { role: "progressbar", "aria-label": T("Download progress"), "aria-valuenow": String(Math.round(s.work * 100)) }, h("i", { style: { width: `${s.work * 100}%` } })) : null,
+    s.problem ? h("p.warn", { role: "status" }, T(s.problem)) : null);
+  if (!s.ready) return [top];
+
+  const row = (r) => {
+    const act = (what) => { const [k, v] = what.split(" "); if (k === "level") sandboxStep("level", { name: r.id, level: v }); else if (k === "size") sandboxStep("resize", { name: r.id, size: { cpus: s.sizes[v][0], memory_gb: s.sizes[v][1] / 1024, disk_gb: r.disk_gb } }); else if (k === "delete") { own.boxDelete = r.id; again(); } else sandboxStep(k, { name: r.id }); };
+    const others = [r.on && ["off", T("Switch off")], !r.archived && ["done", T("Put into the archive")], ["delete", T("Delete…")]].filter(Boolean);
+    const e = own.boxDelete === r.id ? null : menu([["", REACH.filter(([l]) => l !== r.level).map(([l, t]) => [`level ${l}`, T(t)])], ["", sizes.map(([k, v]) => [`size ${k}`, T("{0} cores, {1} GB", v[0], v[1] / 1024)])], ["", others]], null, act, 0, { bare: true, say: T("Change"), label: T("Change") + " " + r.name });
+    if (e) e.querySelector("select").disabled = !idle;
+    return h("div.line.roomline", h("i.dot_" + (r.on ? ".on" : ""), { "aria-hidden": "true" }), h("span.what", h("b", r.name), h("small", [r.kind === "vm" ? T("Virtual machine") : null, T(r.on ? "On" : r.archived ? "In the archive" : "Off"), level(r.level), T("{0} cores, {1}", r.cpus, gigabytes(r.memory_mb))].filter(Boolean).join(" · ")),
+      h("small.cutoff", T("{0} · {1} used", r.image.split("/").pop(), bytes(r.disk_used)))),
+      h("span.val", e || [h("button.quiet", { onclick: () => { own.boxDelete = null; again(); } }, T("Keep")), button("Delete now", () => { own.boxDelete = null; sandboxStep("delete", { name: r.id }); }, "go")]));
+  };
+  const rooms = [...s.rooms].sort((a, b) => !!a.archived - !!b.archived || (a.name < b.name ? -1 : 1)), days = (n) => (n ? T("After {0} days", n) : T("Never"));
+  const suggest = (purpose) => { Object.assign(own.box, { purpose, level: purpose === "private" ? "local" : "closed", kind: purpose === "server" ? "vm" : "sandbox" }); again(); };
+  return [top,
+    sect("Your sandboxes", card(rooms.map(row), own.box ? newRoom(s, suggest, choose, sizeMenu) : line(rooms.length ? "Make one yourself" : "None yet. Your team makes one when it needs it.", null, button("New…", () => { own.box = { size: now.size }; delete own.boxName; delete own.boxImage; suggest("try"); })))),
+    sect("New sandboxes", card(REACH.map(([l, t, d]) => choice(now.level === l, t, T(d), true, () => change("level", l), idle)), line("Size", null, sizeMenu(now.size, (v) => change("size", v)))),
+      text_("Your team chooses within these and asks you before it gives a sandbox more freedom. No sandbox can reach this Mac or your home network."),
+      s.vms ? null : text_("A sandbox shares the core of this system. Do not open known malware in it.")),
+    more("rooms", card(line("Switch off after", null, choose([5, 10, 30, 60].map((n) => [String(n), T("{0} minutes", n)]), String(now.idle_minutes), (v) => change("idle_minutes", v), "Switch off after")),
+      line("Delete archived sandboxes", null, choose([0, 7, 30, 90].map((n) => [String(n), days(n)]), String(now.delete_after_days), (v) => change("delete_after_days", v), "Delete archived sandboxes")),
+      line(now.off ? "Sandboxes are off" : "Your team may use sandboxes", null, button(now.off ? "Turn on" : "Turn off", () => change("off", now.off ? "false" : "true"))),
+      line("Remove the download. Your sandboxes stay on the disk", null, button("Remove", () => sandbox("remove")))))];
+}
+
+// The form for a new one. What it is for decides the rest; everything can still be changed.
+function newRoom(s, suggest, choose, sizeMenu) {
+  const b = own.box, idle = s.work === null, name = () => (own.boxName || "").trim();
+  const make = () => { if (!name() || !idle) return; sandboxStep("create", { name: name(), kind: b.kind, image: (own.boxImage ?? "debian").trim(), level: b.level, size: b.size }); own.box = null; again(); };
+  return h("div.newroom", h("div", choice(b.purpose === "try", "Try something out", T("Programs you do not trust, tests, experiments."), true, () => suggest("try"), idle),
+    choice(b.purpose === "private", "Work on private files", T("Nothing leaves this Mac. Needs a model that runs here."), true, () => suggest("private"), idle),
+    choice(b.purpose === "server", "Run a whole system", T(s.vms ? "A virtual machine with its own services, for example for Docker. Starts slower." : "Virtual machines are not available on Ubuntu."), s.vms, () => suggest("server"), idle)),
+    text("boxName", "", make, { button: true, width: "fill", hint: "Name, for example try-out", opens: (v) => v.trim() && idle }),
+    text("boxImage", "debian", () => {}, { button: true, width: "fill", hint: b.kind === "vm" ? "System: debian, ubuntu or the address of a disk image" : "System: debian, ubuntu, alpine, python, node or an image address" }),
+    h("div.val", choose(REACH.map(([l, t]) => [l, T(t)]), b.level, (l) => { b.level = l; again(); }, "New sandboxes"), sizeMenu(b.size, (v) => { b.size = v; again(); }), h("i"),
+      h("button.quiet", { onclick: () => { own.box = null; again(); } }, T("Cancel")), btn("Create", make, "go", { disabled: !name() || !idle, "data-needs": "boxName" })),
+    h("p.faint.cap10", T(REACH.find(([l]) => l === b.level)[2])), b.kind === "vm" ? h("p.faint.cap10", T("Virtual machines are new and not tested yet. A sandbox is the safe choice.")) : null);
 }
 
 // Off and dim, with the reason under it, while no model on this computer can do it.
@@ -481,7 +546,7 @@ function shortcuts() {
   S.values.talk !== "ctrl+space" ? btn("Restore Ctrl + Space", () => set("talk", "ctrl+space")) : null];
 }
 
-const PANE = { general, models: modelsPane, voice: voicePane, safety, colleagues, browser: browserPane, phone, memory, screens, shortcuts };
+const PANE = { general, models: modelsPane, voice: voicePane, safety, colleagues, browser: browserPane, phone, rooms: roomsPane, memory, screens, shortcuts };
 
 function settings(s) {
   const pane = keep("pane", s.pane === "model" ? "models" : s.pane || "general"), rare = PANES.findIndex(([p]) => p === pane) >= RARE || own.rare;

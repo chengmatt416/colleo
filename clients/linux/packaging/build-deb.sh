@@ -13,6 +13,7 @@
 # Ubuntu x86_64 only. Needs what build-appimage.sh needs, plus dpkg-dev. The
 # package runs on the Ubuntu release it was built on and later ones: its C
 # library dependency comes from the build machine (dpkg-shlibdeps).
+# Built on 22.04, one package is for 22.04 and all that came after it.
 #
 # Output: .scratch/deb/colleo_<version>_amd64.deb
 set -euo pipefail
@@ -110,7 +111,7 @@ Architecture: amd64
 Maintainer: Colleo contributors <https://github.com/chengmatt416/colleo/issues>
 Installed-Size: $(du -sk --exclude=DEBIAN "$STAGE" | cut -f 1)
 Depends: $LIBS, fonts-inter, fonts-jetbrains-mono, fonts-noto-cjk, fonts-rufscript, python3 (>= 3.10), python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gir1.2-soup-3.0, gir1.2-ayatanaappindicator3-0.1, gir1.2-secret-1, gir1.2-atspi-2.0, at-spi2-core, bubblewrap, libglib2.0-bin, poppler-utils, libxss1, pkexec, sound-theme-freedesktop, pulseaudio-utils, qrencode, unzip, x11-utils, xdg-utils, xvfb
-Recommends: fonts-lxgw-wenkai, git, speech-dispatcher, xdg-desktop-portal, xwayland
+Recommends: crun, fonts-lxgw-wenkai, git, podman, speech-dispatcher, uidmap, xdg-desktop-portal, xwayland
 Section: utils
 Priority: optional
 Homepage: https://github.com/chengmatt416/colleo
