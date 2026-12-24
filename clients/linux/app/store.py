@@ -12,6 +12,8 @@ import stat
 from datetime import datetime, timezone
 from pathlib import Path
 
+from ink import brain_module
+
 DEFAULTS = {
     "mode": "background",
     "provider": "",
@@ -218,8 +220,10 @@ class Memory:
         try:
             folder.mkdir(mode=0o700, parents=True, exist_ok=True)
             info = folder.stat()
-            if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o022:
-                return  # someone else could read or change it
+            if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o002:
+                return  # someone else could change it
+            if stat.S_IMODE(info.st_mode) & 0o020 and not brain_module("datadir").own_group(info.st_gid):
+                return
             write_private(self.path, {"version": 1, "tasks": self.tasks, "preferences": self.preferences})
         except OSError:
             pass
