@@ -59,7 +59,7 @@ SAME = [
     "AGY",
     "0.7.0",
     "Mac",
-    "155 MB",
+    "143 MB",
 ]  # names and numbers, equal everywhere
 bad, made = [], ["en"]
 for f in sorted((HERE / "src").glob("*.txt")):
