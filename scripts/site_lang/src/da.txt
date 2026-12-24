@@ -434,3 +434,15 @@ Tak. Din adgangskode forblev din egen.
 Vælg én til hele teamet, til én kollega eller til et enkelt trin. Colleo ændrer den aldrig af sig selv.
 Klar. Intet er ændret i din mappe endnu.
 Giv dem selv en opgave
+Et sikkert rum
+Programmer, du ikke har tillid til, kører i deres egen lille computer. Du vælger, hvor langt den rækker. Intet i den kan røre din Mac.
+Åben
+Lukket
+Bliver på denne Mac
+#421
+Hele internettet
+Kun downloadservere. Den spørger om mere.
+Slet ingen udvej
+Internet
+Sikre rum
+Valgfrit, kræver macOS 26 eller nyere

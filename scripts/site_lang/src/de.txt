@@ -434,3 +434,15 @@ Danke. Dein Passwort bleibt bei dir.
 Wähle eines für das ganze Team, für einen Kollegen oder für einen einzelnen Schritt. Colleo ändert es nie von selbst.
 Fertig. In deinem Ordner wurde noch nichts geändert.
 Gib ihnen selbst eine Aufgabe
+Ein sicherer Raum
+Programme, denen du nicht vertraust, laufen in einem eigenen kleinen Computer. Du legst fest, wie weit er reicht. Nichts darin kann deinen Mac berühren.
+Offen
+Geschlossen
+Bleibt auf diesem Mac
+#421
+Das ganze Internet
+Nur Download-Server. Für mehr wird gefragt.
+Überhaupt kein Weg nach draußen
+Internet
+Sichere Räume
+Optional, erfordert macOS 26 oder neuer

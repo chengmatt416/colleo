@@ -434,3 +434,15 @@ Teşekkürler. Parolanız sizde kaldı.
 Tüm ekip, tek bir iş arkadaşı veya tek bir adım için birini seçin. Colleo bunu asla kendi kendine değiştirmez.
 Hazır. Klasörünüzde henüz hiçbir şey değişmedi.
 Onlara kendiniz bir iş verin
+Güvenli bir oda
+Güvenmediğiniz programlar kendi küçük bilgisayarlarında çalışır. Nereye kadar erişebileceğini siz seçersiniz. İçindeki hiçbir şey Mac'inize dokunamaz.
+Açık
+Kapalı
+Bu Mac'te kalır
+#421
+Tüm internet
+Yalnızca indirme sunucuları. Daha fazlası için sorar.
+Hiç çıkış yok
+İnternet
+Güvenli odalar
+İsteğe bağlı, macOS 26 veya üzeri gerekir

@@ -1872,3 +1872,58 @@ Change who does this step, or the model for it
 that step or colleague is not there any more
 that step is finished already
 {0} is working on it now. Another model is possible, another colleague is not
+Closed
+Kept apart from your Mac, but with the whole internet.
+No internet at all, and only a model that runs on this Mac may work in it.
+Reaches only the usual download servers. Your team asks you for any other address.
+Small
+Large
+New sandboxes
+Size
+Your team chooses within these and asks you before it gives a sandbox more freedom. No sandbox can reach this Mac or your home network.
+Switch off after
+{0} minutes
+Delete archived sandboxes
+Sandboxes are off
+Your team may use sandboxes
+Turn on
+Remove the download. Your sandboxes stay on the disk
+After {0} days
+Sandboxes
+Install sandboxes
+Downloads what your team needs for sandboxes
+Small Linux computers and virtual machines inside your Mac, where your team tries things out safely.
+Optional. Small Linux computers inside your Mac for risky or private work. About {0} MB.
+Your sandboxes
+None yet. Your team makes one when it needs it.
+Make one yourself
+New…
+Virtual machine
+{0} cores, {1}
+{0} · {1} used
+Keep
+Delete now
+{0} cores, {1} GB
+Switch off
+Put into the archive
+Delete…
+In the archive
+Try something out
+Programs you do not trust, tests, experiments.
+Work on private files
+Nothing leaves this Mac. Needs a model that runs here.
+Run a whole system
+A virtual machine with its own services, for example for Docker. Starts slower.
+Name, for example try-out
+System: debian, ubuntu or the address of a disk image
+System: debian, ubuntu, alpine, python, node or an image address
+This Mac has little memory for a virtual machine. A sandbox is the better choice for most work.
+{0}: {1} cores, {2} GB, {3} GB disk
+Where your team tries things out, kept apart from your Mac.
+Sandboxes need a Mac with Apple silicon.
+Sandboxes need macOS 26 or later.
+Sandboxes are not ready to install yet.
+Sandboxes need {0} GB of free disk space.
+The download does not hold what it should. Nothing was installed.
+this task worked in a sandbox that stays on this computer: only a model here may go on with it
+Virtual machines are new and not tested yet. A sandbox is the safe choice.

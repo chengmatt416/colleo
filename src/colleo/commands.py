@@ -35,6 +35,7 @@ not start with a verb are ignored (kept in `LineParser.prose`).
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from typing import Any, Union
@@ -74,6 +75,7 @@ VERBS = {
     "ink",
     "copy",
     "web",
+    "room",
 } | INK_VERBS
 VERB_ALIASES = {
     "doubleclick": "double",
@@ -586,6 +588,13 @@ def parse_line(
 
     if verb == "web":  # one step in the background browser (browser/tool.py)
         return Command("web", {"step": rest.strip()}, raw, index) if rest.strip() else bad("web needs a step")
+
+    if verb == "room":  # one step in a sandbox (rooms/tool.py)
+        try:
+            step = json.loads(rest)
+        except ValueError:
+            step = None
+        return Command("room", {"step": step}, raw, index) if isinstance(step, dict) else bad('room needs {"do": ...}')
 
     if verb == "recall":  # memory.py: one part of what is known about the user
         if _unterminated_quote(rest):

@@ -275,6 +275,7 @@ def test_a_conversation_belongs_to_the_tool_that_had_it(world):  # noqa: F811
     run(go())
 
 
+@mac
 def test_one_step_with_another_model_and_then_their_own_again(world):  # noqa: F811
     w, used = world, []
 

@@ -413,3 +413,14 @@ Thank you. Your password stayed yours.
 Choose one for the whole team, for one colleague, or for a single step. Colleo never changes it by itself.
 Ready. Nothing changed in your folder yet.
 Give them a job yourself
+A safe room
+Programs you do not trust run in a small computer of their own. You choose how far it reaches. Nothing in it can touch your Mac.
+Open
+Closed
+Stays on this Mac
+The whole internet
+Only download servers. It asks for more.
+No way out at all
+Internet
+Safe rooms
+Optional, needs macOS 26 or later

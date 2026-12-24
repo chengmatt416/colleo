@@ -434,3 +434,15 @@ Děkuji. Vaše heslo zůstalo jen vaše.
 Vyberte jeden pro celý tým, pro jednoho kolegu nebo pro jediný krok. Colleo ho samo nikdy nezmění.
 Připraveno. Ve vaší složce se zatím nic nezměnilo.
 Zadejte jim práci sami
+Bezpečná místnost
+Nedůvěryhodné programy běží ve vlastním malém počítači. Sami určíte, kam až dosáhnou. Nic z toho se nedostane k vašemu Macu.
+Otevřeno
+Zavřeno
+Zůstane na tomto Macu
+#421
+Celý internet
+Jen stahovací servery. O další si řekne.
+Vůbec žádný přístup ven
+Internet
+Bezpečné místnosti
+Volitelné, vyžaduje macOS 26 nebo novější

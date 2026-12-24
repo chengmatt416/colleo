@@ -12,6 +12,7 @@ struct SettingsView: View {
         case safetyPrivacy = "Safety & Privacy"
         case colleagues = "Colleagues"
         case browser = "Browser"
+        case rooms = "Sandboxes"
         case phone = "Phone & iPad"
         case memory = "Memory"
         case screens = "Screens"
@@ -19,7 +20,7 @@ struct SettingsView: View {
 
         var id: String { rawValue }
         /// Behind "More" in the sidebar: rarely needed.
-        static let rare: [Pane] = [.memory, .screens, .shortcuts]
+        static let rare: [Pane] = [.rooms, .memory, .screens, .shortcuts]
 
         var icon: String {
             switch self {
@@ -29,6 +30,7 @@ struct SettingsView: View {
             case .safetyPrivacy: return "shield"
             case .colleagues: return "person.2"
             case .browser: return "globe"
+            case .rooms: return "shippingbox"
             case .phone: return "ipad.and.iphone"
             case .memory: return "brain"
             case .screens: return "display.2"
@@ -44,6 +46,7 @@ struct SettingsView: View {
             case .safetyPrivacy: return "When Colleo asks you, and what macOS lets it do."
             case .colleagues: return "Who works on your projects, and with which tool."
             case .browser: return "Where your team works on websites."
+            case .rooms: return "Where your team tries things out, kept apart from your Mac."
             case .phone: return "Your team in your pocket, wherever you are."
             case .memory: return "What Colleo remembers about you."
             case .screens: return "What each of your screens is for."
@@ -255,6 +258,7 @@ struct SettingsView: View {
         case .safetyPrivacy: safetyPrivacyPane
         case .colleagues: TeamPane(team: state.team)
         case .browser: BrowserPane(plugin: state.browser)
+        case .rooms: RoomsPane(rooms: state.rooms)
         case .phone: PhonePane(team: state.team)
         case .memory: MemoryPane(team: state.team, state: state)
         case .screens: ScreensPane(screens: state.screens)

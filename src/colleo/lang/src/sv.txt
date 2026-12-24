@@ -1966,3 +1966,61 @@ Samma som alltid
 det steget eller den kollegan finns inte längre
 det steget är redan klart
 {0} jobbar med det nu. En annan modell går bra, en annan kollega går inte
+Stängd
+Avskild från din Mac, men med hela internet.
+Inget internet alls, och bara en modell som körs på den här Mac-datorn får arbeta i den.
+Når bara de vanliga hämtningsservrarna. Ditt team frågar dig om alla andra adresser.
+Liten
+Stor
+#1881
+Nya sandlådor
+Storlek
+Ditt team väljer inom dessa och frågar dig innan det ger en sandlåda mer frihet. Ingen sandlåda kan nå den här Mac-datorn eller ditt hemnätverk.
+Stäng av efter
+{0} minuter
+Radera arkiverade sandlådor
+Sandlådor är av
+Ditt team får använda sandlådor
+Slå på
+Ta bort hämtningen. Dina sandlådor stannar kvar på skivan
+Efter {0} dagar
+Sandlådor
+Installera sandlådor
+Hämtar det ditt team behöver för sandlådor
+Små Linux-datorer och virtuella maskiner inuti din Mac, där ditt team testar saker säkert.
+Valfritt. Små Linux-datorer inuti din Mac för riskfyllt eller privat arbete. Cirka {0} MB.
+Dina sandlådor
+Inga än. Ditt team skapar en när det behövs.
+Skapa en själv
+Ny…
+#1901
+Virtuell maskin
+{0} kärnor, {1}
+{0} · {1} använt
+Behåll
+Radera nu
+{0} kärnor, {1} GB
+Stäng av
+Lägg i arkivet
+Radera…
+I arkivet
+Testa något
+Program du inte litar på, tester, experiment.
+Arbeta med privata filer
+Inget lämnar den här Mac-datorn. Kräver en modell som körs här.
+Kör ett helt system
+En virtuell maskin med egna tjänster, till exempel för Docker. Startar långsammare.
+Namn, till exempel test
+System: debian, ubuntu eller adressen till en skivavbildning
+System: debian, ubuntu, alpine, python, node eller en avbildningsadress
+Den här Mac-datorn har lite minne för en virtuell maskin. En sandlåda är det bättre valet för det mesta.
+#1921
+{0}: {1} kärnor, {2} GB, {3} GB skiva
+Där ditt team testar saker, avskilt från din Mac.
+Sandlådor kräver en Mac med Apple-chip.
+Sandlådor kräver macOS 26 eller senare.
+Sandlådor är inte redo att installeras än.
+Sandlådor kräver {0} GB ledigt skivutrymme.
+Hämtningen innehåller inte det den ska. Inget installerades.
+den här uppgiften kördes i en sandlåda som stannar på den här datorn: bara en modell här kan fortsätta med den
+Virtuella datorer är nya och inte testade än. En sandlåda är det säkra valet.

@@ -483,6 +483,7 @@ final class AppState: ObservableObject {
     let overlay = OverlayController()
     lazy var team = TeamModel(state: self)
     let browser = BrowserPlugin()
+    let rooms = RoomsModel()
     @MainActor lazy var stage = BrowserStage(state: self)
     lazy var screens = ScreenModel(defaults: defaults)
     let brain = BrainProcess()

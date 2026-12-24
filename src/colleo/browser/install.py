@@ -22,6 +22,7 @@ from pathlib import Path
 from . import CHROMIUM, OWN, WEBKIT, home, save_settings, settings
 
 KIT, ENGINE = "kit", "engine"
+TRIES, PAUSE_S = 6, 1.0  # of a download that brings nothing more
 FREE_MB = 1100  # both parts unpacked, and the downloads while they unpack
 
 
@@ -86,19 +87,40 @@ def outdated(root: Path | None = None) -> bool:
 
 
 def _fetch(url: str, sha256: str, to: Path, step: Callable[[int], None]) -> None:
+    """A connection that breaks is made again, and the download goes on where it
+    was. It ends for good when TRIES in a row get no further."""
     import httpx
 
-    digest = hashlib.sha256()
-    try:
-        with httpx.stream("GET", url, follow_redirects=True, timeout=httpx.Timeout(30, connect=15)) as r:
-            r.raise_for_status()
-            with to.open("wb") as f:
-                for block in r.iter_bytes(1 << 18):
-                    f.write(block)
-                    digest.update(block)
-                    step(len(block))
-    except httpx.HTTPError as exc:
-        raise InstallError(f"The download stopped ({type(exc).__name__}). Try again.") from exc
+    digest, got, best, idle = hashlib.sha256(), 0, 0, 0
+    with to.open("wb") as f:
+        while True:
+            headers = {"Accept-Encoding": "identity"} | ({"Range": f"bytes={got}-"} if got else {})
+            try:
+                with httpx.stream(
+                    "GET", url, headers=headers, follow_redirects=True, timeout=httpx.Timeout(30, connect=15)
+                ) as r:
+                    r.raise_for_status()
+                    if got and not r.headers.get("Content-Range", "").startswith(f"bytes {got}-"):
+                        step(-got)  # this server only sends the whole file
+                        digest, got = hashlib.sha256(), 0
+                        f.seek(0)
+                        f.truncate()
+                    for block in r.iter_raw(1 << 16):
+                        f.write(block)
+                        digest.update(block)
+                        got += len(block)
+                        step(len(block))
+                break
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code < 500:
+                    raise InstallError(f"The download stopped ({type(exc).__name__}). Try again.") from exc
+                error = exc
+            except httpx.HTTPError as exc:
+                error = exc
+            idle, best = (0, got) if got > best else (idle + 1, best)
+            if idle >= TRIES:
+                raise InstallError(f"The download stopped ({type(error).__name__}). Try again.") from error
+            time.sleep(min(PAUSE_S * 2**idle, 15))
     if digest.hexdigest() != sha256:
         raise InstallError("The download is damaged or was changed. Nothing was installed.")
 

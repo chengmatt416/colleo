@@ -103,6 +103,7 @@ enum SettingsRender {
             }
         }
         state.browser.take(#"{"supported": true, "ready": true, "ardia": true, "update": false, "use": "own", "window": false, "size_mb": 0, "webkit": true, "chromium": true, "core": "chromium", "picks": true}"#)
+        state.rooms.take(#"{"why_not": "", "ready": true, "size_mb": 0, "settings": {"level": "closed", "size": "small", "off": false, "idle_minutes": 10, "delete_after_days": 0}, "cores": 8, "memory_mb": 8192, "sizes": {"small": [2, 2048, 10], "medium": [4, 8192, 30]}, "rooms": [{"id": "r1", "name": "try-out", "owner": "ada", "level": "closed", "image": "debian", "cpus": 2, "memory_mb": 2048, "disk_gb": 10, "archived": 0, "used": 1.5, "disk_used": 414000000, "allowed": [], "on": true}, {"id": "r2", "name": "tax-2026", "owner": "you", "level": "local", "kind": "vm", "image": "ubuntu", "cpus": 4, "memory_mb": 4096, "disk_gb": 30, "archived": 1.5, "used": 1.5, "disk_used": 1200000000, "allowed": [], "on": false}]}"#)
         for pane in SettingsView.Pane.allCases {
             for scheme in [ColorScheme.light, .dark] {
                 let appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)

@@ -434,3 +434,15 @@ Cảm ơn bạn. Mật khẩu vẫn hoàn toàn thuộc về bạn.
 Chọn một mô hình cho cả nhóm, một đồng nghiệp hoặc một bước riêng lẻ. Colleo không bao giờ tự ý thay đổi.
 Sẵn sàng. Chưa có gì thay đổi trong thư mục của bạn.
 Tự giao việc cho họ
+Phòng an toàn
+Các chương trình bạn không tin cậy sẽ chạy trong một máy tính nhỏ riêng. Bạn chọn phạm vi truy cập của nó. Không gì trong đó có thể chạm vào máy Mac của bạn.
+Mở
+Đóng
+Chỉ trên máy Mac này
+#421
+Toàn bộ internet
+Chỉ các máy chủ tải về. Sẽ hỏi nếu cần thêm.
+Hoàn toàn không có lối ra
+Internet
+Phòng an toàn
+Tùy chọn, cần macOS 26 trở lên

@@ -231,3 +231,89 @@ def test_a_helper_sees_only_its_own_tabs():
         assert await w._tabs() == "→ [t2] Shop - https://shop.example/"
 
     asyncio.run(go())
+
+
+def unseen_browser(tmp_path, monkeypatch, how="hidden"):
+    """A browser whose commands and protocol are only written down."""
+    from colleo.browser import bridge, tool
+
+    monkeypatch.setattr(tool, "READ_S", 0.02)
+    monkeypatch.setattr(tool, "CHANGED_S", 0.02)
+    b, log = tool.Browser(tmp_path, tool.CHROMIUM), []
+    b.pid = 7
+    b.which = lambda: tool.OWN
+    b.engine.running = lambda: {"pid": 7, "how": how}
+
+    async def ensure():
+        return 1
+
+    async def ask(session, *argv, wake=True, **_):
+        b.sessions.add(session)
+        if wake:
+            await b._awake(session)
+        log.append(" ".join(argv))
+        return "{}"
+
+    async def tabs(_):
+        return [{"targetId": "page"}]
+
+    class Protocol:
+        def __init__(self, _): ...
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_): ...
+        async def call(self, method, _s=None, **p):
+            log.append(method)
+            blank = {"type": "page", "url": "about:blank", "targetId": "blank"}
+            return {"targetInfos": [blank], "sessionId": "s"}
+
+    b.engine.ensure, b._ask, b._tabs = ensure, ask, tabs
+    monkeypatch.setattr(bridge, "Protocol", Protocol)
+    return b, log
+
+
+def test_a_page_is_not_drawn_while_its_helper_thinks(tmp_path, monkeypatch):
+    b, log = unseen_browser(tmp_path, monkeypatch)
+
+    async def go():
+        await b.command("mia", "open", "https://example.com")
+        assert not b.unseen
+        await asyncio.sleep(0.15)
+        assert b.unseen == {"mia"}
+        assert log.index("get rest") < log.index("Page.setWebLifecycleState")  # it goes on, unseen
+        log.clear()
+        await b.command("mia", "click", "@e1")
+        assert log == ["get wake", "click @e1"] and not b.unseen  # awake before the step
+
+    asyncio.run(go())
+
+
+def test_a_page_someone_looks_at_is_always_drawn(tmp_path, monkeypatch):
+    b, log = unseen_browser(tmp_path, monkeypatch)
+
+    async def go():
+        await b.command("mia", "snapshot")
+        await b.command("theo", "snapshot")
+        await asyncio.sleep(0.15)
+        assert b.unseen == {"mia", "theo"}
+        async with b.look("mia"):
+            assert b.unseen == {"theo"}  # hers alone
+            await b.command("mia", "snapshot")
+            await asyncio.sleep(0.15)
+            assert b.unseen == {"theo"}
+        await asyncio.sleep(0.15)
+        assert b.unseen == {"mia", "theo"}
+
+    asyncio.run(go())
+
+
+def test_a_window_of_the_user_is_left_alone(tmp_path, monkeypatch):
+    b, log = unseen_browser(tmp_path, monkeypatch, how="shown")
+
+    async def go():
+        await b.command("mia", "snapshot")
+        await asyncio.sleep(0.15)
+        assert not b.unseen and log == ["snapshot"]
+
+    asyncio.run(go())

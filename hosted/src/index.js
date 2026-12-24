@@ -42,7 +42,7 @@ const APP = {
 const RELEASE = { "/download/Colleo.dmg": "application/x-apple-diskimage", "/download/SHA256SUMS": "text/plain; charset=utf-8", "/download/latest.json": "application/json" };
 async function download(request, env, path) {
   // The browser plugin's control program; the app checks its checksum (src/colleo/browser/pins.json).
-  const type = RELEASE[path] ?? (/^\/download\/browser\/colleo-browse-[\w.]+-(mac|linux)-(arm64|x64)\.tar\.gz$/.test(path) ? "application/gzip" : undefined);
+  const type = RELEASE[path] ?? (/^\/download\/(browser\/colleo-browse-[\w.]+-(mac|linux)-(arm64|x64)|rooms\/colleo-room-[\w.]+-mac-arm64)\.tar\.gz$/.test(path) ? "application/gzip" : undefined);
   if (!type || !["GET", "HEAD"].includes(request.method)) return null;
   const headers = { "Content-Type": type, "X-Content-Type-Options": "nosniff", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=300, no-transform", "Strict-Transport-Security": "max-age=31536000" };
   if (path.endsWith(".dmg")) headers["Content-Disposition"] = 'attachment; filename="Colleo.dmg"';

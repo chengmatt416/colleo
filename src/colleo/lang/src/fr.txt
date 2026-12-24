@@ -1966,3 +1966,61 @@ Changer qui s’en charge ou le modèle pour cette étape
 cette étape ou ce collègue n’existe plus
 cette étape est déjà terminée
 {0} y travaille déjà. Vous pouvez changer de modèle, mais pas de collègue
+Fermé
+Isolé de votre Mac, mais avec tout Internet.
+Aucun accès à Internet, et seul un modèle exécuté sur ce Mac peut y travailler.
+Accède uniquement aux serveurs de téléchargement habituels. Votre équipe vous demande l'autorisation pour toute autre adresse.
+Petit
+Grand
+#1881
+Nouveaux bacs à sable
+Taille
+Votre équipe choisit parmi ces options et vous demande avant d'accorder plus de liberté à un bac à sable. Aucun bac à sable ne peut accéder à ce Mac ni à votre réseau local.
+Éteindre après
+{0} minutes
+Supprimer les bacs à sable archivés
+Les bacs à sable sont désactivés
+Votre équipe peut utiliser des bacs à sable
+Activer
+Supprimer le téléchargement. Vos bacs à sable restent sur le disque
+Après {0} jours
+Bacs à sable
+Installer les bacs à sable
+Télécharge ce dont votre équipe a besoin pour les bacs à sable
+De petits ordinateurs Linux et des machines virtuelles dans votre Mac, où votre équipe fait des essais en toute sécurité.
+Facultatif. De petits ordinateurs Linux dans votre Mac pour les tâches risquées ou privées. Environ {0} Mo.
+Vos bacs à sable
+Aucun pour l'instant. Votre équipe en crée un dès qu'elle en a besoin.
+En créer un vous-même
+Nouveau…
+#1901
+Machine virtuelle
+{0} cœurs, {1}
+{0} · {1} utilisé
+Conserver
+Supprimer maintenant
+{0} cœurs, {1} Go
+Éteindre
+Archiver
+Supprimer…
+Dans les archives
+Faire un essai
+Programmes peu sûrs, tests, expériences.
+Travailler sur des fichiers privés
+Rien ne quitte ce Mac. Nécessite un modèle exécuté ici.
+Exécuter un système complet
+Une machine virtuelle avec ses propres services, par exemple pour Docker. Démarre plus lentement.
+Nom, par exemple essai
+Système : debian, ubuntu ou l'adresse d'une image disque
+Système : debian, ubuntu, alpine, python, node ou l'adresse d'une image
+Ce Mac a peu de mémoire pour une machine virtuelle. Un bac à sable est un meilleur choix pour la plupart des tâches.
+#1921
+{0} : {1} cœurs, {2} Go, disque de {3} Go
+L'espace où votre équipe fait des essais, isolé de votre Mac.
+Les bacs à sable nécessitent un Mac avec puce Apple.
+Les bacs à sable nécessitent macOS 26 ou ultérieur.
+Les bacs à sable ne sont pas encore prêts à être installés.
+Les bacs à sable nécessitent {0} Go d'espace disque libre.
+Le téléchargement ne contient pas ce qui est attendu. Rien n'a été installé.
+cette tâche a fonctionné dans un bac à sable qui reste sur cet ordinateur : seul un modèle ici peut la poursuivre
+Les machines virtuelles sont nouvelles et pas encore testées. Un bac à sable est le choix sûr.

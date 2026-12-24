@@ -12,6 +12,7 @@ import asyncio
 import base64
 import hmac
 import json
+import logging
 import os
 import re
 import secrets
@@ -24,10 +25,11 @@ import uuid
 from contextlib import suppress
 from pathlib import Path
 
-from .. import accounts, browser
+from .. import accounts, browser, rooms
 from .. import workplan as wp
 from ..browser.rules import Refused
 from ..browser.tool import Web, shared
+from ..rooms.tool import RoomTool
 from ..decide import Question, get_decider
 from ..memory import MemoryRefused, UserMemory
 from ..phone.link import Phone
@@ -144,6 +146,7 @@ class TeamHub:
         self.session = None  # the app's main session
         self.desks = {}  # colleague id -> Session with its own app
         self.desk_waits: dict[str, asyncio.Future] = {}
+        self.room_tools: dict[tuple[str, str], RoomTool] = {}  # (project, colleague) -> their sandboxes
         self.web_tabs: dict[str, str] = {}  # colleague id -> the browser session with their tabs
         self.app_locks: dict[str, asyncio.Lock] = {}  # a colleague uses one app at a time, whatever the project
         self.tokens: dict[tuple[str, str], str] = {}  # (project, colleague) -> token
@@ -418,6 +421,7 @@ class TeamHub:
         if o.project.under_way:
             raise TeamError("stop the project first, or merge its work")
         await o.close()
+        await self._archive_rooms(key)
         del self.offices[key]
         shutil.rmtree(self.dir / "team" / key, ignore_errors=True)  # Colleo's copies and board, never the user's folder
         self.store.remove_project(key)
@@ -588,6 +592,7 @@ class TeamHub:
                 "COLLEAGUE_SOCKET": str(sock),
                 "COLLEAGUE_TOKEN": token,
                 "COLLEO_BROWSE": "1" if browser.chosen() != browser.OFF else "0",
+                "COLLEO_ROOMS": "1" if rooms.ready() else "0",
                 **({"COLLEO_ROLE": coordinator.ID} if who.id == coordinator.ID else {}),
             },
         }
@@ -633,6 +638,8 @@ class TeamHub:
             return self.recall(str(args.get("path") or ""))
         if name == "browse":
             return await self._browse(o, who, args.get("steps"))
+        if name == "room":
+            return await self._room(o, who, args.get("step"))
         if name == "look_at_screen":
             s = self.desks.get(who) or self.session
             if s is None:
@@ -648,10 +655,8 @@ class TeamHub:
         """The tabs of a colleague, for the user's hand on the stage."""
         return self.web_tabs.get(who)
 
-    async def _browse(self, o, who, steps) -> dict:
-        """A colleague's own tabs in the background browser."""
-        if who not in o.desks and (who != coordinator.ID or o.coordinator is None):
-            raise ValueError("you do not belong to this project any more")
+    def _asker(self, o, who):
+        """A yes or no from the user for something `who` wants, and no answer is a no."""
         name = o.name(who)
 
         async def ask(what):
@@ -659,11 +664,38 @@ class TeamHub:
             if s is None:
                 raise Refused("the user is not here to allow it. Ask with ask_user and go on with other work")
             key, left = uuid.uuid4().hex, 120
-            what = f"{name}: {what}"
             yes = await s.request(
-                key, "confirm.request", left, confirm_id=key, cmd_id=None, summary=what, countdown_s=left
+                key, "confirm.request", left, confirm_id=key, cmd_id=None, summary=f"{name}: {what}", countdown_s=left
             )
             return yes is True
+
+        return ask
+
+    async def _archive_rooms(self, project: str) -> None:
+        """The work is done: its sandboxes are switched off and put away. One comes back when it is used again."""
+        try:
+            await rooms.shared().project_done(project)
+        except (OSError, ValueError) as exc:
+            logging.getLogger("colleo.rooms").warning("sandboxes of a finished project: %s", type(exc).__name__)
+        for key in [k for k in self.room_tools if k[0] == project]:
+            del self.room_tools[key]
+
+    async def _room(self, o, who, step) -> str:
+        """A colleague's sandboxes. Their models all run elsewhere, so no local room opens for them."""
+        if who not in o.desks:
+            raise ValueError("you do not belong to this project any more")
+        key = (o.project.id, who)
+        copy = o.place(who)
+        if (t := self.room_tools.get(key)) is None or t.folder != copy:
+            t = self.room_tools[key] = RoomTool(
+                rooms.shared(), who, copy, self._asker(o, who), project=o.project.id, stopped=lambda: not o.go.is_set()
+            )
+        return await t.run(step)
+
+    async def _browse(self, o, who, steps) -> dict:
+        """A colleague's own tabs in the background browser."""
+        if who not in o.desks and (who != coordinator.ID or o.coordinator is None):
+            raise ValueError("you do not belong to this project any more")
 
         async def shown(now):
             if self.session is not None:
@@ -673,7 +705,7 @@ class TeamHub:
 
         name = f"c-{o.project.id[:12]}-{who[:12]}"
         self.web_tabs[who] = name
-        web = Web(shared(), name, ask, lambda: not o.go.is_set(), shown)
+        web = Web(shared(), name, self._asker(o, who), lambda: not o.go.is_set(), shown)
         reply = await web.run(steps)
         return reply | ({"jpeg": base64.b64encode(reply["jpeg"]).decode()} if "jpeg" in reply else {})
 
@@ -993,6 +1025,7 @@ class TeamHub:
                 if d.get("ok") is not True:
                     raise TeamError("hold the merge button to merge")
                 await o.merge()
+                await self._archive_rooms(o.project.id)
             case "open":
                 await self.view(str(d.get("id")))
             case "problem.close":

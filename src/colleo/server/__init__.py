@@ -20,6 +20,7 @@ import signal
 import struct
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
 from websockets.asyncio.server import serve as listen
@@ -211,7 +212,9 @@ class Hub:
                     if not isinstance(presented, str) or not hmac.compare_digest(presented, token):
                         raise ValueError("unauthorized")
                 main = [s for s in self.sessions if s.colleague is None]
-                if not main:
+                if isinstance(req, dict) and req.get("op") == "rooms":  # the user's own page or terminal
+                    result = {"value": await _rooms_page(req.get("step"))}
+                elif not main:
                     result = {"offline": True}
                 elif len(main) > 1:
                     raise ValueError("connect only one app for MCP control")
@@ -313,6 +316,54 @@ async def _close_browser():
     await asyncio.gather(*(close(Engine(home(), c)) for c in (CHROMIUM, WEBKIT)))
 
 
+async def _rooms_page(step) -> dict:
+    from .. import rooms
+    from ..rooms import engine, panel
+
+    try:
+        return await panel.do(rooms.shared(), step if isinstance(step, dict) else {})
+    except engine.RoomError as exc:
+        raise ValueError(str(exc)) from None
+
+
+async def _keep_rooms(hub):
+    """Once a minute: rooms that rest go off, archives that expired go away.
+    And the user decides about a new address for a closed room."""
+    from .. import rooms
+
+    if not rooms.ready():
+        return
+
+    async def ask(room, host):
+        team = hub._team
+        s = team.session if team is not None else None
+        if s is None:
+            return False
+        key, left = uuid.uuid4().hex, 60
+        what = f"let the sandbox {room.name} reach {host}"
+        return (
+            await s.request(key, "confirm.request", left, confirm_id=key, cmd_id=None, summary=what, countdown_s=left)
+            is True
+        )
+
+    rooms.shared().asks = ask
+    await rooms.shared().sweep()
+
+
+async def _keeper(hub):
+    while True:
+        with contextlib.suppress(Exception):
+            await _keep_rooms(hub)
+        await asyncio.sleep(60)
+
+
+async def _close_rooms():
+    from .. import rooms
+
+    if rooms._shared is not None:
+        await rooms._shared.close()
+
+
 def _close_browser_on_quit():
     """The app ends the brain with SIGTERM and waits 3 seconds: the hidden
     browser keeps its sign-ins and closes first, then everything ends as always."""
@@ -321,7 +372,7 @@ def _close_browser_on_quit():
     async def end():
         with contextlib.suppress(Exception):
             async with asyncio.timeout(2.5):
-                await _close_browser()
+                await asyncio.gather(_close_browser(), _close_rooms(), return_exceptions=True)
         loop.remove_signal_handler(signal.SIGTERM)
         os.kill(os.getpid(), signal.SIGTERM)
 
@@ -345,11 +396,14 @@ async def serve(host, port, cfg):
         async with control:
             await _close_browser()  # left behind by a crash
             _close_browser_on_quit()
+            keeper = asyncio.create_task(_keeper(hub))
             try:
                 await asyncio.Future()
             finally:
+                keeper.cancel()
                 # Before the control server closes: it would wait for them.
                 await hub.cancel_control()
                 if hub._team is not None:
                     await hub._team.close()
+                await _close_rooms()
                 await _close_browser()

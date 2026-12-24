@@ -1966,3 +1966,61 @@ Baguhin kung sino ang gagawa ng hakbang na ito, o ang modelo nito
 wala na ang hakbang o kasamahang iyon
 tapos na ang hakbang na iyon
 Ginagawa na ito ni {0} ngayon. Puwede ang ibang modelo, pero hindi ang ibang kasamahan
+Sarado
+Nakahiwalay sa iyong Mac, pero may buong internet.
+Walang internet, at tanging modelong tumatakbo sa Mac na ito ang puwedeng gumana rito.
+Mga karaniwang download server lang ang naaabot. Magtatanong ang team mo para sa ibang address.
+Maliit
+Malaki
+#1881
+Mga bagong sandbox
+Laki
+Pipili ang team mo mula rito at magtatanong muna bago bigyan ng mas malawak na access ang isang sandbox. Walang sandbox ang makakaabot sa Mac na ito o sa home network mo.
+I-off pagkatapos ng
+{0} minuto
+I-delete ang mga naka-archive na sandbox
+Naka-off ang mga sandbox
+Puwedeng gumamit ng mga sandbox ang team mo
+I-on
+Alisin ang download. Mananatili sa disk ang mga sandbox mo
+Pagkatapos ng {0} araw
+Mga Sandbox
+I-install ang mga sandbox
+Ida-download ang kailangan ng team mo para sa mga sandbox
+Maliliit na Linux computer at virtual machine sa loob ng Mac mo, kung saan ligtas na sumusubok ng mga bagay ang team mo.
+Opsyonal. Maliliit na Linux computer sa loob ng Mac mo para sa mapanganib o pribadong trabaho. Mga {0} MB.
+Mga sandbox mo
+Wala pa. Gagawa ang team mo kapag kailangan.
+Gumawa ng sarili
+Bago…
+#1901
+Virtual machine
+{0} core, {1}
+{0} · {1} ang nagamit
+Panatilihin
+I-delete ngayon
+{0} core, {1} GB
+I-off
+Ilagay sa archive
+I-delete…
+Nasa archive
+Sumubok ng bago
+Mga program na hindi mo pinagkakatiwalaan, test, eksperimento.
+Magtrabaho sa mga pribadong file
+Walang lalabas sa Mac na ito. Kailangan ng modelong dito tumatakbo.
+Magpatakbo ng buong system
+Isang virtual machine na may sariling mga service, halimbawa para sa Docker. Mas mabagal mag-start.
+Pangalan, halimbawa try-out
+System: debian, ubuntu o ang address ng isang disk image
+System: debian, ubuntu, alpine, python, node o isang image address
+Maliit ang memory ng Mac na ito para sa virtual machine. Mas magandang piliin ang sandbox para sa karamihan ng trabaho.
+#1921
+{0}: {1} core, {2} GB, {3} GB disk
+Kung saan sumusubok ng mga bagay ang team mo, nakahiwalay sa Mac mo.
+Kailangan ng mga sandbox ang Mac na may Apple silicon.
+Kailangan ng mga sandbox ang macOS 26 o mas bago.
+Hindi pa handang i-install ang mga sandbox.
+Kailangan ng mga sandbox ng {0} GB na libreng disk space.
+Hindi tugma ang laman ng download. Walang na-install.
+gumana ang task na ito sa isang sandbox na nananatili sa computer na ito: isang model lang dito ang puwedeng magpatuloy nito
+Bago pa lang ang mga virtual machine at hindi pa nasusubukan. Ang sandbox ang ligtas na opsyon.

@@ -434,3 +434,15 @@ Gracias. Tu contraseña siguió siendo solo tuya.
 Elige uno para todo el equipo, para un colega o para un solo paso. Colleo nunca lo cambia por su cuenta.
 Listo. Todavía no cambió nada en tu carpeta.
 Dales un trabajo tú mismo
+Una sala segura
+Los programas en los que no confías se ejecutan en su propia computadora pequeña. Tú eliges hasta dónde llegan. Nada en ella puede tocar tu Mac.
+Abierta
+Cerrada
+Se queda en esta Mac
+#421
+Todo internet
+Solo servidores de descarga. Pide permiso para más.
+Sin salida alguna
+Internet
+Salas seguras
+Opcional, requiere macOS 26 o posterior

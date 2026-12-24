@@ -539,6 +539,7 @@ class Brain:
         self.helper: str | None = None  # who in the user's order runs this (server/chores.py)
         self.for_user = True
         self.step_line = None
+        self.room = None  # the sandboxes, when they are installed (rooms/tool.py)
         self.web = None  # the background browser, when it is installed (browser/tool.py)
         self.user_memory = None  # answers `recall` and `remember` (server/session.py)
         self.takeovers = 0
@@ -1433,6 +1434,24 @@ class Brain:
         self.print(f"  {line}")
         self._finish_timing(timing)
 
+    async def _room_step(self, cmd: Command, timing: ActionTiming) -> None:
+        """One step in a sandbox. What it prints comes back next turn, and only there."""
+        step = cmd.args["step"]
+        line = f"room {step.get('do')} {step.get('name') or ''}".strip()[:120]
+        if self.room is None:
+            said = "sandboxes are not installed or switched off"
+        else:
+            try:
+                said = await self.room.run(step)
+            except ValueError as exc:
+                said = f"Not done: {exc}"
+        timing.dispatched_t = self.clock.now()
+        timing.extra["verdict"] = "allow"
+        self.feedback.append(f"{line}: {said}")
+        self.confirmed.append(line)
+        self.print(f"  {line}")
+        self._finish_timing(timing)
+
     async def _dispatch(
         self,
         cmd: Command,
@@ -1491,6 +1510,11 @@ class Brain:
             if assessment is not None:
                 assessment.cancel()  # the browser has its own check of each step
             await self._web_step(cmd, timing)
+            return
+        if cmd.verb == "room":
+            if assessment is not None:
+                assessment.cancel()  # it touches nothing on this computer; the room tool asks by itself
+            await self._room_step(cmd, timing)
             return
         # A note belongs to the task at dispatch, even if the active task
         # changes while we wait for the client to accept the command. A CLI

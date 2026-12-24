@@ -1,0 +1,21 @@
+Colleo's sandbox engine
+
+colleo-room is Colleo's own program (MIT, see Colleo's LICENSE). It contains
+Containerization 0.61.0 by Apple Inc. and the Containerization project authors
+(https://github.com/apple/containerization), Apache License 2.0, unchanged, and
+the libraries it is built on. Package.resolved in Colleo's source lists each
+with its exact version: among them SwiftNIO, Swift Crypto, Swift Log, Swift
+Collections, Swift System, Swift Argument Parser, Swift Protobuf, gRPC Swift and
+AsyncHTTPClient (Apache License 2.0) and Zstandard (BSD 3-Clause).
+The Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Zstandard: Copyright (c) Meta Platforms, Inc. and affiliates.
+https://github.com/facebook/zstd/blob/dev/LICENSE
+
+colleo-door is Colleo's own program (MIT). It contains the Rust standard
+library (MIT or Apache License 2.0) and musl (MIT).
+
+Not in this package, and downloaded by Colleo from their own makers:
+- the Linux kernel built by the Kata Containers project (GPL-2.0). Its source
+  and configuration: https://github.com/kata-containers/kata-containers/releases/tag/3.17.0
+- the first program of each room, vminit 0.61.0, from ghcr.io/apple/containerization
+- the Linux images you or your team choose, each under its makers' licences.

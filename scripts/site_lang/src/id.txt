@@ -434,3 +434,15 @@ Terima kasih. Kata sandi Anda tetap aman.
 Pilih satu untuk seluruh tim, satu rekan kerja, atau satu langkah. Colleo tidak pernah mengubahnya sendiri.
 Siap. Belum ada yang berubah di folder Anda.
 Beri mereka tugas sendiri
+Ruang aman
+Program yang tidak Anda percaya berjalan di komputer kecilnya sendiri. Anda pilih seberapa jauh jangkauannya. Tidak ada di dalamnya yang bisa menyentuh Mac Anda.
+Terbuka
+Tertutup
+Tetap di Mac ini
+#421
+Seluruh internet
+Hanya server unduhan. Akan meminta izin jika perlu lebih.
+Tidak ada akses keluar sama sekali
+Internet
+Ruang aman
+Opsional, perlu macOS 26 atau lebih baru

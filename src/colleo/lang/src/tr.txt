@@ -1966,3 +1966,61 @@ Bu adımı kimin yapacağını veya modelini değiştirin
 o adım veya çalışma arkadaşı artık yok
 o adım zaten bitti
 {0} şu anda bunun üzerinde çalışıyor. Başka bir model seçilebilir ama başka bir çalışma arkadaşı seçilemez
+Kapalı
+Mac'inizden ayrı tutulur, ancak tüm internete erişir.
+Hiç internet yok ve içinde yalnızca bu Mac'te çalışan bir model çalışabilir.
+Yalnızca bilinen indirme sunucularına erişir. Ekibiniz diğer adresler için size sorar.
+Küçük
+Büyük
+#1881
+Yeni korumalı alanlar
+Boyut
+Ekibiniz bunlar arasından seçim yapar ve bir korumalı alana daha fazla özgürlük vermeden önce size sorar. Hiçbir korumalı alan bu Mac'e veya ev ağınıza erişemez.
+Şu süreden sonra kapat
+{0} dakika
+Arşivlenen korumalı alanları sil
+Korumalı alanlar kapalı
+Ekibiniz korumalı alanları kullanabilir
+Aç
+İndirmeyi kaldır. Korumalı alanlarınız diskte kalır
+{0} gün sonra
+Korumalı alanlar
+Korumalı alanları yükle
+Ekibinizin korumalı alanlar için ihtiyaç duyduklarını indirir
+Ekibinizin güvenli şekilde denemeler yapabileceği, Mac'inizin içindeki küçük Linux bilgisayarları ve sanal makineler.
+İsteğe bağlı. Riskli veya gizli işler için Mac'inizin içindeki küçük Linux bilgisayarları. Yaklaşık {0} MB.
+Korumalı alanlarınız
+Henüz yok. Ekibiniz ihtiyaç duyduğunda bir tane oluşturur.
+Kendiniz bir tane oluşturun
+Yeni…
+#1901
+Sanal makine
+{0} çekirdek, {1}
+{0} · {1} kullanıldı
+Tut
+Şimdi sil
+{0} çekirdek, {1} GB
+Kapat
+Arşive taşı
+Sil…
+Arşivde
+Bir şeyler dene
+Güvenmediğiniz programlar, testler, denemeler.
+Gizli dosyalar üzerinde çalış
+Bu Mac'ten hiçbir şey çıkmaz. Burada çalışan bir model gerekir.
+Tüm bir sistemi çalıştır
+Örneğin Docker için kendi servislerine sahip bir sanal makine. Daha yavaş başlar.
+Ad, örneğin deneme
+Sistem: debian, ubuntu veya bir disk görüntüsü adresi
+Sistem: debian, ubuntu, alpine, python, node veya bir görüntü adresi
+Bu Mac'in sanal makine için belleği az. Çoğu iş için korumalı alan daha iyi bir seçimdir.
+#1921
+{0}: {1} çekirdek, {2} GB, {3} GB disk
+Ekibinizin denemeler yaptığı, Mac'inizden ayrı tutulan yer.
+Korumalı alanlar için Apple silicon çipli bir Mac gerekir.
+Korumalı alanlar için macOS 26 veya üzeri gerekir.
+Korumalı alanlar henüz yüklenmeye hazır değil.
+Korumalı alanlar için {0} GB boş disk alanı gerekir.
+İndirme olması gerekenleri içermiyor. Hiçbir şey yüklenmedi.
+bu görev bu bilgisayarda kalan bir sandbox'ta çalıştı: buna yalnızca buradaki bir model devam edebilir
+Sanal makineler yeni ve henüz test edilmedi. Sandbox güvenli bir seçim.

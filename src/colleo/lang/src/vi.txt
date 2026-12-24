@@ -1966,3 +1966,61 @@ Như mọi khi
 bước hoặc đồng nghiệp đó không còn nữa
 bước đó đã xong rồi
 {0} đang làm việc này. Có thể đổi mô hình khác, nhưng không thể đổi đồng nghiệp khác
+Đóng
+Tách biệt khỏi máy Mac, nhưng kết nối toàn bộ internet.
+Không có internet, và chỉ mô hình chạy trên máy Mac này mới hoạt động được trong đó.
+Chỉ truy cập các máy chủ tải về thông thường. Đội ngũ sẽ hỏi bạn nếu cần địa chỉ khác.
+Nhỏ
+Lớn
+#1881
+Hộp cát mới
+Kích cỡ
+Đội ngũ sẽ chọn trong giới hạn này và hỏi bạn trước khi cấp thêm quyền cho hộp cát. Không hộp cát nào truy cập được máy Mac này hoặc mạng nhà bạn.
+Tắt sau
+{0} phút
+Xóa hộp cát đã lưu trữ
+Hộp cát đang tắt
+Đội ngũ có thể dùng hộp cát
+Bật
+Xóa bản tải về. Các hộp cát vẫn giữ trên ổ đĩa
+Sau {0} ngày
+Hộp cát
+Cài đặt hộp cát
+Tải về những gì đội ngũ cần cho hộp cát
+Các máy tính Linux nhỏ và máy ảo bên trong máy Mac, nơi đội ngũ thử nghiệm an toàn.
+Tùy chọn. Các máy tính Linux nhỏ bên trong máy Mac cho công việc rủi ro hoặc riêng tư. Khoảng {0} MB.
+Hộp cát của bạn
+Chưa có. Đội ngũ sẽ tạo khi cần.
+Tự tạo một hộp cát
+Mới…
+#1901
+Máy ảo
+{0} lõi, {1}
+{0} · Đã dùng {1}
+Giữ
+Xóa ngay
+{0} lõi, {1} GB
+Tắt
+Đưa vào lưu trữ
+Xóa…
+Trong lưu trữ
+Thử nghiệm
+Chương trình bạn không tin cậy, kiểm thử, thử nghiệm.
+Làm việc với tệp riêng tư
+Không gì rời khỏi máy Mac này. Cần mô hình chạy tại đây.
+Chạy cả một hệ thống
+Máy ảo có các dịch vụ riêng, ví dụ cho Docker. Khởi động chậm hơn.
+Tên, ví dụ thu-nghiem
+Hệ thống: debian, ubuntu hoặc địa chỉ của ảnh đĩa
+Hệ thống: debian, ubuntu, alpine, python, node hoặc địa chỉ ảnh
+Máy Mac này có ít bộ nhớ cho máy ảo. Hộp cát là lựa chọn tốt hơn cho hầu hết công việc.
+#1921
+{0}: {1} lõi, {2} GB, ổ đĩa {3} GB
+Nơi đội ngũ thử nghiệm, tách biệt khỏi máy Mac của bạn.
+Hộp cát cần máy Mac dùng Apple silicon.
+Hộp cát cần macOS 26 trở lên.
+Hộp cát chưa sẵn sàng để cài đặt.
+Hộp cát cần {0} GB dung lượng ổ đĩa trống.
+Bản tải về không chứa đúng nội dung cần thiết. Chưa có gì được cài đặt.
+tác vụ này đã chạy trong hộp cát nằm trên máy tính này: chỉ mô hình tại đây mới có thể tiếp tục
+Máy ảo còn mới và chưa được kiểm thử. Sandbox là lựa chọn an toàn.

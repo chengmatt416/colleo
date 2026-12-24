@@ -1966,3 +1966,61 @@ Ubah siapa yang mengerjakan langkah ini, atau modelnya
 langkah atau rekan itu sudah tidak ada
 langkah itu sudah selesai
 {0} sedang mengerjakannya. Model lain masih bisa, rekan lain tidak
+Tutup
+Terpisah dari Mac Anda, namun tetap terhubung ke internet penuh.
+Tanpa internet sama sekali, dan hanya model yang berjalan di Mac ini yang dapat bekerja di dalamnya.
+Hanya menjangkau server unduhan biasa. Tim Anda akan meminta izin untuk alamat lain.
+Kecil
+Besar
+#1881
+Sandbox baru
+Ukuran
+Tim Anda memilih dalam batas ini dan meminta izin sebelum memberi sandbox kebebasan lebih. Tidak ada sandbox yang dapat menjangkau Mac ini atau jaringan rumah Anda.
+Matikan setelah
+{0} menit
+Hapus sandbox yang diarsipkan
+Sandbox mati
+Tim Anda dapat menggunakan sandbox
+Nyalakan
+Hapus unduhan. Sandbox Anda tetap ada di disk
+Setelah {0} hari
+Sandbox
+Instal sandbox
+Mengunduh yang dibutuhkan tim Anda untuk sandbox
+Komputer Linux kecil dan mesin virtual di dalam Mac Anda, tempat tim Anda mencoba berbagai hal dengan aman.
+Opsional. Komputer Linux kecil di dalam Mac Anda untuk pekerjaan berisiko atau pribadi. Sekitar {0} MB.
+Sandbox Anda
+Belum ada. Tim Anda akan membuatnya saat diperlukan.
+Buat sendiri
+Baru…
+#1901
+Mesin virtual
+{0} core, {1}
+{0} · {1} digunakan
+Simpan
+Hapus sekarang
+{0} core, {1} GB
+Matikan
+Masukkan ke arsip
+Hapus…
+Di arsip
+Coba sesuatu
+Program yang tidak Anda percayai, pengujian, eksperimen.
+Kerjakan file pribadi
+Tidak ada yang keluar dari Mac ini. Memerlukan model yang berjalan di sini.
+Jalankan sistem penuh
+Mesin virtual dengan layanannya sendiri, misalnya untuk Docker. Mulai lebih lambat.
+Nama, misalnya uji-coba
+Sistem: debian, ubuntu, atau alamat image disk
+Sistem: debian, ubuntu, alpine, python, node, atau alamat image
+Mac ini memiliki sedikit memori untuk mesin virtual. Sandbox adalah pilihan yang lebih baik untuk sebagian besar pekerjaan.
+#1921
+{0}: {1} core, {2} GB, disk {3} GB
+Tempat tim Anda mencoba berbagai hal, terpisah dari Mac Anda.
+Sandbox memerlukan Mac dengan Apple silicon.
+Sandbox memerlukan macOS 26 atau lebih baru.
+Sandbox belum siap diinstal.
+Sandbox memerlukan {0} GB ruang disk kosong.
+Unduhan tidak berisi apa yang seharusnya. Tidak ada yang diinstal.
+tugas ini berjalan di sandbox yang tetap ada di komputer ini: hanya model di sini yang dapat melanjutkannya
+Mesin virtual masih baru dan belum teruji. Sandbox adalah pilihan yang aman.

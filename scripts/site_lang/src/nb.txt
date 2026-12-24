@@ -434,3 +434,15 @@ Takk. Passordet ditt forble ditt.
 Velg én for hele teamet, for én kollega eller for ett enkelt trinn. Colleo endrer den aldri av seg selv.
 Klar. Ingenting er endret i mappen din ennå.
 Gi dem en jobb selv
+Et trygt rom
+Programmer du ikke stoler på, kjører i sin egen lille datamaskin. Du velger hvor langt den når. Ingenting i den kan røre Macen din.
+Åpen
+Lukket
+Blir på denne Macen
+#421
+Hele internett
+Bare nedlastingstjenere. Den spør om mer.
+Ingen vei ut i det hele tatt
+Internett
+Trygge rom
+Valgfritt, krever macOS 26 eller nyere

@@ -20,5 +20,6 @@ Please report privately to the maintainers ([open a private security advisory](h
 
 - Screenshots of your screen are sent to the model provider you choose, and to the decision provider for risk and verification checks. Use a local server (`ollama:`, `lmstudio:`) if that is not acceptable.
 - `runs/*.jsonl` contains the prompts, typed text and model output. Keep it private.
+- Sandboxes and virtual machines (optional) are separate Linux systems without a network card. Their only way out is one door that Colleo guards: it never leads to your Mac or your home network, and at the level "Stays on this Mac" there is none. What a model elsewhere reads from a sandbox does leave your Mac; that level therefore works only with a model that runs on it.
 - Exclude apps from capture with `--exclude-app <bundle id>` (for example a password manager).
 - Command line: grant Screen Recording, Accessibility and Input Monitoring only to the terminal you run it from. Mac app: grant Screen Recording, Accessibility and Microphone to Colleo itself (Input Monitoring only if macOS asks), not to a terminal.
