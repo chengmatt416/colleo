@@ -17,6 +17,8 @@ HERE="$(dirname "$(readlink -f "$0")")"
 PY="$HERE/python/bin/python3"
 CLIENT="$HERE/usr/bin/colleo-linux"
 export PYTHONNOUSERSITE=1
+# The light browser of Colleo's helpers comes with the Ubuntu app.
+[ ! -x "$HERE/app/colleo-webkit" ] || export COLLEO_WEBKIT="${COLLEO_WEBKIT:-$HERE/app/colleo-webkit}"
 
 brain() {
   exec "$PY" -I -c 'import sys; from colleo.cli import main; sys.argv[0] = "colleo-brain"; sys.exit(main())' serve --host 127.0.0.1 "$@"

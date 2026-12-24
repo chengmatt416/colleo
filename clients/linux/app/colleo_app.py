@@ -27,6 +27,7 @@ sys.path.insert(0, str(HERE))  # -I leaves the script's own folder out
 # X11 calls work in every session: a Wayland desktop lets no window choose its
 # place or stay above the others, and Ubuntu runs XWayland beside it.
 os.environ["GDK_BACKEND"] = "x11"
+os.environ.setdefault("COLLEO_WEBKIT", os.path.join(os.path.dirname(os.path.realpath(__file__)), "colleo-webkit"))
 os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")  # black windows with NVIDIA's driver
 
 import gi  # noqa: E402

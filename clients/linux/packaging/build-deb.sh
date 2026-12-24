@@ -42,10 +42,13 @@ cp -a "$ROOT/clients/linux/app" "$LIB/app"
 rm -rf "$LIB/app/__pycache__"
 mkdir "$LIB/app/lang"
 cp "$ROOT"/src/colleo/lang/*.json "$LIB/app/lang/"
+# What the light browser runs in its pages is the Mac program's, out of its Swift file.
+sed -n '/##"""$/,/^"""##$/p' "$ROOT/app/Sources/colleo-webkit/PageScript.swift" | sed '1d;$d' >"$LIB/app/webkit-page.js"
+grep -q 'globalThis.colleo = ' "$LIB/app/webkit-page.js"
 install -m 0755 "$PACKAGING/deb/lock" "$PACKAGING/deb/update" "$LIB/"
 install -D -m 0644 "$PACKAGING/deb/ai.colleo.app.policy" "$STAGE/usr/share/polkit-1/actions/ai.colleo.app.policy"
 install -m 0755 "$PACKAGING/deb/colleo-app" "$STAGE/usr/bin/colleo-app"
-for profile in colleo-lock colleo-browser; do
+for profile in colleo-lock colleo-browser colleo-webkit; do
   install -D -m 0644 "$PACKAGING/deb/$profile" "$STAGE/etc/apparmor.d/$profile"
   echo "/etc/apparmor.d/$profile"
 done >"$STAGE/DEBIAN/conffiles"

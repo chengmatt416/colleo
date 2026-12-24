@@ -76,7 +76,9 @@ class Engine:
         pid = s.get("pid")
         if not isinstance(pid, int):
             return None
-        out = subprocess.run(["/bin/ps", "-o", "command=", "-p", str(pid)], capture_output=True, text=True).stdout
+        out = subprocess.run(
+            ["/bin/ps", "-ww", "-o", "command=", "-p", str(pid)], capture_output=True, text=True
+        ).stdout
         # "profile" was the folder of the plain Chromium before Ardia.
         ours = [f"{self.root} "] if s.get("core") == WEBKIT else [str(self.data), str(self.root / "profile")]
         return s if any(x in out for x in ours) else None
@@ -177,7 +179,9 @@ class Engine:
     def forget_webkit(self) -> None:
         """WebKit keeps its files in the user's Library, under a number."""
         store, exe = settings(self.root).get("store"), webkit_program()
-        if store and exe:
+        if sys.platform == "linux":  # there they are beside the rest
+            shutil.rmtree(self.root / "webkit", ignore_errors=True)
+        elif store and exe:
             subprocess.run(
                 [str(exe), "--forget", "--store", store], stdin=subprocess.DEVNULL, capture_output=True, timeout=30
             )
@@ -214,9 +218,11 @@ class Engine:
             k: v for k, v in os.environ.items() if k in ("HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "PATH", "DISPLAY")
         } | more
         screen = None
-        if sys.platform == "linux" and self.core != WEBKIT:
+        if sys.platform == "linux":
             env |= linux.session()
-            if how == HIDDEN:  # a window nobody sees: it is on a screen of its own
+            # Chromium has a window nobody may see, so it is on a screen of its own. WebKit needs none.
+            screened = self.core == WEBKIT and (env.get("DISPLAY") or env.get("WAYLAND_DISPLAY"))
+            if how == HIDDEN and not screened:
                 screen = linux.Screen(self.root)
                 env = {k: v for k, v in env.items() if k not in linux.SESSION} | screen.env
         end = time.monotonic() + START_S
@@ -306,7 +312,7 @@ class Engine:
 
     @staticmethod
     def _is(pid: int, command: str) -> bool:
-        ps = ["/bin/ps", "-o", "command=", "-p", str(pid)]
+        ps = ["/bin/ps", "-ww", "-o", "command=", "-p", str(pid)]
         return subprocess.run(ps, capture_output=True, text=True).stdout.startswith(command)
 
     def ensure_now(self) -> int | None:

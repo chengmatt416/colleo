@@ -3,7 +3,9 @@ GNOME's portal looks for, the command the app gives to the desktop, and the
 colleague sandbox's helper with its AppArmor profile. Nothing is built here."""
 
 import json
+import os
 import re
+import subprocess
 from pathlib import Path
 
 from colleo.team import lock_linux
@@ -58,6 +60,24 @@ def test_the_browser_comes_with_what_controls_it_and_may_make_its_sandbox():
     assert "usr/lib/colleo" in BUILD and "$LIB/browse" in BUILD
     depends = re.search("^Depends: (.*)$", BUILD, re.M)[1]
     assert "xvfb" in depends and "unzip" in depends
+
+
+def test_the_light_browser_comes_with_its_page_script_and_may_make_its_sandbox():
+    profile = (DEB / "colleo-webkit").read_text(encoding="utf-8")
+    assert "profile colleo-webkit /usr/lib/colleo/app/colleo-webkit flags=(unconfined)" in profile
+    assert "userns," in profile and "colleo-browser colleo-webkit; do" in BUILD
+    for script in ("postinst", "prerm"):
+        assert "/etc/apparmor.d/colleo-webkit" in (DEB / script).read_text(encoding="utf-8")
+    assert "app/colleo-webkit" in (LINUX / "packaging/AppRun").read_text(encoding="utf-8")
+    assert os.access(LINUX / "app/colleo-webkit", os.X_OK)
+    # The build takes the script out of the Mac program's file, as light_browser.py does in a checkout.
+    root = LINUX.parents[1]
+    command = re.search(r"^sed -n .*PageScript\.swift.*(?= >)", BUILD, re.M)[0]
+    cut = subprocess.run(
+        ["sh", "-c", command], env={**os.environ, "ROOT": str(root)}, capture_output=True, text=True
+    ).stdout
+    swift = (root / "app/Sources/colleo-webkit/PageScript.swift").read_text(encoding="utf-8")
+    assert cut.strip() and cut.strip() == swift.split('##"""', 1)[1].rsplit('"""##', 1)[0].strip()
 
 
 def test_the_launcher_knows_every_command_the_app_gives_it():
