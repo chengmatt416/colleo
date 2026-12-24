@@ -1298,6 +1298,24 @@ def test_no_page_restyles_a_shared_class_by_accident(sheet):
 
 
 PYTHON = os.environ.get("COLLEO_PYTHON", "/usr/bin/python3")  # as in scripts/linux-app.sh
+FRONT = """
+import sys
+sys.path.insert(0, sys.argv.pop(1))
+import colleo_app as a
+from gi.repository import GLib
+answers = [[], [{"name": "gedit", "pid": 7, "active": True}]]
+a.computer.apps = lambda: answers.pop(0) if answers else []
+class Ui:
+    last_pid, unseen, asking, fronts, app_names = 0, False, 0, 0, {}
+    active_window = lambda self: None
+    changed = name_apps = lambda self: None
+    find_front, who_is_in_front = a.Ui.find_front, a.Ui.who_is_in_front
+ui, loop = Ui(), GLib.MainLoop()
+ui.find_front(loop.quit)
+GLib.timeout_add_seconds(10, loop.quit)
+loop.run()
+print("front", ui.last_pid, ui.unseen, len(answers))
+"""
 START = """
 import os, sys
 sys.path.insert(0, sys.argv.pop(1))
@@ -1884,3 +1902,12 @@ def test_the_pages_go_with_the_session(tmp_path):
     a.drop_session()
     assert stage.pages == {} and stage.open is None and not ui.floats["browsed"].shown
     assert not any(t.on for t in port.timers if t.seconds == app.browser_stage.STAYS_FOR)
+
+
+@pytest.mark.skipif(not can_start(), reason="needs Xvfb, GTK and WebKitGTK of the system")
+def test_the_app_the_user_was_in_before_colleo_is_known_from_the_start(tmp_path):
+    """Wayland tells nothing by itself: Background would not begin, and say that no app is open."""
+    env = {"PATH": os.environ["PATH"], "HOME": str(tmp_path), "LANG": "C.UTF-8", "NO_AT_BRIDGE": "1"}
+    argv = ["xvfb-run", "-a", PYTHON, "-I", "-c", FRONT, str(APP)]
+    out = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=60)
+    assert "front 7 False 0" in out.stdout, out.stdout[-2000:] + out.stderr[-2000:]

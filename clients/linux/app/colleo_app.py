@@ -897,9 +897,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.make_tray()
         self.speech.refresh()
         self.start_client()
-        if self.settings["onboarded"]:
-            # What the user agreed to before is asked again only when it changed.
-            self.name_apps(lambda: self.app.do({"a": "begin"}))
+        begin = lambda: self.name_apps(lambda: self.app.do({"a": "begin"}))  # noqa: E731
+        if not self.settings["onboarded"]:
+            begin = lambda: None  # noqa: E731
+        # What the user agreed to before is asked again only when it changed.
+        self.find_front(begin) if desktop.wayland() else begin()
 
     @property
     def scale(self):
@@ -2227,9 +2229,18 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
         self.listener = Atspi.EventListener.new(activated)
         self.listener.register("object:state-changed:active")
-        GLib.timeout_add(2000, self.who_is_in_front)  # it was there before Colleo and says nothing new
 
-    def who_is_in_front(self):
+    def find_front(self, then, tries=5):
+        """The app the user is in was there before Colleo and says nothing new: ask, and once more when none answers yet."""
+
+        def asked():
+            if self.last_pid or tries <= 1:
+                return then()
+            GLib.timeout_add(400, lambda: self.find_front(then, tries - 1) and False)
+
+        self.who_is_in_front(asked)
+
+    def who_is_in_front(self, then=None):
         """The app the user was in is not the active one any more, and no other has said it is."""
 
         asked_at = self.fronts
@@ -2248,7 +2259,19 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                 self.last_pid = pids[0]
                 self.name_apps()
 
-        threading.Thread(target=lambda: idle(known, computer.apps()), daemon=True).start()
+        def heard(apps):
+            known(apps)
+            if then:
+                then()
+
+        def look():
+            apps = []
+            try:
+                apps = computer.apps()
+            finally:
+                idle(heard, apps)
+
+        threading.Thread(target=look, daemon=True).start()
 
     def name_apps(self, then=None):
         """Ask on a thread: the list asks every open app, this one too, and that has to answer meanwhile."""
