@@ -66,15 +66,18 @@ CSP = (
     "media-src colleo: blob:; form-action 'none'; base-uri 'none'"
 )
 PAGES = {
-    "hud": ("base.js", "hud.js"), "dialogue": ("base.js", "faces.js", "dialogue.js"),
-    "draw": ("base.js", "faces.js", "surface.js", "draw.js"), "windows": ("base.js", "faces.js", "setup.js", "windows.js"),
-    "team": ("base.js", "faces.js", "surface.js", "motion.js", "team.js"),
+    "hud": ("base.js", "symbols.js", "hud.js"), "dialogue": ("base.js", "symbols.js", "faces.js", "dialogue.js"),
+    "draw": ("base.js", "symbols.js", "faces.js", "surface.js", "draw.js"),
+    "windows": ("base.js", "symbols.js", "faces.js", "setup.js", "windows.js"),
+    "team": ("base.js", "symbols.js", "faces.js", "surface.js", "motion.js", "team.js"),
 }  # fmt: skip
 SHARING_RESTARTED = "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on."  # src/lib.rs
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
 BAR = (728, 28 + 57 + 4 * 67 + 48)
 HANDS = (460, 84)  # the pill that says a phone has the mouse
-TALK = (584, 760)
+TALK = (512, 760)  # the dialogue's page; the bubble and the capsule are in the 400 at its right
+NOTE = (306, 560)
+PLAN = 640  # how high the plan card can be
 
 
 def idle(fn, *args):
@@ -200,6 +203,16 @@ class Page(WebKit2.WebView):
         e.set_device(Gdk.Display.get_default().get_default_seat().get_pointer())
         self.event(e)
 
+    def let_go(self):
+        """The desktop moves the window from here on, and the page never hears that the button came up."""
+        e = Gdk.Event.new(Gdk.EventType.BUTTON_RELEASE)
+        seat = Gdk.Display.get_default().get_default_seat()
+        e.window, e.send_event, e.time = self.get_window(), True, Gtk.get_current_event_time()
+        e.button, e.state = 1, Gdk.ModifierType.BUTTON1_MASK
+        _, e.x, e.y, _ = e.window.get_device_position_double(seat.get_pointer())
+        e.set_device(seat.get_pointer())
+        self.event(e)
+
     def call(self, fn, *args):
         script = f"window.{fn}&&window.{fn}({','.join(json.dumps(a) for a in args)})"
         if self.ready:
@@ -264,7 +277,8 @@ class Floating:
         w.realize()
 
     def moved(self, _w, e):
-        self.place = (e.x, e.y)
+        if not self.lift:
+            self.place = (e.x, e.y)
         self.ui.tell_windows()
         return False
 
@@ -288,8 +302,8 @@ class Floating:
             self.window.hide()
         self.ui.tell_windows()
 
-    def fade(self, on):
-        """`show`, but softly."""
+    def fade(self, on, long=0.18, rise=0):
+        """`show`, but softly. `rise`: how far it goes up while it leaves."""
         if on == self.wanted:
             return
         self.wanted, w = on, self.window
@@ -303,15 +317,22 @@ class Floating:
         def step():
             if self.wanted != on:
                 return False
-            part = min(1, (time.monotonic() - since) / 0.18)
-            w.set_opacity(first + (on - first) * part)
+            part = min(1, (time.monotonic() - since) / long)
+            soft = ease(part, on)
+            w.set_opacity(first + (on - first) * soft)
+            if rise:
+                self.lift = 0 if on else rise * soft
+                w.move(self.place[0], round(self.place[1] - self.lift))
             if part == 1 and not on:
                 self.show(False)
+                self.lift = 0
+                w.set_opacity(1)
             return part < 1
 
         GLib.timeout_add(16, step)
 
     wanted = False
+    lift = 0
 
     def shape(self):
         """The rest of the window is not there: clicks go to what is behind it."""
@@ -362,6 +383,17 @@ class Floating:
         self.shape()
 
 
+def ease(t, on):
+    """How far it is after the part `t` of the time: quick at first when it comes (.22 1 .36 1), even when it goes (.4 0 .6 1)."""
+    x1, y1, x2, y2 = (0.22, 1, 0.36, 1) if on else (0.4, 0, 0.6, 1)
+    low, high = 0.0, 1.0
+    for _ in range(12):
+        m = (low + high) / 2
+        low, high = (m, high) if 3 * (1 - m) ** 2 * m * x1 + 3 * (1 - m) * m * m * x2 + m**3 < t else (low, m)
+    m = (low + high) / 2 if 0 < t < 1 else t
+    return 3 * (1 - m) ** 2 * m * y1 + 3 * (1 - m) * m * m * y2 + m**3
+
+
 def rounded(x, y, w, h, r):
     """A rounded rectangle as rows of boxes."""
     r = min(r, w // 2, h // 2)
@@ -372,69 +404,47 @@ def rounded(x, y, w, h, r):
     yield x, y + r, w, h - 2 * r
 
 
-class Companion:
-    """The small pointer that flies to where Colleo works (BuddyModel.swift, Flight.swift)."""
+class Ripple:
+    """The small circle where Colleo acted (BuddyModel.swift, Flight.swift): it comes when the hand would be there."""
 
-    REST = (24, 20)
-    SIZE = (360, 90)
-    TIP = (17, 17)  # where the page draws its point
-    FLIPPED = (300, 17)  # and near the right edge, where the name goes to the left
+    SIZE = 52
 
     def __init__(self, ui):
         self.ui = ui
-        self.view = Floating(ui, "draw", "companion", self.SIZE)
+        self.view = Floating(ui, "draw", "ripple", (self.SIZE, self.SIZE), through=True)
         self.at = None
-        self.flight = None
-        self.stay = 0
-        self.pointing = ""
-        self.tick = 0
-        self.flip = False
+        self.timers = []
 
-    def go(self, x, y, label):
-        a, b = self.at or self.home(), (x, y)
-        far = ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
-        self.flight = (a, b, time.monotonic(), min(1.2, max(0.55, far / 900)), min(far * 0.22, 110))
-        self.stay = time.monotonic() + (6 if label else 2.5)
-        self.pointing = label or ""
+    def go(self, x, y):
+        a = self.at or self.ui.pointer()
+        self.at = x, y
+        for timer in self.timers:
+            GLib.source_remove(timer)
+        far = ((a[0] - x) ** 2 + (a[1] - y) ** 2) ** 0.5
+        self.timers = [GLib.timeout_add(int(1000 * min(1.2, max(0.55, far / 900))), self.land)]
 
-    def home(self):
-        pointer = self.ui.pointer()
-        return (pointer[0] + self.REST[0], pointer[1] + self.REST[1])
+    def land(self):
+        x, y = self.at
+        self.view.move(round(x - self.SIZE / 2), round(y - self.SIZE / 2))
+        self.view.page.call("show", {})
+        self.view.show()
+        self.timers = [GLib.timeout_add(600, self.gone)]
+        return False
 
-    def update(self, wanted):
-        self.view.show(wanted)
-        if wanted and not self.tick:
-            self.tick = GLib.timeout_add(16, self.step)
-
-    def step(self):
-        if not self.view.shown:
-            self.tick, self.at = 0, None
-            return False
-        now = time.monotonic()
-        if self.flight:
-            a, b, start, long, lift = self.flight
-            t = min(1, (now - start) / long)
-            e = t * t * (3 - 2 * t)
-            self.at = (a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - lift * 4 * e * (1 - e))
-            if t >= 1 and now > self.stay:
-                self.flight, self.pointing = None, ""
-                self.ui.changed()
-        else:
-            goal = self.home()
-            at = self.at or goal
-            self.at = (at[0] + (goal[0] - at[0]) * 0.18, at[1] + (goal[1] - at[1]) * 0.18)
-        flip = self.at[0] > self.ui.edge - 220
-        if flip != self.flip:
-            self.flip = flip
-            self.ui.changed()
-        tip = self.FLIPPED if flip else self.TIP
-        place = (round(self.at[0] - tip[0]), round(self.at[1] - tip[1]))
-        if place != self.view.place:
-            self.view.move(*place)
-        return True
+    def gone(self):
+        self.timers = []
+        self.view.show(False)
+        return False
 
 
-TITLE_BAR = 40  # of an ordinary window, which the desktop puts on top of its size
+TITLE_BAR = 40  # of the phone app's window, which the desktop puts on top of its size
+# The page draws the title bar and round corners (AppWindows in main.swift); GTK draws the shadow and takes the edges.
+SHADOW = b"""
+.colleo-window, .colleo-window decoration { background: none; border: 0; border-radius: 10px; }
+.colleo-window decoration { box-shadow: 0 0 0 1px alpha(black, .16), 0 16px 40px alpha(black, .36); margin: 10px; }
+.colleo-window decoration:backdrop { box-shadow: 0 0 0 1px alpha(black, .12), 0 16px 40px transparent, 0 7px 20px alpha(black, .22); }
+.colleo-window.maximized decoration, .colleo-window.fullscreen decoration, .colleo-window.tiled decoration { border-radius: 0; }
+"""
 
 
 class Window:
@@ -443,19 +453,38 @@ class Window:
     def __init__(self, ui, part, title, size, page="windows", smallest=None, fills=None):
         self.ui, self.part = ui, part
         self.window = Gtk.Window(title=title, icon_name=APP_ID)
+        self.framed = page != "app" and fills is None
         # As large as asked, or as fits: what is at the bottom must be in reach on a small or finely scaled display.
-        room = ui.teamwork.shared().get_workarea()
-        fits = (room.width - 16, room.height - TITLE_BAR - 8)
-        self.window.set_default_size(*map(min, size, fits))
+        room = Gdk.Display.get_default().get_monitor_at_point(*ui.pointer()).get_workarea()
+        fits = (room.width - 16, room.height - (0 if self.framed else TITLE_BAR) - 8)
+        w, h = map(min, size, fits)
+        self.window.set_default_size(w, h)
         if smallest:
             self.window.set_size_request(*map(min, smallest, fits))
-        self.window.set_position(Gtk.WindowPosition.CENTER)
+        if self.framed:  # GTK would count the shadow as part of the window, and put a tall one too low
+            self.window.move(room.x + (room.width - w) // 2, room.y + (room.height - h) // 2)
+        else:
+            self.window.set_position(Gtk.WindowPosition.CENTER)
         self.window.set_wmclass(APP_ID, APP_ID)
         heard = ui.team_heard if page == "app" else ui.heard
-        self.page = Page(ui, page, part, lambda v: heard(self, v), clear=False)
+        self.page = Page(ui, page, part, lambda v: heard(self, v), clear=self.framed)
         self.window.add(self.page)
         self.window.connect("delete-event", self.closed)
-        self.window.connect("notify::is-active", lambda *_: ui.changed())
+        self.window.connect("notify::is-active", lambda *_: (self.tell_frame(), ui.changed()))
+        if self.framed:
+            style = Gtk.CssProvider()
+            style.load_from_data(SHADOW)
+            self.window.get_style_context().add_class("colleo-window")
+            Gtk.StyleContext.add_provider_for_screen(ui.screen, style, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+            if ui.screen.get_rgba_visual():
+                self.window.set_visual(ui.screen.get_rgba_visual())
+            bar = Gtk.Box(no_show_all=True)
+            self.window.set_titlebar(bar)
+            bar.hide()
+            self.window.connect("window-state-event", lambda *_: idle(self.tell_frame))
+            if smallest is None:  # as on the Mac, only the team's windows change size
+                self.page.set_size_request(*map(min, size, fits))
+                self.window.set_resizable(False)
         if fills is not None:  # a display set aside for this page: it fills it, and stays
             self.window.set_decorated(False)
             self.window.set_skip_taskbar_hint(True)
@@ -466,6 +495,30 @@ class Window:
         self.window.show_all()
         if fills is None:
             self.present()
+
+    def tell_frame(self):
+        """The page's title bar follows the window: in front or not, and with no round corners when it fills the screen."""
+        gdk = self.window.get_window()
+        if not self.framed or not gdk:
+            return
+        full = Gdk.WindowState.MAXIMIZED | Gdk.WindowState.FULLSCREEN | Gdk.WindowState.TILED
+        self.page.call("front", self.window.is_active())
+        self.page.call("filled_", bool(gdk.get_state() & full) or not self.ui.screen.is_composited())
+
+    def frame(self, does):
+        """What a button or a drag on the page's title bar asks for."""
+        w = self.window
+        if does == "close":
+            self.closed()
+        elif does == "mini":
+            w.iconify()
+        elif does == "zoom" and w.get_resizable():
+            (w.unmaximize if w.is_maximized() else w.maximize)()
+        elif does == "move" and self.ui.button_down():
+            _, x, y = Gdk.Display.get_default().get_default_seat().get_pointer().get_position()
+            now = GdkX11.x11_get_server_time(w.get_window())
+            self.page.let_go()
+            w.begin_move_drag(1, x, y, now)
 
     def present(self, tries=4):
         """To the front. GNOME may leave a window that has only just opened behind the
@@ -532,7 +585,7 @@ class Port(core.Port):
     def fly(self, x, y):
         k = self.ui.scale
         self.ui.agent_cursor = [x, y]
-        self.ui.companion.go(x / k, y / k, "")
+        self.ui.ripple.go(x / k, y / k)
 
     def notify(self, title, text, sound=False):
         self.ui.notify(title, text)
@@ -765,7 +818,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.screen.connect("monitors-changed", lambda *_: (self.count_points(), self.arrange()))
         self.hud = Floating(self, "hud", "", BAR, focusable=True)
         self.talk = Floating(self, "dialogue", "", TALK, focusable=True)
-        self.note = Floating(self, "draw", "note", (306, 560), through=True)
+        self.note = Floating(self, "draw", "note", NOTE, through=True)
         self.preview = Floating(self, "draw", "preview", [n + 2 * preview.EDGE for n in preview.SMALL], focusable=True)
         self.pip = preview.Preview(self, self.preview)
         self.hands = Floating(self, "draw", "hands", HANDS)
@@ -773,7 +826,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             Gdk.Display.get_default().get_primary_monitor() or Gdk.Display.get_default().get_monitor(0)
         ).get_geometry()
         self.canvas = Floating(self, "draw", "draw", (area.width, area.height))
-        self.companion = Companion(self)
+        self.ripple = Ripple(self)
         self.teamwork = team_windows.TeamWindows(self)
         self.arrange()
         self.bars = []  # more of it, by Ctrl+N
@@ -862,13 +915,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.edge = a.x + a.width
         self.work = a
         self.place_bar()
-        at = self.settings["dialogue"]
-        if isinstance(at, list) and len(at) == 2 and all(isinstance(n, (int, float)) for n in at):
-            self.talk.move(
-                min(max(at[0], a.x - 200), a.x + a.width - 300), min(max(at[1], a.y - 28), a.y + a.height - 120)
-            )
-        else:
-            self.talk.move(a.x + a.width - TALK[0], a.y + 24)
+        self.place_talk()
         self.hands.move(a.x + (a.width - HANDS[0]) // 2, a.y + a.height - HANDS[1])
         self.pip.place()
         area = self.everywhere()
@@ -877,13 +924,85 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.tell_windows()
         self.changed()
 
-    def place_bar(self):
-        """At the top, under the project's island: that has the height of the Mac's menu bar, which no window covers here."""
-        a, island = self.work, self.teamwork.floating.get("island")
+    def area_at(self, x, y):
+        """The free part of the display that has this point."""
+        display = Gdk.Display.get_default()
+        for i in range(display.get_n_monitors()):
+            m = display.get_monitor(i)
+            g = m.get_geometry()
+            if g.x <= x < g.x + g.width and g.y <= y < g.y + g.height:
+                return m.get_workarea()
+        return self.work
+
+    def bar_place(self, x, orb):
+        """Where the bar's window goes for `x`: just under the desktop's own bar, 8 points from the edges at least.
+
+        Under the project's island: that has the height of the Mac's menu bar, which no window covers here."""
+        a, island = self.area_at(x + BAR[0] / 2, self.hud.place[1] + 60), self.teamwork.floating.get("island")
         low = max((island.place[1] + r[1] + r[3] for r in island.rects), default=0) if island and island.shown else 0
-        at = a.x + (a.width - BAR[0]) // 2, max(a.y - 18, low - 14)
+        left, wide = ((BAR[0] - 54) // 2, 54) if orb else (44, 640)
+        x = min(max(x, a.x - left + 8), max(a.x - left + 8, a.x + a.width - left - wide - 8))
+        return int(x), max(a.y - 18, low - 14 if a.x == self.work.x and a.y == self.work.y else a.y - 18)
+
+    def peek(self, on):
+        """The dialogue comes and goes softly; a result stays there for a moment (updateIndependentDialogueWindow in main.swift)."""
+        if self.leaving:
+            GLib.source_remove(self.leaving)
+            self.leaving = 0
+        if on:
+            self.talk.fade(True, 0.2)
+        elif self.talk.wanted and self.app.companion == "done" and self.app.reset:
+
+            def go():
+                self.leaving = 0
+                self.talk.fade(False)
+                return False
+
+            self.leaving = GLib.timeout_add(2200, go)
+        else:
+            self.talk.fade(False)
+
+    leaving = 0
+
+    def place_bar(self):
+        """In the middle at the top, or where the user left the orb (syncPanelFrameToTopBar in main.swift)."""
+        if self.hud.lift or self.dragging:
+            return
+        saved, a = self.settings["orbX"], self.work
+        x = saved if isinstance(saved, (int, float)) else a.x + (a.width - BAR[0]) // 2
+        at = self.bar_place(x, not self.wide)
         if at != self.hud.place:
             self.hud.move(*at)
+
+    wide, dragging = False, None  # the bar is open; what the user moves now
+
+    def place_talk(self):
+        """At the top right or where the user left it, beside the note, which has the corner (dialogueFrame in main.swift)."""
+        if self.dragging is self.talk:
+            return
+        saved = self.settings["dialogue"]
+        if isinstance(saved, list) and len(saved) == 2 and all(isinstance(n, (int, float)) for n in saved):
+            x, y = saved
+        else:
+            x, y = self.work.x + self.work.width - TALK[0] + 18, self.work.y + 6
+        a, card = self.area_at(x + TALK[0] - 200, y + 40), self.plan_shown
+        size = TALK if card else (400, 184)
+        empty = TALK[0] - size[0]  # the left of the window, while there is no card
+        y = min(max(y, a.y - 24), a.y + a.height - 60)
+        if card and y + PLAN > a.y + a.height:
+            y = max(a.y, a.y + a.height - PLAN)
+        x = min(max(x, a.x - 36 - empty), a.x + a.width - TALK[0] + 200)
+        n = self.note
+        if n.shown and n.rects:
+            left = n.place[0] + min(r[0] for r in n.rects) - 16
+            top, low = n.place[1], n.place[1] + max(r[1] + r[3] for r in n.rects) + 22
+            high = PLAN if card else size[1]
+            if x + TALK[0] - 36 > left and x + empty + 36 < n.place[0] + NOTE[0] and y < low and y + high > top:
+                x = left - TALK[0] + 36
+        if (int(x), int(y)) != self.talk.place:
+            self.talk.move(x, y)
+
+    plan_shown = False
 
     def set_words(self):
         own = UI.parent / "lang"  # the package's copy: the brain's wheel has none
@@ -986,15 +1105,21 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         view.page.loaded()
         self.sent.pop(view, None)
         view.page.call("words", self.word_message())
+        if isinstance(view, Window):
+            view.tell_frame()
         self.push()
         if view in self.bars:
             view.take_keyboard()
 
+    def ui_frame(self, view, does):
+        if isinstance(view, Window) and view.framed:
+            view.frame(does)
+
     def ui_rects(self, view, rects):
         view.rects = [[int(n) for n in r] for r in rects]
         view.shape()
-        if view is self.talk:
-            self.place_note()
+        if view is self.note:
+            self.place_talk()
         if view is self.teamwork.floating.get("island"):
             self.place_bar()
         self.tell_windows()
@@ -1017,19 +1142,53 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.focus_back()
 
     def ui_drag(self, view):
+        self.dragged = False
         if view is self.preview:
             self.pip.start_drag()
             GLib.timeout_add(16, self.pip.dragged)
-        elif view is self.hands or self.teamwork.desk_of(view):
-            x, y = self.pointer()
-            grip = (x - view.place[0], y - view.place[1])
+        elif view in (self.hud, self.talk, self.hands) or view in self.bars or self.teamwork.desk_of(view):
+            first, place = self.pointer(), view.place
+            self.dragging = view
 
             def follow():
                 x, y = self.pointer()
-                view.move(x - grip[0], y - grip[1])
-                return self.button_down()
+                x, y = x - first[0], y - first[1]
+                if not self.dragged and x * x + y * y < 16:  # a click that shook
+                    pass
+                elif view is self.hud:
+                    # Along the top of the screen; up and down it only gives a little.
+                    x, rest = self.bar_place(place[0] + x, True)
+                    self.dragged = True
+                    view.move(x, min(max(place[1] + y, rest - 4), rest + 26))
+                else:
+                    self.dragged = True
+                    view.move(place[0] + x, place[1] + y)
+                if self.button_down():
+                    return True
+                self.dragging = None
+                if self.dragged and view is self.hud:
+                    self.settings["orbX"] = view.place[0]
+                    self.place_bar()
+                elif self.dragged and view is self.talk:
+                    self.settings["dialogue"] = list(view.place)
+                return False
 
             GLib.timeout_add(16, follow)
+
+    dragged = False
+
+    def clicked(self):
+        """Whether the page's click was one, and not the end of a drag."""
+        was, self.dragged = self.dragged, False
+        return not was
+
+    def ui_orb(self, _view):
+        if self.clicked():
+            self.app.do({"a": "orb"})
+
+    def ui_open(self, _view, **more):
+        if self.clicked():
+            self.app.do({"a": "open", **more})
 
     def ui_typing(self, _view):
         self.talk.take_keyboard()
@@ -1193,7 +1352,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
     def ui_fit(self, view, h):
         """A window as tall as what it says."""
-        view.window.resize(view.window.get_size()[0], int(h))
+        room = Gdk.Display.get_default().get_monitor_at_window(view.window.get_window()).get_workarea().height - 8
+        view.page.set_size_request(view.window.get_size()[0], min(int(h), room))
 
     def ui_update_back(self, _view):
         self.updates.ask_back()
@@ -1262,13 +1422,15 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.give(self.hud, v)
         for bar in self.bars:
             self.give(bar, {**v, "bar": True, "prompt": None})
+        self.wide = v["bar"]
         self.rest(v)
         asked = self.app.desk_open
         v["desk"] = asked and not self.asking and not self.app.in_wizard and self.app.desk_card or ""
         self.give(self.talk, v)
         self.focus(v)
         # Nothing over the desktop's own dialog: on a small display its Share button is right there.
-        self.talk.show(bool(v["prompt"] or v["desk"] or v["dialogue"] and not asked))
+        talk = bool(v["prompt"] and v["prompt"]["kind"] != "decision" or v["desk"] or v["dialogue"] and not asked)
+        self.plan_shown = bool(v["planCard"]) and not v["prompt"]
         plan = self.app.plan
         project = self.app.followed
         # For big work only; a proposal dropped in review never became work to follow.
@@ -1280,7 +1442,9 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             and (plan["state"] not in ("done", "stopped") or any(x["status"] != "pending" for x in plan["steps"]))
         )
         self.note.show(note and not asked)
-        self.place_note()
+        self.note.move(self.work.x + self.work.width - NOTE[0], self.work.y)
+        self.place_talk()
+        self.peek(talk)
         if self.note.shown:
             others = [p for p in self.app.projects_on if p is not project][:3]
             self.give(
@@ -1289,19 +1453,6 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.pip.update()
         if self.preview.shown:
             self.give(self.preview, self.pip.state(v))
-        self.companion.update(
-            bool(s["showCompanion"] and (v["orb"] not in ("idle", "connecting", "error") or self.companion.flight))
-        )
-        if self.companion.view.shown:
-            self.give(
-                self.companion.view,
-                {
-                    "orb": v["orb"],
-                    "doing": v["doing"],
-                    "pointing": self.companion.pointing,
-                    "flip": self.companion.flip,
-                },
-            )
         if self.app.hands:
             self.give(self.hands, {"name": self.app.hands})
         self.hands.show(bool(self.app.hands))
@@ -1317,15 +1468,6 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         self.set_tray(v)
         return False
 
-    def place_note(self):
-        """At the top right, under the dialogue when that is there too."""
-        a, t = self.work, self.talk
-        x, y = a.x + a.width - 306, a.y
-        if t.shown and t.rects and t.place[0] + TALK[0] > x:
-            y = max(y, min(t.place[1] + max(r[1] + r[3] for r in t.rects) + 6, a.y + a.height - 300))
-        if (x, y) != self.note.place:
-            self.note.move(x, y)
-
     agent_cursor = None  # where Colleo acted last, on the screen
 
     def rest(self, v):
@@ -1337,12 +1479,12 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             GLib.source_remove(self.resting[0])
             self.resting = None
         if now or result and result is not self.seen_result:
-            self.hud.fade(True)
+            self.hud.fade(True, rise=12)
         if not now and self.hud.wanted and not self.resting:
 
             def go():
                 self.resting = None
-                self.hud.fade(False)
+                self.hud.fade(False, 0.22, 12)
                 return False
 
             self.resting = GLib.timeout_add(2200 if result else 140, go), result
@@ -1362,8 +1504,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         bar = self.float("hud", "extra", BAR, types=True)
         bar.window.set_title(self.say("Colleo bar"))
         self.bars.append(bar)
-        x, y = self.hud.place
-        bar.move(x, y + 26 + 70 * len(self.bars))
+        a = self.work
+        bar.move(a.x + (a.width - BAR[0]) // 2, a.y + 96 + 70 * len(self.bars))
         bar.show()
 
     def ui_shut(self, view):
@@ -1480,7 +1622,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                 self.preview,
                 self.hands,
                 self.canvas,
-                self.companion.view,
+                self.ripple.view,
                 *self.teamwork.pages_open(),
                 *(v for k, v in self.windows.items() if k != "team"),
             ]:
@@ -1526,10 +1668,10 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             return self.changed()
         self.look_around()
         title, size = {
-            "settings": ("Settings", (760, 560)),
-            "setup": ("Colleo", (720, 784)),
-            "history": ("History", (780, 520)),
-            "disclosure": ("Before Colleo starts", (480, 270)),
+            "settings": ("Settings", (760, 568)),
+            "setup": ("Colleo", (720, 760)),
+            "history": ("History", (780, 548)),
+            "disclosure": ("What Colleo sends", (480, 278)),
         }[name]
         self.windows[name] = Window(self, name, self.say(title), size)
         if name == "setup":
@@ -1537,14 +1679,14 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
     def beside(self, view, other):
         """The chat next to the dashboard: right of it, else left, else over its right edge (AppWindows.place)."""
-        f = other.window.get_window().get_frame_extents()
+        (fx, fy), (width, _) = other.window.get_position(), other.window.get_size()
         display = Gdk.Display.get_default()
         a = display.get_monitor_at_window(other.window.get_window()).get_workarea()
         w = view.window.get_size()[0]
-        x = f.x + f.width + 12
+        x = fx + width + 12
         if x + w > a.x + a.width:
-            x = f.x - w - 12 if f.x - w - 12 >= a.x else a.x + a.width - w
-        view.window.move(x, f.y)
+            x = fx - w - 12 if fx - w - 12 >= a.x else a.x + a.width - w
+        view.window.move(x, fy)
 
     def open_team(self):
         """The phone app, here: everything a phone sees, on this computer."""
@@ -1740,11 +1882,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
 
     def set_level(self, value):
         self.last_level = value if value > self.last_level else self.last_level * 0.7 + value * 0.3
-        for view in (self.hud, self.companion.view, self.teamwork.floating.get("walkie")):
+        for view in (self.hud, self.teamwork.floating.get("walkie")):
             if view and view.shown:
                 view.page.call("level", round(self.last_level, 2))
 
-    # ---- drawings and the companion
+    # ---- drawings, and where Colleo acts
 
     def draw(self, e):
         now = time.monotonic()
@@ -1763,7 +1905,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             if self.client:
                 self.client.send({"op": "drawn", "cmd_id": e.get("cmd_id"), "error": error})
             if goal:
-                self.companion.go(goal[0] / k, goal[1] / k, goal[2])
+                self.ripple.go(goal[0] / k, goal[1] / k)
                 self.agent_cursor = list(goal[:2])
                 if self.app.mode == "drive" or self.app.run_state["takeover"]:
                     for view in self.floats():
@@ -1868,7 +2010,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.preview,
             self.hands,
             self.canvas,
-            self.companion.view,
+            self.ripple.view,
             *self.bars,
             *self.windows.values(),
             *self.teamwork.pages_open(),
@@ -2002,17 +2144,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
         for v in [*self.windows.values(), *(v for _, v in self.teamwork.filled.values())]:
             gdk = v.window.get_window()
             if gdk and not gdk.get_state() & Gdk.WindowState.ICONIFIED:
-                f = gdk.get_frame_extents()
-                rects.append([f.x * k, f.y * k, f.width * k, f.height * k])
+                (x, y), (w, h) = v.window.get_position(), v.window.get_size()  # without the shadow around it
+                rects.append([x * k, y * k, w * k, h * k])
         active = self.active_window()
         focused = bool(active and active.get_xid() in self.ours())
-        c = self.companion.view
         seen = [[r[0] - 2, r[1] - 2, r[2] + 4, r[3] + 14] for r in rects + past]  # with their shadow
-        seen += (
-            [[c.place[0] * k, c.place[1] * k, self.companion.SIZE[0] * k, self.companion.SIZE[1] * k]]
-            if c.shown
-            else []
-        )
         told = (rects, focused, [] if self.settings["seeColleo"] else seen, self.teamwork.reserved())
         if told == self.told:
             return

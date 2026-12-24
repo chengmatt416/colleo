@@ -2,7 +2,7 @@
 // The orb at the top of the screen and the bar it opens into (PopoverView.swift).
 
 const EXTRA = location.hash === "#extra"; // one more bar, by Ctrl+N
-const stage = h("div.stage");
+const stage = h("div.stage"), still = matchMedia("(prefers-reduced-motion: reduce)");
 // What a screen reader says by itself: Colleo's state when it changes, and a question at once.
 const spoken = ["polite", "assertive"].map((how) => h("div", { "aria-live": how, style: { position: "absolute", width: "1px", height: "1px", overflow: "hidden", "clip-path": "inset(50%)" } }));
 document.body.append(stage, ...(EXTRA ? [] : spoken));
@@ -22,7 +22,7 @@ let recalled = -1;
 let draft = "";
 
 function waveform() {
-  wave = h("canvas", { onclick: () => post("voice") });
+  wave = h("canvas", { onclick: () => S.call || post("voice") });
   if (!clock) clock = requestAnimationFrame(paint);
   return wave;
 }
@@ -35,13 +35,13 @@ function paint(ms) {
   wave.height = 32 * d;
   c.scale(d, d);
   c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink");
-  const active = !(S.call && S.muted), t = ms / 1000;
+  const active = !(S.call && S.muted), moves = active && !still.matches, t = ms / 1000;
   const n = Math.max(12, Math.floor((w + 5.4) / 8)), left = (w - (n - 1) * 8 - 2.6) / 2;
   const energy = active ? Math.min(1, 0.74 + mic * 0.55) : 0.3;
   for (let i = 0; i < n; i++) {
     const f = i / (n - 1);
     const taper = 1 - 0.18 * Math.abs((f - 0.5) * 2) ** 2.2;
-    const move = active ? 0.76 + 0.22 * Math.sin(t * 7.2 + i * 0.52) + 0.12 * Math.cos(t * 3.8 - i * 0.31) + 0.08 * Math.sin(t * 11.4 + i * 0.85) : 1;
+    const move = moves ? 0.76 + 0.22 * Math.sin(t * 7.2 + i * 0.52) + 0.12 * Math.cos(t * 3.8 - i * 0.31) + 0.08 * Math.sin(t * 11.4 + i * 0.85) : 1;
     const high = Math.max(3.8, Math.min(30, WAVE[Math.floor(f * 65)] * energy * move * taper * 30));
     c.globalAlpha = active ? 0.62 + (0.38 * high) / 30 : 0.38;
     c.beginPath();
@@ -52,29 +52,28 @@ function paint(ms) {
 }
 
 function orb(s) {
-  const ink = "var(--ink)", state = s.orb;
+  const state = s.orb;
   const color = { waiting: "var(--hold)", paused: "var(--hold)", done: "var(--landed)", error: "var(--cutaway)" }[state];
+  const pause = () => h("span.bars", { style: { color } }, h("i"), h("i"));
   const mark = {
     listening: () => [h("span.pulse"), icon.mic(21)],
-    done: () => { const i = icon.confirm(17); i.style.color = "var(--ok)"; return i; },
-    error: () => h("span.bang", "!"),
-    paused: () => h("span.bars", { style: { color } }, h("i"), h("i")),
-    waiting: () => h("span.bars", { style: { color } }, h("i"), h("i")),
-    thinking: () => h("span.dot"),
-  }[state] || (() => icon.cursor(21));
+    done: () => { const i = icon.confirm(17, 2.2); i.style.color = "var(--ok)"; return i; },
+    error: () => h("span.bang", "!"), paused: pause, waiting: pause, thinking: () => h("span.dot"),
+  }[state] || (() => { const i = icon.cursor(21); if (state === "idle") i.style.opacity = .85; return i; });
   const busy = ["connecting", "thinking", "working"].includes(state);
-  const edge = busy ? ring(state === "thinking" ? 0.34 : 0.26, ink, 1.9) : color ? ring(1, color, 1.7) : null;
-  if (busy) edge.classList.add("turn", ...(state === "thinking" ? ["fast"] : []));
+  const edge = busy ? ring(state === "thinking" ? 0.34 : 0.26, "var(--ink)", 1.9) : color ? ring(1, color, 1.7) : null;
+  if (edge) edge.classList.add(...(busy ? ["turn", ...(state === "thinking" ? ["fast"] : [])] : ["whole"]));
   const tip = "Colleo · " + (s.task ? s.task.title : s.doing);
+  // The app hears where the button goes down: the orb moves along the top of the screen.
   return h("button.orb.glass" + (busy || state === "listening" ? ".solid-edge" : "") + (["thinking", "listening"].includes(state) ? ".busy" : ""),
-    { "data-hit": true, title: tip, "aria-label": tip, onclick: () => post("orb"), ondblclick: () => post("open"), oncontextmenu: () => post("menu") }, edge, mark());
+    { "data-hit": true, title: tip, "aria-label": tip, onmousedown: (e) => { if (e.button === 0) post("drag"); }, onclick: () => post("orb"), oncontextmenu: () => post("menu") }, edge, mark());
 }
 
-const lead = (s) => h("button.lead", { title: T(s.voice ? "Switch to typing" : "Switch to voice"), onclick: () => post("voice") }, s.voice ? [h("span.hum"), icon.mic()] : icon.cursor());
+const lead = (s) => h("button.lead", { title: T(s.voice ? "Switch to typing" : "Switch to voice"), "aria-label": T(s.voice ? "Switch to typing" : "Switch to voice"), onclick: () => post("voice") }, s.voice ? [h("span.hum"), icon.mic()] : icon.cursor());
 
 function placeholder(s) {
   if (s.plan && s.plan.state === "review") return T("Say what to change, or “go ahead”…");
-  if (s.plan && s.plan.steps.length && !["done", "stopped"].includes(s.plan.state)) return T("Add to the plan, or ask…");
+  if (s.plan && s.plan.steps.length && ["running", "fixing", "waiting"].includes(s.plan.state)) return T("Add to the plan, or ask…");
   return (s.task && s.task.title) || (s.answer && s.answer.split("\n")[0]) || s.note || T("Ask Colleo…");
 }
 
@@ -93,32 +92,37 @@ function typed(e) {
   else if (e.key === "Escape") {
     if (field.value) { field.value = ""; recalled = -1; } else post(EXTRA ? "shut" : "collapse");
   } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-    if (recalled < 0) draft = field.value;
-    recalled = Math.max(-1, Math.min(S.recent.length - 1, recalled + (e.key === "ArrowUp" ? 1 : -1)));
+    const up = e.key === "ArrowUp";
+    if (recalled < 0) {
+      if (!up || !S.recent.length || (field.value && !S.recent.includes(field.value))) return;
+      draft = field.value;
+    }
+    recalled = Math.max(-1, Math.min(S.recent.length - 1, recalled + (up ? 1 : -1)));
     field.value = recalled < 0 ? draft : S.recent[recalled];
   } else return;
   e.preventDefault();
 }
 
 function bar(s) {
-  const pill = h("div.pill.glass" + (s.voice || ["thinking", "working"].includes(s.orb) ? ".busy" : ""), { "data-hit": true }, lead(s));
+  const pill = h("div.pill.glass" + (s.voice || ["thinking", "working"].includes(s.orb) ? ".busy.solid-edge" : ""), { "data-hit": true, onmousedown: (e) => { if (EXTRA && e.button === 0 && !e.target.closest("button, input")) post("drag"); } }, lead(s));
+  const tool = (on, name, title, say, act, more) => h("button.tool" + (on ? ".on" : ""), { title, "aria-label": say, onclick: () => post(act), ...more }, sym(name, 13, "semibold"));
   if (s.call) {
-    pill.append(waveform(), h("span.countdown", { id: "calltime", "aria-label": T("Call time") }),
-      h("button.tool" + (s.muted ? ".on" : ""), { title: T(s.muted ? "Unmute" : "Mute"), onclick: () => post("mute") }, icon.mute(s.muted)),
-      h("button.tool.on", { title: T("Hang up"), onclick: () => post("call") }, icon.phone()));
+    const key = (cls, name, say, act) => h("button" + cls, { title: T(say), "aria-label": T(say), onclick: () => post(act) }, sym(name, 13, "semibold"));
+    pill.append(waveform(), h("span.calls", h("time", { id: "calltime", "aria-label": T("Call time") }),
+      key(s.muted ? ".on" : "", s.muted ? "mic.slash.fill" : "mic.fill", s.muted ? "Unmute" : "Mute", "mute"), key(".end", "phone.down.fill", "Hang up", "call")));
   } else if (s.voice) pill.append(waveform());
   else {
     field = h("input", { onkeydown: typed, oninput: () => S.plan && post("plan_hold"), value: field ? field.value : "", "aria-label": T("Ask Colleo"), spellcheck: "false" });
-    pill.append(field,
-      h("button.tool", { title: T("Start a call{0}", s.callKey ? ` (${s.callKey})` : ""), "aria-label": T("Start a call"), onclick: () => post("call") }, icon.phone()),
-      h("button.tool" + (s.planNext ? ".on" : ""), { title: T(s.planNext ? "The next request gets a plan first. Click to turn that off." : "Make a plan for the next request"), "aria-label": T("Make a plan first"), "aria-pressed": String(!!s.planNext), disabled: !s.planPossible, onclick: () => post("plan_next") }, icon.plan()),
-      h("button.tool" + (s.takeover ? ".on" : ""), { title: T(s.takeover ? "Colleo uses your mouse for this task. Click to stop that." : "Let Colleo use your mouse and keyboard for this task"), "aria-label": T("Let Colleo use my mouse and keyboard"), "aria-pressed": String(!!s.takeover), onclick: () => post("takeover") }, icon.hand()));
+    pill.append(field, h("span.tools",
+      tool(false, "phone.fill", T("Start a call{0}", s.callKey ? ` (${s.callKey})` : ""), T("Start a call"), "call"),
+      tool(s.planNext, "list.bullet.clipboard", T(s.planNext ? "The next request gets a plan first. Click to turn that off." : "Make a plan for the next request"), T("Make a plan first"), "plan_next", { "aria-pressed": String(!!s.planNext), disabled: !s.planPossible }),
+      tool(s.takeover, s.takeover ? "cursorarrow.motionlines" : "cursorarrow", T(s.takeover ? "Colleo uses your mouse for this task. Click to stop that." : "Let Colleo use your mouse and keyboard for this task"), T("Let Colleo use my mouse and keyboard"), "takeover", { "aria-pressed": String(!!s.takeover) })));
   }
   return pill;
 }
 
-function round(label, glyph, value, fraction) {
-  const b = h("button.round.glass", { "data-hit": true, title: label, "aria-label": label, "data-value": String(value), onclick: () => answer(value, b) }, fraction === undefined ? null : h("span.count"), glyph);
+function round(label, glyph, value, counts) {
+  const b = h("button.round.glass" + (counts ? ".sure" : ""), { "data-hit": true, title: label, "aria-label": label, "data-value": String(value), onclick: () => answer(value, b) }, h("i.veil"), counts ? h("span.count") : null, glyph);
   return b;
 }
 
@@ -128,8 +132,8 @@ function answer(value, button) {
 }
 
 function question(s) {
-  const q = s.prompt;
-  const said = h("span.text.question" + (q.text.length > 62 ? ".long" : ""), { title: q.text }, q.text);
+  const q = s.prompt, long = q.text.length > 62;
+  const said = h("span.text" + (long && q.kind === "decision" ? ".long" : ""), { title: q.text }, q.text);
   const over = { onmouseenter: () => post("hover", { on: true }), onmouseleave: () => post("hover", { on: false }) };
   if (q.kind === "clarify") {
     field = h("input", { placeholder: q.text, title: q.text, "aria-label": q.text, onkeydown: (e) => {
@@ -137,35 +141,38 @@ function question(s) {
       if (e.key === "Enter" && field.value.trim()) post("reply", { id: q.id, value: field.value });
       else if (e.key === "Escape") { if (field.value) field.value = ""; else post("reply", { id: q.id, value: null }); }
     } });
-    return h("div.pill.glass.busy", { "data-hit": true, ...over }, lead(s), s.voice ? waveform() : field);
+    return h("div.asked", over, h("div.pill.glass.busy.solid-edge", { "data-hit": true }, lead(s), s.voice ? waveform() : field));
   }
   if (q.kind === "decision") {
-    return h("div", { ...over, role: "alertdialog", "aria-label": T("Colleo asks: {0}", q.text) }, h("div.pill.glass", { "data-hit": true }, lead(s), said, h("span.countdown", { id: "left" })),
-      h("div.options", q.options.map((label, i) => h("button.option", { "aria-label": T("Option {0}: {1}", i + 1, label), "data-value": String(i + 1), style: { "animation-delay": `${i * 32}ms` }, onclick: (e) => answer(i + 1, e.currentTarget.firstChild) },
-        h("span.round.glass", { "data-hit": true }, icon.digit(i + 1)), h("span.name.glass", { "data-hit": true }, label)))));
+    return h("div.asked", { ...over, role: "alertdialog", "aria-label": T("Colleo asks: {0}", q.text) },
+      h("div.pill.glass", { "data-hit": true }, lead(s), said, h("button.cross", { title: T("Close without choosing (Esc)"), "aria-label": T("Cancel choice"), onclick: () => answer(null) }, sym("xmark", 12, "semibold"))),
+      h("div.options", q.options.map((label, i) => h("button.option", { "aria-label": T("Option {0}: {1}", i + 1, label), "data-value": String(i + 1), style: { "animation-delay": `${i * 32}ms` }, onclick: (e) => answer(i + 1, e.currentTarget) },
+        h("span.number.glass", { "data-hit": true }, h("i.veil"), icon.digit(i + 1), h("span.count")), h("span.name.glass", { "data-hit": true }, h("span", label), h("kbd", { "aria-hidden": "true" }, "↩"))))));
   }
   return h("div.asking", { ...over, role: "alertdialog", "aria-label": T("Colleo asks to {0}. Allow it within {1} seconds?", q.text, Math.ceil(q.left)) }, h("div.pill.glass", { "data-hit": true }, s.voice ? [lead(s), waveform()] : [lead(s), said]),
-    round(T("Cancel"), icon.cancel(), false), round(T("Confirm"), icon.confirm(), true, 1));
+    round(T("Cancel"), icon.cancel(), false), round(T("Confirm"), icon.confirm(), true, true));
 }
 
 // Only what counts down changes between two builds.
 function tick() {
   const q = S && S.prompt;
   if (!q) return;
-  const left = q.held ? q.left : Math.max(0, q.left - (performance.now() - q.at) / 1000);
-  const label = document.getElementById("left");
-  if (label) label.textContent = `${Math.ceil(left)} s`;
-  const count = document.querySelector(".count");
-  if (count) count.replaceChildren(ring(left / q.total, q.held ? "var(--hold)" : "var(--ink)", 2));
+  const left = (q.held ? q.left : Math.max(0, q.left - (performance.now() - q.at) / 1000)) / q.total;
+  for (const count of document.querySelectorAll(".stage > :not(.away) .count")) {
+    const row = q.kind === "decision";
+    count.replaceChildren(ring(left, row ? "var(--surface)" : q.held ? "var(--hold)" : "var(--ink)", 2, row ? 48 : 54));
+  }
 }
-setInterval(tick, 200);
+setInterval(tick, 100);
 
+const two = (n) => String(Math.floor(n)).padStart(2, "0");
+const timer = (s) => (s < 3600 ? "" : `${Math.floor(s / 3600)}:`) + (s < 3600 ? Math.floor(s / 60) : two((s / 60) % 60)) + `:${two(s % 60)}`;
 let called = 0;
 setInterval(() => {
   const e = document.getElementById("calltime");
   if (!S || !S.call) called = 0;
   else if (!called) called = Date.now();
-  if (e) e.textContent = since((Date.now() - (called || Date.now())) / 1000);
+  if (e) e.textContent = timer((Date.now() - (called || Date.now())) / 1000);
 }, 500);
 
 let told = "", asked = "";
@@ -177,25 +184,39 @@ function speak(s) {
   asked = ask;
 }
 
+// What was there goes while the next one comes.
+function leave(old) {
+  for (const e of [old, ...old.querySelectorAll("*")]) { e.removeAttribute("data-hit"); e.removeAttribute("data-value"); e.removeAttribute("id"); }
+  old.classList.add("away");
+  old.inert = true;
+  stage.prepend(old);
+  setTimeout(() => old.remove(), 440);
+}
+
 render = (s, again) => {
   speak(s);
   if (s.prompt) s.prompt.at = performance.now();
-  const q = s.prompt && s.prompt.kind !== "takeover" ? s.prompt : s.prompt;
+  const q = s.prompt;
   const next = JSON.stringify(q ? ["q", q.id, s.voice] : s.bar ? ["bar", s.voice, s.call, s.muted, s.planNext, s.takeover, s.planPossible, ["thinking", "working"].includes(s.orb)] : ["orb", s.orb]);
   if (next !== shape || again) {
-    if (shape.startsWith('["bar') && next.startsWith('["bar') && field) draft = field.value;
+    const [was, now] = [shape, next].map((x) => JSON.parse(x || "[]")), old = stage.lastChild;
+    if (was[0] === "bar" && now[0] === "bar" && field) draft = field.value;
     shape = next;
     wave = null;
-    stage.replaceChildren(q ? question(s) : s.bar ? bar(s) : orb(s));
+    const e = q ? question(s) : s.bar ? bar(s) : orb(s), same = was[0] === now[0] && (now[0] !== "q" || was[1] === now[1]);
+    if (same) e.classList.add("same");
+    if (same && was[was[0] === "q" ? 2 : 1] !== now[now[0] === "q" ? 2 : 1] && now[0] !== "orb") e.querySelector(".lead").classList.add("turned");
+    stage.replaceChildren(e);
+    if (old && !same && !still.matches) leave(old);
     if (field && field.isConnected) field.focus();
   }
   if (!s.bar) { field = null; recalled = -1; }
   if (field && field.isConnected && !q) field.placeholder = placeholder(s);
-  const o = stage.querySelector(".orb");
+  const o = stage.querySelector(".orb:not(.away)");
   if (o) o.title = "Colleo · " + (s.task ? s.task.title : s.doing);
   for (const b of stage.querySelectorAll("[data-value]")) {
     const v = JSON.parse(b.dataset.value);
-    b.classList.toggle("picked", q && (q.kind === "decision" ? v === s.highlight : v === (s.highlight === 1)));
+    b.classList.toggle("picked", q && (q.kind === "decision" ? v === s.highlight : s.highlight !== null && v === (s.highlight === 1)));
   }
   if (s.focus !== focused) { focused = s.focus; if (field && field.isConnected) field.focus(); }
   tick();

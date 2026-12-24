@@ -185,6 +185,8 @@
  "{0} on this computer decides which steps need your OK. Turn it off on a slower computer; simple word rules decide then.": "由這台電腦上的 {0} 決定哪些步驟需要你同意。電腦比較慢的話可以關掉，改由簡單的文字規則決定。",
  "{0} stops everything": "{0} 可停止一切",
  "{0} stops everything. Colleo adds it to your keyboard shortcuts; without it, it only plans and points.": "{0} 可停止一切。Colleo 會把它加到你的鍵盤快速鍵；沒有它，Colleo 只能規劃和指引。",
+ "{0}, {1}": "{0}，{1}",
+ "{0}: {1}": "{0}：{1}",
  "{0}: {1} measured in the planner benchmark through another provider ({2}).": "{0}：{1} 是透過另一家服務在規劃基準測試中測得的（{2}）。",
  "“{0}” already means something here. Choose another name.": "「{0}」在這裡已經有別的意思，請換一個名字。"
 }

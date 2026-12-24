@@ -54,34 +54,22 @@ const DIGITS = {
   3: ["549.1 21 14 18", "M551.4 24.6C551.8 22.5 553.7 21.5 556.1 21.5C558.8 21.5 560.7 23.1 560.7 25.5C560.7 27.9 558.9 29.7 555.2 29.7C559.1 29.7 561.1 31.6 561.1 34.3C561.1 37 558.9 38.5 556 38.5C553.3 38.5 551.4 37.2 551.1 35.2"],
   4: ["613.1 21 14 18", "M622.6 38.5L622.6 21.5L614.8 33L625.4 33"],
 };
+// `w` is the line on the screen, whatever the size.
+const line_ = (box, s, d, w) => { const e = svg(box, s, s, d, w); for (const p of e.children) p.setAttribute("vector-effect", "non-scaling-stroke"); return e; };
 const icon = {
-  cursor: (s = 22) => svg("21 17.9 19.2 21", s, s, "M24.5 19L24.5 35.5L28.6 31.8L31.4 37.8L34 36.6L31.3 30.7L36.7 30.3Z", 1.55),
-  mic: (s = 22) => svg("20.8 18 19.4 21", s, s, ["M26.9 23.1a3.6 3.6 0 0 1 7.2 0v4.4a3.6 3.6 0 0 1-7.2 0Z", "M23.9 27.3C23.9 31.5 26.9 34.1 30.5 34.1C34.1 34.1 37.1 31.5 37.1 27.3M30.5 34.1L30.5 37.5M26.9 37.5L34.1 37.5"], 1.55),
+  cursor: (s = 24, w = 1.8) => line_("21 17.9 19.2 21", s, "M24.5 19L24.5 35.5L28.6 31.8L31.4 37.8L34 36.6L31.3 30.7L36.7 30.3Z", w),
+  mic: (s = 24, w = 1.8) => line_("20.8 18 19.4 21", s, ["M26.9 23.1a3.6 3.6 0 0 1 7.2 0v4.4a3.6 3.6 0 0 1-7.2 0Z", "M23.9 27.3C23.9 31.5 26.9 34.1 30.5 34.1C34.1 34.1 37.1 31.5 37.1 27.3M30.5 34.1L30.5 37.5M26.9 37.5L34.1 37.5"], w),
   cancel: (s = 20) => svg("0 0 20 20", s, s, "M1.2 1.2L18.8 18.8M18.8 1.2L1.2 18.8", 2),
-  confirm: (s = 20) => svg("611 21.7 18.4 16.8", s, s, "M611.8 30.6L617.3 36.2L628.6 24", 1.9),
-  digit: (n) => svg(DIGITS[n][0], 15, 19, DIGITS[n][1], 1.9),
-  phone: () => svg("0 0 24 24", 15, 15, "M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z", 1, "fill"),
-  plan: () => svg("0 0 24 24", 15, 15, "M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M9 3h6v3H9ZM9 11h6M9 15h6", 2),
-  hand: () => svg("0 0 24 24", 15, 15, "M4 3l6.5 16 2.3-6.7L19.5 10ZM13 13l6 6", 2),
-  mute: (on) => svg("0 0 24 24", 15, 15, ["M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v3", ...(on ? ["M4 4L20 20"] : [])], 2),
-  general: () => svg("0 0 24 24", 16, 16, "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"),
-  model: () => svg("0 0 24 24", 16, 16, "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM19 3v4M17 5h4"),
-  shield: () => svg("0 0 24 24", 16, 16, "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z"),
-  team: () => svg("0 0 24 24", 16, 16, "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.3.7 3.5 2.7 3.5 5.5"),
-  device: () => svg("0 0 24 24", 16, 16, "M8 3h9a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM11 18h3"),
-  memory: () => svg("0 0 24 24", 16, 16, "M12 5a3 3 0 0 0-6 1 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 2ZM12 5a3 3 0 0 1 6 1 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 2"),
-  screens: () => svg("0 0 24 24", 16, 16, "M3 5h13v9H3ZM7 18h5M9.5 14v4M18 9h3v8h-7"),
-  keys: () => svg("0 0 24 24", 16, 16, "M9 9h6v6H9ZM9 9H7a2.5 2.5 0 1 1 2.5-2.5V9ZM15 9V6.5A2.5 2.5 0 1 1 17.5 9H15ZM15 15h2.5a2.5 2.5 0 1 1-2.5 2.5V15ZM9 15v2.5A2.5 2.5 0 1 1 6.5 15H9Z"),
-  chevron: () => svg("0 0 24 24", 13, 13, "M9 6l6 6-6 6", 2.5),
-  again: () => svg("0 0 24 24", 13, 13, "M5 5v5h5M5.5 10A7.5 7.5 0 1 1 5 14", 2.2),
+  confirm: (s = 20, w = 2) => line_("611.8 24 16.8 12.2", s, "M611.8 30.6L617.3 36.2L628.6 24", w),
+  digit: (n) => line_(DIGITS[n][0], 20, DIGITS[n][1], 2),
 };
 
-function ring(fraction, color, width = 1.8) {
-  const r = 27 - width / 2;
-  const e = svg("0 0 54 54", 54, 54, `M27 ${27 - r}a${r} ${r} 0 1 1 0 ${2 * r}a${r} ${r} 0 1 1 0 ${-2 * r}`, width, "ring");
+// A part of a circle, from the right (Circle().trim). `d`: how wide the circle is.
+function ring(fraction, color, width = 1.8, d = 54) {
+  const r = d / 2, e = svg(`0 0 ${d} ${d}`, d, d, `M${d} ${r}A${r} ${r} 0 1 1 0 ${r}A${r} ${r} 0 1 1 ${d} ${r}`, width, "ring");
   e.style.color = color;
   e.firstChild.setAttribute("pathLength", "1");
-  e.firstChild.style.strokeDasharray = `${fraction} 2`;
+  if (fraction < 1) e.firstChild.style.strokeDasharray = `${fraction} 2`;
   return e;
 }
 
@@ -104,7 +92,7 @@ function markdown(text) {
       const kind = /\d/.test(m[1]) ? "ol" : "ul";
       let list = box.lastChild;
       if (!list || list.localName !== kind) box.append((list = h(kind)));
-      list.append(h("li", inline(m[2])));
+      list.append(h("li", { "data-n": parseInt(m[1], 10) || null }, inline(m[2])));
     } else if (s.trim()) box.append(h("p", inline(s)));
   }
   return box;
@@ -130,9 +118,28 @@ function watchRects(element) {
   document.addEventListener("transitionend", rects);
 }
 
+// A window's own frame, as the Mac draws it: the three buttons at the top left, and a bar to drag it by.
+let behind = false, filled = false;
+const lamp = (cls, says_, act, d, off) => h("button." + cls, { title: T(says_), "aria-label": T(says_), disabled: !!off, onclick: act, tabindex: "-1" }, d ? svg("0 0 12 12", 12, 12, d[0], 1.3, d[1]) : null);
+function frame(inside, o = {}) {
+  if (location.hash.startsWith("#fill:")) { document.body.append(inside); return; }
+  const does = (what) => () => post("frame", { does: what });
+  const bar = h("div.titlebar"), draw = () => bar.replaceChildren(h("div.lamps", lamp("shut", "Close", does("close"), ["M3.6 3.6L8.4 8.4M8.4 3.6L3.6 8.400", ""]), lamp("fold", "Minimize", does("mini"), ["M3 6H9", ""]), lamp("zoom", "Zoom", does("zoom"), ["M4 7.900V4.500Q4 4 4.500 4H7.900ZM8 4.100V7.500Q8 8 7.500 8H4.100Z", "fill"], !o.zooms)), ...(o.title ? [h("b", T(o.title))] : []));
+  let from = null;
+  bar.onmousedown = (e) => { from = e.button === 0 && !e.target.closest("button") ? [e.screenX, e.screenY] : null; };
+  bar.onmousemove = (e) => { if (from && e.buttons & 1 && Math.hypot(e.screenX - from[0], e.screenY - from[1]) > 2) { from = null; post("frame", { does: "move" }); } };
+  bar.ondblclick = (e) => { if (o.zooms && !e.target.closest("button")) post("frame", { does: "zoom" }); };
+  document.body.classList.toggle("titled", !!o.title);
+  document.body.append(h("div.framed", inside, bar));
+  frame.draw = draw;
+  draw();
+}
+window.front = (on) => { behind = !on; document.body.classList.toggle("behind", behind); };
+window.filled_ = (on) => { filled = on; document.body.classList.toggle("filled", on); };
+
 let S = null; // the last state the app sent
 let render = () => {};
-window.words = (w) => { table = w.table; here = w.here; document.documentElement.lang = w.code; document.documentElement.dir = w.rtl ? "rtl" : "ltr"; if (S) render(S, true); };
+window.words = (w) => { table = w.table; here = w.here; document.documentElement.lang = w.code; document.documentElement.dir = w.rtl ? "rtl" : "ltr"; if (frame.draw) frame.draw(); if (S) render(S, true); };
 window.show = (state) => { S = state; render(state); };
 let mic = 0;
 window.level = (v) => { mic = v; document.documentElement.style.setProperty("--mic", v.toFixed(2)); };

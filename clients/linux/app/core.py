@@ -662,7 +662,6 @@ class App(Choosing, Teaming, Wizard):
             self.plan_open = False
         if d["state"] == "review":
             self.keys_since = self.port.now()
-            self.dialogue = True
             same = before and before["plan_id"] == d["plan_id"]
             if same and before["steps"] and before["rev"] != d["rev"]:
                 self.hold_plan()  # the user changed it, so they are reading it
@@ -843,7 +842,6 @@ class App(Choosing, Teaming, Wizard):
             return
         self.answer, self.problem = "", False
         self.expanded = False
-        self.dialogue = True
         if self.plan and self.plan["state"] == "review" and not replay:
             self.act_plan_revise(text)
             return
@@ -915,7 +913,7 @@ class App(Choosing, Teaming, Wizard):
     def act_collapse(self):
         if self.listening:
             self.talk(False)
-        self.expanded = False
+        self.expanded = self.dialogue = False
         self.port.focus_back()
 
     def act_orb(self):
@@ -1001,13 +999,6 @@ class App(Choosing, Teaming, Wizard):
             )
         self.takeover_wanted = on
         self.send("takeover.set", on=on)
-
-    def act_copy_answer(self):
-        self.port.copy(self.answer)
-
-    def act_insert_answer(self):
-        self.port.focus_back()
-        self.port.later(0.35, lambda: self.send("answer.insert", text=self.answer))
 
     # ---- the plan
 
@@ -1371,6 +1362,16 @@ class App(Choosing, Teaming, Wizard):
         return "error" if self.problem else "idle"
 
     @property
+    def shows_dialogue(self):
+        """The dialogue under the top bar (isDialogueShowing in main.swift); the bar itself has the choices."""
+        if self.prompt and self.prompt["kind"] == "decision":
+            return False
+        return bool(
+            self.dialogue or self.plan_card or self.problem or self.prompt or self.listening or self.live
+            or self.companion == "error" or self.orb in ("listening", "thinking", "working", "waiting", "paused")
+        )  # fmt: skip
+
+    @property
     def doing(self):
         """What the agent does right now, never what the user typed."""
         w, r = self.words, self.run_state
@@ -1434,7 +1435,7 @@ class App(Choosing, Teaming, Wizard):
             "prompt": shown, "highlight": self.highlight, "focus": self.focus,
             "bar": bool(self.expanded or self.listening or self.call or q),
             "voice": bool(self.listening or self.live), "listening": bool(self.listening), "live": self.live,
-            "call": self.call, "muted": self.muted, "dialogue": self.dialogue or bool(q or self.plan_card),
+            "call": self.call, "muted": self.muted, "dialogue": self.shows_dialogue,
             "doing": self.doing, "busy": bool(self.listening or self.live or task or self.companion in ("thinking", "working")),
             "answer": w(self.answer) if self.problem else self.answer, "problem": self.problem,
             "run": self.run_state, "handsOn": self.hands_on, "takeover": self.run_state["takeover"] or self.takeover_wanted,

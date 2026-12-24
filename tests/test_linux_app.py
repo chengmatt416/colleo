@@ -1310,7 +1310,7 @@ a.Ui.ui_live = live
 tries = [0]
 def look():
     tries[0] += 1
-    views = [ui.hud, ui.talk, ui.note, ui.preview, ui.canvas, ui.companion.view, *ui.windows.values()]
+    views = [ui.hud, ui.talk, ui.note, ui.preview, ui.canvas, ui.ripple.view, *ui.windows.values()]
     if not all(v.page.ready for v in views) and tries[0] < 100:
         return True
     print("ready", sum(v.page.ready for v in views), "of", len(views), flush=True)
@@ -1322,7 +1322,7 @@ def drawn(self, view, text):
     ui.finish()
 a.Ui.ui_drawn = drawn
 STEPS_ = '''(() => { const out = []; for (const x of STEPS) try { S.values.onboardingStep = x;
-  const kids = setup().flat(9).filter(Boolean); out.push(x + ":" + (kids.length > 2 ? "ok" : "empty")); }
+  out.push(x + ":" + (h("div", setup()).querySelectorAll("*").length > 9 ? "ok" : "empty")); }
   catch (e) { out.push(x + ":" + e); } post("drawn", { text: out.join(" ") }); })()'''
 GLib.timeout_add(300, open_all)
 GLib.timeout_add_seconds(40, lambda: os._exit(3))

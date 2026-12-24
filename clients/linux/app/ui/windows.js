@@ -4,7 +4,7 @@
 
 const PAGE = location.hash.slice(1);
 const root = h("div.window");
-document.body.append(root);
+frame(root, { title: PAGE === "disclosure" ? "What Colleo sends" : null });
 const set = (key, value) => post("set", { key, value });
 const team = (action, more) => post("team", { action, ...more });
 const own = {}; // what this window alone knows: the pane, open sections, typed text
@@ -16,33 +16,40 @@ let shape = "";
 
 const sect = (title, ...kids) => h("section.sect", h("h2", T(title)), kids);
 const line = (title, detail, ...val) => h("div.line", h("span.what", T(title), detail ? h("small", T(detail)) : null), h("span.val", val));
-const note = (text, ...parts) => h("p.faint", T(text, ...parts));
-const heavy = (text) => h("b", { style: { "font-size": "15px" } }, T(text));
+const note = (text, ...parts) => h("p.faint.f13", T(text, ...parts));
+const tiny = (text, ...parts) => h("p.faint.cap10", T(text, ...parts));
+const heavy = (text) => h("p.strong15", T(text));
 
-function flip(title, detail, on, act) {
-  return h("button.line", { role: "switch", "aria-checked": String(on), style: { width: "100%" }, onclick: () => act(!on) },
-    h("span.what", T(title), detail ? h("small", T(detail)) : null), h("span.switch" + (on ? ".on" : "")));
+// `kind`: "" is Colleo's own switch, "sys" the system's.
+function flip(title, detail, on, act, kind = "") {
+  return h("button.line", { role: "switch", "aria-checked": String(on), onclick: () => act(!on) },
+    h("span.what", T(title), detail ? h("small", T(detail)) : null), h("span.switch" + kind + (on ? ".on" : "")));
 }
 const toggle = (title, detail, key) => flip(title, detail, S.values[key], (on) => set(key, on));
 
-function segs(options, value, act, why, notes = {}) {
-  return h("span.segs", { role: "group" }, options.map(([v, title]) => h("button" + (v === value ? ".on" : ""), { disabled: !!(why && why[v]), title: (why && why[v]) || (notes[v] && T(notes[v])) || null, "aria-pressed": String(v === value), onclick: () => act(v) }, T(title))));
+function segs(options, value, act, why, notes = {}, kind = "") {
+  return h("span.segs" + kind, { role: "group" }, options.map(([v, title]) => h("button" + (v === value ? ".on" : ""), { disabled: !!(why && why[v]), title: (why && why[v]) || (notes[v] && T(notes[v])) || null, "aria-pressed": String(v === value), onclick: () => act(v) }, T(title))));
 }
-function menu(options, value, act, width = 190) {
-  return h("select.field", { style: { width: `${width}px` }, onchange: (e) => act(e.target.value) }, options.map(([v, title]) => h("option", { value: v, selected: v === value }, title)));
+// A menu that shows what is chosen (OBFieldLook); `say` is what it shows when nothing is.
+function menu(options, value, act, width = 190, o = {}) {
+  const all = options.flatMap((x) => (Array.isArray(x[1]) ? x[1] : [x])), now = all.find(([v]) => v === value);
+  const pick = ([v, title]) => h("option", { value: v, selected: v === value }, title);
+  return h("label.pop" + (o.mono ? ".mono" : "") + (o.bare ? ".bare" : ""), { style: width ? { width: `${width}px` } : {} }, h("span", now ? now[1] : o.say || ""), sym("chevron.up.chevron.down", 10, "semibold"),
+    h("select", { "aria-label": o.label ? T(o.label) : null, title: o.hint || null, onchange: (e) => act(e.target.value) }, now ? null : h("option", { value: "", selected: true, disabled: true }, o.say || ""), options.map((x) => (Array.isArray(x[1]) ? h("optgroup", { label: x[0] }, x[1].map(pick)) : pick(x)))));
 }
 // A text the user types: it stays while the window is redrawn, and counts on Return or when it is left.
 function text(key, value, act, o = {}) {
-  const e = h("input.field" + (o.mono ? ".mono" : ""), { type: o.secret ? "password" : "text", autocomplete: "off", spellcheck: "false", placeholder: o.hint ? T(o.hint) : "", style: { width: `${o.width || 190}px` }, "data-key": key,
+  const e = h("input" + (o.plain ? ".plain" : ".field") + (o.mono ? ".mono" : ""), { type: o.secret ? "password" : "text", autocomplete: "off", spellcheck: "false", placeholder: o.hint ? T(o.hint) : "", style: o.width === "fill" ? { flex: 1 } : { width: `${o.width || 190}px` }, "data-key": key,
     oninput: () => { own[key] = e.value; if (o.typed) o.typed(e.value); }, onkeydown: (k) => { if (k.key === "Enter" && !k.isComposing) act(e.value); }, onblur: () => { if (!o.secret && !o.button && e.value !== value) act(e.value); } });
   e.value = key in own ? own[key] : value;
   return e;
 }
 function more(key, ...kids) {
-  const on = keep("more-" + key, false);
-  return [h("button.more", { onclick: () => { own["more-" + key] = !on; again(); } }, T(on ? "Fewer options" : "More options") + (on ? " ▴" : " ▾")), on ? kids : null];
+  const on = keep("more-" + key, false), fresh = own.opened === key;
+  if (fresh) setTimeout(() => { own.opened = null; }, 200);
+  return [h("button.more", { "aria-expanded": String(on), onclick: () => { own["more-" + key] = !on; own.opened = on ? null : key; again(); } }, T(on ? "Fewer options" : "More options"), sym("chevron.down", 10.5, "semibold")), on ? h("div.opened" + (fresh ? ".fresh" : ""), kids) : null];
 }
-const stepper = (value, unit, low, high, by, act) => [h("span.mono", `${value} ${unit}`), h("button.btn", { "aria-label": "−", disabled: value <= low, onclick: () => act(Math.max(low, value - by)) }, "−"), h("button.btn", { "aria-label": "+", disabled: value >= high, onclick: () => act(Math.min(high, value + by)) }, "+")];
+const stepper = (value, title, low, high, by, act) => h("span.stepper", { role: "group", "aria-label": T(title) }, h("button", { "aria-label": "+", disabled: value >= high, onclick: () => act(Math.min(high, value + by)) }, sym("chevron.up", 7, "bold")), h("button", { "aria-label": "−", disabled: value <= low, onclick: () => act(Math.max(low, value - by)) }, sym("chevron.down", 7, "bold")));
 
 // ---- settings
 
@@ -59,7 +66,7 @@ const PANES = [
   ["screens", "Screens", "What each of your screens is for."],
   ["shortcuts", "Shortcuts", "Global keys to summon, talk, or stop."],
 ];
-const ICONS = { general: "general", model: "model", safety: "shield", colleagues: "team", phone: "device", memory: "memory", screens: "screens", shortcuts: "keys" };
+const ICONS = { general: "slider.horizontal.3", model: "sparkles", safety: "shield", colleagues: "person.2", phone: "ipad.and.iphone", memory: "brain", screens: "display.2", shortcuts: "command" };
 
 const provider = () => S.providers.find((p) => p.name === S.values.provider) || S.providers[0];
 const onPlan = () => ["chatgpt", "antigravity", "colleo"].includes(provider().vendor);
@@ -67,22 +74,22 @@ const onPlan = () => ["chatgpt", "antigravity", "colleo"].includes(provider().ve
 function general() {
   const v = S.values;
   return [
-    card(h("div.line.brainline", mini(28, "cursor", false, { connected: "var(--ok)", unreachable: "var(--cutaway)" }[S.status]), h("span.what", h("b", `${v.provider} · ${v.model}`), h("small.short", T(STATUS[S.status]) + (S.note ? ` — ${S.note}` : ""))),
+    card(h("div.line.brainline", mini(28, "cursor", { connected: "var(--ok)", unreachable: "var(--cutaway)" }[S.status]), h("span.what", h("b", `${v.provider} · ${v.model}`), h("small.short", T(STATUS[S.status]) + (S.note ? ` — ${S.note}` : ""))),
       h("span.val", btn("Change…", () => { own.pane = "model"; again(); })))),
     sect("Control", card(
-      line("Input mode", null, segs(MODES, v.mode, (m) => set("mode", m), v.driveConsent ? {} : { drive: T("Turn on Allow Drive mode in Safety & Privacy first") }, MODE_NOTES)),
-      line("Speed", null, h("small.faint", T("Careful")), h("input", { type: "range", min: "0", max: "1", step: "0.5", value: String(v.speed), "aria-label": T("Speed"), onchange: (e) => set("speed", Number(e.target.value)) }), h("small.faint", T("Fast"))),
+      line("Input mode", null, segs(MODES, v.mode, (m) => set("mode", m), v.driveConsent ? {} : { drive: T("Turn on Allow Drive mode in Safety & Privacy first") }, MODE_NOTES, ".tray")),
+      h("div.line.speed", h("span.what", T("Speed")), h("span.val", h("small", T("Careful")), h("span.notched", h("input", { type: "range", min: "0", max: "1", step: "0.5", value: String(v.speed), "aria-label": T("Speed"), onchange: (e) => set("speed", Number(e.target.value)) }), [4, 60, 115].map((x) => h("i", { style: { left: `${x}px` } }))), h("small", T("Fast")))),
       flip("Open Colleo at login", null, S.login, (on) => post("login", { on })),
-      line("Language", null, menu([["", T("Same as this Mac")], ...S.languages], v.language, (c) => set("language", c))))),
+      line("Language", null, menu([["", T("Same as this Mac")], ...S.languages], v.language, (c) => set("language", c), 0, { label: "Language" })))),
     more("general",
       card(toggle("Draw guidance on screen", "Arrows, highlights, and notes. Esc clears them.", "drawingOn"), toggle("Return focus after sending", null, "dismissOnSubmit")),
       sect("Work plans", card(toggle("Start plans by themselves", "Off: a plan waits for you. Risky steps ask either way.", "planAutoAccept"),
-        v.planAutoAccept ? line("Time to review", null, stepper(v.planAutoSeconds, "s", 3, 120, 1, (n) => set("planAutoSeconds", n))) : null,
+        v.planAutoAccept ? line("Time to review", null, h("span.nums", `${v.planAutoSeconds} s`), stepper(v.planAutoSeconds, "Time to review", 3, 120, 1, (n) => set("planAutoSeconds", n))) : null,
         toggle("Show the progress note", "A sticky note at the top right while a plan runs.", "showPlanNote"))),
       sect("Preview, updates & help", card(toggle("Show a live preview", "A small window with the app Colleo works in.", "showPreview"),
         line("Updates", null, S.update.back ? btn(T("Go back to {0}…", S.update.back), () => post("update_back")) : null, btn(S.update.title, () => post("update"), "", { disabled: !S.update.on })),
         line("What you asked before", null, btn("Open history", () => post("history"))),
-        line("Diagnostics", null, S.reported ? h("small.faint", T("Copied")) : null, btn("Copy report", () => post("report")))))),
+        line("Diagnostics", null, S.reported ? h("small.copied", T("Copied")) : null, btn("Copy report", () => post("report")))))),
   ];
 }
 
@@ -95,73 +102,69 @@ function signIn(cli) {
     at.page ? small("No page opened? Open the sign-in page", () => post("link", { url: at.page }), { title: at.page }) : null);
   if (at) return h("div.val", h("span.faint.warn", at.failed), S.accounts[cli] === "missing" ? null : small("Try again", () => post("sign_in", { cli })));
   if (!["signed-out", "unknown", "timed-out", "api-key-only"].includes(S.accounts[cli])) return null;
-  return h("div", btn(codex ? "Sign in with ChatGPT" : "Sign in with Antigravity", () => post("sign_in", { cli }), "", { title: T(codex ? "Runs codex login for you, then switches Colleo to your ChatGPT plan. Codex opens its sign-in page and keeps its own sign-in; Colleo never sees it." : "Runs agy login for you, then switches Colleo to your Antigravity plan. Antigravity keeps its own sign-in; Colleo never sees it.") }));
+  return h("div", btn(codex ? "Sign in with ChatGPT" : "Sign in with Antigravity", () => post("sign_in", { cli }), "old", { title: T(codex ? "Runs codex login for you, then switches Colleo to your ChatGPT plan. Codex opens its sign-in page and keeps its own sign-in; Colleo never sees it." : "Runs agy login for you, then switches Colleo to your Antigravity plan. Antigravity keeps its own sign-in; Colleo never sees it.") }));
 }
 
-const quotaBar = (label, left) => { const n = Math.round(left * 100); return h("div.quota", { role: "img", "aria-label": T(label) + `: ${n}%` }, h("small", T(label)), h("span.bar", h("i" + (left < .15 ? ".low" : left < .35 ? ".mid" : ".fine"), { style: { width: `${n}%` } })), h("span.mono", `${n}%`)); };
+const quotaBar = (label, left) => { const n = Math.round(left * 100); return h("div.quota", { role: "img", "aria-label": T("{0}: {1} percent remaining", T(label), n) }, h("span", T(label)), h("span.bar", h("i" + (left < .15 ? ".low" : left < .35 ? ".mid" : ".fine"), { style: { width: `${n}%` } })), h("span.mono", `${n}%`)); };
 
 function plan(cli) {
   const codex = cli === "codex", on = provider().vendor === (codex ? "chatgpt" : "antigravity"), use = (x) => post("plan_use", { cli, on: x });
   if (!own.looked) { own.looked = true; post("accounts", { quota: true }); }
   const known = S.router.find((r) => r.id === (S.values.model || "auto").toLowerCase());
-  return h("div.stack", { style: { padding: "14px" } },
-    h("button.val", { role: "switch", "aria-checked": String(on), disabled: !on && !ok(cli), onclick: () => use(!on) }, h("span.switch" + (on ? ".on" : "")), h("span", T(codex ? "Use my ChatGPT plan" : "Use my Antigravity plan"))),
-    note(codex ? "Plans with your ChatGPT plan through the Codex CLI you signed in with. No API key; Colleo only runs the CLI and never reads your Codex sign-in."
-      : "Plans with your Antigravity subscription through the agy CLI, with Quota-Smart Auto Routing across Hydrogen, Helium, Carbon and Neon. No API key."),
-    codex ? null : h("div.sunk", h("div.val", heavySmall("Auto Router"), menu([...S.router.map((r) => [r.id, T(r.title)]), ...(known ? [] : [["", T("Custom ({0})", S.values.model)]])], known ? known.id : "", (m) => m && post("router", { model: m }), 280)),
-      h("small.faint", known ? T(known.detail) : T('Pinned to Antigravity model "{0}".', S.values.model))),
-    !codex && S.quota && ok(cli) ? h("div.sunk", h("div.val", h("small.faint", { style: { flex: 1 } }, T("Antigravity Gemini Quota")), S.quotaBusy ? spin() : small("Refresh", () => post("quota"))),
+  return h("div.stack.inset" + (codex ? ".codex" : ""),
+    h("button.tickbox", { role: "checkbox", "aria-checked": String(on), disabled: !on && !ok(cli), onclick: () => use(!on) }, h("i", on ? sym("checkmark", 9, "heavy") : null), T(codex ? "Use my ChatGPT plan" : "Use my Antigravity plan")),
+    h("p.p2", T(codex ? "Plans with your ChatGPT plan through the Codex CLI you signed in with. No API key; Colleo only runs the CLI and never reads your Codex sign-in."
+      : "Plans with your Antigravity subscription through the agy CLI, with Quota-Smart Auto Routing across Hydrogen, Helium, Carbon and Neon. No API key.")),
+    codex ? null : h("div.sunk", h("div.val", heavySmall("Auto Router"), menu([...S.router.map((r) => [r.id, T(r.title)]), ...(known ? [] : [["", T("Custom ({0})", S.values.model)]])], known ? known.id : "", (m) => m && post("router", { model: m }), 280, { label: "Auto Router" })),
+      h("p.cap11", known ? T(known.detail) : T('Pinned to Antigravity model "{0}".', S.values.model))),
+    !codex && S.quota && ok(cli) ? h("div.sunk.five", h("div.val", h("span.cap11.gauge", sym("gauge.with.dots.needle.67percent", 11, "medium"), T("Antigravity Gemini Quota")), S.quotaBusy ? spin() : small("Refresh", () => post("quota"))),
       S.quota["5h"] === null ? null : quotaBar("5-hour window", S.quota["5h"]), S.quota.weekly === null ? null : quotaBar("Weekly window", S.quota.weekly)) : null,
-    h("div.val", h("small.faint", (ok(cli) ? "✓ " : "ⓘ ") + S.signText[cli]), small("Check again", () => post("accounts", { quota: true }))),
+    h("div.val.signline" + (ok(cli) ? ".fine" : ""), sym(ok(cli) ? "checkmark.circle.fill" : "info.circle", 11), h("span.cap11", S.signText[cli]), small("Check again", () => post("accounts", { quota: true }))),
     signIn(cli));
 }
-const heavySmall = (text) => h("b", { style: { "font-size": "12.5px" } }, T(text));
+const heavySmall = (text) => h("b.label12", T(text));
 
 // The service's own models, the ones that read the screen first.
 function modelMenu() {
-  const list = S.modelList, sees = list.filter((m) => m.sees), rest = list.filter((m) => !m.sees);
+  const list = S.modelList, sees = list.filter((m) => m.sees), rest = list.filter((m) => !m.sees), of = (all) => all.map((m) => [m.id, m.id]);
   if (own.listed !== S.values.provider) { own.listed = S.values.provider; post("models"); }
   if (!list.length) return null;
-  const group = (title, all) => all.length ? h("optgroup", { label: T(title) }, all.map((m) => h("option", { value: m.id }, m.id))) : null;
-  return h("select.field", { "aria-label": T("Choose a model"), style: { width: "84px" }, onchange: (e) => { delete own.model; set("model", e.target.value); } }, h("option", { value: "", selected: true, disabled: true }, T("Choose")),
-    group("Reads the screen", sees.slice(0, 80)), group(sees.length ? "Text only, or not stated" : "Models", rest.slice(0, 60)));
+  return menu([...(sees.length ? [[T("Reads the screen"), of(sees.slice(0, 80))]] : []), ...(rest.length ? [[T(sees.length ? "Text only, or not stated" : "Models"), of(rest.slice(0, 60))]] : [])], null, (m) => { delete own.model; set("model", m); }, 0, { say: T("Choose"), label: "Choose a model", hint: T("Models from {0}", S.values.provider) });
 }
 
-
-const riskTag = (text) => h("span.risk", T(text));
 function riskRow(title, name, warning, on, act) {
-  return card(h("button.line", { role: "switch", "aria-checked": String(on), style: { width: "100%", "align-items": "flex-start" }, onclick: () => act(!on) },
-    h("span.what", T(title), " ", riskTag(name), h("small", { style: { "margin-top": "5px" } }, T(warning))), h("span.switch" + (on ? ".on" : ""))));
+  return card(h("button.line.risky", { role: "switch", "aria-checked": String(on), "aria-label": T("{0}, {1}", T(title), T(name).toLowerCase()), onclick: () => act(!on) },
+    h("span.what", h("span", T(title), h("em.risk", T(name))), h("small", T(warning))), h("span.switch.sys" + (on ? ".on" : ""))));
 }
 
 function keyRow(name, hint) {
   const typed = keep("key-" + name, "");
   if (S.keys.includes(name) && !own["replace-" + name]) {
-    return [tag(true, "Saved"), h("span", { style: { flex: 1 } }), btn("Replace", () => { own["replace-" + name] = true; again(); }), btn("Remove", () => post("key", { name, value: "" }))];
+    return [tag(true, "Saved"), h("span.push"), btn("Replace", () => { own["replace-" + name] = true; again(); })];
   }
   const save = () => { const value = own["key-" + name].trim(); if (value) { post("key", { name, value }); delete own["key-" + name]; delete own["replace-" + name]; again(); } };
   const b = btn("Save", save, "go", { disabled: !typed });
-  return [text("key-" + name, "", save, { secret: true, hint: hint || "Paste key", width: 220, typed: (v) => { b.disabled = !v.trim(); } }), b];
+  return [text("key-" + name, "", save, { secret: true, hint: hint || "Paste key", width: "fill", typed: (v) => { b.disabled = !v.trim(); } }), b];
 }
 
 function apiKey() {
   const name = keep("account", provider().key || "OPENAI_API_KEY");
-  return sect("API key (in your keyring)", card(h("div.line", menu(S.keyNames.map((k) => [k, k]), name, (k) => { own.account = k; again(); }, 190), keyRow(name))));
+  return sect("API key (in your keyring)", card(h("div.line.keyline", menu(S.keyNames.map((k) => [k, k]), name, (k) => { delete own["key-" + name]; delete own["replace-" + name]; own.account = k; again(); }, 170, { mono: true, label: "Key" }), keyRow(name))));
 }
 
 function chores() {
   const list = S.chores, order = list.map((c) => c.id), put = (ids) => post("chores", { ids });
   const swap = (i, by) => { const o = [...order]; o.splice(i + by, 0, ...o.splice(i, 1)); put(o); };
-  const step = (sign, title, on, act) => h("button.pm", { "aria-label": title, title, disabled: !on, onclick: act }, sign);
+  const step = (sign, title, on, act) => h("button.pm", { "aria-label": title, title, disabled: !on, onclick: act }, sym(sign, 11, "semibold"));
   if (!own.looked) { own.looked = true; post("accounts"); }
   return sect("Who does chores", card(
-    list.map((c, i) => h("div.line", h("span.what", c.title, c.connection ? [" ", h("span.kind" + (c.connection === "RISKY" ? ".risk" : ""), T(c.connection))] : null, h("small", T(c.detail))), h("span.val",
-      list.length > 1 ? [step("↑", T("Move {0} up", c.title), i > 0, () => swap(i, -1)), step("↓", T("Move {0} down", c.title), i < list.length - 1, () => swap(i, 1))] : null,
-      c.id === "main" ? null : step("✕", T("Remove {0}", c.title), true, () => put(order.filter((x) => x !== c.id)))))),
-    S.moreChores.length ? h("div.line", h("span.what", h("small", T(list.length > 1 ? "The first one works. The next takes over when a plan is used up." : "Add another plan or key to take over when this one is used up."))), h("span.val",
-      h("select.field", { "aria-label": T("Add"), style: { width: "92px" }, onchange: (e) => put([...order, e.target.value]) }, h("option", { value: "", selected: true, disabled: true }, T("Add")), S.moreChores.map((c) => h("option", { value: c.id }, c.title)))))
-      : list.length === 1 ? h("div.line", h("span.what", h("small", T("Sign in to AGY or Claude Code, or save an API key, to let another one take over.")))) : null,
-    list.slice(1).some((c) => c.paid) ? line("Before using a paid key", null, segs([[false, "Ask me"], [true, "Just use it"]], S.values.paidFallback, (x) => set("paidFallback", x))) : null));
+    list.map((c, i) => h("div.line.chore", h("span.what", h("span", c.title, c.connection ? h("em.kind" + (c.connection === "RISKY" ? ".risk" : ""), T(c.connection)) : null), h("small", T(c.detail))),
+      list.length > 1 ? [step("chevron.up", T("Move {0} up", c.title), i > 0, () => swap(i, -1)), step("chevron.down", T("Move {0} down", c.title), i < list.length - 1, () => swap(i, 1))] : null,
+      c.id === "main" ? null : step("xmark", T("Remove {0}", c.title), true, () => put(order.filter((x) => x !== c.id))))),
+    S.moreChores.length ? h("div.line.chore", h("span.what", h("small", T(list.length > 1 ? "The first one works. The next takes over when a plan is used up." : "Add another plan or key to take over when this one is used up."))),
+      menu(S.moreChores.map((c) => [c.id, c.title]), null, (id) => put([...order, id]), 80, { say: T("Add"), label: "Add" }))
+      : list.length === 1 ? h("div.line.chore", h("span.what", h("small", T("Sign in to AGY or Claude Code, or save an API key, to let another one take over.")))) : null,
+    list.slice(1).some((c) => c.paid) ? line("Before using a paid key", null, pills("Before using a paid key", [[false, "Ask me"], [true, "Just use it"]], S.values.paidFallback, (x) => set("paidFallback", x))) : null));
 }
 
 function speech() {
@@ -180,22 +183,20 @@ function model() {
   return [
     S.offer && vendor === "fake" ? card(h("div.line", h("span.what", { style: { "font-weight": "400" } }, S.offer.note), S.offer.provider ? btnSaid(S.offer.title, () => post("offer")) : null)) : null,
     sect("Model", card(
-      line("Provider & model", null, menu(S.providers.map((p) => [p.name, p.vendor === "antigravity" ? T("{0} (SUPER RISKY)", p.name) : p.name]), v.provider, (p) => { delete own.model; delete own.account; own.looked = false; set("provider", p); }, 130), text("model", v.model, (m) => { delete own.model; set("model", m.trim()); }, { mono: true, width: 122 }), modelMenu()),
+      line("Provider & model", null, menu(S.providers.map((p) => [p.name, p.vendor === "antigravity" ? T("{0} (SUPER RISKY)", p.name) : p.name]), v.provider, (p) => { delete own.model; delete own.account; own.looked = false; set("provider", p); }, 130, { label: "Provider & model" }), text("model", v.model, (m) => { delete own.model; set("model", m.trim()); }, { mono: true, width: 130 }), modelMenu()),
       line("Status", null, tag(S.status === "connected", "Connected", STATUS[S.status]), S.status === "unreachable" ? btn("Retry", () => post("connect")) : null),
-      vendor === "colleo" ? h("div.line", h("span.faint", S.included || T("Included in your Colleo plan."))) : vendor === "chatgpt" ? plan("codex") : vendor === "antigravity" ? plan("antigravity") : null)),
+      vendor === "colleo" ? h("div.inset", h("p.included", S.included || T("Included in your Colleo plan."))) : vendor === "chatgpt" ? plan("codex") : vendor === "antigravity" ? plan("antigravity") : null)),
     chores(),
     onPlan() ? null : apiKey(),
-    v.agyAsMainModel && (ok("antigravity") || vendor === "antigravity") ? card(h("div.line", h("span.what", T("AGY voice ready"), h("small", T("Talk any time, also while it works. Your plan, no API key."))), tag(true, "Zero key"))) : null,
+    v.agyAsMainModel && (ok("antigravity") || vendor === "antigravity") ? card(h("div.line.agyline", mini(26, "mic", "var(--ok)"), h("span.what", h("b", T("AGY voice ready")), h("small", T("Talk any time, also while it works. Your plan, no API key."))), tag(true, "Zero key"))) : null,
     sect("Voice", card(
-      line("Microphone", null, menu([["", T("System default")], ...S.microphones.map((m) => [m.id, m.name])], v.microphone, (m) => set("microphone", m))),
+      line("Microphone", null, menu([["", T("System default")], ...S.microphones.map((m) => [m.id, m.name])], v.microphone, (m) => set("microphone", m), 190, { label: "Microphone" })),
       toggle("Speak replies out loud", null, "voiceOn"))),
     v.voiceSource === "computer" ? sect("Speech to text", card(speech())) : null,
     more("model", card(
-      line("Turn speech into text", null, segs([["computer", "On this Mac"], ["provider", "Send to provider"]], v.voiceSource, (x) => set("voiceSource", x))),
+      line("Turn speech into text", null, pills("Turn speech into text", [["computer", "On this Mac"], ["provider", "Send to provider"]], v.voiceSource, (x) => set("voiceSource", x))),
       toggle("Keep voice on this Mac", null, "voiceLocal"),
-      line("Language you speak", null, menu(S.spoken.map(([c, n]) => [c, T(n)]), v.voiceLanguage, (c) => set("voiceLanguage", c))),
-      line("Live voice model", "Used while you talk any time or are in a call.", menu([["", "Gemini Live"], ["openai-realtime:gpt-realtime", "OpenAI Realtime"], ["voice:provider", T("The model above")]], v.liveProvider, (x) => set("liveProvider", x))),
-      v.voiceOn ? line("Reply voice", null, segs([["system", "Mac"], ["openai", "OpenAI"]], v.voiceEngine, (x) => set("voiceEngine", x)), btn("Test", () => post("test_voice"))) : null),
+      v.voiceOn ? line("Reply voice", null, pills("Reply voice", [["system", "Mac"], ["openai", "OpenAI"]], v.voiceEngine, (x) => set("voiceEngine", x)), btn("Test", () => post("test_voice"))) : null),
     onPlan() ? apiKey() : null,
     riskRow("Faster connection to Claude Code", "RISKY", "For power users only. Colleo asks your Claude plan for every step itself, which is about a third faster. Anthropic does not clearly allow this and could limit or close your account. You use it at your own risk. Off: the STABLE connection.", S.risky.includes("agent:claude"), (on) => post("risky", { id: "agent:claude", on })),
     riskRow("Direct connection to AGY", "RISKY", "For power users only. Colleo asks your Google plan for every step itself. Google's terms do not allow this and it can suspend your Google account. It is hardly faster than STABLE. You use it at your own risk. Off: the STABLE connection.", S.risky.includes("agent:agy"), (on) => post("risky", { id: "agent:agy", on })),
@@ -213,15 +214,15 @@ function smart(v) {
 function safety() {
   const v = S.values;
   return [
-    sect("Approval mode", card(line("Action mode", null, segs([[true, "Permission (asks)"], [false, "Auto (runs)"]], v.confirmRisky, (x) => set("confirmRisky", x))),
+    sect("Approval mode", card(line("Action mode", null, pills("Action mode", [[true, "Permission (asks)"], [false, "Auto (runs)"]], v.confirmRisky, (x) => set("confirmRisky", x))),
       v.confirmRisky ? smart(v) : null)),
-    sect("Permissions", card(S.permissions.map((p) => line(p.name, p.why, tag(p.ok, "Allowed", "Not yet"), p.act ? btn(p.act, () => post("permission", { id: p.id }), p.ok ? "" : "go") : null)))),
+    sect("Permissions", card(S.permissions.map((p) => h("div.line", { title: p.why || null }, h("span.what", p.name), h("span.val.ten", tag(p.ok, "Allowed", "Not yet"), p.act ? btn(p.act, () => post("permission", { id: p.id }), p.ok ? "" : "go") : null))))),
     more("safety",
-      card(line("Wait for my answer", null, stepper(v.countdown, "s", 30, 120, 30, (n) => set("countdown", n))),
+      card(line("Wait for my answer", null, h("span.mono.secs", `${v.countdown} s`), stepper(v.countdown, "Wait for my answer", 30, 120, 30, (n) => set("countdown", n))),
         toggle("Allow Drive mode", S.stopKey ? T("Uses your real pointer & keyboard. {0} stops it.", S.stopKey) : "Uses your real pointer & keyboard. Press Esc twice to stop.", "driveConsent")),
       sect("Screen sharing & memory", card(
-        line("Share", null, segs([["screen", "Whole screen"], ["app", "One app"]], v.captureMode, (x) => set("captureMode", x))),
-        v.captureMode === "app" ? line("App", null, menu([["", T("Pick an app")], ...[...new Set([v.privateApp, ...S.apps])].filter(Boolean).map((a) => [a, a])], v.privateApp, (a) => set("privateApp", a))) : null,
+        line("Share", null, pills("Share", [["screen", "Whole screen"], ["app", "One app"]], v.captureMode, (x) => set("captureMode", x))),
+        v.captureMode === "app" ? line("App", null, menu([["", T("Pick an app")], ...[...new Set([v.privateApp, ...S.apps])].filter(Boolean).map((a) => [a, a])], v.privateApp, (a) => set("privateApp", a), 190, { label: "App" })) : null,
         toggle("Remember recent tasks", null, "memory"),
         S.memory.tasks.length || S.memory.preferences.length ? h("div.line", h("span.what", T("{0} saved tasks", S.memory.tasks.length)), btn("Clear", () => post("forget"))) : null))),
   ];
@@ -234,30 +235,30 @@ function colleagues() {
   const c = all.find((x) => x.id === own.picked) || all[0];
   const save = (o) => team("colleague.save", { colleague: { id: c.id, name: c.name, ...o } });
   const free = ["Mia", "Theo", "Ines", "Noah", "Lena", "Kai", "Ada", "Sam"].find((n) => !all.some((x) => x.name === n)) || "Alex";
+  const field = (key, value, hint, save_) => text(key, value, save_, { plain: true, hint, width: 260 });
   return [
-    h("div", { style: { display: "flex", gap: "6px", "flex-wrap": "wrap" } },
-      all.map((x) => h("button", { style: { width: "66px", height: "74px", "border-radius": "12px", background: x === c ? "var(--card-on)" : "none" }, onclick: () => { own.picked = x.id; again(); } }, orb(x.color, 38), h("div", { style: { "font-size": "12px" } }, x.name))),
-      all.length < 8 && engines.length ? h("button", { style: { width: "66px", height: "74px" }, title: T("Add a colleague"), onclick: () => team("colleague.save", { colleague: { name: free, role: "", engine: engines[0] } }) }, h("div", { style: { "font-size": "24px" } }, "+"), h("div", { style: { "font-size": "12px" } }, T("Add"))) : null),
+    h("div.people", all.map((x) => h("button" + (x === c ? ".on" : ""), { "aria-pressed": String(x === c), onclick: () => { own.picked = x.id; own.sure = null; again(); } }, orb(x.color, 38), h("span", x.name))),
+      all.length < 8 && engines.length ? h("button.new", { "aria-label": T("Add a colleague"), onclick: () => { own.picked = null; team("colleague.save", { colleague: { name: free, role: "", engine: engines[0] } }); } }, h("i", sym("plus", 15, "medium")), h("span", T("Add"))) : null),
     c ? card(
-      line("Name", null, text("name-" + c.id, c.name, (v) => { delete own["name-" + c.id]; if (v.trim()) save({ name: v.trim() }); })),
-      line("Good at", null, text("role-" + c.id, c.role || "", (v) => { delete own["role-" + c.id]; save({ role: v }); }, { hint: "For example design and front end", width: 260 })),
-      line("Colour", null, Object.keys(TINTS).map((n) => h("button", { title: n, style: { "border-radius": "50%", padding: "2px", border: `1.5px solid ${c.color === n ? "var(--w-ink)" : "transparent"}`, "line-height": "0" }, onclick: () => save({ color: n }) }, h("i", { style: { display: "block", width: "18px", height: "18px", "border-radius": "50%", background: TINTS[n] } })))),
-      line("Works with", null, segs(ENGINES, c.engine, (e) => save({ engine: e, model: "" }), Object.fromEntries(ENGINES.filter(([e]) => !engines.includes(e)).map(([e]) => [e, T("Not installed on this Mac")])))),
-      h("div.line", h("p.faint", T("{0} reads the project folder and sends what the work needs to {1}, through your own account.", c.name, { claude: "Anthropic", agy: "Google", codex: "OpenAI" }[c.engine] || ""))),
-      line("Voice", null, menu([["", T("Chosen by Colleo")], ...S.voices.map((v) => [v, v])], c.voice || "", (v) => save({ voice: v })), btn("Listen", () => post("present", { who: c.id, text: T("Hi, I am {0}.", c.name) }))),
-      line("May take the whole screen", null, menu([["ask", T("Asks every time")], ["allow", T("Always")], ["never", T("Never")]], c.screen || "ask", (x) => save({ screen: x }))),
-      h("div.line", h("button.faint" + (own.sure === c.id ? ".warn" : ""), { onclick: () => { if (own.sure === c.id) { team("colleague.remove", { id: c.id }); own.sure = null; } else own.sure = c.id; again(); } }, T(own.sure === c.id ? "Really remove {0}?" : "Remove {0}", c.name))))
+      line("Name", null, field("name-" + c.id, c.name, "Name", (v) => { delete own["name-" + c.id]; if (v.trim()) save({ name: v.trim() }); })),
+      line("Good at", null, field("role-" + c.id, c.role || "", "For example design and front end", (v) => { delete own["role-" + c.id]; save({ role: v }); })),
+      line("Colour", null, h("span.dots18", Object.keys(TINTS).map((n) => h("button" + (c.color === n ? ".on" : ""), { "aria-label": n, "aria-pressed": String(c.color === n), style: { background: TINTS[n] }, onclick: () => save({ color: n }) })))),
+      h("div.worksbox", line("Works with", null, segs(ENGINES, c.engine, (e) => save({ engine: e, model: "" }), Object.fromEntries(ENGINES.filter(([e]) => !engines.includes(e)).map(([e]) => [e, T("Not installed on this Mac")])))),
+        tiny("{0} reads the project folder and sends what the work needs to {1}, through your own account.", c.name, { claude: "Anthropic", agy: "Google", codex: "OpenAI" }[c.engine] || T("its maker"))),
+      line("Voice", null, menu([["", T("Chosen by Colleo")], ...S.voices.map((v) => [v, v])], c.voice || "", (v) => save({ voice: v }), 0, { bare: true, label: "Voice" }), h("button.plainly", { onclick: () => post("present", { who: c.id, text: T("Hi, I am {0}.", c.name) }) }, T("Listen"))),
+      line("May take the whole screen", null, menu([["ask", T("Asks every time")], ["allow", T("Always")], ["never", T("Never")]], c.screen || "ask", (x) => save({ screen: x }), 0, { bare: true, label: "May take the whole screen" })),
+      h("div.line.removal", h("button" + (own.sure === c.id ? ".warn" : ""), { onclick: () => { if (own.sure === c.id) { team("colleague.remove", { id: c.id }); own.sure = null; } else own.sure = c.id; again(); } }, T(own.sure === c.id ? "Really remove {0}?" : "Remove {0}", c.name))))
       : note(engines.length ? "No colleagues yet. Add one to hand over real project work." : "Set up one of the tools below to begin."),
-    toolList(),
-    S.teamProblem ? h("p.faint.warn", S.teamProblem) : null,
-    card(toggle("Show the project in the island", null, "showIsland"),
+    S.teamProblem ? h("p.warn.p125", S.teamProblem) : null,
+    h("div", toolList()),
+    card(flip("Show the project in the island", null, S.values.showIsland, (on) => set("showIsland", on), ".sys.ours"),
       line("Dashboard animations", null, segs([["calm", "Calm"], ["lively", "Lively"], ["showy", "Showy"]], S.values.dashboardMotion, (v) => set("dashboardMotion", v))),
-      toggle("Sound when a project is finished or needs you", null, "dashboardSounds")),
+      flip("Sound when a project is finished or needs you", null, S.values.dashboardSounds, (on) => set("dashboardSounds", on), ".sys.ours")),
   ];
 }
 
 const spaced = (code) => code.match(code.length > 6 ? /.{1,4}/g : /.{1,3}/g).join(" ");
-const step = (n, title, detail, ...act) => h("div", { style: { display: "flex", gap: "14px" } }, h("span.keycap", { style: { height: "28px", "line-height": "26px" } }, String(n)), h("div", heavy(title), h("p.faint", { style: { margin: "4px 0 8px", "font-size": "13px" } }, T(detail)), h("div.val", { style: { display: "flex", gap: "8px" } }, act)));
+const step = (n, title, detail, ...act) => h("div.numbered", h("i", { "aria-hidden": "true" }, String(n)), h("div", heavy(title), note(detail), h("div.val", act)));
 
 function tokenSteps(p) {
   const go = () => { if ((own.token || "").trim().length >= 20) { team("phone.setup", { secret: own.token.trim() }); own.token = ""; own.renew = false; again(); } };
@@ -269,40 +270,41 @@ function phone() {
   const p = S.phone;
   if (!p) return [note(S.team && S.team.unavailable ? S.team.unavailable : "Colleo is starting. This page fills in a moment."), S.status === "connected" ? null : btn("Start Colleo", () => post("connect"), "go")];
   if (p.state === "working") {
-    if (!p.number) return [heavy(p.step || "Setting up"), note("This takes about a minute.")];
-    return [heavy("Sign in in your browser. It shows this number:"), h("div", { style: { "font-size": "64px", "font-weight": "700" } }, p.number), note("If it shows another one, do not continue there."),
-      h("div.val", btn("Open the page again", () => post("link", { url: p.link })), btn("Cancel", () => team("phone.cancel")))];
+    if (!p.number) return [h("div.settling", spin(16), h("div", heavy(p.step || "Setting up"), note("This takes about a minute.")))];
+    return [h("div.numbershown", heavy("Sign in in your browser. It shows this number:"), h("div.nums", { "aria-label": T("Number {0}", p.number) }, p.number), note("If it shows another one, do not continue there."),
+      h("div.val", btn("Open the page again", () => post("link", { url: p.link })), btn("Cancel", () => team("phone.cancel"))))];
   }
   if (p.state === "needs") {
     const send = () => team("phone.setup", { email: own.email || "" });
-    return [heavy(p.problem || "One more thing is needed."), p.needs === "account" ? h("div.val", (p.options || []).map((o) => btn(o.name, () => team("phone.setup", { account: o.id }))))
-      : p.needs === "email" ? h("div.val", text("email", "", send, { hint: "you@example.com", width: 250, button: true }), btn("Continue", send, "go")) : p.needs === "token" ? tokenSteps(p)
+    return [heavy(p.problem || "One more thing is needed."), p.needs === "account" ? h("div.val.column", (p.options || []).map((o) => btn(o.name, () => team("phone.setup", { account: o.id }))))
+      : p.needs === "email" ? h("div.val", text("email", "", send, { hint: "you@example.com", width: 250, button: true }), btn("Continue", send, "go")) : p.needs === "token" ? h("div.numberedall", tokenSteps(p))
         : h("div.val", p.link ? btn("Open Cloudflare", () => post("link", { url: p.link })) : null, btn("Try again", () => team("phone.setup"), "go"))];
   }
   if (p.state === "off" || own.renew) {
     if (own.renew) return [note("This Colleo brings a newer phone app. Your phones stay connected."), tokenSteps(p), btn("Not now", () => { own.renew = false; again(); })];
     if (own.mine) return [note("It runs in your own Cloudflare account, where a free plan is normally enough. Only you and the members of that account can sign in, and each device also needs a code from this Mac. Plans, chat and board pictures are copied there."), tokenSteps(p), btn("Back", () => { own.mine = false; again(); })];
-    const place = (title, detail, b) => h("div.cardbox", { style: { padding: "16px" } }, heavy(title), h("p.faint", { style: { margin: "6px 0 12px", "font-size": "13px" } }, T(detail)), b);
+    const place = (title, detail, b) => h("div.cardbox.place", heavy(title), note(detail), b);
     return [p.problem ? heavy(p.problem) : null, note("See your team's progress, answer questions, chat, draw and talk from your phone or iPad."),
       place("Your own server", "Free with most Cloudflare accounts. Takes about five minutes to set up.", btn("Set up my own", () => { own.mine = true; again(); }, "go")),
       place("Colleo's server", "Coming soon, for $4 a month. Sign in with Google, scan a code, done. Everything is sealed on this Mac, so the server cannot read it.", btn("Use Colleo's server", () => team("phone.hosted")))];
   }
-  const ago = (t) => { const s = Date.now() / 1000 - t, f = new Intl.RelativeTimeFormat(document.documentElement.lang || "en", { numeric: "auto" }); return s < 3600 ? f.format(-Math.round(s / 60), "minute") : s < 86400 ? f.format(-Math.round(s / 3600), "hour") : f.format(-Math.round(s / 86400), "day"); };
+  const ago = (t) => { const s = Date.now() / 1000 - t, f = new Intl.RelativeTimeFormat(document.documentElement.lang || "en", { numeric: "auto" }); return s < 60 ? f.format(-Math.max(0, Math.round(s)), "second") : s < 3600 ? f.format(-Math.round(s / 60), "minute") : s < 86400 ? f.format(-Math.round(s / 3600), "hour") : f.format(-Math.round(s / 86400), "day"); };
+  const allow = (title, detail, on, act) => h("button.phoneswitch", { role: "switch", "aria-checked": String(on), onclick: () => act(!on) }, h("span", h("b", T(title)), note(detail)), h("span.switch.sys" + (on ? ".on" : "")));
   return [
     p.problem || !p.online ? heavy(p.problem || "This Mac is not connected to your phone server at the moment. It tries again by itself.") : null,
-    p.code ? h("div", { style: { display: "flex", gap: "22px" } }, S.qr ? qr(S.qr) : null, h("div", heavy("1. Scan this with your phone or iPad"),
-      h("p.faint", { style: { "font-size": "13px" } }, T(p.hosted ? "Sign in as {0}. On an iPhone or iPad, add the page to the Home Screen and open it there." : "Sign in with {0}, or with Cloudflare if you are a member of the account. On an iPhone or iPad, add the page to the Home Screen and open it there.", p.email || "")),
-      heavy(p.hosted ? "2. If it asks, enter this code" : "2. Enter this code"), h("div", { style: { "font-size": "30px", "font-weight": "600", "user-select": "text", "-webkit-user-select": "text" } }, spaced(p.code)), note("It works once, for ten minutes.")))
+    p.code ? h("div.pairing", S.qr ? qr(S.qr) : null, h("div", heavy("1. Scan this with your phone or iPad"),
+      note(p.hosted ? "Sign in as {0}. On an iPhone or iPad, add the page to the Home Screen and open it there." : "Sign in with {0}, or with Cloudflare if you are a member of the account. On an iPhone or iPad, add the page to the Home Screen and open it there.", p.email || ""),
+      heavy(p.hosted ? "2. If it asks, enter this code" : "2. Enter this code"), h("div.nums.code", { style: { "font-size": `${p.code.length > 6 ? 26 : 34}px` } }, spaced(p.code)), note("It works once, for ten minutes.")))
       : h("div.val", btn(p.devices.length ? "Connect another" : "Connect a phone or iPad", () => team("phone.code"), "go", { disabled: !p.online }), p.outdated ? btn("Update the phone app…", () => { own.renew = true; again(); }) : null),
-    p.devices.length ? card(p.devices.map((d) => h("div.line", h("span.what", `${d.name} ${d.id.slice(0, 4).toUpperCase()}`, h("small", (d.online ? T("Open now") : T("Last seen {0}", ago(d.seen))) + (d.push ? " · " + T("Gets notifications") : ""))), btn("Remove", () => team("phone.remove", { id: d.id }))))) : null,
-    more("phone", card(
-      flip("Phones may see this Mac's screen", "Only while you look at it. Your colleagues' own windows can always be watched.", p.screen, (ok) => team("phone.screen", { ok })),
-      p.screen ? flip("Phones may control this Mac", "Your own mouse and keyboard, from a paired phone or iPad, after you tap Control there. Anyone holding that unlocked device can then do what you can do here.", p.control, (ok) => team("phone.control", { ok })) : null),
-    !p.email ? null : p.hosted ? note("You use Colleo's server as {0}. What your phones see is sealed on this Mac first.", p.email)
-      : p.url ? note("You sign in at {0} as {1}. Everyone in your Cloudflare account can sign in too, with their Cloudflare login, and needs a code from this Mac to connect a device.", p.url.replace("https://", ""), p.email) : null,
-    p.hosted && p.url ? btn("Open my account page", () => post("link", { url: p.url + "/account" })) : null,
-    own.off ? h("div.val", h("span.faint", h("b", T("Turn off the phone and iPad app?")), " ", p.hosted ? T("All phones are disconnected and what they saw is deleted from the server. Your plan goes on until you cancel it on your account page.")
-      : T("All phones are disconnected and what they saw is deleted from the server. The empty server “{0}” stays in your Cloudflare account until you delete it there.", p.server || "colleo")), btn("Turn off", () => { own.off = false; team("phone.off"); }, "bad"), btn("Cancel", () => { own.off = false; again(); })) : btn("Turn off…", () => { own.off = true; again(); })),
+    p.devices.length ? card(p.devices.map((d) => h("div.line.device", h("i", sym(d.name === "iPad" ? "ipad" : d.name === "Browser" ? "globe" : "iphone", 17)), h("span.what", `${d.name} ${d.id.slice(0, 4).toUpperCase()}`, h("small", (d.online ? T("Open now") : T("Last seen {0}", ago(d.seen))) + (d.push ? " · " + T("Gets notifications") : ""))), btn("Remove", () => team("phone.remove", { id: d.id }))))) : null,
+    more("phone",
+      allow("Phones may see this Mac's screen", "Only while you look at it. Your colleagues' own windows can always be watched.", p.screen, (ok) => team("phone.screen", { ok })),
+      p.screen ? allow("Phones may control this Mac", "Your own mouse and keyboard, from a paired phone or iPad, after you tap Control there. Anyone holding that unlocked device can then do what you can do here.", p.control, (ok) => team("phone.control", { ok })) : null,
+      !p.email ? null : p.hosted ? note("You use Colleo's server as {0}. What your phones see is sealed on this Mac first.", p.email)
+        : p.url ? note("You sign in at {0} as {1}. Everyone in your Cloudflare account can sign in too, with their Cloudflare login, and needs a code from this Mac to connect a device.", p.url.replace("https://", ""), p.email) : null,
+      p.hosted && p.url ? btn("Open my account page", () => post("link", { url: p.url + "/account" })) : null,
+      btn("Turn off…", () => ask("Turn off the phone and iPad app?", p.hosted ? T("All phones are disconnected and what they saw is deleted from the server. Your plan goes on until you cancel it on your account page.")
+        : T("All phones are disconnected and what they saw is deleted from the server. The empty server “{0}” stays in your Cloudflare account until you delete it there.", p.server || "colleo"), "Turn off", () => team("phone.off")))),
   ];
 }
 
@@ -321,23 +323,23 @@ function memory() {
   const facts = S.facts || [], of = (f) => f.path.split("/")[0], open_ = keep("branches", new Set());
   const all = [...BRANCHES, ["", "More"]].map(([b, title]) => [b, title, facts.filter((f) => (b ? of(f) === b : !BRANCHES.some(([x]) => x === of(f))))]).filter(([, , f]) => f.length);
   const save = (f, v) => { own.edit = null; delete own.fact; team("memory.save", { id: f.path, text: v }); again(); };
-  const fact = (f) => h("div.fact", h("span.what", h("small", f.path.split("/").pop()), own.edit === f.id ? text("fact", f.value, (v) => save(f, v), { width: 380, button: true }) : h("div", f.value), f.evidence ? h("small", T("You said: “{0}”", f.evidence)) : null),
+  const fact = (f) => h("div.fact", h("span.what", h("small", f.path.split("/").pop()), own.edit === f.id ? text("fact", f.value, (v) => save(f, v), { width: 330, button: true, plain: true }) : h("div", f.value), f.evidence ? h("small.said_", T("You said: “{0}”", f.evidence)) : null),
     h("button", { onclick: () => { if (own.edit === f.id) return save(f, "fact" in own ? own.fact : f.value); own.edit = f.id; delete own.fact; again(); } }, T(own.edit === f.id ? "Save" : "Edit")),
     h("button", { onclick: () => team("memory.forget", { id: String(f.id) }) }, T("Forget")));
-  const branch = ([b, title, f]) => [h("button.branch" + (open_.has(b) ? ".open" : ""), { "aria-expanded": String(open_.has(b)), onclick: () => { if (!open_.delete(b)) open_.add(b); again(); } }, h("i", "▸"), h("span", T(title)), h("small.mono", String(f.length))), open_.has(b) ? f.map(fact) : null];
-  return [card(toggle("Remember me", "Only from your own words, kept on this Mac. Colleo sees the names and opens a part when a task needs it.", "memory")),
-    facts.length ? [h("div.cardbox.branches", all.map(branch)), h("button.faint" + (own.clear ? ".warn" : ""), { onclick: () => { if (own.clear) team("memory.clear"); own.clear = !own.clear; again(); } }, T(own.clear ? "Really forget everything?" : "Forget everything"))]
+  const branch = ([b, title, f]) => [h("button.branch" + (open_.has(b) ? ".open" : ""), { "aria-expanded": String(open_.has(b)), onclick: () => { if (!open_.delete(b)) open_.add(b); again(); } }, sym("arrowtriangle.right.fill", 8), h("span", T(title)), h("small.nums", String(f.length))), open_.has(b) ? f.map(fact) : null];
+  return [card(flip("Remember me", "Only from your own words, kept on this Mac. Colleo sees the names and opens a part when a task needs it.", S.values.memory, (on) => set("memory", on), ".sys.ours")),
+    facts.length ? [h("div.cardbox.branches", all.map(branch)), h("button.forget" + (own.clear ? ".warn" : ""), { onclick: () => { if (own.clear) team("memory.clear"); own.clear = !own.clear; again(); } }, T(own.clear ? "Really forget everything?" : "Forget everything"))]
       : note("Nothing yet. Say something like “From now on, answer in German” while you give Colleo a task.")];
 }
 
 const ROLES = [["none", "Shared", "Colleo may work and show its notes here."], ["mine", "Only mine", "Agents never click, look or show anything here."], ["dashboard", "Dashboard", "Your team’s page and chat fill this screen."],
-  ["wall", "Agents at work", "The windows agents work in, live and side by side."], ["control", "Tablet", "The tablet app, for touch and pen. A tablet you use as a second screen gets it by itself."]];
+  ["wall", "Agents at work", "The windows agents work in, live and side by side."], ["control", "iPad", "The tablet app, for touch and pen. A tablet you use as a second screen gets it by itself."]];
 function screens() {
   const all = S.screens;
   return [note(all.length < 2 ? "You have one screen, so you and Colleo share it. Connect another one to give each its own purpose. All of this is optional." : "Give each screen a purpose, or leave them shared. Colleo remembers a screen when you connect it again."),
-    all.length > 1 && S.sharedScreen ? h("p", { style: { margin: 0, "font-weight": "500" } }, T("No screen is shared, so agents work on {0}.", S.sharedScreen)) : null,
-    all.map((s) => h("div.cardbox.screen", h("div", h("b", s.name), h("small.mono", `${s.w} × ${s.h}`)),
-      all.length > 1 ? [segs(ROLES.map(([r, t]) => [r, t]), s.role, (r) => post("screen_role", { key: s.key, role: r })), note(ROLES.find(([r]) => r === s.role)[2])] : null))];
+    all.length > 1 && S.sharedScreen ? h("p.noneshared", T("No screen is shared, so agents work on {0}.", S.sharedScreen)) : null,
+    all.map((s) => h("div.cardbox.screen", h("div", sym(/ipad|tablet/i.test(s.name) ? "ipad.landscape" : "display", 14), h("b", s.name), h("small.nums", `${s.w} × ${s.h}`)),
+      all.length > 1 ? [segs(ROLES.map(([r, t]) => [r, t]), s.role, (r) => post("screen_role", { key: s.key, role: r }), null, {}, ".roles"), h("p.p125", T(ROLES.find(([r]) => r === s.role)[2]))] : null))];
 }
 
 const KEYS = { escape: "Esc", return: "Return", delete: "Backspace", forwarddelete: "Delete", pageup: "Page Up", pagedown: "Page Down", left: "←", right: "→", up: "↑", down: "↓" };
@@ -356,11 +358,12 @@ function clash(combo, key) {
   return used ? no("{0} is used by this Mac for {1}.", shown(combo), T(used)) : null;
 }
 
+const syskey = (title, act) => h("button.syskey", { onclick: act }, T(title));
 // The keys, "Change" to press others, "Remove" where an action may have none.
 function recorder(key, clearable) {
   const v = S.values[key], waits = own.record === key, wrong = own.wrong && own.wrong.key === key ? own.wrong : v ? clash(v, key) : null;
-  return h("span.recorder", h("span.val", h("span.keycap" + (waits ? ".wait" : ""), { "data-key": "record-" + key }, waits ? T("Press keys") : v ? shown(v) : T("None")),
-    btn(waits ? "Cancel" : "Change", () => { own.record = waits ? null : key; own.wrong = null; again(); }), clearable && v && !waits ? btn("Remove", () => { own.wrong = null; set(key, ""); }) : null), wrong ? h("small.warn", wrong.text) : null);
+  return h("span.recorder", h("span.val.six_", h("span.keycap.rec", { "data-key": "record-" + key }, waits ? T("Press keys") : v ? shown(v) : T("None")),
+    syskey(waits ? "Cancel" : "Change", () => { own.record = waits ? null : key; own.wrong = null; again(); }), clearable && v && !waits ? syskey("Remove", () => { own.wrong = null; set(key, ""); }) : null), wrong ? h("small.warn", wrong.text) : null);
 }
 document.addEventListener("keydown", (e) => {
   if (!own.record) { if (e.key === "Escape" && PAGE !== "setup") post("close"); return; }
@@ -379,35 +382,35 @@ document.addEventListener("keydown", (e) => {
 
 function shortcuts() {
   return [card(line("Push to talk (hold)", null, recorder("talk")), line("Open the Colleo bar", null, recorder("open", true)),
-    line("Emergency stop", null, S.stopKey ? h("span.keycap", S.stopKey) : [h("span.keycap", "Esc"), h("span.keycap", "Esc")]),
+    line("Emergency stop", null, S.stopKey ? h("span.keycap", S.stopKey) : h("span.val.tight", h("span.keycap", "esc"), h("span.keycap", "esc"))),
     line("Start or end a call", null, recorder("call", true)), line("Walkie-talkie to your team (hold)", null, recorder("walkie", true)), line("Alternate stop", null, recorder("stop", true))),
-  S.shortcutNote ? h("p.faint.warn", T(S.shortcutNote)) : null,
-  note(S.stopKey ? "On this desktop {0} stops everything: it does not let apps watch for Esc." : "Double-Esc always stops everything. The shortcuts of your desktop are skipped automatically.", S.stopKey || ""),
-  S.values.talk !== "ctrl+space" ? h("div", btn("Restore Ctrl + Space", () => set("talk", "ctrl+space"))) : null];
+  S.shortcutNote ? h("p.faint.warn.cap10", T(S.shortcutNote)) : null,
+  tiny(S.stopKey ? "On this desktop {0} stops everything: it does not let apps watch for Esc." : "Double-Esc always stops everything. The shortcuts of your desktop are skipped automatically.", S.stopKey || ""),
+  S.values.talk !== "ctrl+space" ? btn("Restore Ctrl + Space", () => set("talk", "ctrl+space")) : null];
 }
 
 const PANE = { general, model, safety, colleagues, phone, memory, screens, shortcuts };
 
 function settings(s) {
   const pane = keep("pane", s.pane || "general"), rare = PANES.findIndex(([p]) => p === pane) > 4 || own.rare;
-  const row = ([id, title]) => h("button" + (id === pane ? ".on" : ""), { onclick: () => { own.pane = id; post("pane", { id }); again(); } }, icon[ICONS[id]](), T(title));
+  const row = ([id, title]) => h("button" + (id === pane ? ".on" : ""), { "aria-current": id === pane ? "page" : null, onclick: () => { own.pane = id; post("pane", { id }); again(); } }, h("i", sym(ICONS[id], 13, id === pane ? "semibold" : "medium")), T(title));
   const [, title, sub] = PANES.find(([p]) => p === pane);
   return [
     h("div.side", h("div.brand", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("span", h("b", "Colleo"), h("small", T(STATUS[s.status])))),
-      h("nav", PANES.slice(0, 5).map(row), h("button", { style: { color: "var(--w-ink2)" }, onclick: () => { own.rare = !rare; again(); } }, icon.chevron(), T("More")), rare ? PANES.slice(5).map(row) : null),
-      h("div.foot", h("button", { onclick: () => post("setup") }, icon.again(), T("Setup wizard…")), h("small", T("Version {0}", s.version)))),
-    h("div.detail", h("header", h("h1", T(title)), h("p", T(sub))), h("div.panes", PANE[pane]())),
+      h("nav", PANES.slice(0, 5).map(row), h("button.rare" + (rare ? ".open" : ""), { "aria-expanded": String(!!rare), onclick: () => { own.rare = !rare; again(); } }, h("i", sym("chevron.right", 11, "semibold")), T("More")), rare ? PANES.slice(5).map(row) : null),
+      h("div.foot", h("button", { onclick: () => post("setup") }, sym("arrow.counterclockwise", 11.5, "medium"), T("Setup wizard…")), h("small", T("Version {0}", s.version)))),
+    h("div.detail", h("header", h("h1", T(title)), h("p", T(sub))), h("div.panes" + ({ colleagues: ".tight", memory: ".tight", shortcuts: ".tight", phone: ".wide_" }[pane] || ""), PANE[pane]())),
   ];
 }
 
 // ---- history
 
-const CLOCKS = [["see", "See", "var(--ink3)"], ["send", "Send", "color-mix(in srgb, var(--ink3) 50%, transparent)"], ["think", "Think", "var(--canopy)"], ["act", "Act", "var(--canopy-hi)"], ["app", "App", "var(--sky)"], ["check", "Check", "color-mix(in srgb, var(--sky) 45%, transparent)"]];
+const CLOCKS = [["see", "See", "var(--ink3)"], ["send", "Send", "color-mix(in srgb, var(--ink3) 50%, transparent)"], ["think", "Think", "var(--canopy)"], ["act", "Act", "color-mix(in srgb, var(--canopy-hi) 60%, transparent)"], ["app", "App", "var(--sky)"], ["check", "Check", "color-mix(in srgb, var(--sky) 45%, transparent)"]];
 const say = (x) => (x.detail ? T(x.text, x.detail) : T(x.text));
 const total = (x) => (x.clock ? CLOCKS.reduce((n, [k]) => n + (x.clock[k] || 0), 0) : 0);
 
 const lasted = (n) => (n < 10 ? `${n.toFixed(1)} s` : n < 60 ? `${Math.round(n)} s` : n < 3600 ? `${Math.round(n / 60)} min` : `${Math.round(n / 3600)} h`);
-const landed = (state) => h("i.landed." + state, state === "active" ? null : state === "done" ? "✓" : "✕");
+const landed = (state) => h("i.landed." + state, state === "active" ? null : state === "done" ? sym("checkmark", 7.5, "bold") : sym("xmark", 7, "bold"));
 
 function history(s) {
   const find = (own.find || "").trim().toLowerCase(), all = s.tasks.filter((t) => t.title.toLowerCase().includes(find)), here = document.documentElement.lang || "en";
@@ -420,16 +423,16 @@ function history(s) {
   const part = (x, k, color) => { const n = clock(x, k), held = k === "act" ? Math.min(n, x.waited || 0) : 0, w = (ms) => ({ width: `${(ms / wide) * 100}%` });
     return n ? [h("i", { style: { ...w(n - held), background: color, "min-width": "1.5px" } }), held ? h("i.held", { style: w(held) }) : null] : null; };
   return [
-    h("div.past", h("input.field", { "data-key": "find", placeholder: T("Search tasks"), "aria-label": T("Search tasks"), value: own.find || "", oninput: (e) => { own.find = e.target.value; again(); } }),
+    h("div.past", h("label.finds", sym("magnifyingglass", 12), h("input", { type: "search", "data-key": "find", placeholder: T("Search tasks"), "aria-label": T("Search tasks"), value: own.find || "", oninput: (e) => { own.find = e.target.value; again(); } })),
       h("div.list", ["Today", "Yesterday", "Earlier"].map((d) => { const some = all.filter((x) => day(x) === d); return some.length ? [h("h2", T(d)), some.map((x) => h("button.task" + (x === t ? ".on" : ""), { onclick: () => { own.run = x.run; again(); } }, landed(x.state === "active" || x.state === "done" ? x.state : "failed"), h("span", h("b", x.title), h("small", time(x))), h("span.mono", lasted(long(x)))))] : null; }))),
-    t ? h("div.detail.done", h("div.panes", h("header", h("h1", t.title), h("p", `${when(t)} ${time(t)} · ${T({ "dry-run": "Dry-run", background: "Background", drive: "Drive", guide: "Guide" }[t.mode] || t.mode)} · ${T("{0} actions", t.steps.length)} · ${long(t).toFixed(1)} s` + (waited ? T(", {0} s of it waiting for you", (waited / 1000).toFixed(1)) : ""))),
+    t ? h("div.detail.done", h("div.panes", h("header", h("h1", t.title), h("p.cap11", `${when(t)} ${time(t)} · ${T({ "dry-run": "Dry-run", background: "Background", drive: "Drive", guide: "Guide" }[t.mode] || t.mode)} · ${T("{0} actions", t.steps.length)} · ${long(t).toFixed(1)} s` + (waited ? T(", {0} s of it waiting for you", (waited / 1000).toFixed(1)) : ""))),
       t.notes.length ? h("div.sunken", t.notes.join(" ")) : null,
       h("div.clocks", { "aria-hidden": "true" }, CLOCKS.map(([, name, color]) => h("span", h("i", { style: { background: color } }), T(name))), h("span", h("i.held"), T("Waited for you"))),
       h("div", t.steps.map((x, i) => h("div.action", { role: "group", "aria-label": T("Action {0}, {1}, {2} seconds: think {3} milliseconds, act {4}", i + 1, say(x), (total(x) / 1000).toFixed(1), Math.round(clock(x, "think")), Math.round(clock(x, "act"))) },
-        h("span.mono.faint", String(i + 1)), h("span.what", h("span.mono", x.line), h("small", say(x))), h("b." + x.state, x.state === "done" ? "✓" : x.state === "failed" ? "✕" : "…"),
+        h("span.mono.faint", String(i + 1)), h("span.what", h("span.mono", x.line), h("small", say(x))), h("b." + x.state, sym(x.state === "failed" ? "xmark" : "checkmark", 9, "bold")),
         h("span.six", { title: CLOCKS.map(([k, n]) => `${T(n)} ${Math.round(clock(x, k))} ms`).join("  ") }, h("span", CLOCKS.map(([k, , color]) => part(x, k, color))), x.waited ? h("small", T("waited {0} s for you", (x.waited / 1000).toFixed(1))) : null),
         h("span.mono.sum", `${(total(x) / 1000).toFixed(2)} s`)))),
-      h("div.val", btn("Replay in Dry-run", () => post("replay", { run: t.run })), btn("Copy log", () => post("copy", { text: t.steps.map((x) => `${x.line}\t${(total(x) / 1000).toFixed(2)} s`).join("\n") })))))
+      h("div.val", btn("Replay in Dry-run", () => post("replay", { run: t.run }), "old"), btn("Copy log", () => post("copy", { text: t.steps.map((x) => `${x.line}\t${(total(x) / 1000).toFixed(2)} s`).join("\n") }), "old"))))
       : h("div.empty", T(find ? "No tasks match your search" : "No tasks yet")),
   ];
 }
@@ -438,11 +441,10 @@ function history(s) {
 function disclosure(s) {
   const app = s.values.captureMode === "app", c = s.consent;
   return [h("header", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("h1", T("Before Colleo starts"))),
-    h("p.selectable", s.disclosure), c && c.added && c.added !== c.recipients ? h("p", h("b", T("New since you last agreed: {0}.", c.added))) : null,
-    app ? [h("div.val", h("span.faint", T("App to share")), h("select.field", { "aria-label": T("App to share in Private mode"), style: { width: "200px" }, onchange: (e) => set("privateApp", e.target.value) },
-      h("option", { value: "" }, T("Pick an app")), [...new Set([s.values.privateApp, ...s.apps])].filter(Boolean).map((a) => h("option", { value: a, selected: a === s.values.privateApp }, a)))), h("p.faint", s.sharing)]
-      : note("Private mode sends only the windows of one app you pick."),
-    h("div.val", btn("I understand", () => post("agree", { ok: true }), "go", { disabled: !c }), small(app ? "Share the whole screen" : "Use Private mode instead", () => set("captureMode", app ? "screen" : "app")))];
+    h("p.selectable", s.disclosure), c && c.added && c.added !== c.recipients ? h("p.added", T("New since you last agreed: {0}.", c.added)) : null,
+    app ? [h("div.val", h("span.p2", T("App to share")), menu([["", T("Pick an app")], ...[...new Set([s.values.privateApp, ...s.apps])].filter(Boolean).map((a) => [a, a])], s.values.privateApp, (a) => set("privateApp", a), 200, { label: "App to share in Private mode" })), h("p.p2", s.sharing)]
+      : h("p.p2", T("Private mode sends only the windows of one app you pick.")),
+    h("div.val.last", btn("I understand", () => post("agree", { ok: true }), "old.go", { disabled: !c }), small(app ? "Share the whole screen" : "Use Private mode instead", () => set("captureMode", app ? "screen" : "app")))];
 }
 
 render = (s) => {
@@ -454,7 +456,7 @@ render = (s) => {
   root.classList.toggle("setup", PAGE === "setup");
   root.classList.toggle("before", PAGE === "disclosure");
   root.replaceChildren(...{ settings, setup, history, disclosure }[PAGE](s).flat(9).filter(Boolean));
-  if (PAGE === "disclosure") { const last = root.lastElementChild.getBoundingClientRect(); post("fit", { h: Math.ceil(last.bottom + 28) }); }
+  if (PAGE === "disclosure") { const last = root.lastElementChild.getBoundingClientRect(); post("fit", { h: Math.max(278, Math.ceil(last.bottom + 28)) }); }
   const lists = document.querySelectorAll(".panes, .mid, .list");
   if (own.pane === own.shownPane) scroll.forEach((y, i) => { if (lists[i]) lists[i].scrollTop = y; });
   own.shownPane = own.pane;

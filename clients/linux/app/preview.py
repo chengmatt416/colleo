@@ -2,7 +2,7 @@
 small in the corner, larger on a click, with Take over and Hand back
 (PiPWindow.swift)."""
 
-EDGE = 14  # around the card, for its shadow
+EDGE = 36  # around the card, for its shadow
 SMALL = (300, 220)
 
 

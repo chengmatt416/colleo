@@ -79,7 +79,7 @@ function teamSetup(st, tools, redo) {
           field("Name", "name", "For example Mia", "One word. You use it to talk to this colleague."),
           field("Good at", "role", "For example design and front end", "Colleo uses this to decide who does what."),
           row("Colour", h("div.dots8", Object.keys(TINTS).map((n) => h("button" + (c.color === n ? ".on" : ""), { "aria-label": T("Colour: {0}", n), title: T("Gives this colleague the colour {0}", n), "aria-pressed": String(c.color === n), style: { background: TINTS[n] }, onclick: () => put({ color: n }) })))),
-          row("Works with", h("span.segs", { role: "group" }, ENGINES.filter(([e]) => st.ready.includes(e)).map(([e, name]) => h("button" + (c.engine === e ? ".on" : ""), { "aria-pressed": String(c.engine === e), onclick: () => put({ engine: e }) }, name))),
+          row("Works with", pills(T("Works with"), ENGINES.filter(([e]) => st.ready.includes(e)), c.engine, (e) => put({ engine: e })),
             h("small", T("Reads the project folder and sends what the work needs to {0}, through your own account.", COMPANIES[c.engine] || T("its maker")))),
           h("div.val", h("button.btn", { title: T("Puts this colleague in your team and goes to the next one"), disabled: !!why, onclick: () => { hiring = null; post("team_hire", { colleague: { ...c, name: c.name.trim() } }); redo(); } }, c.name ? T("Add {0}", c.name) : T("Add")), h("small", why)))) : null,
     st.problem ? h("p.warn", st.problem) : null);
@@ -89,9 +89,23 @@ function teamSetup(st, tools, redo) {
 
 const card = (...kids) => h("div.cardbox", kids);
 const btn = (title, act, kind = "", o = {}) => h("button.btn" + (kind ? "." + kind : ""), { onclick: act, ...o }, T(title));
-const tag = (on, yes, no) => h("span.tagged" + (on ? ".on" : ""), on ? "✓ " : "", T(on ? yes : no));
+const tag = (on, yes, no) => h("span.tagged" + (on ? ".on" : ""), sym(on ? "checkmark.circle.fill" : "circle", 12, "semibold"), T(on ? yes : no));
 const small = (title, act, o) => h("button.linkish", { onclick: act, ...o }, T(title));
-const spin = () => h("i.spin", { "aria-hidden": "true" });
+const spin = (size = 16) => h("i.spin", { "aria-hidden": "true", style: { "--s": `${size}px` } }, Array.from({ length: 8 }, (_, i) => h("i", { style: { "--i": i } })));
+const mini = (size, kind = "cursor", status = null) => h("span.miniorb" + (status ? ".marked" : "") + (kind === "check" ? ".done" : ""), { style: { "--d": `${size}px`, "--status": status || "none" } }, icon[kind === "check" ? "confirm" : kind](kind === "check" ? (size * .44 - 2) * .913 : size * .44, kind === "check" ? 1.9 : 1.5));
+
+// Two or three ways, the chosen one with a check mark (OBSegments).
+const pills = (label, options, value, act) => h("span.pills", { role: "group", "aria-label": T(label) }, options.map(([v, title]) => h("button" + (v === value ? ".on" : ""), { "aria-pressed": String(v === value), "aria-label": T("{0}: {1}", T(label), T(title)), title: T("Choose {0} for {1}", T(title), T(label).toLowerCase()), onclick: () => act(v) }, v === value ? sym("checkmark", 10, "bold") : null, T(title))));
+// A question over the whole window, with the system's own look (confirmationDialog).
+function ask(title, text, yes, act) {
+  const shut = () => { box.remove(); document.removeEventListener("keydown", key, true); };
+  const key = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); shut(); } };
+  const no = h("button", { onclick: shut }, T("Cancel"));
+  const box = h("div.asks", { role: "alertdialog", "aria-label": T(title) }, h("div", h("img", { src: "colleo://ui/icon.svg", alt: "" }), h("b", T(title)), h("p", text), h("button.bad", { onclick: () => { shut(); act(); } }, T(yes)), no));
+  (document.querySelector(".framed") || document.body).append(box);
+  document.addEventListener("keydown", key, true);
+  no.focus();
+}
 
 let looked = false;
 const TOOLS = [["claude", "Claude Code", "Claude account"], ["codex", "Codex", "ChatGPT account"], ["antigravity", "AGY", "Google account"]];
@@ -101,6 +115,6 @@ function toolList(only) {
   return [card(TOOLS.filter(([cli]) => !only || only.includes(cli)).map(([cli, name, account]) => {
     const at = S.accounts[cli], busy = S.settingUp === cli, needs = { missing: "Set up", "signed-out": "Sign in" }[at];
     const say = busy ? T("Finish in the Terminal window that opened. Colleo notices when it is done.") : T(at === "missing" ? "Works with your {0}. Not on this Mac yet." : at === "signed-out" ? "Sign in with your {0}." : "Works with your {0}.", T(account));
-    return h("div.line", h("span.what", name, h("small", say)), h("span.val", busy ? [spin(), small("Cancel", () => post("tool_cancel"), { title: T("Stops waiting for {0}", name) })] : !at ? h("small.faint", T("Checking")) : needs ? btn(needs, () => post("tool", { cli }), "", { disabled: !!S.settingUp, "aria-label": T(needs === "Set up" ? "Set up {0}" : "Sign in to {0}", name), title: T("Opens Terminal, where {0} is installed if needed and signs you in", name) }) : tag(true, "Ready")));
-  })), S.setupProblem ? h("p.faint.warn", S.setupProblem) : null];
+    return h("div.line.toolrow", h("span.what", h("b", name), h("small", say)), h("span.val", busy ? [spin(), h("button.quiet", { onclick: () => post("tool_cancel"), title: T("Stops waiting for {0}", name) }, T("Cancel"))] : !at ? h("span.p2", T("Checking")) : needs ? btn(needs, () => post("tool", { cli }), "", { disabled: !!S.settingUp, "aria-label": T(needs === "Set up" ? "Set up {0}" : "Sign in to {0}", name), title: T("Opens Terminal, where {0} is installed if needed and signs you in", name) }) : tag(true, "Ready")));
+  })), S.setupProblem ? h("p.p2.warn.under8", S.setupProblem) : null];
 }

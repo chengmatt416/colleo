@@ -6,7 +6,8 @@
 
 const PAGE = location.hash.slice(1);
 const root = h("div.team." + PAGE);
-document.body.append(root);
+if (["dashboard", "chat", "meeting"].includes(PAGE)) frame(root, { zooms: true });
+else document.body.append(root);
 const again = () => S && render(S);
 const team = (action, more) => post("team", { action, ...more });
 const lang = () => document.documentElement.lang || "en";
@@ -140,7 +141,7 @@ function composer(key, o) {
     list.length ? h("div.names", { "data-id": "names" }, list.map((n, i) => {
       const x = o.names.find((y) => y.name === n);
       return h("button" + (i === at ? ".on" : ""), { "data-id": n, onmousedown: (e) => { e.preventDefault(); choose(n); }, onmouseenter: () => { if (c.picked !== i) { c.picked = i; again(); } } },
-        x ? orb(x.color, 26) : h("i.many", icon.team()), h("b", x ? n : T("Everyone")), h("small", x ? x.role || "" : T("The whole team")));
+        x ? orb(x.color, 26) : h("i.many", sym("person.2", 13, "medium")), h("b", x ? n : T("Everyone")), h("small", x ? x.role || "" : T("The whole team")));
     })) : null,
     S.problem ? h("p.why", { "data-id": "why" }, S.problem) : null,
     h("div.writes", { "data-id": "writes" },
@@ -545,7 +546,7 @@ function meeting() {
     return h("div", { "data-id": id }, orb(color(id), talks ? 150 : 84, talks ? "talking" : turn ? "thinking" : "calm"), h("b", nameOf(id)), h("small", T(talks ? "Speaking" : turn ? "Thinking" : "Work paused")));
   })), h("p.said2" + (live && S.caption ? ".on" : ""), live && S.caption ? S.caption : say),
   live && S.problem ? h("p.why2", S.problem) : null,
-  live ? h("div.controls", { "data-id": "controls" }, h("button.glass.micb" + (S.muted || !S.listens ? ".off" : "") + (S.hearing ? ".hears" : ""), { "aria-label": T(S.muted ? "Unmute" : "Mute"), title: T(S.muted ? "Unmute" : "Mute"), disabled: !S.listens, onclick: () => post("meeting_mute") }, icon.mute(S.muted || !S.listens)),
+  live ? h("div.controls", { "data-id": "controls" }, h("button.glass.micb" + (S.muted || !S.listens ? ".off" : "") + (S.hearing ? ".hears" : ""), { "aria-label": T(S.muted ? "Unmute" : "Mute"), title: T(S.muted ? "Unmute" : "Mute"), disabled: !S.listens, onclick: () => post("meeting_mute") }, sym(S.muted || !S.listens ? "mic.slash.fill" : "mic.fill", 15, "semibold")),
     h("input.glass", { "data-id": "type", placeholder: T("Or type…"), "aria-label": T("Or type…"), onkeydown: send }), teamBtn("End meeting", () => team("meeting.end"))) : null),
   h("div.minutes", { "data-id": "minutes" }, h("h3", T(live ? "Decided so far" : "What you decided")),
     m.state === "minutes" ? h("p", h("i.spin"), " ", T("Writing the notes…")) : m.decisions.length ? null : h("p", T(live ? "Nothing yet" : "Nothing")),
@@ -599,11 +600,11 @@ function walkie() {
   if (!w) return null;
   return h("div.glass.radio", { "data-hit": true }, w.who ? orb(color(w.who), 32, w.mine ? "calm" : "talking") : mark("M12 12h.01M8.5 15.5a5 5 0 0 1 0-7M15.500 8.5a5 5 0 0 1 0 7M5.600 18.400a9 9 0 0 1 0-12.800M18.400 5.600a9 9 0 0 1 0 12.800", 26, 2), h("span", w.text), w.mine && !w.who ? h("div.waves", [0.5, 0.9, 0.7, 1, 0.6].map((k) => h("i", { style: { "--k": String(k) } }))) : null);
 }
-const frame = () => { const f = S.frame; return f ? [h("i.edge" + (f.paused ? ".paused" : ""), { style: { "--c": f.who ? TINTS[color(f.who)] || TINTS.slate : "var(--canopy)" } }), h("div.glass.notice", f.who ? orb(color(f.who), 26, f.paused ? "calm" : "thinking") : null, f.paused ? T("Paused. The mouse is yours.") : T("{0} is using your screen. Touch the mouse to pause.", f.who ? nameOf(f.who) : "Colleo"))] : null; };
+const borrowed = () => { const f = S.frame; return f ? [h("i.edge" + (f.paused ? ".paused" : ""), { style: { "--c": f.who ? TINTS[color(f.who)] || TINTS.slate : "var(--canopy)" } }), h("div.glass.notice", f.who ? orb(color(f.who), 26, f.paused ? "calm" : "thinking") : null, f.paused ? T("Paused. The mouse is yours.") : T("{0} is using your screen. Touch the mouse to pause.", f.who ? nameOf(f.who) : "Colleo"))] : null; };
 
 // ---- drawing
 
-const VIEWS = { dashboard, chat, meeting, wall, island, bubbles, walkie, frame };
+const VIEWS = { dashboard, chat, meeting, wall, island, bubbles, walkie, frame: borrowed };
 let lastPlace = null, lastTalk = "", played = null;
 render = (s) => {
   motion.feel = FEELS[s.feel] || FEELS.showy;

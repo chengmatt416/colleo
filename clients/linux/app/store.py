@@ -26,7 +26,6 @@ DEFAULTS = {
     "confirmRisky": False,  # Auto mode, as on the Mac
     "smartSafety": True,  # a model on this computer names what a step does (judge.py)
     "countdown": 120,
-    "showCompanion": True,
     "dismissOnSubmit": True,
     "speed": 0.5,
     "drawingOn": True,

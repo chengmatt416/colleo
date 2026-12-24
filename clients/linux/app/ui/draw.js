@@ -1,7 +1,7 @@
 "use strict";
-// Drawings over the screen, the companion, the plan's sticky note and the live
+// Drawings over the screen, where Colleo acted, the plan's sticky note and the live
 // preview (DrawLayer.swift, BuddyViews.swift, PlanViews.swift). The page to be
-// is in the address: #draw, #companion, #note, #preview, #hands.
+// is in the address: #draw, #ripple, #note, #preview, #hands.
 
 const PAGE = location.hash.slice(1);
 const root = h("div");
@@ -10,11 +10,10 @@ document.body.append(root);
 // ---- drawings
 
 const COLORS = { red: "#ff3b30", orange: "#ff9500", yellow: "#ffcc00", green: "#34c759", mint: "#00c7be", teal: "#30b0c7", cyan: "#32ade6", blue: "#007aff", indigo: "#5856d6", purple: "#af52de", pink: "#ff2d55", brown: "#a2845e", gray: "#8e8e93", white: "#ffffff", black: "#000000" };
-const GLYPHS = { "star.fill": "★", star: "☆", checkmark: "✓", "checkmark.circle.fill": "✓", xmark: "✕", "exclamationmark.triangle.fill": "⚠", "exclamationmark.triangle": "⚠", "info.circle": "ℹ", "info.circle.fill": "ℹ", lightbulb: "💡", "lightbulb.fill": "💡", "heart.fill": "♥", "flag.fill": "⚑", "questionmark.circle": "?", "arrow.right": "→", "arrow.left": "←", "arrow.up": "↑", "arrow.down": "↓", "hand.point.right.fill": "☞", "cursorarrow.click": "➤", "gearshape": "⚙", "gearshape.fill": "⚙", "magnifyingglass": "⌕", "folder.fill": "🗀", "trash.fill": "🗑" };
 const canopy = () => getComputedStyle(document.documentElement).getPropertyValue("--canopy").trim();
 const colorOf = (i) => COLORS[i.color] || i.color || canopy();
 const born = new Map();
-let layer, cards = new Map(), frame = 0;
+let layer, cards = new Map(), drawing = 0;
 
 const opacity = (i, t) => Math.min(1, t / 0.15) * (i.left === null ? 1 : Math.min(1, Math.max(0, (i.left - t + 0.8) / 0.8)));
 function progress(i, t) {
@@ -70,7 +69,7 @@ function trace(c, points, k) {
   }
 }
 
-const LABEL = "600 12.5px Ubuntu, system-ui, 'Noto Sans CJK TC', sans-serif", TEXT = LABEL.replace("12.5", "15");
+const SANS = "Inter, 'Noto Sans CJK TC', system-ui, sans-serif", LABEL = `600 12.5px ${SANS}`, TEXT = LABEL.replace("12.5", "15");
 const ruler = document.createElement("canvas").getContext("2d");
 const wide = (text, font) => { ruler.font = font; return Math.ceil(ruler.measureText(text).width); };
 const inside = ([x, y, w, k], [px, py]) => px >= x && py >= y && px < x + w && py < y + k;
@@ -79,7 +78,7 @@ const screenOf = (i) => S.screens.find((s) => inside(s, i.anchor || S.pointer)) 
 
 // A label's frame, its top in the middle of `at`, kept on the display.
 function labelRect(i, text, at, glyph = i.icon) {
-  const w = Math.min(420, wide(text, LABEL)) + 38 + (GLYPHS[glyph] ? 18 : 0), k = 23, [x, y, sw, sh] = screenOf(i);
+  const w = Math.min(420, wide(text, LABEL)) + 38 + (SYMBOLS[glyph] ? 18 : 0), k = 23, [x, y, sw, sh] = screenOf(i);
   return [Math.max(x + 4, Math.min(x + sw - w - 4, at[0] - w / 2)), Math.max(y + 4, Math.min(y + sh - k - 4, at[1])), w, k];
 }
 
@@ -92,7 +91,7 @@ function labelAt(i) {
   }
   if (i.shape === "step") {
     const [x, y] = i.anchor, left = x - 19 - w / 2;
-    return [(left - w / 2 >= sx + 8 ? left : x + 19 + w / 2) + (GLYPHS[i.icon] ? 9 : 0), y - k / 2];
+    return [(left - w / 2 >= sx + 8 ? left : x + 19 + w / 2) + (SYMBOLS[i.icon] ? 9 : 0), y - k / 2];
   }
   const [x, y, rw, rh] = i.rect, side = x + rw + 10 + w / 2;
   if (side + w / 2 <= sx + sw - 8) return [side, y + rh / 2 - k / 2];
@@ -100,7 +99,7 @@ function labelAt(i) {
 }
 
 function pill(c, i, [left, top, w, k], glyph = i.icon) {
-  const color = colorOf(i), mark = GLYPHS[glyph];
+  const color = colorOf(i), mark = SYMBOLS[glyph];
   c.save();
   Object.assign(c, { shadowColor: "rgba(0,0,0,.25)", shadowBlur: 8, shadowOffsetY: 2, fillStyle: color });
   c.beginPath(); c.roundRect(left, top, w, k, k / 2); c.fill();
@@ -108,17 +107,33 @@ function pill(c, i, [left, top, w, k], glyph = i.icon) {
   Object.assign(c, { strokeStyle: "rgba(255,255,255,.85)", lineWidth: 1 });
   c.stroke();
   brand(c, left + 15, top + k / 2, "#fff", color);
-  Object.assign(c, { font: LABEL, fillStyle: "#fff", textAlign: "center", textBaseline: "middle" });
-  if (mark) c.fillText(mark, left + 35, top + k / 2 + 0.5);
-  c.textAlign = "left";
+  if (mark) stamp(c, glyph, left + 28, top + k / 2 - 7);
+  Object.assign(c, { font: LABEL, fillStyle: "#fff", textAlign: "left", textBaseline: "middle" });
   c.fillText(i.text, left + (mark ? 46 : 28), top + k / 2 + 0.5, 420);
+}
+
+// A white symbol, 14 points wide and high.
+const stamps = {};
+function stamp(c, name, x, y) {
+  if (!stamps[name]) {
+    const e = sym(name, 13, "medium");
+    e.setAttribute("xmlns", NS);
+    e.setAttribute("color", "#fff");
+    e.setAttribute("preserveAspectRatio", "none");
+    e.setAttribute("width", 56);
+    e.setAttribute("height", 56);
+    stamps[name] = new Image();
+    stamps[name].onload = () => { if (!drawing) drawing = requestAnimationFrame(paint); };
+    stamps[name].src = "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(e));
+  }
+  if (stamps[name].complete) c.drawImage(stamps[name], x, y, 14, 14);
 }
 
 // Colleo's own mark: a drawing never passes for the app under it.
 function brand(c, x, y, disc, ink) {
   c.fillStyle = disc;
   c.beginPath(); c.arc(x, y, 7, 0, 7); c.fill();
-  Object.assign(c, { font: "800 9.5px Ubuntu, system-ui, sans-serif", fillStyle: ink, textAlign: "center", textBaseline: "middle" });
+  Object.assign(c, { font: `800 9.5px ${SANS}`, fillStyle: ink, textAlign: "center", textBaseline: "middle" });
   c.fillText("F", x, y + 0.5);
 }
 
@@ -133,7 +148,7 @@ function one(c, i, t) {
     c.restore();
     Object.assign(c, { strokeStyle: "#fff", lineWidth: 2 });
     c.stroke();
-    Object.assign(c, { font: `700 ${13 * s}px Ubuntu, system-ui, sans-serif`, fillStyle: "#fff", textAlign: "center", textBaseline: "middle" });
+    Object.assign(c, { font: `700 ${13 * s}px ${SANS}`, fillStyle: "#fff", textAlign: "center", textBaseline: "middle" });
     c.fillText(String(i.step || 1), x, y + 0.5);
     if (i.text && k > 0.5) pill(c, i, labelRect(i, i.text, labelAt(i)));
     return;
@@ -245,7 +260,7 @@ function point(at) {
   if (id === hover) return;
   hover = id;
   touchable();
-  if (!frame) frame = requestAnimationFrame(paint);
+  if (!drawing) drawing = requestAnimationFrame(paint);
 }
 
 function closeButton(c, [x, y, w]) {
@@ -299,14 +314,12 @@ function connector(c, i, t) {
 }
 
 function callout(i) {
-  const answer = i.shape === "answer", mark = GLYPHS[i.icon], color = colorOf(i);
-  const bubble = svg("0 0 24 24", 13, 13, "M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z", 1, "fill");
-  const small = (d, w = 2.2) => svg("0 0 24 24", 11, 11, d, w);
-  const copy = h("button.mini", { title: T("Copy the answer"), "aria-label": T("Copy the answer") }, small("M9 8h11v12H9ZM5 16V4h11"), T("Copy"));
-  copy.onclick = (e) => { e.stopPropagation(); post("copy", { text: i.text.trim() }); copy.replaceChildren(small("M4 12l6 6L20 6", 3), T("Copied")); };
-  const e = h("div.sheet.glass.solid-edge" + (answer ? ".answer" : ""), { role: answer ? "group" : "note", "aria-label": answer ? T("Colleo's answer") : T("Colleo note: {0}", i.text), style: { "--accent": color } },
-    h("header", h("i.sign", mark || bubble), h("span", "Colleo"),
-      answer ? [copy, h("button.mini", { title: T("Dismiss the answer (Esc)"), "aria-label": T("Dismiss the answer (Esc)") }, small("M5 5L19 19M19 5L5 19", 3))] : null),
+  const answer = i.shape === "answer", color = colorOf(i), name = SYMBOLS[i.icon] ? i.icon : "text.bubble.fill";
+  const copy = h("button.cardkey", { title: T("Copy the answer"), "aria-label": T("Copy the answer") }, sym("doc.on.doc", 10, "bold"), T("Copy"));
+  copy.onclick = (e) => { e.stopPropagation(); post("copy", { text: i.text.trim() }); copy.replaceChildren(sym("checkmark", 10, "bold"), T("Copied")); };
+  const e = h("div.sheet.floating" + (answer ? ".answer" : ""), { role: answer ? "group" : "note", "aria-label": answer ? T("Colleo's answer") : T("Colleo note: {0}", i.text), style: { "--accent": color } },
+    h("header", h("i.sign", sym(name, answer ? 12 : 11, "semibold")), h("span", "Colleo"),
+      answer ? [copy, h("button.cardkey.only", { title: T("Dismiss the answer (Esc)"), "aria-label": T("Dismiss the answer (Esc)") }, sym("xmark", 10, "bold"))] : null),
     h("div.body", answer ? markdown(i.text) : i.text.split("\n").map((l) => h("div", l))));
   if (answer) e.onclick = () => post("drop", { id: i.id });
   root.append(e);
@@ -319,7 +332,7 @@ function settle(i) {
 }
 
 function paint() {
-  frame = 0;
+  drawing = 0;
   const d = devicePixelRatio, c = layer.getContext("2d"), now = performance.now() / 1000;
   if (layer.width !== innerWidth * d || layer.height !== innerHeight * d) { layer.width = innerWidth * d; layer.height = innerHeight * d; }
   c.setTransform(d, 0, 0, d, 0, 0);
@@ -336,7 +349,7 @@ function paint() {
   const over = closing();
   if (over) closeButton(c, closeRect(over));
   touchable();
-  if (moving) frame = requestAnimationFrame(paint);
+  if (moving) drawing = requestAnimationFrame(paint);
 }
 
 const PAGES = {
@@ -359,27 +372,11 @@ const PAGES = {
     for (const [id, e] of cards) if (!ids.has(id)) { e.remove(); cards.delete(id); }
     for (const id of born.keys()) if (!ids.has(id)) born.delete(id);
     if (!ids.has(hover)) hover = null;
-    if (!frame) frame = requestAnimationFrame(paint);
+    if (!drawing) drawing = requestAnimationFrame(paint);
   },
 
-  companion(s) {
-    const state = s.orb, hold = ["waiting", "paused"].includes(state);
-    const [a, b] = hold ? ["var(--hold)", "var(--hold-deep)"] : state === "error" ? ["var(--cutaway)", "var(--cutaway)"] : ["var(--canopy-hi)", "var(--canopy-deep)"];
-    const drop = h("div.drop" + (hold ? ".hold" : state === "error" ? ".error" : ""));
-    // A circle with a tangent point at (3, 3), which is where it points.
-    drop.innerHTML = `<svg viewBox="0 0 28 28" width="28" height="28"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop class="a" offset="0"/><stop class="b" offset="1"/></linearGradient></defs><path d="M3 3L18.43 7.34A9 9 0 1 1 7.34 18.43Z" fill="url(#g)" stroke="rgba(255,255,255,.95)" stroke-width="1.6"/><ellipse cx="12.5" cy="12.5" rx="4.5" ry="3" transform="rotate(-45 12.5 12.5)" fill="rgba(255,255,255,.35)" stroke="none"/></svg>`;
-    drop.style.setProperty("--a", a);
-    drop.style.setProperty("--b", b);
-    if (state === "listening") drop.append(h("span.pulse"));
-    if (hold || state === "done" || state === "error") {
-      const m = h("span", { style: { position: "absolute", left: "11px", top: "9.5px", color: "#fff", font: "800 9.5px Ubuntu, system-ui" } }, hold ? "❚❚" : state === "done" ? "✓" : "!");
-      drop.append(m);
-    }
-    const dot = hold ? "var(--hold)" : state === "error" ? "var(--cutaway)" : state === "done" ? "var(--landed)" : "var(--canopy)";
-    const label = s.pointing || (s.orb === "idle" ? "" : s.doing);
-    root.classList.toggle("flip", !!s.flip);
-    root.replaceChildren(drop, label ? h("div.namepill.glass", h("span.state", { style: { background: dot } }), h("span", { style: { overflow: "hidden", "text-overflow": "ellipsis" } }, label)) : "");
-  },
+  // Where Colleo acted (OverlayRootView).
+  ripple() { root.replaceChildren(h("i.ripple")); },
 
   note(s) {
     if (s.project) return projectNote(s);
@@ -395,19 +392,20 @@ const PAGES = {
     const shown = p.steps.slice(from, from + 8), after = p.steps.length - from - shown.length;
     const boxed = "M10 16Q48 7 86 12Q93 50 88 90Q50 97 8 92Q5 52 12 10";
     const pen = { done: "M24 48Q38 60 46 76Q66 22 110 -10", failed: "M26 28Q54 48 74 76M74 26Q46 54 24 76", skipped: "M26 54Q50 47 74 50", active: "M24 52Q50 47 74 51M54 31Q68 40 75 51Q67 62 53 72" };
-    root.replaceChildren(h("div.note", { "data-hit": true, title: p.title, "aria-label": T("Plan progress: {0}, {1}", p.title, status) }, h("header", h("span", p.title), h("small", status)),
+    const over = ["done", "failed", "skipped"], busy = ["running", "fixing", "waiting"].includes(p.state);
+    root.replaceChildren(h("div.note", { "data-hit": true, title: p.title, "aria-label": T("Plan progress: {0}, {1}", p.title, status) }, h("header", h("span.two", p.title), h("small", status)),
       from ? h("small", T("{0} earlier", from)) : null,
-      shown.map((x) => h("div", h("div.item." + x.status, svg("0 0 100 100", 12, 12, [boxed, ...(pen[x.status] ? [pen[x.status]] : [])], 11), h("span" + (["done", "failed", "skipped"].includes(x.status) ? ".gone" : x.status === "active" ? ".active" : ""), x.title), ["fix", "added"].includes(x.origin) ? h("small", `(${T(x.origin)})`) : null),
-        x.status === "active" ? (x.details || []).slice(0, 6).map((d) => h("div.sub", (d.done ? "✓ " : "– ") + d.text)) : null)),
-      after > 0 ? h("small", T("{0} more", after)) : null, p.note ? h("div.sub", p.note) : null));
+      shown.map((x) => h("div.job", h("div.item." + x.status, svg("0 0 100 100", 12, 12, [boxed, ...(pen[x.status] ? [pen[x.status]] : [])], 11.7), h("span.two" + (over.includes(x.status) ? ".gone" : x.status === "active" ? ".active" : ""), x.title), ["fix", "added"].includes(x.origin) ? h("small", `(${T(x.origin)})`) : null),
+        x.status === "active" ? (x.details || []).slice(0, 6).map(jot) : null)),
+      after > 0 ? h("small", T("{0} more", after)) : null, p.note && busy ? h("div.aside.two", p.note) : null));
     rects();
   },
 
   // A phone has the mouse and keyboard, with a way to end it (HandsPill.swift).
   hands(s) {
-    root.replaceChildren(h("div.hands.glass", { "data-hit": true, role: "status", onmousedown: (e) => { if (e.button === 0 && !e.target.closest("button")) post("drag"); } },
-      s.name === "iPad" ? svg("0 0 24 24", 17, 17, "M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM10 18h4") : icon.device(),
-      h("span", T("{0} controls this Mac", s.name)), h("button.btn", { onclick: () => post("hands_stop") }, T("Stop"))));
+    root.replaceChildren(h("div.hands", { "data-hit": true, role: "status", onmousedown: (e) => { if (e.button === 0 && !e.target.closest("button")) post("drag"); } },
+      sym(s.name === "iPad" ? "ipad" : "iphone", 14, "medium"),
+      h("span", T("{0} controls this Mac", s.name)), btn("Stop", () => post("hands_stop"))));
     rects();
   },
 
@@ -417,18 +415,19 @@ const PAGES = {
     rects();
   },
 };
+const jot = (d) => h("div.sub", h("i", d.done ? "✓" : "–"), h("span.two" + (d.done ? ".gone" : ""), d.text));
 // The project the team works on (ProjectNoteView).
 function projectNote({ project: p, others, people }) {
   const rows = 7, of = (id) => people.find((x) => x.id === id) || {}, name = (id) => of(id).name || "Colleo";
   const at = p.steps.findIndex((x) => x.status !== "done");
   const from = p.steps.length > rows ? Math.min(Math.max(0, (at < 0 ? p.steps.length : at) - 1), p.steps.length - rows) : 0;
   const after = p.steps.length - from - rows, done = p.steps.filter((x) => x.status === "done").length;
-  root.replaceChildren(h("div.note.wide", { "data-hit": true }, h("header", h("span", p.title), h("small", p.state === "paused" ? T("Paused") : p.state === "ready" ? T("All done") : T("{0} of {1}", done, p.steps.length))),
-    from ? h("small.sub", T("{0} done before", from)) : null,
-    p.steps.slice(from, from + rows).map((x) => h("div", h("div.item", orb(of(x.who).color, 17, "calm", { still: true }), h("span" + (x.status === "done" ? ".gone" : x.status === "working" ? ".active" : ""), x.title)),
-      x.status === "working" ? (x.details || []).slice(0, 6).map((d) => h("div.sub", d.done ? "✓ " : "– ", h("span" + (d.done ? ".gone" : ""), d.text))) : null)),
-    after > 0 ? h("small.sub", T("{0} more", after)) : null,
-    p.asks.slice(0, 2).map((a) => h("div.urgent", T("{0} asks: {1}", name(a.who), a.prompt))),
+  root.replaceChildren(h("div.note.wide", { "data-hit": true }, h("header", h("span.two", p.title), h("small", p.state === "paused" ? T("Paused") : p.state === "ready" ? T("All done") : T("{0} of {1}", done, p.steps.length))),
+    from ? h("small", T("{0} done before", from)) : null,
+    p.steps.slice(from, from + rows).map((x) => h("div.job", h("div.item", orb(of(x.who).color, 17, "calm", { still: true }), h("span.two" + (x.status === "done" ? ".gone" : x.status === "working" ? ".active" : ""), x.title)),
+      x.status === "working" ? (x.details || []).slice(0, 6).map(jot) : null)),
+    after > 0 ? h("small", T("{0} more", after)) : null,
+    p.asks.slice(0, 2).map((a) => h("div.urgent.two", T("{0} asks: {1}", name(a.who), a.prompt))),
     others.map((o) => h("div.other", h("span", o.title), h("small" + (o.asks.length ? ".urgent" : ""), o.asks.length ? T("needs you") : `${Math.round(o.progress * 100)}%`))),
     p.state === "ready" ? h("div.urgent", T("Your turn: look, then merge")) : null));
   rects();
