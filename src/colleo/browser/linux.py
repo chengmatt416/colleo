@@ -106,7 +106,9 @@ def listens(pid: int, port: int | None) -> bool:
 
 def ardia() -> str | None:
     """The Ardia the user installed: the package, Arch's, or one they put on their path."""
-    return next((p for p in ("/usr/bin/ardia", "/usr/lib/ardia/bin/ardia") if os.access(p, os.X_OK)), None) or shutil.which("ardia")
+    return next(
+        (p for p in ("/usr/bin/ardia", "/usr/lib/ardia/bin/ardia") if os.access(p, os.X_OK)), None
+    ) or shutil.which("ardia")
 
 
 def start(exe: str) -> None:

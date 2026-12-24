@@ -193,7 +193,17 @@ impl<P: Post> SystemInput<P> {
         for (plain, run) in runs(text) {
             if plain || !self.out.insert(&run)? {
                 for op in ops(&[PlannedEvent::Unicode { text: run }])? {
-                    self.out.op(op)?;
+                    let up = match op {
+                        Op::Key { keysym, .. } => Some(Op::Key { keysym, press: false }),
+                        _ => None,
+                    };
+                    if let Err(e) = self.out.op(op) {
+                        // It may have gone down all the same: a letter left down repeats for ever.
+                        if let Some(up) = up {
+                            let _ = self.out.op(up);
+                        }
+                        return Err(e);
+                    }
                 }
             }
         }
@@ -445,6 +455,28 @@ mod tests {
         // The whole screen is shared: there is no one window to be in front.
         assert!(input.post(&down_at(2.0), Mode::Drive, None).is_ok());
         assert!(input.release_all().is_ok(), "letting go never waits for a window");
+    }
+
+    #[test]
+    fn a_letter_whose_post_failed_is_let_go_of_and_nothing_more_is_typed() {
+        let key = |keysym, press| Op::Key { keysym, press };
+        // The answer to going down gets lost, then the one to coming up.
+        for (fail, posted) in [
+            (2, vec![key(0x64, true), key(0x64, false), key(0x6f, false)]),
+            (
+                3,
+                vec![key(0x64, true), key(0x64, false), key(0x6f, true), key(0x6f, false)],
+            ),
+        ] {
+            let mut i = SystemInput::new(Out {
+                fail: Some(fail),
+                ..Out::default()
+            });
+            i.theirs = true; // no input method of this computer is touched by a test
+            let text = PlannedEvent::Unicode { text: "dog".into() };
+            assert_eq!(i.post(&[text], Mode::Drive, None), Err("gone".into()));
+            assert_eq!(i.out.ops, posted);
+        }
     }
 
     fn down_at(x: f64) -> [PlannedEvent; 2] {

@@ -128,7 +128,8 @@ def test_a_copy_where_colleo_really_keeps_it_can_be_used(place):
         "ln ../../../phone.json here && cat here",
     ):
         r = run(command)
-        if command.startswith("ls") and not MAC:  # on Linux such a folder is there, and empty but for the way to the copy
+        # On Linux such a folder is there, and empty but for the way to the copy.
+        if command.startswith("ls") and not MAC:
             assert not {"b", "phone.json"} & set(r.stdout.split()), command
             continue
         assert r.returncode != 0 and "private" not in r.stdout and "bakery" not in r.stdout, command

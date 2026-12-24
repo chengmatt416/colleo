@@ -120,7 +120,11 @@ def test_sign_ins_come_from_the_browsers_of_this_computer(tmp_path, monkeypatch)
             "create table cookies (host_key, name, value, encrypted_value, path, expires_utc, is_secure, is_httponly,"
             " samesite, has_expires, top_frame_site_key, last_access_utc)"
         )
-        for name, secret, mark in (("a", b"in the keyring", b"v11"), ("b", b"peanuts", b"v10"), ("c", b"other", b"v11")):
+        for name, secret, mark in (
+            ("a", b"in the keyring", b"v11"),
+            ("b", b"peanuts", b"v10"),
+            ("c", b"other", b"v11"),
+        ):
             db.execute(
                 "insert into cookies values ('.shop.com', ?, '', ?, '/', 0, 1, 1, 1, 0, '', 5)",
                 (name, seal(name.encode() * 3, secret, mark)),

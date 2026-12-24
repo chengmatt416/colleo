@@ -75,7 +75,9 @@ def restrict(programs: list[str] | None, closed: int | None = None) -> None:
     """No abstract socket and no process outside; with `programs`, start nothing else.
     `closed`: a port nobody inside may connect to. Landlock only knows what is
     allowed, so every other port is named (a few hundredths of a second)."""
-    rules = _Ruleset(0 if programs is None else _EXECUTE, _CONNECT_TCP if closed else 0, _SCOPE_ABSTRACT | _SCOPE_SIGNAL)
+    rules = _Ruleset(
+        0 if programs is None else _EXECUTE, _CONNECT_TCP if closed else 0, _SCOPE_ABSTRACT | _SCOPE_SIGNAL
+    )
     fd = _syscall(_CREATE, ctypes.byref(rules), ctypes.c_size_t(ctypes.sizeof(rules)), ctypes.c_uint32(0))
     for path in programs or ():
         try:
