@@ -381,6 +381,7 @@ function safety() {
         line("Share", null, pills("Share", [["screen", "Whole screen"], ["app", "One app"]], v.captureMode, (x) => set("captureMode", x))),
         v.captureMode === "app" ? line("App", null, menu([["", T("Pick an app")], ...[...new Set([v.privateApp, ...S.apps])].filter(Boolean).map((a) => [a, a])], v.privateApp, (a) => set("privateApp", a), 190, { label: "App" })) : null,
         S.shareKept ? h("div.line", h("span.what", T("Your desktop remembers what you share")), btn("Choose again", () => post("share_again"))) : null,
+        v.backgroundOn === "own" ? toggle("Share my keyring with Colleo's own screen", "Apps that Colleo opens on its own screen can then use the sign-ins and passwords in your keyring, and ask for no password there. Off, they get none of them. Changing it closes what is open on that screen.", "ownKeyring") : null,
         toggle("Remember recent tasks", null, "memory"),
         S.memory.tasks.length || S.memory.preferences.length ? h("div.line", h("span.what", T("{0} saved tasks", S.memory.tasks.length)), btn("Clear", () => post("forget"))) : null))),
   ];

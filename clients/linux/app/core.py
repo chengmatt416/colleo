@@ -255,7 +255,7 @@ class App(Choosing, Teaming, Wizard):
         return {
             "op": "hello", "mode": self.mode, "private": self.private, "private_name": self.bound,
             "drive_consent": s["driveConsent"],
-            "own_screen": self.own_screen,
+            "own_screen": self.own_screen, "own_keyring": self.own_screen and s["ownKeyring"] is True,
             "takeover": self.mode == "background" and s["driveConsent"] and not self.own_screen, "confirmations": s["confirmRisky"],
             "app_notes": True, "also": self.also(), "hands": s["phoneControl"],
             "capabilities": can,
@@ -1237,7 +1237,16 @@ class App(Choosing, Teaming, Wizard):
     # ---- settings
 
     # A session is made with these; the others count at once.
-    SESSION = {"mode", "driveConsent", "confirmRisky", "smartSafety", "captureMode", "privateApp", "backgroundOn"}
+    SESSION = {
+        "mode",
+        "driveConsent",
+        "confirmRisky",
+        "smartSafety",
+        "captureMode",
+        "privateApp",
+        "backgroundOn",
+        "ownKeyring",
+    }
     BRAIN = {"provider", "model", "speechModel", "voiceSource", "voiceLanguage", "voiceLocal", "paidFallback"}
     # A paired phone may see and change these (PhoneSettings.swift): never
     # what gives away the real pointer, a key, or "do not ask me" (confirmRisky only decides what is listed).

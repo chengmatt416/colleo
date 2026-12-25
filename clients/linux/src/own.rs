@@ -78,27 +78,32 @@ struct Own {
     place: Place,
     /// Ends with its input, and that ends with this process.
     keeper: Child,
+    /// The apps there may use the user's keyring.
+    keyring: bool,
 }
 
 static OWN: Mutex<Option<Own>> = Mutex::new(None);
 
-/// The screen, started when it is not there yet.
-pub fn screen() -> Result<Place, String> {
+/// The screen, started when it is not there yet. With another choice about the
+/// keyring it is a new one: an app that runs keeps what it was given.
+pub fn screen(keyring: bool) -> Result<Place, String> {
     let mut own = OWN.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(there) = &mut *own {
-        if matches!(there.keeper.try_wait(), Ok(None)) && X11::at(&there.place).is_ok() {
+        let same = there.keyring == keyring;
+        if same && matches!(there.keeper.try_wait(), Ok(None)) && X11::at(&there.place).is_ok() {
             return Ok(there.place.clone());
         }
         drop(there.keeper.stdin.take());
+        let _ = there.keeper.wait(); // it takes its folder away, and the new one has the same
     }
     *own = None;
-    let new = start()?;
+    let new = start(keyring)?;
     let place = new.place.clone();
     *own = Some(new);
     Ok(place)
 }
 
-fn start() -> Result<Own, String> {
+fn start(keyring: bool) -> Result<Own, String> {
     let e = |what: &str, err: std::io::Error| format!("Colleo's own screen: {what}: {err}");
     let base = std::env::var_os("XDG_RUNTIME_DIR")
         .filter(|d| !d.is_empty())
@@ -188,7 +193,10 @@ fn start() -> Result<Own, String> {
     place.env.push(("DISPLAY".into(), place.display.clone()));
     let x = X11::at(&place)?;
     crate::own_windows::keep(x)?;
-    Ok(Own { place, keeper })
+    if keyring {
+        crate::keyring::share(&place.bus)?; // before an app there asks, and a second keyring starts
+    }
+    Ok(Own { place, keeper, keyring })
 }
 
 /// The Xauthority format: any host, any display, this cookie.

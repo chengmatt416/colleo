@@ -139,6 +139,9 @@ pub struct Hello {
     /// and the pointer and the keyboard are real ones (Linux).
     #[serde(default)]
     pub own_screen: bool,
+    /// The apps on that screen may use the user's unlocked keyring. The user's choice, off at first.
+    #[serde(default)]
+    pub own_keyring: bool,
 }
 
 fn default_brain() -> String {

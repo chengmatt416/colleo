@@ -36,6 +36,7 @@ DEFAULTS = {
     "disclosed": False,  # the wizard's page about what is sent was agreed to
     "captureMode": "screen",
     "backgroundOn": "own",  # Colleo's own screen, or "app": the app the user is in
+    "ownKeyring": False,  # apps on Colleo's own screen may use the user's keyring
     "privateApp": "",
     "speechModel": "",
     "voiceSource": "computer",

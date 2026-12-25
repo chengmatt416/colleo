@@ -682,6 +682,18 @@ def test_nothing_is_drawn_over_a_password_or_while_drawing_is_off():
     assert not board.items and heard == [("paused", [], "user"), ("resumed", [], "user")]
 
 
+def test_the_keyring_is_shared_only_when_the_user_says_so(tmp_path):
+    a, port = connected(tmp_path, mode="background")
+    assert port.hello()["own_screen"] is True and port.hello()["own_keyring"] is False, "off at first"
+    a.act_set("ownKeyring", True)
+    a.connect()
+    assert port.hello()["own_keyring"] is True
+    a.act_set("backgroundOn", "app")
+    a.connect()
+    assert port.hello()["own_keyring"] is False, "nothing to share it with"
+    assert "ownKeyring" not in a.ON_PHONE
+
+
 def test_nothing_of_its_own_screen_is_drawn_on_the_users():
     own = {"region": [app.ink.OWN_SCREEN, 0, 1440, 900], "frame": [1440, 900]}
     board = app.ink.Board()

@@ -49,6 +49,8 @@ pub mod windows;
 #[cfg(target_os = "linux")]
 pub mod atspi_dbus;
 #[cfg(target_os = "linux")]
+mod keyring;
+#[cfg(target_os = "linux")]
 pub mod own;
 #[cfg(target_os = "linux")]
 mod own_windows;
@@ -467,7 +469,7 @@ mod linux {
         };
         // The first question of the desktop is over; this is the other one.
         let theirs = their_screen().inspect_err(|why| print(&serde_json::json!({ "event": "log", "text": why })));
-        let place = crate::own::screen()?;
+        let place = crate::own::screen(hello.own_keyring)?;
         let there = || x11::X11::at(&place);
         let open = there()?;
         let side = both::Side::new(move || open.front_window().is_some());
