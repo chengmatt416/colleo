@@ -186,6 +186,22 @@ impl X11 {
         all.into_iter().map(|w| (w, names(w))).collect()
     }
 
+    /// The processes that are connected to this display. The server has them from
+    /// the kernel, so no app can say it is another one.
+    pub fn clients(&self) -> Result<Vec<u32>, String> {
+        use x11rb::protocol::res::{ClientIdMask, ClientIdSpec, ConnectionExt as _};
+        self.conn.res_query_version(1, 2).map_err(e)?.reply().map_err(e)?;
+        let all = ClientIdSpec {
+            client: 0,
+            mask: ClientIdMask::LOCAL_CLIENT_PID,
+        };
+        let said = self.conn.res_query_client_ids(&[all]).map_err(e)?.reply().map_err(e)?;
+        let mut pids: Vec<u32> = said.ids.iter().filter_map(|id| id.value.first().copied()).collect();
+        pids.sort_unstable();
+        pids.dedup();
+        Ok(pids)
+    }
+
     /// Ask the window manager to bring it to the front.
     pub fn activate(&self, w: Window) -> Result<(), String> {
         let ask = xproto::ClientMessageEvent::new(32, w, self.atoms.active, [2, 0, 0, 0, 0]);

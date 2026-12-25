@@ -24,6 +24,7 @@ from wizard import Wizard
 
 CAPABILITIES = ["draw", "draw.visible", "task.pause", "task.steer", "plan", "team", "team.desk", "live", "voice.out"]
 # An approval in the first half second was already on its way (BuddyModel.approveSettle).
+KEPT = "own-screen:kept"  # the question about an app left there
 SETTLE = 0.5
 RETRIES = (0.5, 1, 2, 4, 8)
 SILENT, SILENT_STOP = 2, 12  # seconds without sound: a warning, and the microphone closes
@@ -640,6 +641,7 @@ class App(Choosing, Teaming, Wizard):
             self.hands_on = self.preview_dismissed = False
             self.answer, self.problem = "", False
             self.port.draw({"result": ""})
+            self.withdraw(KEPT)
         if self.wizard_task(task):
             self.history.tasks.remove(task)  # a first look is no work of theirs
             return
@@ -651,6 +653,7 @@ class App(Choosing, Teaming, Wizard):
         self.history.save()
         if before == d["state"] or not over:
             return
+        self.ask_kept()
         note = (task["notes"] or [""])[-1].strip()
         if d["state"] == "done":
             self.set_state("done")
@@ -800,7 +803,40 @@ class App(Choosing, Teaming, Wizard):
         self.prompts.insert(at, q)
         if self.prompt is None:
             self.next_prompt()
-        self.port.quiet()
+        if not more.get("hushed"):  # else what the task ended with is still being read out
+            self.port.quiet()
+
+    # An app that runs only once is not the user's to open while it is on Colleo's
+    # own screen. It is closed there only when they say so: no answer leaves it.
+    kept_next = False
+
+    def ask_kept(self):
+        if self.own_screen and self.status == "connected":
+            self.port.send({"op": "kept"})
+
+    def on_kept(self, e):
+        asked = any(q and q["id"] == KEPT for q in (self.prompt, *self.prompts))
+        if asked or not e["apps"] or any(t["state"] in ("active", "queued") for t in self.history.tasks):
+            return
+        w, pids = self.words, [a["pid"] for a in e["apps"]]
+        leave, close = w("Leave it open"), w("Close it")
+
+        def answer(label):
+            if label == close:
+                self.port.send({"op": "kept", "close": pids})
+
+        names = ", ".join(a["name"] for a in e["apps"])
+        text = w("{0} is still open on Colleo's own screen, so you can not open it yourself. Close it? What is not saved there is gone.", names)  # fmt: skip
+        # To leave it is what Enter does: a key meant for something else closes nothing.
+        self.ask_user("decision", KEPT, text, self.settings["countdown"], options=[leave, close], answer=answer, hushed=True)  # fmt: skip
+
+    def on_gave_back(self, e):
+        for names, text, state in (
+            (e["closed"], "{0} is closed. You can open it yourself now.", "done"),
+            (e["left"], "{0} did not close. Quit Colleo to use it yourself.", "error"),
+        ):
+            if names:
+                self.show_problem(self.words(text, ", ".join(names)), None, state)
 
     def withdraw(self, ident):
         """It was answered elsewhere, or is no longer needed."""
@@ -824,7 +860,7 @@ class App(Choosing, Teaming, Wizard):
             self.keys_since = self.port.now()
             self.focus += 1
             self.set_state("waiting")
-            if self.settings["voiceOn"]:
+            if self.settings["voiceOn"] and not q.get("hushed"):
                 self.port.speak(q["text"])
         elif had:
             self.keys_since = None
@@ -997,6 +1033,7 @@ class App(Choosing, Teaming, Wizard):
         self.end_look("Stopped before it finished.")
         for t in self.history.tasks:
             if t["state"] in ("active", "queued"):
+                self.kept_next = True
                 self.stopped_by_user.add(t["run"])
                 t["state"], t["ended"] = "stopped", time.time()
         self.end_live()
@@ -1014,6 +1051,9 @@ class App(Choosing, Teaming, Wizard):
         self.told = ("idle", "")  # no job to go back to after a notice
         self.set_state("idle")
         self.answer, self.problem = "Stopped", False
+        if self.kept_next:
+            self.kept_next = False
+            self.ask_kept()
 
     def act_pause(self):
         self.send("task.pause")

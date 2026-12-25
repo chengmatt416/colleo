@@ -335,15 +335,35 @@ fn runs_already(e: &Entry) -> bool {
 /// the same program with `--type=`, which no other kind of app has. Some write
 /// their command line anew, with spaces.
 fn only_once(e: &Entry, process: &[String], told: &str) -> bool {
+    runs_it(e, process) && (is_helper(told) || known_for_it(e))
+}
+
+pub fn is_helper(told: &str) -> bool {
+    told.split(['\0', ' ']).any(|a| a.starts_with("--type="))
+}
+
+/// It runs only once for each user, and is not made with Electron.
+pub fn known_for_it(e: &Entry) -> bool {
     const KNOWN: [&str; 5] = ["soffice", "thunderbird", "steam", "spotify", "telegram"];
-    let plain = |s: &str| -> String {
-        let letters = s.chars().filter(|c| c.is_alphanumeric());
-        letters.flat_map(char::to_lowercase).collect()
-    };
-    let program = match plain(&e.program) {
+    let program = plain_program(e);
+    KNOWN.iter().any(|k| program.starts_with(k))
+}
+
+fn plain(s: &str) -> String {
+    let letters = s.chars().filter(|c| c.is_alphanumeric());
+    letters.flat_map(char::to_lowercase).collect()
+}
+
+fn plain_program(e: &Entry) -> String {
+    match plain(&e.program) {
         p if p.starts_with("libreoffice") => "soffice".to_string(),
         p => p,
-    };
+    }
+}
+
+/// Whether a process with these names is that app.
+pub fn runs_it(e: &Entry, process: &[String]) -> bool {
+    let program = plain_program(e);
     let id = e
         .path
         .file_stem()
@@ -355,7 +375,6 @@ fn only_once(e: &Entry, process: &[String], told: &str) -> bool {
         !n.is_empty() && (n == program || n == id || n.len() > 11 && program.starts_with(&n))
     };
     process.iter().any(is)
-        && (told.split(['\0', ' ']).any(|a| a.starts_with("--type=")) || KNOWN.iter().any(|k| program.starts_with(k)))
 }
 
 fn start(e: &Entry, what: Option<&std::ffi::OsStr>, dress: Dress) -> Result<(), String> {

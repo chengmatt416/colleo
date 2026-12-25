@@ -52,6 +52,7 @@ fn rig(h: Value) -> Rig {
         })),
         takeover: true,
         hands: None,
+        kept: None,
     };
     tell(
         &mut brain,

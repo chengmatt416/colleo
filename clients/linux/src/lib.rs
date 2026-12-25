@@ -49,6 +49,8 @@ pub mod windows;
 #[cfg(target_os = "linux")]
 pub mod atspi_dbus;
 #[cfg(target_os = "linux")]
+mod kept;
+#[cfg(target_os = "linux")]
 mod keyring;
 #[cfg(target_os = "linux")]
 pub mod own;
@@ -440,6 +442,7 @@ mod linux {
             None
         };
         Ok(colleo_client_core::app::Parts {
+            kept: None,
             backends: real.backends,
             target: real.target,
             monitor: user_monitor(monitor),
@@ -470,6 +473,7 @@ mod linux {
         // The first question of the desktop is over; this is the other one.
         let theirs = their_screen().inspect_err(|why| print(&serde_json::json!({ "event": "log", "text": why })));
         let place = crate::own::screen(hello.own_keyring)?;
+        let kept_at = place.clone();
         let there = || x11::X11::at(&place);
         let open = there()?;
         let side = both::Side::new(move || open.front_window().is_some());
@@ -525,6 +529,11 @@ mod linux {
             })),
             takeover: false,
             hands: None,
+            kept: Some(Box::new(move |close| {
+                let place = kept_at.clone();
+                // Closing takes seconds, and the session goes on meanwhile.
+                std::thread::spawn(move || print(&crate::kept::answer(&place, &close)));
+            })),
         })
     }
 

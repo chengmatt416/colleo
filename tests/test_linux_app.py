@@ -719,6 +719,50 @@ def test_what_a_task_ended_with_stays_until_the_next_one(tmp_path):
     assert not texts(), "the answer has its own card"
 
 
+def test_an_app_left_on_its_own_screen_is_closed_only_when_the_user_says_so(tmp_path):
+    a, port = connected(tmp_path, mode="background")
+    asked = lambda: [o for o in port.ops if o["op"] == "kept"]  # noqa: E731
+    chat = {"event": "kept", "apps": [{"name": "Discord", "pid": 7}]}
+
+    def run(n, end="done"):
+        brain(a, "task.updated", task_id=n, title=n, state="active")
+        assert a.prompt is None, "the next task goes on with it"
+        if end == "esc":
+            a.stopped()
+        brain(a, "task.updated", task_id=n, title=n, state="done" if end == "done" else "stopped", notes=["Read."])
+        assert asked()[-1] == {"op": "kept"}
+
+    run("1")
+    a.handle({"event": "kept", "apps": []})
+    assert a.prompt is None, "nothing there, no question"
+    a.handle(chat)
+    a.handle(chat)
+    assert "Discord" in a.prompt["text"] and a.prompt["options"][a.highlight - 1] == "Leave it open" and not a.prompts
+    a.reply(a.prompt["id"], None)  # Esc, or the time is over
+    a.handle(chat)
+    port.time += 5
+    a.reply(a.prompt["id"], 1)
+    assert not any(o.get("close") for o in port.ops)
+    a.handle(chat)
+    run("2", "esc")
+    assert len(asked()) == 2, "once for each task"
+    a.handle(chat)
+    port.time += 5
+    a.reply(a.prompt["id"], 2)
+    assert asked()[-1] == {"op": "kept", "close": [7]}
+    a.handle({"event": "gave_back", "closed": ["Discord"], "left": []})
+    assert a.answer == "Discord is closed. You can open it yourself now." and not a.problem
+    a.handle({"event": "gave_back", "closed": [], "left": ["Discord"]})
+    assert a.problem
+    brain(a, "task.updated", task_id="3", title="3", state="active")
+    a.handle(chat)
+    assert a.prompt is None, "a task that runs is not disturbed"
+    b, other = connected(tmp_path / "b", mode="background", backgroundOn="app")
+    brain(b, "task.updated", task_id="1", title="1", state="active")
+    brain(b, "task.updated", task_id="1", title="1", state="done")
+    assert not [o for o in other.ops if o["op"] == "kept"], "there is no such screen"
+
+
 def test_drawings_move_with_their_window_and_go_with_it():
     def screen(x, y):
         return [0, 0, 1600, 900]

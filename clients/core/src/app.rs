@@ -249,8 +249,17 @@ pub enum Op {
         #[serde(default)]
         large: bool,
     },
+    /// Which apps are left on Colleo's own screen that the user can not open
+    /// meanwhile; with `close`, end those of them, which the user agreed to.
+    Kept {
+        #[serde(default)]
+        close: Vec<u32>,
+    },
     Quit,
 }
+
+/// Answers [`Op::Kept`] with an event of its own.
+pub type Kept = Box<dyn FnMut(Vec<u32>)>;
 
 /// The OS side of one app session.
 pub struct Parts {
@@ -263,6 +272,8 @@ pub struct Parts {
     pub takeover: bool,
     /// System input for the user's own paired phone.
     pub hands: Option<LendHands>,
+    /// Colleo's own screen, with what is left open there.
+    pub kept: Option<Kept>,
 }
 
 static HIDDEN: std::sync::Mutex<Vec<[f64; 4]>> = std::sync::Mutex::new(Vec::new());
@@ -345,6 +356,7 @@ fn nothing() -> Parts {
         hands: None,
         desktop: None,
         takeover: false,
+        kept: None,
     }
 }
 
@@ -412,6 +424,7 @@ fn session<T: Transport>(
     }
     let mut c = Client::new(cfg, transport, parts.backends);
     c.set_user_monitor(parts.monitor);
+    let kept = parts.kept;
     if let Some(h) = parts.hands {
         c.set_hands(h);
     }
@@ -467,7 +480,7 @@ fn session<T: Transport>(
         "target_pid": c.binding().map(|b| b.pid),
         "takeover": c.cfg.ui.as_ref().is_some_and(|u| u.takeover) && hello.mode == Mode::Background,
     }));
-    run(&mut c, ops, emit)
+    run(&mut c, ops, emit, kept)
 }
 
 /// The loop's own state.
@@ -488,9 +501,10 @@ struct Loop {
     next_state: Instant,
     /// The last capture problem, said once.
     problem: Option<String>,
+    kept: Option<Kept>,
 }
 
-fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, String> {
+fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit, kept: Option<Kept>) -> Result<End, String> {
     let now = Instant::now();
     let mut l = Loop {
         busy: false,
@@ -504,6 +518,7 @@ fn run<T: Transport>(c: &mut Client<T>, ops: &Ops, emit: &Emit) -> Result<End, S
         next_frame: now,
         next_state: now,
         problem: None,
+        kept,
     };
     loop {
         loop {
@@ -645,6 +660,11 @@ impl Loop {
             Op::Screens { reserved } => c.set_reserved(reserved),
             Op::Front { on } => c.set_colleague_on_screen(on),
             Op::Watch { on } => self.watch = on,
+            Op::Kept { close } => {
+                if let Some(kept) = &mut self.kept {
+                    kept(close);
+                }
+            }
             Op::Preview { on, large } => self.preview = on.then_some(if large { PEEK_LARGE } else { PEEK_EVERY }),
         }
         Ok(None)
