@@ -587,6 +587,9 @@ class Brain:
         self._denied = ""  # why the last refused line was refused
         self._quiet_streak = 0  # turns in a row in which the screen stayed the same
         self._unproven = 0  # times in a row "done" did not match the screen
+        self._no_judge = False  # the last done check came from the offline decider, which has no opinion
+        self._claim = ""  # what its "done" said when it was asked to compare
+        self._acts_unchecked = False  # it acted since it was last asked to compare the screen with its "done"
         self._refused_streak = 0  # turns in a row that ran nothing because every line was refused
         self.open_ended = False  # this run has no turn limit: only the agent or the user ends it
         self._stalled = 0  # open-ended: turns in a row that got nowhere
@@ -2058,7 +2061,7 @@ class Brain:
                 if self.killswitch.stopped or timing.extra.get("skipped"):
                     continue  # the lines left in the queue are skipped as interrupted
                 if cmd.verb in MUTATING and timing.extra.get("verdict") != "deny":
-                    self._turn_mutated = True
+                    self._turn_mutated = self._acts_unchecked = True
                 if not self.cfg.dry_run and cmd.verb in MUTATING:
                     w = asyncio.create_task(self._watch_app_response(timing))
                     watchers.append(w)
@@ -2627,6 +2630,7 @@ class Brain:
         if not answers or answers[0].probability is None:
             return None
         p = answers[0].probability
+        self._no_judge = answers[0].backend == "local"
         self.print(f"step_done p={p:.2f} ({answers[0].backend}, {answers[0].latency_ms:.0f} ms)")
         return p
 
@@ -2901,6 +2905,29 @@ class Brain:
                         f"(the latest screenshot does not show the claimed effect; {why})"
                     )
                     break
+                if (
+                    self.cfg.own_screen
+                    and self._no_judge
+                    and self._acts_unchecked
+                    and not self.cfg.dry_run
+                    and (self.open_ended or turn < self.cfg.max_turns)
+                ):
+                    # Nobody watches Colleo's own screen, and the offline decider says 0.5 to
+                    # everything: without this, any "done" there would count as proven.
+                    if self._after_repeat(changes0, result):
+                        break
+                    self._acts_unchecked = False
+                    self._claim = summary
+                    self._log("done_check", ok=False, reason="no judge: the model compares the screen itself")
+                    self.feedback.append(
+                        "You wrote done, but nobody checked it. Read the latest screenshot: does it really show "
+                        "the result of the task? If it does, write only done with that result again, for the user "
+                        "to read. If it does not, go on, or say plainly what did not work. Never give a result that the app does not show as the app's."
+                    )
+                    self._done_summary = None
+                    continue
+                if summary == "done" and self._claim and not self._acts_unchecked:
+                    summary = self._claim  # a bare done confirms what it said before the second look
                 result.status, result.summary = "done", summary
                 break
             # Let the screen react before the next observation.
