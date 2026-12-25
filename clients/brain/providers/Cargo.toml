@@ -1,0 +1,25 @@
+[package]
+name = "colleo-providers"
+description = "Colleo model providers (streaming SSE), typed deciders, and Dexter pointer client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64.workspace = true
+colleo-config.workspace = true
+colleo-gate.workspace = true
+ed25519-dalek.workspace = true
+futures-util.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+rmp-serde.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+url.workspace = true

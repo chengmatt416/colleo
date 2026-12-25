@@ -1,0 +1,17 @@
+[package]
+name = "colleo-browser"
+description = "Colleo background browser engine selector (Ardia WebKit default on <=8GB Macs, Chromium fallback), navigation rules, and tab transfer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+colleo-config.workspace = true
+colleo-lines.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+url.workspace = true
