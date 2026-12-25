@@ -169,16 +169,16 @@ mod tests {
 
     #[test]
     fn only_the_keyring_is_passed_on() {
-        let secret = Some("org.freedesktop.Secret.Service");
-        assert!(passes(PLACE, secret) && passes("/org/freedesktop/secrets/collection/login", secret));
+        let service = Some("org.freedesktop.Secret.Service");
+        assert!(passes(PLACE, service) && passes("/org/freedesktop/secrets/collection/login", service));
         assert!(passes(PLACE, Some("org.freedesktop.DBus.Properties")) && passes(PLACE, None));
         for (path, interface) in [
-            ("/", secret),
-            ("/org/freedesktop/secretsX", secret),
-            ("/org/freedesktop/portal/desktop", secret),
+            ("/", service),
+            ("/org/freedesktop/secretsX", service),
+            ("/org/freedesktop/portal/desktop", service),
             (PLACE, Some("org.gnome.keyring.InternalUnsupportedGuiltRiddenInterface")),
         ] {
-            assert!(!passes(path, interface), "{path} {interface:?}");
+            assert!(!passes(path, interface), "{path}");
         }
     }
 

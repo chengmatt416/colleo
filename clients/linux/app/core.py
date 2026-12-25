@@ -819,14 +819,14 @@ class App(Choosing, Teaming, Wizard):
         if asked or not e["apps"] or any(t["state"] in ("active", "queued") for t in self.history.tasks):
             return
         w, pids = self.words, [a["pid"] for a in e["apps"]]
-        leave, close = w("Leave it open"), w("Close it")
+        leave, close = w("Leave it open on Colleo's own screen"), w("Close it; what is not saved is gone")
 
         def answer(label):
             if label == close:
                 self.port.send({"op": "kept", "close": pids})
 
         names = ", ".join(a["name"] for a in e["apps"])
-        text = w("{0} is still open on Colleo's own screen, so you can not open it yourself. Close it? What is not saved there is gone.", names)  # fmt: skip
+        text = w("Close {0} so that you can use it?", names)  # fmt: skip
         # To leave it is what Enter does: a key meant for something else closes nothing.
         self.ask_user("decision", KEPT, text, self.settings["countdown"], options=[leave, close], answer=answer, hushed=True)  # fmt: skip
 

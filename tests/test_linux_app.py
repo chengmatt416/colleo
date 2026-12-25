@@ -737,7 +737,11 @@ def test_an_app_left_on_its_own_screen_is_closed_only_when_the_user_says_so(tmp_
     assert a.prompt is None, "nothing there, no question"
     a.handle(chat)
     a.handle(chat)
-    assert "Discord" in a.prompt["text"] and a.prompt["options"][a.highlight - 1] == "Leave it open" and not a.prompts
+    assert (
+        "Discord" in a.prompt["text"]
+        and a.prompt["options"][a.highlight - 1] == "Leave it open on Colleo's own screen"
+        and not a.prompts
+    )
     a.reply(a.prompt["id"], None)  # Esc, or the time is over
     a.handle(chat)
     port.time += 5
