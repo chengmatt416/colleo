@@ -187,9 +187,9 @@
  "Your account has no numbers for sandboxes yet. Add them with: {0}": "你的帳號還沒有沙盒所需的編號。請用這個指令加入：{0}",
  "Your Antigravity plan through the agy CLI. No API key.": "透過 agy CLI 使用你的 Antigravity 方案，不需要 API 金鑰。",
  "Your desktop asks first: choose the window of {0} and press Share. If it asks about shortcuts, press Add.": "桌面要先問你：選擇 {0} 的視窗，按「分享」。如果它問快捷鍵，請按「加入」（Add）。",
- "Your desktop asks first: choose the window of {0} and press Share. To let Colleo borrow your mouse when you agree to it, turn on “Allow Remote Interaction” there too. If it asks about shortcuts, press Add.": "桌面會先問你：選 {0} 的視窗，按「分享」。想讓 Colleo 在你同意時借用滑鼠，也把「允許遠端互動」打開。如果它問到快捷鍵，請按「加入」。",
- "Your desktop asks first: choose what to share and press Share. If it asks about shortcuts, press Add.": "桌面要先問你：選擇要分享的畫面，按「分享」。如果它問快捷鍵，請按「加入」（Add）。",
- "Your desktop asks first: turn on “Allow Remote Interaction”, then press Share. If it asks about shortcuts, press Add.": "桌面要先問你：打開「允許遠端互動」，再按「分享」。如果它問快捷鍵，請按「加入」（Add）。",
+ "Your desktop asks first: choose the window of {0}, leave “Remember This Selection” on so it does not ask again, and press Share. To let Colleo borrow your mouse when you agree to it, turn on “Allow Remote Interaction” there too. If it asks about shortcuts, press Add.": "桌面會先問你：選 {0} 的視窗，「記住此選擇」保持勾選，以後就不會再問，再按「分享」。想讓 Colleo 在你同意時借用滑鼠，也把「允許遠端互動」打開。如果它問到快捷鍵，請按「加入」。",
+ "Your desktop asks first: choose what to share, leave “Remember This Selection” on so it does not ask again, and press Share. If it asks about shortcuts, press Add.": "桌面要先問你：選擇要分享的畫面，「記住此選擇」保持勾選，以後就不會再問，再按「分享」。如果它問快捷鍵，請按「加入」（Add）。",
+ "Your desktop asks first: turn on “Allow Remote Interaction”, leave “Remember This Selection” on so it does not ask again, then press Share. If it asks about shortcuts, press Add.": "桌面要先問你：打開「允許遠端互動」，「記住此選擇」保持勾選，以後就不會再問，再按「分享」。如果它問快捷鍵，請按「加入」（Add）。",
  "Your desktop did not let Colleo use the mouse and keyboard. Try again and turn on “Allow Remote Interaction” in its dialog, then press Share.": "桌面沒有允許 Colleo 使用滑鼠和鍵盤。再試一次，在它的視窗打開「允許遠端互動」，再按「分享」。",
  "Your desktop was not asked to lend the mouse, or said no. Connect again and turn on “Allow Remote Interaction” in its dialog.": "桌面沒有允許借用滑鼠。重新連線，在它的視窗打開「允許遠端互動」。",
  "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on.": "桌面的分享服務重新啟動了，所以 Colleo 已經停止。要繼續請再交代一次。",
@@ -213,5 +213,7 @@
  "{0}, {1}": "{0}，{1}",
  "{0}: {1}": "{0}：{1}",
  "{0}: {1} measured in the planner benchmark through another provider ({2}).": "{0}：{1} 是透過另一家服務在規劃基準測試中測得的（{2}）。",
- "“{0}” already means something here. Choose another name.": "「{0}」在這裡已經有別的意思，請換一個名字。"
+ "“{0}” already means something here. Choose another name.": "「{0}」在這裡已經有別的意思，請換一個名字。",
+ "Your desktop remembers what you share": "桌面記住了你要分享的畫面",
+ "Choose again": "重新選擇"
 }

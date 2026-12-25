@@ -51,13 +51,14 @@ DONE = {
 DRAWN = ("box", "highlight", "circle", "ellipse", "line", "arrow", "stroke", "pen", "marker", "step", "label", "text")
 
 
-DESK_ASKS = "Your desktop asks first: choose what to share and press Share. If it asks about shortcuts, press Add."
-DESK_ASKS_HANDS = "Your desktop asks first: turn on “Allow Remote Interaction”, then press Share. If it asks about shortcuts, press Add."
+DESK_ASKS = "Your desktop asks first: choose what to share, leave “Remember This Selection” on so it does not ask again, and press Share. If it asks about shortcuts, press Add."
+DESK_ASKS_HANDS = "Your desktop asks first: turn on “Allow Remote Interaction”, leave “Remember This Selection” on so it does not ask again, then press Share. If it asks about shortcuts, press Add."
 
 # Background may borrow the mouse when the user lets it, for one task.
 DESK_ASKS_LENT = (
-    "Your desktop asks first: choose the window of {0} and press Share. To let Colleo borrow your mouse when you "
-    "agree to it, turn on “Allow Remote Interaction” there too. If it asks about shortcuts, press Add."
+    "Your desktop asks first: choose the window of {0}, leave “Remember This Selection” on so it does not ask again, "
+    "and press Share. To let Colleo borrow your mouse when you agree to it, turn on “Allow Remote Interaction” there "
+    "too. If it asks about shortcuts, press Add."
 )
 
 NO_APP = "Background works in one app. Open the app first, or pick it in Settings."

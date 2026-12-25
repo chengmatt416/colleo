@@ -39,6 +39,7 @@ pub mod monitor;
 pub mod pixels;
 pub mod portal;
 pub mod proc;
+pub mod remembered;
 pub mod secure;
 pub mod target;
 pub mod typing;
@@ -228,7 +229,7 @@ pub fn main() -> i32 {
 pub fn real_backends(mode: Mode, private: Option<&str>) -> Result<Real, String> {
     #[cfg(target_os = "linux")]
     {
-        linux::build(mode, private, false, false)
+        linux::build(mode, private, None, false, false)
     }
     #[cfg(not(target_os = "linux"))]
     {
@@ -390,7 +391,13 @@ mod linux {
 
     /// The OS side of one app session.
     pub fn app_parts(hello: &colleo_client_core::app::Hello) -> Result<colleo_client_core::app::Parts, String> {
-        let mut real = build(hello.mode, hello.private.as_deref(), hello.takeover, hello.hands)?;
+        let mut real = build(
+            hello.mode,
+            hello.private.as_deref(),
+            hello.private_name.as_deref(),
+            hello.takeover,
+            hello.hands,
+        )?;
         let on_x11 = display::detect(&|k| std::env::var(k).ok()) == DisplayServer::X11;
         if on_x11
             && hello.private.is_none()
@@ -477,7 +484,14 @@ mod linux {
         ask().unwrap_or(false)
     }
 
-    pub fn build(mode: Mode, private: Option<&str>, lend_pointer: bool, hands: bool) -> Result<Real, String> {
+    /// `called`: the user's name for the app, when `private` is a process.
+    pub fn build(
+        mode: Mode,
+        private: Option<&str>,
+        called: Option<&str>,
+        lend_pointer: bool,
+        hands: bool,
+    ) -> Result<Real, String> {
         let server = display::detect(&|k| std::env::var(k).ok());
         let probe = ProcProbe;
         let (monitor, tx) = ChannelMonitor::new();
@@ -561,8 +575,17 @@ mod linux {
                     Err(err) => (None, Some(err)),
                 };
                 let lent = lend_pointer && mode == Mode::Background;
-                let mut session =
-                    portal_dbus::Portal::connect()?.start(target.is_some(), mode == Mode::Drive || hands || lent)?;
+                let remote = mode == Mode::Drive || hands || lent;
+                // Not by the process: its number is another one tomorrow.
+                let app = target.map(|t| {
+                    let name = called.or(private).unwrap_or_default();
+                    format!("{name} ({})", crate::proc::identity(t.pid))
+                });
+                let mut session = portal_dbus::Portal::connect()?.start(
+                    target.is_some(),
+                    remote,
+                    &crate::remembered::Remembered::choice(app.as_deref(), remote),
+                )?;
                 if mode == Mode::Drive && !session.may_post {
                     return Err("the desktop did not allow remote interaction".into());
                 }

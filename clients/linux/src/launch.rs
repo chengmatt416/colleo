@@ -46,7 +46,7 @@ pub fn parse_entry(path: &Path, text: &str) -> Option<Entry> {
     }
     let program = exec.split_whitespace().next().unwrap_or_default().trim_matches('"');
     let program = program.rsplit('/').next().unwrap_or_default().to_string();
-    let runs_others = RUNS_OTHERS.iter().any(|r| program.starts_with(r));
+    let runs_others = runs_others(&program);
     (app && !exec.is_empty() && !hidden && !names.is_empty()).then(|| Entry {
         path: path.to_path_buf(),
         names,
@@ -58,6 +58,10 @@ pub fn parse_entry(path: &Path, text: &str) -> Option<Entry> {
 const RUNS_OTHERS: [&str; 14] = [
     "python", "env", "sh", "bash", "dash", "flatpak", "snap", "gjs", "java", "perl", "ruby", "node", "electron", "wine",
 ];
+
+pub fn runs_others(program: &str) -> bool {
+    RUNS_OTHERS.iter().any(|r| program.starts_with(r))
+}
 
 /// What the menu calls a running app, in every language, from the names its
 /// process goes by: people say "Text Editor" or 「文字編輯器」, the process

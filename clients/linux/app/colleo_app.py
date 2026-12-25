@@ -80,6 +80,7 @@ PAGES = {
     "windows": ("base.js", "symbols.js", "faces.js", "pick.js", "setup.js", "windows.js"),
     "team": ("base.js", "symbols.js", "faces.js", "surface.js", "motion.js", "pick.js", "stage.js", "team.js"),
 }  # fmt: skip
+SHARE_KEPT = Path.home() / ".colleo/desktop-share.json"
 SHARING_RESTARTED = "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on."  # src/lib.rs
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
 BAR = (728, 10 + 57 + 4 * 67 + 48)  # 10: under the desktop's bar, which no window may cover
@@ -1441,6 +1442,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def ui_link(self, _view, url):
         open_link(url)
 
+    def ui_share_again(self, _view):
+        """The client keeps what the desktop's share dialog was told to remember (remembered.rs)."""
+        SHARE_KEPT.unlink(missing_ok=True)
+        self.app.reconnect()
+
     def ui_history(self, _view):
         self.open_window("history")
 
@@ -1744,7 +1750,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             **self.app.settings_view(), "team": team, "login": self.here.autostart.exists(), "version": self.version,
             "languages": [[c, n] for c, n in words.NAMES], "microphones": self.mics, "apps": self.running_apps,
             "permissions": self.here.permissions(self.mics, w), "stopKey": self.stop_keys(),
-            "reserved": self.reserved, "update": self.updates.view(), "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sharing": self.sharing(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
+            "reserved": self.reserved, "update": self.updates.view(), "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sharing": self.sharing(), "shareKept": SHARE_KEPT.exists(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
             "qr": self.qr if code else None, "browser": self.browser.view(), "sandboxes": self.sandboxes.view(w),
             "screens": self.teamwork.screen_list(), "voices": self.voice_list, "sharedScreen": self.teamwork.unshared(), "teamProblem": self.app.team_problem and w(self.app.team_problem),
         }  # fmt: skip
