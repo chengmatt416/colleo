@@ -481,6 +481,8 @@ class App(Choosing, Teaming, Wizard):
 
         def tell():
             self.capture_wait = None
+            if self.own_screen and self.current:
+                return  # it goes on with its own
             text = notices.capture(
                 why, self.settings["captureMode"] == "app" or self.mode == "background" and not self.own_screen
             )

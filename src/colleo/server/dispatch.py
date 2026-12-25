@@ -527,7 +527,8 @@ RECOVERY_HINTS = {
     "users_screen_only": "that app is a snap package, which runs only on the user's screen, so it can not open on "
     "yours. Use `web` lines for web pages when you have them, or another app; else say that Drive mode can do it.",
     "no_window_yet": "that was started, but it has shown no window on your screen yet. Look at the screenshot: go on "
-    "when it is there, and never type before.",
+    "when it is there, and never type before. An app that runs only once, such as a chat app, stays on the user's "
+    "screen when it is open there: then use another way, or say so.",
     "open_not_found": "no app or folder has that name on this computer. Use the exact app name, or do the job "
     "in an app that is already open.",
     "off_target_app": "this session is limited to one app, so another app or a folder cannot be opened. Do the "

@@ -2102,3 +2102,19 @@ def test_the_app_the_user_was_in_before_colleo_is_known_from_the_start(tmp_path,
     argv = ["xvfb-run", "-a", PYTHON, "-I", "-c", FRONT, str(APP), *before]
     out = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=60)
     assert "front 7 False 0" in out.stdout, out.stdout[-2000:] + out.stderr[-2000:]
+
+
+@pytest.mark.skipif(not can_start(), reason="needs Xvfb, GTK and WebKitGTK of the system")
+def test_the_browser_of_the_own_screen_knows_an_address_from_words(tmp_path):
+    code = (
+        "import sys; sys.argv=['x']; sys.path.insert(0, %r); import own_browser as b; from pathlib import Path\n"
+        "print(b.address('example.com/a'), b.address('localhost:8000'), b.address('http://x.y'))\n"
+        "print(b.address('cats and dogs'), b.address('cats'))\n"
+        "d = Path(%r); (d / 'a.txt').write_text('1'); print(b.free(d, '../../a.txt').name, b.free(d, 'b.txt').name)"
+    ) % (str(APP), str(tmp_path))
+    r = subprocess.run([PYTHON, "-c", code], capture_output=True, text=True, timeout=30)
+    assert r.stdout.split("\n")[:3] == [
+        "https://example.com/a http://localhost:8000 http://x.y",
+        "https://duckduckgo.com/?q=cats+and+dogs https://duckduckgo.com/?q=cats",
+        "a (1).txt b.txt",
+    ], r.stderr

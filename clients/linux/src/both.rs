@@ -6,6 +6,7 @@
 
 use std::cell::Cell;
 use std::rc::Rc;
+use std::time::{Duration, Instant};
 
 use colleo_client_core::backend::{Capture, Frame, Input};
 use colleo_client_core::plan::PlannedEvent;
@@ -44,14 +45,62 @@ impl Side {
     }
 }
 
+pub type Tell = Box<dyn Fn(Option<&str>)>;
+
 pub struct Both {
-    pub own: Box<dyn Capture>,
+    own: Box<dyn Capture>,
     /// None: the user shares no screen.
-    pub theirs: Option<Box<dyn Capture>>,
-    pub side: Side,
+    theirs: Option<Box<dyn Capture>>,
+    side: Side,
+    /// The last picture of the user's screen, for a moment, or why there is none.
+    last: Option<(Instant, [f64; 4], Result<Frame, String>)>,
+    /// Hears why the user's screen can not be shown, and when it can again.
+    tell: Tell,
+    told: Option<String>,
 }
 
+const KEPT: Duration = Duration::from_millis(300);
+/// An app that does not answer costs a second and more each time it is asked.
+const HELD: Duration = Duration::from_secs(2);
+
 impl Both {
+    pub fn new(own: Box<dyn Capture>, theirs: Option<Box<dyn Capture>>, side: Side, tell: Tell) -> Both {
+        Both {
+            own,
+            theirs,
+            side,
+            last: None,
+            tell,
+            told: None,
+        }
+    }
+
+    /// Whether the user's screen can be shown now. A focused password field, or
+    /// a page too large to look for one, holds its picture back; that must not
+    /// keep Colleo from working on its own.
+    fn sees_theirs(&mut self) -> bool {
+        let Some(theirs) = &mut self.theirs else { return false };
+        let long = |r: &Result<Frame, String>| if r.is_ok() { KEPT } else { HELD };
+        if self.last.as_ref().is_none_or(|(at, _, r)| at.elapsed() > long(r)) {
+            theirs.refresh();
+            let area = theirs.displays().first().and_then(|d| theirs.display_bounds(d.id));
+            let region = area.unwrap_or_default();
+            let plan = CapturePlan {
+                region,
+                keep: None,
+                windows: None,
+            };
+            let id = theirs.displays().first().map_or(1, |d| d.id);
+            self.last = Some((Instant::now(), region, theirs.grab(id, &plan)));
+        }
+        let why = self.last.as_ref().and_then(|(_, _, r)| r.as_ref().err().cloned());
+        if why != self.told {
+            (self.tell)(why.as_deref());
+            self.told = why;
+        }
+        self.told.is_none()
+    }
+
     fn on(&self) -> &dyn Capture {
         match &self.theirs {
             Some(theirs) if !self.side.own.get() => theirs.as_ref(),
@@ -82,9 +131,12 @@ impl Both {
 
 impl Capture for Both {
     fn refresh(&mut self) {
-        let own = self.theirs.is_none() || ((self.side.busy)() && !self.side.look.get());
+        let own = (self.side.busy)() && !self.side.look.get();
+        let own = own || !self.sees_theirs();
         self.side.own.set(own);
-        self.on_mut().refresh();
+        if own {
+            self.own.refresh();
+        }
     }
 
     fn displays(&self) -> Vec<DisplayInfo> {
@@ -110,6 +162,12 @@ impl Capture for Both {
 
     fn grab(&mut self, display: u32, plan: &CapturePlan) -> Result<Frame, String> {
         let plan = self.plan(plan);
+        if self.users()
+            && let Some((_, region, frame)) = &self.last
+            && (*region, &None) == (plan.region, &plan.keep)
+        {
+            return frame.clone();
+        }
         self.on_mut().grab(display, &plan)
     }
 
@@ -181,7 +239,7 @@ mod tests {
     use super::*;
     use std::cell::RefCell;
 
-    struct Screen([f64; 4], Rc<RefCell<Vec<[f64; 4]>>>);
+    struct Screen([f64; 4], Rc<RefCell<Vec<[f64; 4]>>>, Rc<Cell<bool>>);
 
     impl Capture for Screen {
         fn displays(&self) -> Vec<DisplayInfo> {
@@ -202,7 +260,15 @@ mod tests {
         }
         fn grab(&mut self, _: u32, plan: &CapturePlan) -> Result<Frame, String> {
             self.1.borrow_mut().push(plan.region);
-            Err("no picture in a test".into())
+            if self.2.get() {
+                return Err("held".into());
+            }
+            Ok(Frame {
+                jpeg: Vec::new(),
+                width: 1,
+                height: 1,
+                owner: None,
+            })
         }
     }
 
@@ -211,11 +277,18 @@ mod tests {
         let (open, grabbed) = (Rc::new(Cell::new(false)), Rc::new(RefCell::new(Vec::new())));
         let busy = open.clone();
         let side = Side::new(move || busy.get());
-        let mut both = Both {
-            own: Box::new(Screen([0.0, 0.0, 1440.0, 900.0], grabbed.clone())),
-            theirs: Some(Box::new(Screen([0.0, 0.0, 1920.0, 1080.0], grabbed.clone()))),
-            side: side.clone(),
-        };
+        let (said, held) = (Rc::new(RefCell::new(Vec::new())), Rc::new(Cell::new(false)));
+        let heard = said.clone();
+        let mut both = Both::new(
+            Box::new(Screen([0.0, 0.0, 1440.0, 900.0], grabbed.clone(), Rc::default())),
+            Some(Box::new(Screen(
+                [0.0, 0.0, 1920.0, 1080.0],
+                Rc::default(),
+                held.clone(),
+            ))),
+            side.clone(),
+            Box::new(move |why| heard.borrow_mut().push(why.map(str::to_string))),
+        );
         both.refresh();
         assert!(both.users());
         assert_eq!(both.display_bounds(1), Some([0.0, 0.0, 1920.0, 1080.0]));
@@ -233,6 +306,16 @@ mod tests {
         side.look.set(true);
         both.refresh();
         assert!(both.users());
+        // A password field has the keyboard there: its own screen is still worked on.
+        held.set(true);
+        both.last = None;
+        both.refresh();
+        assert!(!both.users() && both.display_bounds(1).unwrap()[0] == OWN);
+        held.set(false);
+        both.last = None;
+        both.refresh();
+        assert!(both.users());
+        assert_eq!(said.borrow().as_slice(), [Some("held".to_string()), None]);
         both.theirs = None;
         both.refresh();
         assert!(!both.users(), "nothing is shared");

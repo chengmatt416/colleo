@@ -501,11 +501,12 @@ mod linux {
                     side: side.clone(),
                 }),
                 probe: Box::new(ProcProbe),
-                capture: Box::new(both::Both {
-                    own: Box::new(own),
-                    theirs: theirs.ok(),
-                    side: side.clone(),
-                }),
+                capture: Box::new(both::Both::new(
+                    Box::new(own),
+                    theirs.ok(),
+                    side.clone(),
+                    Box::new(|why| print(&serde_json::json!({ "event": "capture", "problem": why }))),
+                )),
             },
             target: None,
             opener: Some(own_opener(place.clone(), there()?, side, first, monitor.asked.clone())),
@@ -538,6 +539,9 @@ mod linux {
         first: crate::secure::Mask,
         stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
     ) -> colleo_client_core::session::Opener {
+        // Beside what else Colleo keeps, for its owner only.
+        let folder = colleo_client_core::consent::default_path();
+        let folder = folder.map(|p| p.with_file_name("own-screen")).unwrap_or_default();
         Box::new(move |name| {
             let users = name.trim().eq_ignore_ascii_case(both::USERS);
             side.look.set(users);
@@ -555,11 +559,8 @@ mod linux {
                 std::thread::sleep(PAINTS);
                 return Ok(("app", None));
             }
-            if crate::launch::is_snap(name) {
-                return Err(both::A_SNAP.into());
-            }
             let before: Vec<_> = x.named_windows().into_iter().map(|(w, _)| w).collect();
-            let opened = crate::launch::open_as(name, &|command| place.dress(command), true)?;
+            let opened = crate::launch::open_there(name, &|command| place.dress(command), &folder)?;
             let start = Instant::now();
             loop {
                 if x.front_window().is_some_and(|w| !before.contains(&w)) {

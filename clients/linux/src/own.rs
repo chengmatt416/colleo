@@ -146,6 +146,14 @@ fn start() -> Result<Own, String> {
             ("XMODIFIERS", "@im=none"),
             ("NO_AT_BRIDGE", "0"),
             ("GVFS_DISABLE_FUSE", "1"),
+            // It has no graphics card: a driver that expects one shows no window, or a black one.
+            ("LIBGL_ALWAYS_SOFTWARE", "1"),
+            ("__GLX_VENDOR_LIBRARY_NAME", "mesa"),
+            ("GSK_RENDERER", "cairo"),
+            ("QT_QUICK_BACKEND", "software"),
+            ("QT_XCB_GL_INTEGRATION", "none"),
+            ("WEBKIT_DISABLE_DMABUF_RENDERER", "1"),
+            ("WEBKIT_DISABLE_COMPOSITING_MODE", "1"),
         ]
         .map(|(k, v)| (k.to_string(), v.to_string()))
         .to_vec(),

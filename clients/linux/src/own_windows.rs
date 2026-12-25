@@ -109,6 +109,10 @@ impl Keeper {
         ] {
             c.change_property32(PropMode::REPLACE, root, prop, AtomEnum::CARDINAL, value)?;
         }
+        // Plain grey as long as nothing is open.
+        let grey = ChangeWindowAttributesAux::new().background_pixel(0x0080_8080);
+        self.c.change_window_attributes(self.root, &grey)?;
+        self.c.clear_area(false, self.root, 0, 0, 0, 0)?;
         self.tell()?;
         self.c.flush()?;
         Ok(())

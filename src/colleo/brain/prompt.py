@@ -190,7 +190,8 @@ OWN_SCREEN_HINT = (
     '"App Name" again brings an open app back, and open "user screen" shows the user\'s screen once more. '
     "System-wide shortcuts (app search, the app switcher) do nothing. Save what you make to a file and say where it "
     "is: the user does not see your screen, and what is not saved is lost. A plain grey picture is your screen while "
-    "an app still starts."
+    "nothing is open on it yet: the user's screen can not be shown at that moment (a password field, or it is not "
+    "shared), which does not keep you from opening an app."
 )
 
 GRID_NOTE = "coordinates are on a 0-1000 grid over the attached screenshot: 0 0 is top-left, 1000 1000 bottom-right"
