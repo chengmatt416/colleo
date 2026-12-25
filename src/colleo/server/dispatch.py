@@ -524,6 +524,8 @@ RECOVERY_HINTS = {
     'screen yet. Write open "App name" first and work in the app that opens.',
     "no_target_app": 'no app is receiving input yet. Write open "App name" for the app you need, or click '
     "inside one of its windows first; system-wide shortcuts such as Spotlight do not work here.",
+    "users_screen_only": "that app is a snap package, which runs only on the user's screen, so it can not open on "
+    "yours. Use `web` lines for web pages when you have them, or another app; else say that Drive mode can do it.",
     "no_window_yet": "that was started, but it has shown no window on your screen yet. Look at the screenshot: go on "
     "when it is there, and never type before.",
     "open_not_found": "no app or folder has that name on this computer. Use the exact app name, or do the job "

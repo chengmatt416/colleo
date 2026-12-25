@@ -555,6 +555,9 @@ mod linux {
                 std::thread::sleep(PAINTS);
                 return Ok(("app", None));
             }
+            if crate::launch::is_snap(name) {
+                return Err(both::A_SNAP.into());
+            }
             let before: Vec<_> = x.named_windows().into_iter().map(|(w, _)| w).collect();
             let opened = crate::launch::open_as(name, &|command| place.dress(command), true)?;
             let start = Instant::now();

@@ -190,6 +190,29 @@ pub fn app(name: &str) -> Option<Entry> {
     }
 }
 
+/// Whether `name` starts a snap: those run only in the user's own session.
+/// Ubuntu's Firefox is one, and with it every web address.
+pub fn is_snap(name: &str) -> bool {
+    if let Some(app) = app(name) {
+        return of_snapd(&app.path);
+    }
+    let lower = name.trim().to_lowercase();
+    if !lower.starts_with("https://") && !lower.starts_with("http://") {
+        return false;
+    }
+    let asked = Command::new("xdg-settings")
+        .args(["get", "default-web-browser"])
+        .output();
+    let browser = asked.map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string());
+    browser.is_ok_and(|b| !b.is_empty() && Path::new(SNAPS).join(b).exists())
+}
+
+const SNAPS: &str = "/var/lib/snapd/desktop/applications";
+
+fn of_snapd(entry: &Path) -> bool {
+    entry.starts_with(SNAPS)
+}
+
 /// `dress` gives what is started the environment of the screen it is for.
 /// `waits`: the bus there forgets a message whose sender is gone before the app
 /// is up, which `gio` is, so one that waits for the answer sends it.
@@ -251,6 +274,14 @@ mod tests {
         assert!(names(&["python3"]).is_empty(), "any script would be Notes");
         assert!(names(&["office"]).is_empty(), "one of two");
         assert_eq!(names(&["office", "calc"]), ["Calc"]);
+    }
+
+    #[test]
+    fn a_snap_is_known_by_where_its_entry_is() {
+        assert!(of_snapd(Path::new(
+            "/var/lib/snapd/desktop/applications/firefox_firefox.desktop"
+        )));
+        assert!(!of_snapd(Path::new("/usr/share/applications/firefox.desktop")));
     }
 
     #[test]
