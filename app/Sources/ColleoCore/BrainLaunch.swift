@@ -355,9 +355,11 @@ public enum BrainLaunch {
 
     /// Where `make app` / `scripts/install.sh` recorded the brain.
     public struct Install: Codable, Equatable, Sendable {
+        public var rust: String?
         public var python: String?
         public var root: String?
-        public init(python: String? = nil, root: String? = nil) {
+        public init(rust: String? = nil, python: String? = nil, root: String? = nil) {
+            self.rust = rust
             self.python = python
             self.root = root
         }
@@ -370,9 +372,12 @@ public enum BrainLaunch {
         public var bundled = false
     }
 
-    /// The brain shipped inside Colleo.app by scripts/build_dmg.sh: a
-    /// relocatable CPython with the pinned brain in its site-packages.
+    /// The brain shipped inside Colleo.app by scripts/build_dmg.sh: either the
+    /// native Rust `colleo` binary or the legacy relocatable CPython runtime.
     public static let bundledBrainDir = "Contents/Resources/brain"
+    public static func bundledRustBrain(bundlePath: String) -> String {
+        bundlePath + "/" + bundledBrainDir + "/colleo"
+    }
     public static func bundledPython(bundlePath: String) -> String {
         bundlePath + "/" + bundledBrainDir + "/python/bin/python3"
     }
@@ -443,26 +448,49 @@ public enum BrainLaunch {
         public static func staysLocal(brainReported: Bool?) -> Bool { brainReported == true }
     }
 
-    /// Pick the command: the brain bundled in the app (DMG build), then the
-    /// recorded venv Python, then the venv next to the app, then `uv run` in
-    /// the repo. `exists` is injected for tests. The model goes as
-    /// `--app-provider`: a model the user's config file names for the same
-    /// service wins over the app's default (public #1276).
+    /// Pick the command: prefer the native Rust `colleo` brain (bundled in the
+    /// app, recorded in brain.json, or built under clients/target/), falling back
+    /// to the Python oracle when no Rust binary exists.
     public static func command(install: Install?, bundlePath: String, uvCandidates: [String],
                                host: String, port: Int, providerSpec: String, extraArguments: [String] = [],
                                exists: (String) -> Bool) throws -> Command {
-        let serve = ["-m", "colleo.cli", "serve", "--host", host, "--port", String(port), "--app-provider", providerSpec]
+        let serveArgs = ["serve", "--host", host, "--port", String(port), "--app-provider", providerSpec]
             + extraArguments
-        return try pythonCommand(serve, install: install, bundlePath: bundlePath, uvCandidates: uvCandidates,
-                                 exists: exists)
+        if let cmd = rustCommand(serveArgs, install: install, bundlePath: bundlePath, exists: exists) {
+            return cmd
+        }
+        return try pythonCommand(["-m", "colleo.cli"] + serveArgs, install: install, bundlePath: bundlePath,
+                                 uvCandidates: uvCandidates, exists: exists)
     }
 
-    /// Any `colleo-client` subcommand (Settings > Voice runs `speech-model`), with the
-    /// same Python as the brain: the one bundled in the app first.
+    /// Any `colleo` subcommand, preferring the native Rust binary first.
     public static func tool(install: Install?, bundlePath: String, uvCandidates: [String], arguments: [String],
                             exists: (String) -> Bool) throws -> Command {
-        try pythonCommand(["-m", "colleo.cli"] + arguments, install: install, bundlePath: bundlePath,
-                          uvCandidates: uvCandidates, exists: exists)
+        if let cmd = rustCommand(arguments, install: install, bundlePath: bundlePath, exists: exists) {
+            return cmd
+        }
+        return try pythonCommand(["-m", "colleo.cli"] + arguments, install: install, bundlePath: bundlePath,
+                                 uvCandidates: uvCandidates, exists: exists)
+    }
+
+    /// Search for the native Rust `colleo` brain binary before any Python fallback.
+    public static func rustCommand(_ arguments: [String], install: Install?, bundlePath: String,
+                                   exists: (String) -> Bool) -> Command? {
+        let bundled = bundledRustBrain(bundlePath: bundlePath)
+        if exists(bundled) {
+            return Command(executable: bundled, arguments: arguments, bundled: true)
+        }
+        let nearRoot = rootNextTo(bundlePath: bundlePath)
+        var candidates: [String] = []
+        if let recorded = install?.rust { candidates.append(recorded) }
+        for root in [install?.root, nearRoot].compactMap({ $0 }) {
+            candidates.append(root + "/clients/target/release/colleo")
+            candidates.append(root + "/clients/target/debug/colleo")
+        }
+        if let bin = candidates.first(where: exists) {
+            return Command(executable: bin, arguments: arguments, bundled: false)
+        }
+        return nil
     }
 
     /// The same interpreter search for any `python ARGS` (the updater runs

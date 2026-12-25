@@ -3,8 +3,8 @@ import Foundation
 import NaturalLanguage
 
 /// Colleagues' voices, on this Mac: one line after another, each in the voice
-/// of whoever says it.
-public final class ColleagueVoice: NSObject, AVSpeechSynthesizerDelegate {
+/// of whoever says it. `synth` and `lines` are touched only on the main queue.
+public final class ColleagueVoice: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sendable {
     private let synth = AVSpeechSynthesizer()
     private var lines: [ObjectIdentifier: (who: String, text: String)] = [:]
     /// Who speaks now; nil: silence. On the main queue.
