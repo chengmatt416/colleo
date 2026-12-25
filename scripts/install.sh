@@ -23,11 +23,13 @@ cd "$ROOT"
 
 APP_BUILD=1
 OPEN=0
+PY_ORACLE=0
 for arg in "$@"; do
   case "$arg" in
     --debug) COLLEO_CONFIG=debug; export COLLEO_CONFIG ;;
     --brain) APP_BUILD=0 ;;
     --open) OPEN=1 ;;
+    --python-oracle) PY_ORACLE=1 ;;
     -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
     *) echo "unknown option: $arg (see --help)"; exit 2 ;;
   esac
@@ -41,9 +43,26 @@ START=$(date +%s)
 MACOS_MAJOR=$(sw_vers -productVersion | cut -d. -f1)
 [ "$MACOS_MAJOR" -ge 14 ] || fail "Colleo needs macOS 14 or newer (this Mac has $(sw_vers -productVersion))."
 
-# ---------------------------------------------------------------- Python brain
-step "Python brain (.venv)"
+# ---------------------------------------------------------------- Rust brain
+step "Rust brain (colleo)"
+RUST_BIN=""
+if command -v rustup >/dev/null 2>&1; then
+  TOOLCHAIN_BIN="$(dirname "$(rustup which --toolchain 1.98.1 cargo)")"
+  export PATH="$TOOLCHAIN_BIN:$PATH"
+fi
+if command -v cargo >/dev/null 2>&1; then
+  cargo build --locked --release --manifest-path "$ROOT/clients/Cargo.toml" -p colleo-cli
+  RUST_BIN="$ROOT/clients/target/release/colleo"
+  "$RUST_BIN" --version >/dev/null || fail "the Rust brain did not start"
+  echo "    Rust brain built at $RUST_BIN"
+else
+  fail "cargo is missing (install Rust 1.98.1 with rustup)"
+fi
+
+# ---------------------------------------------------------------- Optional Python oracle
 VENV="$ROOT/.venv"
+if [ "$PY_ORACLE" = 1 ]; then
+step "Python oracle (.venv)"
 UV="$(command -v uv || true)"
 pick_python() {
   for name in python3.13 python3.12 python3.11 python3; do
@@ -58,18 +77,14 @@ pick_python() {
 if [ ! -x "$VENV/bin/python" ] || ! "$VENV/bin/python" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
   rm -rf "$VENV"
   if [ -n "$UV" ]; then
-    # On-device speech has no wheels for 3.14 yet: prefer 3.12 or 3.13 if one is here.
     "$UV" venv --quiet --no-python-downloads --python ">=3.12,<3.14" "$VENV" 2>/dev/null \
       || "$UV" venv --quiet --python ">=3.11" "$VENV"
   else
-    PY="$(pick_python)" || fail "Python 3.11 or newer is missing. Install uv (https://docs.astral.sh/uv/) or Python from python.org or Homebrew (brew install python)."
+    PY="$(pick_python)" || fail "Python 3.11 or newer is missing."
     "$PY" -m venv "$VENV"
   fi
 fi
 echo "    $("$VENV/bin/python" --version) at $VENV"
-# On-device speech (the local-stt extra, pinned in pyproject.toml) is installed
-# here when this Python has its wheels (3.12 or 3.13). Nothing installs Python
-# packages later: Settings > Voice only downloads the model files.
 TARGET="$ROOT"
 if "$VENV/bin/python" -c 'import sys; sys.exit(0 if (3, 12) <= sys.version_info[:2] < (3, 14) else 1)' 2>/dev/null; then
   TARGET="$ROOT[local-stt]"
@@ -79,14 +94,17 @@ if [ -n "$UV" ]; then
 else
   "$VENV/bin/python" -m pip install --quiet --disable-pip-version-check -e "$TARGET"
 fi
-"$VENV/bin/python" -m colleo.cli --version >/dev/null || fail "the brain did not import; see the pip output above"
-echo "    brain installed (pinned dependencies)"
+"$VENV/bin/python" -m colleo.cli --version >/dev/null || fail "the Python oracle did not import"
+fi
 
 # Tell the app where its brain is. Paths only, never keys.
 SUPPORT="$HOME/Library/Application Support/Colleo"
 mkdir -p "$SUPPORT"
-"$VENV/bin/python" -c 'import json, sys; json.dump({"python": sys.argv[1], "root": sys.argv[2]}, open(sys.argv[3], "w"), indent=2)' \
-  "$VENV/bin/python" "$ROOT" "$SUPPORT/brain.json"
+if [ -x "$VENV/bin/python" ]; then
+  printf '{\n  "rust": "%s",\n  "python": "%s",\n  "root": "%s"\n}\n' "$RUST_BIN" "$VENV/bin/python" "$ROOT" > "$SUPPORT/brain.json"
+else
+  printf '{\n  "rust": "%s",\n  "root": "%s"\n}\n' "$RUST_BIN" "$ROOT" > "$SUPPORT/brain.json"
+fi
 echo "    recorded in $SUPPORT/brain.json"
 
 # ---------------------------------------------------------------- Swift app

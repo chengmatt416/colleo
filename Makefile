@@ -51,14 +51,19 @@ brain-only:
 open:
 	open app/build/Colleo.app
 
+RUST_BRAIN := clients/target/release/colleo
+
 $(PY):
+	scripts/install.sh --brain --python-oracle
+
+$(RUST_BRAIN):
 	scripts/install.sh --brain
 
-brain: $(PY)
-	$(CLI) serve
+brain: $(RUST_BRAIN)
+	$(RUST_BRAIN) serve
 
-doctor: $(PY)
-	$(CLI) doctor
+doctor: $(RUST_BRAIN)
+	$(RUST_BRAIN) doctor
 
 demo: $(PY)
 	$(CLI) run --provider fake:demo --decider local --text "show me a dry run"
