@@ -453,15 +453,15 @@ Pointer lane (optional): with `COLLEO_POINTER=dexter` and `COLLEO_DEXTER_URL=ws:
 
 ### Latency
 
-From releasing the talk keys to the first acknowledged action, 20 runs each on an Apple M1 Pro, offline, with a simulated app that acknowledges in 20 ms:
+From releasing the talk keys to the first acknowledged action, 10 runs each on an Apple M1 (macOS 27.2), offline, with a simulated app that acknowledges in 20 ms:
 
-| Request | Colleo alone (model answers at once) | With measured model times |
+| Request | Colleo alone (model answers at once) | With stand-in model times |
 |---|---:|---:|
-| Instant command ("scroll down"), no model | 23 ms p50, 27 ms p95 | 24 ms p50, 33 ms p95 |
-| Type into a field (element command) | 46 ms p50, 56 ms p95 | 1,232 ms p50, 1,408 ms p95 |
-| Click a pixel (waits for the safety decision) | 45 ms p50, 49 ms p95 | 1,678 ms p50, 1,816 ms p95 |
+| Instant command ("scroll down"), no model | 68 ms p50, 75 ms p95 | 68 ms p50, 75 ms p95 |
+| Type into a field (element command) | 53 ms p50, 54 ms p95 | 1,238 ms p50, 1,404 ms p95 |
+| Click a pixel (waits for the safety decision) | 52 ms p50, 55 ms p95 | 1,717 ms p50, 1,778 ms p95 |
 
-The model adds its time to first token: 1.2 s median for Gemini 3.1 Flash Lite through OpenRouter in our live runs. A pixel click also waits for one safety decision, about 0.4 s median on the OpenAI Decisions API; typing one plain line into an ordinary text field is checked locally instead, in microseconds. Speech to text is not included: add the time of the speech model you pick. Live mode (Gemini Live by default) hears, sees and answers in one session and is not in these numbers. Raw runs and the full tables: [BENCHMARKS.md](BENCHMARKS.md), "Push to talk".
+The stand-in run uses 1.2 s time to first token for the planner and 0.4 s for one safety decision; typing one plain line into an ordinary text field is checked locally instead. Speech to text is not included: add the time of the speech model you pick. Live mode (Gemini Live by default) hears, sees and answers in one session and is not in these numbers. Earlier archived baseline runs live in [`benchmarks/`](benchmarks/). Raw runs and full tables: [BENCHMARKS.md](BENCHMARKS.md).
 
 Measured from the end of speech to feedback, the first action and the first answer: [BENCHMARKS.md](BENCHMARKS.md). The benchmark runs offline with no model or network (`make bench-speed`), and the page is rendered from the committed raw runs.
 
