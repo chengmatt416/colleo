@@ -39,20 +39,8 @@ pub fn default_lock_path() -> PathBuf {
     home.join(".colleo").join(FILE_NAME)
 }
 
-#[cfg(unix)]
 fn try_flock_exclusive(file: &File) -> bool {
-    use std::os::unix::io::AsRawFd;
-    const LOCK_EX: i32 = 2;
-    const LOCK_NB: i32 = 4;
-    unsafe extern "C" {
-        fn flock(fd: i32, operation: i32) -> i32;
-    }
-    unsafe { flock(file.as_raw_fd(), LOCK_EX | LOCK_NB) == 0 }
-}
-
-#[cfg(not(unix))]
-fn try_flock_exclusive(_file: &File) -> bool {
-    true
+    file.try_lock().is_ok()
 }
 
 #[cfg(unix)]
