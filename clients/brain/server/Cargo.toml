@@ -1,0 +1,29 @@
+[package]
+name = "colleo-server"
+description = "Colleo Rust WebSocket hub, session engine, unified speed/gate dispatcher, control socket, and async-verified instant commands"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64.workspace = true
+colleo-audio.workspace = true
+colleo-brain-core.workspace = true
+colleo-config.workspace = true
+colleo-gate.workspace = true
+colleo-lines.workspace = true
+colleo-providers.workspace = true
+colleo-speed.workspace = true
+colleo-storage.workspace = true
+futures-util.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+hmac.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true

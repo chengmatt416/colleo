@@ -8,15 +8,20 @@
 //! requires the same verdict and reason. Regenerate the fixture with
 //! `make parity-fixtures` (dev repo) after any change to the Python gate.
 
+pub mod acting;
 pub mod agent;
 pub mod deny;
 pub mod keys;
+pub mod killswitch;
 #[rustfmt::skip]
 pub mod pypatterns;
+pub mod redact;
 pub mod rules;
 
 /// Python's character tables and the pattern translator (shared crate).
 pub use colleo_pycompat::{pattern, pyclass};
 
 pub use deny::{deny_text, normalize_for_deny, windows_deny_text};
+pub use killswitch::KillSwitch;
+pub use redact::redact;
 pub use rules::{Action, Command, Platform, Rules, Verdict};

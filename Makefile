@@ -138,11 +138,15 @@ test-clients: venv
 test-windows:
 	cargo test --locked --manifest-path $(CLIENTS) -p colleo-windows
 
+# The four crates that depend on bundled SQLite (libsqlite3-sys) need a Windows
+# C SDK and are clippy-checked and tested on Windows itself (CI job rust-windows).
+WINDOWS_CHECK_EXCLUDES := --exclude colleo-storage --exclude colleo-brain-core --exclude colleo-server --exclude colleo-cli
+
 # The toolchain's own cargo and rustc, so a Homebrew Rust earlier on PATH is not used.
 check-windows:
 	RUSTFLAGS="-D warnings" RUSTC="$$(rustup which --toolchain $(RUST_TOOLCHAIN) rustc)" \
 		"$$(rustup which --toolchain $(RUST_TOOLCHAIN) cargo)" check --locked --manifest-path $(CLIENTS) \
-		--workspace --all-targets --target $(WINDOWS_TARGET)
+		--workspace $(WINDOWS_CHECK_EXCLUDES) --all-targets --target $(WINDOWS_TARGET)
 
 test-linux:
 	cargo test --locked --manifest-path $(CLIENTS) -p colleo-linux
@@ -254,7 +258,7 @@ ci-rust: venv
 	$(CARGO) clippy --locked --manifest-path $(CLIENTS) --workspace --all-targets -- -D warnings
 	@if ! rustup target list --toolchain $(RUST_TOOLCHAIN) --installed | grep -qx $(WINDOWS_TARGET); then \
 		echo "missing: rustup target add $(WINDOWS_TARGET) --toolchain $(RUST_TOOLCHAIN)"; exit 1; fi
-	$(CARGO) clippy --locked --manifest-path $(CLIENTS) --workspace --all-targets --target $(WINDOWS_TARGET) -- -D warnings
+	$(CARGO) clippy --locked --manifest-path $(CLIENTS) --workspace $(WINDOWS_CHECK_EXCLUDES) --all-targets --target $(WINDOWS_TARGET) -- -D warnings
 	COLLEO_PYTHON=$(abspath $(PY)) $(CARGO) test --locked --manifest-path $(CLIENTS)
 	# The deny patterns' timing guard (debug builds skip it).
 	$(CARGO) test --locked --release --manifest-path $(CLIENTS) -p colleo-gate --test backtracking
