@@ -1,12 +1,16 @@
 //! MCP JSON-RPC 2.0 server over stdio and bearer-authenticated loopback HTTP (`127.0.0.1`).
 
+#[cfg(unix)]
 use std::path::PathBuf;
 
-use colleo_mcp::{call_control_socket, tools_manifest, verify_bearer};
+#[cfg(unix)]
+use colleo_mcp::call_control_socket;
+use colleo_mcp::{tools_manifest, verify_bearer};
 use serde_json::{Value, json};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::TcpListener;
 
+#[cfg(unix)]
 fn control_sock() -> PathBuf {
     let port: u16 = std::env::var("COLLEO_PORT")
         .ok()
