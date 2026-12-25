@@ -122,6 +122,7 @@
  "Press it to stop everything, any time.": "隨時按下就能停止一切。",
  "Private mode inserts only into the shared app; switch to it first": "私人模式只能插入到分享的 App；請先切換過去",
  "Problem: ": "問題：",
+ "Projects need git, which is not on this computer. Install it with: sudo apt install git": "專案需要 git，但這台電腦還沒有。請用這個指令安裝：sudo apt install git",
  "Restore Ctrl + Space": "還原成 Ctrl + Space",
  "Sandboxes need a few programs of Ubuntu. Install them with: {0}": "沙盒需要幾個 Ubuntu 的程式。請用這個指令安裝：{0}",
  "Saved in your keyring, not verified: your custom base URL could not confirm the key.": "已存進你的鑰匙圈，但未確認：你自訂的網址無法驗證這把金鑰。",

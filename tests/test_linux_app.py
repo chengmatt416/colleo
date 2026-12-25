@@ -859,6 +859,18 @@ def test_no_app_is_asked_for_all_its_actions_at_once():
     assert '"NActions"' in code and '"GetActions"' not in code
 
 
+def test_the_end_of_the_session_before_is_not_the_end_of_this_one(tmp_path):
+    """Another model starts another brain, and the client says that the first one is gone."""
+    a, _ = connected(tmp_path, provider="OpenAI")
+    before = a.hello["n"]
+    a.reconnect()
+    assert a.status == "connecting" and a.hello["n"] == before + 1
+    a.handle({"event": "closed", "error": "WebSocket protocol error", "n": before})
+    assert a.status == "connecting" and not a.problem
+    a.handle({"event": "closed", "error": "no brain", "n": before + 1})
+    assert a.status == "unreachable" and a.problem
+
+
 def test_a_task_ends_with_its_session(tmp_path):
     a, _ = connected(tmp_path, provider="OpenAI")
     a.handle({"event": "brain", "type": "task.updated", "data": {"task_id": "t1", "title": "wait", "state": "active"}})

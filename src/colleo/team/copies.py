@@ -9,7 +9,9 @@ merges it only after the user said yes.
 from __future__ import annotations
 
 import asyncio
+import os
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -30,6 +32,8 @@ class Changes:
 
 
 async def git(folder: Path, *args: str, check=True) -> str:
+    if sys.platform == "linux" and not os.access("/usr/bin/git", os.X_OK):  # Ubuntu comes without it
+        raise CopyError("Projects need git, which is not on this computer. Install it with: sudo apt install git")
     p = await asyncio.create_subprocess_exec(
         "/usr/bin/git",
         "-c",

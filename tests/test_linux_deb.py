@@ -59,7 +59,7 @@ def test_the_browser_comes_with_what_controls_it_and_may_make_its_sandbox():
     assert "for profile in colleo-lock colleo-browser" in BUILD
     assert "usr/lib/colleo" in BUILD and "$LIB/browse" in BUILD
     depends = re.search("^Depends: (.*)$", BUILD, re.M)[1]
-    assert "xvfb" in depends and "unzip" in depends
+    assert all(p in depends for p in ("xvfb", "unzip", "git", "curl"))  # Ubuntu comes without the last two
 
 
 def test_the_light_browser_comes_with_its_page_script_and_may_make_its_sandbox():

@@ -91,6 +91,10 @@ fn yes() -> bool {
 /// How the user set the app up: the first operation of a session.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Hello {
+    /// The interface's number for this session, given back in `closed`: the end
+    /// of the one before can still be on its way when the next begins.
+    #[serde(default)]
+    pub n: u64,
     #[serde(default = "default_brain")]
     pub brain: String,
     pub mode: Mode,
@@ -316,7 +320,7 @@ fn serve(client_name: &str, build: Build, ops: Ops, emit: Emit) {
         match open(client_name, build, &hello, &ops, &emit) {
             Ok(End::Quit) => return,
             Ok(End::Again(h)) => next = Some(*h),
-            Err(why) => emit(json!({ "event": "closed", "error": why })),
+            Err(why) => emit(json!({ "event": "closed", "error": why, "n": hello.n })),
         }
     }
 }

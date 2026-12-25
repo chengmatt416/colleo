@@ -298,7 +298,8 @@ class App(Choosing, Teaming, Wizard):
             self.wanted.clear()
             return self.show_problem(self.missing_key)
         self.status, self.note, self.desk_waits = "connecting", "Starting Colleo on this Mac", False
-        self.hello = self.greeting()
+        self.hellos += 1
+        self.hello = {**self.greeting(), "n": self.hellos}
         self.port.changed()
         hello = self.hello
 
@@ -442,7 +443,11 @@ class App(Choosing, Teaming, Wizard):
             wanted, self.live_wanted = self.live_wanted, None
             self.start_live(call=wanted == "call")
 
+    hellos = 0  # sessions asked for so far
+
     def on_closed(self, e):
+        if e.get("n", self.hellos) != self.hellos:
+            return  # the one before: its brain ended for another model
         why = e.get("error") or "The session ended."
         if self.consent or "did not accept" in why:  # core/src/consent.rs
             self.agreed()
