@@ -58,13 +58,15 @@ def test_a_run_file_change_shows_on_the_page(report, tmp_path):
     import shutil
 
     shutil.copytree(report.RUNS / "models", tmp_path / "models")
+    shutil.copytree(report.RUNS / "micro", tmp_path / "micro")
+    shutil.copytree(report.RUNS / "legacy-freefall", tmp_path / "legacy-freefall")
     for p in report.RUNS.glob("*.json"):
         (tmp_path / p.name).write_text(p.read_text(encoding="utf-8"), encoding="utf-8")
-    data = json.loads((tmp_path / "speed-baseline.json").read_text(encoding="utf-8"))
+    data = json.loads((tmp_path / "colleo-release-zero-model.json").read_text(encoding="utf-8"))
     data["date"] = "1999-01-01"
     for r in data["results"]["search"]:
         r["action_ms"] = 1234
-    (tmp_path / "speed-baseline.json").write_text(json.dumps(data), encoding="utf-8")
+    (tmp_path / "colleo-release-zero-model.json").write_text(json.dumps(data), encoding="utf-8")
     page = report.render(tmp_path)
     assert "1999-01-01" in page and "| search | " in page and "1234 / 1234" in page
 

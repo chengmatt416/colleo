@@ -1,0 +1,35 @@
+[package]
+name = "colleo-cli"
+description = "Unified Colleo Rust brain binary: serve, run, doctor, notes, models, update, mcp, browser, rooms, replay, bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "colleo"
+path = "src/main.rs"
+
+[features]
+default = []
+local-stt = ["colleo-audio/local-stt"]
+
+[dependencies]
+colleo-audio.workspace = true
+colleo-browser.workspace = true
+colleo-brain-core.workspace = true
+colleo-config.workspace = true
+colleo-gate.workspace = true
+colleo-lines.workspace = true
+colleo-mcp.workspace = true
+colleo-phone.workspace = true
+colleo-providers.workspace = true
+colleo-rooms.workspace = true
+colleo-server.workspace = true
+colleo-speed.workspace = true
+colleo-storage.workspace = true
+colleo-team.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
