@@ -80,6 +80,7 @@ PAGES = {
     "windows": ("base.js", "symbols.js", "faces.js", "pick.js", "setup.js", "windows.js"),
     "team": ("base.js", "symbols.js", "faces.js", "surface.js", "motion.js", "pick.js", "stage.js", "team.js"),
 }  # fmt: skip
+SHARE_KEPT = Path.home() / ".colleo/desktop-share.json"
 SHARING_RESTARTED = "Your desktop's sharing service restarted, so Colleo stopped. Ask again to go on."  # src/lib.rs
 KEYS = ("talk", "open", "call", "walkie", "stop")  # the shortcuts a person can choose
 BAR = (728, 10 + 57 + 4 * 67 + 48)  # 10: under the desktop's bar, which no window may cover
@@ -293,6 +294,9 @@ TITLES = {
 }  # fmt: skip
 
 
+REACH = cairo.RectangleInt(-16000, -16000, 32000, 32000)
+
+
 class Floating:
     """A see-through window above the others that takes clicks only where the page has something."""
 
@@ -410,6 +414,8 @@ class Floating:
         region = cairo.Region()
         for x, y, w, h, _ in self.rects:
             region.union(cairo.RectangleInt(x, y, w, h))
+        # X counts to 32767: parts further out than that would end the whole app with a BadMatch.
+        region.intersect(REACH)
         taken = cairo.Region() if self.through else region
         if self.ui.here.forgets_shapes:
             # GNOME 42 (Ubuntu 22.04) on Wayland forgets it with every new picture, and then the whole
@@ -434,6 +440,7 @@ class Floating:
             for r in self.rects:
                 for box in rounded(*r):
                     solid.union(cairo.RectangleInt(*box))
+            solid.intersect(REACH)
             gdk.shape_combine_region(solid, 0, 0)
 
     def pointer_went(self, x, y):
@@ -1441,6 +1448,11 @@ class Ui(team_windows.TeamPages, Gtk.Application):
     def ui_link(self, _view, url):
         open_link(url)
 
+    def ui_share_again(self, _view):
+        """The client keeps what the desktop's share dialog was told to remember (remembered.rs)."""
+        SHARE_KEPT.unlink(missing_ok=True)
+        self.app.reconnect()
+
     def ui_history(self, _view):
         self.open_window("history")
 
@@ -1744,7 +1756,7 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             **self.app.settings_view(), "team": team, "login": self.here.autostart.exists(), "version": self.version,
             "languages": [[c, n] for c, n in words.NAMES], "microphones": self.mics, "apps": self.running_apps,
             "permissions": self.here.permissions(self.mics, w), "stopKey": self.stop_keys(),
-            "reserved": self.reserved, "update": self.updates.view(), "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sharing": self.sharing(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
+            "reserved": self.reserved, "update": self.updates.view(), "reported": self.reported, "pane": "general", "disclosure": self.disclosure(), "sharing": self.sharing(), "shareKept": SHARE_KEPT.exists(), "sendsTo": self.sends_to(), "keyCheck": self.key_check,
             "qr": self.qr if code else None, "browser": self.browser.view(), "sandboxes": self.sandboxes.view(w),
             "screens": self.teamwork.screen_list(), "voices": self.voice_list, "sharedScreen": self.teamwork.unshared(), "teamProblem": self.app.team_problem and w(self.app.team_problem),
         }  # fmt: skip
@@ -2093,6 +2105,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.board.clear()
         elif "pause" in e:
             self.board.pause(e["pause"])
+        elif "result" in e:
+            self.board.result(e["result"], now)
         elif "places" in e:
             self.board.follow({}, dict(e["places"]), self.display_at, now)
         elif "line" in e:
@@ -2103,7 +2117,10 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                 error = str(why)
             if self.client:
                 self.client.send({"op": "drawn", "cmd_id": e.get("cmd_id"), "error": error})
-            if goal:
+            if goal and goal[0] >= core.OWN_SCREEN:
+                self.agent_cursor = list(goal[:2])  # for the preview: it is on none of the user's screens
+                self.changed()
+            elif goal:
                 self.ripple.go(goal[0] / k, goal[1] / k)
                 self.agent_cursor = list(goal[:2])
                 if self.app.mode == "drive" or self.app.run_state["takeover"]:

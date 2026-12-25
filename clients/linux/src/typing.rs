@@ -113,6 +113,9 @@ mod tests {
                 fs::write(d.join(name), format!("#!/bin/sh\n{body}")).unwrap();
                 fs::set_permissions(d.join(name), fs::Permissions::from_mode(0o755)).unwrap();
             };
+            // The ones of whoever runs the test are not asked.
+            program("ibus", "exit 1\n".into());
+            program("fcitx5-remote", "exit 1\n".into());
             let at = d.display();
             if let Some(engine) = ibus {
                 fs::write(d.join("engine"), engine).unwrap();
