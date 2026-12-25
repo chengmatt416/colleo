@@ -83,6 +83,11 @@ install -D -m 0644 "$ROOT/LICENSE" "$STAGE/usr/share/doc/colleo/copyright"
     exit 1
   fi
 }
+# It can also end before it began, without a word about any file.
+if ! ls "$LIB"/python/lib/python3.*/site-packages/colleo/__pycache__/*.pyc >/dev/null 2>&1; then
+  echo "bytecode is missing: compiling it did not run" >&2
+  exit 1
+fi
 LEAKS=$(grep -rlF --binary-files=text -e "$ROOT" "$STAGE" || true)
 if [ -n "$LEAKS" ]; then
   echo "build machine paths found in:" >&2
