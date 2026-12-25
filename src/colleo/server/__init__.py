@@ -387,6 +387,8 @@ def _close_browser_on_quit():
 
 def _sweep(folder: Path) -> None:
     """Control sockets nobody listens on any more: a brain that is killed leaves its own behind."""
+    if sys.platform == "win32":
+        return  # a file there, not a socket
     for path in folder.glob("control-*.sock"):
         with contextlib.suppress(OSError), socket.socket(socket.AF_UNIX) as s:
             s.settimeout(0.2)

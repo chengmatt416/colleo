@@ -21,6 +21,8 @@ import pytest
 
 from colleo.config import DEFAULT_KEY_ENVS
 
+pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="the Ubuntu app runs on Linux")
+
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "clients/linux/app"
 NAMES = (

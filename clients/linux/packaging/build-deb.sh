@@ -24,6 +24,8 @@ APPDIR="$ROOT/.scratch/appimage/Colleo.AppDir"
 OUT="$ROOT/.scratch/deb"
 STAGE="$OUT/stage"
 LIB="$STAGE/usr/lib/colleo"
+BUN_VERSION=1.4.5
+BUN_SHA256=dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463
 
 command -v dpkg-shlibdeps >/dev/null || {
   echo "dpkg-shlibdeps not found: sudo apt install dpkg-dev" >&2
@@ -57,6 +59,19 @@ done >"$STAGE/DEBIAN/conffiles"
 # when the user asks for it. Built once (browser/build.sh: git, bun, a C compiler).
 KIT=$(ls -t "$ROOT"/.scratch/browse/colleo-browse-*-linux-x64.tar.gz 2>/dev/null | head -n 1 || true)
 if [ -z "$KIT" ]; then
+  if ! command -v bun >/dev/null; then
+    echo "bun $BUN_VERSION, for this build only"
+    mkdir -p "$OUT/bun"
+    curl --fail --location --proto '=https' --silent --show-error -o "$OUT/bun/bun.zip" \
+      "https://github.com/oven-sh/bun/releases/download/bun-v$BUN_VERSION/bun-linux-x64-baseline.zip"
+    echo "$BUN_SHA256  $OUT/bun/bun.zip" | sha256sum --check --status || {
+      echo "checksum mismatch for bun" >&2
+      exit 1
+    }
+    python3 -I -m zipfile -e "$OUT/bun/bun.zip" "$OUT/bun"
+    chmod +x "$OUT/bun/bun-linux-x64-baseline/bun"
+    export PATH="$OUT/bun/bun-linux-x64-baseline:$PATH"
+  fi
   sh "$ROOT/browser/build.sh" "$ROOT/.scratch/browse"
   KIT=$(ls -t "$ROOT"/.scratch/browse/colleo-browse-*-linux-x64.tar.gz | head -n 1)
 fi

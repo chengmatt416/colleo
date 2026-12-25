@@ -347,6 +347,7 @@ def test_the_main_model_gets_the_answer_on_its_next_turn():
     assert (cmd.verb, cmd.args) == ("web", {"step": 'fill @e3 "Anna"'})
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="the browser needs macOS or Linux")
 def test_a_browser_that_is_busy_is_not_started_again(tmp_path, monkeypatch):
     from colleo.browser import engine
 

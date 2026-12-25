@@ -18,7 +18,6 @@ import base64
 import contextlib
 import json
 import os
-import pwd
 import random
 import shutil
 import signal
@@ -43,6 +42,8 @@ def why_not() -> str:
     if missing:
         return f"Sandboxes need a few programs of Ubuntu. Install them with: sudo apt install {' '.join(missing)}"
     if not all(_has_ids(Path(f)) for f in ("/etc/subuid", "/etc/subgid")):
+        import pwd
+
         name = pwd.getpwuid(os.getuid()).pw_name
         return (
             "Your account has no numbers for sandboxes yet. Add them with: "
@@ -54,6 +55,8 @@ def why_not() -> str:
 def _has_ids(file: Path) -> bool:
     who = {str(os.getuid())}
     with contextlib.suppress(KeyError):
+        import pwd  # not on Windows, where this file is read too
+
         who.add(pwd.getpwuid(os.getuid()).pw_name)
     try:
         lines = [line.split(":") for line in file.read_text(encoding="utf-8").splitlines()]

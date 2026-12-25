@@ -52,10 +52,11 @@ impl InputMethod {
 
     /// Starts what turns it back on. Without that nothing is turned off.
     fn promise(&mut self, script: &str, args: &[&str]) -> bool {
-        use std::os::unix::process::CommandExt;
         let mut c = self.command("/bin/sh");
         c.args(["-c", script, "sh"]).args(args);
-        c.stdin(Stdio::piped()).stdout(Stdio::null()).process_group(0);
+        c.stdin(Stdio::piped()).stdout(Stdio::null());
+        #[cfg(unix)] // this file is checked for the other systems too
+        std::os::unix::process::CommandExt::process_group(&mut c, 0);
         self.back = c.spawn().ok();
         self.back.is_some()
     }
@@ -94,7 +95,7 @@ impl InputMethod {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 mod tests {
     use super::*;
     use std::fs;
