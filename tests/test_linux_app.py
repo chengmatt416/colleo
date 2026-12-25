@@ -190,12 +190,27 @@ def test_a_script_never_acts_and_drive_needs_the_users_yes(tmp_path):
 
 
 def test_background_names_one_app_or_does_not_start(tmp_path):
-    a, port = make(tmp_path, provider="OpenAI")
+    a, port = make(tmp_path, provider="OpenAI", backgroundOn="app")
     a.act_ask("write it down")
+    assert port.hello()["own_screen"] is False
     assert port.hello()["private"] == "pid:7" and a.view()["bound"] == "gedit" and port.hello()["takeover"] is False
-    b, nothing = make(tmp_path / "b", Port(front=None), provider="OpenAI")
+    b, nothing = make(tmp_path / "b", Port(front=None), provider="OpenAI", backgroundOn="app")
     b.act_ask("write it down")
     assert not nothing.brains and not nothing.ops and b.problem and not b.wanted
+
+
+def test_background_has_a_screen_of_its_own_and_needs_no_app(tmp_path):
+    a, port = make(tmp_path, Port(front=None), provider="OpenAI", driveConsent=True)
+    port.unseen = True  # what is in front says nothing about itself
+    a.act_ask("write it down")
+    hello = port.hello()
+    assert hello["own_screen"] is True and hello["private"] is None and hello["takeover"] is False and not a.problem
+    a.act_set("privateApp", "gedit")
+    a.act_set("captureMode", "app")  # Private mode: that app and nothing else
+    assert port.hello()["own_screen"] is False and port.hello()["private"] == "gedit"
+    a.act_set("captureMode", "screen")
+    a.act_set("mode", "guide")
+    assert port.hello()["own_screen"] is False
 
 
 def test_no_key_no_brain(tmp_path):
@@ -314,13 +329,13 @@ def test_the_open_shortcut_closes_only_a_bar_that_has_the_keyboard(tmp_path):
 
 
 def test_starting_without_an_app_open_is_no_problem(tmp_path):
-    a, port = make(tmp_path, Port(front=None), provider="OpenAI")
+    a, port = make(tmp_path, Port(front=None), provider="OpenAI", backgroundOn="app")
     a.do({"a": "connect", "quiet": True})
     assert not a.problem and not port.brains
 
 
 def test_a_start_waits_for_the_desktop_to_say_which_app_is_in_front(tmp_path):
-    a, port = make(tmp_path, Port(front=None), provider="OpenAI")
+    a, port = make(tmp_path, Port(front=None), provider="OpenAI", backgroundOn="app")
     port.asking = []
     a.do({"a": "connect"})
     assert not a.problem and not port.brains
@@ -399,7 +414,7 @@ def test_the_real_mouse_is_lent_only_with_the_drive_switch(tmp_path):
 
 def test_an_app_that_says_nothing_about_itself_is_not_taken_for_the_one_before(tmp_path):
     """Chrome that was open before Colleo: the work must not go to the app the user left."""
-    a, port = connected(tmp_path, mode="background")
+    a, port = connected(tmp_path, mode="background", backgroundOn="app")
     port.front, port.unseen = None, True
     sent = len(port.ops)
     a.do({"a": "ask", "text": "press save"})

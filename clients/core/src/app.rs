@@ -135,6 +135,10 @@ pub struct Hello {
     /// The virtual colleague this session works for, beside the user's own.
     #[serde(default)]
     pub colleague: Option<String>,
+    /// Background on a screen of Colleo's own, where nothing of the user's is
+    /// and the pointer and the keyboard are real ones (Linux).
+    #[serde(default)]
+    pub own_screen: bool,
 }
 
 fn default_brain() -> String {
@@ -166,7 +170,10 @@ impl Hello {
             Mode::Drive if !self.drive_consent => {
                 Some("Drive uses your real mouse and keyboard, so turn it on in Settings first.")
             }
-            Mode::Background if self.private.is_none() => {
+            _ if self.own_screen && (self.mode != Mode::Background || self.private.is_some()) => {
+                Some("Colleo's own screen is for Background, with every app that is opened there.")
+            }
+            Mode::Background if self.private.is_none() && !self.own_screen => {
                 Some("Background works inside one app on Linux. Choose the app first.")
             }
             _ => None,
@@ -380,6 +387,7 @@ fn session<T: Transport>(
     cfg.mode = hello.mode;
     cfg.drive_consent = hello.drive_consent;
     cfg.confirm = ConfirmPolicy::Ask;
+    cfg.own_screen = hello.own_screen;
     cfg.ui = Some(Ui {
         capabilities: hello
             .capabilities
@@ -629,6 +637,8 @@ impl Loop {
             Op::Drawn { cmd_id, error } => c.drawn(cmd_id, error)?,
             Op::Follow { cmds } => c.follow(cmds),
             Op::StopHands => c.stop_hands("Stopped on your Mac.")?,
+            // Places of the user's screens, which are none of its own.
+            Op::Screens { .. } if c.cfg.own_screen => {}
             Op::Screens { reserved } => c.set_reserved(reserved),
             Op::Front { on } => c.set_colleague_on_screen(on),
             Op::Watch { on } => self.watch = on,

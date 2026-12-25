@@ -84,6 +84,7 @@ function general() {
       h("span.val", btn("Change…", () => { own.pane = "models"; again(); })))),
     sect("Control", card(
       line("Input mode", null, segs(MODES, v.mode, (m) => set("mode", m), null, MODE_NOTES, ".tray")),
+      v.mode === "background" && v.captureMode === "screen" ? line("Background works", T(v.backgroundOn === "own" ? "It sees your screen and opens apps on one of its own, with a pointer and keyboard of its own. What is not saved there is gone when Colleo quits." : "It sees and uses only the app you are in, and there only the buttons and fields the app tells about: no keys, no scrolling, no dragging."), pills("Background works", [["own", "On its own screen"], ["app", "In your app"]], v.backgroundOn, (x) => set("backgroundOn", x))) : null,
       h("div.line.speed", h("span.what", T("Speed")), h("span.val", h("small", T("Careful")), h("span.notched", h("input", { type: "range", min: "0", max: "1", step: "0.5", value: String(v.speed), "aria-label": T("Speed"), style: { "--at": v.speed }, oninput: (e) => e.target.style.setProperty("--at", e.target.value), onchange: (e) => set("speed", Number(e.target.value)) }), [0, .5, 1].map((x, i) => i !== v.speed * 2 && h("i", { style: { left: `${9 + 100 * x}px` } }))), h("small", T("Fast")))),
       flip("Open Colleo at login", null, S.login, (on) => post("login", { on })),
       line("Language", null, menu([["", T("Same as this Mac")], ...S.languages], v.language, (c) => set("language", c), 0, { label: "Language" })))),

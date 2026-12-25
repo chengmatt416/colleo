@@ -61,6 +61,7 @@ DESK_ASKS_LENT = (
     "too. If it asks about shortcuts, press Add."
 )
 
+OWN_SCREEN = 100_000  # points: where its own screen begins, right of every one of the user's (both.rs)
 NO_APP = "Background works in one app. Open the app first, or pick it in Settings."
 # Chrome and apps made with it look once, at their start, whether anyone listens.
 UNSEEN = "Colleo cannot see into the app you are in. If it was open before Colleo, close it and open it again."
@@ -219,11 +220,18 @@ class App(Choosing, Teaming, Wizard):
         return "background" if mode == "drive" and not self.settings["driveConsent"] else mode
 
     @property
+    def own_screen(self):
+        """Background looks at the user's screen and works on one of its own, where it has a
+        real pointer and keyboard and the user's go on undisturbed (own.rs, both.rs)."""
+        s = self.settings
+        return self.mode == "background" and s["captureMode"] == "screen" and s["backgroundOn"] == "own"
+
+    @property
     def bound(self):
         """The one app this session sees: the user's choice, or the app they are in for Background."""
         if self.settings["captureMode"] == "app":
             return self.settings["privateApp"] or None
-        return self.front[0] if self.front and self.mode == "background" else None
+        return self.front[0] if self.front and self.mode == "background" and not self.own_screen else None
 
     @property
     def private(self):
@@ -247,7 +255,8 @@ class App(Choosing, Teaming, Wizard):
         return {
             "op": "hello", "mode": self.mode, "private": self.private, "private_name": self.bound,
             "drive_consent": s["driveConsent"],
-            "takeover": self.mode == "background" and s["driveConsent"], "confirmations": s["confirmRisky"],
+            "own_screen": self.own_screen,
+            "takeover": self.mode == "background" and s["driveConsent"] and not self.own_screen, "confirmations": s["confirmRisky"],
             "app_notes": True, "also": self.also(), "hands": s["phoneControl"],
             "capabilities": can,
         }  # fmt: skip
@@ -286,7 +295,7 @@ class App(Choosing, Teaming, Wizard):
         """Start the brain when it is not running, then ask for a session."""
         if self.status == "connecting":
             return
-        if self.mode == "background" and not self.bound:
+        if self.mode == "background" and not self.bound and not self.own_screen:
             self.front = self.port.front_app()
             if not self.bound and self.port.front_later(self.connect):
                 return  # the desktop has not said yet which app that is
@@ -472,7 +481,9 @@ class App(Choosing, Teaming, Wizard):
 
         def tell():
             self.capture_wait = None
-            text = notices.capture(why, self.settings["captureMode"] == "app" or self.mode == "background")
+            text = notices.capture(
+                why, self.settings["captureMode"] == "app" or self.mode == "background" and not self.own_screen
+            )
             if text != self.capture_said:
                 self.capture_said = text
                 self.set_state("error", notices.fit(self.words(text)))
@@ -597,7 +608,7 @@ class App(Choosing, Teaming, Wizard):
         """The brain's reason, or what this computer knows better: why it got no picture."""
         if "no frames captured" not in text:
             return text
-        one = self.settings["captureMode"] == "app" or self.mode == "background"
+        one = self.settings["captureMode"] == "app" or self.mode == "background" and not self.own_screen
         return notices.capture(self.capture_problem, one) if self.capture_problem else notices.NO_PICTURE
 
     def brain_run_state(self, d):
@@ -671,7 +682,7 @@ class App(Choosing, Teaming, Wizard):
         self.withdraw(d["id"])
 
     def brain_computer_safety_started(self, d):
-        if at := d.get("global"):
+        if (at := d.get("global")) and at[0] < OWN_SCREEN:
             self.port.fly(*at)
         self.blocked(d)
 
@@ -876,7 +887,7 @@ class App(Choosing, Teaming, Wizard):
             return
         if self.settings["dismissOnSubmit"]:
             self.port.focus_back()
-        if self.mode == "background" and self.settings["captureMode"] == "screen":
+        if self.mode == "background" and self.settings["captureMode"] == "screen" and not self.own_screen:
             front = self.port.front_app()
             if not front and self.port.front_unseen():
                 return self.show_problem(UNSEEN)  # never in the app from before instead
@@ -926,7 +937,8 @@ class App(Choosing, Teaming, Wizard):
 
     def act_connect(self, quiet=False):
         """`quiet`: at the app's own start, where having no app to work in yet is no problem."""
-        if quiet and self.mode == "background" and not self.bound and not self.port.front_app():
+        no_app = self.mode == "background" and not self.bound and not self.own_screen
+        if quiet and no_app and not self.port.front_app():
             return
         self.attempt = 0
         self.connect()
@@ -934,7 +946,8 @@ class App(Choosing, Teaming, Wizard):
     def act_open(self):
         if self.expanded and self.port.typing():
             return self.act_collapse()
-        if self.mode == "background" and self.settings["captureMode"] == "screen" and not self.current:
+        follows = self.mode == "background" and self.settings["captureMode"] == "screen" and not self.own_screen
+        if follows and not self.current:
             self.front = self.port.front_app() or self.front  # before the bar takes the keyboard
         self.expanded, self.dialogue = True, False
         self.focus += 1
@@ -1217,7 +1230,7 @@ class App(Choosing, Teaming, Wizard):
     # ---- settings
 
     # A session is made with these; the others count at once.
-    SESSION = {"mode", "driveConsent", "confirmRisky", "smartSafety", "captureMode", "privateApp"}
+    SESSION = {"mode", "driveConsent", "confirmRisky", "smartSafety", "captureMode", "privateApp", "backgroundOn"}
     BRAIN = {"provider", "model", "speechModel", "voiceSource", "voiceLanguage", "voiceLocal", "paidFallback"}
     # A paired phone may see and change these (PhoneSettings.swift): never
     # what gives away the real pointer, a key, or "do not ask me" (confirmRisky only decides what is listed).

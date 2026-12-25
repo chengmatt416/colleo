@@ -2109,7 +2109,10 @@ class Ui(team_windows.TeamPages, Gtk.Application):
                 error = str(why)
             if self.client:
                 self.client.send({"op": "drawn", "cmd_id": e.get("cmd_id"), "error": error})
-            if goal:
+            if goal and goal[0] >= core.OWN_SCREEN:
+                self.agent_cursor = list(goal[:2])  # for the preview: it is on none of the user's screens
+                self.changed()
+            elif goal:
                 self.ripple.go(goal[0] / k, goal[1] / k)
                 self.agent_cursor = list(goal[:2])
                 if self.app.mode == "drive" or self.app.run_state["takeover"]:

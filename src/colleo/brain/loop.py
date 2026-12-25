@@ -119,6 +119,7 @@ END_IT_YOURSELF = (
     "Nobody ends this task for you. If you cannot get further, use say, as the only line, to tell the user what "
     "blocks you and what you need; if the task is complete, write done."
 )
+OWN_SCREEN_WAIT_S = 3.0  # at most, for the first picture of an app there
 # Told after an app opened in Background mode (the client said `open: app`).
 BACKGROUND_OPENED = (
     "{line} ran. In Background mode the app opens but stays behind the window in front, so the screenshot "
@@ -256,6 +257,9 @@ class BrainConfig:
     # refused here with feedback, and the rest of that turn is skipped: its
     # typing would land in the target app instead.
     background: bool = False
+    # Background on a screen of its own: after `open` the picture is of another
+    # screen than before, and a step planned on the old one can only fail.
+    own_screen: bool = False
     # The longest a run waits while the client holds screen frames (it
     # cannot hide a password field, or Accessibility is off) before it stops
     # and names the cause.
@@ -2448,8 +2452,11 @@ class Brain:
         when each frame was captured, that frame counts (ring.shows_after)."""
         no_change = False
         if not self.cfg.dry_run and self._last_dispatch_t is not None:
+            wait = self.cfg.app_response_timeout_s
+            if self.cfg.own_screen and self._last_mutating_cmd is not None and self._last_mutating_cmd.verb == "open":
+                wait = max(wait, OWN_SCREEN_WAIT_S)
             changed = await self.ring.wait_change_after(
-                self._last_dispatch_t, self.cfg.app_response_timeout_s, client_t=self._last_dispatch_client_t
+                self._last_dispatch_t, wait, client_t=self._last_dispatch_client_t
             )
             moved = self._moved_since_mutation(self._last_posted_client_t)
             if changed is None and not moved and self._last_mutating_cmd is not None:

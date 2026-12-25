@@ -520,8 +520,12 @@ class WireSink(Executor):
 OPEN_KINDS = frozenset({"app", "folder", "url", "draft"})
 
 RECOVERY_HINTS = {
+    "users_screen": "that picture is the user's screen, which Background only looks at, or no app is open on your own "
+    'screen yet. Write open "App name" first and work in the app that opens.',
     "no_target_app": 'no app is receiving input yet. Write open "App name" for the app you need, or click '
     "inside one of its windows first; system-wide shortcuts such as Spotlight do not work here.",
+    "no_window_yet": "that was started, but it has shown no window on your screen yet. Look at the screenshot: go on "
+    "when it is there, and never type before.",
     "open_not_found": "no app or folder has that name on this computer. Use the exact app name, or do the job "
     "in an app that is already open.",
     "off_target_app": "this session is limited to one app, so another app or a folder cannot be opened. Do the "

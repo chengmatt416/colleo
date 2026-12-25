@@ -35,6 +35,7 @@ DEFAULTS = {
     "onboardingStep": "",
     "disclosed": False,  # the wizard's page about what is sent was agreed to
     "captureMode": "screen",
+    "backgroundOn": "own",  # Colleo's own screen, or "app": the app the user is in
     "privateApp": "",
     "speechModel": "",
     "voiceSource": "computer",
@@ -74,6 +75,7 @@ CHOICES = {
     "dashboardMotion": ("calm", "lively", "showy"),
     "mode": ("dry-run", "guide", "background", "drive"),
     "captureMode": ("screen", "app"),
+    "backgroundOn": ("own", "app"),
     "voiceSource": ("computer", "provider"),
     "voiceEngine": ("system", "openai"),
 }

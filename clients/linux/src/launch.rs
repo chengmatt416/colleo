@@ -12,6 +12,8 @@ pub struct Entry {
     pub names: Vec<String>,
     /// The file name of the program it runs, empty when that is an interpreter.
     pub program: String,
+    /// It is started by a message on the session bus.
+    pub by_bus: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -25,7 +27,7 @@ pub enum Target {
 pub fn parse_entry(path: &Path, text: &str) -> Option<Entry> {
     let mut names = Vec::new();
     let mut inside = false;
-    let (mut app, mut hidden, mut exec) = (false, false, "");
+    let (mut app, mut hidden, mut by_bus, mut exec) = (false, false, false, "");
     for line in text.lines().map(str::trim) {
         if line.starts_with('[') {
             inside = line == "[Desktop Entry]";
@@ -38,6 +40,7 @@ pub fn parse_entry(path: &Path, text: &str) -> Option<Entry> {
         match key {
             "Type" => app = value == "Application",
             "Exec" => exec = value,
+            "DBusActivatable" => by_bus = value == "true",
             "NoDisplay" | "Hidden" => hidden |= value == "true",
             "Name" => names.insert(0, value.to_string()),
             _ if key.starts_with("Name[") => names.push(value.to_string()),
@@ -51,6 +54,7 @@ pub fn parse_entry(path: &Path, text: &str) -> Option<Entry> {
         path: path.to_path_buf(),
         names,
         program: if runs_others { String::new() } else { program },
+        by_bus,
     })
 }
 
@@ -158,8 +162,12 @@ pub fn find(name: &str, entries: &[Entry], home: &Path) -> Option<Target> {
     }
 }
 
-fn spawn(program: &str, args: &[&std::ffi::OsStr]) -> Result<(), String> {
-    let mut child = Command::new(program)
+type Dress<'a> = &'a dyn Fn(&mut Command);
+
+fn spawn(program: &str, args: &[&std::ffi::OsStr], dress: Dress) -> Result<(), String> {
+    let mut command = Command::new(program);
+    dress(&mut command);
+    let mut child = command
         .args(args)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
@@ -171,16 +179,34 @@ fn spawn(program: &str, args: &[&std::ffi::OsStr]) -> Result<(), String> {
 }
 
 pub fn open(name: &str) -> Result<(&'static str, Option<String>), String> {
+    open_as(name, &|_| (), false)
+}
+
+/// The app `name` opens, when it is one.
+pub fn app(name: &str) -> Option<Entry> {
+    match find(name, &menu(), Path::new("/nonexistent"))? {
+        Target::App(e) => Some(e),
+        _ => None,
+    }
+}
+
+/// `dress` gives what is started the environment of the screen it is for.
+/// `waits`: the bus there forgets a message whose sender is gone before the app
+/// is up, which `gio` is, so one that waits for the answer sends it.
+pub fn open_as(name: &str, dress: Dress, waits: bool) -> Result<(&'static str, Option<String>), String> {
     let env = |k: &str| std::env::var(k).ok();
     let home = PathBuf::from(env("HOME").ok_or("open_not_found")?);
     let target = find(name, &menu(), &home).ok_or("open_not_found")?;
     match target {
         Target::App(e) => {
-            spawn("gio", &["launch".as_ref(), e.path.as_os_str()])?;
+            match e.path.file_stem() {
+                Some(id) if waits && e.by_bus => spawn("gapplication", &["launch".as_ref(), id], dress)?,
+                _ => spawn("gio", &["launch".as_ref(), e.path.as_os_str()], dress)?,
+            }
             Ok(("app", e.names.first().cloned()))
         }
-        Target::Folder(p) => spawn("xdg-open", &[p.as_os_str()]).map(|()| ("folder", None)),
-        Target::Url(u) => spawn("xdg-open", &[u.as_ref()]).map(|()| ("url", None)),
+        Target::Folder(p) => spawn("xdg-open", &[p.as_os_str()], dress).map(|()| ("folder", None)),
+        Target::Url(u) => spawn("xdg-open", &[u.as_ref()], dress).map(|()| ("url", None)),
     }
 }
 
@@ -233,6 +259,7 @@ mod tests {
             path: format!("/a/{f}.desktop").into(),
             names: vec![n.into()],
             program: String::new(),
+            by_bus: false,
         };
         let list = [
             app("firefox", "Firefox"),
