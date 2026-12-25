@@ -7,11 +7,6 @@ rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
-[features]
-default = []
-# Test/bench-only override for acting.lock path. Never enabled in release builds.
-test-locks = []
-
 [dependencies]
 colleo-lines.workspace = true
 colleo-pycompat.workspace = true

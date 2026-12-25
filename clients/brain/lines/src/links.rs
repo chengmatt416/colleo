@@ -14,44 +14,6 @@ use colleo_pycompat::text::{is_printable, is_space, lower, nfkc_has_url_delimite
 pub const REFUSED: &str = "open_scheme_refused: use an HTTP or HTTPS link or a mailto draft";
 pub const INVALID: &str = "open_invalid_url: check the address and encode spaces as %20";
 
-/// Recognize explicit schemes or bare domains with a real IANA TLD.
-/// Port of `open_links.instant_link`.
-pub fn instant_link(name: &str) -> Option<String> {
-    let host = name.split(['/', '#', '?']).next().unwrap_or(name);
-    let (domain, port) = match host.split_once(':') {
-        Some((d, p)) => (d, p),
-        None => (host, ""),
-    };
-    let dlow = domain.to_ascii_lowercase();
-    let local =
-        (dlow.starts_with("com.") || dlow.starts_with("org.") || dlow.starts_with("net.") || dlow.starts_with("io."))
-            && domain.matches('.').count() >= 2
-            || [".app", ".exe", ".txt", ".md", ".pdf", ".docx", ".xlsx"]
-                .iter()
-                .any(|ext| dlow.ends_with(ext));
-    let tld = dlow.rsplit('.').next().unwrap_or("");
-    let real = crate::tlds::TLDS.binary_search(&tld).is_ok();
-    let domain_ok = !domain.is_empty()
-        && domain.contains('.')
-        && domain.split('.').all(|lbl| {
-            !lbl.is_empty()
-                && lbl.len() <= 63
-                && !lbl.starts_with('-')
-                && !lbl.ends_with('-')
-                && lbl.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
-        })
-        && (2..=63).contains(&tld.len())
-        && tld.bytes().all(|b| b.is_ascii_alphabetic());
-    let port_ok = port.is_empty() || port.bytes().all(|b| b.is_ascii_digit());
-    if !local && real && domain_ok && port_ok {
-        return Some(format!("https://{name}"));
-    }
-    if scheme_end(name).is_some() {
-        return Some(name.to_string());
-    }
-    None
-}
-
 /// Why `open` refuses `name`, or None. A plain app or folder name (no
 /// `scheme:`) is the client's to resolve, as before.
 pub fn link_error(name: &str) -> Option<&'static str> {
@@ -279,8 +241,8 @@ fn ipv6(s: &str) -> bool {
     if parts.len() < 3 {
         return false;
     }
-    if let Some(last) = parts.pop_if(|p| p.contains('.')) {
-        let Some(v4) = ipv4(&last) else {
+    if parts.last().is_some_and(|p| p.contains('.')) {
+        let Some(v4) = ipv4(&parts.pop().unwrap()) else {
             return false;
         };
         parts.push(format!("{:x}", v4 >> 16 & 0xFFFF));

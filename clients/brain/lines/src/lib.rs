@@ -11,12 +11,8 @@ pub mod commands;
 pub mod draw;
 pub mod elements;
 pub mod events;
-pub mod instant;
 pub mod keys;
 pub mod links;
 pub mod mapping;
-pub mod reflex;
-pub mod strokes;
-pub mod tlds;
 
 pub use commands::{Command, Elements, LineParser, Parsed, Rejected, parse_line};

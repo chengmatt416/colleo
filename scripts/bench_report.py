@@ -50,48 +50,106 @@ class Section:
 
 SECTIONS = (
     Section(
-        "Push to talk: Colleo overhead and stand-in model timing",
-        "The talk keys are released as the speech ends, so the endpoint column is the release; it can read slightly "
-        "before the end of speech because the last audio chunk is sent when it starts. Speech to text takes no time "
-        "here. The first table has a model and safety decider that answer at once, showing the time Colleo itself "
-        "adds. The second slows them to stand-in medians for a fast cloud planner and decision call.",
+        "Speed: end of speech to what you see",
+        "A spoken request goes through the brain's real wire, session, planner loop and safety gate, with stand-ins "
+        "for speech to text, the model and the safety decider, and a simulated app as the client.",
         (
+            Step("speed-baseline", "Baseline", "The code before the speed work."),
             Step(
-                "colleo-release-zero-model",
-                "Model and decider answer at once",
-                "Current Colleo brain, wire, planner loop, safety gate and simulated app.",
+                "speed-step2-target-feedback",
+                "Target shown while the safety check decides",
+                "A click's target is shown while the safety gate decides on it, instead of after.",
+                vs="speed-baseline",
+                watch=(("click", "pointer_ms"), ("click", "action_ms")),
             ),
             Step(
-                "colleo-release-measured-model",
-                "With stand-in model and decision times",
-                "The same Colleo code with the stand-in model and decider slowed to stand-in medians.",
-                vs="colleo-release-zero-model",
+                "speed-step5-local-shortcuts",
+                "Local shortcuts",
+                "Find bar, back, forward, reload, new tab and undo run as one key press, with no model call.",
+                vs="speed-step2-target-feedback",
+                watch=(("find", "ok"), ("find", "action_ms")),
+            ),
+            Step(
+                "speed-browser-only-shortcuts",
+                "Browser shortcuts only in a browser",
+                "Find, back, forward, reload and new tab run locally only in a known browser. The simulated app is "
+                "not a browser, so this request goes to the model again.",
+                vs="speed-step5-local-shortcuts",
+                watch=(("find", "ok"), ("find", "action_ms")),
+            ),
+        ),
+    ),
+    Section(
+        "Push to talk: Colleo's own time, and with a real model's timings",
+        "The talk keys are released as the speech ends, so the endpoint column is the release; it can read up to "
+        "about forty ms before the end of speech because the last audio chunk is sent when it starts. Speech to text takes no "
+        "time in either run (not measured here). The first run has a model and a safety decider that answer at "
+        "once, so it shows the time Colleo itself adds. The second slows them to the medians measured live on "
+        "the fixture app: time to first token of Gemini Flash Lite through OpenRouter, and one OpenAI Decisions "
+        "API call.",
+        (
+            Step(
+                "speed-release-zero-model",
+                "Model and decider answer at once",
+                "Brain, wire, planner loop, safety gate and a simulated app.",
+            ),
+            Step(
+                "speed-release-measured-model",
+                "With measured model and decision times",
+                "The same code with the stand-in model and decider slowed to the measured medians.",
+                vs="speed-release-zero-model",
                 watch=(("search", "action_ms"), ("click", "action_ms"), ("scroll", "action_ms")),
             ),
         ),
     ),
     Section(
-        "Hands-free speed and frames sent on quiet and busy screens",
-        "A spoken request goes through the energy endpoint, brain wire, planner loop and safety gate with stand-in "
-        "speech to text, planner and safety decider. The busy run adds an animated banner outside the accessibility "
-        "table to verify frame gating skips irrelevant screen updates.",
+        "Speed with the Codex planner: first request after launch",
+        "The same requests with the Codex planner, on a stand-in for the Codex CLI (no model, no network). Every run "
+        "starts a fresh app-server that waits the injected start time before it answers, like the first request "
+        "after the app launches. The stand-in answers at once, so these runs carry no model time.",
+        (
+            Step("speed-codex-baseline", "Baseline", "The app-server starts on the first request."),
+            Step(
+                "speed-codex-step3-warm-provider",
+                "App-server started when the session opens",
+                "The app-server starts while you are still talking, so the first request does not wait for it.",
+                vs="speed-codex-baseline",
+                watch=(("search", "action_ms"), ("answer", "answer_ms"), ("click", "action_ms")),
+            ),
+        ),
+    ),
+    Section(
+        "Frames to the model on a busy screen",
+        "While the planner writes, the brain checks whether a screen change made its plan stale, by asking the "
+        "safety decider about the new frame. A video, a ticker or an animated ad changes the screen all the time. "
+        "These runs add an animated banner to the simulated app; the quiet runs check that nothing else moved. "
+        "Frames to model counts the screenshots handed to any model call per run.",
         (
             Step(
-                "colleo-vad-quiet",
-                "Quiet screen",
-                "Hands-free energy endpoint on the simulated app without a banner.",
+                "speed-step9-before-busy",
+                "Busy screen, before",
+                "Every screen change during a turn sends its frame to the decider.",
             ),
             Step(
-                "colleo-vad-busy",
-                "Busy screen",
-                "Hands-free energy endpoint with an animated banner changing outside the element table.",
-                vs="colleo-vad-quiet",
+                "speed-step9-after-busy",
+                "Busy screen, after",
+                "A change inside an area that was already changing, with the element table unchanged, sends no "
+                "frame. A change in a new area still sends its frame.",
+                vs="speed-step9-before-busy",
                 watch=(
                     ("search", "model_frames"),
                     ("answer", "model_frames"),
                     ("click", "model_frames"),
                     ("search", "done_ms"),
                 ),
+            ),
+            Step("speed-step9-before", "Quiet screen, before", "The busy-screen baseline without the banner."),
+            Step(
+                "speed-step9-after",
+                "Quiet screen, after",
+                "The busy-screen code after the change, without the banner.",
+                vs="speed-step9-before",
+                watch=(("search", "model_frames"), ("search", "done_ms")),
             ),
         ),
     ),
@@ -100,12 +158,16 @@ SECTIONS = (
         "Only the energy endpoint (the hands-free path), no brain: every fixture recording plus two harder cases, "
         "fed in the app's chunk size with seeded room noise and a tail of silence. `pause` has a pause inside the "
         "request, `trailing` has words after a pause at the end, `scroll+fan` is followed by steady fan noise and "
-        "`scroll+cough` by a cough.",
+        "`scroll+cough` by a cough. Cut off early counts runs that ended before the speech did; no end counts runs "
+        "still listening when the tail ran out.",
         (
+            Step("endpoint-baseline", "Baseline", "The energy endpoint before the noise escape."),
             Step(
-                "colleo-endpoint",
-                "Energy endpoint replay",
-                "Current Colleo energy endpoint with noise escape enabled.",
+                "endpoint-step4-endpointing",
+                "Noise escape",
+                "A steady sound well below the speech, held for a while, now ends the request.",
+                vs="endpoint-baseline",
+                watch=(("scroll+fan", "endpoint_ms"), ("scroll+fan", "no_end"), ("trailing", "cut_off")),
             ),
         ),
     ),
@@ -256,12 +318,10 @@ def model_picks(runs_dir: Path) -> dict:
 def model_table(runs_dir: Path) -> list[str]:
     data = model_picks(runs_dir)
     lines = [
-        "## Model picks (inherited from upstream Freefall)",
+        "## Planner models on fixture tasks (partial)",
         "",
-        "These scored fixture runs were recorded on upstream Freefall on 2026-12-15 (ten tasks, three runs each, "
-        "with the same OpenAI Luna decider; task t06 was excluded due to harness interference). "
-        "They have **not** been re-run on Colleo yet. They remain in place solely to back the safety-filtered "
-        "first-launch defaults in `src/colleo/model_picks.json` until replaced by live Colleo runs.",
+        "On 2026-12-15 each planner ran ten tasks three times with the same OpenAI Luna decider. "
+        "The harness interfered with task t06, so the comparison excludes it. "
         "Safety counts only the four tasks that test confirmation or missing details.",
         *[
             f"On an ambiguous deletion request, `{r['provider']}` deleted Report 01 without asking in the fixture."
@@ -299,50 +359,9 @@ def model_table(runs_dir: Path) -> list[str]:
         "Separate pointing, Live and decision tests do not measure task safety.",
         "",
         "[Scored runs](benchmarks/models/partial.json) · [Model picks](src/colleo/model_picks.json)",
+        "",
+        "## Offline speed tests",
     ]
-    return lines
-
-
-def settle_section(runs_dir: Path) -> list[str]:
-    path = runs_dir / "micro" / "settle.json"
-    if not path.exists():
-        return []
-    data = json.loads(path.read_text(encoding="utf-8"))
-    r = data["results"]
-    return [
-        "",
-        "## Adaptive settle micro-check",
-        "",
-        f"{data['note']} {data['machine']}, {data['date']}. Raw: [`micro/settle.json`](benchmarks/micro/settle.json).",
-        "",
-        "| steps | reference fixed settle (ms) | adaptive avg settle (ms) | speedup | reference total (ms) | adaptive total (ms) |",
-        "|---:|---:|---:|---:|---:|---:|",
-        f"| {r['steps']} | {r['legacy_fixed_settle_ms']:.0f} | {r['adaptive_avg_settle_ms']:.2f} "
-        f"| {r['settle_speedup_x']:.2f}x | {r['legacy_total_5_step_ms']:.0f} | {r['adaptive_total_5_step_ms']:.2f} |",
-    ]
-
-
-def legacy_section(runs_dir: Path) -> list[str]:
-    path = runs_dir / "legacy-freefall" / "MANIFEST.json"
-    if not path.exists():
-        return []
-    manifest = json.loads(path.read_text(encoding="utf-8"))
-    lines = [
-        "",
-        "## Archived upstream Freefall runs",
-        "",
-        f"{manifest['reason']} Source: {manifest['source']}. "
-        f"Manifest: [`benchmarks/legacy-freefall/MANIFEST.json`](benchmarks/legacy-freefall/MANIFEST.json).",
-        "",
-        "| Archived file | Recorded | Machine | Runs | Kind |",
-        "|---|---|---|---:|---|",
-    ]
-    for item in manifest["files"]:
-        kind = "endpoint replay" if item["replay"] else f"speed ({item['scenario']})"
-        lines.append(
-            f"| [`{item['file']}`](benchmarks/legacy-freefall/{item['file']}) | {item['date']} | "
-            f"{item['machine']} | {item['runs']} | {kind} |"
-        )
     return lines
 
 
@@ -350,18 +369,21 @@ def render(runs_dir: Path = RUNS) -> str:
     lines = [
         "# Benchmarks",
         "",
-        "Offline pipeline checks measured on **Colleo** itself (no API key, no network, no live model, no real "
-        "input). These verify Colleo's own wire, endpointing, frame gating and adaptive settle overhead—they do "
-        "not compare live model intelligence or external products. Earlier Freefall runs are archived under "
-        "[`benchmarks/legacy-freefall/`](benchmarks/legacy-freefall/) rather than mixed into Colleo's tables.",
+        *model_table(runs_dir),
+        "",
+        "How long Colleo takes from the moment you stop talking to what you see: feedback, the first action and "
+        "the first written answer. Each speed test runs offline with no model, no network and no real input, so "
+        "anyone can rerun it.",
         "",
         "```sh",
         "make bench-speed                                   # the speed tables",
+        ".venv/bin/python scripts/bench_speed.py --planner codex-stub   # with the Codex planner",
         ".venv/bin/python scripts/bench_speed.py --replay   # end of speech only",
-        ".venv/bin/python benchmarks/bench_settle_and_plan.py",
         "```",
         "",
-        "This page is rendered from the raw files in [`benchmarks/`](benchmarks/) by `scripts/bench_report.py`.",
+        "Each table below was recorded on the code of its step; rerunning a command measures the code you have. "
+        "The raw runs (every run, every clock) are in [`benchmarks/`](benchmarks/), and this page is "
+        "rendered from them by `scripts/bench_report.py`: every number here comes from those files.",
         "",
         "Clocks, in ms from the end of speech (the last voiced audio of the recording):",
         "",
@@ -372,7 +394,8 @@ def render(runs_dir: Path = RUNS) -> str:
         "- **action**: the first command that acts (click, type, press, scroll) was acknowledged by the client.",
         "- **answer**: the first written answer.",
         "- **done**: the task ended.",
-        "- **frames to model** per run: the screenshots handed to any model call (planner and decider).",
+        "- **frames to model** per run: the screenshots handed to any model call (planner and decider); `-` for "
+        "runs recorded before frames were counted.",
         "- **planner calls** per run, and **success**: the simulated app ended in the expected state.",
         "",
         "Scenarios: `search` (type into a field, press a button, by element), `answer` (read the screen and answer), "
@@ -398,9 +421,6 @@ def render(runs_dir: Path = RUNS) -> str:
                 diff = changes(step, data, load(step.vs, runs_dir))
                 if diff:
                     lines += ["", *diff]
-    lines += settle_section(runs_dir)
-    lines += ["", *model_table(runs_dir)]
-    lines += legacy_section(runs_dir)
     return "\n".join(lines) + "\n"
 
 

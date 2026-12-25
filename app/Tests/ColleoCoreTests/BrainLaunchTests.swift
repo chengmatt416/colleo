@@ -151,21 +151,6 @@ import Testing
         #expect(venv.executable == "/x/.venv/bin/python" && !venv.bundled && venv.arguments.first == "-m")
     }
 
-    @Test func prefersNativeRustBrainBeforePythonFallback() throws {
-        let bundledRust = BrainLaunch.bundledRustBrain(bundlePath: app)
-        #expect(bundledRust == "/src/colleo/app/build/Colleo.app/Contents/Resources/brain/colleo")
-        let bundledCmd = try command(.init(rust: "/x/colleo", python: "/x/.venv/bin/python", root: "/x"),
-                                     files: [bundledRust, "/x/colleo", "/x/.venv/bin/python", "/x/pyproject.toml"])
-        #expect(bundledCmd.executable == bundledRust && bundledCmd.bundled)
-        #expect(bundledCmd.arguments == ["serve", "--host", "127.0.0.1", "--port", "8765", "--app-provider", "fake:demo"])
-        let recordedCmd = try command(.init(rust: "/x/colleo", python: "/x/.venv/bin/python", root: "/x"),
-                                      files: ["/x/colleo", "/x/.venv/bin/python", "/x/pyproject.toml"])
-        #expect(recordedCmd.executable == "/x/colleo" && !recordedCmd.bundled)
-        let repoRelease = "/src/colleo/clients/target/release/colleo"
-        let nearCmd = try command(nil, files: [repoRelease, "/src/colleo/pyproject.toml", "/src/colleo/.venv/bin/python"])
-        #expect(nearCmd.executable == repoRelease && !nearCmd.bundled)
-    }
-
     @Test func aDamagedBundledBrainAsksForAFreshDownload() {
         let tail = "ModuleNotFoundError: No module named 'websockets'"
         #expect(BrainLaunch.explain(logTail: tail, port: 8765, bundled: true).contains("Download Colleo again"))
