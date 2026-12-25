@@ -1176,7 +1176,7 @@ def test_a_sign_in_that_takes_too_long_or_is_cancelled_stops_with_its_children(t
     assert over.wait(10) and ended[0][1] is True
     child = int(mark.read_text())
     for _ in range(50):
-        if not Path(f"/proc/{child}").exists() or ") Z" in Path(f"/proc/{child}/stat").read_text():
+        if gone(child):
             break
         time.sleep(0.05)
     else:
