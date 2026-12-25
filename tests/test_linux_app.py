@@ -682,6 +682,15 @@ def test_nothing_is_drawn_over_a_password_or_while_drawing_is_off():
     assert not board.items and heard == [("paused", [], "user"), ("resumed", [], "user")]
 
 
+def test_nothing_of_its_own_screen_is_drawn_on_the_users():
+    own = {"region": [app.ink.OWN_SCREEN, 0, 1440, 900], "frame": [1440, 900]}
+    board = app.ink.Board()
+    with pytest.raises(app.ink.Refused, match="draw_own_screen"):
+        drawn('box 1038 664 110 45 "Save"', board=board, **own)
+    drawn('point 700 400 "Here"', board=board, **own)
+    assert not board.items
+
+
 def test_drawings_move_with_their_window_and_go_with_it():
     def screen(x, y):
         return [0, 0, 1600, 900]

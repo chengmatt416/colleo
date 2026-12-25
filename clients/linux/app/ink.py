@@ -13,6 +13,7 @@ import sys
 import types
 from pathlib import Path
 
+OWN_SCREEN = 100_000  # points: where Colleo's own screen begins, right of every one of the user's (both.rs)
 LIFE = 6.0
 FADE = 0.8
 SETTLE = 0.5
@@ -160,6 +161,7 @@ class Board:
             return None
         shape = c.verb[3:] if c.verb.startswith("el_") else c.verb
         a, element = c.args, e.get("element")
+        unseen = region[0] >= OWN_SCREEN
         shapes = brain_module("draw").DRAW_VERBS
         if shape == "clear":
             self.items.clear()
@@ -172,6 +174,10 @@ class Board:
                 return None
             if self.paused:
                 raise Refused("draw_paused: the user turned drawing off")
+            if spot and unseen:
+                raise Refused(
+                    "draw_own_screen: the user does not see your own screen, so nothing was drawn; go on without"
+                )
             rx, ry, rw, rh = region
             fields = [[rx + f[0] * rw, ry + f[1] * rh, f[2] * rw, f[3] * rh] for f in e.get("covered") or []]
             if spot and hides(shape, spot, fields):
@@ -184,7 +190,7 @@ class Board:
                 item["window"], *item["origin"] = window(x + w / 2, y + h / 2) or (None, 0, 0)
             return (*spot[1][-1], None) if spot and spot[1] else None
         else:
-            if shape == "point" and not self.paused:
+            if shape == "point" and not self.paused and not unseen:
                 self.point(a, region, frame, element, now)
             return target(a, region, frame, element)
         return None

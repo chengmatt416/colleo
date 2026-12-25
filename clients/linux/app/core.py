@@ -18,6 +18,7 @@ import models
 import notices
 import store as stores
 from choosing import Choosing
+from ink import OWN_SCREEN
 from team import DESK_ASKS_ONE, DESK_BEHIND, Teaming
 from wizard import Wizard
 
@@ -61,7 +62,6 @@ DESK_ASKS_LENT = (
     "too. If it asks about shortcuts, press Add."
 )
 
-OWN_SCREEN = 100_000  # points: where its own screen begins, right of every one of the user's (both.rs)
 NO_APP = "Background works in one app. Open the app first, or pick it in Settings."
 # Chrome and apps made with it look once, at their start, whether anyone listens.
 UNSEEN = "Colleo cannot see into the app you are in. If it was open before Colleo, close it and open it again."

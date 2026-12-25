@@ -294,6 +294,9 @@ TITLES = {
 }  # fmt: skip
 
 
+REACH = cairo.RectangleInt(-16000, -16000, 32000, 32000)
+
+
 class Floating:
     """A see-through window above the others that takes clicks only where the page has something."""
 
@@ -411,6 +414,8 @@ class Floating:
         region = cairo.Region()
         for x, y, w, h, _ in self.rects:
             region.union(cairo.RectangleInt(x, y, w, h))
+        # X counts to 32767: parts further out than that would end the whole app with a BadMatch.
+        region.intersect(REACH)
         taken = cairo.Region() if self.through else region
         if self.ui.here.forgets_shapes:
             # GNOME 42 (Ubuntu 22.04) on Wayland forgets it with every new picture, and then the whole
@@ -435,6 +440,7 @@ class Floating:
             for r in self.rects:
                 for box in rounded(*r):
                     solid.union(cairo.RectangleInt(*box))
+            solid.intersect(REACH)
             gdk.shape_combine_region(solid, 0, 0)
 
     def pointer_went(self, x, y):
