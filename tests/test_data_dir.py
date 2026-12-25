@@ -3,6 +3,8 @@
 import ntpath
 import socket
 import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
 
@@ -51,17 +53,19 @@ def test_brain_tightens_a_dir_only_the_users_own_group_could_write(home, monkeyp
     assert mode(home / ".colleo") == 0o700
 
 
-def test_a_brain_removes_the_sockets_of_killed_ones(home):
-    folder = home / ".colleo"
-    folder.mkdir()
-    dead, alive = folder / "control-1.sock", folder / "control-2.sock"
-    with socket.socket(socket.AF_UNIX) as gone:
-        gone.bind(str(dead))
-    with socket.socket(socket.AF_UNIX) as here:
-        here.bind(str(alive))
-        here.listen()
-        _sweep(folder)
-        assert not dead.exists() and alive.exists()
+def test_a_brain_removes_the_sockets_of_killed_ones():
+    # macOS limits AF_UNIX socket names; keep them out of pytest's long tmp path.
+    with TemporaryDirectory(prefix="colleo-", dir="/tmp") as tmp:
+        folder = Path(tmp) / ".colleo"
+        folder.mkdir()
+        dead, alive = folder / "control-1.sock", folder / "control-2.sock"
+        with socket.socket(socket.AF_UNIX) as gone:
+            gone.bind(str(dead))
+        with socket.socket(socket.AF_UNIX) as here:
+            here.bind(str(alive))
+            here.listen()
+            _sweep(folder)
+            assert not dead.exists() and alive.exists()
 
 
 def test_why_the_folder_is_refused_is_said_and_not_that_the_port_is_taken(home, monkeypatch, capsys):
