@@ -5,11 +5,11 @@
 //! `control-*.sock` file: if nothing accepts a connection (ECONNREFUSED /
 //! ENOENT / dead peer), remove it safely. Live sockets are untouched.
 
-use std::fs;
 use std::path::Path;
 
 #[cfg(unix)]
 fn is_socket_dead(path: &Path) -> bool {
+    use std::fs;
     use std::io::ErrorKind;
     use std::os::unix::fs::FileTypeExt;
     use std::os::unix::net::UnixStream;
@@ -37,6 +37,7 @@ pub fn cleanup_stale_control_sockets(data_dir: &Path) -> usize {
     }
     #[cfg(unix)]
     {
+        use std::fs;
         let Ok(entries) = fs::read_dir(data_dir) else {
             return 0;
         };
@@ -58,13 +59,13 @@ pub fn cleanup_stale_control_sockets(data_dir: &Path) -> usize {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 mod tests {
     use super::*;
 
-    #[cfg(unix)]
     #[test]
     fn cleans_dead_sockets_and_keeps_live_ones() {
+        use std::fs;
         use std::os::unix::net::UnixListener;
         let dir = Path::new("/tmp").join(format!("colleo-socktest-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);

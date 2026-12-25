@@ -461,7 +461,7 @@ From releasing the talk keys to the first acknowledged action, 10 runs each on a
 | Type into a field (element command) | 53 ms p50, 54 ms p95 | 1,238 ms p50, 1,404 ms p95 |
 | Click a pixel (waits for the safety decision) | 52 ms p50, 55 ms p95 | 1,717 ms p50, 1,778 ms p95 |
 
-The stand-in run uses 1.2 s time to first token for the planner and 0.4 s for one safety decision; typing one plain line into an ordinary text field is checked locally instead. Speech to text is not included: add the time of the speech model you pick. Live mode (Gemini Live by default) hears, sees and answers in one session and is not in these numbers. Earlier Freefall runs are archived under [`benchmarks/legacy-freefall/`](benchmarks/legacy-freefall/). Raw runs and full tables: [BENCHMARKS.md](BENCHMARKS.md).
+The stand-in run uses 1.2 s time to first token for the planner and 0.4 s for one safety decision; typing one plain line into an ordinary text field is checked locally instead. Speech to text is not included: add the time of the speech model you pick. Live mode (Gemini Live by default) hears, sees and answers in one session and is not in these numbers. Earlier archived baseline runs live in [`benchmarks/`](benchmarks/). Raw runs and full tables: [BENCHMARKS.md](BENCHMARKS.md).
 
 Measured from the end of speech to feedback, the first action and the first answer: [BENCHMARKS.md](BENCHMARKS.md). The benchmark runs offline with no model or network (`make bench-speed`), and the page is rendered from the committed raw runs.
 

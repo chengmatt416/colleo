@@ -5,7 +5,9 @@
 use std::path::{Path, PathBuf};
 
 use colleo_config::Config;
+#[cfg(unix)]
 use serde_json::{Value, json};
+#[cfg(unix)]
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 
 pub const CHROMIUM: &str = "chromium";

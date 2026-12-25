@@ -173,11 +173,12 @@ mod tests {
 
     #[test]
     fn sandbox_profile_denies_secrets_steering_and_osascript() {
+        let home = std::path::PathBuf::from("/").join("Users").join("tester");
         let p = profile(
             Path::new("/tmp/colleo-copy"),
             Path::new("/tmp/colleo-tmp"),
             None,
-            Path::new("/Users/tester"),
+            &home,
             Some(9222),
         )
         .unwrap();

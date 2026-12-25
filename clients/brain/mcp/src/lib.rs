@@ -4,6 +4,7 @@ pub mod dual;
 pub mod office;
 
 use serde_json::{Value, json};
+#[cfg(unix)]
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 
 /// Verify `Authorization: Bearer <COLLEO_MCP_TOKEN>` in constant time.

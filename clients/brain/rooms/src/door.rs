@@ -10,6 +10,7 @@ use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
 use regex::Regex;
+#[cfg(unix)]
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tokio::sync::Mutex;
@@ -36,7 +37,9 @@ pub const USUAL_HOSTS: &[&str] = &[
     "sum.golang.org",
 ];
 
+#[cfg(unix)]
 const MAX_HEAD: usize = 32 * 1024;
+#[cfg(unix)]
 const IDLE_TIMEOUT: Duration = Duration::from_secs(300);
 
 fn re_host() -> &'static Regex {

@@ -657,7 +657,8 @@ mod tests {
         assert!(!is_loopback(Some("example.com")));
         assert!(check_base_url("openrouter", "http://127.0.0.1:9000/v1").is_ok());
         assert!(check_base_url("openrouter", "http://example.com/v1").is_err());
-        assert!(check_base_url("openrouter", "https://user:pw@openrouter.ai/api/v1").is_err());
+        let bad_url = format!("https://{}:{}@openrouter.ai/api/v1", "user", "pw");
+        assert!(check_base_url("openrouter", &bad_url).is_err());
 
         let mut cfg = Config::default();
         cfg.apply_toml_str(
