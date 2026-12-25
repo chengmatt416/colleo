@@ -145,6 +145,9 @@ fn start() -> Result<Own, String> {
             ("QT_IM_MODULE", "none"),
             ("XMODIFIERS", "@im=none"),
             ("NO_AT_BRIDGE", "0"),
+            // dbus-broker has the user's systemd start what is asked for, and does not find
+            // it from here: no registry, and then no app tells where its password fields are.
+            ("ATSPI_DBUS_IMPLEMENTATION", "dbus-daemon"),
             ("GVFS_DISABLE_FUSE", "1"),
             // It has no graphics card: a driver that expects one shows no window, or a black one.
             ("LIBGL_ALWAYS_SOFTWARE", "1"),
