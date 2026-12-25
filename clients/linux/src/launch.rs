@@ -281,6 +281,8 @@ pub fn open_there(name: &str, dress: Dress, folder: &Path) -> Result<(&'static s
     match target(name)? {
         Target::App(e) if e.browser => browse(Some(&e), None, dress, folder).map(|()| ("app", None)),
         Target::App(e) if of_snapd(&e.path) => Err(crate::both::A_SNAP.into()),
+        // It would hand the start over to the one that runs and end.
+        Target::App(e) if runs_already(&e) => Err(crate::both::ONLY_ONCE.into()),
         Target::App(e) => {
             start(&e, None, dress)?;
             Ok(("app", e.names.first().cloned()))
@@ -298,6 +300,44 @@ pub fn open_there(name: &str, dress: Dress, folder: &Path) -> Result<(&'static s
             browse(by.as_ref(), Some(&u), dress, folder).map(|()| ("url", None))
         }
     }
+}
+
+/// An app that runs only once for each user, and does: one made with Electron
+/// (Discord, Slack, VS Code), or another that is known for it.
+fn runs_already(e: &Entry) -> bool {
+    let all = std::fs::read_dir("/proc").into_iter().flatten().flatten();
+    all.filter_map(|p| p.file_name().to_str()?.parse::<u32>().ok())
+        .any(|pid| {
+            let told = std::fs::read(format!("/proc/{pid}/cmdline")).unwrap_or_default();
+            only_once(e, &crate::proc::names(pid), &String::from_utf8_lossy(&told))
+        })
+}
+
+/// By the names of a process and its command line. Chromium starts helpers of
+/// the same program with `--type=`, which no other kind of app has. Some write
+/// their command line anew, with spaces.
+fn only_once(e: &Entry, process: &[String], told: &str) -> bool {
+    const KNOWN: [&str; 5] = ["soffice", "thunderbird", "steam", "spotify", "telegram"];
+    let plain = |s: &str| -> String {
+        let letters = s.chars().filter(|c| c.is_alphanumeric());
+        letters.flat_map(char::to_lowercase).collect()
+    };
+    let program = match plain(&e.program) {
+        p if p.starts_with("libreoffice") => "soffice".to_string(),
+        p => p,
+    };
+    let id = e
+        .path
+        .file_stem()
+        .map(|s| plain(&s.to_string_lossy()))
+        .unwrap_or_default();
+    let is = |n: &String| {
+        let n = plain(n.trim_end_matches(".bin"));
+        // The kernel cuts a name after 15 letters.
+        !n.is_empty() && (n == program || n == id || n.len() > 11 && program.starts_with(&n))
+    };
+    process.iter().any(is)
+        && (told.split(['\0', ' ']).any(|a| a.starts_with("--type=")) || KNOWN.iter().any(|k| program.starts_with(k)))
 }
 
 fn start(e: &Entry, what: Option<&std::ffi::OsStr>, dress: Dress) -> Result<(), String> {
@@ -453,6 +493,25 @@ mod tests {
             "/var/lib/snapd/desktop/applications/firefox_firefox.desktop"
         )));
         assert!(!of_snapd(Path::new("/usr/share/applications/firefox.desktop")));
+    }
+
+    #[test]
+    fn an_app_that_runs_only_once_is_known_by_its_helpers() {
+        let body = "Type=Application\nName=Discord Canary\nExec=/usr/bin/discord-canary --url -- %u";
+        let discord = entry("/a/discord-canary.desktop", body).unwrap();
+        let names = |n: &[&str]| n.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+        let helper = "/x/DiscordCanary\0--type=zygote\0";
+        assert!(only_once(&discord, &names(&["DiscordCanary"]), helper));
+        assert!(!only_once(&discord, &names(&["DiscordCanary"]), "/x/DiscordCanary\0"));
+        assert!(
+            !only_once(&discord, &names(&["Discord"]), helper),
+            "another edition of it"
+        );
+        let writer = "Type=Application\nName=LibreOffice Writer\nExec=libreoffice --writer %U";
+        let writer = entry("/a/libreoffice-writer.desktop", writer).unwrap();
+        assert!(only_once(&writer, &names(&["soffice.bin"]), "soffice.bin\0"));
+        let editor = entry("/a/e.desktop", "Type=Application\nName=E\nExec=gedit").unwrap();
+        assert!(!only_once(&editor, &names(&["gedit"]), "gedit\0"));
     }
 
     #[test]

@@ -21,6 +21,8 @@ pub const USERS: &str = "user screen";
 
 pub const ONLY_LOOKS: &str = "users_screen: that is the user's screen, and Background only looks at it";
 pub const A_SNAP: &str = "users_screen_only: that app is a snap package, which runs only on the user's screen";
+pub const ONLY_ONCE: &str = "runs_only_once: the user has that app open on their screen, and it runs only once";
+pub const TRIED: &str = "opened_before: it was started a moment ago and showed no window";
 pub const NO_WINDOW: &str = "no_window_yet: it was started, but has shown no window so far";
 pub const NOTHING_OPEN: &str = "users_screen: no app is open on Colleo's own screen yet";
 

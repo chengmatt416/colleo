@@ -528,6 +528,7 @@ mod linux {
 
     /// How long an app may take to show its window, and to paint it.
     const OPENS: Duration = Duration::from_secs(12);
+    const AGAIN: Duration = Duration::from_secs(90);
     const PAINTS: Duration = Duration::from_millis(500);
 
     /// `open` on Colleo's own screen: it is over when the window is there, as
@@ -542,6 +543,7 @@ mod linux {
         // Beside what else Colleo keeps, for its owner only.
         let folder = colleo_client_core::consent::default_path();
         let folder = folder.map(|p| p.with_file_name("own-screen")).unwrap_or_default();
+        let mut failed: Option<(String, Instant)> = None;
         Box::new(move |name| {
             let users = name.trim().eq_ignore_ascii_case(both::USERS);
             side.look.set(users);
@@ -559,6 +561,11 @@ mod linux {
                 std::thread::sleep(PAINTS);
                 return Ok(("app", None));
             }
+            // The same once more would only take the same time.
+            let again = |(n, at): &(String, Instant)| n == name && at.elapsed() < AGAIN;
+            if failed.as_ref().is_some_and(again) {
+                return Err(both::TRIED.into());
+            }
             let before: Vec<_> = x.named_windows().into_iter().map(|(w, _)| w).collect();
             let opened = crate::launch::open_there(name, &|command| place.dress(command), &folder)?;
             let start = Instant::now();
@@ -570,6 +577,7 @@ mod linux {
                     return Err("bad_command: stopped".into());
                 }
                 if start.elapsed() > OPENS {
+                    failed = Some((name.to_string(), Instant::now()));
                     return Err(both::NO_WINDOW.into());
                 }
                 std::thread::sleep(Duration::from_millis(50));

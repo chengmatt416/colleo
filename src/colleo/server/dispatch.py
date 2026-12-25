@@ -524,6 +524,12 @@ RECOVERY_HINTS = {
     'screen yet. Write open "App name" first and work in the app that opens.',
     "no_target_app": 'no app is receiving input yet. Write open "App name" for the app you need, or click '
     "inside one of its windows first; system-wide shortcuts such as Spotlight do not work here.",
+    "runs_only_once": "the user has that app open on their own screen, and it can run only once, so it can not open on "
+    "yours. Do not write open for it again. Tell the user in one `say` line, in their language, to quit it completely "
+    "(also from its icon at the top) and ask again, or to switch to Drive mode, where you can use the one that is "
+    "open; then write done.",
+    "opened_before": "it was started a moment ago and showed no window, and once more changes nothing. Use another "
+    "way, or tell the user in one `say` line that it does not open there, and write done.",
     "users_screen_only": "that app is a snap package, which runs only on the user's screen, so it can not open on "
     "yours. Use `web` lines for web pages when you have them, or another app; else say that Drive mode can do it.",
     "no_window_yet": "that was started, but it has shown no window on your screen yet. Look at the screenshot: go on "
