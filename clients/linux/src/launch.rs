@@ -283,6 +283,18 @@ pub fn open_there(name: &str, dress: Dress, folder: &Path) -> Result<(&'static s
         Target::App(e) if of_snapd(&e.path) => Err(crate::both::A_SNAP.into()),
         // It would hand the start over to the one that runs and end.
         Target::App(e) if runs_already(&e) => Err(crate::both::ONLY_ONCE.into()),
+        Target::App(e) if brings_back(&e.program) => {
+            // Its tabs, drafts and list of open files are the user's: there it has its own.
+            let own = folder.join(&e.program);
+            let apart = |command: &mut Command| {
+                dress(command);
+                command.env("XDG_DATA_HOME", &own);
+            };
+            // Nor what an earlier task had open.
+            let _ = std::fs::remove_file(own.join("org.gnome.TextEditor/session.gvariant"));
+            spawn(&e.program, &[], &apart)?;
+            Ok(("app", e.names.first().cloned()))
+        }
         Target::App(e) => {
             start(&e, None, dress)?;
             Ok(("app", e.names.first().cloned()))
@@ -300,6 +312,12 @@ pub fn open_there(name: &str, dress: Dress, folder: &Path) -> Result<(&'static s
             browse(by.as_ref(), Some(&u), dress, folder).map(|()| ("url", None))
         }
     }
+}
+
+/// GNOME's Text Editor opens again what the user had open last, files and all, and what is
+/// typed next would go into one of them.
+fn brings_back(program: &str) -> bool {
+    program == "gnome-text-editor"
 }
 
 /// An app that runs only once for each user, and does: one made with Electron
@@ -512,6 +530,17 @@ mod tests {
         assert!(only_once(&writer, &names(&["soffice.bin"]), "soffice.bin\0"));
         let editor = entry("/a/e.desktop", "Type=Application\nName=E\nExec=gedit").unwrap();
         assert!(!only_once(&editor, &names(&["gedit"]), "gedit\0"));
+    }
+
+    #[test]
+    fn only_the_editor_that_opens_the_users_files_again_is_kept_apart() {
+        let editor = entry(
+            "e.desktop",
+            "Type=Application\nName=Text Editor\nExec=gnome-text-editor %U",
+        )
+        .unwrap();
+        assert!(brings_back(&editor.program));
+        assert!(!brings_back("gnome-calculator") && !brings_back(""));
     }
 
     #[test]
