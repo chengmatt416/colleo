@@ -119,13 +119,13 @@ def start(exe: str) -> None:
 
 def memory() -> tuple[int, str]:
     """Bytes of memory, and how short of it the computer is: "", "warning" or "critical"."""
-    size, short = 8 << 30, ""
-    with suppress(OSError, ValueError, KeyError):
+    try:
         m = dict(re.findall(r"^(\w+):\s+(\d+)", Path("/proc/meminfo").read_text(), re.M))
         size = int(m["MemTotal"]) * 1024
         free = int(m["MemAvailable"]) / int(m["MemTotal"])
-        short = "critical" if free < 0.05 else "warning" if free < 0.12 else ""
-    return size, short
+    except (OSError, ValueError, KeyError):
+        return 8 << 30, ""
+    return size, "critical" if free < 0.05 else "warning" if free < 0.12 else ""
 
 
 def power(base: Path = Path("/sys/class/power_supply"), profile: Path = Path("/sys/firmware/acpi/platform_profile")):

@@ -1012,7 +1012,7 @@ class App(Choosing, Teaming, Wizard):
 
     def act_takeover(self):
         """Colleo works with the real mouse and keyboard, where the user can watch."""
-        on = not (self.run_state["takeover"] or self.takeover_wanted)
+        on = not self.run_state["takeover"] and not self.takeover_wanted
         if on and self.mode != "background":
             why = "Drive mode uses your mouse already."
             if self.mode != "drive":
