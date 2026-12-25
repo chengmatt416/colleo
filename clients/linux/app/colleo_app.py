@@ -2105,6 +2105,8 @@ class Ui(team_windows.TeamPages, Gtk.Application):
             self.board.clear()
         elif "pause" in e:
             self.board.pause(e["pause"])
+        elif "result" in e:
+            self.board.result(e["result"], now)
         elif "places" in e:
             self.board.follow({}, dict(e["places"]), self.display_at, now)
         elif "line" in e:

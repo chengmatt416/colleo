@@ -691,6 +691,22 @@ def test_nothing_of_its_own_screen_is_drawn_on_the_users():
     assert not board.items
 
 
+def test_what_a_task_ended_with_stays_until_the_next_one(tmp_path):
+    a, port = connected(tmp_path)
+    board, port.draw = app.ink.Board(), lambda e: board.result(e["result"], 0) if "result" in e else None
+    texts = lambda: [i["text"] for i in board.items]  # noqa: E731
+    brain(a, "task.updated", task_id="1", title="one", state="active")
+    brain(a, "task.updated", task_id="1", title="one", state="done", notes=["Saved it.", "Quit Discord first."])
+    board.expire(10_000)
+    assert texts() == ["Quit Discord first."], "all of it, and it does not fade"
+    brain(a, "task.updated", task_id="2", title="two", state="active")
+    assert not texts()
+    a.handle({"event": "line", "line": 'answer "It is 4."', "cmd_id": "c1"})
+    a.handle({"event": "done", "cmd_id": "c1", "ok": True})
+    brain(a, "task.updated", task_id="2", title="two", state="done", notes=["Answered."])
+    assert not texts(), "the answer has its own card"
+
+
 def test_drawings_move_with_their_window_and_go_with_it():
     def screen(x, y):
         return [0, 0, 1600, 900]

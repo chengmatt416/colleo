@@ -249,6 +249,16 @@ class Board:
         self.items.append(item)
         return item
 
+    def result(self, text, now):
+        """What a task ended with, as an answer that stays until it is dismissed or the next task
+        begins. Not a drawing: it shows also while drawing is off."""
+        self.items = [i for i in self.items if not i.get("result")]
+        if text:
+            kept = [i for i in self.items if i["keep"]]
+            if len(kept) >= MAX_KEPT:
+                self.items.remove(kept[0])
+            self.add("answer", {"text": text}, None, False, now)["result"] = True
+
     # ---- what the user does with them, and what happens to them
 
     def pause(self, on):

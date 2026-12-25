@@ -639,6 +639,7 @@ class App(Choosing, Teaming, Wizard):
             self.plan_next = False  # the switch covers one request
             self.hands_on = self.preview_dismissed = False
             self.answer, self.problem = "", False
+            self.port.draw({"result": ""})
         if self.wizard_task(task):
             self.history.tasks.remove(task)  # a first look is no work of theirs
             return
@@ -655,6 +656,10 @@ class App(Choosing, Teaming, Wizard):
             self.set_state("done")
             if note:
                 self.show_answer(self.known(note))
+                # The orb says it for a moment only. An `answer` of the task has a card already.
+                drawn = any(s["line"].startswith("answer ") and s["state"] == "done" for s in task["steps"])
+                if not drawn and not self.live:
+                    self.port.draw({"result": self.answer})
         elif run in self.stopped_by_user:
             self.stopped_by_user.discard(run)
         else:
