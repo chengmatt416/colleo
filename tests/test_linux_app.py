@@ -1119,7 +1119,9 @@ def test_the_terminal_says_when_it_is_through_also_when_it_is_closed(tmp_path):
     Path(f"{path}.ended").unlink()
     here = tmp_path / "signing in"
     tool(bin_, "agy", f"touch '{here}'; exec sleep 30\n")
-    run = subprocess.Popen(["bash", str(path)], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, start_new_session=True)  # fmt: skip
+    run = subprocess.Popen(["bash", str(path)], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, start_new_session=True,
+        preexec_fn=lambda: signal.signal(signal.SIGHUP, signal.SIG_DFL),  # under nohup it is ignored
+    )  # fmt: skip
     for _ in range(500):
         if here.exists():
             break
